@@ -10,7 +10,7 @@
     <h1>{{ ill.title | default: "Untitled illustration" }}</h1>
   </div>
   <div class="pp-title-side">
-    <p class="pp-lede">Drag to move the page, scroll or use the buttons to zoom. Pick a part to see it in focus.</p>
+    <p class="pp-lede">{% if page.drawing %}Drag to move the drawing, pinch or scroll to zoom in. Pick a part to bring it into focus.{% else %}Drag to move the page, scroll or use the buttons to zoom. Pick a part to see it in focus.{% endif %}</p>
     <p class="pp-report-line"><button type="button" class="pp-linkbtn pp-report-btn" id="pp-report-page">Report a problem with this page</button>
       <span class="pp-muted" id="pp-report-count"></span></p>
   </div>
@@ -26,6 +26,75 @@
 </aside>
 {%- endif %}
 
+{%- if page.drawing %}
+{%- assign dw = page.drawing %}
+{%- comment -%}
+  Living drawing (docs/design/living-drawings-and-design-guide.md, Part 3).
+  One camera <g> holds the scan, the traced layers, hit areas, rings and the
+  floating label. Without JavaScript the traced drawing shows, the toolbar
+  stays hidden, and the page buttons below open the original scans.
+{%- endcomment %}
+<section class="pp-stage-sec" aria-label="Exploded drawing">
+  <div class="pp-stage pp-dstage" id="pp-dstage" tabindex="0" aria-label="Drawing. Drag to move; scroll, pinch, or press plus and minus to zoom; 0 shows the whole drawing.">
+    <div class="pp-dbar" id="pp-dbar" hidden>
+      <div class="pp-seg" role="group" aria-label="Drawing view">
+        <button type="button" aria-pressed="true" data-view="traced">Traced drawing</button>
+        <button type="button" aria-pressed="false" data-view="scan">Original scan</button>
+      </div>
+      <div class="pp-dzoom">
+        <button type="button" class="pp-ibtn" data-dact="zoomin" aria-label="Zoom in"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button>
+        <button type="button" class="pp-ibtn" data-dact="zoomout" aria-label="Zoom out"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button>
+        <button type="button" class="pp-ibtn" data-dact="fit" aria-label="Show the whole drawing"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5M12 3h5v5M17 12v5h-5M8 17H3v-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></button>
+      </div>
+    </div>
+    <svg class="pp-dsvg" id="pp-dsvg" viewBox="0 0 {{ dw.vw }} {{ dw.vh }}" role="img" aria-labelledby="pp-dsvg-t" focusable="false">
+      <title id="pp-dsvg-t">Exploded drawing of Illustration {{ ill.number }}, {{ ill.title | escape }}, traced from page {{ dw.scan.label }} and turned upright. The parts list below selects the same parts by keyboard.</title>
+      <defs><clipPath id="pp-dclip"><rect width="{{ dw.vw }}" height="{{ dw.vh }}"/></clipPath></defs>
+      <g class="pp-dcam" id="pp-dcam">
+        <g clip-path="url(#pp-dclip)"><image class="pp-dlayer pp-dscan" href="{{ dw.scan.img }}" width="{{ dw.scan.w }}" height="{{ dw.scan.h }}" transform="{{ dw.scan.matrix }}" preserveAspectRatio="none"/></g>
+        <g class="pp-dlayer pp-dtraced">
+          <path class="pp-dlines" d="{{ dw.lines | escape }}"/>
+          {%- for p in dw.parts %}
+          <path class="pp-dpart" data-key="{{ p.k }}" d="{{ p.d | escape }}"/>
+          {%- endfor %}
+        </g>
+        <g class="pp-dhits">
+          {%- for h in dw.hits %}
+          <rect class="pp-dhit" data-key="{{ h.k }}" x="{{ h.x }}" y="{{ h.y }}" width="{{ h.w }}" height="{{ h.h }}"/>
+          {%- endfor %}
+        </g>
+        <g class="pp-drings">
+          {%- for l in dw.labels %}
+          <circle class="pp-dring" data-key="{{ l.k }}" cx="{{ l.x }}" cy="{{ l.y }}" r="17"/>
+          {%- endfor %}
+        </g>
+        <g class="pp-dtip" id="pp-dtip" aria-hidden="true">
+          <rect x="0" y="-22" rx="11" height="44" width="120"/>
+          <circle cx="22" cy="0" r="12"/>
+          <text class="pp-dtip-k" x="22" y="5" text-anchor="middle"></text>
+          <text class="pp-dtip-t" x="44" y="6"></text>
+        </g>
+      </g>
+    </svg>
+    <div class="pp-dchip" id="pp-dchip" hidden>
+      <div class="pp-chip" aria-live="polite">
+        <span class="pp-chip-k" id="pp-chip-k"></span>
+        <span class="pp-chip-t" id="pp-chip-t"></span>
+        <span class="pp-chip-pn pp-num" id="pp-chip-pn"></span>
+      </div>
+    </div>
+  </div>
+  <div class="pp-stage-foot">
+    <div class="pp-tabs" role="group" aria-label="Original pages for this illustration">
+      <span class="pp-muted">Original pages</span>
+      {%- for p in page.stage_pages %}
+      <a class="pp-tab pp-num{% if p.pdf == dw.scan.pdf %} pp-on{% endif %}" href="{{ p.img }}" data-pdf="{{ p.pdf }}" title="{% if p.type == 'drawing' %}Drawing{% else %}Parts list{% endif %}, PDF page {{ p.pdf }}">{% if p.type == "drawing" %}<span class="pp-tab-d" aria-hidden="true">▣</span>{% endif %}{{ p.label }}</a>
+      {%- endfor %}
+    </div>
+    <span class="pp-muted" id="pp-stage-cap">Traced from Illustration {{ ill.number }} (page {{ dw.scan.label }}, PDF {{ dw.scan.pdf }}), turned upright. Lines stay sharp as you zoom.</span>
+  </div>
+</section>
+{%- else %}
 <section class="pp-stage-sec" aria-label="Pages of this illustration">
   <div class="pp-stage" id="pp-stage" tabindex="0" aria-label="Scan of the selected page. Drag to move; use the buttons to zoom or rotate.">
     <div class="pp-tool pp-tool-tr">
@@ -57,12 +126,14 @@
     <span class="pp-muted" id="pp-stage-cap">{% if first.type == "drawing" %}Drawing{% else %}Parts list{% endif %}, PDF page {{ first.pdf }}</span>
   </div>
 </section>
+{%- endif %}
 
 <div class="pp-split">
   <section class="pp-card pp-part" aria-label="Selected part" id="pp-part">
     <div class="pp-part-bar"></div>
     <div class="pp-part-in">
-      <p class="pp-muted" id="pp-part-empty">Pick a part in the list to see it here.</p>
+      <p class="pp-muted" id="pp-part-empty">Pick a part in the list{% if page.drawing %} or on the drawing{% endif %} to see it here.</p>
+      <noscript><p class="pp-muted">With JavaScript off, each part's details are in the list, and the page buttons above open the original scans.</p></noscript>
       <div id="pp-part-body" hidden>
         <span class="pp-muted" id="pp-part-k"></span>
         <h2 id="pp-part-d"></h2>

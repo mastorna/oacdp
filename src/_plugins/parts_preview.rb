@@ -92,6 +92,43 @@ module PartsPreview
     }
   end
 
+  # A traced drawing ("living drawing", docs/design/living-drawings-and-design-guide.md).
+  # `json` = { "lines" => path, "parts" => { key => path }, "boxes" => { key => [x0,y0,x1,y1] },
+  #            "labels" => [[key, x, y], ...] } in the drawing's user space.
+  # `frame` says how that space was cut from the page image: rotated 90 degrees
+  # clockwise, cropped to [x0, y0, x1, y1] (rotated pixels), scaled by `scale`.
+  # Returns what the page needs, including the SVG transform that puts the
+  # unrotated scan (`img_w` x `img_h` px) in the same space. Raises on bad data
+  # so a broken file stops the build instead of reaching the page.
+  PATH_RE = /\A[MLHVCSQTAZmlhvcsqtaz0-9 .,\-]*\z/.freeze
+
+  def drawing_for(json, frame:, img_w:, img_h:, scan:)
+    x0, y0, x1, y1 = frame.fetch("crop")
+    sc = frame.fetch("scale")
+    raise ArgumentError, "only a 90-degree clockwise turn is supported" unless frame.fetch("rotate") == 90
+    raise ArgumentError, "crop is outside the turned page" unless x1 <= img_h && y1 <= img_w
+    vw = ((x1 - x0) * sc).round
+    vh = ((y1 - y0) * sc).round
+    num = ->(v) { v.is_a?(Numeric) ? v : raise(ArgumentError, "not a number: #{v.inspect}") }
+    path = ->(d) { d.is_a?(String) && d.match?(PATH_RE) ? d : raise(ArgumentError, "unexpected characters in path data") }
+    parts = json.fetch("parts").map { |k, d| { "k" => Integer(k), "d" => path.call(d) } }
+    boxes = json.fetch("boxes").to_h { |k, b| [Integer(k), b.map(&num)] }
+    raise ArgumentError, "parts and boxes have different keys" unless parts.map { |p| p["k"] }.sort == boxes.keys.sort
+    labels = json.fetch("labels").map { |k, x, y| [Integer(k), num.call(x), num.call(y)] }
+    # small boxes last, so they sit on top of big ones and stay clickable
+    hits = boxes.map { |k, (bx0, by0, bx1, by1)| { "k" => k, "x" => bx0, "y" => by0, "w" => bx1 - bx0, "h" => by1 - by0 } }
+                .sort_by { |h| [-(h["w"] * h["h"]), h["k"]] }
+    # unrotated pixel (x, y) -> turned (img_h - y, x) -> user ((X - x0) * sc, (Y - y0) * sc)
+    m = [0, sc, -sc, 0, (img_h - x0) * sc, -y0 * sc].map { |v| v == v.to_i ? v.to_i : v }
+    {
+      "vw" => vw, "vh" => vh, "lines" => path.call(json.fetch("lines")), "parts" => parts, "hits" => hits,
+      "labels" => labels.map { |k, x, y| { "k" => k, "x" => x, "y" => y } },
+      "scan" => scan.merge("w" => img_w, "h" => img_h, "matrix" => "matrix(#{m.join(' ')})"),
+      # for the page script (no path data)
+      "js" => { "vw" => vw, "vh" => vh, "boxes" => boxes.transform_keys(&:to_s), "labels" => labels, "pdf" => scan["pdf"] }
+    }
+  end
+
   class Generator < Jekyll::Generator
     safe true
     priority :high
@@ -105,6 +142,7 @@ module PartsPreview
       yaml_dir = path.call("yaml_dir")
       work = path.call("work_dir")
       ill32 = PartsPreview.load_yaml(path.call("ill32"))
+      ill32_drawing = cfg["ill32_drawing"] && JSON.parse(File.read(path.call("ill32_drawing")))
       pages = pm["pages"].to_h { |p| [p["pdf_page"], p] }
       groups = pm["main_groups"]
       edition = "VW Transporter Parts List 1960–1967 (August 1963)"
@@ -134,6 +172,16 @@ module PartsPreview
         drawing = ai ? [ill32.dig("illustration", "drawing", "pdf_page")] | i["drawing_pdf_pages"] : i["drawing_pdf_pages"]
         stage_pages = (drawing + i["list_pdf_pages"]).uniq.select { |n| pages[n] }.map { |n| page_info.call(n) }
         markers = ai ? (ill32["callouts"] || []).map { |c| { "key" => c["key"], "x" => c["page_frac"][0], "y" => c["page_frac"][1], "pdf" => ill32.dig("illustration", "drawing", "pdf_page") } } : []
+        # Illustration 32 also has a traced drawing: it replaces the scan stage
+        # (the scan stays as a layer of it), and its rings replace the markers.
+        living = nil
+        if ai && ill32_drawing
+          dp = page_info.call(ill32.dig("illustration", "drawing", "pdf_page"))
+          living = PartsPreview.drawing_for(ill32_drawing, frame: cfg.fetch("ill32_drawing_frame"),
+                                             img_w: dp["w"], img_h: dp["h"],
+                                             scan: { "img" => dp["img"], "pdf" => dp["pdf"], "label" => dp["label"] })
+          markers = []
+        end
         group = groups.find { |g| g["id"] == i["main_group"] }
         agree = rows.count { |r| r["conf"] == "agree" }
         summary = {
@@ -150,11 +198,11 @@ module PartsPreview
         pg = Jekyll::PageWithoutAFile.new(site, site.source, "parts", "#{slug}.html")
         pg.data.merge!(
           "layout" => "parts", "parts_kind" => "illustration", "title" => "Illustration #{i['number']}: #{i['title'] || 'untitled'}",
-          "ill" => summary, "rows" => rows, "stage_pages" => stage_pages, "markers" => markers,
+          "ill" => summary, "rows" => rows, "stage_pages" => stage_pages, "markers" => markers, "drawing" => living,
           "notes" => i["notes"] || [], "footer_pages" => footer_pages,
           "positions" => positions, "groups" => groups, "edition" => edition,
           "parts_json" => PartsPreview.json("rows" => rows, "pages" => stage_pages, "markers" => markers, "positions" => positions,
-                                            "source" => summary["source"])
+                                            "source" => summary["source"], "drawing" => living && living["js"])
         )
         site.pages << pg
       end

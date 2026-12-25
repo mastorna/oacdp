@@ -13,6 +13,14 @@ destination: /workspaces/oacdp-notes/parts-preview/site
 parts_preview_paths:
   page_map: src/_data/parts/vw-tpl-1963-08/page-map.yml
   ill32: src/_data/parts/vw-tpl-1963-08/ill32.yml
+  # traced Illustration 32 (lines, one shape per key, boxes, callout labels)
+  ill32_drawing: src/_data/parts/vw-tpl-1963-08/ill32-drawing.json
+  # how its 1520x750 space was cut from PDF page 341's image:
+  # turned 90 degrees clockwise, cropped (turned pixels), scaled by 1/2
+  ill32_drawing_frame:
+    rotate: 90
+    crop: [260, 330, 3300, 1830]
+    scale: 0.5
   yaml_dir: data/parts/vw-tpl-1963-08/catalog
   work_dir: ../oacdp-notes/data-catalog/work
   search_index: ../oacdp-notes/data-catalog/search-index.json

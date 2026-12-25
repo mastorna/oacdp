@@ -234,6 +234,206 @@
     if (img.complete) showPage(0); else img.addEventListener("load", function once() { img.removeEventListener("load", once); showPage(0); });
   }
 
+  /* ---- living drawing (guide Part 3) ----------------------------------------------
+     One camera <g> in the drawing's user space (data.drawing.vw x vh):
+     translate(centre) scale(s) translate(-cx, -cy). Zoom 1x-6x, clamped so the
+     drawing never leaves the frame. The rows below are the keyboard route in. */
+  var drawing = null;
+  var dstage = $("pp-dstage");
+  if (dstage && data && data.drawing) drawing = initDrawing(dstage, data.drawing);
+
+  function rowForKey(k) {
+    for (var i = 0; i < data.rows.length; i++) if (String(data.rows[i].key) === String(k)) return i;
+    return -1;
+  }
+  function initDrawing(st, D) {
+    var VW = D.vw, VH = D.vh, svg = $("pp-dsvg"), cam = $("pp-dcam"), tip = $("pp-dtip");
+    var tipK = tip.querySelector(".pp-dtip-k"), tipT = tip.querySelector(".pp-dtip-t"), tipR = tip.querySelector("rect");
+    var mq = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+    var c = { s: 1, cx: VW / 2, cy: VH / 2 };
+    var hoverKey = null, hoverEl = null, selKey = null, pts = {}, moved = 0, dragging = false;
+    var parts = st.querySelectorAll(".pp-dpart"), rings = st.querySelectorAll(".pp-dring");
+    var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
+    var labelOf = function (k) {
+      for (var i = 0; i < D.labels.length; i++) if (String(D.labels[i][0]) === String(k)) return D.labels[i];
+      return null;
+    };
+    var nameOf = function (k) { var i = rowForKey(k); return i < 0 ? "" : (data.rows[i].d || "(description not read)"); };
+
+    function apply(anim) {
+      cam.classList.toggle("pp-anim", !!anim && !(mq && mq.matches));
+      cam.style.transform = "translate(" + VW / 2 + "px," + VH / 2 + "px) scale(" + c.s.toFixed(4) + ") translate(" +
+        (-c.cx).toFixed(2) + "px," + (-c.cy).toFixed(2) + "px)";
+      placeTip();
+    }
+    function setCam(s, cx, cy, anim) {
+      s = clamp(s, 1, 6);
+      var hw = VW / (2 * s), hh = VH / (2 * s);
+      c.s = s;
+      c.cx = s === 1 ? VW / 2 : clamp(cx, hw, VW - hw);
+      c.cy = s === 1 ? VH / 2 : clamp(cy, hh, VH - hh);
+      apply(anim);
+    }
+    // client pixels -> position in the (unzoomed) viewBox, and user units per pixel
+    function toView(x, y) {
+      var r = svg.getBoundingClientRect();
+      return { ux: (x - r.left) / r.width * VW, uy: (y - r.top) / r.height * VH, k: VW / r.width };
+    }
+    function zoomAt(f, x, y) {
+      var s2 = clamp(c.s * f, 1, 6), u = x == null ? { ux: VW / 2, uy: VH / 2 } : toView(x, y);
+      var px = c.cx + (u.ux - VW / 2) / c.s, py = c.cy + (u.uy - VH / 2) / c.s; // drawing point under the pointer
+      setCam(s2, px - (u.ux - VW / 2) / s2, py - (u.uy - VH / 2) / s2, x == null);
+    }
+    function fly(k) {
+      var b = D.boxes[String(k)], cx, cy, bw, bh;
+      if (b) { cx = (b[0] + b[2]) / 2; cy = (b[1] + b[3]) / 2; bw = b[2] - b[0]; bh = b[3] - b[1]; }
+      else {
+        var l = labelOf(k);
+        if (!l) return;
+        cx = l[1]; cy = l[2] + 60; bw = 280; bh = 220; // no own shape: the area by its callout
+      }
+      setCam(Math.max(Math.min(VW / (bw * 1.6), VH / (bh * 1.6), 3.5), 1.4), cx, cy, true);
+    }
+    function paint() {
+      var h = dragging ? null : hoverKey;
+      svg.classList.toggle("pp-hovering", h !== null);
+      var mark = function (list) {
+        for (var i = 0; i < list.length; i++) {
+          var k = list[i].getAttribute("data-key");
+          list[i].classList.toggle("pp-sel", k === selKey);
+          list[i].classList.toggle("pp-hov", k === h);
+        }
+      };
+      mark(parts); mark(rings);
+      placeTip();
+    }
+    function placeTip() {
+      var h = dragging ? null : hoverKey;
+      var at = null;
+      if (h !== null) {
+        if (hoverEl && hoverEl.classList.contains("pp-dring")) at = [+hoverEl.getAttribute("cx"), +hoverEl.getAttribute("cy")];
+        else { var l = labelOf(h); if (l) at = [l[1], l[2]]; }
+      }
+      if (!at) { tip.classList.remove("pp-on"); return; }
+      var name = nameOf(h);
+      if (name.length > 34) name = name.slice(0, 33) + "…";
+      tipK.textContent = h;
+      tipT.textContent = name;
+      var tw = 0;
+      try { tw = tipT.getComputedTextLength(); } catch (e) { tw = 0; }
+      var w = Math.round(44 + (tw || name.length * 8.6) + 16), inv = 1 / c.s;
+      tipR.setAttribute("width", w);
+      var tx = at[0] + 24 * inv;
+      if (tx + w * inv > c.cx + VW / (2 * c.s)) tx = at[0] - (24 + w) * inv; // flip left near the edge
+      tip.setAttribute("transform", "translate(" + tx.toFixed(1) + " " + at[1].toFixed(1) + ") scale(" + inv.toFixed(4) + ")");
+      tip.classList.add("pp-on");
+    }
+    function setHover(k, elx) {
+      k = k === null || k === undefined ? null : String(k);
+      if (k === hoverKey && elx === hoverEl) return;
+      hoverKey = k; hoverEl = elx || null;
+      paint();
+    }
+
+    // pointer: drag (capture only after 6px so clicks still work), pinch, hover
+    st.addEventListener("pointerdown", function (ev) {
+      if (ev.target.closest("button")) return;
+      pts[ev.pointerId] = { x: ev.clientX, y: ev.clientY, x0: ev.clientX, y0: ev.clientY };
+      if (Object.keys(pts).length === 1) moved = 0;
+    });
+    st.addEventListener("pointermove", function (ev) {
+      var p = pts[ev.pointerId];
+      if (!p) return;
+      var ids = Object.keys(pts);
+      if (ids.length === 1) {
+        if (!p.cap && Math.abs(ev.clientX - p.x0) + Math.abs(ev.clientY - p.y0) > 6) {
+          p.cap = true; moved = 7; dragging = true;
+          st.classList.add("pp-dragging");
+          try { st.setPointerCapture(ev.pointerId); } catch (e) { /* ignore */ }
+          paint();
+        }
+        if (p.cap) {
+          var u = toView(ev.clientX, ev.clientY);
+          setCam(c.s, c.cx - (ev.clientX - p.x) * u.k / c.s, c.cy - (ev.clientY - p.y) * u.k / c.s, false);
+        }
+        p.x = ev.clientX; p.y = ev.clientY;
+      } else if (ids.length === 2) {
+        var o = pts[ids[0] === String(ev.pointerId) ? ids[1] : ids[0]];
+        var d0 = Math.hypot(p.x - o.x, p.y - o.y), d1 = Math.hypot(ev.clientX - o.x, ev.clientY - o.y);
+        p.x = ev.clientX; p.y = ev.clientY;
+        moved = 7; dragging = true;
+        if (d0 > 0) zoomAt(d1 / d0, (ev.clientX + o.x) / 2, (ev.clientY + o.y) / 2);
+      }
+    });
+    var up = function (ev) {
+      delete pts[ev.pointerId];
+      if (!Object.keys(pts).length && dragging) { dragging = false; st.classList.remove("pp-dragging"); paint(); }
+    };
+    st.addEventListener("pointerup", up);
+    st.addEventListener("pointercancel", up);
+    st.addEventListener("wheel", function (ev) {
+      ev.preventDefault();
+      zoomAt(Math.exp(-ev.deltaY * (ev.deltaMode === 1 ? 0.05 : 0.0022)), ev.clientX, ev.clientY);
+    }, { passive: false });
+    svg.addEventListener("click", function (ev) {
+      if (moved > 6) return; // that was a drag
+      var t = ev.target.closest && ev.target.closest("[data-key]");
+      if (!t) return;
+      var i = rowForKey(t.getAttribute("data-key"));
+      if (i >= 0) select(i, true);
+    });
+    svg.addEventListener("pointerover", function (ev) {
+      if (ev.pointerType === "touch") return; // touch: tap selects, no hover
+      var t = ev.target.closest && ev.target.closest(".pp-dhit, .pp-dring");
+      setHover(t ? t.getAttribute("data-key") : null, t);
+    });
+    svg.addEventListener("pointerleave", function () { setHover(null); });
+
+    st.addEventListener("keydown", function (ev) {
+      if (ev.target !== st) return;
+      if (ev.key === "+" || ev.key === "=") { zoomAt(1.5); ev.preventDefault(); }
+      else if (ev.key === "-") { zoomAt(1 / 1.5); ev.preventDefault(); }
+      else if (ev.key === "0") { setCam(1, VW / 2, VH / 2, true); ev.preventDefault(); }
+      else if (ev.key.indexOf("Arrow") === 0) {
+        var d = 60 * toView(0, 0).k / c.s;
+        setCam(c.s, c.cx + (ev.key === "ArrowRight" ? d : ev.key === "ArrowLeft" ? -d : 0),
+          c.cy + (ev.key === "ArrowDown" ? d : ev.key === "ArrowUp" ? -d : 0), false);
+        ev.preventDefault();
+      }
+    });
+    st.querySelectorAll("[data-dact]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var a = b.getAttribute("data-dact");
+        if (a === "zoomin") zoomAt(1.5); else if (a === "zoomout") zoomAt(1 / 1.5); else setCam(1, VW / 2, VH / 2, true);
+      });
+    });
+
+    // Traced / Original: crossfade in the same camera, so zoom and position stay
+    var segs = st.querySelectorAll("[data-view]"), cap = $("pp-stage-cap"), capTraced = cap ? cap.textContent : "";
+    function setView(v) {
+      svg.classList.toggle("pp-show-scan", v === "scan");
+      for (var i = 0; i < segs.length; i++) segs[i].setAttribute("aria-pressed", String(segs[i].getAttribute("data-view") === v));
+      if (cap) {
+        var pg = pageImg(D.pdf);
+        cap.textContent = v === "scan" ? "Original page " + pg.label + " (PDF " + D.pdf + "), turned upright. Same position and zoom as the tracing." : capTraced;
+      }
+    }
+    for (var si = 0; si < segs.length; si++) segs[si].addEventListener("click", function () { setView(this.getAttribute("data-view")); });
+
+    svg.classList.add("pp-live");
+    $("pp-dbar").hidden = false;
+    $("pp-dchip").hidden = false;
+    $("pp-chip-k").textContent = "Illustration";
+    $("pp-chip-t").textContent = "Pick a part on the drawing or in the list";
+    apply(false);
+    return {
+      select: function (k, doFly) { selKey = k === null || k === undefined ? null : String(k); paint(); if (doFly && selKey !== null) fly(selKey); },
+      hover: setHover,
+      has: function (k) { return !!labelOf(k) || !!D.boxes[String(k)]; },
+      showScan: function () { setView("scan"); }
+    };
+  }
+
   /* ---- part card ------------------------------------------------------------------ */
   var REASONS = {
     only_text_layer: "only the text layer saw this row", only_tesseract: "only tesseract saw this row",
@@ -259,7 +459,8 @@
     var r = data.rows[i];
     $("pp-part-empty").hidden = true;
     $("pp-part-body").hidden = false;
-    $("pp-part-k").textContent = r.key !== null && r.key !== undefined ? "Key " + r.key + (data.markers && data.markers.length ? " on the drawing" : "") : "No key number";
+    var onDrawing = drawing ? drawing.has(r.key) : !!(data.markers && data.markers.length);
+    $("pp-part-k").textContent = r.key !== null && r.key !== undefined ? "Key " + r.key + (onDrawing ? " on the drawing" : "") : "No key number";
     $("pp-part-d").textContent = r.d || "(description not read)";
     $("pp-part-pn").textContent = (r.mk || "") + (r.pn || "");
     var badges = $("pp-part-badges");
@@ -307,6 +508,7 @@
     renderCard(i);
     var r = data.rows[i];
     try { history.replaceState(null, "", "#row-" + r.id); } catch (e) { /* file:// or sandbox */ }
+    if (drawing) drawing.select(r.key, focusDrawing);
     if (stage && focusDrawing) {
       var m = (data.markers || []).filter(function (x) { return String(x.key) === String(r.key); })[0];
       if (m) {
@@ -319,6 +521,15 @@
   if (data) {
     document.querySelectorAll(".pp-row[data-i]").forEach(function (b) {
       b.addEventListener("click", function () { select(+b.getAttribute("data-i"), true); });
+      if (drawing) {
+        // hovering or focusing a row does the same in the drawing
+        var on = function () { drawing.hover(data.rows[+b.getAttribute("data-i")].key); };
+        var off = function () { drawing.hover(null); };
+        b.addEventListener("mouseenter", on);
+        b.addEventListener("mouseleave", off);
+        b.addEventListener("focus", on);
+        b.addEventListener("blur", off);
+      }
     });
     var h = decodeURIComponent((location.hash || "").replace(/^#row-/, ""));
     if (h) for (var i = 0; i < data.rows.length; i++) if (data.rows[i].id === h) {
@@ -331,15 +542,31 @@
 
   /* ---- lightbox ------------------------------------------------------------------- */
   var lb = $("pp-lightbox"), lastFocus = null;
-  function openLightbox() {
-    if (selected === null || !lb) return;
-    var r = data.rows[selected], pg = pageImg(r.pdf);
+  function openPageBox(pdf, label) {
+    var pg = pageImg(pdf);
     $("pp-lightbox-img").src = pg.img;
-    $("pp-lightbox-img").alt = "Original page " + (r.pp || "PDF " + r.pdf);
-    $("pp-lightbox-t").textContent = "Page " + (r.pp || "PDF " + r.pdf) + " (PDF " + r.pdf + "), August 1963 parts list";
+    $("pp-lightbox-img").alt = "Original page " + label;
+    $("pp-lightbox-t").textContent = "Page " + label + " (PDF " + pdf + "), August 1963 parts list";
     lastFocus = document.activeElement;
     lb.hidden = false;
     $("pp-lightbox-close").focus();
+  }
+  function openLightbox() {
+    if (selected === null || !lb) return;
+    var r = data.rows[selected];
+    openPageBox(r.pdf, r.pp || "PDF " + r.pdf);
+  }
+  if (lb && drawing) {
+    // page links under the drawing: the drawing's own page shows the scan in
+    // place; list pages open in the lightbox. Without JS they open the PNG.
+    document.querySelectorAll("a.pp-tab[data-pdf]").forEach(function (a) {
+      a.addEventListener("click", function (ev) {
+        var pdf = +a.getAttribute("data-pdf");
+        ev.preventDefault();
+        if (pdf === data.drawing.pdf) drawing.showScan();
+        else openPageBox(pdf, pageImg(pdf).label);
+      });
+    });
   }
   function closeLightbox() { if (!lb || lb.hidden) return; lb.hidden = true; if (lastFocus) lastFocus.focus(); }
   if (lb) {

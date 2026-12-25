@@ -52,5 +52,25 @@ eq "no applicability: unbounded", [r["ranges"], r["unparsed"], r["engine"]], [[{
 eq "json is safe inside a script tag", PartsPreview.json("a" => "</script>"), '{"a":"<\/script>"}'
 eq "illustration labels sort by number", %w[22a 3 1+A1 22 10].sort_by { |x| PartsPreview.num_sort(x) }, %w[1+A1 3 10 22 22a]
 
+# traced drawing (living drawing)
+frame = { "rotate" => 90, "crop" => [260, 330, 3300, 1830], "scale" => 0.5 }
+small = { "lines" => "M0 0 1 1Z", "parts" => { "5" => "M1 1 2 2Z", "1" => "M3 3 4 4Z" },
+          "boxes" => { "5" => [10, 10, 20, 20], "1" => [0, 0, 100, 100] }, "labels" => [[1, 5.5, 6], [17, 7, 8], [17, 9, 10]] }
+dw = PartsPreview.drawing_for(small, frame: frame, img_w: 2542, img_h: 3534, scan: { "img" => "scans/page-341.png", "pdf" => 341, "label" => "6-4" })
+eq "drawing size from the crop", [dw["vw"], dw["vh"]], [1520, 750]
+eq "big hit boxes first, small ones on top", dw["hits"].map { |h| h["k"] }, [1, 5]
+eq "every label kept, repeats too", dw["labels"].map { |l| l["k"] }, [1, 17, 17]
+eq "scan placed by turning, cropping and halving", dw["scan"]["matrix"], "matrix(0 0.5 -0.5 0 1637 -165)"
+# the matrix sends the unrotated page's crop corner (330, 3534-260) to (0, 0)
+a, b, c, d, e, f = dw["scan"]["matrix"][/\((.*)\)/, 1].split.map(&:to_f)
+eq "crop corner lands at the origin", [a * 330 + c * 3274 + e, b * 330 + d * 3274 + f], [0.0, 0.0]
+eq "script data has no path strings", dw["js"].keys.sort, %w[boxes labels pdf vh vw]
+bad = small.merge("lines" => "M0 0\"/><script>")
+eq "unexpected characters in a path stop the build", (begin; PartsPreview.drawing_for(bad, frame: frame, img_w: 2542, img_h: 3534, scan: {}); :no_error; rescue ArgumentError; :raised; end), :raised
+eq "a part without a box stops the build", (begin; PartsPreview.drawing_for(small.merge("boxes" => { "5" => [1, 1, 2, 2] }), frame: frame, img_w: 2542, img_h: 3534, scan: {}); :no_error; rescue ArgumentError; :raised; end), :raised
+real = JSON.parse(File.read(File.expand_path("../../src/_data/parts/vw-tpl-1963-08/ill32-drawing.json", __dir__)))
+rd = PartsPreview.drawing_for(real, frame: frame, img_w: 2542, img_h: 3534, scan: {})
+eq "Illustration 32 drawing: 11 shapes, 34 callouts", [rd["parts"].length, rd["labels"].length], [11, 34]
+
 puts "#{$count - $fails}/#{$count} passed"
 exit($fails.zero? ? 0 : 1)

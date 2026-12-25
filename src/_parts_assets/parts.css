@@ -256,3 +256,64 @@ body.pp { margin: 0; background: var(--pp-ground); color: var(--pp-ink);
 .pp-report-in textarea { font: inherit; font-size: 16px; padding: 10px 12px; border: 1.5px solid #000; border-radius: 12px; resize: vertical; }
 .pp-report-actions { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
 .pp-reported { align-self: flex-start; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; margin-top: 2px; background: var(--pp-red); color: #fff; }
+
+/* living drawing (guide Part 3): one camera <g>, traced layers over the scan */
+.pp-dstage { height: auto; min-height: 0; }
+.pp-dsvg { display: block; width: 100%; height: auto; }
+.pp-dcam { transform-origin: 0 0; }
+.pp-dcam.pp-anim { transition: transform .75s cubic-bezier(.2,.75,.2,1); }
+.pp-dlayer { transition: opacity .45s ease; }
+.pp-dscan { opacity: 0; }
+.pp-dsvg.pp-show-scan .pp-dscan { opacity: 1; }
+.pp-dsvg.pp-show-scan .pp-dtraced { opacity: 0; }
+.pp-dlines { fill: #111; fill-rule: evenodd; transition: opacity .35s ease; }
+.pp-dpart { fill: #111; fill-rule: evenodd; transform-box: fill-box; transform-origin: center;
+  transition: fill .35s ease, filter .35s ease, transform .45s var(--pp-ease), opacity .35s ease; }
+.pp-dhit { fill: transparent; pointer-events: all; }
+.pp-dring { fill: rgba(255,255,255,.001); stroke: rgba(158,27,34,.4); stroke-width: 2;
+  transition: stroke .25s ease, fill .25s ease, stroke-width .25s ease; }
+.pp-dsvg.pp-live .pp-dhit, .pp-dsvg.pp-live .pp-dring { cursor: pointer; }
+/* hover focus: everything else fades back */
+.pp-dsvg.pp-hovering .pp-dlines { opacity: .4; }
+.pp-dsvg.pp-hovering .pp-dpart { fill: #A7A9A4; }
+.pp-dsvg.pp-hovering .pp-dring { stroke: rgba(158,27,34,.2); }
+/* selected: red, lifts 3px, ring fills lightly and pulses */
+.pp-dsvg .pp-dpart.pp-sel { fill: var(--pp-red); transform: translateY(-3px); filter: drop-shadow(0 6px 6px rgba(158,27,34,.35)); }
+.pp-dsvg .pp-dring.pp-sel { stroke: var(--pp-red); fill: rgba(158,27,34,.14); stroke-width: 2.5; animation: pp-ringpulse 2.4s ease-in-out infinite; }
+@keyframes pp-ringpulse { 0%, 100% { stroke-opacity: 1; } 50% { stroke-opacity: .45; } }
+/* hovered: lifts 7px and grows 1.5%, deeper shadow, thicker ring */
+.pp-dsvg .pp-dpart.pp-hov { fill: #B8343B; transform: translateY(-7px) scale(1.015); filter: drop-shadow(0 12px 10px rgba(158,27,34,.35)); }
+.pp-dsvg .pp-dring.pp-hov { stroke: var(--pp-red); fill: rgba(158,27,34,.22); stroke-width: 4; }
+/* floating label: dark pill, red key circle, part name; kept at constant size by the script */
+.pp-dtip { pointer-events: none; opacity: 0; transition: opacity .2s ease; }
+.pp-dtip.pp-on { opacity: 1; }
+.pp-dtip rect { fill: #111; }
+.pp-dtip circle { fill: var(--pp-red); }
+.pp-dtip-k { fill: #fff; font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; }
+.pp-dtip-t { fill: var(--pp-cream); font-size: 17px; }
+/* toolbar in its own row above the drawing: laid over it (as in the concept)
+   it covered callouts 7-10, 32 and 33, which then could not be clicked */
+.pp-dbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+  padding: 10px 14px; border-bottom: 1px solid var(--pp-line2); }
+.pp-dbar[hidden], .pp-dchip[hidden] { display: none; }
+.pp-dzoom { display: flex; gap: 6px; }
+.pp-seg { display: inline-flex; background: #fff; border: 1px solid var(--pp-line); border-radius: 12px; padding: 3px; gap: 3px; }
+.pp-seg button { font: inherit; font-size: 15px; min-height: 38px; padding: 0 14px; border: 0; border-radius: 9px; background: transparent;
+  color: #000; cursor: pointer; transition: background-color .3s var(--pp-ease); }
+.pp-seg button[aria-pressed="true"] { background: var(--pp-tan); }
+.pp-dchip { position: absolute; left: 14px; bottom: 14px; z-index: 2; pointer-events: none; }
+.pp-dstage .pp-chip { pointer-events: auto; }
+a.pp-tab { text-decoration: none; }
+@media (max-width: 760px) {
+  .pp-dbar { padding: 8px; }
+  .pp-dchip { position: static; padding: 8px; border-top: 1px solid var(--pp-line2); }
+  .pp-dstage .pp-chip { max-width: none; }
+  .pp-seg button { padding: 0 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* no camera flights, lifts or pulse; colour changes stay but shorten */
+  .pp-dcam.pp-anim { transition: none; }
+  .pp-dsvg .pp-dpart.pp-sel, .pp-dsvg .pp-dpart.pp-hov { transform: none; }
+  .pp-dsvg .pp-dring.pp-sel { animation: none; }
+  .pp-dpart, .pp-dlines, .pp-dring, .pp-dlayer, .pp-dtip, .pp-seg button { transition-duration: .15s; transition-property: fill, stroke, stroke-width, opacity, filter, background-color; }
+}
