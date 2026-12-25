@@ -566,7 +566,7 @@
       a.addEventListener("click", function (ev) {
         var pdf = +a.getAttribute("data-pdf");
         ev.preventDefault();
-        if (pdf === data.drawing.pdf) drawing.showScan();
+        if ((data.drawing.pdfs || [data.drawing.pdf]).indexOf(pdf) !== -1) drawing.showScan();
         else openPageBox(pdf, pageImg(pdf).label);
       });
     });
