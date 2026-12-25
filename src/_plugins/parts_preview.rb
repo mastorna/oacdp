@@ -250,7 +250,24 @@ module PartsPreview
       Dir[File.join(site.source, "_parts_assets", "*")].each do |f|
         site.static_files << CopiedFile.new(site, f, File.join("parts", "assets", File.basename(f)))
       end
-      site.static_files << CopiedFile.new(site, path.call("search_index"), "parts/search-index.json")
+      si = path.call("search_index")
+      if File.exist?(si)
+        site.static_files << CopiedFile.new(site, si, "parts/search-index.json")
+      else
+        Jekyll.logger.warn "Parts:", "no search index at #{si}; search will be empty (build it with scripts/parts/build-db.rb)"
+      end
+      # homepage data: one entry per main group, totals, and the hero picture (kept out of git)
+      site.data["parts_groups"] = groups.map do |g|
+        s = summaries.select { |x| x["group"] == g["id"] }
+        { "id" => g["id"], "title" => g["title"], "ills" => s.length, "rows" => s.sum { |x| x["rows"] } }
+      end.select { |g| g["ills"].positive? && g["id"] =~ /\A\d\z/ }.sort_by { |g| g["id"] == "0" ? 10 : g["id"].to_i }
+      totals = { "rows" => (summaries + unmatched).sum { |s| s["rows"] }.to_s.reverse.scan(/\d{1,3}/).join(",").reverse }
+      hero = cfg["hero_image"] && File.expand_path(cfg["hero_image"], repo)
+      if hero && File.exist?(hero)
+        site.static_files << CopiedFile.new(site, hero, "assets/hero/hero#{File.extname(hero)}")
+        totals["hero"] = "assets/hero/hero#{File.extname(hero)}"
+      end
+      site.data["parts_totals"] = totals
       used_scans.keys.sort.each do |n|
         src = File.join(work, format("page-%03d.png", n))
         site.static_files << CopiedFile.new(site, src, File.join("parts", format("scans/page-%03d.png", n))) if File.exist?(src)

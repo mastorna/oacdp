@@ -149,26 +149,45 @@ rebuilt from them and are not committed; nor are page images or raw OCR. Every r
 
 `catalog.db` is built with the `sqlite3` command, so no gem is needed.
 
-### Parts preview (local only)
+### Parts catalog and the new site shell
 
-A local preview of a parts section in the new OACDP design: a table of
-contents, one page per illustration (scan with zoom/rotate, part card,
-parts table, chassis-number fit check) and a part-number search. It is
-built from the whole-book machine data and the scans in the notes folder,
-into a folder outside the repository, and is never published:
+Since December 2026 the site has a new home page (`src/index.html`), a
+Library of every document (`src/library.html`, listed in
+`src/_data/library.yml`) and a Your bus page (`src/your-bus.html`, saved
+only in the visitor's browser). The old home page is kept at
+`classic.html`. These pages use `src/_layouts/site.html`; the older
+document pages keep `default.html`.
+
+The parts catalog (`src/_plugins/parts_preview.rb`) is part of every build.
+It reads the whole-book YAML from `data/` (committed, text only) and three
+things kept **outside git**, set under `parts_preview_paths` in
+`_config.yml`:
+
+* `work_dir`: the page images (`page-NNN.png`);
+* `search_index`: built with `scripts/parts/build-db.rb`;
+* `hero_image`: the home page picture (its rights are not yet confirmed,
+  so it stays out of the repository).
+
+When any of them is missing the site still builds; the pages just go
+without that part. To try the build with other folders, layer a small
+config file over `_config.yml` that sets new paths.
+
+For a local preview with problem reports saved:
 
 	scripts/parts/preview.sh          # build and serve http://127.0.0.1:4002/parts/
 	scripts/parts/preview.sh --build  # build only
+	ruby scripts/parts/test_parts.rb
 	bundle exec ruby scripts/parts/test_preview.rb
 
 Each illustration page has "Report a problem" buttons (for a part and for
-the page). Reports are saved by the preview server
-(`scripts/parts/preview-server.rb`, 127.0.0.1 only) to
-`data/parts/vw-tpl-1963-08/qa-reports.jsonl`, one line each, so they can be
-committed and worked through. Set your name with `PP_REVIEWER=yourname`.
+the page). Under the preview server (`scripts/parts/preview-server.rb`,
+127.0.0.1 only) reports are saved to
+`data/parts/vw-tpl-1963-08/qa-reports.jsonl`; set your name with
+`PP_REVIEWER=yourname`. On a static host the same buttons offer a
+prefilled GitHub issue instead.
 
-The plugin (`src/_plugins/parts_preview.rb`) does nothing unless
-`_config.preview.yml` is layered on, so the normal site build is unchanged.
+While the new site is a preview, set `noindex: true` in a layered config
+to add a "noindex, nofollow" tag to the new pages.
 
 ## Deploying
 

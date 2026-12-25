@@ -72,6 +72,9 @@
   }
   if (chassisIn) {
     var saved = store("pp-chassis");
+    // the active bus from "Your bus" (src/assets/garage.js) wins when it has a chassis number
+    var bus = window.OACDPGarage && window.OACDPGarage.active();
+    if (bus && bus.chassis) saved = bus.chassis;
     if (saved) chassisIn.value = saved;
     chassisIn.addEventListener("input", function () { store("pp-chassis", chassisIn.value); applyChassis(); });
   }
@@ -660,8 +663,16 @@
           markReported();
           st.textContent = "Saved. Thank you.";
           setTimeout(closeReport, 900);
-        }).catch(function (e) {
-          st.textContent = e.message === "no server" ? "Not saved: start the preview with scripts/parts/preview.sh to save reports." : "Not saved: " + e.message;
+        }).catch(function () {
+          // no local report server (a static host such as Vercel): offer a prefilled GitHub issue instead
+          var title = "Parts: " + (scope === "row" ? body.part_no + " " : "") + body.problem + " (" + document.querySelector("h1").textContent + ")";
+          var text = "Page: " + (body.printed_page || "") + " (PDF " + body.pdf_page + ")\nIllustration: " + slug +
+            (body.row_id ? "\nRow: " + body.row_id + " " + body.part_no : "") + "\nProblem: " + body.problem + "\n\n" + (body.note || "");
+          var a = el("a", null, "Send it as a GitHub issue");
+          a.href = "https://github.com/mastorna/oacdp/issues/new?title=" + encodeURIComponent(title) + "&body=" + encodeURIComponent(text);
+          a.target = "_blank"; a.rel = "noopener";
+          st.textContent = "This site can't save reports directly yet. ";
+          st.appendChild(a);
         });
     });
     var origRender = renderCard;
