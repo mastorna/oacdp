@@ -4,7 +4,7 @@
 edition:
   id: vw-tpl-1963-08
   title: VW Transporter Parts List 1960-1967 (August 1963)
-  source_file: August 1963 VW Transporter Parts List 1960-1967.pdf
+  source_file: August_1963_VW_Transporter_Parts_List_1960-1967.pdf
   source_sha256: 9ca023e3b7704c381f4f8f21fe8c02e9d993d4c519952de89595786fa95611a9
 illustration:
   number: '48'
@@ -12,6 +12,8 @@ illustration:
   title: Seats of VW Ambulance; Streicher
   main_group: '8'
   drawing:
+    pdf_pages:
+    - 553
   lists:
     pdf_pages:
     - 554
@@ -21,9 +23,9 @@ illustration:
     - 558
     - 559
 conventions:
-  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4). No AI or person reading.'
+  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4; third = tesseract 5 on the page enlarged 1.5 times, used only to break ties). No AI or person reading.'
   part_no: the chosen reading's part number with the book's usual spacing ("211 609 237 C") when its shape is recognised, otherwise as read; each reading's raw text is in readings
-  confidence: '"readings agree" or "needs checking"; computed only from the two machine readings and the part-number shape rules'
+  confidence: '"readings agree" or "needs checking"; computed only from the machine readings and the part-number shape rules. Where the two main readings differ and the third reads a field as one of them, two of three agree and that value is used (reason third_reading_decided)'
   cross_edition: 'Main Group 6 only: whether the part number also appears in tesseract''s reading of the site''s 1958-67 scans. Not found does not mean wrong.'
   position: 'suggested: a keyed row starts a position; following rows without a key join it'
   status: unverified until a person confirms or corrects the row
@@ -205,6 +207,19 @@ rows:
       text: 1 271 887021B]| Portable seat with backrest and head support .... 1 271
       continuation: 8/58 - 009 grey 58 - 50, 94
       min_conf: 351
+    third:
+      key: 1
+      key_prefix:
+      marker:
+      part_no: 271 887 021
+      description: 8B| Portable seat with backrest and head support
+      quantity: '1'
+      applicability: 8/58 - 009 grey 58 - 20, 94
+      applicability_inline: false
+      type_and_model: '271'
+      text: 1 271 887 021 8B| Portable seat with backrest and head support .... 1 271
+      continuation: 8/58 - 009 grey 58 - 20, 94
+      min_conf: 351
   disagreements:
   - applicability
   confidence: needs checking
@@ -272,11 +287,23 @@ rows:
       text: 2 271 887159 A| End piece — Portable seat handle ............... 6 271-274
       continuation:
       min_conf: 356
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 2
+      key_prefix:
+      marker:
+      part_no: 271 887159 A
+      description: "| End piece ~— Portable seat handle"
+      quantity: '6'
+      applicability:
+      applicability_inline: false
+      type_and_model: 271-274
+      text: 2 271 887159 A | End piece ~— Portable seat handle ............... 6 271-274
+      continuation:
+      min_conf: 357
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -337,6 +364,19 @@ rows:
       type_and_model: 271-274
       text: 3 271 887 051 B Folding seat with backrest ..........-.....0000- 1 271-274
       continuation: 8/58 ~ 009 grey 58 ~ so, 94
+      min_conf: 353
+    third:
+      key: 3
+      key_prefix:
+      marker:
+      part_no: 271 887051 B
+      description: "| Folding seat with backrest"
+      quantity: '1'
+      applicability: 8/58 - 009 grey 58 ~ 30, 94
+      applicability_inline: false
+      type_and_model: 271-274
+      text: 3 271 887051 B | Folding seat with backrest ................-000. 1 271-274
+      continuation: 8/58 - 009 grey 58 ~ 30, 94
       min_conf: 353
   disagreements: []
   confidence: needs checking
@@ -461,9 +501,27 @@ rows:
       text: "- 271 887 065A | Emergency seat .......... 020.000 ce eee ee ee eee 1 271-274"
       continuation: from Chassis No. 511 713 up to 276 026 336
       min_conf: 354
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 271 887 065A
+      description: "| Emergency seat"
+      quantity: '1'
+      applicability: |-
+        from Chassis No. 511 713 up to 276 026 336
+        8/58 ~ 10/65 - 009 grey 58 ~ 50, 9
+      applicability_inline: false
+      type_and_model: 271-274
+      text: "- 271 887 065A | Emergency seat .......... 2.00.0 e eee eee ee 1 271-274"
+      continuation: |-
+        from Chassis No. 511 713 up to 276 026 336
+        8/58 ~ 10/65 - 009 grey 58 ~ 50, 9
+      min_conf: 354
   disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
+  confidence: needs checking
+  confidence_reasons:
+  - colour_date_lines
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -606,6 +664,29 @@ rows:
         from Chassis No. 511 713 up to 276 026 336
         the following parts are additionally required:
       min_conf: 352
+    third:
+      key: 4
+      key_prefix:
+      marker:
+      part_no: 271 887 065 B
+      description: Emergency seat
+      quantity: '1'
+      applicability: |-
+        from Chassis No. 276 026 337
+        11/65 - 009 grey 58 - 80, %4
+        For installation in vehicles
+        from Chassis No. 511 713 up to 276 026 336
+        the following parts are additionally required:
+      applicability_inline: false
+      type_and_model: 271-274
+      text: 4 271 887 065 B Emergency seat .......... 0.0 eee eee ee ee eee ees 1 271-274
+      continuation: |-
+        from Chassis No. 276 026 337
+        11/65 - 009 grey 58 - 80, %4
+        For installation in vehicles
+        from Chassis No. 511 713 up to 276 026 336
+        the following parts are additionally required:
+      min_conf: 352
   disagreements:
   - applicability
   confidence: needs checking
@@ -744,6 +825,19 @@ rows:
       text: 271 887 673A Bracket, left
       continuation:
       min_conf: 816
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 271 887 673
+      description: A_ Bracket, left
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 271 887 673 A_ Bracket, left
+      continuation:
+      min_conf: 816
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -796,6 +890,19 @@ rows:
       continuation:
       min_conf: 890
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 271 887 674A
+      description: Bracket, right
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 271 887 674A Bracket, right
+      continuation:
+      min_conf: 816
+    third:
       key:
       key_prefix:
       marker:
@@ -875,6 +982,19 @@ rows:
       text: "- 271 887 245 Roller 18 mm dia. ~ Portable seat .............. 4 271-274"
       continuation: up fo Chassis No. 493 000
       min_conf: 353
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 271 887 245
+      description: Roller 18 mm dia. -- Portable seat
+      quantity: '4'
+      applicability: up to Chassis No, 493 000
+      applicability_inline: false
+      type_and_model: 271-274
+      text: "~ 271 887 245 Roller 18 mm dia. -- Portable seat .............. 4 271-274"
+      continuation: up to Chassis No, 493 000
+      min_conf: 353
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -938,6 +1058,19 @@ rows:
       type_and_model: 271-274
       text: 5 111 881 251 Knob for focking lever ............---.2 enn 1 271-274
       continuation: 466 silver beige
+      min_conf: 352
+    third:
+      key: 5
+      key_prefix:
+      marker:
+      part_no: 111 881 251
+      description: Knob for locking lever
+      quantity: '1'
+      applicability: A466 silver beige
+      applicability_inline: false
+      type_and_model: 271-274
+      text: 5 111 881 251 Knob for locking lever ............02.ee eee 1 271-274
+      continuation: A466 silver beige
       min_conf: 352
   disagreements: []
   confidence: needs checking
@@ -1004,6 +1137,19 @@ rows:
       text: "~ 113 881 247 Refainer — Knob 111 881 251 ...............0.. 1 271-274"
       continuation:
       min_conf: 352
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 881 247
+      description: Refainer — Knob 111 881 251
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 271-274
+      text: "~_ 113 881 247 Refainer — Knob 111 881 251 .................. 1 271-274"
+      continuation:
+      min_conf: 351
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1024,7 +1170,7 @@ rows:
   marker:
   part_no: 271 887 661 A
   part_no_norm: 271887661A
-  description: Backrest Emergency seEtf
+  description: Backrest Emergency seat
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -1068,9 +1214,23 @@ rows:
       text: 6 271 887 661 A | Backrest - Emergency seat ...........ceeee cree 1 271-274
       continuation:
       min_conf: 353
+    third:
+      key: 6
+      key_prefix:
+      marker:
+      part_no: 271 887 661A
+      description: "| Backrest - Emergency seat"
+      quantity: '71'
+      applicability: 8/58 - 009 grey 58 - a0, 14
+      applicability_inline: false
+      type_and_model: 271-274
+      text: 6 271 887 661A | Backrest - Emergency seat .......... ccc ce nees 71 271-274
+      continuation: 8/58 - 009 grey 58 - a0, 14
+      min_conf: 353
   disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
+  confidence: needs checking
+  confidence_reasons:
+  - colour_date_lines
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1199,6 +1359,19 @@ rows:
       text: "- 271 887 673 Bracket, left - Emergency seat 271 887 065A ..... 1 271-274"
       continuation:
       min_conf: 354
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 271 887 673
+      description: Bracket, left - Emergency seat 271 887 065A
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 271-274
+      text: _ 271 887 673 Bracket, left - Emergency seat 271 887 065A ..... 1 271-274
+      continuation:
+      min_conf: 354
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1263,6 +1436,19 @@ rows:
       text: "- 271 887673 A | Bracket, left - Emergency seat 271 887 065B ..... 1 271-274"
       continuation:
       min_conf: 354
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 271 887673 A
+      description: "| Bracket, left - Emergency seat 271 887 065B"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 271-274
+      text: "- 271 887673 A | Bracket, left - Emergency seat 271 887 065B ..... 1 271-274"
+      continuation:
+      min_conf: 354
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1315,6 +1501,19 @@ rows:
       continuation:
       min_conf: 476
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 271 887 674
+      description: Bracket, right - Emergency seat 271 887 065A
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 271-274
+      text: "- 271 887 674 Bracket, right - Emergency seat 271 887 065A .... 1 271-274"
+      continuation:
+      min_conf: 352
+    third:
       key:
       key_prefix:
       marker:
@@ -1397,6 +1596,19 @@ rows:
       text: 7 271 887 674A | Bracket, right - Emergency seat 271 887 065B.... 1 271-274
       continuation:
       min_conf: 353
+    third:
+      key: 7
+      key_prefix:
+      marker:
+      part_no: 271 887 674A
+      description: "| Bracket, right — Emergency seat 271 887065B"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 271-274
+      text: 7 271 887 674A | Bracket, right — Emergency seat 271 887065B.... 1 271-274
+      continuation:
+      min_conf: 353
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1459,6 +1671,19 @@ rows:
       applicability_inline: false
       type_and_model: 271-274
       text: 8 271 887 675 Securing plate ........ ccc cece eee teen eet e nes 2 271-274
+      continuation:
+      min_conf: 352
+    third:
+      key: 8
+      key_prefix:
+      marker:
+      part_no: 271 887 675
+      description: Securing plate
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: 271-274
+      text: 8 271 887 675 Securing plate ........ ccc ee cece tenet e eee 2 271-274
       continuation:
       min_conf: 352
   disagreements: []
@@ -1525,6 +1750,19 @@ rows:
       text: "~ 271 887 679 Reinforcement, left... 0.0.00... cc cece e ec eee ees 1 271-274"
       continuation:
       min_conf: 353
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 271 887 679
+      description: Reinforcement, left
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 271-274
+      text: _ 271 887 679 Reinforcement, left ............ 0. ce cencecswees 1 271-274
+      continuation:
+      min_conf: 353
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1587,6 +1825,19 @@ rows:
       applicability_inline: false
       type_and_model: 271-274
       text: 9 271 887 680 Reinforcement, right .............0cceee ee eeeee 1 271-274
+      continuation:
+      min_conf: 354
+    third:
+      key: 9
+      key_prefix:
+      marker:
+      part_no: 271 887 680
+      description: Reinforcement, right
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 271-274
+      text: 9 271 887 680 Reinforcement, right ......... 0.2.00 ceee cee eeee 1 271-274
       continuation:
       min_conf: 354
   disagreements: []
@@ -1653,6 +1904,19 @@ rows:
       text: 10 N 10 242 5 Bolt, hex. head M 8X 25 DIN 933 galvanized ..... 4 271-274
       continuation:
       min_conf: 346
+    third:
+      key: 10
+      key_prefix:
+      marker:
+      part_no: N 102425
+      description: Bolt, hex. head M 8X 25 DIN 933 galvanized
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model: 271-274
+      text: 10 N 102425 Bolt, hex. head M 8X 25 DIN 933 galvanized ..... 4 271-274
+      continuation:
+      min_conf: 346
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1717,6 +1981,19 @@ rows:
       text: 11 N 122412 ; Spring washer B 8X15 DIN 137 galvanized ...... 4 271-274
       continuation:
       min_conf: 342
+    third:
+      key: 11
+      key_prefix:
+      marker:
+      part_no: N 12 241 2
+      description: Spring washer B 8X15 DIN 137 galvanized
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model: 271-274
+      text: 11 N 12 241 2 Spring washer B 8X15 DIN 137 galvanized ...... 4 271-274
+      continuation:
+      min_conf: 342
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1737,7 +2014,7 @@ rows:
   marker:
   part_no: 271 889 019
   part_no_norm: '271889019'
-  description: Streicher with cushion
+  description: Stretcher with cushion
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -1781,6 +2058,19 @@ rows:
       text: 12 271 889 019 Stretcher with cushion ................002 0025) 2 271-274
       continuation:
       min_conf: 285
+    third:
+      key: 12
+      key_prefix:
+      marker:
+      part_no: 271 889 019
+      description: Stretcher with cushion
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: 271-274
+      text: '12 271 889 019 Stretcher with cushion .............. 00002 eee: 2 271-274'
+      continuation:
+      min_conf: 286
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1843,6 +2133,19 @@ rows:
       applicability_inline: false
       type_and_model: 271-274
       text: 13 271 889 601 Roller and rubber bumpers ................... 8 271-274
+      continuation:
+      min_conf: 285
+    third:
+      key: 13
+      key_prefix:
+      marker:
+      part_no: 271 889 601
+      description: Roller and rubber bumpers
+      quantity: '8'
+      applicability:
+      applicability_inline: false
+      type_and_model: 271-274
+      text: 13 271 889 601 Roller and rubber bumpers .................-- 8 271-274
       continuation:
       min_conf: 285
   disagreements: []
@@ -1909,6 +2212,19 @@ rows:
       text: "~ 271 889607 A | Roller 50 mm dia. — Stretcher ...............0.. 8 271-274"
       continuation:
       min_conf: 295
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 271 889607 A
+      description: "| Roller 50mm dia. — Stretcher"
+      quantity: '8'
+      applicability:
+      applicability_inline: false
+      type_and_model: 271-274
+      text: "~ 271 889607 A | Roller 50mm dia. — Stretcher .................. 8 271-274"
+      continuation:
+      min_conf: 295
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1973,6 +2289,19 @@ rows:
       text: 14 271 889 625 Handle with rubber cover for stretcher .......... 8 271-274
       continuation:
       min_conf: 285
+    third:
+      key: 14
+      key_prefix:
+      marker:
+      part_no: 271 889 625
+      description: Handle with rubber cover for stretcher
+      quantity: '8'
+      applicability:
+      applicability_inline: false
+      type_and_model: 271-274
+      text: 14 271 889 625 Handle with rubber cover for stretcher .......... 8 271-274
+      continuation:
+      min_conf: 286
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2035,6 +2364,19 @@ rows:
       applicability_inline: false
       type_and_model: 271-274
       text: 15 271 889 805B | Locking lever, left - Stretcher ................. 1 271-274
+      continuation:
+      min_conf: 285
+    third:
+      key: 15
+      key_prefix:
+      marker:
+      part_no: 271 889805 B
+      description: "| Locking lever, left - Stretcher"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 271-274
+      text: 15 271 889805 B | Locking lever, left - Stretcher ................. 1 271-274
       continuation:
       min_conf: 285
   disagreements: []
@@ -2101,6 +2443,19 @@ rows:
       text: "- 271 889812B | Locking lever, right — Stretcher .............--. 1 271-274"
       continuation:
       min_conf: 295
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 271 889 812B
+      description: "| Locking lever, right — Stretcher"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 271-274
+      text: "- 271 889 812B | Locking lever, right — Stretcher ................ 1 271-274"
+      continuation:
+      min_conf: 295
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2160,6 +2515,26 @@ rows:
         Example:
         ,
       min_conf: 953
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 1122 20
+      description: rock grey -73,80,81 1 length
+      quantity:
+      applicability: |-
+        The part number has been changed for lengths introduced from 4st August 1966 as well
+        Example:
+      applicability_inline: false
+      type_and_model: |-
+        ;
+        ,
+      text: 3/61. 7/64 1122 20 rock grey -73,80,81 1 length
+      continuation: |-
+        The part number has been changed for lengths introduced from 4st August 1966 as well as for those
+        Example: ;
+        ,
+      min_conf: 967
   disagreements:
   - part_no
   confidence: needs checking
@@ -2228,6 +2603,26 @@ rows:
         3/53 - 7/58 H 108 10 beige -76,77 ...c.ccccceceeecceeveveeeeeeeseeuaes 1 length
         6/51 ~ 2/55 H11016 brown-beige ...... 0. cece eet e cere seer eee eeeeeee 1 length :
       min_conf: 964
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 000 178 981
+      description: polecat~70 1 length
+      quantity: '1'
+      applicability: |-
+        Head lining
+        3/53 - 7/58 H 108 10 beige - 76, 77 tea ee ee ee cas eewceseesesststessuesene
+      applicability_inline: false
+      type_and_model: |-
+        |
+        )
+      text: eés- TTE 000 178 981 polecat~70 1 length |
+      continuation: |-
+        )
+        Head lining
+        3/53 - 7/58 H 108 10 beige - 76, 77 tea ee ee ee cas eewceseesesststessuesene 1 length
+      min_conf: 964
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -2250,7 +2645,7 @@ rows:
   marker:
   part_no: 8158 3161 H
   part_no_norm: 81583161H
-  description: 12410 light grey -
+  description: 12410 light grey
   quantity:
   - '1'
   - '1'
@@ -2308,6 +2703,26 @@ rows:
       text: "“B/58 - 3/61 H 12310 light beige - 76 2... ccc cece eect ee ee eee nee e eee eees 1 fength"
       continuation: 8/58 - 3/61 H 124 10 light grey -77 20... cee cece eee ne teers en eens 1 length
       min_conf: 371
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 1122 20
+      description: rock grey -73,80,81 1 length
+      quantity:
+      applicability: |-
+        The part number has been changed for lengths introduced from 4st August 1966 as well
+        Example:
+      applicability_inline: false
+      type_and_model: |-
+        ;
+        ,
+      text: 3/61. 7/64 1122 20 rock grey -73,80,81 1 length
+      continuation: |-
+        The part number has been changed for lengths introduced from 4st August 1966 as well as for those
+        Example: ;
+        ,
+      min_conf: 967
   disagreements:
   - part_no
   - quantity
@@ -2336,7 +2751,7 @@ rows:
   marker:
   part_no: 125 10
   part_no_norm: '12510'
-  description: ic@ blue wa)
+  description: ic@ blue
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -2368,12 +2783,28 @@ rows:
       text: al61 = 7/64 H 125 10 ic@ blue wa) 2... ee eee eee eee eee ee eee ee enee 1 length
       continuation:
       min_conf: 375
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 125 10
+      description: ic@ bluG~
+      quantity:
+      - '1'
+      - '1'
+      applicability: 4/61 - 7/64 -H126 10 Silver beige = 75,00 1.1... esc cence ee eeaenevcneaaas
+      applicability_inline: false
+      type_and_model: a
+      text: A[61 ~ 7/84 H 125 10 ic@ bluG~ 81... eee cece pee ee eee eeneneeee 1 length a
+      continuation: 4/61 - 7/64 -H126 10 Silver beige = 75,00 1.1... esc cence ee eeaenevcneaaas 1 length
+      min_conf: 375
   disagreements:
   - part_no
   confidence: needs checking
   confidence_reasons:
   - only_tesseract
   - bad_shape
+  - colour_date_lines
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2482,6 +2913,21 @@ rows:
       continuation: 3/50 - 2/55 K11013 beige 1 length
       min_conf: 276
     tesseract:
+    third:
+      key: 50
+      key_prefix:
+      marker:
+      part_no: 107 13
+      description: "| black"
+      quantity:
+      - '1'
+      - '1'
+      applicability: 3/50 - 2/55 K 110 13 sy =) (| -
+      applicability_inline: false
+      type_and_model:
+      text: 50 - 7/58 K 107 13 | black .............. Lecce cece tena vennennes 1 length
+      continuation: 3/50 - 2/55 K 110 13 sy =) (| - 1 length
+      min_conf: 267
   disagreements:
   - part_no
   confidence: needs checking
@@ -2506,7 +2952,7 @@ rows:
   marker:
   part_no: 3155  758 K 146
   part_no_norm: 3155758K146
-  description: 13 light brown -
+  description: 13 light brown
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -2550,12 +2996,33 @@ rows:
       text: ass — 7/58 K 146 13 light brown -76 20... ccc ce eect tere cece eee eens 1 length
       continuation:
       min_conf: 275
+    third:
+      key: 55
+      key_prefix:
+      marker:
+      part_no: 146 13
+      description: light brown =76 2.2
+      quantity:
+      - '1'
+      - '1'
+      - '1'
+      applicability: |-
+        3/55 ~ 7/58 K 147 13 SOft GreeN 77 26. ec ce eee eee e eens
+        3/55 - 7/58 K 148 13 light green «77 ...cccccecescececeeececeeeeseses
+      applicability_inline: false
+      type_and_model:
+      text: 55 - 7/58 K 146 13 light brown =76 2.2... ccc cece ee ee eee ence ens 1 length
+      continuation: |-
+        3/55 ~ 7/58 K 147 13 SOft GreeN 77 26. ec ce eee eee e eens 1 length
+        3/55 - 7/58 K 148 13 light green «77 ...cccccecescececeeececeeeeseses 1 length
+      min_conf: 276
   disagreements:
   - part_no
   confidence: needs checking
   confidence_reasons:
   - part_no_differs
   - bad_shape
+  - colour_date_lines
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2573,7 +3040,7 @@ rows:
   marker:
   part_no: 3155 7158 K
   part_no_norm: 31557158K
-  description: 147 13 soft green -
+  description: 147 13 soft green
   quantity: '1'
   applicability: 3/55 - 7/58 K 148 13 light green ~77 0... ccc cece ccc een
   applicability_inline: false
@@ -2645,7 +3112,7 @@ rows:
   marker:
   part_no: 3155  758 K 148
   part_no_norm: 3155758K148
-  description: 13 light green -
+  description: 13 light green
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -2700,7 +3167,7 @@ rows:
   marker:
   part_no: 3155  758 K 149
   part_no_norm: 3155758K149
-  description: 13 light beige -
+  description: 13 light beige
   quantity:
   - '1'
   - '1'
@@ -2762,6 +3229,21 @@ rows:
         8/58 ~ 2/61 K 208 13 caramel-brown ~ 76 6.00.6... cece eee eee ees 1 length
         8/58 - 2/61 K 303 13 blue-grey =77 0.0... cc cece ee eee e ee eee ne 1 length
       min_conf: 275
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '14913'
+      description: light beige =76
+      quantity:
+      - '1'
+      - '1'
+      applicability: 8/58 ~ 2/61 K 206 13 dark grey -77 2... cece cee eee cee eee nes
+      applicability_inline: false
+      type_and_model:
+      text: vss- se = KK 14913 light beige =76 ....-.ccceececececceceeeeesseeseee 1 length
+      continuation: 8/58 ~ 2/61 K 206 13 dark grey -77 2... cece cee eee cee eee nes 1 length
+      min_conf: 324
   disagreements:
   - part_no
   - applicability
@@ -2788,7 +3270,7 @@ rows:
   marker:
   part_no: 8158 261 K 20813
   part_no_norm: 8158261K20813
-  description: ca,ramel-brown -
+  description: ca,ramel-brown
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -2820,12 +3302,28 @@ rows:
       continuation:
       min_conf: 275
     tesseract:
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 208 13
+      description: caramel-brown - 7s cece e canteen erence eee e anes
+      quantity:
+      - '1'
+      - '1'
+      applicability: 8/58 ~ 2/61 K 303 13 blue-grey =77 0... ccc cece ttt eee tenn eet eene
+      applicability_inline: false
+      type_and_model:
+      text: a/5B ~ 2/6) K 208 13 caramel-brown - 7s cece e canteen erence eee e anes 1 length
+      continuation: 8/58 ~ 2/61 K 303 13 blue-grey =77 0... ccc cece ttt eee tenn eet eene 1 length
+      min_conf: 274
   disagreements:
   - part_no
   confidence: needs checking
   confidence_reasons:
   - only_text_layer
   - bad_shape
+  - colour_date_lines
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2843,7 +3341,7 @@ rows:
   marker:
   part_no: 8158  261 K 303
   part_no_norm: 8158261K303
-  description: 13 blue-grey -
+  description: 13 blue-grey
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -2898,7 +3396,7 @@ rows:
   marker:
   part_no: 3161  7163 K
   part_no_norm: 31617163K
-  description: 357 13 silver beige -
+  description: 357 13 silver beige
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -2946,6 +3444,19 @@ rows:
       text: 61 ~ 7/63 K 357 13 silver beige -75 ..... . See e eee eee eee e ene es 1 length
       continuation: _
       min_conf: 273
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 357 13
+      description: ". Silver beige ="
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: "—_"
+      text: Wel ~ 7/63 K 357 13 . Silver beige = 75 6... kee eee eee ee eee ee eee ence 1 length
+      continuation: "—_"
+      min_conf: 274
   disagreements:
   - part_no
   confidence: needs checking
@@ -2969,7 +3480,7 @@ rows:
   marker:
   part_no: 8158 261 K 35813
   part_no_norm: 8158261K35813
-  description: soft beige -
+  description: soft beige
   quantity:
   - '1'
   - '1'
@@ -3017,6 +3528,19 @@ rows:
       text: a/58 - 2/61 K 358 13 soft beige -~76 20... eee cee eee eee eee e eee 1 length
       continuation:
       min_conf: 276
+    third:
+      key: 58
+      key_prefix:
+      marker:
+      part_no: 358 13
+      description: soft beige =
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 58 - 2/61 K 358 13 soft beige = 76 2... cece cee eee eee ete eens 1 length
+      continuation:
+      min_conf: 276
   disagreements:
   - part_no
   confidence: needs checking
@@ -3041,7 +3565,7 @@ rows:
   marker:
   part_no: 495 13 AMAZON
   part_no_norm: 49513AMAZON
-  description: "~B1 oe cece ence eee eee"
+  description: "~B1 oe cece ence"
   quantity:
   applicability:
   applicability_inline: false
@@ -3071,6 +3595,19 @@ rows:
       applicability_inline: false
       type_and_model: 1 length
       text: a/ét ~ 7/64 K 495 13 AMAZON ~B1 oe cece ence eee eee ene ee en eeeee 1 length
+      continuation:
+      min_conf: 274
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 495 13 AMAZON
+      description: "~B1 oo cece eee eee eee e nee ee eenes"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 9/61 = 7/64 K 495 13 AMAZON ~B1 oo cece eee eee eee e nee ee eenes 1 length
       continuation:
       min_conf: 274
   disagreements:
@@ -3140,11 +3677,23 @@ rows:
       text: "¥61 ~ 7/64 K 378 13 basalt grey = 80 0... cece cece tere eee eee ae 1 length"
       continuation:
       min_conf: 273
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 378 13
+      description: ". basalt grey ="
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: V1 - 7/64 K 378 13 . basalt grey = 00 ...........ccseeseeeeeeeevenee sees 1 length
+      continuation:
+      min_conf: 273
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3162,7 +3711,7 @@ rows:
   marker:
   part_no: 3161  763 K 390
   part_no_norm: 3161763K390
-  description: 13 silver beige 62 -
+  description: 13 silver beige 62
   quantity: '1'
   applicability: |-
     8/58 — BPB 000 130 009 grey 58 ~ 80,94... ee ee eee
@@ -3218,6 +3767,19 @@ rows:
         8/58 — BPB 000 130 009 grey 58 ~ 80,94... ee ee eee etree 1 length
         8/64 ~ BPL 000 130 528 QIEY = BF ee ee eee ee ete eters 1 length
       min_conf: 273
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 390 13
+      description: ". silver beige 62-75"
+      quantity: '1'
+      applicability: 8/58 - BPB 000 130009 grey 58-8094 cece cece cents eceucereveteseeeses
+      applicability_inline: false
+      type_and_model:
+      text: 3/6) ~ 7/63 K 390 13 . silver beige 62-75 2... ccc cece eee ce eee eee eeeees 1 bength
+      continuation: 8/58 - BPB 000 130009 grey 58-8094 cece cece cents eceucereveteseeeses dT length
+      min_conf: 272
   disagreements:
   - part_no
   confidence: needs checking
@@ -3274,6 +3836,19 @@ rows:
       continuation:
       min_conf: 274
     tesseract:
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 000 130528
+      description: grey~93
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: W164 - BPL 000 130528 grey~93 ....... See eee ee ee eee ee eee eens 1 length
+      continuation:
+      min_conf: 269
   disagreements:
   - part_no
   confidence: needs checking
@@ -3295,8 +3870,8 @@ rows:
   key:
   key_prefix:
   marker:
-  part_no: 000 130 528
-  part_no_norm: '000130528'
+  part_no: 000 142 379
+  part_no_norm: '000142379'
   description: grey - BJ
   quantity:
   - '1'
@@ -3345,11 +3920,23 @@ rows:
       text: B64 - BPF 000 142 379 mesh grey (air-permeable) ~63 ........2..0. 00000 1 length
       continuation:
       min_conf: 275
-  disagreements:
-  - part_no
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 000 142 379
+      description: mesh grey (air-permeable) -
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: B64 - BPF 000 142 379 mesh grey (air-permeable) - 63 ........-0. 0.0.00 ee 1 length
+      continuation:
+      min_conf: 275
+  disagreements: []
   confidence: needs checking
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   - colour_date_lines
   status: unverified
   reviewed_by:
@@ -3368,7 +3955,7 @@ rows:
   marker:
   part_no: 000 130 691
   part_no_norm: '000130691'
-  description: platinum silver=70 2.2
+  description: 130 691 platinum silver
   quantity: '1'
   applicability: 8/65 ~ BBX 000 130 642 Stee] 72 ce eee eee
   applicability_inline: false
@@ -3416,12 +4003,23 @@ rows:
       text: B65 ~ BBX 000 130 691 platinum silver=70 2.2... cece cee ee cee eee teens 1 length
       continuation: 8/65 ~ BBX 000 130 642 Stee] 72 ce eee eee nen eee anes 1 length
       min_conf: 275
-  disagreements:
-  - part_no
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 000 130 691
+      description: platinum silver=70
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: a/65 - BBX 000 130 691 platinum silver=70 ...... ec cece eee eee eee ees 1 length
+      continuation:
+      min_conf: 272
+  disagreements: []
   confidence: needs checking
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   - colour_date_lines
   status: unverified
   reviewed_by:
@@ -3440,7 +4038,7 @@ rows:
   marker:
   part_no: 8165  BBX 000
   part_no_norm: 8165BBX000
-  description: 130 642 steel -
+  description: 130 642 steel
   quantity:
   - '1'
   - '1'
@@ -3476,6 +4074,19 @@ rows:
       continuation: 8/65 - BPS 000 163 988 aeropapyrus white (air-permeable) - 72 ••••••••••••• 1 length
       min_conf: 274
     tesseract:
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '000130642'
+      description: "— steel=72."
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: a/65 - BBX 000130642 — steel=72. 0... e eee eeeeeeeceeeeeeseeseeeees — tlength
+      continuation:
+      min_conf: 274
   disagreements:
   - part_no
   confidence: needs checking
@@ -3536,10 +4147,23 @@ rows:
       text: B65 ~ BPS 000 163 988 aeropapyrus white (air-permeable) -72 ............. 1 fength
       continuation: "."
       min_conf: 274
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 000 163 988
+      description: aeropapyrus white (air-permeable) -72
+      quantity: '1'
+      applicability: "|"
+      applicability_inline: false
+      type_and_model:
+      text: B/65 ~ BPS 000 163 988 aeropapyrus white (air-permeable) -72 ............-. 1 tength
+      continuation: "|"
+      min_conf: 273
   disagreements: []
-  confidence: needs checking
+  confidence: readings agree
   confidence_reasons:
-  - only_tesseract
+  - two_of_three_readings
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3557,7 +4181,7 @@ rows:
   marker:
   part_no: 8165 BPS 000
   part_no_norm: 8165BPS000
-  description: 163 989 aerobalearic (air-permeable) -
+  description: 163 989 aerobalearic (air-permeable)
   quantity:
   - '1'
   - '1'
@@ -3605,6 +4229,19 @@ rows:
       text: 8/65 BPS 000 1463 989 aerobalearic (air-permeable)-7 ..............2045 1 length
       continuation:
       min_conf: 274
+    third:
+      key: 65
+      key_prefix:
+      marker:
+      part_no: 000 163 989
+      description: aerobalearic (air-permeable)-7
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: '65 BPS 000 163 989 aerobalearic (air-permeable)-7 ................4: 1 length'
+      continuation:
+      min_conf: 274
   disagreements:
   - part_no
   confidence: needs checking
@@ -3627,9 +4264,9 @@ rows:
   key:
   key_prefix:
   marker:
-  part_no: 000 130 661
-  part_no_norm: '000130661'
-  description: sienna beige -
+  part_no: 000 163 990
+  part_no_norm: '000163990'
+  description: sienna beige
   quantity:
   - '1'
   - '1'
@@ -3716,13 +4353,25 @@ rows:
         3/50 - 2/55 K11013B beige ..... cc sere eee stk e eee e eee eee eeseeaes 1 length
         3/55 - 7/58 K 146 13 B light brown -76 0.0... ee ccc cer eee ee nett en ees 1 length
       min_conf: 274
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 000 163 990
+      description: mesh platinum (air-permeable) ~
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: B/é5 - BPF 000 163 990 mesh platinum (air-permeable) ~ 70 .......6. 0.0 e eee 1 length
+      continuation:
+      min_conf: 273
   disagreements:
-  - part_no
   - applicability
   confidence: needs checking
   confidence_reasons:
-  - part_no_differs
   - applicability_differs
+  - third_reading_decided
   - colour_date_lines
   status: unverified
   reviewed_by:
@@ -3741,7 +4390,7 @@ rows:
   marker:
   part_no: 3155  758 K 147
   part_no_norm: 3155758K147
-  description: 13 B soft green -
+  description: 13 B soft green
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -3808,7 +4457,7 @@ rows:
   marker:
   part_no: 8158  261 K 325
   part_no_norm: 8158261K325
-  description: 02 B caramel-brown -
+  description: 02 B caramel-brown
   quantity:
   - '1'
   - '1'
@@ -3854,6 +4503,19 @@ rows:
       applicability_inline: false
       type_and_model: 1 length
       text: a/58 - 261° K 325 02B caramel-brown~-76 ..... eee ene e eee eee eee 1 length
+      continuation:
+      min_conf: 274
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 32502B
+      description: caramel-brown =-76 2.0
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: a/58 - 2/61- K 32502B caramel-brown =-76 2.0... cece cee eee tenes 1 length
       continuation:
       min_conf: 274
   disagreements:
@@ -3912,6 +4574,19 @@ rows:
       text: B58 - 2/61 K 326 13B soft beige 76 2... cece ccc cece cence een enes 1 length
       continuation:
       min_conf: 274
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 261 K 326 13B
+      description: "- soft beige ~ 7 bec cccuveeuees cece cnet teen cence"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: B/5B - 261 K 326 13B - soft beige ~ 7 bec cccuveeuees cece cnet teen cence 1 length
+      continuation:
+      min_conf: 288
   disagreements:
   - part_no
   confidence: needs checking
@@ -3935,7 +4610,7 @@ rows:
   marker:
   part_no: 8158  261 K 32713
   part_no_norm: 8158261K32713
-  description: B caramel-brown -
+  description: B caramel-brown
   quantity: '1'
   applicability: 8/58 ~ 2/61 K 328028 _ dark grey 77 10... cece cece neces eee
   applicability_inline: false
@@ -3983,6 +4658,21 @@ rows:
       text: ase 261 K 327 13B caramel-brown =76 .....2-202002 cae ee eee e ee ene 1 length
       continuation: 8/58 ~ 2/61 K 328028 _ dark grey 77 10... cece cece neces eee renee eeens 1 length
       min_conf: 287
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 261 K32713B
+      description: caramel-brown =
+      quantity:
+      - '1'
+      - '1'
+      applicability: 8/58 - 2/61 K 328028 © dark grey 77 6... cece cece nee n eee eneneees
+      applicability_inline: false
+      type_and_model:
+      text: 'wse- 261 K32713B caramel-brown = 76 0... ence cee eee e nent cere: 1 length'
+      continuation: 8/58 - 2/61 K 328028 © dark grey 77 6... cece cece nee n eee eneneees 1 length
+      min_conf: 287
   disagreements:
   - part_no
   confidence: needs checking
@@ -4007,7 +4697,7 @@ rows:
   marker:
   part_no: 8158  261 K 328
   part_no_norm: 8158261K328
-  description: 02 B dark grey -
+  description: 02 B dark grey
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -4062,7 +4752,7 @@ rows:
   marker:
   part_no: 8158  261 K 329
   part_no_norm: 8158261K329
-  description: 13 B blue-grey -
+  description: 13 B blue-grey
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -4106,6 +4796,19 @@ rows:
       text: ase - 261 K 329 13 B blue-grey = 77 0... ccc cee cece tree eee teense eee _° length
       continuation:
       min_conf: 274
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 329 13B
+      description: blue-grey -77
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ase - 2/61 K 329 13B blue-grey -77 ....cccccceuceceveeuevenceeeneeeeee. ~ 1 length
+      continuation:
+      min_conf: 274
   disagreements:
   - part_no
   confidence: needs checking
@@ -4129,7 +4832,7 @@ rows:
   marker:
   part_no: 35710 B
   part_no_norm: 35710B
-  description: silver beige -
+  description: silver beige
   quantity:
   - '1'
   - '1'
@@ -4230,6 +4933,19 @@ rows:
       text: ye - 7163 K 357 108 silver beige ~75 2.0.66. cece eee eee eet e eens 1 length.
       continuation: 8/63 ~ 7/64 K 371158 ’ ice blue, imitation punching -o1 Lececeeeeeeeeennees 1 Tength
       min_conf: 388
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 7168 K 357 10B
+      description: Silver beige -75 «0
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: eeeeeeee © length
+      text: el - 7168 K 357 10B Silver beige -75 «0... 6. cee eee cece eect ee eeeeeeee © length
+      continuation:
+      min_conf: 394
   disagreements:
   - part_no
   - applicability
@@ -4288,6 +5004,28 @@ rows:
       text: 8/63 = 7/64 K 37415B silver beige, punched ~ 75,80 «1... .. 0 sec e eee eee eeee 1 length
       continuation: 8/63 ~ 7/bA K 375 15B ice blue, punched - a Levee eseeeeeeeeeetnneeees 1 langth
       min_conf: 408
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '371158'
+      description: "* ice blue, imitation punching -01"
+      quantity:
+      applicability: |-
+        | 8/63 ~ 7/64 K 37415B | silver beige, punched = 75,80 2.2.0...
+        8/63 ~ 7/84 K 375 15B ice blue, punched - a1
+      applicability_inline: false
+      type_and_model: |-
+        1 length
+        eee eens 1 length | |
+        | { length
+        ©
+      text: B63 - 7/64 K 371158 * ice blue, imitation punching -01 ........eceseeeeees 1 length
+      continuation: |-
+        | 8/63 ~ 7/64 K 37415B | silver beige, punched = 75,80 2.2.0... sete eee eens 1 length | |
+        8/63 ~ 7/84 K 375 15B ice blue, punched - a1 Lccaavceeeseeueneuceereeeas | { length
+        ©
+      min_conf: 409
   disagreements:
   - part_no
   confidence: needs checking
@@ -4344,6 +5082,21 @@ rows:
       text: a/69 » 7/64 K 376158 silver beige, imitation punching - 75,60 ............. 1 length
       continuation:
       min_conf: 407
+    third:
+      key: 63
+      key_prefix:
+      marker:
+      part_no: 376 15B
+      description: silver beige, imitation punching -
+      quantity:
+      - '75'
+      - '80'
+      applicability:
+      applicability_inline: false
+      type_and_model: eceeeeeeeees © dlength
+      text: 63 - 7/64 K 376 15B silver beige, imitation punching - 75, 80 eceeeeeeeees © dlength
+      continuation:
+      min_conf: 408
   disagreements:
   - part_no
   confidence: needs checking
@@ -4367,7 +5120,7 @@ rows:
   marker:
   part_no: 377 13 B COMO
   part_no_norm: 37713BCOMO
-  description: GrOOM~ 81 cece cece eee cece c esate wees
+  description: GHECN =~ 81 oe cece wee e
   quantity:
   applicability: 3/61 ~ 7/64 K37813B basalt grey =60 ©... cece ccc ee eee tee ene ees 1
   applicability_inline: false
@@ -4399,6 +5152,19 @@ rows:
       text: "; | ; a6] - 7/64 K 377 13 B COMO GrOOM~ 81 cece cece eee cece c esate wees 1 length"
       continuation: 3/61 ~ 7/64 K37813B basalt grey =60 ©... cece ccc ee eee tee ene ees 1 length
       min_conf: 6
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 37713 B COMO
+      description: GHECN =~ 81 oe cece wee e
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: enon ene | 1 length -
+      text: n “ael — 7/64 K 37713 B COMO GHECN =~ 81 oe cece wee e cee eee eee enon ene | 1 length -
+      continuation:
+      min_conf: 27
   disagreements:
   - part_no
   confidence: needs checking
@@ -4423,7 +5189,7 @@ rows:
   marker:
   part_no: 000 130 567
   part_no_norm: '000130567'
-  description: "- IVOLY oer eee terete nee eee e een eteees"
+  description: IVOLY occ ccc cece
   quantity:
   applicability:
   applicability_inline: false
@@ -4455,10 +5221,23 @@ rows:
       text: st BBM 000 130567 - IVOLY oer eee terete nee eee e een eteees 1 fength
       continuation:
       min_conf: 400
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 000 130567
+      description: "- IVOLY occ ccc cece cc"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: "{length"
+      text: i . 1wsi- Ss BBM 000 130.567 - IVOLY occ ccc cece cc eceueeeseveeeeteneetecennes {length
+      continuation:
+      min_conf: 34
   disagreements: []
-  confidence: needs checking
+  confidence: readings agree
   confidence_reasons:
-  - only_tesseract
+  - two_of_three_readings
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4476,7 +5255,7 @@ rows:
   marker:
   part_no: 000 130 528
   part_no_norm: '000130528'
-  description: grey - a3 Lc ccceceveeeueteeecetecettnteseeerenen -
+  description: grey - 83 Loc vuuceveuaeetuuceeeueeetvneeeeenenes
   quantity:
   applicability: 8/64 ~ BBF 000 042 379 mesh grey = 63 cece ccc cee sees cece et eneeerncenns “1
   applicability_inline: false
@@ -4508,6 +5287,27 @@ rows:
       text: a/éd ~ BBL 000 130528 grey - a3 Lc ccceceveeeueteeecetecettnteseeerenen - 1 length
       continuation: 8/64 ~ BBF 000 042 379 mesh grey = 63 cece ccc cee sees cece et eneeerncenns “1 length
       min_conf: 392
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '000130528'
+      description: grey - 83 Loc vuuceveuaeetuuceeeueeetvneeeeenenes
+      quantity:
+      applicability: |-
+        |
+        :
+        8/64 ~ BBF 000 042 379 mesh grey - 83 Lecce
+      applicability_inline: false
+      type_and_model: |-
+        © 1 length -
+        “1 length ©
+      text: B64 BBL 000130528 grey - 83 Loc vuuceveuaeetuuceeeueeetvneeeeenenes © 1 length -
+      continuation: |-
+        |
+        :
+        8/64 ~ BBF 000 042 379 mesh grey - 83 Lecce ceusveneneeceucesuuevureennns “1 length ©
+      min_conf: 394
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -4562,10 +5362,23 @@ rows:
       text: Nae oo BCB 000 155 581 cloud white, punched = 70, 71,83... ..2.0.+eeeeeeeee. PT length
       continuation:
       min_conf: 117
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 000 155 581
+      description: cloud white, punched = 70, 71,83
+      quantity: '20'
+      applicability:
+      applicability_inline: false
+      type_and_model: eee eee “1length |
+      text: QO CT BCB 000 155 581 cloud white, punched = 70, 71,83 2.0... cece eee eee “1length |
+      continuation:
+      min_conf: 116
   disagreements: []
-  confidence: needs checking
+  confidence: readings agree
   confidence_reasons:
-  - only_tesseract
+  - two_of_three_readings
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4615,10 +5428,26 @@ rows:
       text: abd - BAB 000 150 581 cloud white, imitation punching ~ 70, 71,83 ........... 1 length
       continuation:
       min_conf: 394
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 000 150 581
+      description: cloud white, imitation punching -
+      quantity:
+      - '70'
+      - '71'
+      - '83'
+      applicability:
+      applicability_inline: false
+      type_and_model: ee eee 1tlength - rs
+      text: a/64 - BAB 000 150 581 cloud white, imitation punching - 70, 71, 83 bere ee eee 1tlength - rs
+      continuation:
+      min_conf: 394
   disagreements: []
-  confidence: needs checking
+  confidence: readings agree
   confidence_reasons:
-  - only_tesseract
+  - two_of_three_readings
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4636,7 +5465,7 @@ rows:
   marker:
   part_no: 000 130 691
   part_no_norm: '000130691'
-  description: platinum silver -
+  description: platinum silver
   quantity:
   - '1'
   - '1'
@@ -4692,6 +5521,19 @@ rows:
       text: ". a/65 - BBX 000 130691 platinum silver-70 ......0e.ceseeeeeeeeeeeeeeeee — Tlength"
       continuation: "."
       min_conf: 8
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '000130691'
+      description: platinum silver-70
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: flength
+      text: ws - BBX 000130691 platinum silver-70 .......e..ceeeeeeeeeeeeeeeevee flength
+      continuation:
+      min_conf: 393
   disagreements:
   - applicability
   confidence: needs checking
@@ -4747,10 +5589,23 @@ rows:
       text: ess- . . BBX 000130642 steel -72 20... cece cece eee eeeeecceussseseveseesee dlength
       continuation:
       min_conf: 407
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '000130642'
+      description: staeh-72. o.oo. cee
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: "— Plength |"
+      text: uss BBX 000130642 staeh-72. o.oo. cee eeccceeeeceseeeeseecesseeeeses — Plength |
+      continuation:
+      min_conf: 407
   disagreements: []
-  confidence: needs checking
+  confidence: readings agree
   confidence_reasons:
-  - only_tesseract
+  - two_of_three_readings
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4766,9 +5621,9 @@ rows:
   key:
   key_prefix:
   marker:
-  part_no: 000 042 989
-  part_no_norm: '000042989'
-  description: aerobalearic -
+  part_no: 000 042 988
+  part_no_norm: '000042988'
+  description: aeropapyrus White =72
   quantity:
   - '1'
   - '1'
@@ -4829,13 +5684,25 @@ rows:
       text: B/65 - BBS 000042988 aeropapyrus White =72 26... cece ee eee e ee eee 1 length’
       continuation: 8/65 - BBS 000 042 989 aerobalearic=71 2.0... . eect eee rene tte te eee 1 length
       min_conf: 393
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '000042988'
+      description: "~~ aeropapyrus White~72"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: e eee e eee | 1 length
+      text: "; | 8/65 - BBS 000042988 ~~ aeropapyrus White~72 06... cece eee eee e eee e eee | 1 length"
+      continuation:
+      min_conf: 47
   disagreements:
-  - part_no
   - applicability
   confidence: needs checking
   confidence_reasons:
-  - part_no_differs
   - applicability_differs
+  - third_reading_decided
   - colour_date_lines
   status: unverified
   reviewed_by:
@@ -4854,7 +5721,7 @@ rows:
   marker:
   part_no: 000 042 990
   part_no_norm: '000042990'
-  description: mesh _ platinum - 70 bec ccuceceucuveeeuteveeceteuss
+  description: mesh platinum
   quantity:
   applicability:
   applicability_inline: false
@@ -4886,10 +5753,23 @@ rows:
       text: BBF 000 042 990 mesh _ platinum - 70 bec ccuceceucuveeeuteveeceteuss 1 length
       continuation:
       min_conf: 639
+    third:
+      key: 65
+      key_prefix:
+      marker:
+      part_no: 000 042 990
+      description: mesh platinum -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 1 length
+      text: 65 ~ BBF 000 042 990 mesh platinum - 70 Locecueeveucaveeeneeeaeeeeeea, 1 length
+      continuation:
+      min_conf: 406
   disagreements: []
-  confidence: needs checking
+  confidence: readings agree
   confidence_reasons:
-  - only_tesseract
+  - two_of_three_readings
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4939,10 +5819,23 @@ rows:
       text: B65 ~ BCB 000 155 680 cumulus white, punched -72 .........--..0.--c0005 1 length
       continuation:
       min_conf: 392
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '000155680'
+      description: "— cumulus white, punched -72"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 1 length
+      text: "| mS | B/65 ~ BCB 000155680 — cumulus white, punched -72 .........--0.0.-0.000: 1 length"
+      continuation:
+      min_conf: 43
   disagreements: []
-  confidence: needs checking
+  confidence: readings agree
   confidence_reasons:
-  - only_tesseract
+  - two_of_three_readings
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4992,10 +5885,25 @@ rows:
       text: 65 - BAB 000 150 680 cumulus white, imitation punching =-72 ...........45 1 length
       continuation:
       min_conf: 390
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '000150680'
+      description: "~~ cumulus white, imitation punching"
+      quantity: '72'
+      applicability:
+      applicability_inline: false
+      type_and_model: |-
+        ........-000- 1length ~
+        |
+      text: a | B65 - BAB 000150680 ~~ cumulus white, imitation punching = 72 ........-000- 1length ~
+      continuation: "|"
+      min_conf: 26
   disagreements: []
-  confidence: needs checking
+  confidence: readings agree
   confidence_reasons:
-  - only_tesseract
+  - two_of_three_readings
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5013,7 +5921,7 @@ rows:
   marker:
   part_no: 8165  BBX 000
   part_no_norm: 8165BBX000
-  description: 130 661 sienna beige - n
+  description: 130661 sienna beige ~-71 2.2
   quantity:
   - '1'
   - '1'
@@ -5078,6 +5986,19 @@ rows:
       continuation: |-
         Carpet material
         10/50 - 7/58 T 106 20 grey beige 2.1... cece cee meee ete ee eens 1 length |
+      min_conf: 391
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 845   BBX 000
+      description: 130661 sienna beige ~-71 2.2
+      quantity:
+      applicability: Carpet material
+      applicability_inline: false
+      type_and_model: teens 1 length
+      text: 845 - _ BBX 000 130661 sienna beige ~-71 2.2... ccc cece ee eee teens 1 length
+      continuation: Carpet material
       min_conf: 391
   disagreements:
   - part_no
@@ -5153,6 +6074,19 @@ rows:
       text: i. ’ 8/58 - 7/65 'T 122 20 TOCK Grey ~ 75, 77, 80,81 6s sees eee e ence eee e cece eens ‘Tlength —
       continuation: ". 8/65 ~ 7/66 T 348 09 polacat=70 .... cece cece ee eee nee e eee eeneenee 1 length"
       min_conf: 113
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 122 20
+      description: _ rock GYOY = 75,77, 80,83 ve
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 1 length
+      text: A a a/SB ~ 7/65 'T 122 20 _ rock GYOY = 75,77, 80,83 ve ceceececcccucenscueeeeees 1 length
+      continuation:
+      min_conf: 74
   disagreements:
   - part_no
   - applicability
@@ -5179,7 +6113,7 @@ rows:
   marker:
   part_no: 8165  766 T 349
   part_no_norm: 8165766T349
-  description: '09 dark brown -'
+  description: '09 dark brown'
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -5223,6 +6157,19 @@ rows:
       text: i B65 - 7/66 T 349 09 dark brown =71 00... . cece eceee cree eee eeeeeeeeee 1 length
       continuation:
       min_conf: 11
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 349 09
+      description: "| dark brown =71"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 1length |
+      text: B85 ~ 7/66 T 349 09 | dark brown =71 .......cceccceccecccccceucecseuna 1length |
+      continuation:
+      min_conf: 391
   disagreements:
   - part_no
   confidence: needs checking
@@ -5246,7 +6193,7 @@ rows:
   marker:
   part_no: 8165  766 T 350
   part_no_norm: 8165766T350
-  description: '09 strata -'
+  description: '09 strato'
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -5290,6 +6237,19 @@ rows:
       text: "- B65 - 7/66 735009 strato - 72 cence cere ene n nent e ene aneneeeneees 1 length"
       continuation:
       min_conf: 10
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: B65  766 T35009
+      description: 7 strato = 72 weet eee ek eee
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: e een eaee 1 length .
+      text: B65 - 7/66 T35009 7 strato = 72 weet eee ek eee been eee e een eaee 1 length .
+      continuation:
+      min_conf: 390
   disagreements:
   - part_no
   confidence: needs checking
@@ -5313,7 +6273,7 @@ rows:
   marker:
   part_no: 000 178 981
   part_no_norm: '000178981'
-  description: polecat -
+  description: polecat
   quantity:
   - '1'
   - '1'
@@ -5400,6 +6360,19 @@ rows:
         Underlining
         : 3/53 ~ 7/58 U 11011 grey beige = 76,77 6... ce cece cece cece ceeesaeeeeeeen 1 length
       min_conf: 387
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '000178 981'
+      description: polecat-70
+      quantity:
+      applicability: "."
+      applicability_inline: false
+      type_and_model: length
+      text: wse- = TTE 000178 981 polecat-70 2... ccccseeececececcceeerscteveseaeee length
+      continuation: "."
+      min_conf: 403
   disagreements:
   - applicability
   confidence: needs checking
@@ -5455,6 +6428,19 @@ rows:
       text: B58 W641 U 125 11 light beige - 7, 77 Lv ccusuevssueueteveseseeeeeees 1 length
       continuation:
       min_conf: 390
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 128 14 GIOY
+      description: eect e eee
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: eeteneenens 1 length
+      text: 4/58 3/6) U 128 14 GIOY eect e eee ener e ee eeteneenens 1 length
+      continuation:
+      min_conf: 399
   disagreements:
   - part_no
   confidence: needs checking
@@ -5545,7 +6531,7 @@ rows:
   marker:
   part_no: 129 11
   part_no_norm: '12911'
-  description: ice blue -
+  description: ice blue
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -5588,6 +6574,19 @@ rows:
       type_and_model:
       text: 7161 ~ 7164 U129 11 jee blue-81 oo... ccc cece cece cence ce venveeaees 1 length
       continuation: "|"
+      min_conf: 388
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 7161  764 U 129
+      description: 11 . jee bBlue-81 oo. cscs cece cece
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: ceencraeeaes 1 length
+      text: 7161 ~ 7/64 U 129 11 . jee bBlue-81 oo. cscs cece cece eens cc ceencraeeaes 1 length
+      continuation:
       min_conf: 388
   disagreements:
   - part_no
@@ -5656,6 +6655,19 @@ rows:
       text: 4/61 = 7/64 U 133 tt Silver beige ~ 75,80 6... ssc eee cece eee n ne escenaes 1 length
       continuation:
       min_conf: 386
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '133'
+      description: tt Silver beige - 75,80 6. ects ete c cece
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: eeceernes 1 length
+      text: "- | 4/61 = 7/64 U 133 tt Silver beige - 75,80 6. ects ete c cece eee e et eeceernes 1 length"
+      continuation:
+      min_conf: 63
   disagreements:
   - part_no
   confidence: needs checking
@@ -5679,7 +6691,7 @@ rows:
   marker:
   part_no: Ke 59
   part_no_norm: KE59
-  description: Silver beige 2.1.0.0
+  description: Silver beige
   quantity:
   - '1'
   - '1'
@@ -5791,7 +6803,7 @@ rows:
   marker:
   part_no: 000 246 528
   part_no_norm: '000246528'
-  description: QICY HBF eee ete eee rent eee ene
+  description: QICY ~ 83 ccc eee ee ete ence
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -5823,10 +6835,23 @@ rows:
       text: B/64 KKZ 000 246 528 QICY HBF eee ete eee rent eee ene 1 length
       continuation:
       min_conf: 288
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 000 246 528
+      description: QICY ~ 83 ccc eee ee ete ence
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 1 length .
+      text: B/64 ~ KKZ 000 246 528 QICY ~ 83 ccc eee ee ete ence ee teen eens 1 length .
+      continuation:
+      min_conf: 288
   disagreements: []
-  confidence: needs checking
+  confidence: readings agree
   confidence_reasons:
-  - only_tesseract
+  - two_of_three_readings
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5844,7 +6869,7 @@ rows:
   marker:
   part_no: 000 246 691
   part_no_norm: '000246691'
-  description: platinum silver-70 2.0.0
+  description: platinum silver-70
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -5876,10 +6901,23 @@ rows:
       text: a/65 - KKZ 000 246 691 platinum silver-70 2.0.0... 2 cece eee eee ee eee 1 fength
       continuation:
       min_conf: 287
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 000 246 691
+      description: platinum silver-70
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: Tlength |
+      text: g/65 - KKZ 000 246 691 platinum silver-70 ...........0ee cece eeeeeeeeeses Tlength |
+      continuation:
+      min_conf: 288
   disagreements: []
-  confidence: needs checking
+  confidence: readings agree
   confidence_reasons:
-  - only_tesseract
+  - two_of_three_readings
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5952,6 +6990,33 @@ rows:
         10/50 - 7/65 E122 FOCK Qr@y = 75,80,81 oc ssc cee cee cee cnet rene eee, 1 length
         8/65 - TBE 000 002 981 Polecat~70,7t 6... ieee cece cece eee teen eee eee 1 length
       min_conf: 287
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 000 246 661
+      description: ". sienna LoS > = alt A"
+      quantity:
+      applicability: |-
+        8/65 ~ . KKZ 000 246 642 steel 72 cc ce cee ete renee
+        -
+        Binding for carpet ,
+        10/50 - 7/65 E 122 FOCK QF@Y -75,80,81 . sce c eee eee eee
+        8/65 - TBE 000 002 981 , polecat bad 70, 7t oeew ee oreo eRe HOHE RE KC KE HAH
+      applicability_inline: false
+      type_and_model: |-
+        1 length
+        ceees 1 length _
+        ees 1 length
+        RAE 1 length
+      text: wes KKZ 000 246 661 . sienna LoS > = alt A 1 length
+      continuation: |-
+        8/65 ~ . KKZ 000 246 642 steel 72 cc ce cee ete renee tenance ceees 1 length _
+        -
+        Binding for carpet ,
+        10/50 - 7/65 E 122 FOCK QF@Y -75,80,81 . sce c eee eee eee eee neta eee ees 1 length
+        8/65 - TBE 000 002 981 , polecat bad 70, 7t oeew ee oreo eRe HOHE RE KC KE HAH RH OH ET SE HE HM RAE 1 length
+      min_conf: 307
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -6034,7 +7099,7 @@ rows:
   marker:
   part_no: 000 002 983
   part_no_norm: '000002983'
-  description: strato -
+  description: strato
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -6078,6 +7143,19 @@ rows:
       text: ass ~ TBE 000 002 983 Strat = 72 Lecce ccc cece e ere tenes ee teen teeeee 1 length
       continuation: we
       min_conf: 288
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 000 002 983
+      description: 'strato -” 72 ” we £6 4 8 eo ee we oO ee He Be es * ee # © © + H'
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: He BR 1 length
+      text: 'B/65 “ TBE 000 002 983 strato -” 72 ” we £6 4 8 eo ee we oO ee He Be es * ee # © © + H © HF Be KH eH FH He BR 1 length'
+      continuation:
+      min_conf: 286
   disagreements: []
   confidence: readings agree
   confidence_reasons: []

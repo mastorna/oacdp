@@ -4,7 +4,7 @@
 edition:
   id: vw-tpl-1963-08
   title: VW Transporter Parts List 1960-1967 (August 1963)
-  source_file: August 1963 VW Transporter Parts List 1960-1967.pdf
+  source_file: August_1963_VW_Transporter_Parts_List_1960-1967.pdf
   source_sha256: 9ca023e3b7704c381f4f8f21fe8c02e9d993d4c519952de89595786fa95611a9
 illustration:
   number: '6'
@@ -15,31 +15,22 @@ illustration:
     pdf_pages:
     - 90
     - 91
-    - 96
+    - 92
   lists:
     pdf_pages:
-    - 92
     - 93
     - 94
     - 97
     - 98
     - 99
 conventions:
-  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4). No AI or person reading.'
+  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4; third = tesseract 5 on the page enlarged 1.5 times, used only to break ties). No AI or person reading.'
   part_no: the chosen reading's part number with the book's usual spacing ("211 609 237 C") when its shape is recognised, otherwise as read; each reading's raw text is in readings
-  confidence: '"readings agree" or "needs checking"; computed only from the two machine readings and the part-number shape rules'
+  confidence: '"readings agree" or "needs checking"; computed only from the machine readings and the part-number shape rules. Where the two main readings differ and the third reads a field as one of them, two of three agree and that value is used (reason third_reading_decided)'
   cross_edition: 'Main Group 6 only: whether the part number also appears in tesseract''s reading of the site''s 1958-67 scans. Not found does not mean wrong.'
   position: 'suggested: a keyed row starts a position; following rows without a key join it'
   status: unverified until a person confirms or corrects the row
 pages:
-- pdf_page: 92
-  printed_page: 1-76
-  revision_stamp:
-  stamp_readings:
-    pdf_text:
-    tesseract:
-    footer:
-  stamp_status: unverified
 - pdf_page: 93
   printed_page: 1-77
   revision_stamp: Typ 2 31/68
@@ -327,544 +318,6 @@ positions:
   key: 60
   status: suggested
 rows:
-- id: ill6-1-76-01
-  edition: vw-tpl-1963-08
-  printed_page: 1-76
-  pdf_page: 92
-  row_order: 1
-  key:
-  key_prefix:
-  marker:
-  part_no: 27j  26 52
-  part_no_norm: 27J2652
-  description: 27--@j ~
-  quantity: '52'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position:
-  position_status: suggested
-  bbox_px:
-  - 493
-  - 765
-  - 2405
-  - 870
-  bbox_source: pdf_text
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 27j  26 52
-      description: 27--@j ~
-      quantity: '52'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 27--@j ~ 26 52
-      continuation:
-      min_conf: 609
-    tesseract:
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - only_text_layer
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: '6'
-  cross_edition: not_available
-- id: ill6-1-76-02
-  edition: vw-tpl-1963-08
-  printed_page: 1-76
-  pdf_page: 92
-  row_order: 2
-  key:
-  key_prefix:
-  marker:
-  part_no: 28  23
-  part_no_norm: '2823'
-  description:
-  quantity: '58'
-  applicability: "~"
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position:
-  position_status: suggested
-  bbox_px:
-  - 492
-  - 824
-  - 2405
-  - 950
-  bbox_source: pdf_text
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 28  23
-      description:
-      quantity: '58'
-      applicability: "~"
-      applicability_inline: false
-      type_and_model:
-      text: 28-- @ 23
-      continuation: |-
-        ~
-        58
-      min_conf: 614
-    tesseract:
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - only_text_layer
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: '6'
-  cross_edition: not_available
-- id: ill6-1-76-03
-  edition: vw-tpl-1963-08
-  printed_page: 1-76
-  pdf_page: 92
-  row_order: 3
-  key:
-  key_prefix:
-  marker:
-  part_no: 23 25   30 28  I
-  part_no_norm: 23253028I
-  description: 23--! 25 @ • $-30
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position:
-  position_status: suggested
-  bbox_px:
-  - 492
-  - 860
-  - 2405
-  - 1072
-  bbox_source: pdf_text
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 23 25   30 28  I
-      description: 23--! 25 @ • $-30
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 23--! 25 @ • $-30 28 ~ I
-      continuation:
-      min_conf: 537
-    tesseract:
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - only_text_layer
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: '6'
-  cross_edition: not_available
-- id: ill6-1-76-04
-  edition: vw-tpl-1963-08
-  printed_page: 1-76
-  pdf_page: 92
-  row_order: 4
-  key:
-  key_prefix:
-  marker:
-  part_no: 2 4    A29
-  part_no_norm: 24A29
-  description:
-  quantity:
-  applicability: |-
-    18 CTJ
-    20-gj. e
-    fj\l) ® ~ ·~11$ . e ~() Q ~<>
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: "'--·"
-  position:
-  position_status: suggested
-  bbox_px:
-  - 332
-  - 992
-  - 2405
-  - 1623
-  bbox_source: pdf_text
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 2 4    A29
-      description:
-      quantity:
-      applicability: |-
-        18 CTJ
-        20-gj. e
-        fj\l) ® ~ ·~11$ . e ~() Q ~<>
-      applicability_inline: false
-      type_and_model: "'--·"
-      text: 2 4 - - ~ A-.-29
-      continuation: |-
-        18 CTJ
-        20-gj. e '--·
-        fj\l) ® ~ ·~11$ . e ~() Q ~<>
-      min_conf: 548
-    tesseract:
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - only_text_layer
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: '6'
-  cross_edition: not_available
-- id: ill6-1-76-05
-  edition: vw-tpl-1963-08
-  printed_page: 1-76
-  pdf_page: 92
-  row_order: 5
-  key:
-  key_prefix:
-  marker:
-  part_no: 14 15 12 16 I
-  part_no_norm: 14151216I
-  description: 8 7 49 I 47 45 I
-  quantity: '49'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: |-
-    r----43
-    ~ 44
-    (Q 42
-  position:
-  position_status: suggested
-  bbox_px:
-  - 344
-  - 1562
-  - 2405
-  - 1977
-  bbox_source: pdf_text
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 14 15 12 16 I
-      description: 8 7 49 I 47 45 I
-      quantity: '49'
-      applicability:
-      applicability_inline: false
-      type_and_model: |-
-        r----43
-        ~ 44
-        (Q 42
-      text: 14 15 12 16 I 8 7 49 I 47 45 I 49 I
-      continuation: |-
-        r----43
-        ~ 44
-        (Q 42
-      min_conf: 387
-    tesseract:
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - only_text_layer
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: '6'
-  cross_edition: not_available
-- id: ill6-1-76-06
-  edition: vw-tpl-1963-08
-  printed_page: 1-76
-  pdf_page: 92
-  row_order: 6
-  key:
-  key_prefix:
-  marker:
-  part_no: 53 57
-  part_no_norm: '5357'
-  description:
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: C) 41
-  position:
-  position_status: suggested
-  bbox_px:
-  - 923
-  - 1927
-  - 2405
-  - 2040
-  bbox_source: pdf_text
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 53 57
-      description:
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model: C) 41
-      text: 53 57
-      continuation: C) 41
-      min_conf: 968
-    tesseract:
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - only_text_layer
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: '6'
-  cross_edition: not_available
-- id: ill6-1-76-07
-  edition: vw-tpl-1963-08
-  printed_page: 1-76
-  pdf_page: 92
-  row_order: 7
-  key:
-  key_prefix:
-  marker:
-  part_no: I Ct 135 38
-  part_no_norm: ICT13538
-  description: I
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: C!t> 1--35 38
-  position:
-  position_status: suggested
-  bbox_px:
-  - 1071
-  - 1990
-  - 2405
-  - 2129
-  bbox_source: pdf_text
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: I Ct 135 38
-      description: I
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model: C!t> 1--35 38
-      text: I C!t> 1--35 38
-      continuation:
-      min_conf: 1112
-    tesseract:
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - only_text_layer
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: '6'
-  cross_edition: not_available
-- id: ill6-1-76-08
-  edition: vw-tpl-1963-08
-  printed_page: 1-76
-  pdf_page: 92
-  row_order: 8
-  key:
-  key_prefix:
-  marker:
-  part_no: 1111110 JfJ
-  part_no_norm: 1111110JFJ
-  description:
-  quantity:
-  applicability: I
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: |-
-    0 @-'-36
-    34
-    ·-·
-    l' 22
-    17
-    11
-    51
-    50
-  position:
-  position_status: suggested
-  bbox_px:
-  - 317
-  - 2048
-  - 2405
-  - 2821
-  bbox_source: pdf_text
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 1111110 JfJ
-      description:
-      quantity:
-      applicability: I
-      applicability_inline: false
-      type_and_model: |-
-        0 @-'-36
-        34
-        ·-·
-        l' 22
-        17
-        11
-        51
-        50
-      text: "----111111•0 (JfJ 0 @-'-36"
-      continuation: |-
-        34
-        ·-·
-        l' 22
-        17
-        11
-        51
-        I 50
-      min_conf: 912
-    tesseract:
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - only_text_layer
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: '6'
-  cross_edition: not_available
-- id: ill6-1-76-09
-  edition: vw-tpl-1963-08
-  printed_page: 1-76
-  pdf_page: 92
-  row_order: 9
-  key:
-  key_prefix:
-  marker:
-  part_no: 59 60 55 58 56
-  part_no_norm: '5960555856'
-  description: '2'
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: '48'
-  position:
-  position_status: suggested
-  bbox_px:
-  - 247
-  - 2751
-  - 2405
-  - 3155
-  bbox_source: pdf_text
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 59 60 55 58 56
-      description: '2'
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model: '48'
-      text: 59 60 55 58 56 2 5 3 4 13
-      continuation: "~ 48"
-      min_conf: 293
-    tesseract:
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - only_text_layer
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: '6'
-  cross_edition: not_available
 - id: ill6-1-77-01
   edition: vw-tpl-1963-08
   printed_page: 1-77
@@ -875,7 +328,7 @@ rows:
   marker:
   part_no: 231238 261264
   part_no_norm: '231238261264'
-  description: "."
+  description: ''
   quantity:
   applicability:
   applicability_inline: false
@@ -907,6 +360,19 @@ rows:
       text: ". 231-238, 261-264"
       continuation:
       min_conf: 932
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 231238 261264
+      description: "- SN | | | oe"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 231-238, 261-264
+      text: "- SN | | | oe 231-238, 261-264"
+      continuation:
+      min_conf: 77
   disagreements:
   - part_no
   confidence: needs checking
@@ -930,7 +396,7 @@ rows:
   marker:
   part_no: '211274'
   part_no_norm: '211274'
-  description: ". Nw ."
+  description: Nw
   quantity:
   applicability: |-
     |
@@ -979,6 +445,26 @@ rows:
         from Engine No. 713 768 up to 1100 000 211-274
         44 from bhp engine Engine No. HO 000 001 up to HO 761 325 211-274
       min_conf: 77
+    third:
+      key: 296
+      key_prefix:
+      marker:
+      part_no: 211274 7
+      description: "| | | . | | |"
+      quantity:
+      applicability: |-
+        from Engine No. 713 768 up to 1 100 000
+        _ 44 from bhp engine Engine No. H 0 000 001 up to HO 761 325
+      applicability_inline: false
+      type_and_model: |-
+        211-274 7
+        NNT
+        211-274 ae _
+      text: "| | | . | | | M296: 211-274 7"
+      continuation: |-
+        from Engine No. 713 768 up to 1 100 000 | NNT
+        _ 44 from bhp engine Engine No. H 0 000 001 up to HO 761 325 211-274 ae _
+      min_conf: 167
   disagreements:
   - part_no
   confidence: needs checking
@@ -1056,6 +542,23 @@ rows:
         up fo Engine No. 3 399 999
         (up to Engine No. 20 ~ 518 652
       min_conf: 387
+    third:
+      key: 1
+      key_prefix:
+      marker:
+      part_no: 111127025B
+      description: Fuel pump
+      quantity: '1'
+      applicability: |-
+        up fo Engine No. 3 399 999
+        (up to Engine No. 20 — 518 652
+      applicability_inline: false
+      type_and_model: 25-, 30 bhp
+      text: 1 (111127025B Fuel pump ............ 00 cece ccc nee eee e eens 1 25-, 30 bhp
+      continuation: |-
+        up fo Engine No. 3 399 999
+        (up to Engine No. 20 — 518 652
+      min_conf: 387
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1120,6 +623,19 @@ rows:
       text: use 111 127 555 and N 13 818 1)
       continuation:
       min_conf: 855
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 127 555
+      description: and N 13 818
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: use 111 127 555 and N 13 818 1)
+      continuation:
+      min_conf: 855
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1142,7 +658,7 @@ rows:
   part_no_norm: '211127025'
   description: Fuel pump
   quantity: '1'
-  applicability: from Engine No. 3 40(}000
+  applicability: from Engine No. 3 400-000.
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -1184,11 +700,28 @@ rows:
       text: 2 211 127 025 Fuel pump .......... cee cece eect cence reenter 1 30-, 34-, 42-, 44 bhp
       continuation: from Engine No. 3 400-000.
       min_conf: 390
-  disagreements:
-  - applicability
-  confidence: needs checking
+    third:
+      key: 2
+      key_prefix:
+      marker:
+      part_no: 244127 025
+      description: Fuel pump
+      quantity: '4'
+      applicability: from Engine No. 3 400-000.
+      applicability_inline: false
+      type_and_model: |-
+        30+, 3de, 42+, 44 bhp
+        .
+        .
+      text: 2 244.127 025 Fuel pump ........cccccceeeeeceueceecerecee 4 30+, 3de, 42+, 44 bhp
+      continuation: |-
+        .
+        from Engine No. 3 400-000. .
+      min_conf: 390
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1250,6 +783,21 @@ rows:
       text: 3 113127111 A imspection cover 1.0... .. ec eee ee ween ene 1 30-, 34-, 42-, 44 bhp
       continuation: from Engine No. 3 400 000
       min_conf: 389
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 3113127111 A
+      description: Inspection cover
+      quantity: '1'
+      applicability: from Engine No. 3 400 000 _
+      applicability_inline: false
+      type_and_model: |-
+        30-, 34-, 42-, 44 bhp
+        .
+      text: 3113127111 A Inspection cover .........ceeeeeeneeveeeeeeee 1 30-, 34-, 42-, 44 bhp
+      continuation: from Engine No. 3 400 000 _ .
+      min_conf: 547
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1314,6 +862,25 @@ rows:
       text: a 4 113 127 113 Gasket — Inspection cover ....... cee cee eevee 1 30-, 34-, 42-, 44 bhp ©
       continuation: from Engine No. 3 400 000
       min_conf: 94
+    third:
+      key: 4
+      key_prefix:
+      marker:
+      part_no: 113 127 113
+      description: Gasket — Inspection cover
+      quantity: '1'
+      applicability: |-
+        |
+        — from Engine No. 3 400 000
+      applicability_inline: false
+      type_and_model: |-
+        30-, 34-, 42-, 44 bhp -
+        |
+      text: a 4 113 127 113 Gasket — Inspection cover ...... ccc ce ese eees 1 30-, 34-, 42-, 44 bhp -
+      continuation: |-
+        |
+        — from Engine No. 3 400 000 |
+      min_conf: 82
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1376,6 +943,19 @@ rows:
       applicability_inline: false
       type_and_model: 30., 34-, 42-, 44 bhp
       text: 5 N 10 688 1 Screw, cheese head AM 3X8 DIN 84 .......... 2 30., 34-, 42-, 44 bhp
+      continuation: from Engine No. 3 400 000
+      min_conf: 389
+    third:
+      key: 5
+      key_prefix:
+      marker:
+      part_no: N 106881
+      description: Screw, cheese head AM 3X8 DIN
+      quantity: '2'
+      applicability: from Engine No. 3 400 000
+      applicability_inline: false
+      type_and_model: 30-, 34-, 42-, 44 bhp
+      text: 5 N 106881 Screw, cheese head AM 3X8 DIN 84.......... 2 30-, 34-, 42-, 44 bhp
       continuation: from Engine No. 3 400 000
       min_conf: 389
   disagreements: []
@@ -1444,6 +1024,23 @@ rows:
       text: 6 113127117 A Fuel pump rocker arm (one-piece) ............. 1 30-, 34-, 42-, 44 bhp
       continuation: from Engine No. 3 400 000. ;
       min_conf: 388
+    third:
+      key: 6
+      key_prefix:
+      marker:
+      part_no: 113127117A
+      description: Fuel pump rocker arm (one-piece)
+      quantity: '1'
+      applicability: |-
+        |
+        from Engine No. 3 400 000. |
+      applicability_inline: false
+      type_and_model: 30-, 34-, 42-, 44 bhp
+      text: 6 113127117A Fuel pump rocker arm (one-piece) ............. 1 30-, 34-, 42-, 44 bhp
+      continuation: |-
+        |
+        from Engine No. 3 400 000. |
+      min_conf: 398
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1508,6 +1105,19 @@ rows:
       text: 7 111127119B — Link — Fuel pump rocker arm .........- 60+ 00. 1 -25-, 30 bhp
       continuation: up to Engine No. 3 399 999
       min_conf: 388
+    third:
+      key: 7
+      key_prefix:
+      marker:
+      part_no: 111127119B
+      description: "— Link — Fuel pump rocker arm Lec beeeeesdeuesees"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: "-25-, 30 bhp"
+      text: 7 111127119B — Link — Fuel pump rocker arm Lec beeeeesdeuesees 1 -25-, 30 bhp
+      continuation:
+      min_conf: 388
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1570,6 +1180,19 @@ rows:
       applicability_inline: false
       type_and_model: 25-, 30 bhp
       text: 8 111127125A Rocker arm — Fuel pump .................0205. 1 25-, 30 bhp
+      continuation: up to Engine No. 3 399 999
+      min_conf: 389
+    third:
+      key: 8
+      key_prefix:
+      marker:
+      part_no: 111127125A
+      description: "| Rocker arm ~ Fuel pump"
+      quantity: '1'
+      applicability: up to Engine No. 3 399 999
+      applicability_inline: false
+      type_and_model: 25-, 30 bhp
+      text: 8 111127125A | Rocker arm ~ Fuel pump .................000..00 | 1 25-, 30 bhp
       continuation: up to Engine No. 3 399 999
       min_conf: 389
   disagreements: []
@@ -1636,6 +1259,19 @@ rows:
       text: 9 111.127 129 Dowel pin — Fuel pump rocker arm ......--..00 1 25-, 30 bhp
       continuation: up to Engine No. 3 399 999
       min_conf: 388
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '110127129'
+      description: Dowel pin ~ Fuel pump rocker arm
+      quantity: '1'
+      applicability: up to Engine No. 3 399 999
+      applicability_inline: false
+      type_and_model: or 25-, 30 bhp
+      text: F. 110127129 Dowel pin ~ Fuel pump rocker arm ...........5. 1 or 25-, 30 bhp
+      continuation: up to Engine No. 3 399 999
+      min_conf: 409
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1660,7 +1296,7 @@ rows:
   quantity:
   - '1'
   - '30'
-  applicability: from Engine No. 3 400 000
+  applicability: from Engine No, 3 400 000
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -1704,11 +1340,23 @@ rows:
       text: 10 113 127 129 Dowel pin — Fuel pump rocker arm ......... bees 1 30-, 34-, 42-, 44 bhp
       continuation: from Engine No, 3 400 600
       min_conf: 250
-  disagreements:
-  - applicability
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 127 129
+      description: Dowel pin — Fuel pump rocker arm
+      quantity: '1'
+      applicability: from Engine No, 3 400 000
+      applicability_inline: false
+      type_and_model: 30-, 34-, 42-, 44 bhp
+      text: 113 127 129 Dowel pin — Fuel pump rocker arm .........,... 1 30-, 34-, 42-, 44 bhp
+      continuation: from Engine No, 3 400 000
+      min_conf: 386
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1772,11 +1420,23 @@ rows:
       text: 11 N 124341 Lock washer 4 DIN 6799 ..........sseueeeeeeee 2 30-, 34-, 42-, 44 bhp
       continuation: from Engine No. 3 400 000
       min_conf: 246
-  disagreements:
-  - quantity
-  confidence: needs checking
+    third:
+      key: 1
+      key_prefix:
+      marker:
+      part_no: N 124341
+      description: Lock washer 4 DIN 6799
+      quantity: '2'
+      applicability: from Engine No. 3 400 000
+      applicability_inline: false
+      type_and_model: 30-, 34+, 42+, 44 bhp
+      text: 1 N 124341 Lock washer 4 DIN 6799 .......ccececuceeccese 2 30-, 34+, 42+, 44 bhp
+      continuation: from Engine No. 3 400 000
+      min_conf: 246
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - qty_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1844,6 +1504,19 @@ rows:
       text: "~ 42 111 127 131 Return spring — Fuel pump link ............... 1 25-, 30 bhp"
       continuation: "; up to Engine No. 3 399 999 :"
       min_conf: 199
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 4200 11141271314
+      description: Return spring — Fuel pump link
+      quantity: '1'
+      applicability: o | up to Engine No. 3 399 999
+      applicability_inline: false
+      type_and_model: 25-, 30 bhp
+      text: '4200: 1114.1271314 Return spring — Fuel pump link ............... 1 25-, 30 bhp'
+      continuation: o | up to Engine No. 3 399 999
+      min_conf: 245
   disagreements:
   - key
   confidence: needs checking
@@ -1866,7 +1539,7 @@ rows:
   marker:
   part_no: 113 127 131
   part_no_norm: '113127131'
-  description: Return spring 25 mm -
+  description: Return spring 25 mm
   quantity: '1'
   applicability: |-
     Fuel pump rocker arm (three piece)
@@ -1920,6 +1593,23 @@ rows:
         Fuel pump rocker arm (three piece)
         from Engine No. 3 400 000
       min_conf: 242
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 193127 131
+      description: Return spring 25 mm =
+      quantity: '4'
+      applicability: |-
+        Fuel pump rocker arm (three piece) |
+        from Engine No. 3 400 000
+      applicability_inline: false
+      type_and_model: 30-, ; 34 bhp
+      text: 193-127 131 Return spring 25 mm = ....... cece cece eeneeee 4 30-, ; 34 bhp
+      continuation: |-
+        Fuel pump rocker arm (three piece) |
+        from Engine No. 3 400 000
+      min_conf: 353
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1940,7 +1630,7 @@ rows:
   marker:
   part_no: 113 127 131 A
   part_no_norm: 113127131A
-  description: Return spring 33 mm -
+  description: Return spring 33 mm
   quantity:
   - '1'
   - '30'
@@ -2007,6 +1697,25 @@ rows:
       continuation: |-
         ; Fuel pump rocker arm (one piece)
         from Engine No. 3 400 000 ~
+      min_conf: 259
+    third:
+      key: 13
+      key_prefix:
+      marker:
+      part_no: 113127131A
+      description: "— Return spring 33 mm —"
+      quantity: '1'
+      applicability: |-
+        Fuel pump rocker arm (one piece)
+        from Engine No. 3 400 000
+      applicability_inline: false
+      type_and_model: |-
+        30-, 34-, 42-, 44 bhp
+        ~-
+      text: 13° 113127131A — Return spring 33 mm — .........00cccceeeeeeee 1 30-, 34-, 42-, 44 bhp
+      continuation: |-
+        Fuel pump rocker arm (one piece) |
+        from Engine No. 3 400 000 ~-
       min_conf: 259
   disagreements: []
   confidence: readings agree
@@ -2076,6 +1785,23 @@ rows:
       text: 14 111 127 133 Retaining screw — Return spring .......... cae 1 25-, 30 bhp
       continuation: ", up to Engine No. 3 399 999"
       min_conf: 248
+    third:
+      key: 14
+      key_prefix:
+      marker:
+      part_no: 111127 133
+      description: Retaining screw — Return spring
+      quantity: '1'
+      applicability: |-
+        .
+        | up to Engine No. 3 399 999
+      applicability_inline: false
+      type_and_model: 25-, 30 bhp
+      text: "- 14. 111127 133 Retaining screw — Return spring .............. 1 25-, 30 bhp"
+      continuation: |-
+        .
+        | up to Engine No. 3 399 999
+      min_conf: 192
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2144,6 +1870,19 @@ rows:
       text: 15 111129 213C . Gasket 12X15X1 — Retaining screw ............ 1 25-, 30 bhp
       continuation: up to Engine No. 3 399.999
       min_conf: 247
+    third:
+      key: 15
+      key_prefix:
+      marker:
+      part_no: 111129213 C
+      description: "- Gasket 12X15X1 — Retaining screw"
+      quantity: '1'
+      applicability: ". up to Engine No. 3 399.999"
+      applicability_inline: false
+      type_and_model: 25-, 30 bhp
+      text: "~ 15 111129213 C - Gasket 12X15X1 — Retaining screw ............ 1 25-, 30 bhp"
+      continuation: ". up to Engine No. 3 399.999"
+      min_conf: 209
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2212,6 +1951,19 @@ rows:
       text: ", 16 111127139A Body — Fuel pump .............-.0 ee eee eee 1 25-, 30 bhp"
       continuation: up to Engine No. 3 399 999
       min_conf: 203
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 416 111127139A
+      description: Body — Fuel pump
+      quantity: '1'
+      applicability: up to Engine No. 3 399 999
+      applicability_inline: false
+      type_and_model: 25-, 30 bhp
+      text: 416 111127139A Body — Fuel pump .............-. Leceeeeeecee 1 25-, 30 bhp
+      continuation: up to Engine No. 3 399 999
+      min_conf: 223
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2284,6 +2036,21 @@ rows:
         from Engine No. 3 400 000
         ©
       min_conf: 233
+    third:
+      key: 17
+      key_prefix:
+      marker:
+      part_no: 113 127 139
+      description: Body — Fuel pump
+      quantity: '1'
+      applicability: from Engine No. 3 400 000
+      applicability_inline: false
+      type_and_model: |-
+        30-, 34-, 42-, 44 bhp
+        .
+      text: 17. 113 127 139 Body — Fuel pump .......0....0eceeeee . eee ees 1 30-, 34-, 42-, 44 bhp
+      continuation: from Engine No. 3 400 000 .
+      min_conf: 256
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2348,6 +2115,26 @@ rows:
       text: '18 111127141 Diaphragm and pull rod ...........---..00005: 1 25-, 30 bhp'
       continuation: up to Engine No. 3 399 999
       min_conf: 247
+    third:
+      key: 18
+      key_prefix:
+      marker:
+      part_no: '111127141'
+      description: Diaphragm and pull rod
+      quantity: '1'
+      applicability: |-
+        . |
+        up to Engine No. 3 399 999
+      applicability_inline: false
+      type_and_model: |-
+        25-, 30 bhp
+        :
+      text: 18 111127141 Diaphragm and pull rod ..........002.e.000e0. 1 25-, 30 bhp
+      continuation: |-
+        . |
+        up to Engine No. 3 399 999
+        :
+      min_conf: 248
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2412,11 +2199,23 @@ rows:
       text: "- 419 113 127 141 Diaphragm with spring and two-piece collar .... 1 30-, 34-, 42-, 44 bhp"
       continuation: from Engine No. 3 400 000
       min_conf: 183
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 49
+      key_prefix:
+      marker:
+      part_no: 113 127 141
+      description: Diaphragm with spring and two-piece collar
+      quantity: '1'
+      applicability: from Engine No. 3 400 000
+      applicability_inline: false
+      type_and_model: '30-, 34-, 42-, 44 bhp _ 7 :'
+      text: '49 , 113 127 141 Diaphragm with spring and two-piece collar .... 1 30-, 34-, 42-, 44 bhp _ 7 :'
+      continuation: from Engine No. 3 400 000
+      min_conf: 206
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2477,6 +2276,25 @@ rows:
       type_and_model: 30 bhp =
       text: 20. 111127147 Spring — Fuel pump diaphragm ............... 1. 25+, 30 bhp =
       continuation: up to Engine No. 3 399 999
+      min_conf: 247
+    third:
+      key: 20
+      key_prefix:
+      marker:
+      part_no: 111 127 147
+      description: Spring — Fuel pump diaphragm
+      quantity: '17'
+      applicability: |-
+        . os
+        = up to Engine No. 3 399 999
+      applicability_inline: false
+      type_and_model: |-
+        25-, 30 bhp ; we 4
+        4
+      text: 20 111 127 147 Spring — Fuel pump diaphragm ............... 17 25-, 30 bhp ; we 4
+      continuation: |-
+        . os
+        = up to Engine No. 3 399 999 4
       min_conf: 247
   disagreements: []
   confidence: readings agree
@@ -2542,6 +2360,19 @@ rows:
       text: 21 113127147 Spring — Fuel pump diaphragm ....... eceeeee 4 30-, 34-, 42-, 44 bhp
       continuation: from Engine No. 3 400 000
       min_conf: 243
+    third:
+      key: 21
+      key_prefix:
+      marker:
+      part_no: 113127 147
+      description: Spring ~— Fuel pump diaphragm
+      quantity: '1'
+      applicability: from Engine No. 3 400 000
+      applicability_inline: false
+      type_and_model: 30-, 34-, 42-, 44 bhp .
+      text: 21 113127 147 Spring ~— Fuel pump diaphragm .......-........ 1 30-, 34-, 42-, 44 bhp .
+      continuation: from Engine No. 3 400 000
+      min_conf: 248
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2606,6 +2437,19 @@ rows:
       text: 22. 113127149A Two-piece collar ............... beeen cece e ee 2 (30+, 34-, 42-, 44 bhp
       continuation: from Engine No, 3 400 000
       min_conf: 246
+    third:
+      key: 22
+      key_prefix:
+      marker:
+      part_no: 113127149A
+      description: "| = Two-piece collar"
+      quantity: '2'
+      applicability: from Engine No. 3 400 000
+      applicability_inline: false
+      type_and_model: "© 30-, 34-, 42-, 44 bhp"
+      text: "-22:- -113127149A | = Two-piece collar ....... 00. cece cece cece neces 2 © 30-, 34-, 42-, 44 bhp"
+      continuation: from Engine No. 3 400 000
+      min_conf: 251
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2672,11 +2516,23 @@ rows:
       text: ". 23 111 127 151 Spring — Fuel pump valve ....... cae be eeae 2 25-, 30 bhp"
       continuation: up to Engine No. 3 399 999
       min_conf: 206
-  disagreements:
-  - quantity
-  confidence: needs checking
+    third:
+      key: 23
+      key_prefix:
+      marker:
+      part_no: '111127151'
+      description: "= Spring — Fuel pump valve voce ccteuneeeseunee."
+      quantity: '2'
+      applicability: up to Engine No. 3 399 999
+      applicability_inline: false
+      type_and_model: 25-, 30 bhp
+      text: 23 111127151 = Spring — Fuel pump valve voce ccteuneeeseunee. 2 25-, 30 bhp
+      continuation: up to Engine No. 3 399 999
+      min_conf: 241
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - qty_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2738,6 +2594,19 @@ rows:
       text: "“2h 111127155 A — Valve and spring seat - Fuel pump ............ 1 25-, 30 bhp"
       continuation: up to Engine No. 3 399 999
       min_conf: 222
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111127155A
+      description: Valve and spring seat - Fuel pump
+      quantity: '1'
+      applicability: up to Engine No. 3 399 999
+      applicability_inline: false
+      type_and_model: 25-, 30 bhp
+      text: or — 111127155A Valve and spring seat - Fuel pump ............ 1 25-, 30 bhp
+      continuation: up to Engine No. 3 399 999
+      min_conf: 234
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2802,6 +2671,19 @@ rows:
       text: 25 111127157 A Gasket — Fuel pump valve and spring seat 1 25-, 30 bhp
       continuation: up to Engine No. 3 399 999
       min_conf: 244
+    third:
+      key: 25
+      key_prefix:
+      marker:
+      part_no: 111127157A
+      description: Gasket — Fuel pump valve and spring seat
+      quantity: '1'
+      applicability: up to Engine No. 3 399 999 4
+      applicability_inline: false
+      type_and_model: 25-, 30 bhp
+      text: 25. 111127157A Gasket — Fuel pump valve and spring seat..... 1 25-, 30 bhp
+      continuation: up to Engine No. 3 399 999 4
+      min_conf: 253
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2866,6 +2748,23 @@ rows:
       text: 26 111 127159 Retainer — Fuel pump valve spring 1 25-, 30 bhp
       continuation:
       min_conf: 366
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111127159'
+      description: Retainer — Fuel pump valve spring
+      quantity:
+      applicability: up to Engine No. 3 399 999
+      applicability_inline: false
+      type_and_model: |-
+        25-, 30 bhp
+        —
+      text: 111127159 Retainer — Fuel pump valve spring ............ 25-, 30 bhp
+      continuation: |-
+        up to Engine No. 3 399 999
+        —
+      min_conf: 570
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2985,6 +2884,21 @@ rows:
       text: 27 111 127 165 Seat — Intake valve 1 25-, 30 bhp
       continuation: up to Engine No. 3 399 999
       min_conf: 365
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 127 165
+      description: Seat — Intake valve
+      quantity:
+      applicability: up to Engine No. 3 399 999
+      applicability_inline: false
+      type_and_model: |-
+        25-, 30 bhp
+        |
+      text: 111 127 165 Seat — Intake valve ........ 0.0.00 c ecu e ec eeeee 25-, 30 bhp
+      continuation: up to Engine No. 3 399 999 |
+      min_conf: 500
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3049,6 +2963,19 @@ rows:
       text: 28 111127 169 Valve — Fuel pump (hex) ........... ccc esse eee 2 25-, 30 bhp
       continuation: up to Engine No. 3 399 999
       min_conf: 365
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 127 169
+      description: Valve — Fuel pump (hex.)
+      quantity:
+      applicability: up to Engine No. 3 399 999
+      applicability_inline: false
+      type_and_model: 25-, 30 bhp
+      text: 111 127 169 Valve — Fuel pump (hex.) ........... cee eee eens 25-, 30 bhp
+      continuation: up to Engine No. 3 399 999
+      min_conf: 499
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3069,7 +2996,7 @@ rows:
   marker:
   part_no: N 10 903 1
   part_no_norm: N109031
-  description: Screw AM 3.5 XS DIN 63 - Fuel pump valve and
+  description: Screw AM 3.58 DIN 63 ~ Fuel pump valve and
   quantity: '3'
   applicability: |-
     spring seat
@@ -3123,6 +3050,23 @@ rows:
         , ‘spring seat
         up to Engine No, 3 399 999
       min_conf: 364
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N109031
+      description: Screw AM 3.5X8 DIN 63 ~ Fuel pump valve
+      quantity:
+      applicability: |-
+        ‘spring seat
+        up to Engine No. 3 399 999
+      applicability_inline: false
+      type_and_model: 25-, 30 bhp
+      text: N109031 Screw AM 3.5X8 DIN 63 ~ Fuel pump valve and 25-, 30 bhp
+      continuation: |-
+        ‘spring seat
+        up to Engine No. 3 399 999
+      min_conf: 603
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3187,6 +3131,19 @@ rows:
       text: 30 N 12122 1 Shake-proof washer V 3.7 DIN 6797 ............ 3 25-, 30 bhp
       continuation: up to Engine No. 3 399 999
       min_conf: 364
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 121221
+      description: Shake-proof washer V 3.7 DIN 6797
+      quantity:
+      applicability: up to Engine No. 3 399 999
+      applicability_inline: false
+      type_and_model: 25-, 30 bhp
+      text: N 121221 Shake-proof washer V 3.7 DIN 6797 ....... 25-, 30 bhp
+      continuation: up to Engine No. 3 399 999
+      min_conf: 530
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3251,6 +3208,19 @@ rows:
       text: ". : ~ 111 127 171 Cover — Fuel pump (8 mm line) ............... 1 25-, 30 bhp"
       continuation: "= up to Engine No. 3 399 999"
       min_conf: 80
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 127171
+      description: Cover — Fuel pump (8 mm line)
+      quantity:
+      applicability: up to Engine No. 3 399 999
+      applicability_inline: false
+      type_and_model: 25-, 30 bhp”
+      text: 111 127171 Cover — Fuel pump (8 mm line) .......... 25-, 30 bhp”
+      continuation: up to Engine No. 3 399 999
+      min_conf: 497
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3315,6 +3285,21 @@ rows:
       text: 31 111127171B Cover — Fuel pump (6 mm line) ....:......5.65 1 25-, 30 bhp
       continuation: up to Engine No. 3 399 999
       min_conf: 360
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111127171B
+      description: Cover — Fuel pump (6 mm line) veceteseeeeeeee
+      quantity:
+      applicability: up to Engine No. 3 399 999
+      applicability_inline: false
+      type_and_model: |-
+        25-, 30 bhp
+        _
+      text: 111127171B Cover — Fuel pump (6 mm line) veceteseeeeeeee 25-, 30 bhp
+      continuation: up to Engine No. 3 399 999 . _
+      min_conf: 583
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3391,6 +3376,29 @@ rows:
         up to Engine No: 3 399 999
         ©
       min_conf: 362
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 108151
+      description: Screw, fillister head AM 5X15 DIN
+      quantity:
+      applicability: |-
+        |
+        high-polish galvanized |
+        up to Engine No, 3 399 999
+        |
+      applicability_inline: false
+      type_and_model: |-
+        25-, 30 bhp
+        ee
+      text: N 108151 Screw, fillister head AM 5X15 DIN 85 ......... 25-, 30 bhp
+      continuation: |-
+        |
+        high-polish galvanized | ee
+        up to Engine No, 3 399 999
+        |
+      min_conf: 528
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3455,6 +3463,23 @@ rows:
       text: 33 N 12225 1 Spring washer B 5 DIN 137 galvanized ......... 6 25-, 30 bhp
       continuation: up to Engine No. 3.399 999
       min_conf: 361
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 122251
+      description: Spring washer B 5 DIN 137 galvanized
+      quantity:
+      applicability: |-
+        .
+        up to Engine No. 3.399 999
+      applicability_inline: false
+      type_and_model: 25-, 30 bhp
+      text: N 122251 Spring washer B 5 DIN 137 galvanized .... 25-, 30 bhp
+      continuation: |-
+        .
+        up to Engine No. 3.399 999
+      min_conf: 528
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3521,6 +3546,21 @@ rows:
       text: 34 211 127 171 Body upper — Fuel pump .............. eee eee 4 30-, 34-, 42-, 44 bhp
       continuation: from Engine No. 3 400 000 .
       min_conf: 361
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 127 171
+      description: Body upper — Fuel pump
+      quantity:
+      applicability: from Engine No. 3 400 000
+      applicability_inline: false
+      type_and_model: |-
+        30-, 34-, 42-,44 bhp -
+        ——
+      text: 211 127 171 Body upper — Fuel pump ................ a 30-, 34-, 42-,44 bhp -
+      continuation: from Engine No. 3 400 000 ——
+      min_conf: 495
   disagreements:
   - quantity
   confidence: needs checking
@@ -3543,7 +3583,7 @@ rows:
   marker:
   part_no: N 10 700 1
   part_no_norm: N107001
-  description: Screw, d,eese head AM 5 X 12 DIN
+  description: Screw, cheese head AM 5 X 12 DIN
   quantity: '6'
   applicability: |-
     high-polish galvanized
@@ -3597,6 +3637,23 @@ rows:
         high-polish galvanized
         from Engine No. 3 400 000
       min_conf: 360
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 107001
+      description: Screw, cheese head AM 5X12 DIN
+      quantity:
+      applicability: |-
+        high-polish galvanized
+        from Engine No. 3 400 000
+      applicability_inline: false
+      type_and_model: 30-, 34-, 42-, 44 bhp |
+      text: N 107001 Screw, cheese head AM 5X12 DIN 84..... 30-, 34-, 42-, 44 bhp |
+      continuation: |-
+        high-polish galvanized
+        from Engine No. 3 400 000
+      min_conf: 526
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3661,6 +3718,19 @@ rows:
       text: 36 N120051 Lock washer B 5 DIN 127 galvanized 6 30-, 34-, 42-, 44 bhp
       continuation: from Engine No. 3 400 000
       min_conf: 359
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 120051
+      description: Lock washer B 5 DIN 127 galvanized
+      quantity:
+      applicability: from Engine No. 3 400 000
+      applicability_inline: false
+      type_and_model: 30-, 34-, 42-, 44 bhp
+      text: N 120051 Lock washer B 5 DIN 127 galvanized ........... 30-, 34-, 42-, 44 bhp
+      continuation: from Engine No. 3 400 000
+      min_conf: 526
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3725,6 +3795,19 @@ rows:
       text: 37 111 127 177 Fuel filter 1 25-, 30 bhp
       continuation: up to Engine No. 3 399 999
       min_conf: 359
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111127177'
+      description: Fuel filter
+      quantity:
+      applicability: up to Engine No. 3 399 999
+      applicability_inline: false
+      type_and_model: 25-, 30 bhp
+      text: 111127177 Fuel filter ...... . 25-, 30 bhp
+      continuation: up to Engine No. 3 399 999
+      min_conf: 585
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3791,6 +3874,21 @@ rows:
       text: 38 113127177A Fuel filter 1 30-, 34-, 42-, 44 bhp.
       continuation: from Engine No. 3 400 000 oo
       min_conf: 358
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113127177A
+      description: Fuel filler
+      quantity:
+      applicability: from Engine No. 3 400 000
+      applicability_inline: false
+      type_and_model: |-
+        30-, 34-, 42-, 44 bhp.
+        | oe
+      text: 113127177A Fuel filler .........cccccccseeeeees . 30-, 34-, 42-, 44 bhp.
+      continuation: from Engine No. 3 400 000 | oe
+      min_conf: 580
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3855,6 +3953,19 @@ rows:
       text: 39 111127179 . Plug — Fuel filter ee ee ee oe oe ar ry 1 25-, 30 bhp
       continuation: up to Engine No, 3 399 999
       min_conf: 358
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111127179'
+      description: Plug ~ Fuel filter 2.0.0
+      quantity:
+      applicability: up to Engine No. 3 399 999
+      applicability_inline: false
+      type_and_model: 25,30 bhp
+      text: 111127179 Plug ~ Fuel filter 2.0.0... 0..00ceeeeceee eee | 25,30 bhp
+      continuation: up to Engine No. 3 399 999
+      min_conf: 560
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3875,7 +3986,7 @@ rows:
   marker:
   part_no: 111 127 181
   part_no_norm: '111127181'
-  description: Gasket 15.2X18.5X1 Fue'I filter plug
+  description: Gasket 15.2X18.5X1 Fuel filter plug
   quantity: '1'
   applicability: up to Engine No. 3 399 999
   applicability_inline: false
@@ -3919,6 +4030,19 @@ rows:
       text: 40 111.127 181 Gasket 15.2X18.5%1 — Fuel filter plug ......... 1 25-, 30 bhp
       continuation: up to Engine No. 3 399 999
       min_conf: 356
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 127 181
+      description: Gasket 15.2X18.5%1 — Fuel filter plug
+      quantity:
+      applicability: up to Engine No. 3 399 999
+      applicability_inline: false
+      type_and_model: 25-, 30 bhp
+      text: 111 127 181 Gasket 15.2X18.5%1 — Fuel filter plug ....... 25-, 30 bhp
+      continuation: up to Engine No. 3 399 999
+      min_conf: 491
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3983,11 +4107,23 @@ rows:
       text: "\"413127183 Gasket — Cover ...........0..000- veceeeeeees 1 30-, 34-, 42-, 44 bhp"
       continuation: from Engine No. 3 400 000
       min_conf: 550
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '113127183'
+      description: oo Gasket — Cover . Lice eeveeeee es
+      quantity:
+      applicability: from Engine No. 3 400 000
+      applicability_inline: false
+      type_and_model: 30-, 34-, 42-, 44 bhp
+      text: "\"113127183 oo Gasket — Cover . Lice eeveeeee es 30-, 34-, 42-, 44 bhp"
+      continuation: from Engine No. 3 400 000
+      min_conf: 553
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4102,12 +4238,25 @@ rows:
       text: 43113127187 Bolt, hex. head — Cover ...... veseee ens beenees 1 30-, 34-, 42-, 44 bhp
       continuation: from Engine No. 3 400 000
       min_conf: 375
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 43
+      key_prefix:
+      marker:
+      part_no: '113127187'
+      description: ": | Bolt, hex. head — Cover 000"
+      quantity: '30'
+      applicability: from Engine No. 3 400
+      applicability_inline: false
+      type_and_model: |-
+        34-, 42-, 44 bhp
+        a
+      text: "“43 oO 113127187 : | Bolt, hex. head — Cover 000 .......0.ccecseeeeeees . 1 30-, 34-, 42-, 44 bhp"
+      continuation: from Engine No. 3 400 a
+      min_conf: 179
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4169,6 +4318,19 @@ rows:
       text: 44 — 113-127 189 Gasket 5X9,5X1 — Bolt, hex. head ..........., 1 30-, 34-, 42-, 44 bhp
       continuation: "=: _ from Engine No. 3 400 000"
       min_conf: 248
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113127 189
+      description: Gasket 5X9.5X1 — Bolt, hex. head
+      quantity: '30'
+      applicability: ". _ from Engine Ne. 3 400 000"
+      applicability_inline: false
+      type_and_model: 34-, 42-, . 44 bhp
+      text: hh 113-127 189 Gasket 5X9.5X1 — Bolt, hex. head ............ 1 30-, 34-, 42-, . 44 bhp
+      continuation: ". _ from Engine Ne. 3 400 000"
+      min_conf: 239
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4233,6 +4395,19 @@ rows:
       text: 45 111 127 303 Intermediate flange ~ Fuel pump .............. 1 25-, 30 bhp
       continuation: ", up to Engine No. 3 399 999"
       min_conf: 238
+    third:
+      key: 45
+      key_prefix:
+      marker:
+      part_no: 111 127303
+      description: "—s Intermediate flange ~ Fuel pump"
+      quantity: '25'
+      applicability:
+      applicability_inline: false
+      type_and_model: 30 bhp
+      text: "- . 7 45 111 127303 —s Intermediate flange ~ Fuel pump .............. 1 25-, 30 bhp"
+      continuation:
+      min_conf: 150
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4297,6 +4472,19 @@ rows:
       text: "& hb 443127303 ‘Intermediate flange — Fuel pump .............. 1 30-, 34-, 42-, 44 bhp"
       continuation: "; from Engine No. 3 400 000"
       min_conf: 168
+    third:
+      key: 7
+      key_prefix:
+      marker:
+      part_no: 413 127 303
+      description: "‘Intermediate flange — Fuel pump veceeeeeeneeee"
+      quantity: '30'
+      applicability: "|"
+      applicability_inline: false
+      type_and_model: 34-, 42-, 44 bhp
+      text: 7 hb 413 127 303 ‘Intermediate flange — Fuel pump veceeeeeeneeee 1 30-, 34-, 42-, 44 bhp
+      continuation: "|"
+      min_conf: 181
   disagreements:
   - part_no
   confidence: needs checking
@@ -4369,12 +4557,23 @@ rows:
       text: 47111127307 Push rod ~ Fuel pump ..............000.20000e 1 25-, 30 bhp —
       continuation: up to Engine No. 3 399 999 -
       min_conf: 388
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 47
+      key_prefix:
+      marker:
+      part_no: 111127 307
+      description: Push rod — Fuel pump
+      quantity: '25'
+      applicability:
+      applicability_inline: false
+      type_and_model: 30 bhp wo
+      text: ": 47 111127 307 Push rod — Fuel pump .............00-0000000. | 1 25-, 30 bhp wo"
+      continuation:
+      min_conf: 148
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4436,6 +4635,21 @@ rows:
       text: 48 = 113127307 Push rod — Fuel pump. ...........0.ceeeeeeeeas 1 30-, 34-, 42-, 44 bhp
       continuation: _ from Engine No. 3 400 000
       min_conf: 245
+    third:
+      key: 7
+      key_prefix:
+      marker:
+      part_no: 113 127 307
+      description: Push rod — Fuel PUMP oe. ees cece ee eeeeeeee ees
+      quantity:
+      - '1'
+      - '30'
+      applicability:
+      applicability_inline: false
+      type_and_model: 34-, 42-, 44 bhp
+      text: 'a7: 113 127 307 Push rod — Fuel PUMP oe. ees cece ee eeeeeeee ees 1 30-, 34-, 42-, 44 bhp'
+      continuation:
+      min_conf: 207
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4500,6 +4714,21 @@ rows:
       text: 49. 111127311 Gasket — Fuel pump .......... 00.0 e case es eeee 2 25-, 30 bhp
       continuation: up to Engine No. 3 399 999
       min_conf: 256
+    third:
+      key: 7
+      key_prefix:
+      marker:
+      part_no: '111127311'
+      description: "| Gasket up to — Engine Fuel pump No."
+      quantity:
+      - '2'
+      - '25'
+      applicability:
+      applicability_inline: false
+      type_and_model: 30 bhp
+      text: 49. 7 oO 111127311 | Gasket up to — Engine Fuel pump No. 3 ..........0.0ceceecueneee 399 999 | | 2 | 25-, 30 bhp
+      continuation:
+      min_conf: 219
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4566,6 +4795,19 @@ rows:
       text: ". 50 113 127 311 Gasket under intermediate flange ............; 1 30-, 34-, 42-, 44 bhp"
       continuation: "- from Engine No. 3 400 000 mS"
       min_conf: 213
+    third:
+      key: 50
+      key_prefix:
+      marker:
+      part_no: '113127311'
+      description: Gasket under intermediate flange
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 34s, 42+, 44 bhp
+      text: "-- 50 113127311 Gasket under intermediate flange ............. . 1. 30+, 34s, 42+, 44 bhp"
+      continuation:
+      min_conf: 168
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4630,6 +4872,19 @@ rows:
       text: 51. 113 127 313 Gasket, under intermediate flange .......-.0e0 1 30-, 34-, 42-, 44 bhp
       continuation: trom Engine No. 3 400 000
       min_conf: 265
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '113127313'
+      description: Gasket under intermediate flange
+      quantity: '30'
+      applicability:
+      applicability_inline: false
+      type_and_model: 34-, 42-, 44 bhp
+      text: "“Sf. 113127313 Gasket under intermediate flange ............. 1 30-, 34-, 42-, 44 bhp"
+      continuation:
+      min_conf: 240
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4694,6 +4949,19 @@ rows:
       text: _ 111 127 511 Fuel line, to carburetor, 8 mm dia. ............. 1 25 bhp
       continuation: up to Engine No. 20 — 518 652
       min_conf: 259
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '441127511'
+      description: Fuel line, to carburetor, 8 mm dia
+      quantity: '25'
+      applicability:
+      applicability_inline: false
+      type_and_model: bhp
+      text: "= 441127511 Fuel line, to carburetor, 8 mm dia. ....-.. cece, 1 25 bhp"
+      continuation:
+      min_conf: 266
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4767,6 +5035,21 @@ rows:
         from Engine No. 20 — 518 653 up to 3 399 999 .
         .
       min_conf: 250
+    third:
+      key: 52
+      key_prefix:
+      marker:
+      part_no: 11127511 A
+      description: Fuel line, to carburetor, 6mm dia
+      quantity:
+      - '1'
+      - '25'
+      applicability: "— from Engine No. 20 — 518 653 up to 3 399 999"
+      applicability_inline: false
+      type_and_model: 30 bhp ant
+      text: 52 11127511 A Fuel line, to carburetor, 6mm dia. .. vets eenaes 1 25-, 30 bhp ant
+      continuation: "— from Engine No. 20 — 518 653 up to 3 399 999"
+      min_conf: 255
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4841,6 +5124,23 @@ rows:
         (325 mm) .
         from Engine No. 3 400 000
       min_conf: 249
+    third:
+      key: 53
+      key_prefix:
+      marker:
+      part_no: N 203551
+      description: "— Fuel hose 5X2.5 from pump to carburetor"
+      quantity: '30'
+      applicability: |-
+        (325 mm) |
+        from Engine No. 3 400 000
+      applicability_inline: false
+      type_and_model: 34, 42+, | 4 bhp
+      text: "- 53) N 203551 — Fuel hose 5X2.5 from pump to carburetor ...... * 30, 34, 42+, | 4 bhp"
+      continuation: |-
+        (325 mm) |
+        from Engine No. 3 400 000
+      min_conf: 167
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4908,6 +5208,21 @@ rows:
       text: 54 111127521 A Fuel line 6 mm dia. to pump ................5. 1 25-, 30 bhp
       continuation:
       min_conf: 256
+    third:
+      key: 54
+      key_prefix:
+      marker:
+      part_no: 111127521 A
+      description: Fuel line 6 mm dia. to pump
+      quantity:
+      - '1'
+      - '25'
+      applicability:
+      applicability_inline: false
+      type_and_model: 30 bhp
+      text: 54 111127521 A Fuel line 6 mm dia. to pump .................. 1 25-, 30 bhp
+      continuation:
+      min_conf: 243
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4960,6 +5275,19 @@ rows:
       text: a trom Engine No. 20 ~ 518 653 up to 3 399.999
       continuation:
       min_conf: 282
+    third:
+      key: 20
+      key_prefix:
+      marker:
+      part_no: 518 653
+      description: up to 3 399.999
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: re from Engine No. 20 — 518 653 up to 3 399.999
+      continuation:
+      min_conf: 268
   disagreements:
   - part_no
   confidence: needs checking
@@ -5027,6 +5355,19 @@ rows:
       text: 55 113127521A Fuel line to pump ........... 2.0000 c eee eee eee 1 30-, 34-, 42-, 44 bhp
       continuation: from Engine No. 3-400 000
       min_conf: 251
+    third:
+      key: 55
+      key_prefix:
+      marker:
+      part_no: 143127521A
+      description: Fuel line to pump
+      quantity: '30'
+      applicability:
+      applicability_inline: false
+      type_and_model: 34-, 42+, 44 bhp
+      text: 55 143.127521A Fuel line to pump ..........cc.eceeeeeeeeeeene 4 30-, 34-, 42+, 44 bhp
+      continuation:
+      min_conf: 214
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5095,6 +5436,21 @@ rows:
         ,
         up to Engine No. 20 — 518 652
       min_conf: 250
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 244127 521
+      description: "| Fuel line 8 mm dia. to pump"
+      quantity: '25'
+      applicability: up to Engine No. 20 — 518 652 -
+      applicability_inline: false
+      type_and_model: |-
+        bhp
+        | -
+      text: "= | 244127 521 | Fuel line 8 mm dia. to pump ......2.......0... 0 1 25 bhp"
+      continuation: up to Engine No. 20 — 518 652 - | -
+      min_conf: 232
   disagreements:
   - part_no
   confidence: needs checking
@@ -5160,6 +5516,19 @@ rows:
       type_and_model: 25 bhp
       text: "- 111 127 531 Nipple 8X1... .. ec cee ee ee teens 2 25 bhp"
       continuation: 'up to Engine No. 20 — 518 652:'
+      min_conf: 352
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111127531'
+      description: Nipple 8X10
+      quantity: '2'
+      applicability: up to Engine No. 20-518 652°
+      applicability_inline: false
+      type_and_model: 25 bhp
+      text: "~ 111127531 Nipple 8X10 ....... cece eee eececcneseectees 2 25 bhp"
+      continuation: up to Engine No. 20-518 652°
       min_conf: 352
   disagreements: []
   confidence: readings agree
@@ -5258,6 +5627,19 @@ rows:
         from Engine No. 20 — 518 653 up to 3 399 999 2 25-, 30 bhp
         from Engine No. 3 400 000 1 30-, 34-, 42-, 44 bhp
       min_conf: 343
+    third:
+      key: 56
+      key_prefix:
+      marker:
+      part_no: 111127531A
+      description: Nipple 6X1 oo
+      quantity: '2'
+      applicability: a from Engine No. 20 — 518 653 up to 3 399 999
+      applicability_inline: false
+      type_and_model: 25-, 30 bhp
+      text: 56 111127531A Nipple 6X1 oo... ccc cece cece eee eee tees eens
+      continuation: a from Engine No. 20 — 518 653 up to 3 399 999 2 25-, 30 bhp
+      min_conf: 343
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5320,6 +5702,19 @@ rows:
       applicability_inline: false
       type_and_model: 30-, 34-, 42-, 44 bhp
       text: 57 111127537 A Clip — Fuel hose .......... sec ee ce ece cece eees 2 30-, 34-, 42-, 44 bhp
+      continuation: from Engine No. 3 400 000
+      min_conf: 343
+    third:
+      key: 57
+      key_prefix:
+      marker:
+      part_no: 111 127537A
+      description: Clip — Fuel hose
+      quantity: '2'
+      applicability: from Engine No. 3 400 000
+      applicability_inline: false
+      type_and_model: 30-, 34-, 42-, 44 bhp
+      text: 57 111 127537A Clip — Fuel hose .........c.ccecceeeeceeeseee 2 30-, 34-, 42-, 44 bhp
       continuation: from Engine No. 3 400 000
       min_conf: 343
   disagreements: []
@@ -5386,6 +5781,19 @@ rows:
       text: "- 111 127 541 Union nut — Fuel line 8 mm dia. ..........0.60- 2 25 bhp"
       continuation: up fo Engine No. 20 — 518 652
       min_conf: 351
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 127 541
+      description: Union nut — Fuel line 8 mm dia
+      quantity: '2'
+      applicability: up to Engine No. 20 — 518 652
+      applicability_inline: false
+      type_and_model: 25 bhp
+      text: _ 111 127 541 Union nut — Fuel line 8 mm dia. .........00000 2 25 bhp
+      continuation: up to Engine No. 20 — 518 652
+      min_conf: 352
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5407,27 +5815,15 @@ rows:
   part_no: 111 127 541 A
   part_no_norm: 111127541A
   description: Union nut - Fuel line 6 mm dia
-  quantity:
-  - '2'
-  - '1'
-  applicability: |-
-    from Engine No. 20 - 518 653 up to 3 399 999
-    from Engine No. 3 400 000
+  quantity: '2'
+  applicability: ". from Engine No. 20 — 518 653 up to 3 399 999 |"
   applicability_inline: false
   chassis_from:
   chassis_to:
+    printed: 3 399 999
+    seq: 3399999
+    format: 7-digit
   chassis_ranges:
-  - text: from Engine No. 20 - 518 653 up to 3 399 999
-    quantity: '2'
-    chassis_from:
-    chassis_to:
-      printed: 3 399 999
-      seq: 3399999
-      format: 7-digit
-  - text: from Engine No. 3 400 000
-    quantity: '1'
-    chassis_from:
-    chassis_to:
   option_codes: []
   type_and_model: |-
     25-, 30 bhp
@@ -5475,13 +5871,23 @@ rows:
       text: 58 111127541 A Union nut — Fuel line 6 mm dia. ...............
       continuation: from Engine No. 20 — 518 653 up to 3 399 999 2 25-, 30 bhp
       min_conf: 343
-  disagreements:
-  - quantity
-  - applicability
-  confidence: needs checking
+    third:
+      key: 58
+      key_prefix:
+      marker:
+      part_no: 111127 541A
+      description: Union nut — Fuel line 6 mm dia. Le ceeueeeeeucs
+      quantity: '2'
+      applicability: ". from Engine No. 20 — 518 653 up to 3 399 999 |"
+      applicability_inline: false
+      type_and_model: 25-, 30 bhp
+      text: 58 111127 541A Union nut — Fuel line 6 mm dia. Le ceeueeeeeucs
+      continuation: ". from Engine No. 20 — 518 653 up to 3 399 999 | 2 25-, 30 bhp"
+      min_conf: 343
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - qty_differs
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5531,6 +5937,19 @@ rows:
       text: NL from Engine No. 3 400 000 4 30-, 34-, 42-, 44 bhp
       continuation:
       min_conf: 101
+    third:
+      key: 3
+      key_prefix:
+      marker:
+      part_no: 400000 1 30
+      description: oo .
+      quantity: '1'
+      applicability: from Engine No. 3 400000
+      applicability_inline: true
+      type_and_model: 30+, 34-, 42-, 44 bhp
+      text: oo . from Engine No. 3 400000 1 30+, 34-, 42-, 44 bhp
+      continuation:
+      min_conf: 103
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -5555,14 +5974,15 @@ rows:
   description: Adapter
   quantity: "×"
   applicability: |-
-    (8 mm line with M 12 X 1.5 connection)
-    up to Engine No. 20-518 652
+    (8 mm line with M 121.5 connection)
+    up to Engine No. 20— 518 652
+    s
   applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
   option_codes:
-  - M 12
+  - M 121
   type_and_model: 25 bhp
   position: ill6-k3
   position_status: suggested
@@ -5607,11 +6027,29 @@ rows:
         (8 mm line with M 121.5 connection)
         up to Engine No. 20-518 652
       min_conf: 350
-  disagreements:
-  - applicability
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 127 555
+      description: Adapter
+      quantity: "×"
+      applicability: |-
+        (8 mm line with M 121.5 connection)
+        up to Engine No. 20— 518 652
+        s
+      applicability_inline: false
+      type_and_model: 25 bhp
+      text: "- 111 127 555 Adapter ......... cece cece cece cece eect en ecees x 25 bhp"
+      continuation: |-
+        (8 mm line with M 121.5 connection)
+        up to Engine No. 20— 518 652
+        s
+      min_conf: 350
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5679,6 +6117,19 @@ rows:
         :
         i
       min_conf: 350
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 13 818 1
+      description: Sealing washer A 12X16 DIN 7603
+      quantity: "×"
+      applicability: up to Engine No. 20— 518 652
+      applicability_inline: false
+      type_and_model: 25 bhp
+      text: _ N 13 818 1 Sealing washer A 12X16 DIN 7603 .......... 1. x. 25 bhp
+      continuation: up to Engine No. 20— 518 652
+      min_conf: 350
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5741,6 +6192,19 @@ rows:
       applicability_inline: false
       type_and_model: 25 bhp
       text: "- N 20 091 1 Grommet — Fuel line 8 mm dia. ................ 1 25 bhp"
+      continuation: up to Engine No. 20 — 518 652
+      min_conf: 350
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 200911
+      description: Grommet — Fuel line 8 mm dia
+      quantity: '1'
+      applicability: up to Engine No. 20 — 518 652
+      applicability_inline: false
+      type_and_model: 25 bhp
+      text: "- N 200911. Grommet — Fuel line 8 mm dia. ................ 1 25 bhp"
       continuation: up to Engine No. 20 — 518 652
       min_conf: 350
   disagreements: []
@@ -5806,6 +6270,19 @@ rows:
       type_and_model:
       text: 59 311 971 913 Grommet — Fuel line 6 mm dia. ............... 1
       continuation: "-from Engine No. 20-518 653"
+      min_conf: 341
+    third:
+      key: 59
+      key_prefix:
+      marker:
+      part_no: 311 971 913
+      description: Grommet — Fuel line 6 mm dia
+      quantity: '1'
+      applicability: "-from Engine No. 20-518 653."
+      applicability_inline: false
+      type_and_model:
+      text: 59 311 971 913 Grommet — Fuel line 6 mm dia. ............... 1
+      continuation: "-from Engine No. 20-518 653."
       min_conf: 341
   disagreements: []
   confidence: readings agree
@@ -5874,6 +6351,19 @@ rows:
       continuation: |-
         from Engine No. 3 400 000
         \
+      min_conf: 340
+    third:
+      key: 60
+      key_prefix:
+      marker:
+      part_no: '311127525'
+      description: Clamp — Fuel line
+      quantity: '1'
+      applicability: from Engine No. 3 400 000
+      applicability_inline: false
+      type_and_model: 30-, 34-, 42-, 44 bhp
+      text: 60 311127525. Clamp — Fuel line .........secceeeecceeceeees 1 30-, 34-, 42-, 44 bhp
+      continuation: from Engine No. 3 400 000
       min_conf: 340
   disagreements: []
   confidence: readings agree

@@ -4,7 +4,7 @@
 edition:
   id: vw-tpl-1963-08
   title: VW Transporter Parts List 1960-1967 (August 1963)
-  source_file: August 1963 VW Transporter Parts List 1960-1967.pdf
+  source_file: August_1963_VW_Transporter_Parts_List_1960-1967.pdf
   source_sha256: 9ca023e3b7704c381f4f8f21fe8c02e9d993d4c519952de89595786fa95611a9
 illustration:
   number: '41'
@@ -16,19 +16,37 @@ illustration:
     - 485
   lists:
     pdf_pages:
+    - 486
+    - 487
     - 488
     - 489
     - 490
     - 491
     - 494
 conventions:
-  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4). No AI or person reading.'
+  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4; third = tesseract 5 on the page enlarged 1.5 times, used only to break ties). No AI or person reading.'
   part_no: the chosen reading's part number with the book's usual spacing ("211 609 237 C") when its shape is recognised, otherwise as read; each reading's raw text is in readings
-  confidence: '"readings agree" or "needs checking"; computed only from the two machine readings and the part-number shape rules'
+  confidence: '"readings agree" or "needs checking"; computed only from the machine readings and the part-number shape rules. Where the two main readings differ and the third reads a field as one of them, two of three agree and that value is used (reason third_reading_decided)'
   cross_edition: 'Main Group 6 only: whether the part number also appears in tesseract''s reading of the site''s 1958-67 scans. Not found does not mean wrong.'
   position: 'suggested: a keyed row starts a position; following rows without a key join it'
   status: unverified until a person confirms or corrects the row
 pages:
+- pdf_page: 486
+  printed_page: 8-71
+  revision_stamp: Typ 2 20/87
+  stamp_readings:
+    pdf_text: Typ 2 28/67
+    tesseract: Typ 2 20/87
+    footer: Typ 2 20/67
+  stamp_status: unverified
+- pdf_page: 487
+  printed_page: 8-72
+  revision_stamp:
+  stamp_readings:
+    pdf_text:
+    tesseract:
+    footer:
+  stamp_status: unverified
 - pdf_page: 488
   printed_page: 8-73
   revision_stamp: Typ 2 30/68
@@ -71,6 +89,38 @@ pages:
   stamp_status: unverified
 callouts: []
 positions:
+- id: ill41-k1
+  label: Key 1
+  key: 1
+  status: suggested
+- id: ill41-k2
+  label: Key 2
+  key: 2
+  status: suggested
+- id: ill41-k3
+  label: Key 3
+  key: 3
+  status: suggested
+- id: ill41-k4
+  label: Key 4
+  key: 4
+  status: suggested
+- id: ill41-k5
+  label: Key 5
+  key: 5
+  status: suggested
+- id: ill41-k6
+  label: Key 6
+  key: 6
+  status: suggested
+- id: ill41-k20
+  label: Key 20
+  key: 20
+  status: suggested
+- id: ill41-k13
+  label: Key 13
+  key: 13
+  status: suggested
 - id: ill41-k17
   label: Key 17
   key: 17
@@ -82,10 +132,6 @@ positions:
 - id: ill41-k19
   label: Key 19
   key: 19
-  status: suggested
-- id: ill41-k20
-  label: Key 20
-  key: 20
   status: suggested
 - id: ill41-k21
   label: Key 21
@@ -207,22 +253,6 @@ positions:
   label: Key 50
   key: 50
   status: suggested
-- id: ill41-k1
-  label: Key 1
-  key: 1
-  status: suggested
-- id: ill41-k2
-  label: Key 2
-  key: 2
-  status: suggested
-- id: ill41-k3
-  label: Key 3
-  key: 3
-  status: suggested
-- id: ill41-k6
-  label: Key 6
-  key: 6
-  status: suggested
 - id: ill41-k7
   label: Key 7
   key: 7
@@ -248,6 +278,3766 @@ positions:
   key: 12
   status: suggested
 rows:
+- id: ill41-8-71-01
+  edition: vw-tpl-1963-08
+  printed_page: 8-71
+  pdf_page: 486
+  row_order: 1
+  key:
+  key_prefix:
+  marker:
+  part_no: 211 845 101
+  part_no_norm: '211845101'
+  description: Glass - Wlndshleld
+  quantity: '2'
+  applicability: up to Chassis No. 20 -117 901
+  applicability_inline: true
+  chassis_from:
+  chassis_to:
+    printed: 20 -117 901
+    seq: 117901
+    format: 20-NNN NNN
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position:
+  position_status: suggested
+  bbox_px:
+  - 426
+  - 689
+  - 2422
+  - 800
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211845101'
+      description: Glass - Wlndshleld
+      quantity: '2'
+      applicability: up to Chassis No. 20 -117 901
+      applicability_inline: true
+      type_and_model:
+      text: 211845101 Glass - Wlndshleld up to Chassis No. 20 -117 901 2
+      continuation:
+      min_conf: 548
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: '214845101'
+      description: Glass - Windshleld up-to Chassis No. 20-117 901
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 214845101 Glass - Windshleld up-to Chassis No. 20-117 901
+      continuation:
+      min_conf: 548
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '241845101'
+      description: Glass — Windshleld up-to Chassis No. 20-117901
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 241845101 Glass — Windshleld up-to Chassis No. 20-117901 2"
+      continuation:
+      min_conf: 363
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons:
+  - part_no_confirmed_elsewhere
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '41'
+  cross_edition: not_available
+- id: ill41-8-71-02
+  edition: vw-tpl-1963-08
+  printed_page: 8-71
+  pdf_page: 486
+  row_order: 2
+  key: 1
+  key_prefix:
+  marker:
+  part_no: 211 845 101 A
+  part_no_norm: 211845101A
+  description: Glass - Windshield
+  quantity: '2'
+  applicability: from Chassis No. 20 - 1.17 902
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill41-k1
+  position_status: suggested
+  bbox_px:
+  - 427
+  - 805
+  - 2422
+  - 940
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key: 1
+      key_prefix:
+      marker:
+      part_no: 211 845101 A
+      description: Glass - Windshield
+      quantity: '2'
+      applicability: from Chassis No. 20 - 1.17 902
+      applicability_inline: false
+      type_and_model:
+      text: 1 211 845101 A Glass - Windshield •.•.•..••.. ; ...•••.•••.... 2
+      continuation: from Chassis No. 20 - 1.17 902
+      min_conf: 358
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 845101 A
+      description: Gtass ~ Windshield
+      quantity:
+      applicability: from Chassis No. 20 ~117 902
+      applicability_inline: false
+      type_and_model:
+      text: 211 845101 A Gtass ~ Windshield ...........:.....
+      continuation: from Chassis No. 20 ~117 902
+      min_conf: 481
+    third:
+      key: 1
+      key_prefix:
+      marker:
+      part_no: 211 B45 101A
+      description: Glass ~ Windshield
+      quantity: '2'
+      applicability: "=. _ from Chassis No. 20-117902 _"
+      applicability_inline: false
+      type_and_model: ey
+      text: 1-211. B45 101A Glass ~ Windshield ..........0c.ccceeeeeeeeee 2
+      continuation: "=. _ from Chassis No. 20-117902 _ | ey"
+      min_conf: 515
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '41'
+  cross_edition: not_available
+- id: ill41-8-71-03
+  edition: vw-tpl-1963-08
+  printed_page: 8-71
+  pdf_page: 486
+  row_order: 3
+  key:
+  key_prefix:
+  marker:
+  part_no: 211 845 101 B
+  part_no_norm: 211845101B
+  description: Glass - Windshield ('laminated)
+  quantity: "×"
+  applicability: up to Chassis No. 20 - 117 901
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+    printed: 20 - 117 901
+    seq: 117901
+    format: 20-NNN NNN
+  chassis_ranges:
+  option_codes:
+  - M90
+  type_and_model: M90
+  position: ill41-k1
+  position_status: suggested
+  bbox_px:
+  - 426
+  - 959
+  - 2422
+  - 1093
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 845 101 B
+      description: Glass - Windshield ('laminated)
+      quantity: "×"
+      applicability: up to Chassis No. 20 - 117 901
+      applicability_inline: false
+      type_and_model: M90
+      text: 211 845 101 B Glass - Windshield ('laminated) •...•••.•••••••• X M90
+      continuation: up to Chassis No. 20 - 117 901
+      min_conf: 480
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 845101B
+      description: Glass ~ Windshield (laminated)
+      quantity:
+      applicability: up fo Chassis No. 20-117 901
+      applicability_inline: false
+      type_and_model:
+      text: 211 845101B Glass ~ Windshield (laminated) .....
+      continuation: up fo Chassis No. 20-117 901
+      min_conf: 480
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 241 845101B
+      description: "| Glass - Windshield (laminated)"
+      quantity:
+      applicability: up to Chassis No. 20 — 117 901
+      applicability_inline: false
+      type_and_model: M90
+      text: "- 241 845101B | Glass - Windshield (laminated) ................ fo xX | M90"
+      continuation: up to Chassis No. 20 — 117 901
+      min_conf: 358
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '41'
+  cross_edition: not_available
+- id: ill41-8-71-04
+  edition: vw-tpl-1963-08
+  printed_page: 8-71
+  pdf_page: 486
+  row_order: 4
+  key:
+  key_prefix:
+  marker:
+  part_no: 211 845 101 E
+  part_no_norm: 211845101E
+  description: Glass left - Windshield (laminated)
+  quantity: '1'
+  applicability: from Chassis No. 20 - 117 902
+  applicability_inline: false
+  chassis_from:
+    printed: 20 - 117 902
+    seq: 117902
+    format: 20-NNN NNN
+  chassis_to:
+  chassis_ranges:
+  option_codes:
+  - M90
+  type_and_model: M90
+  position: ill41-k1
+  position_status: suggested
+  bbox_px:
+  - 427
+  - 1091
+  - 2422
+  - 1246
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 845101 E
+      description: Glass left - Windshield (laminated)
+      quantity: '1'
+      applicability: from Chassis No. 20 - 117 902
+      applicability_inline: false
+      type_and_model: M90
+      text: 211 845101 E Glass left - Windshield (laminated) .•••••••.•••• 1 M90
+      continuation: from Chassis No. 20 - 117 902
+      min_conf: 481
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211845101E
+      description: Glass left ~ Windshield (laminated) ..
+      quantity:
+      applicability: a from Chassis No. 20 — 117 902
+      applicability_inline: false
+      type_and_model:
+      text: 211.845101E Glass left ~ Windshield (laminated) ..
+      continuation: a from Chassis No. 20 — 117 902
+      min_conf: 566
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 845101E
+      description: ". Glass left ~ Windshield (laminated)"
+      quantity: '41'
+      applicability: from Chassis No. 20— 117 902 ce
+      applicability_inline: false
+      type_and_model: |-
+        90
+        |
+      text: "- 211 845101E . Glass left ~ Windshield (laminated) .... . seacwere 41 OM 90"
+      continuation: from Chassis No. 20— 117 902 ce |
+      min_conf: 357
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '41'
+  cross_edition: not_available
+- id: ill41-8-71-05
+  edition: vw-tpl-1963-08
+  printed_page: 8-71
+  pdf_page: 486
+  row_order: 5
+  key:
+  key_prefix:
+  marker:
+  part_no: 211 845 102 B
+  part_no_norm: 211845102B
+  description: Glass right - Windshield (laminated)
+  quantity: '1'
+  applicability: from Chassis No. 20 - 117 902
+  applicability_inline: false
+  chassis_from:
+    printed: 20 - 117 902
+    seq: 117902
+    format: 20-NNN NNN
+  chassis_to:
+  chassis_ranges:
+  option_codes:
+  - M90
+  type_and_model: M90
+  position: ill41-k1
+  position_status: suggested
+  bbox_px:
+  - 426
+  - 1255
+  - 2422
+  - 1382
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 845102 B
+      description: Glass right - Windshield (laminated)
+      quantity: '1'
+      applicability: from Chassis No. 20 - 117 902
+      applicability_inline: false
+      type_and_model: M90
+      text: "\\.__ 211 845102 B Glass right - Windshield (laminated) ............... 1 M90"
+      continuation: from Chassis No. 20 - 117 902
+      min_conf: 95
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 845102B
+      description: Glass right ~ Windshield (laminated)
+      quantity:
+      applicability: from Chassis No. 20-117 902
+      applicability_inline: false
+      type_and_model:
+      text: 211 845102B Glass right ~ Windshield (laminated)
+      continuation: from Chassis No. 20-117 902
+      min_conf: 481
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 845102B
+      description: Glass right ~ Windshield (laminated)
+      quantity: '1'
+      applicability: from Chassis No. 20 -117 902
+      applicability_inline: false
+      type_and_model: M90
+      text: "~ 211 845102B Glass right ~ Windshield (laminated) ........... 1. M90"
+      continuation: from Chassis No. 20 -117 902 |
+      min_conf: 357
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '41'
+  cross_edition: not_available
+- id: ill41-8-71-06
+  edition: vw-tpl-1963-08
+  printed_page: 8-71
+  pdf_page: 486
+  row_order: 6
+  key:
+  key_prefix:
+  marker:
+  part_no: 211 845 102 C
+  part_no_norm: 211845102C
+  description: Glass right - Windshifd (laminated)
+  quantity: '1'
+  applicability: |-
+    (for USA only)
+    _ from Chassis No. July 1967
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes:
+  - M90
+  type_and_model: M90
+  position: ill41-k1
+  position_status: suggested
+  bbox_px:
+  - 426
+  - 1395
+  - 2422
+  - 1574
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 845102 C
+      description: Glass right - Windshifd (laminated)
+      quantity: '1'
+      applicability: |-
+        (for USA only)
+        from Chassis No. July 1967
+      applicability_inline: false
+      type_and_model: M90
+      text: 211 845102 C Glass right - Windshifd (laminated) ............. 1 M90
+      continuation: |-
+        (for USA only)
+        from Chassis No. July 1967
+      min_conf: 480
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211845102 C
+      description: "=Glass right — Windshild (laminated) ."
+      quantity:
+      applicability: |-
+        (for USA only)
+        from Chassis No; July 196
+      applicability_inline: false
+      type_and_model:
+      text: 211845102 C =Glass right — Windshild (laminated) .
+      continuation: |-
+        (for USA only)
+        from Chassis No; July 196
+      min_conf: 550
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211845102'
+      description: "| C Glass right — Windshild (laminated) . seceeeeeeee"
+      quantity: '4'
+      applicability: |-
+        (for USA only)
+        _ from Chassis No. July 1967
+      applicability_inline: false
+      type_and_model: M 90
+      text: "- 211845102 | C Glass right — Windshild (laminated) . seceeeeeeee 4 M 90"
+      continuation: |-
+        (for USA only)
+        _ from Chassis No. July 1967
+      min_conf: 356
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons:
+  - third_reading_decided
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '41'
+  cross_edition: not_available
+- id: ill41-8-71-07
+  edition: vw-tpl-1963-08
+  printed_page: 8-71
+  pdf_page: 486
+  row_order: 7
+  key:
+  key_prefix:
+  marker:
+  part_no: 211 845 103
+  part_no_norm: '211845103'
+  description: Glass - Windshield (hinged)
+  quantity: '2'
+  applicability: "· up to Chassis No. 20 --.117 901"
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes:
+  - M 113
+  type_and_model: M 113
+  position: ill41-k1
+  position_status: suggested
+  bbox_px:
+  - 425
+  - 1582
+  - 2422
+  - 1717
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 845 103
+      description: Glass - Windshield (hinged)
+      quantity: '2'
+      applicability: "· up to Chassis No. 20 --.117 901"
+      applicability_inline: false
+      type_and_model: M 113
+      text: 211 845 103 Glass - Windshield (hinged) .................... 2 M 113
+      continuation: "· up to Chassis No. 20 --.117 901"
+      min_conf: 479
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 845 103
+      description: Glass ~ Windshield (hinged)
+      quantity:
+      applicability: "-up to Chassis No. 20 = 117 901"
+      applicability_inline: false
+      type_and_model: '113'
+      text: 211 845 103 Glass ~ Windshield (hinged) ....... M 113
+      continuation: "-up to Chassis No. 20 = 117 901"
+      min_conf: 480
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211845103'
+      description: sup Glass to — Chassis Windshield No. (hinged) 20-117 901
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: M113 Ss _ a
+      text: "- 211845103 sup Glass to — Chassis Windshield No. (hinged) 20-117 901 ........-.-6eeeeee - 2 M113 Ss _ a"
+      continuation:
+      min_conf: 365
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '41'
+  cross_edition: not_available
+- id: ill41-8-71-08
+  edition: vw-tpl-1963-08
+  printed_page: 8-71
+  pdf_page: 486
+  row_order: 8
+  key:
+  key_prefix:
+  marker:
+  part_no: 211 845 103 C
+  part_no_norm: 211845103C
+  description: Glass left - Windshield, hinged {laminated)
+  quantity: '1'
+  applicability: from Chassis No. 20 - 117 902
+  applicability_inline: false
+  chassis_from:
+    printed: 20 - 117 902
+    seq: 117902
+    format: 20-NNN NNN
+  chassis_to:
+  chassis_ranges:
+  option_codes:
+  - M 113
+  - M 132
+  type_and_model: M 113, M 132
+  position: ill41-k1
+  position_status: suggested
+  bbox_px:
+  - 425
+  - 1714
+  - 2422
+  - 1845
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 845103 C
+      description: Glass left - Windshield, hinged {laminated)
+      quantity: '1'
+      applicability: from Chassis No. 20 - 117 902
+      applicability_inline: false
+      type_and_model: M 113, M 132
+      text: 211 845103 C Glass left - Windshield, hinged {laminated) 1 M 113, M 132
+      continuation: from Chassis No. 20 - 117 902
+      min_conf: 479
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 845103
+      description: ". C = Glass leff - Windshield, hinged (laminated)"
+      quantity:
+      applicability: from Chassis No. 20-117 902
+      applicability_inline: false
+      type_and_model: 113, M 132
+      text: 211 845103 . C = Glass leff - Windshield, hinged (laminated) M 113, M 132
+      continuation: from Chassis No. 20-117 902
+      min_conf: 479
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211  845 103 C
+      description: Glass left — Windshield, hinged (laminated)
+      quantity: '1'
+      applicability: from Chassis No. 20-117 902
+      applicability_inline: false
+      type_and_model: |-
+        M113,M132
+        en
+      text: "- 211 | 845 103 C Glass left — Windshield, hinged (laminated) ...... 1 M113,M132"
+      continuation: from Chassis No. 20-117 902 en
+      min_conf: 358
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons:
+  - third_reading_decided
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '41'
+  cross_edition: not_available
+- id: ill41-8-71-09
+  edition: vw-tpl-1963-08
+  printed_page: 8-71
+  pdf_page: 486
+  row_order: 9
+  key: 2
+  key_prefix:
+  marker:
+  part_no: 211 845 104 B
+  part_no_norm: 211845104B
+  description: Glass right - Windshield, hinged (laminated)
+  quantity: '1'
+  applicability: from Chassis No. 20 - 117 902
+  applicability_inline: false
+  chassis_from:
+    printed: 20 - 117 902
+    seq: 117902
+    format: 20-NNN NNN
+  chassis_to:
+  chassis_ranges:
+  option_codes:
+  - M 113
+  - M 132
+  type_and_model: M 113, M 132
+  position: ill41-k2
+  position_status: suggested
+  bbox_px:
+  - 424
+  - 1853
+  - 2422
+  - 2005
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key: 2
+      key_prefix:
+      marker:
+      part_no: 211 845104 B
+      description: Glnss right - Windshield, hinged (laminated)
+      quantity: '1'
+      applicability: from Chassis No. 20 - 117 902
+      applicability_inline: false
+      type_and_model: M 113, M 132
+      text: 2 211 845104 B Glnss right - Windshield, hinged (laminated) .... 1 M 113, M 132
+      continuation: from Chassis No. 20 - 117 902
+      min_conf: 355
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 845104B
+      description: Glass right ~ Windshield, hinged (laminated)
+      quantity:
+      applicability: "'”. from Chassis No. 20 ~ 117 902"
+      applicability_inline: false
+      type_and_model: 113, M132
+      text: 211 845104B Glass right ~ Windshield, hinged (laminated) M 113, M132
+      continuation: "'”. from Chassis No. 20 ~ 117 902"
+      min_conf: 479
+    third:
+      key: 2
+      key_prefix:
+      marker:
+      part_no: 211845104B
+      description: "—. Glass from right Chassis — Windshield, No. 20 — 117 hinged 902 (laminated)"
+      quantity: '1'
+      applicability: "."
+      applicability_inline: false
+      type_and_model: M113, | M132
+      text: 2 211845104B —. Glass from right Chassis — Windshield, No. 20 — 117 hinged 902 (laminated) .... 1 M113, | M132
+      continuation: "."
+      min_conf: 355
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '41'
+  cross_edition: not_available
+- id: ill41-8-71-10
+  edition: vw-tpl-1963-08
+  printed_page: 8-71
+  pdf_page: 486
+  row_order: 10
+  key:
+  key_prefix:
+  marker:
+  part_no: 211 845 121
+  part_no_norm: '211845121'
+  description: Weatherstrip left - Windshield glass 211 845 101/B
+  quantity: '1'
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill41-k2
+  position_status: suggested
+  bbox_px:
+  - 422
+  - 2003
+  - 2422
+  - 2092
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 845121
+      description: Weatherstrip left - Windshield glass 211 845 101/B
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211 845121 Weatherstrip left - Windshield glass 211 845 101/B 1
+      continuation:
+      min_conf: 477
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211845121'
+      description: Weatherstrip left - Windshield glass 211 845 101/B
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211845121 Weatherstrip left - Windshield glass 211 845 101/B
+      continuation:
+      min_conf: 544
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211845121'
+      description: Weatherstrip left - Windshield glass 211.845101/B
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: "| oe"
+      text: "- 211845121 Weatherstrip left - Windshield glass 211.845101/B 1 | oe"
+      continuation:
+      min_conf: 354
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '41'
+  cross_edition: not_available
+- id: ill41-8-71-11
+  edition: vw-tpl-1963-08
+  printed_page: 8-71
+  pdf_page: 486
+  row_order: 11
+  key: 3
+  key_prefix:
+  marker:
+  part_no: 211 845 121 A
+  part_no_norm: 211845121A
+  description: Weatherstrip left
+  quantity: '1'
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill41-k3
+  position_status: suggested
+  bbox_px:
+  - 423
+  - 2087
+  - 2422
+  - 2192
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key: 3
+      key_prefix:
+      marker:
+      part_no: 211 845 121 A
+      description: Weatherstrip left
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 3 211 845 121 A Weatherstrip left ............................ 1
+      continuation:
+      min_conf: 353
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211845121A
+      description: Weatherstrip lett —
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211845121A Weatherstrip lett — ...........000ee eee
+      continuation:
+      min_conf: 565
+    third:
+      key: 3
+      key_prefix:
+      marker:
+      part_no: 241845121A
+      description: Weatherstrip left —
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 3) -241845121A Weatherstrip left — ..........cccceseeeeeeeeees 1
+      continuation:
+      min_conf: 342
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '41'
+  cross_edition: not_available
+- id: ill41-8-71-12
+  edition: vw-tpl-1963-08
+  printed_page: 8-71
+  pdf_page: 486
+  row_order: 12
+  key:
+  key_prefix:
+  marker:
+  part_no: 211 845 101
+  part_no_norm: '211845101'
+  description: A/C/E
+  quantity:
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill41-k3
+  position_status: suggested
+  bbox_px:
+  - 572
+  - 2143
+  - 2422
+  - 2232
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 845 101
+      description: A/C/E
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Windshield glass 211 845 101 A/C/E
+      continuation:
+      min_conf: 889
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 845 101
+      description: A/C/E
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ". Windshield glass 211 845 101 A/C/E"
+      continuation:
+      min_conf: 604
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 845 101
+      description: A/C/E |
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Windshield glass 211 845 101 A/C/E |
+      continuation:
+      min_conf: 886
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '41'
+  cross_edition: not_available
+- id: ill41-8-71-13
+  edition: vw-tpl-1963-08
+  printed_page: 8-71
+  pdf_page: 486
+  row_order: 13
+  key:
+  key_prefix:
+  marker:
+  part_no: 211 845 122
+  part_no_norm: '211845122'
+  description: Weatherstrip right
+  quantity: '1'
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill41-k3
+  position_status: suggested
+  bbox_px:
+  - 36
+  - 2196
+  - 2422
+  - 2328
+  bbox_source: pdf_text
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 845 122
+      description: Weatherstrip right
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ~ .. 211 845 122 Weatherstrip right ~ .............. " " ... ~ ...... 1
+      continuation:
+      min_conf: 98
+    tesseract:
+  disagreements: []
+  confidence: needs checking
+  confidence_reasons:
+  - only_text_layer
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '41'
+  cross_edition: not_available
+- id: ill41-8-71-14
+  edition: vw-tpl-1963-08
+  printed_page: 8-71
+  pdf_page: 486
+  row_order: 14
+  key:
+  key_prefix:
+  marker:
+  part_no: 211 845 122
+  part_no_norm: '211845122'
+  description: Weatherstrip right
+  quantity:
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill41-k3
+  position_status: suggested
+  bbox_px:
+  - 422
+  - 2213
+  - 2422
+  - 2328
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211845122'
+      description: Weatherstrip right -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211845122 Weatherstrip right - ....... 20.00.0000
+      continuation:
+      min_conf: 546
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211845122'
+      description: "| = Weatherstrip right —"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: TD
+      text: "- 211845122 | = Weatherstrip right — .........0.0cccceeeeeeeeee TD ."
+      continuation:
+      min_conf: 352
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons:
+  - two_of_three_readings
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '41'
+  cross_edition: not_available
+- id: ill41-8-71-15
+  edition: vw-tpl-1963-08
+  printed_page: 8-71
+  pdf_page: 486
+  row_order: 15
+  key:
+  key_prefix:
+  marker:
+  part_no: 211 845 101 B
+  part_no_norm: 211845101B
+  description:
+  quantity:
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill41-k3
+  position_status: suggested
+  bbox_px:
+  - 759
+  - 2279
+  - 2422
+  - 2368
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 845 101B
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Windshield glass 211 845 101/B
+      continuation:
+      min_conf: 887
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 845 101B
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Windshield glass 211 845 101/B
+      continuation:
+      min_conf: 887
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 845 101B
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Windshield glass 211 845 101/B
+      continuation:
+      min_conf: 883
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '41'
+  cross_edition: not_available
+- id: ill41-8-71-16
+  edition: vw-tpl-1963-08
+  printed_page: 8-71
+  pdf_page: 486
+  row_order: 16
+  key:
+  key_prefix:
+  marker:
+  part_no: 211 845 122 A
+  part_no_norm: 211845122A
+  description: Weatherstrip right
+  quantity: '1'
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill41-k3
+  position_status: suggested
+  bbox_px:
+  - 423
+  - 2362
+  - 2422
+  - 2472
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 845122 A
+      description: Weatherstrip right -
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211 845122 A Weatherstrip right - ....... · ................... 1
+      continuation:
+      min_conf: 476
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211845122A
+      description: Weatherstrip right —
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211:845122A Weatherstrip right — ......... 0.0200 ee
+      continuation:
+      min_conf: 564
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 4845122 A
+      description: Weatherstrip right —
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: "| . a a ~"
+      text: "- 4.845122 A Weatherstrip right — ...... 0... cece eee eee vanes : | . a a ~"
+      continuation:
+      min_conf: 352
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '41'
+  cross_edition: not_available
+- id: ill41-8-71-17
+  edition: vw-tpl-1963-08
+  printed_page: 8-71
+  pdf_page: 486
+  row_order: 17
+  key:
+  key_prefix:
+  marker:
+  part_no: 211 845 101
+  part_no_norm: '211845101'
+  description: A/102B/C
+  quantity:
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill41-k3
+  position_status: suggested
+  bbox_px:
+  - 757
+  - 2422
+  - 2422
+  - 2516
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 845101
+      description: A/102B/C
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Windshield glass 211 845101 A/102B/C
+      continuation:
+      min_conf: 885
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 845 101
+      description: A/102 B/C
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Windshield glass 211 845 101 A/102 B/C
+      continuation:
+      min_conf: 885
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 845 101
+      description: A/102 B/C
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Windshield glass 211 845 101 A/102 B/C
+      continuation:
+      min_conf: 887
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '41'
+  cross_edition: not_available
+- id: ill41-8-71-18
+  edition: vw-tpl-1963-08
+  printed_page: 8-71
+  pdf_page: 486
+  row_order: 18
+  key: 4
+  key_prefix:
+  marker:
+  part_no: 211 845 123 B
+  part_no_norm: 211845123B
+  description: Weatherstrip - Windshield glass (hinged)
+  quantity: '2'
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes:
+  - M 113
+  - M 132
+  type_and_model: M 113, M 132
+  position: ill41-k4
+  position_status: suggested
+  bbox_px:
+  - 422
+  - 2503
+  - 2422
+  - 2616
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key: 4
+      key_prefix:
+      marker:
+      part_no: 211845123 B
+      description: Weatherstrip - Windshield glass (hinged)
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: M 113, M 132
+      text: 4 211845123 B Weatherstrip - Windshield glass (hinged) ....... 2 M 113, M 132
+      continuation:
+      min_conf: 351
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 845123B
+      description: "= Weatherstrip — Windshield glass (hinged)"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 113, M 132
+      text: 211. 845123B = Weatherstrip — Windshield glass (hinged) M 113, M 132
+      continuation:
+      min_conf: 478
+    third:
+      key: 4
+      key_prefix:
+      marker:
+      part_no: 241845123B
+      description: "— Weatherstrip — Windshield glass (hinged)"
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: M113,M13200
+      text: 4 241845123B — Weatherstrip — Windshield glass (hinged) ........ 2 M113,M13200
+      continuation:
+      min_conf: 351
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '41'
+  cross_edition: not_available
+- id: ill41-8-71-19
+  edition: vw-tpl-1963-08
+  printed_page: 8-71
+  pdf_page: 486
+  row_order: 19
+  key:
+  key_prefix:
+  marker:
+  part_no: 211 845 151
+  part_no_norm: '211845151'
+  description: Glass - Rear view window in partition
+  quantity: '1'
+  applicability: up to Chassis No. 20-117 901
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+    printed: 20-117 901
+    seq: 117901
+    format: 20-NNN NNN
+  chassis_ranges:
+  option_codes: []
+  type_and_model: 211-216
+  position: ill41-k4
+  position_status: suggested
+  bbox_px:
+  - 421
+  - 2622
+  - 2422
+  - 2761
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 845151
+      description: Glass - Rear view window in partition
+      quantity: '1'
+      applicability: up to Chassis No. 20-117 901
+      applicability_inline: false
+      type_and_model: 211-216
+      text: 211 845151 Glass - Rear view window in partition .....•....• 1 211-216
+      continuation: up to Chassis No. 20-117 901
+      min_conf: 475
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 845 151
+      description: Glass — Rear view window in partition
+      quantity:
+      applicability: _ up to Chassis No. 20 ~ 117 901
+      applicability_inline: false
+      type_and_model: 211-216
+      text: 211 845 151 Glass — Rear view window in partition 211-216
+      continuation: _ up to Chassis No. 20 ~ 117 901 ;
+      min_conf: 475
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 845151
+      description: Glass — Rear view window in partition
+      quantity:
+      applicability: up fo Chassis No. 20~ 117 901
+      applicability_inline: false
+      type_and_model: 1211-216
+      text: "~ 211 845151 Glass — Rear view window in partition ........... 1211-216"
+      continuation: up fo Chassis No. 20~ 117 901
+      min_conf: 351
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '41'
+  cross_edition: not_available
+- id: ill41-8-71-20
+  edition: vw-tpl-1963-08
+  printed_page: 8-71
+  pdf_page: 486
+  row_order: 20
+  key: 5
+  key_prefix:
+  marker:
+  part_no: 211 845 151 A
+  part_no_norm: 211845151A
+  description: Glass — Rear view window in partition
+  quantity: '1'
+  applicability: from Chassis No. 20 ~ 117 902
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model: 211-216
+  position: ill41-k5
+  position_status: suggested
+  bbox_px:
+  - 419
+  - 2748
+  - 2422
+  - 2874
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key: 5
+      key_prefix:
+      marker:
+      part_no: 211 8451S1 A
+      description: Glass - Rear view window in partition
+      quantity: '1'
+      applicability: from Chassis No. 20 - 117 902
+      applicability_inline: false
+      type_and_model: 211-216
+      text: 5 211 8451S1 A Glass - Rear view window in partition .....•••••• 1 211-216
+      continuation: from Chassis No. 20 - 117 902
+      min_conf: 351
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 845151 A
+      description: Glass — Rear view window in partition
+      quantity:
+      applicability: from Chassis No. 20 ~ 117 902
+      applicability_inline: false
+      type_and_model: 211-216
+      text: 211 845151 A Glass — Rear view window in partition 211-216
+      continuation: from Chassis No. 20 ~ 117 902
+      min_conf: 474
+    third:
+      key: 5
+      key_prefix:
+      marker:
+      part_no: 211 845151 A
+      description: "= Glass — Rear view window in partition"
+      quantity: '1'
+      applicability: "“from Chassis No. 20-117 902"
+      applicability_inline: false
+      type_and_model: |-
+        211-216.
+        .
+      text: 5 211 845151 A = Glass — Rear view window in partition ........... 1 211-216.
+      continuation: "“from Chassis No. 20-117 902 ."
+      min_conf: 350
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons:
+  - third_reading_decided
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '41'
+  cross_edition: not_available
+- id: ill41-8-71-21
+  edition: vw-tpl-1963-08
+  printed_page: 8-71
+  pdf_page: 486
+  row_order: 21
+  key: 6
+  key_prefix:
+  marker:
+  part_no: 271 845 151 A
+  part_no_norm: 271845151A
+  description: Sliding window glass — Partition
+  quantity: '1'
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model: 271-274
+  position: ill41-k6
+  position_status: suggested
+  bbox_px:
+  - 417
+  - 2864
+  - 2422
+  - 2961
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key: 6
+      key_prefix:
+      marker:
+      part_no: 271 84S 1 S1 A
+      description: Sliding window glass - Partition
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 271-274
+      text: 6 271. 84S 1 S1 A Sliding window glass - Partition •......•..•..... 1 271-274
+      continuation:
+      min_conf: 349
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 271 845151A
+      description: Sliding window glass — Partition
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 271-274
+      text: 271 845151A Sliding window glass — Partition ..... _ 271-274
+      continuation:
+      min_conf: 475
+    third:
+      key: 6
+      key_prefix:
+      marker:
+      part_no: 271845151A
+      description: Sliding window glass — Partifion
+      quantity:
+      - '0'
+      - '1'
+      - '1'
+      applicability: "(= 249845171 Weatherstrip — .....0ccccccseueueecesecesesee |"
+      applicability_inline: false
+      type_and_model: |-
+        271-274 fa
+        294-216
+      text: 6 271845151A Sliding window glass — Partifion ........e0000006 0 1 271-274 fa
+      continuation: "(= 249845171 Weatherstrip — .....0ccccccseueueecesecesesee | 1 294-216"
+      min_conf: 348
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons:
+  - third_reading_decided
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '41'
+  cross_edition: not_available
+- id: ill41-8-71-22
+  edition: vw-tpl-1963-08
+  printed_page: 8-71
+  pdf_page: 486
+  row_order: 22
+  key:
+  key_prefix:
+  marker:
+  part_no: 211 845 171
+  part_no_norm: '211845171'
+  description: Weatherstrip
+  quantity: '1'
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model: 2.11-216
+  position: ill41-k6
+  position_status: suggested
+  bbox_px:
+  - 414
+  - 2955
+  - 2422
+  - 3072
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 845171
+      description: Weatherstrip -
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 2.11-216
+      text: ".211 845171 Weatherstrip - .•..•.•.•...••..•..••..••••.•• 1 2.11-216"
+      continuation:
+      min_conf: 471
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 845 171
+      description: Weatherstrip —
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 211-216
+      text: 211 845 171 Weatherstrip — ..........00ceeeeee 211-216
+      continuation:
+      min_conf: 471
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '41'
+  cross_edition: not_available
+- id: ill41-8-71-23
+  edition: vw-tpl-1963-08
+  printed_page: 8-71
+  pdf_page: 486
+  row_order: 23
+  key:
+  key_prefix:
+  marker:
+  part_no: 211 845 151
+  part_no_norm: '211845151'
+  description:
+  quantity:
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill41-k6
+  position_status: suggested
+  bbox_px:
+  - 755
+  - 3019
+  - 2422
+  - 3116
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 845 151
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Rear window glass 211 845 151
+      continuation:
+      min_conf: 823
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 845 151
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Rear window glass 211 845 151 a
+      continuation:
+      min_conf: 823
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 845 151
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Rear window glass 211 845 151.
+      continuation:
+      min_conf: 824
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '41'
+  cross_edition: not_available
+- id: ill41-8-72-01
+  edition: vw-tpl-1963-08
+  printed_page: 8-72
+  pdf_page: 487
+  row_order: 1
+  key:
+  key_prefix:
+  marker:
+  part_no: 211 US 171 A
+  part_no_norm: 211US171A
+  description: Weatherstrip
+  quantity: '1'
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill41-k6
+  position_status: suggested
+  bbox_px:
+  - 362
+  - 467
+  - 2418
+  - 559
+  bbox_source: pdf_text
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 US 171 A
+      description: "• . We.tha~tfip -"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211 US 171 A • . We.tha~tfip - •••••••••••••.....•..••.••.••• 1 211-216
+      continuation:
+      min_conf: 420
+    tesseract:
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 845171
+      description: _ A». Weatherstrip | —
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211 845171 _ A». Weatherstrip | — ......ccccceeccseveteucneveee A | 211-216
+      continuation:
+      min_conf: 422
+  disagreements:
+  - part_no
+  confidence: needs checking
+  confidence_reasons:
+  - only_text_layer
+  - bad_shape
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '41'
+  cross_edition: not_available
+- id: ill41-8-72-02
+  edition: vw-tpl-1963-08
+  printed_page: 8-72
+  pdf_page: 487
+  row_order: 2
+  key:
+  key_prefix:
+  marker:
+  part_no: 211 845 151 A
+  part_no_norm: 211845151A
+  description:
+  quantity: '2'
+  applicability: |-
+    211US ins A Glau -(,lldlng) - ·ooor . • • • .. . . . . . .. • .. • .. .. .. .
+    · from Chassis No. 20- 041 712
+    (use 21-189& 091 D~ 211898-092
+  applicability_inline: false
+  chassis_from:
+    printed: 20- 041 712
+    seq: 41712
+    format: 20-NNN NNN
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill41-k6
+  position_status: suggested
+  bbox_px:
+  - 361
+  - 516
+  - 2418
+  - 785
+  bbox_source: pdf_text
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 845 151 A
+      description:
+      quantity: '2'
+      applicability: |-
+        211US ins A Glau -(,lldlng) - ·ooor . • • • .. . . . . . .. • .. • .. .. .. .
+        · from Chassis No. 20- 041 712
+        (use 21-189& 091 D~ 211898-092
+      applicability_inline: false
+      type_and_model:
+      text: Rear window glass 211, 845 151 A
+      continuation: |-
+        211US ins A Glau -(,lldlng) - ·ooor . • • • .. . . . . . .. • .. • .. .. .. . 2
+        · from Chassis No. 20- 041 712
+        (use 21-189& 091 D~ 211898-092
+      min_conf: 766
+    tesseract:
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 2 645 tS
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Rear window glass 211, 2 645 tS
+      continuation:
+      min_conf: 759
+  disagreements: []
+  confidence: needs checking
+  confidence_reasons:
+  - only_text_layer
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '41'
+  cross_edition: not_available
+- id: ill41-8-72-03
+  edition: vw-tpl-1963-08
+  printed_page: 8-72
+  pdf_page: 487
+  row_order: 3
+  key:
+  key_prefix:
+  marker:
+  part_no: '2417845225'
+  part_no_norm: '2417845225'
+  description: oe _ A. Glass from (sliding) Chassis ~ No. Door 20 — ween 041 712 eee - ceneeraseeewes
+  quantity:
+  applicability: |-
+    ~ (use 214.898.0971. DR 211 878.092 -
+    up to Chassis: No. 20:-- 117 901)
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill41-k6
+  position_status: suggested
+  bbox_px:
+  - 308
+  - 590
+  - 2418
+  - 848
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: '2417845225'
+      description: oe _ A. Glass from (sliding) Chassis ~ No. Door 20 — ween 041 712 eee - ceneeraseeewes
+      quantity:
+      applicability: |-
+        ~ (use 214.898.0971. DR 211 878.092 -
+        up to Chassis: No. 20:-- 117 901)
+      applicability_inline: false
+      type_and_model:
+      text: 2417845225 oe _ A. Glass from (sliding) Chassis ~ No. Door 20 — ween 041 712 eee - ceneeraseeewes
+      continuation: |-
+        ~ (use 214.898.0971. DR 211 878.092 -
+        up to Chassis: No. 20:-- 117 901)
+      min_conf: 375
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 711 Oo 845 225A
+      description: from. Glass (sliding) Chassis - No. Door 20 — weve 041712. cece receoaseseteenee
+      quantity:
+      applicability: "~ (use 24 898.091.DR 211 898.092"
+      applicability_inline: false
+      type_and_model:
+      text: 711 Oo 845 225A from. Glass (sliding) Chassis - No. Door 20 — weve 041712. cece receoaseseteenee
+      continuation: "~ (use 24 898.091.DR 211 898.092"
+      min_conf: 393
+  disagreements:
+  - part_no
+  confidence: needs checking
+  confidence_reasons:
+  - only_tesseract
+  - bad_shape
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '41'
+  cross_edition: not_available
+- id: ill41-8-72-04
+  edition: vw-tpl-1963-08
+  printed_page: 8-72
+  pdf_page: 487
+  row_order: 4
+  key: 20
+  key_prefix:
+  marker:
+  part_no: 117 901
+  part_no_norm: '117901'
+  description:
+  quantity:
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill41-k20
+  position_status: suggested
+  bbox_px:
+  - 697
+  - 736
+  - 2418
+  - 831
+  bbox_source: pdf_text
+  readings:
+    pdf_text:
+      key: 20
+      key_prefix:
+      marker:
+      part_no: 117 901
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "\\IP ioCflassis No. 20-117 901)"
+      continuation:
+      min_conf: 749
+    tesseract:
+    third:
+      key: 20
+      key_prefix:
+      marker:
+      part_no: 117 901
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: wp to Chassis No. 20 ~ 117 901)
+      continuation:
+      min_conf: 739
+  disagreements:
+  - part_no
+  confidence: needs checking
+  confidence_reasons:
+  - only_text_layer
+  - bad_shape
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '41'
+  cross_edition: not_available
+- id: ill41-8-72-05
+  edition: vw-tpl-1963-08
+  printed_page: 8-72
+  pdf_page: 487
+  row_order: 5
+  key: 2
+  key_prefix:
+  marker:
+  part_no: 241 865 225
+  part_no_norm: '241865225'
+  description: B. Glass (sliding) — Door (laminated)
+  quantity: '2'
+  applicability: up to Chassis No, 1144281
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes:
+  - M 143
+  - M144
+  type_and_model: 142, M 143, M144
+  position: ill41-k2
+  position_status: suggested
+  bbox_px:
+  - 306
+  - 801
+  - 2418
+  - 970
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key: 2
+      key_prefix:
+      marker:
+      part_no: 142 M 143 M 144
+      description: "· 21t84S22S B. Glass (sliding)'- Door (laminated)"
+      quantity: '2'
+      applicability: up. to Chassis No. 1144 281
+      applicability_inline: false
+      type_and_model: 142, M 143; M 144
+      text: "· 21t84S22S B. Glass (sliding)'- Door (laminated) ••••.•....••.. 2 M 142, M 143; M 144"
+      continuation: up. to Chassis No. 1144 281
+      min_conf: 374
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 241865 225
+      description: B. Glass (sliding) — Door (laminated)
+      quantity:
+      applicability: 'a : "up to Chassis No. 1144261.”'
+      applicability_inline: false
+      type_and_model: 142, M 143, M144
+      text: "©. 241-865 .225 B. Glass (sliding) — Door (laminated) .............6 M 142, M 143, M144"
+      continuation: 'a : "up to Chassis No. 1144261.”'
+      min_conf: 356
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211845 225
+      description: B. "Glass (sliding) ~~ Deor (laminated)
+      quantity: '2'
+      applicability: up to Chassis No, 1144281
+      applicability_inline: false
+      type_and_model: |-
+        M142,M 143, M144
+        —
+      text: ; 211.845 .225 B. "Glass (sliding) ~~ Deor (laminated) .............. no © 2 M142,M 143, M144
+      continuation: up to Chassis No, 1144281 —
+      min_conf: 376
+  disagreements:
+  - part_no
+  confidence: needs checking
+  confidence_reasons:
+  - part_no_differs
+  - bad_shape
+  - third_reading_decided
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '41'
+  cross_edition: not_available
+- id: ill41-8-72-06
+  edition: vw-tpl-1963-08
+  printed_page: 8-72
+  pdf_page: 487
+  row_order: 6
+  key:
+  key_prefix:
+  marker:
+  part_no: 211 845 227
+  part_no_norm: '211845227'
+  description: Glass — Door
+  quantity: '2'
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill41-k2
+  position_status: suggested
+  bbox_px:
+  - 363
+  - 939
+  - 2418
+  - 1047
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211'
+      description: us 227 Glass - Door
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211 us 227 Glass - Door· . ,· ................... ; ....•....•. 2
+      continuation:
+      min_conf: 416
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 845 227
+      description: Glass — Door
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211 845 227 Glass — Door... 6... ec eee e tee tee eeeeeeane
+      continuation:
+      min_conf: 418
+    third:
+      key: 21
+      key_prefix:
+      marker:
+      part_no: 845 227 7
+      description: Glass - Door
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ": 21 845 227 7 Glass - Door... Le vee _ eee boeunteeaes"
+      continuation:
+      min_conf: 364
+  disagreements:
+  - part_no
+  confidence: needs checking
+  confidence_reasons:
+  - part_no_differs
+  - bad_shape
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '41'
+  cross_edition: not_available
+- id: ill41-8-72-07
+  edition: vw-tpl-1963-08
+  printed_page: 8-72
+  pdf_page: 487
+  row_order: 7
+  key:
+  key_prefix:
+  marker:
+  part_no: '211'
+  part_no_norm: '211'
+  description: us 231 Weatherstrip Door glass (sliding~)
+  quantity: '2'
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill41-k2
+  position_status: suggested
+  bbox_px:
+  - 315
+  - 1027
+  - 2418
+  - 1173
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211'
+      description: us 231 Weathers'.lrip- Door glass (slidin~)
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211 us 231 Weathers'.lrip- Door glass (slidin~) .•.........•. 2
+      continuation:
+      min_conf: 416
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 241 B45 231
+      description: "- Weatherstrip ~ Door glass (sliding) beeeeeeeeneee”"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 241 B45 231 - Weatherstrip ~ Door glass (sliding) beeeeeeeeneee”
+      continuation:
+      min_conf: 393
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 845 231
+      description: "- Weatherstrip ~ Door glass (siding) veceeeee"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211 845 231 - Weatherstrip ~ Door glass (siding) veceeeee
+      continuation:
+      min_conf: 420
+  disagreements:
+  - part_no
+  confidence: needs checking
+  confidence_reasons:
+  - part_no_differs
+  - bad_shape
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '41'
+  cross_edition: not_available
+- id: ill41-8-72-08
+  edition: vw-tpl-1963-08
+  printed_page: 8-72
+  pdf_page: 487
+  row_order: 8
+  key: 1
+  key_prefix:
+  marker:
+  part_no: 211U5 l33
+  part_no_norm: 211U5L33
+  description: Weatherstrip ·~ Sliding window. h,mmated
+  quantity: '2'
+  applicability: up to Chassis No. 1 144 281
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+    printed: 1 144 281
+    seq: 1144281
+    format: 7-digit
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill41-k1
+  position_status: suggested
+  bbox_px:
+  - 308
+  - 1116
+  - 2418
+  - 1300
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211U5 l33
+      description: Weather~trip ·~ Sliding window. h,mmated
+      quantity: '2'
+      applicability: up to Chassis No. 1 144 281
+      applicability_inline: false
+      type_and_model:
+      text: 211·U5 l33 Weather~trip ·~ Sliding window. h,mmated ••.... 2
+      continuation: up to Chassis No. 1 144 281
+      min_conf: 451
+    tesseract:
+      key: 1
+      key_prefix:
+      marker:
+      part_no: 845 23400
+      description: "“>” © Weatharstrip 44 to Chassis ~ Sliding No. 1 144 window, 281 laminated. anaes"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 1 845 23400 “>” © Weatharstrip 44 to Chassis ~ Sliding No. 1 144 window, 281 laminated. anaes
+      continuation:
+      min_conf: 390
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211845233'
+      description: "» tp Weatherstrip to Chassis ~ Sliding No. 1 144 window, 261 : laminated."
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- re 211-845.233-” » tp Weatherstrip to Chassis ~ Sliding No. 1 144 window, 261 : laminated."
+      continuation:
+      min_conf: 362
+  disagreements:
+  - part_no
+  confidence: needs checking
+  confidence_reasons:
+  - part_no_differs
+  - bad_shape
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '41'
+  cross_edition: not_available
+- id: ill41-8-72-09
+  edition: vw-tpl-1963-08
+  printed_page: 8-72
+  pdf_page: 487
+  row_order: 9
+  key:
+  key_prefix:
+  marker:
+  part_no: 941 945 251
+  part_no_norm: '941945251'
+  description: "“lee _up to Men Chassis is No, 20 cotoceccc ~ 041 711 fetes"
+  quantity:
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill41-k1
+  position_status: suggested
+  bbox_px:
+  - 306
+  - 1215
+  - 2418
+  - 1449
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 941  945  251
+      description: "= “lee _up to Men Chassis is No, 20 cotoceccc ~ 041 711 fetes"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: '941 : 945 : 251 = “lee _up to Men Chassis is No, 20 cotoceccc ~ 041 711 fetes'
+      continuation:
+      min_conf: 371
+  disagreements: []
+  confidence: needs checking
+  confidence_reasons:
+  - only_tesseract
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '41'
+  cross_edition: not_available
+- id: ill41-8-72-10
+  edition: vw-tpl-1963-08
+  printed_page: 8-72
+  pdf_page: 487
+  row_order: 10
+  key:
+  key_prefix:
+  marker:
+  part_no: 211 845 251
+  part_no_norm: '211845251'
+  description: Glass - Vent wing
+  quantity: '2'
+  applicability: up to Chassis No. 20 "- 041 711
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill41-k1
+  position_status: suggested
+  bbox_px:
+  - 299
+  - 1407
+  - 2418
+  - 1520
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211845251'
+      description: "· Glass - Vent wing"
+      quantity: '2'
+      applicability: up to Chassis No. 20 "- 041 711
+      applicability_inline: false
+      type_and_model:
+      text: 2.11845251 · Glass - Vent wing ............•..••.•..••....• 2
+      continuation: up to Chassis No. 20 "- 041 711
+      min_conf: 481
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 241845251 A
+      description: "“Glass — Vont wing"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 241845251 A “Glass — Vont wing 0. ...sccecseceeeseeeeeaees
+      continuation:
+      min_conf: 472
+    third:
+      key: 45
+      key_prefix:
+      marker:
+      part_no: 251 s
+      description: "“Glass - ~ Vent wing"
+      quantity:
+      applicability: up to Chassis No. 20 = O44 mt
+      applicability_inline: false
+      type_and_model:
+      text: "| on ae 1 45 251 “s “Glass - ~ Vent wing. .. 0... .06e- . . -"
+      continuation: up to Chassis No. 20 = O44 mt
+      min_conf: 360
+  disagreements:
+  - part_no
+  confidence: needs checking
+  confidence_reasons:
+  - part_no_differs
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '41'
+  cross_edition: not_available
+- id: ill41-8-72-11
+  edition: vw-tpl-1963-08
+  printed_page: 8-72
+  pdf_page: 487
+  row_order: 11
+  key:
+  key_prefix:
+  marker:
+  part_no: 211 845 251 A
+  part_no_norm: 211845251A
+  description: Glass. “from
+  quantity: '2'
+  applicability: from .Chassis No, 20-041 712
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill41-k1
+  position_status: suggested
+  bbox_px:
+  - 359
+  - 1425
+  - 2418
+  - 1558
+  bbox_source: pdf_text
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 845 251 A
+      description: Glass - Vent w!ng
+      quantity: '2'
+      applicability: from .Chassis No, 20-041 712
+      applicability_inline: false
+      type_and_model:
+      text: 211 845 2.51 A Glass - Vent w!ng .•.... •· ................ ~... 2
+      continuation: from .Chassis No, 20-041 712
+      min_conf: 414
+    tesseract:
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 845 251 A
+      description: Glass. “from
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- Pa 211 845 251 A Glass. “from. ~~ Chassis Vent wing No, 20 saeaes — 041 uy 12 vee wee a"
+      continuation:
+      min_conf: 367
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons:
+  - two_of_three_readings
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '41'
+  cross_edition: not_available
+- id: ill41-8-72-12
+  edition: vw-tpl-1963-08
+  printed_page: 8-72
+  pdf_page: 487
+  row_order: 12
+  key: 20
+  key_prefix:
+  marker:
+  part_no: 041 712
+  part_no_norm: '041712'
+  description: ''
+  quantity:
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill41-k20
+  position_status: suggested
+  bbox_px:
+  - 343
+  - 1463
+  - 2418
+  - 1574
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+    tesseract:
+      key: 20
+      key_prefix:
+      marker:
+      part_no: 041 712
+      description: ":"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 've Se from Chassis No, 20 — 041 712 :'
+      continuation:
+      min_conf: 389
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 845 251 A
+      description: Glass. “from
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- Pa 211 845 251 A Glass. “from. ~~ Chassis Vent wing No, 20 saeaes — 041 uy 12 vee wee a"
+      continuation:
+      min_conf: 367
+  disagreements:
+  - part_no
+  confidence: needs checking
+  confidence_reasons:
+  - only_tesseract
+  - bad_shape
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '41'
+  cross_edition: not_available
+- id: ill41-8-72-13
+  edition: vw-tpl-1963-08
+  printed_page: 8-72
+  pdf_page: 487
+  row_order: 13
+  key:
+  key_prefix:
+  marker:
+  part_no: 211 845 271
+  part_no_norm: '211845271'
+  description: Weatherstrip - Vent wing
+  quantity: '2'
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill41-k20
+  position_status: suggested
+  bbox_px:
+  - 306
+  - 1541
+  - 2418
+  - 1659
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 US 271
+      description: "• Wuthenlrlp - Vant wing"
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211 US 271 • Wuthenlrlp - Vant wing . . • • • .. . .. .. . . • .. . . . 2
+      continuation:
+      min_conf: 414
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211845271'
+      description: Weatherstrip - Vent wing
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "~-211.845271 Weatherstrip - Vent wing .......-.0.0see eee"
+      continuation:
+      min_conf: 467
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211845 271
+      description: "“Weathéntep — Vent wing"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211.845 271 “Weathéntep — Vent wing ... . |
+      continuation:
+      min_conf: 440
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons:
+  - third_reading_decided
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '41'
+  cross_edition: not_available
+- id: ill41-8-72-14
+  edition: vw-tpl-1963-08
+  printed_page: 8-72
+  pdf_page: 487
+  row_order: 14
+  key:
+  key_prefix:
+  marker:
+  part_no: 201 845 301
+  part_no_norm: '201845301'
+  description: Glass Side window 6.0.66. cceecceeeceeeeeees
+  quantity:
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill41-k20
+  position_status: suggested
+  bbox_px:
+  - 324
+  - 1640
+  - 2418
+  - 1763
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: '201845301'
+      description: Glass-~ Side window . 0. eee deeeeeeeeeeeee ees
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 201845301 Glass-~ Side window . 0. eee deeeeeeeeeeeee ees 221-244
+      continuation:
+      min_conf: 465
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 204845 301
+      description: Glass Side window 6.0.66. cceecceeeceeeeeees
+      quantity:
+      applicability: weds 301 Window glass ~ Partition ........006seseeee
+      applicability_inline: false
+      type_and_model:
+      text: "© 204845 301 Glass Side window 6.0.66. cceecceeeceeeeeees 22266"
+      continuation: weds 301 Window glass ~ Partition ........006seseeee 271-274
+      min_conf: 359
+  disagreements: []
+  confidence: needs checking
+  confidence_reasons:
+  - only_tesseract
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '41'
+  cross_edition: not_available
+- id: ill41-8-72-15
+  edition: vw-tpl-1963-08
+  printed_page: 8-72
+  pdf_page: 487
+  row_order: 15
+  key:
+  key_prefix:
+  marker:
+  part_no: 221 US3Q1
+  part_no_norm: 221US3Q1
+  description: Glass
+  quantity:
+  - '4'
+  - '2'
+  applicability: Window glass - Partition ........••..•....•• , ...
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill41-k20
+  position_status: suggested
+  bbox_px:
+  - 360
+  - 1663
+  - 2418
+  - 1854
+  bbox_source: pdf_text
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 US3Q1
+      description: "· Glass"
+      quantity:
+      - '4'
+      - '2'
+      applicability: Window glass - Partition ........••..•....•• , ...
+      applicability_inline: false
+      type_and_model:
+      text: 221 US3Q1 · Glass,,... Side window ..•.••.. ; ••..••.•........ 4 221-244
+      continuation: Window glass - Partition ........••..•....•• , ... 2
+      min_conf: 415
+    tesseract:
+  disagreements:
+  - part_no
+  confidence: needs checking
+  confidence_reasons:
+  - only_text_layer
+  - bad_shape
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '41'
+  cross_edition: not_available
+- id: ill41-8-72-16
+  edition: vw-tpl-1963-08
+  printed_page: 8-72
+  pdf_page: 487
+  row_order: 16
+  key:
+  key_prefix:
+  marker:
+  part_no: 224 845 301
+  part_no_norm: '224845301'
+  description: Window glass — Partition iteeeeneiSbabandeees
+  quantity:
+  applicability: "-"
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill41-k20
+  position_status: suggested
+  bbox_px:
+  - 323
+  - 1749
+  - 2418
+  - 1874
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: '224845301'
+      description: Window glass — Partition iteeeeneiSbabandeees
+      quantity:
+      applicability: "-"
+      applicability_inline: false
+      type_and_model:
+      text: 224845301 Window glass — Partition iteeeeneiSbabandeees 271-274
+      continuation: "-"
+      min_conf: 467
+  disagreements: []
+  confidence: needs checking
+  confidence_reasons:
+  - only_tesseract
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '41'
+  cross_edition: not_available
+- id: ill41-8-72-17
+  edition: vw-tpl-1963-08
+  printed_page: 8-72
+  pdf_page: 487
+  row_order: 17
+  key:
+  key_prefix:
+  marker:
+  part_no: 271 845 301
+  part_no_norm: '271845301'
+  description: Glass = Side window, frosied
+  quantity: '4'
+  applicability: ". up fo. Chassis No, 276 143 873 ce"
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill41-k20
+  position_status: suggested
+  bbox_px:
+  - 321
+  - 1841
+  - 2418
+  - 2026
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 271 US 30t
+      description: Gleiss
+      quantity: '4'
+      applicability: up lo. Chassis No. 276143 873
+      applicability_inline: false
+      type_and_model:
+      text: 271 US 30t Gleiss .,. Side window, frosted .........•.•••••• 4 271-274
+      continuation: up lo. Chassis No. 276143 873
+      min_conf: 419
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: '271845301'
+      description: Glass = Side window, frosied
+      quantity:
+      applicability: ". up fo. Chassis No, 276 143 873 ce"
+      applicability_inline: false
+      type_and_model:
+      text: "\"271.845301 Glass = Side window, frosied ...0......cceeeee 271-274"
+      continuation: ". up fo. Chassis No, 276 143 873 ce"
+      min_conf: 481
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 271 845 301
+      description: Glass up to — Chassis Side window, No, 276 frosted 143 673
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 271 845 301.” Glass up to — Chassis Side window, No, 276 frosted 143 673 .......cccceseeee | | , 4 24-27A
+      continuation:
+      min_conf: 413
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons:
+  - third_reading_decided
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '41'
+  cross_edition: not_available
+- id: ill41-8-72-18
+  edition: vw-tpl-1963-08
+  printed_page: 8-72
+  pdf_page: 487
+  row_order: 18
+  key:
+  key_prefix:
+  marker:
+  part_no: 271 845 301 B
+  part_no_norm: 271845301B
+  description: Glass-,, Side window, frosted
+  quantity: '4'
+  applicability: from Cl,assis No.276143 874
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model: '274'
+  position: ill41-k20
+  position_status: suggested
+  bbox_px:
+  - 321
+  - 1987
+  - 2418
+  - 2164
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 271 845301 B
+      description: Glass-,, Side window, frosted
+      quantity: '4'
+      applicability: from Cl,assis No.276143 874
+      applicability_inline: false
+      type_and_model: '274'
+      text: '271 845-301 B Glass-,, Side window, frosted .. : ...•. , ••••...•. 4 271, 274'
+      continuation: from Cl,assis No.276143 874
+      min_conf: 415
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 971845301 B
+      description: Glass — Side window, frosted
+      quantity:
+      applicability: ": from Chassis No. 276 143 B74"
+      applicability_inline: false
+      type_and_model: '274'
+      text: "\"971845301 B Glass — Side window, frosted ......ccsseceeeeee 271, 274"
+      continuation: ": from Chassis No. 276 143 B74"
+      min_conf: 463
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 271 a 845301 B
+      description: a Glass from ~ Chassis Side window, No. 276 frosted 143 B74
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 271 a 845301 B a Glass from ~ Chassis Side window, No. 276 frosted 143 B74 .....ccesseseceeee | | | 24,274
+      continuation:
+      min_conf: 418
+  disagreements:
+  - part_no
+  - applicability
+  confidence: needs checking
+  confidence_reasons:
+  - part_no_differs
+  - applicability_differs
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '41'
+  cross_edition: not_available
+- id: ill41-8-72-19
+  edition: vw-tpl-1963-08
+  printed_page: 8-72
+  pdf_page: 487
+  row_order: 19
+  key:
+  key_prefix:
+  marker:
+  part_no: 221 845 305
+  part_no_norm: '221845305'
+  description: Glass ~ Side window (hinged)
+  quantity: '2'
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill41-k20
+  position_status: suggested
+  bbox_px:
+  - 319
+  - 2124
+  - 2418
+  - 2235
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: '121'
+      description: us 305 . Gfass - Side window (hinged)
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: . 121 us 305 . Gfass - Side window (hinged) ........ " . ·- ...... . 2 221-244
+      continuation:
+      min_conf: 372
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: '221845305'
+      description: Glass ~ Side window (hinged)
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "\"221845305. Glass ~ Side window (hinged) ...........0600, 221-244"
+      continuation:
+      min_conf: 477
+    third:
+      key: 45
+      key_prefix:
+      marker:
+      part_no: '305'
+      description: "- Glass up to"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Ps) ge B45 305. - Glass up to. ~ ‘Chassis Side window No. 20-13 (hinged) 261 . eh eewe ean, 221-244
+      continuation:
+      min_conf: 406
+  disagreements:
+  - part_no
+  confidence: needs checking
+  confidence_reasons:
+  - part_no_differs
+  - bad_shape
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '41'
+  cross_edition: not_available
+- id: ill41-8-72-20
+  edition: vw-tpl-1963-08
+  printed_page: 8-72
+  pdf_page: 487
+  row_order: 20
+  key: 13
+  key_prefix:
+  marker:
+  part_no: IP
+  part_no_norm: IP
+  description: to C.hassls No. 20 - 13,281
+  quantity:
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill41-k13
+  position_status: suggested
+  bbox_px:
+  - 450
+  - 2175
+  - 2418
+  - 2303
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: IP
+      description: to C.hassls No. 20 - 13,281
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "!,IP to C.hassls No. 20 - 13,281"
+      continuation:
+      min_conf: 748
+    tesseract:
+      key: 13
+      key_prefix:
+      marker:
+      part_no: '261'
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ma bus to Chassis No. 20~ 13, 261
+      continuation:
+      min_conf: 533
+  disagreements:
+  - part_no
+  confidence: needs checking
+  confidence_reasons:
+  - part_no_differs
+  - bad_shape
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '41'
+  cross_edition: not_available
+- id: ill41-8-72-21
+  edition: vw-tpl-1963-08
+  printed_page: 8-72
+  pdf_page: 487
+  row_order: 21
+  key:
+  key_prefix:
+  marker:
+  part_no: 221 845 305 A
+  part_no_norm: 221845305A
+  description: Glass -;Side · window (hinged)
+  quantity: '2'
+  applicability: from, Chassis No. 20 - 13.282 -
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill41-k13
+  position_status: suggested
+  bbox_px:
+  - 362
+  - 2243
+  - 2418
+  - 2438
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 US 305A
+      description: Glass -;Sfde · window (hinged)
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 221 US 305A Glass -;Sfde · window (hinged) 2 221-244
+      continuation:
+      min_conf: 414
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 845 305A
+      description: Glass “ Side. window (hinged). pee ceeeteeeeeees
+      quantity:
+      applicability: from, Chassis No. 20 - 13.282 -
+      applicability_inline: false
+      type_and_model:
+      text: 221 845 305A Glass “ Side. window (hinged). pee ceeeteeeeeees 221-244 ,
+      continuation: from, Chassis No. 20 - 13.282 -
+      min_conf: 416
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221845  305A
+      description: "| — Glass _ fram Side: Chassis window No. 20-13 (hinged). 282 - ; vaeeeeeee |"
+      quantity:
+      applicability: "|"
+      applicability_inline: false
+      type_and_model:
+      text: '221845 | 305A | — Glass _ fram Side: Chassis window No. 20-13 (hinged). 282 - ; vaeeeeeee | . 221-244 |'
+      continuation: "|"
+      min_conf: 441
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons:
+  - third_reading_decided
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '41'
+  cross_edition: not_available
+- id: ill41-8-72-22
+  edition: vw-tpl-1963-08
+  printed_page: 8-72
+  pdf_page: 487
+  row_order: 22
+  key: 13
+  key_prefix:
+  marker:
+  part_no: '282'
+  part_no_norm: '282'
+  description:
+  quantity:
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill41-k13
+  position_status: suggested
+  bbox_px:
+  - 696
+  - 2326
+  - 2418
+  - 2414
+  bbox_source: pdf_text
+  readings:
+    pdf_text:
+      key: 13
+      key_prefix:
+      marker:
+      part_no: '282'
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: fr.om Ch,ssis No. 20-13 282
+      continuation:
+      min_conf: 764
+    tesseract:
+  disagreements:
+  - part_no
+  confidence: needs checking
+  confidence_reasons:
+  - only_text_layer
+  - bad_shape
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '41'
+  cross_edition: not_available
+- id: ill41-8-72-23
+  edition: vw-tpl-1963-08
+  printed_page: 8-72
+  pdf_page: 487
+  row_order: 23
+  key:
+  key_prefix:
+  marker:
+  part_no: 271 845 305
+  part_no_norm: '271845305'
+  description: Glass - Side window, frosted (hinged)
+  quantity: '2'
+  applicability: up to Chassis No. 276 143,873'
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+    printed: 276 143
+    seq: 276143
+    format: 6-digit
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill41-k13
+  position_status: suggested
+  bbox_px:
+  - 320
+  - 2388
+  - 2418
+  - 2563
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 271 845 305
+      description: Glass - Side window, frosted (hinged)
+      quantity: '2'
+      applicability: up to Chassis No. 276 143,873'
+      applicability_inline: false
+      type_and_model:
+      text: 271 845 305 Glass - Side window, frosted (hinged) ........ . 2 271-274
+      continuation: up to Chassis No. 276 143,873'
+      min_conf: 414
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 271 845 305
+      description: "- Glass — Side window, frosted (hinged)"
+      quantity:
+      applicability: up to Chassis No. 276 143 873.
+      applicability_inline: false
+      type_and_model:
+      text: 271 845 305 - Glass — Side window, frosted (hinged) ......... 2-274
+      continuation: up to Chassis No. 276 143 873.
+      min_conf: 395
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 271 845 305
+      description: _ Glass _ Side window, frosted (hinged)
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 271 845 305 _ Glass _ Side window, frosted (hinged)"
+      continuation:
+      min_conf: 360
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '41'
+  cross_edition: not_available
+- id: ill41-8-72-24
+  edition: vw-tpl-1963-08
+  printed_page: 8-72
+  pdf_page: 487
+  row_order: 24
+  key:
+  key_prefix:
+  marker:
+  part_no: 271 845 305 B
+  part_no_norm: 271845305B
+  description: Glass - Side window, frosted {hinged)
+  quantity: '2'
+  applicability: from Chassis No. 276.143 874
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model: '274'
+  position: ill41-k13
+  position_status: suggested
+  bbox_px:
+  - 332
+  - 2550
+  - 2418
+  - 2719
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 271 845 305 B
+      description: Gl,ss - Side window, frosted {hinged)
+      quantity: '2'
+      applicability: from Chassis No. 276.143 874
+      applicability_inline: false
+      type_and_model: '274'
+      text: 271 845 305 B Gl,ss - Side window, frosted {hinged) ...•.....• 2 271, 274
+      continuation: from Chassis No. 276.143 874
+      min_conf: 415
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 271 845305B
+      description: Glass — Side window, frosted (hinged)
+      quantity:
+      applicability: "- from Chassis No. 276 143 874"
+      applicability_inline: false
+      type_and_model: '274'
+      text: 271 845305B Glass — Side window, frosted (hinged) .......... 974, 274
+      continuation: "- from Chassis No. 276 143 874"
+      min_conf: 401
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '2718453058'
+      description: "| Glass —Side window, frosted (hinged) .."
+      quantity:
+      applicability: |-
+        from Chassis No. 276 143 874
+        1
+      applicability_inline: false
+      type_and_model: '274'
+      text: "\"2718453058 | Glass —Side window, frosted (hinged) .. 2° (24, 274"
+      continuation: |-
+        from Chassis No. 276 143 874 |
+        1
+      min_conf: 481
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '41'
+  cross_edition: not_available
+- id: ill41-8-72-25
+  edition: vw-tpl-1963-08
+  printed_page: 8-72
+  pdf_page: 487
+  row_order: 25
+  key:
+  key_prefix:
+  marker:
+  part_no: 221 845 321
+  part_no_norm: '221845321'
+  description: Weatherstrip - Side window glass
+  quantity: '4'
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model: 221-244, 271-274
+  position: ill41-k13
+  position_status: suggested
+  bbox_px:
+  - 362
+  - 2700
+  - 2418
+  - 2832
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221845 321
+      description: Weatherstrip - Siqe window glass
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model: 221-244, 271-274
+      text: 221845 321 Weatherstrip - Siqe window glass ..........••• 4 221-244, 271-274
+      continuation:
+      min_conf: 452
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: '271845321'
+      description: Weatherstrip, — Side window glass
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 271-274
+      text: 271845321. Weatherstrip, — Side window glass ... . veceaeaee 221-244, 271-274
+      continuation:
+      min_conf: 495
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 845 321
+      description: Westhentip ~ Side window glass
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model: 271-278
+      text: 221 845 321 Westhentip ~ Side window glass ...........25 0 4 221-244, 271-278
+      continuation:
+      min_conf: 444
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons:
+  - third_reading_decided
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '41'
+  cross_edition: not_available
+- id: ill41-8-72-26
+  edition: vw-tpl-1963-08
+  printed_page: 8-72
+  pdf_page: 487
+  row_order: 26
+  key:
+  key_prefix:
+  marker:
+  part_no: 221 845 325
+  part_no_norm: '221845325'
+  description: oe Weatherstrip up fo Chassis — “Side No. 20 window. - 13 281. glass (hinged) sees
+  quantity: '2'
+  applicability: up to Chassis No. 20 - t 3 281 ·
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill41-k13
+  position_status: suggested
+  bbox_px:
+  - 361
+  - 2783
+  - 2418
+  - 2984
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 84S 32S
+      description: Weather$1rlp - Side window glass. (hinged)
+      quantity: '2'
+      applicability: up to Chassis No. 20 - t 3 281 ·
+      applicability_inline: false
+      type_and_model:
+      text: 221 84S :32.S Weather$1rlp - Side window glass. (hinged) ..••. 2 221-238
+      continuation: up to Chassis No. 20 - t 3 281 ·
+      min_conf: 415
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 845325
+      description: oe Weatherstrip up fo Chassis — “Side No. 20 window. - 13 281. glass (hinged) sees . -
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 221 845325. oe Weatherstrip up fo Chassis — “Side No. 20 window. - 13 281. glass (hinged) sees . - 2 229-238
+      continuation:
+      min_conf: 416
+    third:
+      key: 2
+      key_prefix:
+      marker:
+      part_no: '845325'
+      description: ee Weatherstrip
+      quantity:
+      applicability: up to Chassis — - Side No. 20- window. 13. 281 glass (hinged) vas . _
+      applicability_inline: true
+      type_and_model:
+      text: m2 845325. ee Weatherstrip up to Chassis — - Side No. 20- window. 13. 281 glass (hinged) vas . _ | - 221-238
+      continuation:
+      min_conf: 413
+  disagreements:
+  - part_no
+  confidence: needs checking
+  confidence_reasons:
+  - part_no_differs
+  - bad_shape
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '41'
+  cross_edition: not_available
+- id: ill41-8-72-27
+  edition: vw-tpl-1963-08
+  printed_page: 8-72
+  pdf_page: 487
+  row_order: 27
+  key:
+  key_prefix:
+  marker:
+  part_no: 221 845 325 B
+  part_no_norm: 221845325B
+  description: Weatherstrip - Side window gloH {hinged)
+  quantity: '2'
+  applicability: from Chassis No/20 - 13 282
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model: 221-244, 271-274
+  position: ill41-k13
+  position_status: suggested
+  bbox_px:
+  - 288
+  - 2934
+  - 2418
+  - 3106
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221845325 B
+      description: Weatherstrip - Side window gloH {hinged)
+      quantity: '2'
+      applicability: from Chassis No/20 - 13 282
+      applicability_inline: false
+      type_and_model: 221-244, 271-274
+      text: 2218453.25 B Weatherstrip - Side window gloH {hinged) ....• 2 221-244, 271-274
+      continuation: from Chassis No/20 - 13 282
+      min_conf: 484
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 845325B
+      description: "“Weatherstrip fram Chassis Side No.20—13282 window glass (hinged) ween"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 221-244, 271-274
+      text: 'a as 221 845325B “Weatherstrip fram Chassis Side No.20—13282 window glass (hinged) ween I 221-244, : 271-274'
+      continuation:
+      min_conf: 343
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 845 325
+      description: 'a B Weatherstrip fram Chassis — Side No. 20-13282 window glass: (hinged) ceenz —_'
+      quantity:
+      - '2'
+      - '7'
+      applicability: oo
+      applicability_inline: false
+      type_and_model: 274-278
+      text: '221 845 325 a B Weatherstrip fram Chassis — Side No. 20-13282 window glass: (hinged) ceenz —_ 2 224-2, 7 274-278'
+      continuation: oo
+      min_conf: 413
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '41'
+  cross_edition: not_available
 - id: ill41-8-73-01
   edition: vw-tpl-1963-08
   printed_page: 8-73
@@ -305,6 +4095,19 @@ rows:
       text: 241 845 401 Glass — Corner window .........200ee0e0e sees 241, 244
       continuation: up to Chassis No. 1 144 281
       min_conf: 477
+    third:
+      key: 17
+      key_prefix:
+      marker:
+      part_no: '241845401'
+      description: "= Glass - Corner window"
+      quantity: '2'
+      applicability: up to Chassis No. 1 144 281
+      applicability_inline: false
+      type_and_model: '241,246'
+      text: 17 241845401 = Glass - Corner window .........ceeceseeeceuee 2 241,246
+      continuation: up to Chassis No. 1 144 281
+      min_conf: 345
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -372,6 +4175,19 @@ rows:
       text: 18 241 845 421 Weatherstrip — Corner window glass ........... 2 = 241, 244
       continuation: 'up fo Chassis No. 1 144 281 :'
       min_conf: 343
+    third:
+      key: 18
+      key_prefix:
+      marker:
+      part_no: 241 845 424
+      description: Weatherstrip — Corner window glass
+      quantity: '2'
+      applicability: ". up fo Chassis No. 1 144 281"
+      applicability_inline: false
+      type_and_model: 241, 244
+      text: 18 241 845 424 Weatherstrip — Corner window glass ........... 2 241, 244
+      continuation: ". up fo Chassis No. 1 144 281"
+      min_conf: 343
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -394,7 +4210,9 @@ rows:
   part_no_norm: '211845495'
   description: Glass - Rear view window (heatable 12 V)
   quantity: '1'
-  applicability: from Chassis No. 217 000 001
+  applicability: |-
+    from Chassis No. 217 000 001
+    |
   applicability_inline: false
   chassis_from:
     printed: 217 000 001
@@ -445,11 +4263,27 @@ rows:
         =
         ; from Chassis No. 217 000 O01
       min_conf: 353
-  disagreements:
-  - applicability
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211845495'
+      description: "— Glass — Rear view window (heatable 12 V)"
+      quantity: '1'
+      applicability: |-
+        from Chassis No. 217 000 001
+        |
+      applicability_inline: false
+      type_and_model: '102: 211-244'
+      text: "- 211845495 — Glass — Rear view window (heatable 12 V) ...... 1 =. M 102: 211-244"
+      continuation: |-
+        from Chassis No. 217 000 001 oo
+        |
+      min_conf: 353
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -469,12 +4303,12 @@ rows:
   part_no_norm: '241845501'
   description: Glass - Rear view window
   quantity: '1'
-  applicability: up to Chassis No. 20 -117 901
+  applicability: up to Chassis No. 20-117 904
   applicability_inline: false
   chassis_from:
   chassis_to:
-    printed: 20 -117 901
-    seq: 117901
+    printed: 20-117 904
+    seq: 117904
     format: 20-NNN NNN
   chassis_ranges:
   option_codes: []
@@ -514,11 +4348,23 @@ rows:
       text: "~ 241845501 Glass — Rear view window .................... 1 241, 244"
       continuation: up to Chassis No. 20-117 904
       min_conf: 352
-  disagreements:
-  - applicability
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 241 845 501
+      description: Glass ~ Rear view window
+      quantity: '1'
+      applicability: up to Chassis No. 20-117 904
+      applicability_inline: false
+      type_and_model: 241, 244
+      text: "- 241 845 501 Glass ~ Rear view window .................... 1 241, 244"
+      continuation: up to Chassis No. 20-117 904
+      min_conf: 352
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -586,6 +4432,19 @@ rows:
       text: "- 241845501 A Glass — Rear view window .............220000 1 241, 244"
       continuation: from Chassis No. 20 ~117 902 up to 1 144 281
       min_conf: 351
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 241 845501 A
+      description: Glass ~ Rear view window
+      quantity: '1'
+      applicability: "| from Chassis No. 20 ~ 117 902 up to 1 144 281"
+      applicability_inline: false
+      type_and_model: 241, 244
+      text: "- 241 845501 A Glass ~ Rear view window ............s0e0000- 1 241, 244"
+      continuation: "| from Chassis No. 20 ~ 117 902 up to 1 144 281"
+      min_conf: 352
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -653,6 +4512,19 @@ rows:
       text: ". -~ 261 845 501 Glass — Rear view window .............. eceee 4) 2444238"
       continuation: "— up to Chassis No. 20 ~ 117 901"
       min_conf: 81
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 261 845 501
+      description: Glass — Rear view window
+      quantity: '1'
+      applicability: up to Chassis No. 20 ~ 117 901
+      applicability_inline: false
+      type_and_model: 244=238
+      text: "— ~ —-:261 845 501 Glass — Rear view window .......ceccccceuccce 1 244=238"
+      continuation: up to Chassis No. 20 ~ 117 901
+      min_conf: 111
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -721,6 +4593,19 @@ rows:
       text: "- 261 845 501 Glass ~ Rear view window ....... Ltn eee eeaes 1 261~268"
       continuation: "‘ up to Chassis No. 215 190 000"
       min_conf: 350
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 261 845 501
+      description: Glass — Rear view window
+      quantity: '1'
+      applicability: up to Chassis No. 215 190 000
+      applicability_inline: false
+      type_and_model: 261-268
+      text: "~ 261 845 501 Glass — Rear view window ...........0e00ee00% 1 261-268"
+      continuation: up to Chassis No. 215 190 000
+      min_conf: 350
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -788,6 +4673,19 @@ rows:
       type_and_model: 261-268
       text: "- 261 845501C Glass ~ Rear view window ........... ct eeeeene 1 261-268"
       continuation: from Chassis No. 216 000 O0t .
+      min_conf: 348
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 261 845501C
+      description: Glass — Rear view window
+      quantity: '1'
+      applicability: from Chassis No. 216 000 O01
+      applicability_inline: false
+      type_and_model: 261-268
+      text: "- 261 845501C Glass — Rear view window ...........cceeeeees 1 261-268"
+      continuation: from Chassis No. 216 000 O01
       min_conf: 348
   disagreements:
   - applicability
@@ -864,6 +4762,21 @@ rows:
       text: "~ 211845501B Glass - Rear view window ..........eses00% sae { 211-238"
       continuation: from Chassis No. 20-- 117 902 up to 1 144 281 ’
       min_conf: 350
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211845501B
+      description: Glass ~ Rear view window
+      quantity: '1'
+      applicability: ". . from Chassis No. 20-117 902 up to 1 144 281"
+      applicability_inline: false
+      type_and_model: |-
+        241-238
+        ‘
+      text: "- 211845501B Glass ~ Rear view window ..........cceeeeeees 1 241-238"
+      continuation: ". . from Chassis No. 20-117 902 up to 1 144 281 ‘"
+      min_conf: 350
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -931,11 +4844,23 @@ rows:
       text: 19 241 845501D Glass — Rear view window ..........00.0c000ee 1 214-244
       continuation: ": from Chassis No. 1 144 282"
       min_conf: 341
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 19
+      key_prefix:
+      marker:
+      part_no: 211 845501 D
+      description: Glass — Rear view window
+      quantity: '1'
+      applicability: from Chassis No. 1 144 282
+      applicability_inline: false
+      type_and_model: 214-266
+      text: 19-211 845501 D Glass — Rear view window ..........0ccc0eee0. . 1 214-266
+      continuation: from Chassis No. 1 144 282
+      min_conf: 409
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -953,7 +4878,7 @@ rows:
   marker:
   part_no: 211 845 521
   part_no_norm: '211845521'
-  description: Weatherstrip -
+  description: Weatherstrip
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -996,6 +4921,21 @@ rows:
       type_and_model: 211-238, 261-268
       text: "- 211 845 521 Weatherstrip kee glass eee eee eee 845 eens rn 1 211-238, 261-268"
       continuation:
+      min_conf: 348
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 244 845 521
+      description: Weatherstrip —
+      quantity: '1'
+      applicability: ": ‘Rear view window glass 261 845 501"
+      applicability_inline: false
+      type_and_model: |-
+        244-238, 261-268
+        |
+      text: "- 244 845 521 Weatherstrip — ....0..cscccceesceseseceeenees 1 244-238, 261-268"
+      continuation: ": ‘Rear view window glass 261 845 501 : |"
       min_conf: 348
   disagreements: []
   confidence: readings agree
@@ -1061,12 +5001,10 @@ rows:
       text: ". ‘Rear view window 261 501"
       continuation:
       min_conf: 605
-  disagreements:
-  - part_no
-  confidence: needs checking
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - part_no_confirmed_elsewhere
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1128,12 +5066,23 @@ rows:
       text: QL ~ 241845521 A Weatherstrip Rear view window — 1.2... glass 0. eseeeeeeeeneee 211 B45 501 B/C eee vee 1 211-238
       continuation:
       min_conf: 88
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 7
+      key_prefix:
+      marker:
+      part_no: 211845521 A
+      description: 9 Weatherstrip — 22.0
+      quantity: '1'
+      applicability: 'AL | : Rear view window glass 211 845 501 B/C -'
+      applicability_inline: false
+      type_and_model: 241-238
+      text: 7 = 211845521 A 9 Weatherstrip — 22.0... ccc ceecseceeeeeeeeeecee 1 241-238
+      continuation: 'AL | : Rear view window glass 211 845 501 B/C -'
+      min_conf: 139
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - part_no_confirmed_elsewhere
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1204,7 +5153,7 @@ rows:
   marker:
   part_no: 211 845 521 B
   part_no_norm: 211845521B
-  description: Weatherstrip -
+  description: Weatherstrip
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -1246,6 +5195,19 @@ rows:
       applicability_inline: false
       type_and_model: 241-264
       text: 20. © -211.845521B 9 Weatherstrip — ............eeeeee 211 eee veveeee 1 241-264
+      continuation:
+      min_conf: 339
+    third:
+      key: 20
+      key_prefix:
+      marker:
+      part_no: 211845521B
+      description: Weatherstrip — 2.20.0
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 241-266 |
+      text: 20. © 211845521B Weatherstrip — 2.20.0... cece cece ee eneeeeees " 1 241-266 |
       continuation:
       min_conf: 339
   disagreements: []
@@ -1312,12 +5274,23 @@ rows:
       text: Rear view window glass 645 501 D
       continuation:
       min_conf: 821
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 845 501 D
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Rear view window glass 211 845 501 D
+      continuation:
+      min_conf: 821
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1379,11 +5352,23 @@ rows:
       text: "- 241 945 521 Weatherstrip — 00... 0. ce cece cece eet ne eeeens 1 241, 244"
       continuation:
       min_conf: 348
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 241 845 521
+      description: Weatherstrip — 20.0
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 241, 244
+      text: ". . a 241 845 521 Weatherstrip — 20.0... 0. ccc cece ete ee eeeee 1 241, 244"
+      continuation:
+      min_conf: 12
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1445,6 +5430,19 @@ rows:
       text: Rear view window glass 241 845 501
       continuation:
       min_conf: 824
+    third:
+      key: 7
+      key_prefix:
+      marker:
+      part_no: 241 845 501
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 7 Rear view window glass 241 845 501
+      continuation:
+      min_conf: 9
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1465,7 +5463,7 @@ rows:
   marker:
   part_no: 241 845 521 A
   part_no_norm: 241845521A
-  description: Weatherstrip -
+  description: Weatherstrip
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -1507,6 +5505,19 @@ rows:
       applicability_inline: false
       type_and_model: 241, 244
       text: "- 241845521A Weatherstrip — veceeeee 1 241, 244"
+      continuation:
+      min_conf: 348
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 241 845521 A
+      description: "= Weatherstrip —"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 241, 266
+      text: "— 241 845521 A = Weatherstrip — .........ccceececceeeeeececeee 1 241, 266"
       continuation:
       min_conf: 348
   disagreements: []
@@ -1573,12 +5584,23 @@ rows:
       text: Rear view window glass 241 B45 501 A
       continuation:
       min_conf: 823
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 241 845 501A
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "| Rear view window glass 241 845 501A"
+      continuation:
+      min_conf: 659
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1596,7 +5618,7 @@ rows:
   marker:
   part_no: 261 845 521
   part_no_norm: '261845521'
-  description: Weatherstrip -
+  description: Weatherstrip
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -1640,11 +5662,23 @@ rows:
       text: "— 261 845 524 Weatherstrip -— .............ceeeees viceeeeeee 1 261-268"
       continuation:
       min_conf: 348
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 261 845521
+      description: Weatherstrip —
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 261-268
+      text: "— 261 845521 Weatherstrip — .........cc ceececeecseeseecee 1 261-268"
+      continuation:
+      min_conf: 348
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1694,6 +5728,19 @@ rows:
       continuation:
       min_conf: 823
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 261 845 501 A
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Rear view window glass 261 845 501 A
+      continuation:
+      min_conf: 824
+    third:
       key:
       key_prefix:
       marker:
@@ -1770,14 +5817,23 @@ rows:
       text: 21.241 845 601 Glass — Skylight ee ee 8 241, 244
       continuation:
       min_conf: 407
-  disagreements:
-  - part_no
-  - key
-  confidence: needs checking
+    third:
+      key: 21
+      key_prefix:
+      marker:
+      part_no: 241 845601
+      description: "= Glass — Skylight"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: '244,244'
+      text: 21-241. 845601 = Glass — Skylight ..............ccccceeeeeeeee x = 8) 244,244
+      continuation:
+      min_conf: 416
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  - key_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1839,6 +5895,19 @@ rows:
       text: 22-241 845 621 Weatherstrip — Skylight glass 8 241,244
       continuation:
       min_conf: 406
+    third:
+      key: 22
+      key_prefix:
+      marker:
+      part_no: 241 845 621
+      description: Weatherstrip — Skylight glass
+      quantity: '8'
+      applicability:
+      applicability_inline: false
+      type_and_model: 241, 244
+      text: 22 241 845 621 Weatherstrip — Skylight glass ....... cece eee 8 241, 244
+      continuation:
+      min_conf: 337
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1903,12 +5972,23 @@ rows:
       text: "- 221 B47 081 Fastener — Side window, leff and right ..... wees 2 224-238, 271-274"
       continuation: up to Chassis No. 20 —76 673
       min_conf: 287
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 847 081
+      description: Fastener — Side window, leff and right
+      quantity: '2'
+      applicability: up to Chassis No. 20 — 76 673
+      applicability_inline: false
+      type_and_model: 221-238, 271-274
+      text: "~ 221 847 081 Fastener — Side window, leff and right ......... 2 = 221-238, 271-274"
+      continuation: up to Chassis No. 20 — 76 673
+      min_conf: 288
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1973,6 +6053,19 @@ rows:
       text: "- 221 847081 A Fastener — Side window, left and right ......... 2 221-244, 271~274"
       continuation: from Chassis No. 20 — 76674 up to 832732
       min_conf: 289
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 847081 A
+      description: Fastener — Side window, left and right
+      quantity: '2'
+      applicability: from Chassis No. 20 — 76674 up to 832732 —
+      applicability_inline: false
+      type_and_model: 221-244, 271-274
+      text: _ 221 847081 A Fastener — Side window, left and right ......... © 2 221-244, 271-274
+      continuation: from Chassis No. 20 — 76674 up to 832732 —
+      min_conf: 290
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2038,6 +6131,19 @@ rows:
       applicability_inline: false
       type_and_model: 221-244, 271-274
       text: 23 221 847081D ~— Fastener ~ Side window, leff and right ......... x M114, 221-244, 271-274
+      continuation: from Chassis No. 832 733
+      min_conf: 281
+    third:
+      key: 23
+      key_prefix:
+      marker:
+      part_no: 221 847081D
+      description: "‘Fastener — Side window, left and right"
+      quantity: "×"
+      applicability: from Chassis No. 832 733
+      applicability_inline: false
+      type_and_model: 114, 221-244, 271-274 ;
+      text: 23 221 847081D ‘Fastener — Side window, left and right ......... x M 114, 221-244, 271-274 ;
       continuation: from Chassis No. 832 733
       min_conf: 281
   disagreements: []
@@ -2112,6 +6218,23 @@ rows:
         : (wide-opening) up to Chassis No. 832 732
         ~
       min_conf: 290
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 847 083
+      description: Fastener — Side window, left and right
+      quantity: '5'
+      applicability: "(wide-opening) up to Chassis No. 832 732"
+      applicability_inline: false
+      type_and_model: |-
+        M114,221~-244, 271-274
+        ~
+      text: "~ 221 847 083 Fastener — Side window, left and right ......... 5 M114,221~-244, 271-274"
+      continuation: |-
+        (wide-opening) up to Chassis No. 832 732
+        ~
+      min_conf: 290
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2175,6 +6298,19 @@ rows:
       type_and_model: '244'
       text: "~ 221 847 085 Fastener — Side window, left and right ......... 2 241, 244"
       continuation: up to Chassis No. 20-76 673
+      min_conf: 290
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '221847085'
+      description: Fastener — Side window, left and right
+      quantity: '2'
+      applicability: up to Chassis No. 20 -- 76 673
+      applicability_inline: false
+      type_and_model: '244'
+      text: "- 221847085 Fastener — Side window, left and right ......... 2 241, 244"
+      continuation: up to Chassis No. 20 -- 76 673
       min_conf: 290
   disagreements: []
   confidence: readings agree
@@ -2250,6 +6386,26 @@ rows:
         for use in vehicles up to Chassis No. 20-76 673
         when side panels are being replaced)
       min_conf: 290
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221847085A
+      description: Fastener — Side window, left and right
+      quantity:
+      applicability: |-
+        for use in vehicles up to Chassis No. 20-76 673
+        when side panels are being replaced)
+      applicability_inline: false
+      type_and_model: |-
+        221-244, 271-274
+        .
+      text: _ 221847085A Fastener — Side window, left and right ......... * 221-244, 271-274
+      continuation: |-
+        .
+        for use in vehicles up to Chassis No. 20-76 673 .
+        when side panels are being replaced)
+      min_conf: 290
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2312,6 +6468,19 @@ rows:
       applicability_inline: false
       type_and_model: 221-244, 271-274
       text: "- N 118222 Screw, countersunk raised head AM 4X8 DIN 88 6 — 221-244, 271-274"
+      continuation: chromium plated
+      min_conf: 291
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 11 8222
+      description: Screw, countersunk raised head AM 48 DIN
+      quantity: '6'
+      applicability: chromium plated
+      applicability_inline: false
+      type_and_model: 271-274
+      text: "- N 11 8222 Screw, countersunk raised head AM 48 DIN 88 6 221~244, 271-274"
       continuation: chromium plated
       min_conf: 291
   disagreements: []
@@ -2384,6 +6553,19 @@ rows:
         .
         =
       min_conf: 292
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 10 906 1
+      description: Screw, countersunk head AM 4x6 DIN
+      quantity: '4'
+      applicability: high-polish galvanized
+      applicability_inline: false
+      type_and_model: 221-244, 271-274
+      text: "~ N 10 906 1 Screw, countersunk head AM 4x6 DIN 63 ...... 4 221-244, 271-274"
+      continuation: high-polish galvanized
+      min_conf: 292
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2446,6 +6628,19 @@ rows:
       applicability_inline: false
       type_and_model: 221-244, 271-274
       text: 24 N142551 Screw, countersunk raised head AM 4X12 ...... 6 221-244, 271-274
+      continuation:
+      min_conf: 275
+    third:
+      key: 24
+      key_prefix:
+      marker:
+      part_no: N142551
+      description: Screw, countersunk raised head AM 4X12
+      quantity: '6'
+      applicability:
+      applicability_inline: false
+      type_and_model: 221-244, 271-274
+      text: 24 N142551 Screw, countersunk raised head AM 4X12 ....... 6 221-244, 271-274
       continuation:
       min_conf: 275
   disagreements: []
@@ -2512,6 +6707,19 @@ rows:
       text: DIN 7988 chromium plated
       continuation:
       min_conf: 762
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '7988'
+      description: chromium plated
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: DIN 7988 chromium plated
+      continuation:
+      min_conf: 763
   disagreements:
   - part_no
   confidence: needs checking
@@ -2578,6 +6786,19 @@ rows:
       text: 25 N 14 1212 Screw, fillister head AM 4X6 DIN 7985 ........ 4 221~244, 271-274
       continuation: chromium plated
       min_conf: 283
+    third:
+      key: 25
+      key_prefix:
+      marker:
+      part_no: N141212
+      description: Screw, fillister head AM 4X6 DIN 7985
+      quantity: '4'
+      applicability: a chromium plated
+      applicability_inline: false
+      type_and_model: 221-244, 271-274
+      text: 25 N141212 Screw, fillister head AM 4X6 DIN 7985 ........ 4 221-244, 271-274
+      continuation: a chromium plated
+      min_conf: 283
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2642,6 +6863,21 @@ rows:
       text: "~ 265 847 105 Frame ~ Window (hinged) left and right ....... 2 = 221-244, 271-274 Me"
       continuation: up to Chassis No. 20 — 76 673
       min_conf: 293
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 265 847 105
+      description: Frame — Window (hinged) left and right
+      quantity:
+      applicability: "| up to Chassis No. 20 — 76 673"
+      applicability_inline: false
+      type_and_model: |-
+        221244, 271-274 NL
+        |
+      text: "~ 265 847 105 Frame — Window (hinged) left and right ....... 2». 221244, 271-274 NL"
+      continuation: "| up to Chassis No. 20 — 76 673 |"
+      min_conf: 294
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2706,6 +6942,19 @@ rows:
       text: 26 221 847105A Frame — Window (hinged) lett and right ....:.. 2 221-244, 271~274
       continuation: from Chassis No. 20 — 76 674
       min_conf: 285
+    third:
+      key: 26
+      key_prefix:
+      marker:
+      part_no: 221 847105A
+      description: Frame — Window (hinged) left and right
+      quantity: '2'
+      applicability: from Chassis No. 20 — 76 674
+      applicability_inline: false
+      type_and_model: 221-244, 271-274
+      text: 26 221 847105A Frame — Window (hinged) left and right ....... 2 =. 221-244, 271-274
+      continuation: from Chassis No. 20 — 76 674
+      min_conf: 286
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2726,7 +6975,7 @@ rows:
   marker:
   part_no: N 10 905 1
   part_no_norm: N109051
-  description: Screw, countersunk head AM 3.SXS DIN
+  description: Screw, countersunk head AM 3.55 DIN
   quantity: '8'
   applicability:
   applicability_inline: false
@@ -2768,6 +7017,19 @@ rows:
       applicability_inline: false
       type_and_model: 221~238
       text: "- N 10 9051 Screw, countersunk head AM 3.5%5 DIN 63 .... 8 221~238"
+      continuation:
+      min_conf: 294
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 10 905 1
+      description: Screw, countersunk head AM 3.55 DIN
+      quantity: '8'
+      applicability:
+      applicability_inline: false
+      type_and_model: 221—238
+      text: "~ N 10 905 1 Screw, countersunk head AM 3.55 DIN 63 .... 8 221—238"
       continuation:
       min_conf: 294
   disagreements: []
@@ -2834,6 +7096,19 @@ rows:
       text: 27 221 809 179 Hinge — Hinged side window ............ veeee 2 = 221-244, 271~274
       continuation:
       min_conf: 286
+    third:
+      key: 27
+      key_prefix:
+      marker:
+      part_no: 221809 179
+      description: Hinge — Hinged side window
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: 224-244,271-274
+      text: '27 ~~: 221.809 179 Hinge — Hinged side window ...............2. 2 224-244,271-274'
+      continuation:
+      min_conf: 286
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2896,6 +7171,19 @@ rows:
       applicability_inline: false
       type_and_model: 224-244, 271-274
       text: 28 N 109051 Screw, countersunk head AM 3.5X5 DIN 63..... 10 224-244, 271-274
+      continuation:
+      min_conf: 285
+    third:
+      key: 28
+      key_prefix:
+      marker:
+      part_no: N 109051
+      description: Screw, countersunk head AM 3.5X5 DIN
+      quantity: '10'
+      applicability:
+      applicability_inline: false
+      type_and_model: 221-244, 271-274
+      text: 28 N 109051 Screw, countersunk head AM 3.5X5 DIN 63..... 10 221-244, 271-274
       continuation:
       min_conf: 285
   disagreements: []
@@ -2962,6 +7250,19 @@ rows:
       text: 29 221 847131 A = Weatherstrip — Side window frame (hinged) .... 2 = 221~244, 271-274
       continuation:
       min_conf: 284
+    third:
+      key: 29
+      key_prefix:
+      marker:
+      part_no: 221 847131 A
+      description: Weatherstrip — Side window frame (hinged)
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: 221~244, 271-274
+      text: 29 221 847131 A Weatherstrip — Side window frame (hinged) .... 2 221~244, 271-274
+      continuation:
+      min_conf: 285
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3028,6 +7329,21 @@ rows:
       text: "- 221 847 135 Weatherstrip — Side window (hinged) .......... 2 221-238"
       continuation: up to Chassis No. 20-13 281 .
       min_conf: 296
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 847 135
+      description: Weatherstrip — Side window (hinged) bene eaeens
+      quantity: '2'
+      applicability: ". up fo Chassis No. 20-13 281"
+      applicability_inline: false
+      type_and_model: |-
+        221-238
+        -
+      text: "- 221 847 135 Weatherstrip — Side window (hinged) bene eaeens 2. 221-238"
+      continuation: ". up fo Chassis No. 20-13 281 -"
+      min_conf: 296
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3090,6 +7406,19 @@ rows:
       applicability_inline: false
       type_and_model: 221-244, 271-274
       text: 30 221 847 135A | Weatherstrip —- Side window (hinged) .......... 2 | 221-244, 271-274
+      continuation: from Chassis No. 20 — 13 282
+      min_conf: 373
+    third:
+      key: 30
+      key_prefix:
+      marker:
+      part_no: 221 847135A
+      description: Weatherstrip ~ Side window (hinged)
+      quantity: '2'
+      applicability: from Chassis No. 20 — 13 282
+      applicability_inline: false
+      type_and_model: "| 221-244, 271-274"
+      text: 30 221 847135A] Weatherstrip ~ Side window (hinged) .......... 2 | 221-244, 271-274
       continuation: from Chassis No. 20 — 13 282
       min_conf: 373
   disagreements: []
@@ -3156,6 +7485,19 @@ rows:
       text: "- 221 847 213 Packing ~ Fastener 221 847 081 A/083 ....... see x 221-244, 271-274"
       continuation:
       min_conf: 382
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 847 213
+      description: Packing ~ Fastener 221 847 081 A/083
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 221-244, 271-274
+      text: "= 221 847 213 Packing ~ Fastener 221 847 081 A/083 ..... cesene | ™ 221-244, 271-274"
+      continuation:
+      min_conf: 382
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3208,6 +7550,19 @@ rows:
       continuation:
       min_conf: 507
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 847 219
+      description: Threaded plate — Fastener 221 847083
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model: 221-244, 271-274
+      text: "- 221 847 219 Threaded plate — Fastener 221 847083 ......... 4 221-244, 271-274"
+      continuation:
+      min_conf: 383
+    third:
       key:
       key_prefix:
       marker:
@@ -3284,6 +7639,19 @@ rows:
       text: "- 221 847 241 Spring ~ Fastener 221 847 081/085 A ........... 2 221-244, 271-274"
       continuation:
       min_conf: 382
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 847 241
+      description: Spring — Fastener 221 847 081/085A
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: 221-244, 271-274
+      text: "- 221 847 241 Spring — Fastener 221 847 081/085A ........... 2 221-244, 271-274"
+      continuation:
+      min_conf: 382
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3348,6 +7716,19 @@ rows:
       text: 31 221 847 245A Knob silver beige -- Fastener ..........0+.-500- 4 221-244, 271-274
       continuation:
       min_conf: 369
+    third:
+      key: 31
+      key_prefix:
+      marker:
+      part_no: 221 847245
+      description: Aj; Knob silver beige - Fastener
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model: 221-244, 271-274
+      text: 31 221 847245 Aj; Knob silver beige - Fastener .............-+0-- 4 221-244, 271-274
+      continuation:
+      min_conf: 370
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3422,12 +7803,23 @@ rows:
       text: "- 211 B47 411 Frame, left — Windshield (hinged) ............. 1 M 113"
       continuation: up to Chassis No, 20-117 901
       min_conf: 382
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 847 411
+      description: Frame, left — Windshield (hinged)
+      quantity: '1'
+      applicability: up to Chassis No, 20 ~ 117 901
+      applicability_inline: false
+      type_and_model: M 113
+      text: _ 211 847 411 Frame, left — Windshield (hinged) ............- 1 M 113
+      continuation: up to Chassis No, 20 ~ 117 901
+      min_conf: 382
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3494,12 +7886,23 @@ rows:
       text: "~ 211 847 411B; Frame, left - Windshield (hinged) ............. 1 M 113, M 132"
       continuation: from Chassis No. 20 — 117 902
       min_conf: 382
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211847411B
+      description: "| Frame, left - Windshield (hinged) Ce"
+      quantity: '1'
+      applicability: from Chassis No. 20 — 117 902
+      applicability_inline: false
+      type_and_model: "|M113,M 132"
+      text: "~ | 211847411B | Frame, left - Windshield (hinged) Ce 1 |M113,M 132"
+      continuation: from Chassis No. 20 — 117 902
+      min_conf: 382
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3565,6 +7968,19 @@ rows:
       text: "- 211 847 412 Frame, right - Windshield (hinged) ............ 1 M 113"
       continuation: up to Chassis No. 20-117 901
       min_conf: 382
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 847 412
+      description: Frame, right — Windshield (hinged)
+      quantity: '1'
+      applicability: up to Chassis No. 20—117 901
+      applicability_inline: false
+      type_and_model: M 113
+      text: "- 211 847 412 Frame, right — Windshield (hinged) ............ 1 M 113"
+      continuation: up to Chassis No. 20—117 901
+      min_conf: 382
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3583,8 +7999,8 @@ rows:
   key: 32
   key_prefix:
   marker:
-  part_no: 211 847 412 B
-  part_no_norm: 211847412B
+  part_no: 211 947 412 B
+  part_no_norm: 211947412B
   description: Frame, right - Windshield (hinged)
   quantity: '1'
   applicability: from Chassis No. 20 117 902
@@ -3635,11 +8051,23 @@ rows:
       text: 32 211 947 412 B | Frame, right - Windshield (hinged) ............ 1 M 113, M 132
       continuation: from Chassis No. 20 ~ 117 902
       min_conf: 374
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 32
+      key_prefix:
+      marker:
+      part_no: 211 947 412 B
+      description: "| Frame, right - Windshield (hinged)"
+      quantity: '1'
+      applicability: from Chassis No. 20 — 117 902
+      applicability_inline: false
+      type_and_model: M 113, M 132
+      text: 32 211 947 412 B | Frame, right - Windshield (hinged) ............ 1 M 113, M 132
+      continuation: from Chassis No. 20 — 117 902
+      min_conf: 374
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3701,6 +8129,19 @@ rows:
       applicability_inline: false
       type_and_model: M 113, M 132
       text: 33 211 847 431 Bearing, side - Windshield (hinged) ............ 2 M 113, M 132
+      continuation:
+      min_conf: 373
+    third:
+      key: 33
+      key_prefix:
+      marker:
+      part_no: 211 847 431
+      description: Bearing, side — Windshield (hinged)
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: M 113, M 132
+      text: 33 211 847 431 Bearing, side — Windshield (hinged) ............ 2 M 113, M 132
       continuation:
       min_conf: 373
   disagreements: []
@@ -3769,11 +8210,23 @@ rows:
       text: 34 211 847 444 Bearing, center ~ Windshield (hinged) .......... 1 M 113, M132
       continuation:
       min_conf: 373
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 34
+      key_prefix:
+      marker:
+      part_no: 211 847 441
+      description: Bearing, center — Windshield (hinged)
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: M 113, M132
+      text: 34 211 847 441 Bearing, center — Windshield (hinged) .......... 1 M 113, M132
+      continuation:
+      min_conf: 374
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3835,6 +8288,19 @@ rows:
       applicability_inline: false
       type_and_model: M 113, M 132
       text: 35 211 847 491 Fastener — Windshield ............--:0eeeeeee 4 M 113, M 132
+      continuation:
+      min_conf: 373
+    third:
+      key: 35
+      key_prefix:
+      marker:
+      part_no: 211 847 491
+      description: Fastener — Windshield
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model: M 113, M 132
+      text: '35 211 847 491 Fastener — Windshield ................ 02000: 4 M 113, M 132'
       continuation:
       min_conf: 373
   disagreements: []
@@ -3903,6 +8369,19 @@ rows:
       text: 36 211 847 495 Hinge bolt 0.1... . cee cee eee ee 4 M 113, M 132
       continuation:
       min_conf: 373
+    third:
+      key: 36
+      key_prefix:
+      marker:
+      part_no: 211 847 495
+      description: Hinge bolt 1.0
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model: M 113, M 132
+      text: 36 211 847 495 Hinge bolt 1.0... ... cece cc ce eee eee eee 4 M 113, M 132
+      continuation:
+      min_conf: 373
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3957,6 +8436,19 @@ rows:
       continuation: "• ... C"
       min_conf: 374
     tesseract:
+      key: 37
+      key_prefix:
+      marker:
+      part_no: N 16 0601
+      description: Wing screw 8X20 DIN 316 chromium plated
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model: M 113, M 132
+      text: 37 N 16 0601 Wing screw 8X20 DIN 316 chromium plated .... 4 M 113, M 132
+      continuation:
+      min_conf: 374
+    third:
       key: 37
       key_prefix:
       marker:
@@ -4033,6 +8525,19 @@ rows:
       text: 38 N 11 5262 Washer B 8.4 DIN 125 ....... 0... 0. ce cece eees 4
       continuation:
       min_conf: 373
+    third:
+      key: 38
+      key_prefix:
+      marker:
+      part_no: N 115262
+      description: "| Washer B 8.4 DIN 125"
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 38 N 115262 | Washer B 8.4 DIN 125 .......... 2. cece cee eens 4
+      continuation:
+      min_conf: 373
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4051,8 +8556,8 @@ rows:
   key: 39
   key_prefix:
   marker: "*"
-  part_no: 211 837 659
-  part_no_norm: '211837659'
+  part_no: 211 937 659
+  part_no_norm: '211937659'
   description: Friction washer - Windshield (hinged)
   quantity: '8'
   applicability:
@@ -4098,13 +8603,23 @@ rows:
       text: '39° | #211 937 659 Friction washer — Windshield (hinged) .......... 8 M 113, M 132'
       continuation:
       min_conf: 374
-  disagreements:
-  - part_no
-  - marker
-  confidence: needs checking
+    third:
+      key: 39
+      key_prefix:
+      marker: "*"
+      part_no: 211 937 659
+      description: Friction washer — Windshield (hinged)
+      quantity: '8'
+      applicability:
+      applicability_inline: false
+      type_and_model: M 113, M 132
+      text: 39 | *211 937 659 Friction washer — Windshield (hinged) .......... 8 M 113, M 132
+      continuation:
+      min_conf: 375
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4213,10 +8728,23 @@ rows:
       text: "~ 211 847 515 Fastener, left — Windshield (hinged) ........... 2 M 113, M 132"
       continuation:
       min_conf: 383
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 847 515
+      description: Fastener, left — Windshield (hinged)
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: M 113, M 132
+      text: "~ 211 847 515 Fastener, left — Windshield (hinged) ........... 2 M 113, M 132"
+      continuation:
+      min_conf: 383
   disagreements: []
-  confidence: needs checking
+  confidence: readings agree
   confidence_reasons:
-  - only_tesseract
+  - two_of_three_readings
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4278,6 +8806,19 @@ rows:
       applicability_inline: false
       type_and_model: M 113, M 132
       text: 40 211 847 516 Fastener, right — Windshield (hinged) .......... 2 M 113, M 132
+      continuation:
+      min_conf: 374
+    third:
+      key: 40
+      key_prefix:
+      marker:
+      part_no: 211 847 516
+      description: Fastener, right — Windshield (hinged) seen
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: M 113, M 132
+      text: 40 211 847 516 Fastener, right — Windshield (hinged) seen eae 2 M 113, M 132
       continuation:
       min_conf: 374
   disagreements: []
@@ -4344,6 +8885,19 @@ rows:
       applicability_inline: false
       type_and_model: 113, M 132
       text: 44 N 142161 Screw, countersunk head AM 5X10 DIN 7987 ... 8 M 113, M 132
+      continuation: chromium plated
+      min_conf: 279
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 142161
+      description: Screw, countersunk head AM 5X10 DIN 7987
+      quantity: '8'
+      applicability: chromium plated
+      applicability_inline: false
+      type_and_model: 113, M 132
+      text: 4A N 142161 Screw, countersunk head AM 5X10 DIN 7987 ... 8 M 113, M 132
       continuation: chromium plated
       min_conf: 279
   disagreements:
@@ -4417,6 +8971,19 @@ rows:
       text: "- 211 B47 541 Weatherstrip — Windshield frame, left .......... 1 M 113"
       continuation: up to Chassis No. 20-117 901
       min_conf: 291
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 B47 541
+      description: Weatherstrip — Windshield frame, left
+      quantity: '1'
+      applicability: up to Chassis No. 20-117 901
+      applicability_inline: false
+      type_and_model: '113'
+      text: _ 211 B47 541 Weatherstrip — Windshield frame, left .......... 1 M 113
+      continuation: up to Chassis No. 20-117 901
+      min_conf: 292
   disagreements:
   - part_no
   confidence: needs checking
@@ -4489,6 +9056,19 @@ rows:
       text: "~ 211 847 541B | Weatherstrip — Windshield frame, left .......... 1 M 113, M 132"
       continuation: from Chassis No, 20 — 117 902
       min_conf: 292
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 847 541B
+      description: "|} Weatherstrip — Windshield frame, left coe we ee eve"
+      quantity: '1'
+      applicability: from Chassis No, 20 ~ 117 902
+      applicability_inline: false
+      type_and_model: 113, M 132
+      text: 211 847 541B |} Weatherstrip — Windshield frame, left coe we ee eve 1 M 113, M 132
+      continuation: from Chassis No, 20 ~ 117 902
+      min_conf: 416
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4557,6 +9137,19 @@ rows:
       type_and_model: '113'
       text: "~ 211 847 542 Weatherstrip — Windshield frame, right ......... 1 M 113"
       continuation: up to Chassis No. 20-117 901
+      min_conf: 292
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 847 542
+      description: Weatherstrip — Windshield frame, right oe oe re aed
+      quantity: '1'
+      applicability: up to Chassis No. 20—117 901
+      applicability_inline: false
+      type_and_model: '113'
+      text: "~ 211 847 542 Weatherstrip — Windshield frame, right oe oe re aed 1 M 113"
+      continuation: up to Chassis No. 20—117 901
       min_conf: 292
   disagreements: []
   confidence: readings agree
@@ -4627,6 +9220,19 @@ rows:
       text: 42 211 847542B} Weatherstrip — Windshield trame, right ......... 1 M 113, M 132
       continuation: from Chassis No. 20 — 117 902
       min_conf: 284
+    third:
+      key: 42
+      key_prefix:
+      marker:
+      part_no: 211 847 542B
+      description: Weatherstrip — Windshield trame, right wy eeeote vee
+      quantity: '1'
+      applicability: from Chassis No, 20 — 117 902
+      applicability_inline: false
+      type_and_model: 113, M132
+      text: 42 211 847 542B| Weatherstrip — Windshield trame, right wy eeeote vee 1 M 113, M132
+      continuation: from Chassis No, 20 — 117 902
+      min_conf: 284
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4696,6 +9302,19 @@ rows:
       text: "- 211 847 545 Weatherstrip, left - Windshield frame ........... 1 M 113"
       continuation: up to Chassis No. 20-117 901
       min_conf: 292
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 847 545
+      description: Weatherstrip, left - Windshield frame
+      quantity: '1'
+      applicability: up to Chassis No. 20 —117 901
+      applicability_inline: false
+      type_and_model:
+      text: "- 211 847 545 Weatherstrip, left - Windshield frame ........... 1 es"
+      continuation: up to Chassis No. 20 —117 901
+      min_conf: 292
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4764,6 +9383,19 @@ rows:
       text: "~ 211 847 546 Weatherstrip, right ~ Windshield frame ......... 1 M 113"
       continuation: up to Chassis No. 20-117 901
       min_conf: 293
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 847 546
+      description: Weatherstrip, right ~ Windshield frame
+      quantity: '1'
+      applicability: up to Chassis No. 20-117 901
+      applicability_inline: false
+      type_and_model: '113'
+      text: "~ 211 847 546 Weatherstrip, right ~ Windshield frame ......... 1 M 113"
+      continuation: up to Chassis No. 20-117 901
+      min_conf: 293
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4782,8 +9414,8 @@ rows:
   key:
   key_prefix:
   marker:
-  part_no: 211 847 551
-  part_no_norm: '211847551'
+  part_no: 241 847 551
+  part_no_norm: '241847551'
   description: Gland nut - Hinge mounting
   quantity:
   applicability:
@@ -4829,11 +9461,23 @@ rows:
       text: "- 241 847 551 Gland nut — Hinge mounting .............-0086 B | M113"
       continuation:
       min_conf: 293
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 241 847 551
+      description: Gland nut — Hinge mounting
+      quantity: '8'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "~ 241 847 551 Gland nut — Hinge mounting .............56. .» {| 8 | M113"
+      continuation:
+      min_conf: 293
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4894,6 +9538,19 @@ rows:
       applicability_inline: false
       type_and_model: '113'
       text: "— N 14 1401 Screw, fillister head AM 6X15 DIN 7985 ........ 8 M 113"
+      continuation: galvanized
+      min_conf: 294
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 14 140 1
+      description: Screw, fillister head AM 6X15 DIN 7985
+      quantity: '8'
+      applicability: galvanized
+      applicability_inline: false
+      type_and_model: '113'
+      text: "~ N 14 140 1 Screw, fillister head AM 6X15 DIN 7985 ........ 8 M 113"
       continuation: galvanized
       min_conf: 294
   disagreements: []
@@ -4960,6 +9617,19 @@ rows:
       applicability_inline: false
       type_and_model: 113, M 132
       text: "- 211 847 571B Bracket — Fastener, center, Jeff and right ........ 2 M 113, M 132"
+      continuation:
+      min_conf: 294
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 847 571 B
+      description: Bracket — Fastener, center, Jeff and right
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: 113, M 132
+      text: "- 211 847 571 B Bracket — Fastener, center, Jeff and right ........ 2 M 113, M 132"
       continuation:
       min_conf: 294
   disagreements: []
@@ -5032,6 +9702,19 @@ rows:
       text: 43 211 847 573 B Bracket - Fastener, outside, left and righf ....... 2 M 113, M 132
       continuation: from Chassis No. 20 — 117 902
       min_conf: 284
+    third:
+      key: 43
+      key_prefix:
+      marker:
+      part_no: 211 847 573 B
+      description: Bracket — Fastener, outside, left and righf
+      quantity: '2'
+      applicability: from Chassis No. 20 — 117 902
+      applicability_inline: false
+      type_and_model: 113, M 132
+      text: 43 211 847 573 B Bracket — Fastener, outside, left and righf ....... 2 M 113, M 132
+      continuation: from Chassis No. 20 — 117 902
+      min_conf: 284
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5052,7 +9735,7 @@ rows:
   marker:
   part_no: N 13 968 1
   part_no_norm: N139681
-  description: Tapping screw, countersunk head B 4.BX
+  description: Tapping screw, countersunk head B 4.8X13
   quantity: '8'
   applicability:
   applicability_inline: false
@@ -5096,6 +9779,19 @@ rows:
       applicability_inline: false
       type_and_model: 113, M 132
       text: 44 N 13.968 1 Tapping screw, countersunk head B 4.8X13 .... 8 M 113, M 132
+      continuation:
+      min_conf: 286
+    third:
+      key: 44
+      key_prefix:
+      marker:
+      part_no: N 13968 1
+      description: Tapping screw, countersunk head B 4.8X13
+      quantity: '8'
+      applicability:
+      applicability_inline: false
+      type_and_model: 113, M132 —_
+      text: 44 N 13968 1 Tapping screw, countersunk head B 4.8X13 .... 8 M 113, M132 —_
       continuation:
       min_conf: 286
   disagreements: []
@@ -5150,6 +9846,19 @@ rows:
       continuation:
       min_conf: 764
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: '7981'
+      description: chromium plated
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: DIN 7981 chromium plated
+      continuation:
+      min_conf: 764
+    third:
       key:
       key_prefix:
       marker:
@@ -5228,6 +9937,19 @@ rows:
       text: 45 271 847 603 Frame — Sliding window .........0ceeeeeceeeee 1 271-274
       continuation:
       min_conf: 285
+    third:
+      key: 45
+      key_prefix:
+      marker:
+      part_no: 271 847 603
+      description: Frame — Sliding window
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 271-274
+      text: 45 271 847 603 Frame — Sliding window .........cc.esscaveees 1 271-274
+      continuation:
+      min_conf: 285
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5280,6 +10002,19 @@ rows:
       continuation:
       min_conf: 286
     tesseract:
+      key: 46
+      key_prefix:
+      marker:
+      part_no: 271 847 613
+      description: Glass run channel — Sliding window
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: 271-274
+      text: 46 271 847 613 Glass run channel — Sliding window ............ 2 271-274
+      continuation:
+      min_conf: 287
+    third:
       key: 46
       key_prefix:
       marker:
@@ -5356,6 +10091,19 @@ rows:
       text: 47 271 847 615 Weatherstrip -- Sliding window ...............- 1 271-274
       continuation:
       min_conf: 287
+    third:
+      key: 47
+      key_prefix:
+      marker:
+      part_no: 271 847 615
+      description: Weatherstrip -- Sliding window
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 271-274
+      text: 47 271 847 615. Weatherstrip -- Sliding window ...............- 1 271-274
+      continuation:
+      min_conf: 287
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5418,6 +10166,19 @@ rows:
       applicability_inline: false
       type_and_model: 271-274
       text: 48 241 837 647 Knob, sliding ............ 0.0.2 eee eee eee ee 1 271-274
+      continuation:
+      min_conf: 287
+    third:
+      key: 48
+      key_prefix:
+      marker:
+      part_no: 241 837 647
+      description: Knob, sliding
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 271-274
+      text: 48 241 837 647 Knob, sliding ........... 00... s cece eee ence 1 271-274
       continuation:
       min_conf: 287
   disagreements: []
@@ -5484,11 +10245,23 @@ rows:
       text: 49 211 937 817 Washer (rubber) ...... 02. cece cee eee ee eee 2 | 271-274
       continuation:
       min_conf: 286
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 49
+      key_prefix:
+      marker:
+      part_no: 211 837 817
+      description: Washer (rubber)
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: 271-274
+      text: '49 211 837 817 Washer (rubber) ..........2..: cece ences eeneee 2 | 271-274'
+      continuation:
+      min_conf: 287
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5548,6 +10321,19 @@ rows:
       applicability_inline: false
       type_and_model: 271-274
       text: 50 271 847 617 Screw — Sliding knob ......... 2.0... eee eee 1 271-274
+      continuation:
+      min_conf: 287
+    third:
+      key: 50
+      key_prefix:
+      marker:
+      part_no: 271 847 617
+      description: Screw — Sliding knob
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 271-274
+      text: 50 271 847 617 Screw — Sliding knob ........... 0... 00ers 1 271-274
       continuation:
       min_conf: 287
   disagreements: []
@@ -5614,11 +10400,23 @@ rows:
       text: 224 853 053 Molding, front ~ Cab door lining beeen eeeee 221-228, 241, 244
       continuation:
       min_conf: 497
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 853 053
+      description: Molding, front — Cab door lining vee
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 221-228, 241, 244
+      text: 221 853 053 Molding, front — Cab door lining vee 221-228, 241, 244
+      continuation:
+      min_conf: 497
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5678,6 +10476,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 221 867 011 A/O12A
+      continuation:
+      min_conf: 834
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 224 867
+      description: ot A/O12A
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 224 867 ot A/O12A
       continuation:
       min_conf: 834
   disagreements: []
@@ -5744,6 +10555,19 @@ rows:
       text: 221853055 Molding, rear — Cab door lining . 221-228, 241, 244
       continuation:
       min_conf: 565
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '221853055'
+      description: Molding, 221-867 rear — Cab A door lining
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: 204-298, 241, 244 |
+      text: 221853055 Molding, 221-867 rear — Cab A door lining ..... | 2 204-298, 241, 244 |
+      continuation:
+      min_conf: 565
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5808,6 +10632,19 @@ rows:
       text: ". 221 867 011 A/012A"
       continuation:
       min_conf: 696
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 011 AO12
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 011 A/O12
+      continuation:
+      min_conf: 976
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5870,6 +10707,19 @@ rows:
       applicability_inline: false
       type_and_model: 221-228, 241, 244
       text: 221 853 057 Molding, lower ~ Cab door lining ...... 221-228, 241, 244
+      continuation:
+      min_conf: 494
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 853057
+      description: "= Molding, lower ~ Cab door lining _"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 221-228, 241, 244
+      text: 221 853057 = Molding, lower ~ Cab door lining _ 221-228, 241, 244
       continuation:
       min_conf: 494
   disagreements: []
@@ -5936,6 +10786,19 @@ rows:
       text: 221 867 011 A/O12 A .
       continuation:
       min_conf: 834
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 867 011
+      description: A/012 A
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: "|"
+      text: "| 221 867 011 A/012 A a |"
+      continuation:
+      min_conf: 498
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6000,6 +10863,19 @@ rows:
       text: 221853057 A Molding, lower ~ Cab door lining ............ . 221-228, 241,244 -
       continuation:
       min_conf: 565
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221853057 A
+      description: Molding, lower ~ Cab door lining
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 221-228, 241, 244
+      text: 221853057 A Molding, lower ~ Cab door lining ..... | 221-228, 241, 244
+      continuation:
+      min_conf: 583
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6062,6 +10938,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 221 867 011 B/012B
+      continuation:
+      min_conf: 833
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 867 011
+      description: B/012B -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 221 867 011 B/012B -
       continuation:
       min_conf: 833
   disagreements: []
@@ -6128,12 +11017,23 @@ rows:
       text: 221 853 061 Molding, left and right ~ ...,....ccceee ve eeees 221-228, 241, 244
       continuation:
       min_conf: 493
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '221853061'
+      description: "= Molding, left and right"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 221-228, 241, 244
+      text: 221853061 = Molding, left and right ~ ............ — | 221-228, 241, 244
+      continuation:
+      min_conf: 559
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6151,7 +11051,7 @@ rows:
   marker:
   part_no: 221 867 705
   part_no_norm: '221867705'
-  description:
+  description: ''
   quantity:
   applicability:
   applicability_inline: false
@@ -6193,6 +11093,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 'Partition lining 221 867 705 :'
+      continuation:
+      min_conf: 877
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 867705
+      description: "|"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Partition lining 221 867705 |
       continuation:
       min_conf: 877
   disagreements: []
@@ -6262,6 +11175,19 @@ rows:
       text: 221 853 063 Molding center up to Chassis No. 971 549 221-228, 241, 244
       continuation:
       min_conf: 494
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 853 063
+      description: Molding center
+      quantity:
+      applicability: up to Chassis No. 971 549
+      applicability_inline: true
+      type_and_model: 221-228, 241, 244
+      text: 221 853 063 Molding center up to Chassis No. 971 549 221-228, 241, 244
+      continuation:
+      min_conf: 494
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6282,7 +11208,7 @@ rows:
   marker:
   part_no: 221 867 705
   part_no_norm: '221867705'
-  description: "©"
+  description: ''
   quantity:
   applicability:
   applicability_inline: false
@@ -6326,6 +11252,19 @@ rows:
       text: "; Partition lining 221 867 705 ©"
       continuation:
       min_conf: 698
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 867 705
+      description: "-"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Partition lining 221 867 705 -
+      continuation:
+      min_conf: 877
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6393,6 +11332,19 @@ rows:
       text: 221 853063 A Molding center from Chassis No. 971550 ...... 221-228, 241, 244
       continuation:
       min_conf: 492
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 853063 A
+      description: "= Molding center"
+      quantity:
+      applicability: from Chassis No. 971550
+      applicability_inline: true
+      type_and_model: 221-228, 241, 244
+      text: 221 853063 A = Molding center from Chassis No. 971550 ...... 221-228, 241, 244
+      continuation: "|"
+      min_conf: 493
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6413,7 +11365,7 @@ rows:
   marker:
   part_no: 221 867 705 A
   part_no_norm: 221867705A
-  description:
+  description: peter
   quantity:
   applicability:
   applicability_inline: false
@@ -6457,11 +11409,23 @@ rows:
       text: Partition lining 224 | 867 705 A
       continuation:
       min_conf: 880
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 867 705A
+      description: "— peter"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Partition. lining 221 867 705A — peter
+      continuation:
+      min_conf: 887
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6479,7 +11443,7 @@ rows:
   marker:
   part_no: 221 853 071
   part_no_norm: '221853071'
-  description: Molding, upper -
+  description: Molding, upper
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -6521,6 +11485,19 @@ rows:
       applicability_inline: false
       type_and_model: 221-228, 241, 244
       text: 221853071 _ Molding, upper = ........ 023 221-228, 241, 244
+      continuation:
+      min_conf: 559
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '221853071'
+      description: "— Molding, upper"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 221-228, 241, 244
+      text: 221853071 — Molding, upper ~ ....... cecuueceeveuas 221-228, 241, 244
       continuation:
       min_conf: 559
   disagreements: []
@@ -6587,12 +11564,23 @@ rows:
       text: "‘Door wing lining 221.867 A"
       continuation:
       min_conf: 810
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221867 023 AD
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "' Door wing lining 221.867 023 AD"
+      continuation:
+      min_conf: 733
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - part_no_confirmed_elsewhere
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6610,7 +11598,7 @@ rows:
   marker:
   part_no: 221 853 073
   part_no_norm: '221853073'
-  description: Molding, upper -
+  description: Molding, upper
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -6654,6 +11642,19 @@ rows:
       text: 221 853 073 Molding, upper — sevens 221-228, 241, 244
       continuation:
       min_conf: 492
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 853 073
+      description: Molding, UPPer — oo. cece cee ences
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 221-228, 241, 244
+      text: 221 853 073 Molding, UPPer — oo. cece cee ences 221-228, 241, 244
+      continuation:
+      min_conf: 493
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6718,6 +11719,19 @@ rows:
       text: Door wing lining 221 867 027 A
       continuation:
       min_conf: 845
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 867027 A
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: "."
+      text: "| Door wing lining 221 867027 A | ."
+      continuation:
+      min_conf: 690
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6738,7 +11752,7 @@ rows:
   marker:
   part_no: 221 853 075
   part_no_norm: '221853075'
-  description: Molding, lower -
+  description: Molding, lower
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -6782,6 +11796,19 @@ rows:
       text: 221 853 075 Molding, lower — .... 221-228, 241, 244,
       continuation:
       min_conf: 492
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 853 075
+      description: Molding, lower —
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 221-228, 241, 244,
+      text: 221 853 075 Molding, lower — ..............465 a | 221-228, 241, 244,
+      continuation:
+      min_conf: 493
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6846,6 +11873,23 @@ rows:
       text: Door wing lining 221 867 023 A - 271-274
       continuation:
       min_conf: 844
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 867023 A
+      description:
+      quantity:
+      applicability: |-
+        |
+        |
+      applicability_inline: false
+      type_and_model: 271-2748 |
+      text: Door wing lining 221 867023 A - 271-2748 |
+      continuation: |-
+        |
+        |
+      min_conf: 845
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6866,7 +11910,7 @@ rows:
   marker:
   part_no: 221 853 077
   part_no_norm: '221853077'
-  description: Molding, lower - .. veeeaee ;
+  description: Molding, Door wing lower lining
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -6910,12 +11954,23 @@ rows:
       text: 221 , 853 077 Molding, lower - .. veeeaee ; 221-228, 241, 244,
       continuation:
       min_conf: 483
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221  853 077
+      description: Molding, Door wing lower lining —
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 221-228, 271-274 241, 24h,
+      text: 221 . 853 077 Molding, Door wing lower lining — ................. 221 867027A . 221-228, 271-274 241, 24h,
+      continuation:
+      min_conf: 483
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -7041,11 +12096,23 @@ rows:
       text: 221 853 061 Molding, upper — Side panel lining .......... 221-228, 241, 244
       continuation:
       min_conf: 491
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 853 081
+      description: ". Molding, upper — Side panel lining ."
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 221-228,241,244
+      text: 221 853 081 . Molding, upper — Side panel lining . 1 | 221-228,241,244
+      continuation:
+      min_conf: 491
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -7107,11 +12174,23 @@ rows:
       text: "\"224-867 035 B/C/223 867 036 B/C ."
       continuation:
       min_conf: 806
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221867 035
+      description: B/C/223 867 036 B/C |
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: a
+      text: _ 221.867 035 B/C/223 867 036 B/C | a
+      continuation:
+      min_conf: 783
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -7173,6 +12252,19 @@ rows:
       text: 221 853081A Molding, upper —- Side panel lining .............- . 221-228, ° 241, 244
       continuation:
       min_conf: 488
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 853 081 A
+      description: Malding, 221 867 upper 035 D/223 -- Side. 867 panel 036 D lining . —_ Levees
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model: 221-228, - 241, 244
+      text: 221 853 081 A Malding, 221 867 upper 035 D/223 -- Side. 867 panel 036 D lining . —_ Levees / 4 221-228, - 241, 244
+      continuation:
+      min_conf: 489
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7257,7 +12349,7 @@ rows:
   marker:
   part_no: 221 853 083
   part_no_norm: '221853083'
-  description: Molding, upper - Sicle panel lining
+  description: Molding, upper - Side panel lining
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -7301,6 +12393,19 @@ rows:
       text: 221 853 083 Molding, upper — Side panel lining .... 221-228, 241, 244
       continuation:
       min_conf: 489
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 853 083
+      description: "| Molding, _ upper — Side panel lining |"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 221-228, 241, 244
+      text: 221 853 083 | Molding, _ upper — Side panel lining | | 221-228, 241, 244
+      continuation:
+      min_conf: 481
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7365,6 +12470,19 @@ rows:
       text: ": 221 867 036 B/C/223 867 035 B/C"
       continuation: "~~"
       min_conf: 507
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221867 036
+      description: B/C/223 867 035 B/C
+      quantity:
+      applicability: "~"
+      applicability_inline: false
+      type_and_model: "|"
+      text: _ 221-867 036 B/C/223 867 035 B/C |
+      continuation: "~"
+      min_conf: 487
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7429,11 +12547,23 @@ rows:
       text: 221 853 083 A= Molding, upper — Side panel lining 221-228, 241, 244
       continuation:
       min_conf: 488
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 853083 A
+      description: Molding, upper — Side panel lining
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 224-228, 241, 2464
+      text: 221 853083 A Molding, upper — Side panel lining ...... 224-228, 241, 2464
+      continuation:
+      min_conf: 488
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -7495,6 +12625,21 @@ rows:
       text: 221 867 036 D/223 867 035 D
       continuation: i
       min_conf: 826
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 867 036
+      description: D/223 867 035 D a
+      quantity:
+      applicability: "?"
+      applicability_inline: false
+      type_and_model: "|"
+      text: "| 221 867 036 D/223 867 035 D a"
+      continuation: |-
+        ?
+        |
+      min_conf: 489
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7559,6 +12704,19 @@ rows:
       text: 221 853 085 Molding, lower — Side panel lining 221-228, 241, 244 —
       continuation:
       min_conf: 487
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '221853085'
+      description: "= Malding, lower — Side panel lining |"
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model: 224-228, 241, 244 |
+      text: 221853085 = Malding, lower — Side panel lining | 4 224-228, 241, 244 |
+      continuation:
+      min_conf: 554
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7623,6 +12781,19 @@ rows:
       text: '221 867 035 B/C/223 867 036 B/C :'
       continuation:
       min_conf: 825
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 867 035
+      description: B/C/223 867 036 B/C
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: ":"
+      text: '221 867 035 B/C/223 867 036 B/C :'
+      continuation:
+      min_conf: 826
   disagreements: []
   confidence: readings agree
   confidence_reasons: []

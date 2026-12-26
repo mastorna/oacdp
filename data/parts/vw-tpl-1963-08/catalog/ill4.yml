@@ -4,7 +4,7 @@
 edition:
   id: vw-tpl-1963-08
   title: VW Transporter Parts List 1960-1967 (August 1963)
-  source_file: August 1963 VW Transporter Parts List 1960-1967.pdf
+  source_file: August_1963_VW_Transporter_Parts_List_1960-1967.pdf
   source_sha256: 9ca023e3b7704c381f4f8f21fe8c02e9d993d4c519952de89595786fa95611a9
 illustration:
   number: '4'
@@ -23,9 +23,9 @@ illustration:
     - 73
     - 74
 conventions:
-  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4). No AI or person reading.'
+  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4; third = tesseract 5 on the page enlarged 1.5 times, used only to break ties). No AI or person reading.'
   part_no: the chosen reading's part number with the book's usual spacing ("211 609 237 C") when its shape is recognised, otherwise as read; each reading's raw text is in readings
-  confidence: '"readings agree" or "needs checking"; computed only from the two machine readings and the part-number shape rules'
+  confidence: '"readings agree" or "needs checking"; computed only from the machine readings and the part-number shape rules. Where the two main readings differ and the third reads a field as one of them, two of three agree and that value is used (reason third_reading_decided)'
   cross_edition: 'Main Group 6 only: whether the part number also appears in tesseract''s reading of the site''s 1958-67 scans. Not found does not mean wrong.'
   position: 'suggested: a keyed row starts a position; following rows without a key join it'
   status: unverified until a person confirms or corrects the row
@@ -215,7 +215,7 @@ rows:
   marker:
   part_no: 695 355
   part_no_norm: '695355'
-  description: "|"
+  description: ''
   quantity:
   applicability: |-
     30 bhp engine
@@ -303,6 +303,19 @@ rows:
         from Engine No. H0 000 001 up to H0761 325 211-274.
         +
       min_conf: 799
+    third:
+      key: 20
+      key_prefix:
+      marker:
+      part_no: 695 355
+      description: oe
+      quantity: '7'
+      applicability: 30 bhp engine
+      applicability_inline: false
+      type_and_model: 211-274
+      text: _up to Engine No. 20- 695 355 oe 7 211-274
+      continuation: 30 bhp engine
+      min_conf: 800
   disagreements:
   - part_no
   confidence: needs checking
@@ -370,6 +383,19 @@ rows:
       text: 111 115 107 Body ~ Oil pump ............---- -25-, 30-, 34 bhp
       continuation:
       min_conf: 479
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 115 107
+      description: Body ~ Oil pump
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: "-25-, 30-, 34 bhp"
+      text: 111 115 107 Body ~ Oil pump........... . -25-, 30-, 34 bhp
+      continuation:
+      min_conf: 479
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -433,6 +459,19 @@ rows:
       type_and_model: 42-, 44 bhp
       text: 311 115107 Body — Oil pump ......... 42-, 44 bhp
       continuation: a
+      min_conf: 479
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 311 115107
+      description: Body — Oil pump
+      quantity:
+      applicability: '3'
+      applicability_inline: false
+      type_and_model: 42s, 4 bhp
+      text: 311 115107 Body — Oil pump .......... a . 42s, 4 bhp
+      continuation: '3'
       min_conf: 479
   disagreements: []
   confidence: readings agree
@@ -498,11 +537,23 @@ rows:
       text: 111115111 | Gasket — Oil pump body ..
       continuation:
       min_conf: 566
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111115111A
+      description: Gasket - Oil pump body
+      quantity:
+      applicability: "|"
+      applicability_inline: false
+      type_and_model:
+      text: 111115111A Gasket - Oil pump body ...
+      continuation: "|"
+      min_conf: 567
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -564,6 +615,19 @@ rows:
       text: 111.115 115 Gear and shaft — Oil pump ... 25-, 30-, 34 bhp
       continuation:
       min_conf: 516
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 115115
+      description: Gear and shaft — Oil pump .
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 25-, 30-, 34 bhp
+      text: 111 115115 Gear and shaft — Oil pump . 25-, 30-, 34 bhp
+      continuation:
+      min_conf: 480
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -628,6 +692,19 @@ rows:
       text: 311115115 Gear and shaft ~ Oil pump ... 7 42-, 44 bhp
       continuation:
       min_conf: 548
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '311115445'
+      description: Gear and shaft ~ Oil pump .
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 42-, 4&4 bhp.
+      text: 311115445 Gear and shaft ~ Oil pump . 42-, 4&4 bhp.
+      continuation:
+      min_conf: 549
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -692,6 +769,19 @@ rows:
       text: 111115123 A Gear ~ Oil pump (driven) . . 25-, 30-, 34 bhp
       continuation:
       min_conf: 548
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 115123A
+      description: Gear — Oil pump (driven) |
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 2, 30-, 34 bhp
+      text: 111 115123A Gear — Oil pump (driven) | 2, 30-, 34 bhp
+      continuation:
+      min_conf: 479
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -754,6 +844,19 @@ rows:
       applicability_inline: false
       type_and_model: io, 44 bhp
       text: 311115123 A Gear ~ Oil pump (driven) . were io, 44 bhp
+      continuation:
+      min_conf: 548
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 311115123 A
+      description: Gear ~ Ol pump (driven) . |
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: ae, 44 bhp
+      text: 311115123 A Gear ~ Ol pump (driven) . | ae, 44 bhp
       continuation:
       min_conf: 548
   disagreements: []
@@ -820,6 +923,19 @@ rows:
       text: 111115131A Gasket - Oil pump cover .....
       continuation:
       min_conf: 566
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111115131 A
+      description: Gasket - Oil pump cover ;
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 111115131 A Gasket - Oil pump cover ;
+      continuation:
+      min_conf: 546
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -882,6 +998,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 311 115 141 Cover — Oil pump .......--.+.+.
+      continuation:
+      min_conf: 480
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 311 115 141
+      description: Cover — Oi! pump
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 311 115 141 Cover — Oi! pump ......
       continuation:
       min_conf: 480
   disagreements: []
@@ -952,6 +1081,19 @@ rows:
         up to Engins No. 1 677 687
         4
       min_conf: 479
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111115175'
+      description: Oil up strainer to Engine
+      quantity:
+      applicability: '4'
+      applicability_inline: false
+      type_and_model: 25-, 30 bhp
+      text: 111115175 Oil up strainer to Engine ..............5 No. 1 677 687 | | 25-, 30 bhp
+      continuation: '4'
+      min_conf: 549
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1019,6 +1161,19 @@ rows:
       text: 111115175 A = Ol strainer 2.0.1... cece cee eee eens 30 bhp
       continuation: from Engine No. 1 677 688 up to 3 399 999
       min_conf: 567
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111115175 A
+      description: "= Oil strainer 20.2"
+      quantity:
+      applicability: from Engine No. 1 677 688 up to 3 399 999
+      applicability_inline: false
+      type_and_model: 30 bhp
+      text: 111115175 A = Oil strainer 20.2... e eee ee eee neces 30 bhp
+      continuation: from Engine No. 1 677 688 up to 3 399 999
+      min_conf: 567
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1082,6 +1237,19 @@ rows:
       type_and_model: 30-,.34 bhp
       text: 113 115 175 Oil strainer .... 0.0. s cece ween ence teens 30-,.34 bhp
       continuation: fram Engine No.3 400 000
+      min_conf: 480
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 115 175
+      description: Oil strainer
+      quantity:
+      applicability: ". from Engine No..3 400 000"
+      applicability_inline: false
+      type_and_model: 30-,.34 bhp
+      text: 113 115 175 Oil strainer ......... 0. secu cence ecnerens 30-,.34 bhp
+      continuation: ". from Engine No..3 400 000"
       min_conf: 480
   disagreements: []
   confidence: readings agree
@@ -1147,6 +1315,19 @@ rows:
       text: 7 311115175A © Oil strainer © be eeeeceeeeeneeee a | 42-, 44 bhp
       continuation:
       min_conf: 288
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 311115475 A
+      description: Oil strainer. . ccc c ccc e cc cccceneceecvcsececse
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 42-, 44 bhp
+      text: Fz 311115475 A Oil strainer. . ccc c ccc e cc cccceneceecvcsececse 1 ~©~=— 42-, 44 bhp
+      continuation:
+      min_conf: 289
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1213,6 +1394,19 @@ rows:
       text: "- 111115181B Cover — Oil strainer... 0.0... cece cee eee . 1 25-, 30 bhp"
       continuation: up to Engine No. 3 399 999
       min_conf: 287
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111115181B
+      description: Cover — Oil strainer
+      quantity: '4'
+      applicability: up to Engine No. 3 399 999
+      applicability_inline: false
+      type_and_model: 25-, 30 bhp
+      text: "~ 111115181B Cover — Oil strainer ...........cceeeceeeeeeeee 4 25-, 30 bhp"
+      continuation: up to Engine No. 3 399 999
+      min_conf: 288
   disagreements:
   - quantity
   confidence: needs checking
@@ -1281,13 +1475,25 @@ rows:
       text: "‘9 113115181 A Cover — Oil strainer .........-...0-.0000 eveee 1. 30-, 34-, 42-, 44 bhp"
       continuation: from Engine No. 3 400-000
       min_conf: 280
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113115181A
+      description: Cover — Oil strainer So cccueesevuvsveveceeeness
+      quantity: '1'
+      applicability: from Engine No. 3 400-000 .
+      applicability_inline: false
+      type_and_model: 30-, 34-, 42-, 44 bhp
+      text: ": 113115181A Cover — Oil strainer So cccueesevuvsveveceeeness 1. 30-, 34-, 42-, 44 bhp"
+      continuation: from Engine No. 3 400-000 .
+      min_conf: 285
   disagreements:
   - key
-  - quantity
   confidence: needs checking
   confidence_reasons:
   - key_differs
-  - qty_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1348,6 +1554,19 @@ rows:
       type_and_model: 30 bhp
       text: "= 111115189. Gasket - Oil strainer ........05 00000. veces 225s, 30 bhp"
       continuation: "; - up to Engine No. 3 399 999"
+      min_conf: 285
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111115 189
+      description: "| Gasket to — Engine Oil strainer No. 399"
+      quantity: '2'
+      applicability: _up 3
+      applicability_inline: false
+      type_and_model: 25+, 30 bhp
+      text: "~ Se 111115 189 | Gasket to — Engine Oil strainer No. 399 ......cecsccesceeeeeeees 999 He | 2 25+, 30 bhp"
+      continuation: _up 3
       min_conf: 285
   disagreements: []
   confidence: readings agree
@@ -1415,11 +1634,23 @@ rows:
       text: 9 113115189 = Gasket O.5 mm ....-..csss ese euee seeeevecuecs 2 30-, 34-, 42-, 44 bhp
       continuation: _ from Engine No. 3 400 000
       min_conf: 285
-  disagreements:
-  - quantity
-  confidence: needs checking
+    third:
+      key: 9
+      key_prefix:
+      marker:
+      part_no: '113115189'
+      description: ". — Gasket"
+      quantity: '2'
+      applicability: from Engine 0.5 mm ooo 3 cececteveveatviseaseieesees
+      applicability_inline: true
+      type_and_model: 30-, 34-,42-, oe 44 bhp -
+      text: 9 113115189 . — Gasket from Engine 0.5 mm ooo 3 cececteveveatviseaseieesees 2 30-, 34-,42-, oe 44 bhp -
+      continuation:
+      min_conf: 285
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - qty_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1485,11 +1716,25 @@ rows:
       text: "~ 113115189A Gasket 1.0 mm........ bee se aes bee eeeeeennees 2 30-, 34-, 42-, 44 bhp :"
       continuation: from Engine No. 3 400-000 a
       min_conf: 284
-  disagreements:
-  - quantity
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113115189A
+      description: ". Gasket 1.0 mM"
+      quantity: '2'
+      applicability: ". from Engine No. 3 400:000 |"
+      applicability_inline: false
+      type_and_model: |-
+        30-, 34-, 42-, 44 bhp : _
+        So | ae
+      text: "- 113115189A . Gasket 1.0 mM ......ccccccccececeeceveecees 2 30-, 34-, 42-, 44 bhp : _"
+      continuation: ". from Engine No. 3 400:000 | : So | ae"
+      min_conf: 286
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - qty_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1551,13 +1796,23 @@ rows:
       text: 40 113 115193 Oil drain plug .......... bose ceeeetseees veauee 4
       continuation:
       min_conf: 275
-  disagreements:
-  - key
-  - quantity
-  confidence: needs checking
+    third:
+      key: 10
+      key_prefix:
+      marker:
+      part_no: '113115193'
+      description: Oil drain plug
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 10 113115193 Oil drain plug ............ccceceeeseveeeueees 1
+      continuation:
+      min_conf: 296
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - key_differs
-  - qty_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1619,6 +1874,19 @@ rows:
       text: "—- 41 --N138152 Sealing washer C 14X20 DIN 7603 — Oil drain plug 1"
       continuation:
       min_conf: 218
+    third:
+      key: 1
+      key_prefix:
+      marker:
+      part_no: N138152
+      description: Sealing washer C1420 DIN 7603 — Oil drain plug
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 1 N138152 Sealing washer C1420 DIN 7603 — Oil drain plug 1
+      continuation:
+      min_conf: 299
   disagreements:
   - key
   confidence: needs checking
@@ -1687,13 +1955,25 @@ rows:
       text: "~ 114115414 Plunger — Oil pressure relief valve ...... beseeee 4 25-, 30 bhp"
       continuation: up to Engine No. 3 399 999
       min_conf: 283
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 1114 115 411
+      description: ". Plunger — Oil pressure relief valve"
+      quantity: '1'
+      applicability: 'up to Engine No. 3 399 999:'
+      applicability_inline: false
+      type_and_model: 25-, 30 bhp
+      text: "- 1114 115 411 . Plunger — Oil pressure relief valve ............. 1 25-, 30 bhp"
+      continuation: 'up to Engine No. 3 399 999:'
+      min_conf: 283
   disagreements:
   - part_no
-  - quantity
   confidence: needs checking
   confidence_reasons:
   - part_no_differs
-  - qty_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1756,6 +2036,26 @@ rows:
       type_and_model: 30 bhp
       text: "- 111115411 A Plunger, oversize - Oil pressure relief valve .... x 25-, 30 bhp"
       continuation: up to Engine No. 3 399999.
+      min_conf: 282
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111115411A
+      description: Plunger, oversize — Oil pressure relief valve
+      quantity:
+      applicability: |-
+        |
+        | up to Engine No. 3399999
+      applicability_inline: false
+      type_and_model: |-
+        25-, 30 bhp
+        |
+      text: "- 111115411A Plunger, oversize — Oil pressure relief valve .... 0X 25-, 30 bhp"
+      continuation: |-
+        |
+        | up to Engine No. 3399999
+        |
       min_conf: 282
   disagreements:
   - quantity
@@ -1829,11 +2129,29 @@ rows:
         :
         from Engine No. 3 400 000
       min_conf: 281
-  disagreements:
-  - quantity
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113115 411
+      description: Plunger — Oil.pressure relief valve
+      quantity: '1'
+      applicability: |-
+        |
+        a from Engine No. 3 400000 - -
+      applicability_inline: false
+      type_and_model: |-
+        -30-, 34 bhp
+        |
+      text: "- 113115 411 Plunger — Oil.pressure relief valve ............. 1. -30-, 34 bhp"
+      continuation: |-
+        |
+        a from Engine No. 3 400000 - - a |
+      min_conf: 282
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - qty_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1901,13 +2219,25 @@ rows:
       text: 120 (341115 411 Plunger ~ Oil pressure relief valve ........ venee 1 42-, 44 bhp _
       continuation:
       min_conf: 266
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 1200 311115
+      description: 411 Plunger — Oil pressure relief valve
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 42-, 44 bhp _
+      text: 1200 311115 411 Plunger — Oil pressure relief valve ...........5. 1 42-, 44 bhp _
+      continuation:
+      min_conf: 276
   disagreements:
   - part_no
-  - quantity
   confidence: needs checking
   confidence_reasons:
   - part_no_differs
-  - qty_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1971,11 +2301,23 @@ rows:
       text: Lo 111115 421 Spring — Oil pressure relief valve ......... eaeee 1 25-, 30. bhp
       continuation: up fo Engine No. 3 399 999.
       min_conf: 260
-  disagreements:
-  - quantity
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111115 421
+      description: Spring — Oil pressure relief valve vectesevceecea
+      quantity: '1'
+      applicability: "|"
+      applicability_inline: false
+      type_and_model: 25-, 30. bhp
+      text: "= 111.115 421 Spring — Oil pressure relief valve vectesevceecea - 1 25-, 30. bhp"
+      continuation: "|"
+      min_conf: 276
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - qty_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2037,11 +2379,27 @@ rows:
       text: 43-113 115.421 Spring ~ Oil pressure relief valve ............ te 1 304, 34, 42+, 44 bhp
       continuation: "; from Engine No. 3 400 000 :"
       min_conf: 343
-  disagreements:
-  - key
-  confidence: needs checking
+    third:
+      key: 13
+      key_prefix:
+      marker:
+      part_no: 113  115 421
+      description: Spring ~ Oil pressure relief valve
+      quantity: '1'
+      applicability: "; from Engine No. 3400000 . oo"
+      applicability_inline: false
+      type_and_model: |-
+        30-, 34-, 42-, 44 bhp . oe
+        | . CO ,
+      text: 13 113 . 115 421 Spring ~ Oil pressure relief valve ............0- 1. 30-, 34-, 42-, 44 bhp . oe
+      continuation: |-
+        ; from Engine No. 3400000 . oo | . CO ,
+        |
+      min_conf: 270
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - key_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2105,6 +2463,23 @@ rows:
       text: "= 111115431 Plug M 161.5 ~ Oil pressure relief valve ...... 1 25-, 30 bhp"
       continuation:
       min_conf: 247
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111115 431
+      description: 7 Plug M 16X1.5 — Oil pressure relief valve
+      quantity:
+      - '0'
+      - '1'
+      applicability: a - oo a - up to Engine No. 1509952 — . a
+      applicability_inline: false
+      type_and_model: |-
+        25-, 30 bhp ON
+        a ecm
+      text: om 111.115 431 7 Plug M 16X1.5 — Oil pressure relief valve ...... 0 1 -| 25-, 30 bhp ON
+      continuation: a - oo a - up to Engine No. 1509952 — . a a ecm
+      min_conf: 235
   disagreements:
   - quantity
   confidence: needs checking
@@ -2182,7 +2557,7 @@ rows:
   marker:
   part_no: N 13 820 1
   part_no_norm: N138201
-  description: Sealing washer.C 16X20 DIN 7603 - Plug
+  description: Sealing washer 16X20 DIN 7603 - Plug
   quantity: '1'
   applicability: up to Engine No. 1 509 952
   applicability_inline: false
@@ -2228,11 +2603,23 @@ rows:
       text: "- N 138201 Sealing washer,C 16X20 DIN 7603 - Plug ...... 1 25-, 30 bhp"
       continuation: up to Engine No. 1 509 952
       min_conf: 279
-  disagreements:
-  - quantity
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N  138201
+      description: "| Sealing up to washer Engine C No. 16X20 1 509 752 DIN 7603 - Plug |"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 25,30bhp oo ct
+      text: "- N | 138201 | Sealing up to washer Engine C No. 16X20 1 509 752 DIN 7603 - Plug | ...... - Oo 1 25,30bhp oo ct"
+      continuation:
+      min_conf: 280
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - qty_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2299,13 +2686,25 @@ rows:
       text: _ 114145 431 A Plug M. 141.5 = Oil pressure relief valve ...... 1 30 bhp
       continuation: from Engirie No, 1 509 953 up to 3399999
       min_conf: 264
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 194115 431A
+      description: Plug M. 14X1,5 = Oil pressure relief valve
+      quantity: '1'
+      applicability: from Engirie No. 1 509 953 up to 3 399 999 |
+      applicability_inline: false
+      type_and_model: 30 bhp
+      text: "- 194115 431A Plug M. 14X1,5 = Oil pressure relief valve ...... 1 | 30 bhp"
+      continuation: from Engirie No. 1 509 953 up to 3 399 999 |
+      min_conf: 279
   disagreements:
   - part_no
-  - quantity
   confidence: needs checking
   confidence_reasons:
   - part_no_differs
-  - qty_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2325,7 +2724,7 @@ rows:
   part_no_norm: N138151
   description: Sealing washer C 14 X 18 DIN 7603 - Plug
   quantity: '1'
-  applicability: from Engine No. 1 509 953 up to 3 399 999
+  applicability: "| from Engine No. 1 509 953 up to 3 399 999"
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -2370,11 +2769,23 @@ rows:
       text: "- N 13 815 1 Sealing washer C 1418 DIN 7603 — Plug ....... 1 30 bhp"
       continuation: from Engine No. 1 50? 953 up to 3 399 999
       min_conf: 350
-  disagreements:
-  - applicability
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 13 81 54
+      description: Sealing washer C 14X18 DIN 7603 — Plug . eo ww ewe
+      quantity: '1'
+      applicability: "| from Engine No. 1 509 953 up to 3 399 999"
+      applicability_inline: false
+      type_and_model: 30 bhp
+      text: "—_ | N 13 81 54 Sealing washer C 14X18 DIN 7603 — Plug . eo ww ewe 1 30 bhp"
+      continuation: "| from Engine No. 1 509 953 up to 3 399 999"
+      min_conf: 334
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2439,6 +2850,19 @@ rows:
       text: "- 111 115 431 B Plug M 16X1.5 (oversize for 111115 431A) ..... x 30 bhp"
       continuation: 'from Engine No: 1 509 953 up to 3 399 999'
       min_conf: 350
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111115431B
+      description: Plug M 1614.5 (oversize for 111 115 431 A) ceeae
+      quantity: "×"
+      applicability: from Engine No; 1 509 953 up to 3 399 999
+      applicability_inline: false
+      type_and_model: 30 bhp
+      text: _ 111115431B Plug M 1614.5 (oversize for 111 115 431 A) ceeae x 30 bhp
+      continuation: from Engine No; 1 509 953 up to 3 399 999
+      min_conf: 356
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2459,7 +2883,7 @@ rows:
   marker:
   part_no: 113 115 431
   part_no_norm: '113115431'
-  description: Plug M 18 X 1.5 - Oil pressure relief valv
+  description: Plug M 18 X 1.5 - Oil pressure relief valve
   quantity: '1'
   applicability: from Engine No. 3 400 000
   applicability_inline: false
@@ -2505,6 +2929,21 @@ rows:
       text: 14 113 115 431 Plug M 18X1.5 — Oil pressure relief valve ...... 1 30-, 34-, 42-, 44 bhp
       continuation: from Engine No. 3 400 000 a
       min_conf: 340
+    third:
+      key: 14
+      key_prefix:
+      marker:
+      part_no: 113 115 431
+      description: Plug M 18X1.5 — Oil pressure relief valve
+      quantity: '1'
+      applicability: "| from Engine No. 3 400 000"
+      applicability_inline: false
+      type_and_model: |-
+        30-, 34-, 42-, 44 bhp
+        a
+      text: "| 14 113 115 431 Plug M 18X1.5 — Oil pressure relief valve ...... 1 30-, 34-, 42-, 44 bhp"
+      continuation: "| from Engine No. 3 400 000 a"
+      min_conf: 8
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2568,6 +3007,19 @@ rows:
       type_and_model: 30-, 34-, 42-, 44 bhp
       text: 15 N 13 8171 Sealing washer C 18X22 DIN 7603 — Plug ...... 1 30-, 34-, 42-, 44 bhp
       continuation: 'from Engine No. 3 400 000 :'
+      min_conf: 340
+    third:
+      key: 15
+      key_prefix:
+      marker:
+      part_no: N 13 817 1
+      description: Sealing washer C 18X22 DIN 7603 — Pg ee eaee
+      quantity: '1'
+      applicability: from Engine No. 3 400 000
+      applicability_inline: false
+      type_and_model: 30-, 34-, 42-, 44 bhp
+      text: 15 N 13 817 1 Sealing washer C 18X22 DIN 7603 — Pg ee eaee 1 30-, 34-, 42-, 44 bhp
+      continuation: from Engine No. 3 400 000
       min_conf: 340
   disagreements: []
   confidence: readings agree
@@ -2637,6 +3089,21 @@ rows:
         up to Engine No. 20 —1 120 614
         NL ;
       min_conf: 349
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111115 451
+      description: Oil filler and breather assy
+      quantity:
+      applicability: up to Engine No. 20~1 120 614
+      applicability_inline: false
+      type_and_model: |-
+        25», 30 bhp
+        a
+      text: "—~ 111.115 451 Oil filler and breather assy. ........ Lecececeeee 1° 25», 30 bhp"
+      continuation: up to Engine No. 20~1 120 614 a
+      min_conf: 350
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2704,6 +3171,19 @@ rows:
       text: 16 111115451 C = Oil filler and breather assy. ................... 1 30 bhp
       continuation: from Engine No. 20-1 120 615 up to 3 399 999
       min_conf: 340
+    third:
+      key: 16
+      key_prefix:
+      marker:
+      part_no: '111115451'
+      description: C—O filler and breather assy
+      quantity: '1'
+      applicability: from Engine No. 20 —1 120 615 up to 3 399 999
+      applicability_inline: false
+      type_and_model: 30 bhp
+      text: 16 = 111115451 C—O filler and breather assy. ........... se eeeeee 1 30 bhp
+      continuation: from Engine No. 20 —1 120 615 up to 3 399 999
+      min_conf: 349
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2768,6 +3248,23 @@ rows:
       text: 17 N 107141 Screw, cheese head AM 6X12 DIN 84......... 1. 25-, 30 bhp
       continuation: up to Engine No. 3 399 999
       min_conf: 339
+    third:
+      key: 17
+      key_prefix:
+      marker:
+      part_no: N107141
+      description: Screw, cheese head AM 6X12 DIN
+      quantity: '1'
+      applicability: up to Engine No. 3 399 999
+      applicability_inline: false
+      type_and_model: |-
+        25,30 bhp
+        ;
+      text: 17. N107141 Screw, cheese head AM 6X12 DIN 84.......... 1. 25,30 bhp
+      continuation: |-
+        up to Engine No. 3 399 999
+        ;
+      min_conf: 363
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2834,6 +3331,27 @@ rows:
       text: 18 N 12 226 2 Spring washer B 6 DIN 137 galvanized .......... 1 © 25-, 30 bhp
       continuation: "‘. up to Engine No. 3.399 999 ,"
       min_conf: 339
+    third:
+      key: 18
+      key_prefix:
+      marker:
+      part_no: N122262
+      description: Spring washer B 6 DIN 137 galvanized
+      quantity:
+      applicability: |-
+        |
+        "up to Engine No. 3.399 999
+      applicability_inline: false
+      type_and_model: |-
+        25+, 30 bhp |
+        |
+        7
+      text: 18 =N122262 Spring washer B 6 DIN 137 galvanized .......... 1° 25+, 30 bhp |
+      continuation: |-
+        |
+        |
+        "up to Engine No. 3.399 999 7
+      min_conf: 339
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2898,6 +3416,19 @@ rows:
       text: "“19 113115451 B Oil filler and breather assy. bene e et eee eee ane 1 44 bhp"
       continuation:
       min_conf: 328
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 419 113115451B
+      description: Oil filler and breather assy
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 44 bhp
+      text: "“419 113115451B Oil filler and breather assy. .........-..00. 000. 1 44 bhp"
+      continuation:
+      min_conf: 329
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2965,6 +3496,19 @@ rows:
       text: 20 214.115 454 Oil filler and breather assy. ............-...--. 1 34 bhp
       continuation: from Engine No. 5 870 191 up to 8 785 397
       min_conf: 340
+    third:
+      key: 20
+      key_prefix:
+      marker:
+      part_no: 211115 454
+      description: Oil filler and breather assy
+      quantity: '1'
+      applicability: "| from Engine No. 5 870 191 up to & 785 397"
+      applicability_inline: false
+      type_and_model: '34 bhp :'
+      text: '20 211.115 454 Oil filler and breather assy. .... Loccuaeeneeees 1 34 bhp :'
+      continuation: "| from Engine No. 5 870 191 up to & 785 397"
+      min_conf: 340
   disagreements:
   - part_no
   confidence: needs checking
@@ -2988,30 +3532,15 @@ rows:
   part_no: 211 115 451 A
   part_no_norm: 211115451A
   description: Oil filler and breather assy
-  quantity:
-  - '1'
-  - '1'
-  applicability: |-
-    from Engine No. 3 400000 up to 5870190
-    ·~ from Engine No. 8 785 398 up to 1 100 000
+  quantity: '1'
+  applicability: from Engine No. 3 400 000 up to 5 870 190
   applicability_inline: false
   chassis_from:
   chassis_to:
+    printed: 5 870 190
+    seq: 5870190
+    format: 7-digit
   chassis_ranges:
-  - text: from Engine No. 3 400000 up to 5870190
-    quantity: '1'
-    chassis_from:
-    chassis_to:
-      printed: '5870190'
-      seq: 5870190
-      format: 7-digit
-  - text: "·~ from Engine No. 8 785 398 up to 1 100 000"
-    quantity: '1'
-    chassis_from:
-    chassis_to:
-      printed: 1 100 000
-      seq: 1100000
-      format: 7-digit
   option_codes: []
   type_and_model: |-
     30-, 34 bhp
@@ -3059,13 +3588,23 @@ rows:
       text: 21 211115451 A Oil filler and breather assy. ........... 0000005
       continuation: from Engine No. 3 400 000 up to 5 870 190 1 30-, 34 bhp
       min_conf: 337
-  disagreements:
-  - quantity
-  - applicability
-  confidence: needs checking
+    third:
+      key: 21
+      key_prefix:
+      marker:
+      part_no: 211115451 A
+      description: Oil filler and breather assy. Lecce eee ee ee eee
+      quantity: '1'
+      applicability: from Engine No. 3 400 000 up to 5 870 190
+      applicability_inline: false
+      type_and_model: 30-, 34 bhp
+      text: 21 211115451 A Oil filler and breather assy. Lecce eee ee ee eee
+      continuation: from Engine No. 3 400 000 up to 5 870 190 1 30-, 34 bhp
+      min_conf: 337
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - qty_differs
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3115,6 +3654,19 @@ rows:
       text: Ww from Engine No. 8 785 398 up to 1 100 000 1 34-, 42 bhp
       continuation:
       min_conf: 96
+    third:
+      key: 8
+      key_prefix:
+      marker:
+      part_no: 785 398
+      description: up to 1 100 000
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: "+34-, 42 bhp"
+      text: OL ' from Engine No. 8 785 398 up to 1 100 000 1 +34-, 42 bhp
+      continuation:
+      min_conf: 67
   disagreements:
   - part_no
   confidence: needs checking
@@ -3182,6 +3734,19 @@ rows:
       text: 22 111115 465 Plug — Oil filler and breather assy. ............. x
       continuation:
       min_conf: 340
+    third:
+      key: 22
+      key_prefix:
+      marker:
+      part_no: 111115 465
+      description: Plug — Oil tiller and breather assy
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 22 111115 465 Plug — Oil tiller and breather assy. ............. x
+      continuation:
+      min_conf: 341
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3246,6 +3811,19 @@ rows:
       text: 23 111115475A Sealing washer — Oil filler .................... 1 25-, 30 bhp
       continuation: up to Engine No. 3 399 999
       min_conf: 340
+    third:
+      key: 23
+      key_prefix:
+      marker:
+      part_no: 111 115475 A
+      description: Sealing washer — Oil filler .. bieeeee beceeeeeeeee
+      quantity: '1'
+      applicability: "-up to Engine No. 3 399 999"
+      applicability_inline: false
+      type_and_model: 25-, 30 bhp
+      text: 23-111 115475 A Sealing washer — Oil filler .. bieeeee beceeeeeeeee 1 25-, 30 bhp
+      continuation: "-up to Engine No. 3 399 999"
+      min_conf: 414
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3309,6 +3887,19 @@ rows:
       type_and_model: 30-, 34-, 42-, 44 bhp
       text: 24 113 115 475 Sealing washer — Oil filler ................0... 1 30-, 34-, 42-, 44 bhp
       continuation: from Engine No. 3 400 000
+      min_conf: 340
+    third:
+      key: 24
+      key_prefix:
+      marker:
+      part_no: 113 115 475
+      description: Sealing washer — Oil filler
+      quantity: '1'
+      applicability: ". from Engine No. 3 400 000"
+      applicability_inline: false
+      type_and_model: 30-, 34~, 42-, 44 bhp
+      text: 24 113 115 475 Sealing washer — Oil filler .................... 1 30-, 34~, 42-, 44 bhp
+      continuation: ". from Engine No. 3 400 000"
       min_conf: 340
   disagreements: []
   confidence: readings agree
@@ -3374,14 +3965,23 @@ rows:
       text: "—_ 25 9111115485 = Cap — Oil filler ............22.. 0.022 e ee eee eee 41 30-, 34-, 42-, 44 bhp"
       continuation: from Engine No. 20— 1 120615
       min_conf: 29
-  disagreements:
-  - part_no
-  - quantity
-  confidence: needs checking
+    third:
+      key: 25
+      key_prefix:
+      marker:
+      part_no: 111115 485
+      description: Cap — Oil filler
+      quantity: '1'
+      applicability: from Engine No. 20-1 120615
+      applicability_inline: false
+      type_and_model: 30-, 34-, 42-, 44 bhp
+      text: 25 111.115 485 Cap — Oil filler ............... Lovee eeeeeeeee 1 30-, 34-, 42-, 44 bhp
+      continuation: from Engine No. 20-1 120615
+      min_conf: 340
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  - qty_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3443,6 +4043,19 @@ rows:
       text: 26 111.115 487 Gasket 37 X58 ~ Oil filler cap ................. 1 30-, 34-, 42-, 44 bhp
       continuation: from Engine No. 20-1 120 615
       min_conf: 340
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 2602 111115487
+      description: ss Gasket 37X58 ~ Oil filler cap
+      quantity: '1'
+      applicability: from Engine No. 20-1 120 615
+      applicability_inline: false
+      type_and_model: 30-, 34-, 42-, 44 bhp
+      text: 2602 111115487 ss Gasket 37X58 ~ Oil filler cap ..............2..00 1 30-, 34-, 42-, 44 bhp
+      continuation: from Engine No. 20-1 120 615
+      min_conf: 328
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3468,20 +4081,20 @@ rows:
   - '1'
   - '1'
   applicability: |-
-    from Engine No. 20-1120 615 up to 5 870 190
-    from Engine No. 8 785 398
+    from Engine No. 20~1 120 615 up to 5 870 190
+    from Engine No. 8785398 oe
   applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
-  - text: from Engine No. 20-1120 615 up to 5 870 190
+  - text: from Engine No. 20~1 120 615 up to 5 870 190
     quantity: '1'
     chassis_from:
     chassis_to:
       printed: 5 870 190
       seq: 5870190
       format: 7-digit
-  - text: from Engine No. 8 785 398
+  - text: from Engine No. 8785398 oe
     quantity: '1'
     chassis_from:
     chassis_to:
@@ -3548,13 +4161,32 @@ rows:
         (28113115495 _ Gland nut — Oil filler ..........ec cee eeeeegees 1 30-, 3, 42-, 64 bhp . ;
         from Engine No. 3 400 000
       min_conf: 283
-  disagreements:
-  - quantity
-  - applicability
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111115491'
+      description: "| Grommet — Oil breather"
+      quantity:
+      - '1'
+      - '1'
+      applicability: |-
+        from Engine No. 20~1 120 615 up to 5 870 190
+        from Engine No. 8785398 oe
+      applicability_inline: false
+      type_and_model: |-
+        7
+        30-, 34 bhp
+        34-, 42-, 44 bhp
+      text: 111115491 | Grommet — Oil breather ..........000ee0eec eee | 7
+      continuation: |-
+        from Engine No. 20~1 120 615 up to 5 870 190 1 30-, 34 bhp
+        from Engine No. 8785398 oe 1 34-, 42-, 44 bhp
+      min_conf: 484
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - qty_differs
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3604,10 +4236,30 @@ rows:
       continuation: from Engine No.' 3 400000
       min_conf: 280
     tesseract:
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '113115495'
+      description: oo Gland nut— Oil filler
+      quantity: '1'
+      applicability: |-
+        from Engine No. 3400000
+        , .
+      applicability_inline: false
+      type_and_model: |-
+        30+, 3, 42-, | 44 bhp .
+        :
+      text: 113115495 oo Gland nut— Oil filler ......2..ccccceeseeregees | 1 30+, 3, 42-, | 44 bhp .
+      continuation: |-
+        from Engine No. 3400000
+        , .
+        :
+      min_conf: 486
   disagreements: []
-  confidence: needs checking
+  confidence: readings agree
   confidence_reasons:
-  - only_text_layer
+  - two_of_three_readings
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3669,6 +4321,19 @@ rows:
       text: Lom 111115501 Retaining spring ~ Oil filler and breather | assy. .. 1 25-, 30 bhp
       continuation: up to Engine No. 20 ~ 991 589
       min_conf: 260
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111115501'
+      description: Retaining spring ~ Oil filler and breather assy
+      quantity:
+      applicability: up to Engine No. 20 — 991589 oo
+      applicability_inline: false
+      type_and_model: 25-, 30 bhp.
+      text: 111115501 Retaining spring ~ Oil filler and breather assy. .. 25-, 30 bhp.
+      continuation: up to Engine No. 20 — 991589 oo
+      min_conf: 483
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3689,7 +4354,7 @@ rows:
   marker:
   part_no: 311 115 541
   part_no_norm: '311115541'
-  description: Rubber valve ~— Oil breather vo ccuueeeuueueneeae
+  description: Rubber valve - Oil breather
   quantity: '1'
   applicability: ". from Engine No, 20-- 1120615"
   applicability_inline: false
@@ -3733,12 +4398,27 @@ rows:
       text: 29 311115 541 Rubber valve ~— Oil breather vo ccuueeeuueueneeae 1 — 30-, 34, 42-, 44 bhp
       continuation: ". from Engine No, 20-- 1120615"
       min_conf: 282
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '311115541'
+      description: Rubber valve — Oil breather
+      quantity:
+      applicability: |-
+        from Engine No, 20— 1120615
+        7
+      applicability_inline: false
+      type_and_model: 34, 42-, 44 bhp
+      text: 311115541 Rubber valve — Oil breather ..............0.5.. 1-304, 34, 42-, 44 bhp
+      continuation: |-
+        from Engine No, 20— 1120615
+        7
+      min_conf: 480
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3808,6 +4488,40 @@ rows:
       text: "= 111115611 il level dipstick 00... ..ccccceeesesececeraee fl ‘25-, 30 bhp"
       continuation: up to Engine No. 3399999 tt. ON
       min_conf: 289
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111115 611
+      description: Oil tevel dipstick
+      quantity:
+      - '25'
+      - '30'
+      applicability: |-
+        up to Engine No. 3399999 |
+        Oil. level dipstick .... 0.0.20... cece eee ee ees
+        from Engine No. 3 400 000
+        Tube ~ Oil level dipstick ..5.....ecebeceeeeeeee
+        up to Engine No. 3 399 999 |
+        Tube — Oil level dipstick ..........2.0ee cece ees
+        from Engine No. 3 400 000 |
+      applicability_inline: false
+      type_and_model: |-
+        30 bhp
+        34-, 42-, 44 bhp
+        |
+        25-, 30 bhp
+        30+, 34-; 42-, 44 bhp
+      text: 111115 611 Oil tevel dipstick .... 0.0. ccccecesseeseecureee ‘25-, 30 bhp
+      continuation: |-
+        up to Engine No. 3399999 |
+        Oil. level dipstick .... 0.0.20... cece eee ee ees 30-, 34-, 42-, 44 bhp
+        from Engine No. 3 400 000 |
+        Tube ~ Oil level dipstick ..5.....ecebeceeeeeeee oT 25-, 30 bhp
+        up to Engine No. 3 399 999 |
+        Tube — Oil level dipstick ..........2.0ee cece ees - 30+, 34-; 42-, 44 bhp
+        from Engine No. 3 400 000 |
+      min_conf: 453
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4093,11 +4807,23 @@ rows:
         .
         .
       min_conf: 277
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111117021 D
+      description: 9 Oil cooler
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 111117021 D 9 Oil cooler... 0... eee cee eee cence
+      continuation:
+      min_conf: 493
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4159,12 +4885,23 @@ rows:
       text: 3300 111117151 Seal ~ Oil cooler ............cceeeeeeeeeeeees 2 - pate
       continuation:
       min_conf: 281
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111117151'
+      description: "- Seal ~ Oil cooler"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 111117151. - Seal ~ Oil cooler ........ cee cee eeee
+      continuation:
+      min_conf: 496
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4226,6 +4963,19 @@ rows:
       text: 34 N122262 Spring washer B 6 DIN 137 galvanized .......... 2
       continuation:
       min_conf: 263
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N122262
+      description: Spring washer B 6 DIN 137 galvanized
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "-N122262 Spring washer B 6 DIN 137 galvanized"
+      continuation:
+      min_conf: 508
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4290,6 +5040,19 @@ rows:
       text: 35 N 11.0062 Nut, hex. M6 DIN 934 galvanized ............. 2
       continuation:
       min_conf: 280
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 14 006 2 7
+      description: Nut, hex. M 6 DIN 934 galvanized
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 14 006 2 7 Nut, hex. M 6 DIN 934 galvanized ....
+      continuation:
+      min_conf: 447
   disagreements: []
   confidence: readings agree
   confidence_reasons: []

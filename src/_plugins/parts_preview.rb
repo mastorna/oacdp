@@ -122,7 +122,13 @@ module PartsPreview
     "matrix(#{m.map { |v| v == v.to_i ? v.to_i : v.round(3) }.join(' ')})"
   end
 
-  def drawing_for(pages)
+  # The letter a key carries ("A 5" -> "A", 5 -> ""): which drawing of a
+  # combined illustration ("1+A1") it belongs to.
+  def sub_of(key)
+    key.to_s[/\A([A-C]) \d/, 1] || ""
+  end
+
+  def drawing_for(pages, keep: nil)
     raise ArgumentError, "no pages" if pages.empty?
     num = ->(v) { v.is_a?(Numeric) ? v : raise(ArgumentError, "not a number: #{v.inspect}") }
     path = ->(d) { d.is_a?(String) && d.match?(PATH_RE) ? d : raise(ArgumentError, "unexpected characters in path data") }
@@ -146,6 +152,13 @@ module PartsPreview
       w = ((x1 - x0) * sc).round
       h = ((y1 - y0) * sc).round
       j = pg.fetch("json")
+      if keep
+        # the other drawing's parts stay as plain lines
+        other = j.fetch("parts").reject { |k, _| keep.call(k) }.values.join
+        j = j.merge("lines" => j.fetch("lines") + other, "parts" => j.fetch("parts").select { |k, _| keep.call(k) }, "boxes" => j.fetch("boxes").select { |k, _| keep.call(k) },
+                    "labels" => j.fetch("labels").select { |k, _, _| keep.call(k) },
+                    "leaders" => (j["leaders"] || {}).select { |k, _| keep.call(k) }, "ends" => (j["ends"] || {}).select { |k, _| keep.call(k) })
+      end
       lines << shift_path(path.call(j.fetch("lines")), dx)
       j.fetch("parts").each { |k, d| (parts[key.call(k)] ||= +"") << shift_path(path.call(d), dx) }
       j.fetch("boxes").each do |k, b|
@@ -211,13 +224,49 @@ module PartsPreview
       end
 
       ills = pm["illustrations"].sort_by { |i| [groups.index { |g| g["id"] == i["main_group"] } || 99, PartsPreview.num_sort(i["number"])] }
+      # A combined illustration ("1+A1", "5+A5+B5"): the book prints one list
+      # for it but a drawing for each part, with the keys of the A drawing
+      # lettered ("A 5"). Each part gets its own page with its own drawing and
+      # the list rows of its keys; the combined page lists the parts.
+      slug_for = ->(num) { "ill#{num.downcase.gsub(/[^0-9a-z]/, '')}" }
+      taken = ills.map { |i| i["slug"] }
+      choosers = []
+      ills = ills.flat_map do |i|
+        nums = i["number"].to_s.split("+").map(&:strip)
+        next [i] if nums.length < 2 || nums.any? { |num| taken.include?(slug_for.call(num)) }
+        pres = nums.map { |num| num[/\A[A-C]/] || "" }
+        # each drawing page goes to the parts whose keys it carries (3 or more)
+        pages_of = Hash.new { |h, k| h[k] = [] }
+        i["drawing_pdf_pages"].each do |n|
+          f = drawings_dir && File.join(drawings_dir, format("pdf-%03d.json", n))
+          next unless f && File.exist?(f)
+          j = JSON.parse(File.read(f))
+          next unless j["slug"] == i["slug"]
+          j["labels"].map { |k, _, _| PartsPreview.sub_of(k) }.tally.each { |pre, c| pages_of[pre] << n if c >= 3 && pres.include?(pre) }
+        end
+        choosers << { "ill" => i, "parts" => nums.map { |num| { "number" => num, "slug" => slug_for.call(num) } } }
+        nums.each_with_index.map do |num, idx|
+          i.merge("number" => num, "slug" => slug_for.call(num), "drawing_pdf_pages" => pages_of[pres[idx]],
+                  "_combined" => i, "_prefix" => pres[idx])
+        end
+      end
+
       summaries = []
       ills.each do |i|
         slug = i["slug"]
         ai = i["number"] == "32"
-        file = File.join(yaml_dir, "#{slug}.yml")
+        file = File.join(yaml_dir, "#{i['_combined'] ? i['_combined']['slug'] : slug}.yml")
         data = ai ? ill32 : (File.exist?(file) ? PartsPreview.load_yaml(file) : { "rows" => [], "positions" => [] })
-        rows = data["rows"].map { |r| PartsPreview.row_for_page(r, ai ? :ai : :machine) }
+        src_rows = data["rows"]
+        if i["_combined"]
+          # rows without a key belong with the keyed row above them
+          cur = ""
+          src_rows = src_rows.select do |r|
+            cur = PartsPreview.sub_of(r["key"]) if r["key"]
+            cur == i["_prefix"]
+          end
+        end
+        rows = src_rows.map { |r| PartsPreview.row_for_page(r, ai ? :ai : :machine) }
         positions = (data["positions"] || []).to_h { |p| [p["id"], p["label"]] }
         # Illustration 32 (ai): the drawing with callouts is PDF 341
         drawing = ai ? [ill32.dig("illustration", "drawing", "pdf_page")] | i["drawing_pdf_pages"] : i["drawing_pdf_pages"]
@@ -238,7 +287,7 @@ module PartsPreview
             f = File.join(drawings_dir, format("pdf-%03d.json", n))
             next unless File.exist?(f) && pages[n]
             j = JSON.parse(File.read(f))
-            next unless j["slug"] == slug
+            next unless j["slug"] == (i["_combined"] ? i["_combined"]["slug"] : slug)
             dp = page_info.call(n)
             # the tracing was made from the PDF's embedded image; the page map records the same size
             raise "#{f}: traced from a #{j['img_px'].join('x')} image, page map says #{dp['w']}x#{dp['h']}" unless j["img_px"] == [dp["w"], dp["h"]]
@@ -246,7 +295,8 @@ module PartsPreview
               "scan" => { "img" => dp["img"], "pdf" => dp["pdf"], "label" => dp["label"] } }
           end
           unless traced.empty?
-            living = PartsPreview.drawing_for(traced)
+            keep = i["_combined"] && ->(k) { PartsPreview.sub_of(k) == i["_prefix"] }
+            living = PartsPreview.drawing_for(traced, keep: keep)
             living_source = traced.any? { |pg| pg["json"].dig("stats", "hand_tuned") } ? "tuned" : "machine"
           end
         end
@@ -264,7 +314,8 @@ module PartsPreview
           "drawings" => drawing.length, "lists" => i["list_pdf_pages"].length,
           "fold_out" => i["fold_out_drawing"], "source" => ai ? "ai" : "machine",
           "living" => living_source, "rings" => living ? living["labels"].map { |l| l["k"] }.uniq.length : 0,
-          "shapes" => living ? living["parts"].length : 0
+          "shapes" => living ? living["parts"].length : 0,
+          "part_of" => i["_combined"] && i["_combined"]["number"]
         }
         summaries << summary
         footer_pages = (i["footer_says_this_illustration"] || []).map do |n|
@@ -280,6 +331,18 @@ module PartsPreview
           "parts_json" => PartsPreview.json("rows" => rows, "pages" => stage_pages, "markers" => markers, "positions" => positions,
                                             "source" => summary["source"], "drawing" => living && living["js"])
         )
+        site.pages << pg
+      end
+
+      # the combined illustrations' own pages: which drawing to open
+      choosers.each do |c|
+        i = c["ill"]
+        group = groups.find { |g| g["id"] == i["main_group"] }
+        parts = c["parts"].map { |pt| pt.merge(summaries.find { |s| s["slug"] == pt["slug"] }&.slice("rows", "rings", "shapes", "living") || {}) }
+        pg = Jekyll::PageWithoutAFile.new(site, site.source, "parts", "#{i['slug']}.html")
+        pg.data.merge!("layout" => "parts", "parts_kind" => "chooser", "title" => "Illustration #{i['number']}: #{i['title'] || 'untitled'}",
+                       "ill" => { "slug" => i["slug"], "number" => i["number"], "title" => i["title"], "group" => i["main_group"], "group_title" => group && group["title"] },
+                       "parts_list" => parts, "groups" => groups, "edition" => edition)
         site.pages << pg
       end
 

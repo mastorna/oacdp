@@ -4,7 +4,7 @@
 edition:
   id: vw-tpl-1963-08
   title: VW Transporter Parts List 1960-1967 (August 1963)
-  source_file: August 1963 VW Transporter Parts List 1960-1967.pdf
+  source_file: August_1963_VW_Transporter_Parts_List_1960-1967.pdf
   source_sha256: 9ca023e3b7704c381f4f8f21fe8c02e9d993d4c519952de89595786fa95611a9
 illustration:
   number: 22a
@@ -23,9 +23,9 @@ illustration:
     - 206
     - 207
 conventions:
-  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4). No AI or person reading.'
+  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4; third = tesseract 5 on the page enlarged 1.5 times, used only to break ties). No AI or person reading.'
   part_no: the chosen reading's part number with the book's usual spacing ("211 609 237 C") when its shape is recognised, otherwise as read; each reading's raw text is in readings
-  confidence: '"readings agree" or "needs checking"; computed only from the two machine readings and the part-number shape rules'
+  confidence: '"readings agree" or "needs checking"; computed only from the machine readings and the part-number shape rules. Where the two main readings differ and the third reads a field as one of them, two of three agree and that value is used (reason third_reading_decided)'
   cross_edition: 'Main Group 6 only: whether the part number also appears in tesseract''s reading of the site''s 1958-67 scans. Not found does not mean wrong.'
   position: 'suggested: a keyed row starts a position; following rows without a key join it'
   status: unverified until a person confirms or corrects the row
@@ -351,6 +351,19 @@ rows:
       text: 1 211 261 125 Combustion air pipe ......... 0. cece ee eee eee ee 1
       continuation:
       min_conf: 372
+    third:
+      key: 1
+      key_prefix:
+      marker:
+      part_no: 211 261 125
+      description: Combustion air pipe
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 1 211 261 125 Combustion air pipe ..... 6.0... eee eee eee eee 1
+      continuation:
+      min_conf: 372
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -403,6 +416,19 @@ rows:
       continuation:
       min_conf: 374
     tesseract:
+      key: 2
+      key_prefix:
+      marker:
+      part_no: N 10 261 1
+      description: Bolt, hex. head M 4X15 DIN 933 galvanized
+      quantity: '3'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 2 N 10 261 1 Bolt, hex. head M 4X15 DIN 933 galvanized .... 3
+      continuation:
+      min_conf: 374
+    third:
       key: 2
       key_prefix:
       marker:
@@ -479,6 +505,19 @@ rows:
       text: 3 N 11 5222 Washer A 4.3 DIN 125 galvanized ...........-- 3
       continuation:
       min_conf: 373
+    third:
+      key: 3
+      key_prefix:
+      marker:
+      part_no: N 115222
+      description: "| Washer A 4.3 DIN 125 galvanized"
+      quantity: '3'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 3 N 115222 | Washer A 4.3 DIN 125 galvanized ............. 3
+      continuation:
+      min_conf: 373
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -543,6 +582,19 @@ rows:
       text: 4 N 12 004 1 Lock washer B 4 DIN 127 .........--- 020s eee 3
       continuation:
       min_conf: 374
+    third:
+      key: 4
+      key_prefix:
+      marker:
+      part_no: N 12 004 1
+      description: Lock washer B 4 DIN 127
+      quantity: '3'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 4 N 12 004 1 Lock washer B 4 DIN 127 ..............0- eee 3
+      continuation:
+      min_conf: 375
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -595,6 +647,19 @@ rows:
       continuation:
       min_conf: 376
     tesseract:
+      key: 5
+      key_prefix:
+      marker:
+      part_no: N 110042
+      description: "|] Nut, hex. M 4 DIN 934 galvanized"
+      quantity: '3'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 5 N 110042 |] Nut, hex. M 4 DIN 934 galvanized .............. 3
+      continuation:
+      min_conf: 374
+    third:
       key: 5
       key_prefix:
       marker:
@@ -671,6 +736,19 @@ rows:
       text: 6 211 261 135 Hose — Combustion air pipe ...........---2.065 1
       continuation:
       min_conf: 376
+    third:
+      key: 6
+      key_prefix:
+      marker:
+      part_no: 211 261 135
+      description: Hose — Combustion air pipe
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: '6 211 261 135 Hose — Combustion air pipe ...............065: 1'
+      continuation:
+      min_conf: 377
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -733,6 +811,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 7 211 261 141 Heat exchanger ......... 0.0. cece eee eee ees 1
+      continuation:
+      min_conf: 375
+    third:
+      key: 7
+      key_prefix:
+      marker:
+      part_no: 211 261 141
+      description: Heat exchanger
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 7 211 261 141 Heat exchanger ............ 00 e eae Lecce eeees | 1
       continuation:
       min_conf: 375
   disagreements: []
@@ -799,6 +890,19 @@ rows:
       text: 8 211 261 145 Exhaust pipe ......... 0. cece cee eee eee ees 1 211-244, 271-274
       continuation:
       min_conf: 376
+    third:
+      key: 8
+      key_prefix:
+      marker:
+      part_no: 211 261 145
+      description: Exhaust pipe
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 211-244, 271-274
+      text: 8 211 261 145 Exhaust pipe .... 0.0.0.0 eee eee eee 1 211-244, 271-274
+      continuation:
+      min_conf: 376
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -863,6 +967,19 @@ rows:
       text: 9 N 10 3101 Bolt, hex. head BM 550 DIN 931 galvanized ... 2
       continuation:
       min_conf: 375
+    third:
+      key: 9
+      key_prefix:
+      marker:
+      part_no: N 10 310 1
+      description: Bolt, hex. head BM 5X50 DIN 931 galvanized
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 9 N 10 310 1 Bolt, hex. head BM 5X50 DIN 931 galvanized ... | 2
+      continuation:
+      min_conf: 376
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -927,6 +1044,19 @@ rows:
       text: 10 N 12 005 1 Lock washer B 5 DIN 127 galvanized ............ 2
       continuation:
       min_conf: 365
+    third:
+      key: 10
+      key_prefix:
+      marker:
+      part_no: N 12 005 1
+      description: Lock washer B 5 DIN 127 galvanized
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 10 N 12 005 1 Lock washer B 5 DIN 127 galvanized ............ 2
+      continuation:
+      min_conf: 366
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -991,6 +1121,19 @@ rows:
       text: 11 N 11 005 2 Nut, hex. M 5 DIN 934 galvanized .............. 2
       continuation:
       min_conf: 364
+    third:
+      key: 11
+      key_prefix:
+      marker:
+      part_no: N 11 005 2
+      description: Nut, hex. M 5 DIN 934 galvanized
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 11 N 11 005 2 Nut, hex. M 5 DIN 934 galvanized .............. 2
+      continuation:
+      min_conf: 365
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1053,6 +1196,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 12 N 10 2162 Bolt, hex. head M 6X18 DIN 933 galvanized .... 2
+      continuation:
+      min_conf: 368
+    third:
+      key: 12
+      key_prefix:
+      marker:
+      part_no: N 10 216 2
+      description: Bolt, hex. head M 6X18 DIN 933 galvanized
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 12 N 10 216 2 Bolt, hex. head M 6X18 DIN 933 galvanized .... 2
       continuation:
       min_conf: 368
   disagreements: []
@@ -1119,6 +1275,19 @@ rows:
       text: 13 N 12 006 2 Lock washer B 6 DIN 127 galvanized ........... 2
       continuation:
       min_conf: 366
+    third:
+      key: 13
+      key_prefix:
+      marker:
+      part_no: N 120062
+      description: "| Lock washer B 6 DIN 127 galvanized"
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 13 N 120062 | Lock washer B 6 DIN 127 galvanized ........... 2
+      continuation:
+      min_conf: 367
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1181,6 +1350,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 14 N 11 006 2 Nut, hex. M 6 DIN 934 galvanized .............- 2
+      continuation:
+      min_conf: 368
+    third:
+      key: 14
+      key_prefix:
+      marker:
+      part_no: N 11 006 2
+      description: Nut, hex. M 6 DIN 934 galvanized
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 14 N 11 006 2 Nut, hex. M 6 DIN 934 galvanized .............. 2
       continuation:
       min_conf: 368
   disagreements: []
@@ -1247,6 +1429,19 @@ rows:
       text: 15 211 261 147 Tail pipe — Exhaust ....... 6... cc eee eee eee 1
       continuation:
       min_conf: 368
+    third:
+      key: 15
+      key_prefix:
+      marker:
+      part_no: 211 261 147
+      description: Tail pipe — Exhaust
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 15 211 261 147 Tail pipe — Exhaust ...... 0... 0... cece eee eee 1
+      continuation:
+      min_conf: 368
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1309,6 +1504,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 16 211 261 149 Bracket — Exhaust fail pipe ...............0.05- 1
+      continuation:
+      min_conf: 368
+    third:
+      key: 16
+      key_prefix:
+      marker:
+      part_no: 211 261 149
+      description: Bracket — Exhaust tail pipe
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 16 211 261 149 Bracket — Exhaust tail pipe ...............e0ee- 1
       continuation:
       min_conf: 368
   disagreements: []
@@ -1375,6 +1583,19 @@ rows:
       text: 17 111 261 185 Sealing ring — Exhaust pipe ..............--+- 1
       continuation:
       min_conf: 368
+    third:
+      key: 17
+      key_prefix:
+      marker:
+      part_no: 111 261 185
+      description: Sealing ring — Exhaust pipe
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 17 111 261 185 Sealing ring — Exhaust pipe .............-..-- 1
+      continuation:
+      min_conf: 368
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1437,6 +1658,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 18 211 261 315 Casing 2.2... ccc ccc een eee 1
+      continuation:
+      min_conf: 369
+    third:
+      key: 18
+      key_prefix:
+      marker:
+      part_no: 211 261 315
+      description: Casing
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 18 211 261 315 Casing ........ 02.0 cette eee nena 1
       continuation:
       min_conf: 369
   disagreements: []
@@ -1503,6 +1737,19 @@ rows:
       text: 19 211 261 319 Intake cap — Casing .......... ccc cece e ee eee 1
       continuation:
       min_conf: 368
+    third:
+      key: 19
+      key_prefix:
+      marker:
+      part_no: 211 261 319
+      description: Intake cap — Casing
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 19 211 261 319 Intake cap — Casing ..... 0... ccc ee ence ee eens 1
+      continuation:
+      min_conf: 368
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1565,6 +1812,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 20 211 261 321 Plug ~ Casing 0.0... .. ccc ccc cece e ener 1
+      continuation:
+      min_conf: 261
+    third:
+      key: 20
+      key_prefix:
+      marker:
+      part_no: 211 261 321
+      description: Plug — Casing
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 20 211 261 321 Plug — Casing .... 0... ccc e cece eee e ete eenes 1
       continuation:
       min_conf: 261
   disagreements: []
@@ -1631,6 +1891,19 @@ rows:
       text: 21 211 261 323 Support — Casing ......0. 00... cece were eee 1
       continuation:
       min_conf: 257
+    third:
+      key: 21
+      key_prefix:
+      marker:
+      part_no: 211 261323
+      description: "| Support — Casing"
+      quantity: '1'
+      applicability: "|"
+      applicability_inline: false
+      type_and_model:
+      text: 21 211 261323 | Support — Casing ........... cece cece eee eee 1
+      continuation: "|"
+      min_conf: 257
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1693,6 +1966,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 22 N 10 2154 Bolt, hex. head M 6X15 DIN 933 galvanized .... 2
+      continuation:
+      min_conf: 261
+    third:
+      key: 22
+      key_prefix:
+      marker:
+      part_no: N 102154
+      description: "| Bolt, hex. head M 6X15 DIN 933 galvanized"
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 22 N 102154 | Bolt, hex. head M 6X15 DIN 933 galvanized .... 2
       continuation:
       min_conf: 261
   disagreements: []
@@ -1759,6 +2045,19 @@ rows:
       text: 23 N 12 007 1 Lock washer A 6 DIN 127 ....... 00.0. e eee eevee 2
       continuation:
       min_conf: 259
+    third:
+      key: 23
+      key_prefix:
+      marker:
+      part_no: N 12007 1
+      description: Lock washer A 6 DIN 127
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 23 N 12007 1 Lock washer A 6 DIN 127 ..........- 02 ce ee cues 2
+      continuation:
+      min_conf: 259
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1823,6 +2122,19 @@ rows:
       text: 24 211 261 325 Bonded rubber mounting ~ Support ............ 2 211-244, 271-274
       continuation:
       min_conf: 261
+    third:
+      key: 24
+      key_prefix:
+      marker:
+      part_no: 211 261 325
+      description: Bonded rubber mounting ~ Support
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: 271-274
+      text: 24 211 261 325 Bonded rubber mounting ~ Support ............ 2 211-244, 271-274
+      continuation:
+      min_conf: 262
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1843,7 +2155,7 @@ rows:
   marker:
   part_no: N 12 006 2
   part_no_norm: N120062
-  description: Lock washe·r B 6 DIN 127 galvanized
+  description: Lock washer B 6 DIN 127 galvanized
   quantity: '4'
   applicability:
   applicability_inline: false
@@ -1875,6 +2187,19 @@ rows:
       continuation:
       min_conf: 257
     tesseract:
+      key: 25
+      key_prefix:
+      marker:
+      part_no: N 120062
+      description: "| Lock washer B 6 DIN 127 galvanized"
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 25 N 120062 | Lock washer B 6 DIN 127 galvanized ........... 4
+      continuation:
+      min_conf: 258
+    third:
       key: 25
       key_prefix:
       marker:
@@ -1951,6 +2276,19 @@ rows:
       text: 26 N 11 006 2 Nut, hex. M 6 DIN 934 galvanized ............. 4
       continuation:
       min_conf: 259
+    third:
+      key: 26
+      key_prefix:
+      marker:
+      part_no: N 110062 1
+      description: Nut, hex. M 6 DIN 934 galvanized
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 26 N 110062 1 Nut, hex. M 6 DIN 934 galvanized ............. 4
+      continuation:
+      min_conf: 260
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2013,6 +2351,19 @@ rows:
       applicability_inline: false
       type_and_model: 271-274
       text: 27 211 261 333 Vent with flap ..........0. 00. ee eee eee eee 1 211-244, 271-274
+      continuation:
+      min_conf: 260
+    third:
+      key: 27
+      key_prefix:
+      marker:
+      part_no: 211 261 333
+      description: Vent with flap
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 271-274
+      text: 27 211 261 333 Vent with flap ........ 000. 0c ee eee 1 211-244, 271-274
       continuation:
       min_conf: 260
   disagreements: []
@@ -2079,6 +2430,19 @@ rows:
       text: 28 211 261 355 Regulator switch .......0.. 0002 eee eee 1
       continuation:
       min_conf: 260
+    third:
+      key: 28
+      key_prefix:
+      marker:
+      part_no: 211 261 355
+      description: Regulator switch
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 28 211 261 355 Regulator switch ........0.. 2.020. c cee ee ee eee 1
+      continuation:
+      min_conf: 260
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2131,6 +2495,19 @@ rows:
       continuation:
       min_conf: 256
     tesseract:
+      key: 29
+      key_prefix:
+      marker:
+      part_no: N 10 6951
+      description: Screw, cheese head AM 46 DIN 84 galvanized
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 29 N 10 6951 Screw, cheese head AM 46 DIN 84 galvanized 2
+      continuation:
+      min_conf: 259
+    third:
       key: 29
       key_prefix:
       marker:
@@ -2207,6 +2584,19 @@ rows:
       text: '30 N 12 2241 Lock washer B 4 DIN 137 ..........-.5..0.006: 2'
       continuation:
       min_conf: 258
+    third:
+      key: 30
+      key_prefix:
+      marker:
+      part_no: N 12 2241
+      description: Lock washer B 4 DIN 137
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 30 N 12 2241 Lock washer B 4 DIN 137 ............ 0.00000 ee 2
+      continuation:
+      min_conf: 259
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2269,6 +2659,19 @@ rows:
       applicability_inline: false
       type_and_model: 271-274
       text: 31 211 261 371 Seal — Went ........ 00. ccc eee eee eee 1 211-244, 271-274
+      continuation:
+      min_conf: 257
+    third:
+      key: 31
+      key_prefix:
+      marker:
+      part_no: 211 261 371
+      description: Seal — Vent
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 271-274
+      text: 31 211 261 371 Seal — Vent .... 0... cece eee etna 1 211-244, 271-274
       continuation:
       min_conf: 257
   disagreements: []
@@ -2335,6 +2738,19 @@ rows:
       text: 32 211 261 375 Warm air vent ........ 0c c cee eee eee ee eee 1 211-244
       continuation:
       min_conf: 260
+    third:
+      key: 32
+      key_prefix:
+      marker:
+      part_no: 211 261 375
+      description: Warm air vent
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 32 211 261 375 Warm air vent ...... 0.60 c eee eee ees 1 211-244
+      continuation:
+      min_conf: 260
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2399,6 +2815,19 @@ rows:
       text: 33 111 941 189 Grommet 6.6. ccc eee teen eens 2
       continuation:
       min_conf: 258
+    third:
+      key: 33
+      key_prefix:
+      marker:
+      part_no: 111 941 189
+      description: Grommet
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 33 111 941 189 Grommet... 0... ccc cece eee ee ee een eens 2
+      continuation:
+      min_conf: 258
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2451,6 +2880,19 @@ rows:
       continuation:
       min_conf: 258
     tesseract:
+      key: 34
+      key_prefix:
+      marker:
+      part_no: N 11 389 1
+      description: Tapping screw, cheese head B 4.813 DIN 7971
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 34 N 11 389 1 Tapping screw, cheese head B 4.813 DIN 7971 2
+      continuation:
+      min_conf: 260
+    third:
       key: 34
       key_prefix:
       marker:
@@ -2527,6 +2969,19 @@ rows:
       text: 35 N 11 5231 Washer A 5.3 DIN 125 ...... 0.002... 0 eee eee 2
       continuation:
       min_conf: 259
+    third:
+      key: 35
+      key_prefix:
+      marker:
+      part_no: N 11 523 1
+      description: Washer A 5.3 DIN 125
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 35 N 11 523 1 Washer A 5.3 DIN 125 ..... 0.02. eee ee eee 2
+      continuation:
+      min_conf: 259
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2593,6 +3048,19 @@ rows:
       type_and_model:
       text: "- 211 261 381 Blower - Combustion air 6 V .........0....006. 1"
       continuation: up to Chassis No. 216 190 000
+      min_conf: 268
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 261 381
+      description: Blower — Combustion air 6 Vo
+      quantity: '1'
+      applicability: up to Chassis No. 216 190 Q00
+      applicability_inline: false
+      type_and_model:
+      text: "- 211 261 381 Blower — Combustion air 6 Vo... . 6... ee eee ee 1"
+      continuation: up to Chassis No. 216 190 Q00
       min_conf: 268
   disagreements: []
   confidence: readings agree
@@ -2662,6 +3130,19 @@ rows:
       text: 36 211 261 383 Blower — Combustion air 12 V ..............06. i
       continuation: from Chassis No. 217 000 001
       min_conf: 259
+    third:
+      key: 36
+      key_prefix:
+      marker:
+      part_no: 211 261 383
+      description: Blower ~ Combustion air 12 VY
+      quantity:
+      applicability: from Chassis No. 217 000 001
+      applicability_inline: false
+      type_and_model:
+      text: 36 211 261 383 Blower ~ Combustion air 12 VY ................. i
+      continuation: from Chassis No. 217 000 001
+      min_conf: 259
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2726,6 +3207,19 @@ rows:
       text: 37 211 261 397 Clip — Combustion air blower ................-. 1
       continuation:
       min_conf: 259
+    third:
+      key: 37
+      key_prefix:
+      marker:
+      part_no: 211 261 397
+      description: Clip — Combustion air blower
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 37 211 261 397 Clip — Combustion air blower ................. 1
+      continuation:
+      min_conf: 260
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2790,6 +3284,19 @@ rows:
       text: 38 211 261 399 Support clip — Combustion air blower .......... 1
       continuation:
       min_conf: 259
+    third:
+      key: 38
+      key_prefix:
+      marker:
+      part_no: 211 261 399
+      description: Support clip — Combustion air blower
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 38 211 261 399 Support clip — Combustion air blower ..........- 1
+      continuation:
+      min_conf: 259
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2808,8 +3315,8 @@ rows:
   key:
   key_prefix:
   marker:
-  part_no: 211 261 551
-  part_no_norm: '211261551'
+  part_no: 211 261 551 A
+  part_no_norm: 211261551A
   description: A. Heater plug 12 V
   quantity: '1'
   applicability: from Chassis No. 217 000 001
@@ -2858,11 +3365,23 @@ rows:
       text: 211 261551A Heater plug 12 V oo... cece ee ec cece cere eee 1
       continuation: from Chassis No. 217 000 001
       min_conf: 443
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 261 551 A
+      description: Heater plug 12 Vo vccceeeeeeeeuees
+      quantity:
+      applicability: ": from Chassis No. 217 000 001"
+      applicability_inline: false
+      type_and_model:
+      text: 211 261 551 A Heater plug 12 Vo vccceeeeeeeeuees
+      continuation: ": from Chassis No. 217 000 001"
+      min_conf: 443
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2924,6 +3443,19 @@ rows:
       text: 57-211. 261553 Sparking plug ..........c0c0secseeeeeeeeeeeee 1
       continuation:
       min_conf: 382
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211261553'
+      description: Sparking plug
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211261553 Sparking plug .............cceceeeeeeeeeeeee
+      continuation:
+      min_conf: 511
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2988,11 +3520,23 @@ rows:
       text: 58-241 261557 > Spark plug connector ..........-eeeceeeeeeeee 1
       continuation:
       min_conf: 354
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211261557'
+      description: Spark plug connector
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: "- ns."
+      text: 211261557 Spark plug connector ..........-.00ceeeeeeeee 1 - ns.
+      continuation:
+      min_conf: 509
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3054,6 +3598,19 @@ rows:
       text: "‘BO (211261559. Rubber cap - Spark plug connector ...........- 1"
       continuation:
       min_conf: 320
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '241261559'
+      description: Rubber cap — Spark plug connector
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: "| - - oe"
+      text: 241261559 Rubber cap — Spark plug connector ......... ee | - - oe
+      continuation:
+      min_conf: 508
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3122,6 +3679,19 @@ rows:
       text: "~ - 211261563 Coil 6 V up to Chassis No. 216190000 ......... 1. a ee"
       continuation:
       min_conf: 315
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211261563'
+      description: Coil 6 V
+      quantity: '1'
+      applicability: up to Chassis No. 216190000
+      applicability_inline: true
+      type_and_model:
+      text: "=» 211261563 Coil 6 V up to Chassis No. 216190000 ......... 1"
+      continuation:
+      min_conf: 332
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3190,11 +3760,23 @@ rows:
       text: 60 211261563A Coil 12 V from Chassis No. 217000001.......... 1
       continuation:
       min_conf: 306
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 1
+      key_prefix:
+      marker:
+      part_no: 261 563 A
+      description: 'Coil 12 V from: Chassis No. 217 000001 . _ wives'
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ": 60 _ m1 261 563 A Coil 12 V from: Chassis No. 217 000001 . _ wives 1"
+      continuation:
+      min_conf: 253
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - part_no_confirmed_elsewhere
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3256,15 +3838,25 @@ rows:
       text: "“6 244 261 565 Condenser — Coil dees eee eee eebeeeaeenees vee 4"
       continuation:
       min_conf: 292
+    third:
+      key: 61
+      key_prefix:
+      marker:
+      part_no: '211261565'
+      description: Condenser — Coil
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: OD = ao
+      text: 61 211261565 Condenser — Coil... ......c0cccleceeeeeeeeeees OD = ao
+      continuation:
+      min_conf: 316
   disagreements:
-  - part_no
-  - key
   - quantity
   confidence: needs checking
   confidence_reasons:
-  - part_no_differs
-  - key_differs
   - qty_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3280,8 +3872,8 @@ rows:
   key: 62
   key_prefix:
   marker:
-  part_no: 311 261 571
-  part_no_norm: '311261571'
+  part_no: 311 261 571 A
+  part_no_norm: 311261571A
   description: A. Thermo switch
   quantity: '4'
   applicability:
@@ -3326,11 +3918,23 @@ rows:
       text: "- 62-311. 261571A — Thermo switch .......... cece laveseccurenvesee 4 —"
       continuation:
       min_conf: 259
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 311261571A
+      description: Thermo switch
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: "| | ee"
+      text: 311261571A Thermo switch ........0.... 0 .0ccceeeeeeeeeee 1 | | ee
+      continuation:
+      min_conf: 532
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3392,6 +3996,19 @@ rows:
       text: 63311261575 © Quartz bar ................ bittteeeeeeeeeeee 4
       continuation:
       min_conf: 434
+    third:
+      key: 63
+      key_prefix:
+      marker:
+      part_no: '341261575'
+      description: Quartz bar 2.0.0.0
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 63) -341.261575 Quartz bar 2.0.0.0... eee eeeeeeceeceeeeneeee 4
+      continuation:
+      min_conf: 282
   disagreements:
   - part_no
   confidence: needs checking
@@ -3471,6 +4088,19 @@ rows:
         (= ee 211261585 Safety switch 6 V ..... 0.220022 2 Lesteeeeeee 1
         up to Chassis No. 216 190 000
       min_conf: 300
+    third:
+      key: 64
+      key_prefix:
+      marker:
+      part_no: 211261 581
+      description: Overheating switch 6.0.2
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model: "| ee cond"
+      text: 64 = -211261 581 Overheating switch 6.0.2... ....cc eee ee ea eeeee 4 | ee cond
+      continuation:
+      min_conf: 305
   disagreements:
   - quantity
   confidence: needs checking
@@ -3525,6 +4155,19 @@ rows:
       continuation: up fo Chassis No. 216 190 000
       min_conf: 436
     tesseract:
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '11261585'
+      description: _ Safety up to switch Chassis 6 View. No. 216190000 eee
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "“i= a 11261585 _ Safety up to switch Chassis 6 View. No. 216190000 eee OD |"
+      continuation:
+      min_conf: 309
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -3594,6 +4237,19 @@ rows:
       text: '65 : 214261587 '' Safety swith 12 Vow. .c.esccccceecdececeeeeee DO . Rs eae'
       continuation: from Chassis No. 217 000 001
       min_conf: 262
+    third:
+      key: 65
+      key_prefix:
+      marker:
+      part_no: '244261587'
+      description: _ Safety switch 12. V0. .c.ecc cece © cedeceeeeeeee
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 65 -244.261587 _ Safety switch 12. V0. .c.ecc cece © cedeceeeeeeee OD
+      continuation:
+      min_conf: 299
   disagreements:
   - part_no
   confidence: needs checking
@@ -3660,6 +4316,19 @@ rows:
       text: 66 211. 261595 Cap eee ccc ceneteteteteteeeee 4
       continuation:
       min_conf: 286
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '6611261595'
+      description: Cap occ e eee ccec cece tee eeesenseeees
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 6611261595 Cap occ e eee ccec cece tee eeesenseeees 4
+      continuation:
+      min_conf: 459
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3724,6 +4393,19 @@ rows:
       text: 67 211. 261905A © Push pull switch .........0.cccceee cence 1
       continuation:
       min_conf: 300
+    third:
+      key: 67
+      key_prefix:
+      marker:
+      part_no: 211261905A
+      description: Push pull switch
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 67 = 211.261905A Push pull switch ..... 0. c cece cece oF
+      continuation:
+      min_conf: 287
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3742,9 +4424,9 @@ rows:
   key:
   key_prefix:
   marker:
-  part_no: N 17 722 1
-  part_no_norm: N177221
-  description: ". Bulb J 6 V 1.2 W DIN 72 601"
+  part_no: N 17 722 4
+  part_no_norm: N177224
+  description: Bulb J 6 V 1.2 W DIN 72 601
   quantity:
   applicability:
   applicability_inline: false
@@ -3788,11 +4470,23 @@ rows:
       text: "~ - N177224 Bulb J6V1.2WDIN 72601 0.0..."
       continuation:
       min_conf: 310
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N177224
+      description: Bulb 6 V1.2 WDIN 72601 0.0
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- -N177224 Bulb 6 V1.2 WDIN 72601 0.0... -eeeeeeeeeee 1"
+      continuation:
+      min_conf: 327
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3854,11 +4548,23 @@ rows:
       text: 6 N177222 Bull J 12 V2WDINT2601 oe eccceceeeeeeee 1 — | ae
       continuation: "|"
       min_conf: 280
-  disagreements:
-  - key
-  confidence: needs checking
+    third:
+      key: 68
+      key_prefix:
+      marker:
+      part_no: '177222'
+      description: Bulb J 12 V2 WDIN 72601
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: _ on
+      text: 68) ON 177222 Bulb J 12 V2 WDIN 72601 ............eeeee 1 _ on
+      continuation:
+      min_conf: 307
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - key_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3876,7 +4582,7 @@ rows:
   marker:
   part_no: 244 261 921
   part_no_norm: '244261921'
-  description: Bracket — Push pull switch bette teed neater ee ens
+  description: Bracket - Push pull switch
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -3920,6 +4626,19 @@ rows:
       text: 6 244-261 921 Bracket — Push pull switch bette teed neater ee ens 1
       continuation:
       min_conf: 293
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 261 921
+      description: "| Bracket _ Push pull switch"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: Oo
+      text: "° 211 261 921 | Bracket _ Push pull switch .......... ba . woe ceeees 1"
+      continuation: Oo
+      min_conf: 383
   disagreements:
   - part_no
   confidence: needs checking
@@ -3987,6 +4706,19 @@ rows:
       text: 70 ' 211 261 925 Grommet _ Cable Lecce eee ceccghessecseses 2 .
       continuation:
       min_conf: 288
+    third:
+      key: 70
+      key_prefix:
+      marker:
+      part_no: '211261925'
+      description: Grommet ~ Cable
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: "|"
+      text: "“70+ 211261925 Grommet ~ Cable ......0.0.0.6.ccbeeeeeeeeee 2 |"
+      continuation:
+      min_conf: 300
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4051,6 +4783,19 @@ rows:
       text: mS 211 261 927 Grommet ~ Cable Le eccceeceeessnetenseeeee 2 Co . aan
       continuation:
       min_conf: 314
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211261927'
+      description: "= Grommet — Cable"
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211261927 = Grommet — Cable ..............ccceeeeeeeees 2
+      continuation:
+      min_conf: 502
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4115,6 +4860,19 @@ rows:
       text: 72 -211:261941 Cable - Regulator switch ..........00:0c00eeee 1
       continuation:
       min_conf: 307
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214261 944
+      description: "- “Cable — Regulator switch icecteeenetetereccae"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "\"214-261 944 - “Cable — Regulator switch icecteeenetetereccae 1"
+      continuation:
+      min_conf: 463
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4135,7 +4893,7 @@ rows:
   marker:
   part_no: 111 937 093 A
   part_no_norm: 111937093A
-  description: Connector without fu:.e
+  description: Connector without fuse
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -4179,6 +4937,19 @@ rows:
       text: 23 111937093A Connector without fuse ..... 2.2.0.0... .0ce aes 1
       continuation:
       min_conf: 280
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 937093A
+      description: Connector without fuse
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: a ,
+      text: 111 937093A Connector without fuse ...........00eceeeeeee 1 a ,
+      continuation:
+      min_conf: 385
   disagreements:
   - key
   confidence: needs checking
@@ -4202,7 +4973,7 @@ rows:
   part_no: N 17 121 5
   part_no_norm: N171215
   description: Fuse 25 DIN 72 581 (blue)
-  quantity: '1'
+  quantity: '4'
   applicability:
   applicability_inline: false
   chassis_from:
@@ -4245,11 +5016,23 @@ rows:
       text: 74 N 171215 Fuse 25 DIN 72 581 (blue) .......... cece eenes 4
       continuation:
       min_conf: 280
-  disagreements:
-  - quantity
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 171215
+      description: Fuse 25 DIN 72581 (blue)
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 171215 Fuse 25 DIN 72581 (blue) ..........ceseueeeeee 4
+      continuation:
+      min_conf: 462
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - qty_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4311,6 +5094,19 @@ rows:
       text: "~ 211: 261 995 Instruction cover ~ Filler cap .....-...0..00.085 04"
       continuation:
       min_conf: 306
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '241261995'
+      description: Instruction cover. — Filler oo) » a . ;
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ae 241261995 Instruction cover. — Filler oo) » a . ; | 4
+      continuation:
+      min_conf: 298
   disagreements:
   - quantity
   confidence: needs checking
@@ -4333,7 +5129,7 @@ rows:
   marker:
   part_no: 111 298 001
   part_no_norm: '111298001'
-  description: 1 set of securing parts for muffler 211 151 OS1 B
+  description: 4 set of securing parts for muffler 211 251 051 B
   quantity:
   applicability: 'comprising:'
   applicability_inline: false
@@ -4365,6 +5161,19 @@ rows:
       continuation: 'comprising:'
       min_conf: 440
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 298 001
+      description: 4 set of securing parts for muffler 211 251 051 B
+      quantity:
+      applicability: 'comprising:'
+      applicability_inline: false
+      type_and_model:
+      text: 111 298 001 4 set of securing parts for muffler 211 251 051 B
+      continuation: 'comprising:'
+      min_conf: 375
+    third:
       key:
       key_prefix:
       marker:
@@ -4441,6 +5250,19 @@ rows:
       text: 111 251 261 B Gasket — Exhaust pipe flange ........ 0... ccs cece ee eet e eee ceeeeeen 2
       continuation:
       min_conf: 374
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 251 261 B
+      description: Gasket — Exhaust pipe flange
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 111 251 261 B Gasket — Exhaust pipe flange .......... cc cence cece eer eee ee eeseeee 2
+      continuation:
+      min_conf: 374
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4505,6 +5327,19 @@ rows:
       text: 111 251 263A Gasket — Pre-heating pipe .... 0.0... 6. cece ect e ete etter enneee 2
       continuation:
       min_conf: 373
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 251263A
+      description: Gasket —Pre-heating pipe
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 111 251263A Gasket —Pre-heating pipe ........ 0... cece eee reece ne eee eee eeeeenes 2
+      continuation:
+      min_conf: 375
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4569,6 +5404,19 @@ rows:
       text: 111 251 267A Clip ~ Muffler... 0. cece cee cece eee eee e eee e eee e eben e eens 3
       continuation:
       min_conf: 372
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111251 267A
+      description: Clip — Muffler
+      quantity: '3'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 111251 267A Clip — Muffler ....... ccc ccccecececeveceeeeeceseeeseeeeeebaeeaenee 3
+      continuation:
+      min_conf: 405
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4633,6 +5481,19 @@ rows:
       text: N102154 Bolt, hex, head, M6X15 oo... .cccceee ete ee eee ee tees trees ne enenees h
       continuation:
       min_conf: 479
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 102154
+      description: Bolt, hex. head, M6 X15 coc
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 102154 Bolt, hex. head, M6 X15 coc... ccc cece evens eee eset eee teeeeenaaaes b
+      continuation:
+      min_conf: 405
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4697,6 +5558,19 @@ rows:
       text: N 10 239 1 Bolt, hex. head, M 8X18 ..... ccc cece ce tect eee n ee ee eeu ete t eens 2
       continuation:
       min_conf: 405
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 10 239 1
+      description: Bolt, hex. head, M 8X18
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 10 239 1 Bolt, hex. head, M 8X18 ..... ccc ccc eee nee te eee cnet ee eeneseeaee 2
+      continuation:
+      min_conf: 403
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4761,6 +5635,19 @@ rows:
       text: N 10 242 5 Bolt, hex. head, M 8X25... ccc ccc cece meee tet eect enenes 1
       continuation:
       min_conf: 405
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 10 242 5
+      description: Bolt, hex. head, M 8X25
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 10 242 5 Bolt, hex. head, M 8X25 ....... cece cece eee e centres | 1
+      continuation:
+      min_conf: 402
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4825,12 +5712,23 @@ rows:
       text: N 110083 9 Nut, hex, MB... oe cece cece ee eee e eee e ee eee beeen nee eeeeeees 3
       continuation:
       min_conf: 404
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 110083
+      description: "= Nut, hex., MB o"
+      quantity: '3'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 110083 = Nut, hex., MB o.... cee ce cece cece cece cece nee e cress eeeeeeeeteeeeees 3
+      continuation:
+      min_conf: 404
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4892,6 +5790,19 @@ rows:
       text: N 12 2262 Spring washer B 6.1... cece cece eet teen eee e ete eee e eee eeeee 4
       continuation:
       min_conf: 403
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 12 226 2
+      description: Spring washer BG
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 12 226 2 Spring washer BG ......c0cccccecceeceuccecceueeerevnaeubeneeerens . 4
+      continuation:
+      min_conf: 400
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4912,7 +5823,7 @@ rows:
   marker:
   part_no: 211 298 001
   part_no_norm: '211298001'
-  description: 1 set of securing parts for muffler 111 251 OS1 B
+  description: 1 set of securing parts for muffler 211 251 051 B
   quantity:
   applicability: 'comprising:'
   applicability_inline: false
@@ -4955,6 +5866,25 @@ rows:
       type_and_model:
       text: 211 298 001 1 set of securing parts for muffler 211 251 051 B
       continuation: "“ comprising: . ."
+      min_conf: 372
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 298 001
+      description: 1 set of securing parts for muffler 211 251 051 B
+      quantity:
+      applicability: |-
+        .
+        .
+        ~~ . comprising: . _ .
+      applicability_inline: false
+      type_and_model:
+      text: 211 298 001 1 set of securing parts for muffler 211 251 051 B
+      continuation: |-
+        .
+        .
+        ~~ . comprising: . _ .
       min_conf: 372
   disagreements: []
   confidence: readings agree
@@ -5020,6 +5950,19 @@ rows:
       text: 111251 261 B Gasket — Exhaust pipe flange ............ 000s cece cence eter en ees 2
       continuation:
       min_conf: 405
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 251 261 B
+      description: Gasket - Exhaust pipe flange
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "| 111 251 261 B Gasket - Exhaust pipe flange ........... 0. cee cc cece etter ee ene eee 2"
+      continuation:
+      min_conf: 259
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5082,6 +6025,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 111 251 263 A Gasket — Pre-heating pipe ...... 0... cee cee cece er eect enneanee 2
+      continuation:
+      min_conf: 371
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 251 263 A
+      description: Gasket — Pre-heating pipe
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 111 251 263 A Gasket — Pre-heating pipe ......... cc cence rete ee tenet eee e nes 2
       continuation:
       min_conf: 371
   disagreements: []
@@ -5148,6 +6104,19 @@ rows:
       text: 111251267A Clip — Muffler... 0.00. c cc ccee cece eee ae cece renee Cea eeeneeeeeenenes 3
       continuation:
       min_conf: 458
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111251 267A
+      description: Clip — Muffler
+      quantity: '3'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 111251 267A Clip — Muffler... 0.00. cece sce c cece eee eee ee teens Cente enneeeeeranes 3
+      continuation:
+      min_conf: 404
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5212,6 +6181,19 @@ rows:
       text: N 102154 Bolt, hex. head M 6X15 oo. cee cece eee e te cence ee bere eeenes 4
       continuation:
       min_conf: 402
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N102154
+      description: Bolt, hex. head M6X15 wo
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N102154 Bolt, hex. head M6X15 wo... cece ees eceeeeeeceeeveeceeneeneeeunes h
+      continuation:
+      min_conf: 477
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5276,6 +6258,19 @@ rows:
       text: N 10 2391 Bolt, hex, head MBX18 .... cece ee eee nee neeee tet eeeeeee 2
       continuation:
       min_conf: 403
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 10 239 1
+      description: Bolt, hex. head MBX18
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 10 239 1 Bolt, hex. head MBX18 00... ce cece eee teen e eee e eee eeees
+      continuation:
+      min_conf: 401
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5338,6 +6333,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: N 10 2425 Bolt, hex. head M 8X25 oo. ccc ccc eee eee e teen tee be eens eet enees 1
+      continuation:
+      min_conf: 402
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 102425
+      description: "= Bolt, hex. head M 8X25 oo"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 102425 = Bolt, hex. head M 8X25 oo... sec cce cee c ence eet eee een cineceees
       continuation:
       min_conf: 402
   disagreements: []
@@ -5404,6 +6412,19 @@ rows:
       text: N 10 7101 Screw, cheese head AM 6X10 «0.0... ccc cece cence teen eee ne es 5
       continuation:
       min_conf: 402
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 107101
+      description: Screw, cheese head AM 6X10 «00.2
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: "-"
+      text: N 107101 Screw, cheese head AM 6X10 «00.2... cece cece eect eter eee e nena -
+      continuation:
+      min_conf: 402
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5424,7 +6445,7 @@ rows:
   marker:
   part_no: N 11 008 3
   part_no_norm: N110083
-  description: Nut, hex, MB loc cee eee eter eee te eee entree teeta eens
+  description: Nut, hex. MBs. .ccseccececeecccceacecveceueveeerecreuevecneeneree.
   quantity:
   applicability:
   applicability_inline: false
@@ -5456,10 +6477,23 @@ rows:
       text: N 11 008 3 Nut, hex, MB loc cee eee eter eee te eee entree teeta eens
       continuation:
       min_conf: 403
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 110083
+      description: Nut, hex. MBs. .ccseccececeecccceacecveceueveeerecreuevecneeneree.
+      quantity: '7'
+      applicability:
+      applicability_inline: false
+      type_and_model: "-_"
+      text: N 110083 Nut, hex. MBs. .ccseccececeecccceacecveceueveeerecreuevecneeneree. 7 -_
+      continuation:
+      min_conf: 403
   disagreements: []
-  confidence: needs checking
+  confidence: readings agree
   confidence_reasons:
-  - only_tesseract
+  - two_of_three_readings
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5574,6 +6608,19 @@ rows:
       text: N 12 226 2 Spring washer B 6 oo... ek ccc terete rete eee eee e ener e ena
       continuation:
       min_conf: 403
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 12 226 2
+      description: Spring washer B
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model: "."
+      text: N 12 226 2 Spring washer B 6 2... . cece cee eer ec nee cent ere eee ete nen rns 4 .
+      continuation:
+      min_conf: 402
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5638,6 +6685,19 @@ rows:
       text: N 116521 Washer 7 0... ccc cece cece eee te eee renee ene eee eeeeeeeennetes
       continuation:
       min_conf: 402
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 116521 9
+      description: Washer
+      quantity: '5'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 116521 9 Washer 7 .....ccecccccccecceccevececueecueeeueecteeteeeertevceres 5
+      continuation:
+      min_conf: 402
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5658,7 +6718,7 @@ rows:
   marker:
   part_no: 111 298 007
   part_no_norm: '111298007'
-  description: 1 set of securing parts for muffler 111 1St 053 C
+  description: 1 sef of securing parts for muffler 211 251 053 C
   quantity:
   applicability: |-
     (without securing parts for damper pipe)
@@ -5712,6 +6772,23 @@ rows:
         (without securing parts for damper pipe)
         comprising:
       min_conf: 371
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111298007'
+      description: 1 sef of securing parts for muffler 211 251 053 C
+      quantity:
+      applicability: |-
+        (without securing parts for damper pipe)
+        - | a comprising: oo
+      applicability_inline: false
+      type_and_model:
+      text: 111298007 1 sef of securing parts for muffler 211 251 053 C
+      continuation: |-
+        (without securing parts for damper pipe)
+        - | a comprising: oo
+      min_conf: 441
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5776,11 +6853,23 @@ rows:
       text: Ne 444254 221 Seal 32 mm dia. ~ Exhaust pipe .......0.s0ccccceccuseeeeeceucceucees
       continuation:
       min_conf: 101
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 251 221
+      description: Seal 32 mm dia. ~ Exhaust pipe
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: XN 111 251 221 Seal 32 mm dia. ~ Exhaust pipe ......-. 6. cee eee ee eee eee e eens 2°
+      continuation:
+      min_conf: 78
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5798,7 +6887,7 @@ rows:
   marker:
   part_no: 111 251 223
   part_no_norm: '111251223'
-  description: "'Seal 32 mm dia. - Exhaust pipe"
+  description: Seal 32 mm dia. - Exhaust pipe
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -5842,6 +6931,19 @@ rows:
       text: 111251223 ‘Seal 32 mm dia. — Exhaust pipe .........cccesesccescueeeseeceeneeees
       continuation:
       min_conf: 437
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 251223
+      description: "‘Seal 32 mm dia. — Exhaust pipe"
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 111 251223) ‘Seal 32 mm dia. — Exhaust pipe .......... 0. cece cece cence eee nen n eee 2
+      continuation:
+      min_conf: 369
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5862,7 +6964,7 @@ rows:
   marker:
   part_no: 111 251 261 B
   part_no_norm: 111251261B
-  description: Gasket - E·xhaust pipe flange
+  description: Gasket - Exhaust pipe flange
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -5906,6 +7008,19 @@ rows:
       text: 111251261B Gasket — Exhaust pipe flange ........... cee cceeecee cece eens ceueeaues
       continuation:
       min_conf: 454
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 251261B
+      description: Gasket — Exhaust pipe flange
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 111 251261B Gasket — Exhaust pipe flange .........0.0.0cceeucecceceeeseeaeneenee | 2
+      continuation:
+      min_conf: 369
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5968,6 +7083,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 113 251 263 Gasket 19 mm inner dia., right — Pre-heating pipe ................ 0005
+      continuation:
+      min_conf: 370
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 251 263
+      description: "~ Gasket 19 mm inner dia., right — Pre-heating pipe"
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 113 251 263 ~ Gasket 19 mm inner dia., right — Pre-heating pipe ..........0cseeeeeuee 2
       continuation:
       min_conf: 370
   disagreements: []
@@ -6034,6 +7162,19 @@ rows:
       text: 113 251 265 Gasket 6 mm inner dia., left - Pre-heating pipe ...... 0. cece ene e seen eee
       continuation:
       min_conf: 370
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 251 265
+      description: Gasket 6 mm inner dia., left - Pre-heating pipe
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 113 251 265 Gasket 6 mm inner dia., left - Pre-heating pipe ......-..0 eee cece eee eres * 1
+      continuation:
+      min_conf: 370
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6098,6 +7239,19 @@ rows:
       text: 111251269A 9 Clip... eo. eee ete ea eee Lecce euaceeeeseenetesereresnecesusnens
       continuation:
       min_conf: 454
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 251 269 A
+      description: tT
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 111 251 269 A tT 4
+      continuation:
+      min_conf: 367
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6160,6 +7314,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 113 251 273 Nut, hex. M 6 (self locking) 00.00.0000... ceeeeececeeeeuteceeaseeees
+      continuation:
+      min_conf: 369
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 251 273
+      description: Nut, hex. M 6 (self locking) 00.0.0
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 113 251 273 Nut, hex. M 6 (self locking) 00.0.0... ..cccccceeeeeveeeeeeeeeneeeennes h
       continuation:
       min_conf: 369
   disagreements: []
@@ -6226,6 +7393,19 @@ rows:
       text: N 102154 Bolt, hex. head M 6X15... oo cc cee ee cece erent ee teen eneee
       continuation:
       min_conf: 399
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 102154
+      description: Bolt, hex. head M6X15
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 102154 Bolt, hex. head M6X15 ......-ccccccccsccccceeuececnseeetcuecsesee 4
+      continuation:
+      min_conf: 398
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6290,6 +7470,19 @@ rows:
       text: N 10 3481 Bolt, hex. head BM 6X43 oo... ce eee cee eee eee eee een eneaes
       continuation:
       min_conf: 399
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 10 348 1
+      description: Bolt, hex. head BM 6X43
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "| N 10 348 1 Bolt, hex. head BM 6X43 0... esc c eet e eee erent ete nenenes A"
+      continuation:
+      min_conf: 21
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6310,7 +7503,7 @@ rows:
   marker:
   part_no: N 10 710 1
   part_no_norm: N107101
-  description: "· Screw, cheese head AM 6X"
+  description: Screw, cheese head AM 6X
   quantity: '5'
   applicability:
   applicability_inline: false
@@ -6354,6 +7547,19 @@ rows:
       text: N 10710 1° Screw, cheese head AM 6X10 .... 0. sc ccc cnc ccececeeececeveeeceeners
       continuation:
       min_conf: 399
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 1071017
+      description: Screw, cheese head AM 6X10 0.0.0
+      quantity: '5'
+      applicability:
+      applicability_inline: false
+      type_and_model: a
+      text: "- — N 1071017 Screw, cheese head AM 6X10 0.0.0... 0 ccc cee eeeeeeeeeeeeeeeeneeenes 5 a"
+      continuation:
+      min_conf: 11
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6416,6 +7622,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: N 11 008 3 Nut, hex. M8 0... ccc ce nee enn te eave tenuate reeenges
+      continuation:
+      min_conf: 399
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 110083
+      description: Nut, hex, M8 oo
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 110083 Nut, hex, M8 oo... ccc ccc ceccecceeeecsaceseeeueateeuaeusesesey h
       continuation:
       min_conf: 399
   disagreements: []
@@ -6482,12 +7701,25 @@ rows:
       text: N 116521 9 Washer 7.2.0... see eee ence eee teen et ee eter ee teen tneaee ees
       continuation:
       min_conf: 399
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 116521
+      description: "© Washer 7 oo"
+      quantity:
+      - '5'
+      - '5'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 116521 © Washer 7 oo... .0c0ccceseeeeeeceeeceeeeeeeeetetererttetttettesems 5 5
+      continuation:
+      min_conf: 399
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6549,6 +7781,19 @@ rows:
       text: N 12 226 2 Spring washer B 6 1... ee cece eect e eee eee weet eras eentes
       continuation:
       min_conf: 399
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 12 226 2
+      description: Spring washer B6
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 12 226 2 Spring washer B6..........
+      continuation:
+      min_conf: 397
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6601,6 +7846,19 @@ rows:
       continuation:
       min_conf: 400
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 298 055
+      description: 1 set of securing parts for damper and end pipe
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211 298 055 1 set of securing parts for damper and end pipe
+      continuation:
+      min_conf: 366
+    third:
       key:
       key_prefix:
       marker:
@@ -6687,6 +7945,23 @@ rows:
         from Engine No. 7 999 652
         comprising:
       min_conf: 675
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 251 053
+      description: J/L
+      quantity:
+      applicability: |-
+        from Engine No. 7 999 652
+        comprising:
+      applicability_inline: false
+      type_and_model:
+      text: for muffler 211 251 053 J/L
+      continuation: |-
+        from Engine No. 7 999 652
+        comprising:
+      min_conf: 675
   disagreements:
   - part_no
   confidence: needs checking
@@ -6710,7 +7985,7 @@ rows:
   marker:
   part_no: 111 251 221
   part_no_norm: '111251221'
-  description: "·. Sealing washer, 32 mm dla. - Tail pipe"
+  description: Sealing washer, 32 mm dla. - Tail pipe
   quantity:
   applicability:
   applicability_inline: false
@@ -6752,6 +8027,19 @@ rows:
       applicability_inline: false
       type_and_model: eee ee aee 1
       text: 111 251 221 | Sealing washer, 32 mm dia. — Tail pipe ........- +6... se ee secre eee ee aee 1
+      continuation:
+      min_conf: 364
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 251 221
+      description: "- Sealing washer, 32 mm dia. — Tail pipe"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: cence eee, 1
+      text: 111 251 221 - Sealing washer, 32 mm dia. — Tail pipe ........-.0- se eee creer cence eee, 1
       continuation:
       min_conf: 364
   disagreements: []
@@ -6818,11 +8106,23 @@ rows:
       text: 114 251 223 | Seal, 32 mm dia. — Exhaust pipe ......... 0. eee cere cece nent tee eenaes 1
       continuation:
       min_conf: 364
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 1114 251 223
+      description: "| Seal, 32 mm dia. — Exhaust pipe"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: ede raes 1
+      text: 1114 251 223 | Seal, 32 mm dia. — Exhaust pipe ..........0ceeceeeceeeeetenee ede raes 1
+      continuation:
+      min_conf: 366
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - part_no_confirmed_elsewhere
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6840,7 +8140,7 @@ rows:
   marker:
   part_no: 211 251 225
   part_no_norm: '211251225'
-  description: "· Clip - Tail pipe"
+  description: Clip - Tail pipe
   quantity:
   applicability:
   applicability_inline: false
@@ -6884,6 +8184,21 @@ rows:
       text: 211 251 225 . Clip — Tail pipe 6.0... ccc eee ee teen ene eee n sete n sees 1
       continuation:
       min_conf: 363
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '219251225'
+      description: Clip — Tail pipe 6.0.00
+      quantity:
+      applicability: 'vt 4 :'
+      applicability_inline: false
+      type_and_model: |-
+        1
+        :
+      text: "- 219251225, Clip — Tail pipe 6.0.00... cc ccc ccee cece cceeeceeeseeeeeweeeeceseees 1"
+      continuation: 'vt 4 : :'
+      min_conf: 38
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6989,6 +8304,19 @@ rows:
       continuation:
       min_conf: 362
     tesseract:
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 251 269 A FF
+      description: "="
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: _ ; 111 251 269 A FF =
+      continuation:
+      min_conf: 9
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -7010,7 +8338,7 @@ rows:
   marker:
   part_no: 113 251 273
   part_no_norm: '113251273'
-  description: "• Bolt, hex. head M 6 (selt locking)"
+  description: Bolt, hex. head M 6 (self locking)
   quantity:
   applicability:
   applicability_inline: false
@@ -7054,6 +8382,19 @@ rows:
       text: 113 251 273 ; Bolt, hex. head M 6 (self locking) ......0..cccesseeseceveveceuueeses 2
       continuation:
       min_conf: 365
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '113251273'
+      description: Bolt, hex. head M 6 (self locking)
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: '2'
+      text: '113251273: Bolt, hex. head M 6 (self locking) ....-.6s0seceseeeeceeeeeeeeeeqeeees 2'
+      continuation:
+      min_conf: 443
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7118,6 +8459,19 @@ rows:
       text: 211 251 307 Clip ~ Damper pipe bracket ...... 00... +e eeeee eee nee teen nee e eden ees 1
       continuation:
       min_conf: 361
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 251 307
+      description: Clip — Damper pipe bracket
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: '1'
+      text: a 211 251 307 Clip — Damper pipe bracket ...........ceeeececeeeceteeteceeeatenees 1
+      continuation:
+      min_conf: 38
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7182,6 +8536,19 @@ rows:
       text: N 103481 Bolt, hex. head BM 6X43 ......ccccccececececgeeeeeeeeuceeuecucues 2
       continuation:
       min_conf: 395
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 103481
+      description: Bolt, hex. head BM 6X43
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: eetteereerees 2
+      text: N 103481 Bolt, hex. head BM 6X43... . 0... cece eee eee eee eect eetteereerees 2
+      continuation:
+      min_conf: 395
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7234,10 +8601,23 @@ rows:
       text: Na N 10242 5 Bolt, hex. head BM 8X25 ....ceccccccesesseseeeeeseeeusseseeeueees 2
       continuation:
       min_conf: 109
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 102425
+      description: "= Bolt, hex. head BM 8X25"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: eeeeeeenesess 2
+      text: Ne N 102425 = Bolt, hex. head BM 8X25 0... ee ceeeee ener cece eeet seen eeeeeeenesess 2
+      continuation:
+      min_conf: 111
   disagreements: []
-  confidence: needs checking
+  confidence: readings agree
   confidence_reasons:
-  - only_tesseract
+  - two_of_three_readings
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -7352,6 +8732,19 @@ rows:
       text: N 102387 © Bolt, hex. head MBX15 00... .seeeeeeeeeeeeeeeee eres eee eee nee ees 3
       continuation:
       min_conf: 391
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 102387
+      description: "©. Bolt, hex. head M 8X15"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: '3'
+      text: N 102387 ©. Bolt, hex. head M 8X15... . 0.0 eeece cece eee ee eee eeseeenenenneaes 3
+      continuation:
+      min_conf: 390
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7372,7 +8765,7 @@ rows:
   marker:
   part_no: N 11 008 5
   part_no_norm: N110085
-  description: "© Nut, hex, MB ..cccceccecceseueecaebeeebevaeceeseeeseesteseeatwes"
+  description: Bolt, hex. head M 8X15
   quantity:
   applicability:
   applicability_inline: false
@@ -7416,6 +8809,19 @@ rows:
       text: N110085 © Nut, hex, MB ..cccceccecceseueecaebeeebevaeceeseeeseesteseeatwes 5
       continuation:
       min_conf: 466
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 102387
+      description: "©. Bolt, hex. head M 8X15"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: '3'
+      text: N 102387 ©. Bolt, hex. head M 8X15... . 0.0 eeece cece eee ee eee eeseeenenenneaes 3
+      continuation:
+      min_conf: 390
   disagreements:
   - part_no
   confidence: needs checking
@@ -7483,6 +8889,19 @@ rows:
       text: N 115262 = Washer B84 00... . 0. cc cece cece cece teen ener eee eee nteeee eee eeetee 3 we
       continuation:
       min_conf: 392
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 11526 2
+      description: "‘Washer B 8.4 Cee ee ee ae eee OO EO UE"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: EEO EDO en 3
+      text: N 11.526 2 ‘Washer B 8.4 Cee ee ee ae eee OO EO UE Eee Eee EEO EDO en 3
+      continuation:
+      min_conf: 391
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7547,6 +8966,19 @@ rows:
       text: ": N 12 008 2 Lock washer BS ....cccccecccccee cues ceeeeeeeeeesneeseeeteeeeeeees 3"
       continuation:
       min_conf: 12
+    third:
+      key: 12
+      key_prefix:
+      marker:
+      part_no: '008 2'
+      description: Lock washer B 8 ee ote oe he tee eae eee eve FTTH HH HD OR HERR
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: HR Hee EHO DO 3
+      text: "¢ , N12 008 2 Lock washer B 8 ee ote oe he tee eae eee eve FTTH HH HD OR HERR HR HDT EHH HR Hee EHO DO 3"
+      continuation:
+      min_conf: 15
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7623,12 +9055,23 @@ rows:
         up to Engine No. 7 336 419 oo _ -
         comprising:
       min_conf: 359
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111298095'
+      description: 1 set of mounting parts for 1 heater Junction box ,
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: "|"
+      text: e | 111298095. 1 set of mounting parts for 1 heater Junction box , |
+      continuation:
+      min_conf: 13
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -7688,6 +9131,19 @@ rows:
       applicability_inline: false
       type_and_model: eeenes 4
       text: 111 251 221 © Sealing washer, 32 mm dia. ........... 0 cece eee n ee ennnnc ence ere eeenes 4
+      continuation:
+      min_conf: 357
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 251 221
+      description: "© Sealing washer, 32 mm dia"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: etenes 4 |
+      text: 111 251 221 © Sealing washer, 32 mm dia. ....... 0. ccs c cece eee eect ener etenes 4 |
       continuation:
       min_conf: 357
   disagreements: []
@@ -7752,6 +9208,19 @@ rows:
       applicability_inline: false
       type_and_model: cnneees 4
       text: 111251223 Seal, 32 mm dia, 0.0.2.5. cece cece tee cence eee e ene et teres cnneees 4
+      continuation:
+      min_conf: 425
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111251223'
+      description: "= Seal, 32 mm dia"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: enn tees 4 -
+      text: 111251223 = Seal, 32 mm dia. ..... 0s. cece cece cece ee cee eee ee nee e nese ree enn tees 4 -
       continuation:
       min_conf: 425
   disagreements: []
@@ -7820,6 +9289,19 @@ rows:
       text: 111.251 261B Gasket — Exhaust pipe flange ........ 00.0.0 ccc eee eee ee ee een ees 1
       continuation: ons Se, |» 2
       min_conf: 393
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111251261B
+      description: Gasket ~ Exhaust pipe flange
+      quantity:
+      applicability: "."
+      applicability_inline: false
+      type_and_model: een e ees 4
+      text: 111.251261B Gasket ~ Exhaust pipe flange .......... 2. 0c cece cere eer teen een e ees 4
+      continuation: "."
+      min_conf: 460
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7893,7 +9375,7 @@ rows:
   marker:
   part_no: 113 251 273
   part_no_norm: '113251273'
-  description: Nut, hex. M 6 (self Jocking)
+  description: Nut, hex. M 6 (self Locking)
   quantity:
   applicability:
   applicability_inline: false
@@ -7937,6 +9419,19 @@ rows:
       text: 113 251 273 © Nut, hex. M 6 (self locking) 00.32... 000... cesses eens ene e cence ee en ees 2
       continuation:
       min_conf: 356
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '113251273'
+      description: Nut, hex. M6 (self locking) . 2.32.0
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: ne ee eens 2
+      text: 113251273 Nut, hex. M6 (self locking) . 2.32.0... 0. cee cceee eee e tee eenee ne ee eens 2
+      continuation:
+      min_conf: 437
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7999,6 +9494,19 @@ rows:
       applicability_inline: false
       type_and_model: reneneneneeees 2
       text: N 103481 Bolt, hex. head BM 6X43... 0... cecccec cence eeeeee ee reneneneneeees 2
+      continuation:
+      min_conf: 386
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 103481
+      description: Bolt, hex. head BM 6X43
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: teeeneeeeeee 2
+      text: N 103481 Bolt, hex. head BM 6X43 ...... cc ccccces eect eecen eee teeeneeeeeee 2
       continuation:
       min_conf: 386
   disagreements: []
@@ -8065,11 +9573,10 @@ rows:
       text: N 11 608 3 Nut, hex, M8... cc cece eee eee tebe e tee een tee e ene e ee eeenens 2
       continuation:
       min_conf: 384
-  disagreements:
-  - part_no
-  confidence: needs checking
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - part_no_confirmed_elsewhere
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -8145,11 +9652,31 @@ rows:
         ; up to Chassis No. 216 054 821
         comprising:
       min_conf: 207
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111298101'
+      description: "| 4 set of mounting components for heater control cable"
+      quantity:
+      applicability: |-
+        up to Chassis No. 216 054 821
+        —
+        oy |
+        comprising: | ——
+      applicability_inline: false
+      type_and_model: a ;
+      text: "+ 111298101 | 4 set of mounting components for heater control cable"
+      continuation: |-
+        up to Chassis No. 216 054 821 ;
+        —
+        oy |
+        comprising: | —— a ;
+      min_conf: 244
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -8167,7 +9694,7 @@ rows:
   marker:
   part_no: 111 255 281
   part_no_norm: '111255281'
-  description: Bush - Healer control cable
+  description: Bush - Heater control cable
   quantity:
   applicability:
   applicability_inline: false
@@ -8211,6 +9738,19 @@ rows:
       text: 111 255 281 Bush — Heater control cable 2.0.0... cee cece ee cee cent nae 4
       continuation:
       min_conf: 349
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111255281'
+      description: "- Bush — Heater control cable"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: i
+      text: 111255281 - Bush — Heater control cable .......... 0c. ccc ceecceusevesceeseeeanes i
+      continuation:
+      min_conf: 416
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8231,7 +9771,7 @@ rows:
   marker:
   part_no: 111 255 285
   part_no_norm: '111255285'
-  description: i Screw - Bush
+  description: Screw — BUSH
   quantity:
   applicability:
   applicability_inline: false
@@ -8275,11 +9815,23 @@ rows:
       text: 114-255 285 | Screw — BUSH 00... eee o eee eee e ee eee eee eee ee renee tees naeee ed 1
       continuation:
       min_conf: 377
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 255 285
+      description: "; Screw — Bush cence ee ee ee ee ee eee eee aaa eee"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: eeetaean 1 . ce
+      text: 111 255 285 ; Screw — Bush cence ee ee ee ee ee eee eee aaa eee eee ane nee eeetaean 1 . ce
+      continuation:
+      min_conf: 349
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -8341,6 +9893,19 @@ rows:
       text: N 111061 Nut, hex. AM 6 occ ccc cee cece eee tet tenet nee eee eee nee 1
       continuation:
       min_conf: 378
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 11 106 1
+      description: Nut, hex. AM 6 oo cc cee cece cere eee ee eae ener
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: ennees 1
+      text: a N 11 106 1 Nut, hex. AM 6 oo cc cee cece cere eee ee eae ener eee ene ennees 1
+      continuation:
+      min_conf: 92
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8405,6 +9970,19 @@ rows:
       text: N 12 226 2 Spring washer B 6 .... ec. ccc cece cece eee e een teen sete eeeeaee 1
       continuation:
       min_conf: 376
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 12 226 2
+      description: Spring washer B
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: ten eeae 1
+      text: N 12 226 2 Spring washer B 6 2... occ z eee eee ener teers ete ten eeae 1
+      continuation:
+      min_conf: 377
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8483,6 +10061,23 @@ rows:
         from Chassis No. 216 054 822
         comprising:
       min_conf: 275
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111298101 A
+      description: "= 1 set of mounting components for heater control cable"
+      quantity:
+      applicability: |-
+        from Chassis No. 216 054 822
+        comprising:
+      applicability_inline: false
+      type_and_model: a
+      text: 111298101 A = 1 set of mounting components for heater control cable a
+      continuation: |-
+        from Chassis No. 216 054 822
+        comprising: |
+      min_conf: 342
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8547,6 +10142,19 @@ rows:
       text: 111 255 309 B Link — Heating control cable 2.2.0.0... cece cece ee eet et eee nee 1
       continuation:
       min_conf: 273
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 255 309 B
+      description: "‘Link ~ Heating control cable"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 111 255 309 B ‘Link ~ Heating control cable ..........0ccecececeececeveucececeneess | 1
+      continuation:
+      min_conf: 274
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8567,7 +10175,7 @@ rows:
   marker:
   part_no: 111 255 311
   part_no_norm: '111255311'
-  description: Link Pin oo. ccc eect ecscceeseveeecceeeveeeurceteererereteeetennnns
+  description: Link Pin o.oo cc cccciecccccceeeececceeueereccceveeueneeeeeeesanees
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -8599,10 +10207,23 @@ rows:
       text: 111 255 311 Link Pin oo. ccc eect ecscceeseveeecceeeveeeurceteererereteeetennnns 1
       continuation:
       min_conf: 273
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 255 311
+      description: Link Pin o.oo cc cccciecccccceeeececceeueereccceveeueneeeeeeesanees
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 111 255 311 Link Pin o.oo cc cccciecccccceeeececceeueereccceveeueneeeeeeesanees 1
+      continuation:
+      min_conf: 273
   disagreements: []
-  confidence: needs checking
+  confidence: readings agree
   confidence_reasons:
-  - only_tesseract
+  - two_of_three_readings
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -8717,6 +10338,19 @@ rows:
       text: 311 129 777 Pin — Heating control cable .........eccecce cece ee eetenneeee cent eeees 1
       continuation:
       min_conf: 272
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 311 129 777
+      description: Pin —Heating control cable
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 311 129 777 Pin —Heating control cable ........0scsecececceceececcuceueeeceeencs 1
+      continuation:
+      min_conf: 272
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8737,7 +10371,7 @@ rows:
   marker:
   part_no: N 10 205 2
   part_no_norm: N102052
-  description: Bolf, hex. head M 5 X·10
+  description: Bolf, hex. head M 5 5X10
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -8779,6 +10413,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: N 102052 Bolt, hex. head M 5X10 0... cece cece cece ete e eee eee tence eens 1
+      continuation:
+      min_conf: 304
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 102052
+      description: Bolt, hex. head MSX10
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model: a
+      text: N 102052 Bolt, hex. head MSX10 0... . ccc cece cece eee cece eee n tence eens 4 a
       continuation:
       min_conf: 304
   disagreements: []
@@ -8845,12 +10492,23 @@ rows:
       text: N12 4341 Lock washer 4... cece cece cece tema ete b beeen seen eeeeee 1
       continuation:
       min_conf: 318
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 12
+      key_prefix:
+      marker:
+      part_no: '4341'
+      description: Lock. washer oe
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N12 4341 Lock. washer oe 1
+      continuation:
+      min_conf: 320
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - part_no_confirmed_elsewhere
   status: unverified
   reviewed_by:
   reviewed_at:

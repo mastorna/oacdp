@@ -4,7 +4,7 @@
 edition:
   id: vw-tpl-1963-08
   title: VW Transporter Parts List 1960-1967 (August 1963)
-  source_file: August 1963 VW Transporter Parts List 1960-1967.pdf
+  source_file: August_1963_VW_Transporter_Parts_List_1960-1967.pdf
   source_sha256: 9ca023e3b7704c381f4f8f21fe8c02e9d993d4c519952de89595786fa95611a9
 illustration:
   number: 18+A18
@@ -12,20 +12,18 @@ illustration:
   title:
   main_group: '1'
   drawing:
+    pdf_pages:
+    - 138
   lists:
     pdf_pages:
     - 145
     - 146
     - 147
     - 148
-    - 149
-    - 150
-    - 151
-    - 152
 conventions:
-  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4). No AI or person reading.'
+  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4; third = tesseract 5 on the page enlarged 1.5 times, used only to break ties). No AI or person reading.'
   part_no: the chosen reading's part number with the book's usual spacing ("211 609 237 C") when its shape is recognised, otherwise as read; each reading's raw text is in readings
-  confidence: '"readings agree" or "needs checking"; computed only from the two machine readings and the part-number shape rules'
+  confidence: '"readings agree" or "needs checking"; computed only from the machine readings and the part-number shape rules. Where the two main readings differ and the third reads a field as one of them, two of three agree and that value is used (reason third_reading_decided)'
   cross_edition: 'Main Group 6 only: whether the part number also appears in tesseract''s reading of the site''s 1958-67 scans. Not found does not mean wrong.'
   position: 'suggested: a keyed row starts a position; following rows without a key join it'
   status: unverified until a person confirms or corrects the row
@@ -56,38 +54,6 @@ pages:
   stamp_status: unverified
 - pdf_page: 148
   printed_page: 1-120
-  revision_stamp:
-  stamp_readings:
-    pdf_text:
-    tesseract:
-    footer:
-  stamp_status: unverified
-- pdf_page: 149
-  printed_page: 1-121
-  revision_stamp: Typ 2 31/68
-  stamp_readings:
-    pdf_text:
-    tesseract:
-    footer: Typ 2 31/68
-  stamp_status: unverified
-- pdf_page: 150
-  printed_page: 1-122
-  revision_stamp:
-  stamp_readings:
-    pdf_text:
-    tesseract:
-    footer:
-  stamp_status: unverified
-- pdf_page: 151
-  printed_page:
-  revision_stamp: Typ 2 21/68
-  stamp_readings:
-    pdf_text:
-    tesseract: Typ 2 21/68
-    footer: Typ 2 31/68
-  stamp_status: unverified
-- pdf_page: 152
-  printed_page:
   revision_stamp:
   stamp_readings:
     pdf_text:
@@ -132,9 +98,9 @@ positions:
   label: Key A 53
   key: A 53
   status: suggested
-- id: ill18a18-k4
-  label: Key 4
-  key: 4
+- id: ill18a18-ka54
+  label: Key A 54
+  key: A 54
   status: suggested
 - id: ill18a18-ka55
   label: Key A 55
@@ -308,21 +274,13 @@ positions:
   label: Key A 82
   key: A 82
   status: suggested
-- id: ill18a18-k3
-  label: Key 3
-  key: 3
+- id: ill18a18-ka83
+  label: Key A 83
+  key: A 83
   status: suggested
 - id: ill18a18-ka84
   label: Key A 84
   key: A 84
-  status: suggested
-- id: ill18a18-k198
-  label: Key 198
-  key: 198
-  status: suggested
-- id: ill18a18-k41
-  label: Key 41
-  key: 41
   status: suggested
 rows:
 - id: ill18a18-1-120a-01
@@ -379,6 +337,19 @@ rows:
       text: A47 | 113129 475B Lever Pump .... 0,-0.0. 0 cece cee tenets 1
       continuation: "(Carburetor 30 PICT-1)}"
       min_conf: 356
+    third:
+      key: A 47
+      key_prefix: A
+      marker:
+      part_no: 113129475B
+      description: Lever—Pump
+      quantity: '1'
+      applicability: "(Carburetor 30 PICT-1)"
+      applicability_inline: false
+      type_and_model:
+      text: A47 } 113129475B] Lever—Pump ........... eee eee c cere renee 1
+      continuation: "(Carburetor 30 PICT-1)"
+      min_conf: 356
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -396,7 +367,7 @@ rows:
   row_order: 2
   key: A 48
   key_prefix: A
-  marker:
+  marker: "*"
   part_no: 113 129 479
   part_no_norm: '113129479'
   description: Pin - Pump lever
@@ -443,11 +414,23 @@ rows:
       text: 57/A48] *113 129 479 Pin - Pump lever ....... 0... cece eee ce sr eeeeee 1
       continuation:
       min_conf: 350
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key: A 48
+      key_prefix: A
+      marker: "*"
+      part_no: 113 129 479
+      description: Pin ~- Pump lever
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 57/A48| *113 129 479 Pin ~- Pump lever ........... csc ee cue eee eneaes 1
+      continuation:
+      min_conf: 351
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -462,7 +445,7 @@ rows:
   row_order: 3
   key:
   key_prefix:
-  marker:
+  marker: "*"
   part_no: 113 129 481 A
   part_no_norm: 113129481A
   description: Throttle connector rod with spring and cotter pin
@@ -509,11 +492,23 @@ rows:
       text: "- *113129 481A Throttle connector rod with spring and cotier pin 1"
       continuation: "(Carburetor 28 PICT)"
       min_conf: 365
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: '113129481'
+      description: A] Throttle connector rod with spring and cotter pin
+      quantity: '1'
+      applicability: "(Carburetor 28 PICT)"
+      applicability_inline: false
+      type_and_model:
+      text: "— | *113129481 A] Throttle connector rod with spring and cotter pin 1"
+      continuation: "(Carburetor 28 PICT)"
+      min_conf: 365
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -575,6 +570,19 @@ rows:
       text: 58 211 129 481 Throttle connector rod ... 2... cece eee eee 1
       continuation: "(Carburetor 28 PICT-1)}"
       min_conf: 354
+    third:
+      key: 58
+      key_prefix:
+      marker:
+      part_no: 211 129 481
+      description: Throttle connector rod
+      quantity: '1'
+      applicability: "(Carburetor 28 PICT-1)"
+      applicability_inline: false
+      type_and_model:
+      text: 58 211 129 481 Throttle connector rod ... 10... ce cee eee ee eee 1
+      continuation: "(Carburetor 28 PICT-1)"
+      min_conf: 354
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -593,8 +601,8 @@ rows:
   key: A 49
   key_prefix: A
   marker:
-  part_no: 113 129 481 D
-  part_no_norm: 113129481D
+  part_no: 113 129 481
+  part_no_norm: '113129481'
   description: Throttle connector rod
   quantity: '1'
   applicability: "(Carburetor 30 PICT-1)"
@@ -639,11 +647,23 @@ rows:
       text: A49 | 113129481 D} Throttle connector rod .... 00.0... cee eee ee ees 1
       continuation: "(Carburetor 30 PICT-1)"
       min_conf: 357
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: A 49
+      key_prefix: A
+      marker:
+      part_no: '113129481'
+      description: D] Throttle connector rod
+      quantity: '1'
+      applicability: "(Carburetor 30 PICT-1)"
+      applicability_inline: false
+      type_and_model:
+      text: A49 | 113129481 D] Throttle connector rod ........ 0... ce eee eens 1
+      continuation: "(Carburetor 30 PICT-1)"
+      min_conf: 357
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -658,7 +678,7 @@ rows:
   row_order: 6
   key: 59
   key_prefix:
-  marker: "•"
+  marker: "*"
   part_no: 111 129 485
   part_no_norm: '111129485'
   description: Spring - Connector rod
@@ -705,11 +725,23 @@ rows:
       text: '59 #111129 485 Spring — Connector rod ........ 0. eee e ec eee ee 1'
       continuation: "(Carburetor 28 PICT-1)"
       min_conf: 355
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key: 59
+      key_prefix:
+      marker: "*"
+      part_no: 111129 485
+      description: Spring ~ Connector rod
+      quantity: '1'
+      applicability: "(Carburetor 28 PICT-1)"
+      applicability_inline: false
+      type_and_model:
+      text: 59 | *111129 485 Spring ~ Connector rod ......... 0.0.0 e eee nee 1
+      continuation: "(Carburetor 28 PICT-1)"
+      min_conf: 355
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -773,6 +805,19 @@ rows:
       text: A50 | 113129485A] Spring — Connector rod ....... 0.24... ee eee eee 1
       continuation: "(Carburetor 30 PICT-1)"
       min_conf: 356
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113129485A
+      description: Spring —- Connector rod
+      quantity: '1'
+      applicability: "(Carburetor 30 PICT-1)"
+      applicability_inline: false
+      type_and_model:
+      text: ASO | 113129485A] Spring —- Connector rod ....... 0.0... cee eee eee 1
+      continuation: "(Carburetor 30 PICT-1)"
+      min_conf: 356
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -791,8 +836,8 @@ rows:
   key: A 51
   key_prefix: A
   marker:
-  part_no: 111 179 147
-  part_no_norm: '111179147'
+  part_no: 111 129 147
+  part_no_norm: '111129147'
   description: Washer 4.2
   quantity: '2'
   applicability:
@@ -837,11 +882,23 @@ rows:
       text: '60/A 51) #111 129 147 Washer 4.2 2.0.0.0 6 ccc eee e cece eee eee eee 2'
       continuation:
       min_conf: 335
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: A 51
+      key_prefix: A
+      marker: "*"
+      part_no: 111 129 147
+      description: Washer 4.2 0.0
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 60/A51} *111 129 147 Washer 4.2 0.0... ccc ce ec eee eee ees 2
+      continuation:
+      min_conf: 354
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -859,7 +916,7 @@ rows:
   marker:
   part_no: N 12 507 1
   part_no_norm: N125071
-  description: Coller pin 1.5 X 15 DIN
+  description: Roller pin 1.5 X 15 DIN
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -903,11 +960,23 @@ rows:
       text: 61/AS2 N 12 507 1 Cotter pin 1.515 DIN 94 20... c cece eee 2
       continuation:
       min_conf: 357
-  disagreements:
-  - key
-  confidence: needs checking
+    third:
+      key: A 52
+      key_prefix: A
+      marker:
+      part_no: N 12 507 1
+      description: Cotter pin 1.5X15 DIN 94 2.0.0
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 61/A52 N 12 507 1 Cotter pin 1.5X15 DIN 94 2.0.0... eee eee eee 2
+      continuation:
+      min_conf: 357
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - key_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -969,6 +1038,19 @@ rows:
       text: A53} 341129 489 Lock ring - Connector rod 113 129 481D........ 2
       continuation:
       min_conf: 363
+    third:
+      key: A 53
+      key_prefix: A
+      marker:
+      part_no: 341129 489
+      description: Lock ring — Connector rod 113 129 481D
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: A 53} 341129 489 Lock ring — Connector rod 113 129 481D........ 2
+      continuation:
+      min_conf: 339
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -984,7 +1066,7 @@ rows:
   printed_page: 1-120a
   pdf_page: 145
   row_order: 11
-  key: 4
+  key: A 54
   key_prefix: A
   marker:
   part_no: 211 129 493
@@ -998,7 +1080,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill18a18-k4
+  position: ill18a18-ka54
   position_status: suggested
   bbox_px:
   - 270
@@ -1033,11 +1115,23 @@ rows:
       text: 62/A54) 211 129 493 Vacuum line — Carburetor to distribufor ......... 1
       continuation:
       min_conf: 358
-  disagreements:
-  - key
-  confidence: needs checking
+    third:
+      key: A 54
+      key_prefix: A
+      marker:
+      part_no: 211 129 493
+      description: Vacuum line — Carburetor to distributor
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 62/A54] 211 129 493 Vacuum line — Carburetor to distributor ......... 1
+      continuation:
+      min_conf: 358
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - key_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1099,6 +1193,19 @@ rows:
       text: 63/A55] 113 129 497 Connecting hose — Vacuum line ................ 1
       continuation:
       min_conf: 357
+    third:
+      key: A 55
+      key_prefix: A
+      marker:
+      part_no: 113129 497
+      description: Connecting hose — Vacuum line
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 63/A55} 113129 497 Connecting hose — Vacuum line ................ 1
+      continuation:
+      min_conf: 357
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1116,7 +1223,7 @@ rows:
   row_order: 13
   key:
   key_prefix:
-  marker:
+  marker: "*"
   part_no: 113 129 501
   part_no_norm: '113129501'
   description: Corrector 122.5 High altitudes
@@ -1163,14 +1270,23 @@ rows:
       text: "— | *113 129 S01 Corrector 122.5 -- High altitudes .............4.- x Engine — 1.2 Liter"
       continuation:
       min_conf: 366
-  disagreements:
-  - part_no
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 113 129 501
+      description: Corrector 122.5 -- High altitudes
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model: Engine — 1.2 Lifer
+      text: "— | *113 129 501 Corrector 122.5 -- High altitudes .............05- x Engine — 1.2 Lifer"
+      continuation:
+      min_conf: 366
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1186,8 +1302,8 @@ rows:
   key:
   key_prefix:
   marker:
-  part_no: 113 129 501 A
-  part_no_norm: 113129501A
+  part_no: 113 129 501
+  part_no_norm: '113129501'
   description: Corrector 130- High altitudes
   quantity: "×"
   applicability:
@@ -1232,11 +1348,23 @@ rows:
       text: "- 113129501 A} Corrector 130 — High allitudes ...........2-04--- x M 155"
       continuation:
       min_conf: 368
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '113129501'
+      description: A] Corrector 130 — High altitudes
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model: "|M155"
+      text: "- 113129501 A] Corrector 130 — High altitudes ........... eens x |M155"
+      continuation:
+      min_conf: 368
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1254,7 +1382,7 @@ rows:
   marker:
   part_no: 211 129 501
   part_no_norm: '211129501'
-  description: Corredor 115 - High altitudes
+  description: Corrector 115 - High altitudes
   quantity: "×"
   applicability:
   applicability_inline: false
@@ -1296,6 +1424,19 @@ rows:
       applicability_inline: false
       type_and_model: Engine ~1,5 Liter
       text: "~ 211 129 501 Corrector 115 ~ High altitudes ................-- x Engine ~1,5 Liter"
+      continuation:
+      min_conf: 365
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211129501'
+      description: Corrector 115 — High allitudes
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model: Engine — 1.5 Lifer
+      text: "- | 211129501 Corrector 115 — High allitudes ............0..005 x | Engine — 1.5 Lifer"
       continuation:
       min_conf: 365
   disagreements: []
@@ -1362,6 +1503,19 @@ rows:
       text: 6h *413129511 A} Adapter pipe up to Engine No, 1100000........ 1
       continuation:
       min_conf: 349
+    third:
+      key: 64
+      key_prefix:
+      marker: "*"
+      part_no: '113129511'
+      description: A} Adapter pipe
+      quantity: '1'
+      applicability: up to Engine No. 1100000
+      applicability_inline: true
+      type_and_model:
+      text: 64 *113129511 A} Adapter pipe up to Engine No. 1100000........ 1
+      continuation:
+      min_conf: 349
   disagreements:
   - part_no
   confidence: needs checking
@@ -1386,9 +1540,7 @@ rows:
   part_no_norm: '211129511'
   description: Adapter pipe
   quantity: '1'
-  applicability: |-
-    ! . ""' C from Engine No. H O 000 001 up to H O 150 202
-    C, .
+  applicability: from Engine No. H 0000001 up to H 0 150
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -1434,11 +1586,23 @@ rows:
       text: A 56 211129 511 Adapter pipe .......6c ee cee rece cet eee eens 1
       continuation: from Engine No. H 0000001 up to H 0 150 202
       min_conf: 336
-  disagreements:
-  - applicability
-  confidence: needs checking
+    third:
+      key: A 56
+      key_prefix: A
+      marker:
+      part_no: 211129 511
+      description: Adapter pipe
+      quantity: '1'
+      applicability: from Engine No. H 0000001 up to H 0 150
+      applicability_inline: false
+      type_and_model:
+      text: A 56 211129 511 Adapter pipe .......... ese e reece eee eee 1
+      continuation: from Engine No. H 0000001 up to H 0 150 202
+      min_conf: 337
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1454,8 +1618,8 @@ rows:
   key: 65
   key_prefix:
   marker:
-  part_no: 211 129 551 A
-  part_no_norm: 211129551A
+  part_no: 211 129 551
+  part_no_norm: '211129551'
   description: Speed limiter
   quantity: "×"
   applicability:
@@ -1500,11 +1664,23 @@ rows:
       text: 65 211129551 A} Speed limiter 2.2.0... 0. ceca c ccc eee e een eees x | M178/Engine — 1.2 Liter
       continuation:
       min_conf: 359
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 65
+      key_prefix:
+      marker:
+      part_no: '211129551'
+      description: A] Speed limiter
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model: M178/Engine ~ 1.2 Liter
+      text: 65 | 211129551 A] Speed limiter... 00.0... cece eee e eee eee eens x | M178/Engine ~ 1.2 Liter
+      continuation:
+      min_conf: 359
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1520,8 +1696,8 @@ rows:
   key: A 57
   key_prefix: A
   marker:
-  part_no: 211 129 551 C
-  part_no_norm: 211129551C
+  part_no: 211 129 551
+  part_no_norm: '211129551'
   description: Speed limiter
   quantity: '1'
   applicability:
@@ -1566,11 +1742,23 @@ rows:
       text: A57 | 211129551 C] Speed limifer ......... 0c c cence scenes crease 1 Engine ~ 1.5 Liter
       continuation:
       min_conf: 362
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: A 57
+      key_prefix: A
+      marker:
+      part_no: '211129551'
+      description: Cj] Speed limiter
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: Engine -- 1.5 Liter
+      text: A57 | 211129551 Cj] Speed limiter ........ 0. ccc eee ec eee ees ehannce 1 Engine -- 1.5 Liter
+      continuation:
+      min_conf: 362
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1620,6 +1808,19 @@ rows:
       continuation:
       min_conf: 526
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 13 807 1
+      description: Sealing washer A 8X11.5 DIN 7603
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "~ N 13 807 1 Sealing washer A 8X11.5 DIN 7603 ............ 2"
+      continuation:
+      min_conf: 368
+    third:
       key:
       key_prefix:
       marker:
@@ -1696,6 +1897,19 @@ rows:
       text: "~ N 11 122 2 Cap nut M 8 DIN 1587 m galvanized ............ 2"
       continuation:
       min_conf: 369
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 11 122 2
+      description: Cap nut M 8 DIN 1587 m galvanized
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: _ N 11 122 2 Cap nut M 8 DIN 1587 m galvanized ............ 2
+      continuation:
+      min_conf: 369
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1760,14 +1974,23 @@ rows:
       text: "- | *261129611D} Air cleaner (suspended) ...........-......0020- 1 Engine — 1.2 Liter"
       continuation: up to Engine No. 5 870 190
       min_conf: 285
-  disagreements:
-  - part_no
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 261129611D
+      description: Air cleaner (suspended)
+      quantity: '1'
+      applicability: up to Engine No. 5 870 190
+      applicability_inline: false
+      type_and_model: Engine — 1.2 Liter
+      text: "- | *261129611D) Air cleaner (suspended) ...............000000 0 1 Engine — 1.2 Liter"
+      continuation: up to Engine No. 5 870 190
+      min_conf: 285
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1828,6 +2051,19 @@ rows:
       applicability_inline: false
       type_and_model: 156/Engine — 1.5 Lifer
       text: "~ 211 129 611 B Air cleaner (larger oil capacity) ................ 1 M 156/Engine — 1.5 Lifer"
+      continuation:
+      min_conf: 285
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211129611B
+      description: Air cleaner (larger oil capacity)
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 156/Engine — 1.5 Liter
+      text: "~ 211129611B] Air cleaner (larger oil capacity) ................ 1 M 156/Engine — 1.5 Liter"
       continuation:
       min_conf: 285
   disagreements: []
@@ -1897,6 +2133,19 @@ rows:
       text: 66 | *261129613D | Air cleaner (suspended) .............. ccc cence 1 Engine ~ 1.2 Liter
       continuation: from Engine No. 5 870 191 up to 8 964 971
       min_conf: 276
+    third:
+      key: 66
+      key_prefix:
+      marker: "*"
+      part_no: 261129613D
+      description: Air cleaner (suspended)
+      quantity: '1'
+      applicability: from Engine No. 5 870 191 up to 8 964 971
+      applicability_inline: false
+      type_and_model: Engine — 1.2 Lifer
+      text: 66 *261129613D]| Air cleaner (suspended) .................000 005 1 Engine — 1.2 Lifer
+      continuation: from Engine No. 5 870 191 up to 8 964 971
+      min_conf: 274
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1915,8 +2164,8 @@ rows:
   key: A 58
   key_prefix: A
   marker:
-  part_no: 211 129 613 B
-  part_no_norm: 211129613B
+  part_no: 211 129 613
+  part_no_norm: '211129613'
   description: Air cleaner
   quantity: '1'
   applicability:
@@ -1961,13 +2210,25 @@ rows:
       text: 67/A5B8) 211129613 By Air cleaner .......... 0... cece cece cece eens 1 Engine — 1.5 Liter
       continuation:
       min_conf: 275
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211129613'
+      description: Bi Air cleaner
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: Engine — 1.5 Liter
+      text: 67/A5B; 211129613 Bi Air cleaner .......... 0.0. ccc ccc eee reece eee 1 Engine — 1.5 Liter
+      continuation:
+      min_conf: 275
   disagreements:
-  - part_no
   - key
   confidence: needs checking
   confidence_reasons:
-  - part_no_differs
   - key_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2030,6 +2291,21 @@ rows:
         . _
       text: "~ 211129 615A] Elbow — Speed limiter ...........2 0 cee eeeunees 1 Engine — 1.5 Liter"
       continuation: up to Chassis No. 1 197 005 . _
+      min_conf: 285
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211129615A
+      description: Elbow — Speed limiter
+      quantity: '4'
+      applicability: up to Chassis No. 1 197 005
+      applicability_inline: false
+      type_and_model: |-
+        Engine — 1.5 Liter
+        ee
+      text: "- 211129615A] Elbow — Speed limiter ........ 0... ..4cceceeeee 4 Engine — 1.5 Liter"
+      continuation: up to Chassis No. 1 197 005 ee
       min_conf: 285
   disagreements: []
   confidence: readings agree
@@ -2129,6 +2405,27 @@ rows:
         from Chassis No. 1 199 841 1 Engine — 1.2 Liter
         from Chassis No. 1 197 006 1 Engine — 1.5 Lifer
       min_conf: 274
+    third:
+      key: A 59
+      key_prefix: A
+      marker:
+      part_no: 211129615C
+      description: "|] Elbow — Carburetor"
+      quantity:
+      - '1'
+      - '1'
+      applicability: |-
+        from Chassis No. 1 199 841
+        from Chassis No. 1 197 006
+      applicability_inline: false
+      type_and_model: |-
+        Engine - 1.2 Liter
+        Engine — 1.5 Lifer
+      text: 68/A59| 211129615C |] Elbow — Carburetor .......... 0c cece eee ee eee ee
+      continuation: |-
+        from Chassis No. 1 199 841 1 Engine - 1.2 Liter
+        from Chassis No. 1 197 006 1 Engine — 1.5 Lifer
+      min_conf: 274
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2149,7 +2446,7 @@ rows:
   marker: "*"
   part_no: 113 129 617
   part_no_norm: '113129617'
-  description: Flap valve -
+  description: Flap valve
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -2193,11 +2490,23 @@ rows:
       text: ~ ~ "113.129 617 Flap valve — . 0... eee cece nee eee nes 1
       continuation:
       min_conf: 285
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 113 129 617
+      description: Flap valve —
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "~ | *113 129 617 Flap valve — 20... cece eee een eee 1"
+      continuation:
+      min_conf: 285
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2247,6 +2556,19 @@ rows:
       continuation:
       min_conf: 746
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 261 129 611
+      description: C/261 129 613
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Air cleaners 261 129 611 C/261 129 613
+      continuation:
+      min_conf: 746
+    third:
       key:
       key_prefix:
       marker:
@@ -2323,6 +2645,19 @@ rows:
       text: 69 | *113129617A] Flap valve — Air cleaners 261 129 611 D/613 A/D 1
       continuation:
       min_conf: 274
+    third:
+      key: 69
+      key_prefix:
+      marker: "*"
+      part_no: 113129 617A
+      description: Flap valve — Air cleaners 261 129 611 D/613 A/D
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 69 | *113129 617A] Flap valve — Air cleaners 261 129 611 D/613 A/D 1
+      continuation:
+      min_conf: 274
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2385,6 +2720,19 @@ rows:
       applicability_inline: false
       type_and_model: Engine — 1.5 Liter
       text: 7O/A60] 211 129 617 Flap valve — Air cleaners 211 129613/B ......... 1 Engine — 1.5 Liter
+      continuation:
+      min_conf: 273
+    third:
+      key: A 60
+      key_prefix: A
+      marker:
+      part_no: 211 129 617
+      description: Flap valve — Air cleaners 211 129613/B
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: Engine ~ 1.5 Liter
+      text: 70/A60} 211 129 617 Flap valve — Air cleaners 211 129613/B ......... 1 Engine ~ 1.5 Liter
       continuation:
       min_conf: 273
   disagreements: []
@@ -2451,6 +2799,19 @@ rows:
       text: 71/A61} 211129 627 Connection hose ............02 0-0 e cece e neues 1
       continuation:
       min_conf: 270
+    third:
+      key: A 61
+      key_prefix: A
+      marker:
+      part_no: 211129 627
+      description: Connection hose
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 71/A61} 211129 627 Connection hose ........... 0020-0 een e vee eecs 1
+      continuation:
+      min_conf: 271
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2471,7 +2832,7 @@ rows:
   marker:
   part_no: 311 255 351
   part_no_norm: '311255351'
-  description: Clip - Connedion hose
+  description: Clip - Connection hose
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -2515,6 +2876,19 @@ rows:
       text: 72/A62} 311 255 351 Clip ~ Connection hose ............00 eee eee 2
       continuation:
       min_conf: 273
+    third:
+      key: A 62
+      key_prefix: A
+      marker:
+      part_no: 311 255 351
+      description: Clip ~ Connection hose
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 72{/A62} 311 255 351 Clip ~ Connection hose ............ 002. e eee 2
+      continuation:
+      min_conf: 274
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2582,11 +2956,23 @@ rows:
       text: 73 "211129 629A} Elbow up to Chassis No. 1199840 ............. 1 Engine ~ 1.2 Liter
       continuation:
       min_conf: 273
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key: 73
+      key_prefix:
+      marker: "*"
+      part_no: 211129 629A
+      description: Elbow
+      quantity: '1'
+      applicability: up to Chassis No. 1199840
+      applicability_inline: true
+      type_and_model: Engine — 1.2 Liter
+      text: 73 *211129 629A} Elbow up to Chassis No. 1199840 ............. 1 Engine — 1.2 Liter
+      continuation:
+      min_conf: 273
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2649,6 +3035,19 @@ rows:
       applicability_inline: true
       type_and_model: Engine — 1.5 Liter
       text: "- 211129 631 E Elbow up to Chassis No. 1197005 ............. 1 Engine — 1.5 Liter"
+      continuation:
+      min_conf: 283
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 129 631 E
+      description: Elbow
+      quantity: '1'
+      applicability: up to Chassis No. 1197005
+      applicability_inline: true
+      type_and_model: Engine — 1.5 Liter
+      text: "~ 211 129 631 E Elbow up to Chassis No. 1197005 ............. 1 Engine — 1.5 Liter"
       continuation:
       min_conf: 283
   disagreements: []
@@ -2715,11 +3114,23 @@ rows:
       text: 74fA63 | *261 129 641 A | Clip — Elbow to carburetor ............0c000s 1
       continuation:
       min_conf: 273
-  disagreements:
-  - key
-  confidence: needs checking
+    third:
+      key: A 63
+      key_prefix: A
+      marker: "*"
+      part_no: 261 129 641
+      description: A} Clip — Elbow to carburetor
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 74{A63| *261 129 641 A} Clip — Elbow to carburetor ............00 00008 1
+      continuation:
+      min_conf: 273
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - key_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2781,6 +3192,19 @@ rows:
       text: 75/A64} 111 129 635 =) | EO |» 1
       continuation:
       min_conf: 273
+    third:
+      key: A 64
+      key_prefix: A
+      marker:
+      part_no: 1114 129 635
+      description: Bolt — Clip
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 75/A64) 1114 129 635 Bolt — Clip... 0... c cece cece ce ccuucaeeueceues 1
+      continuation:
+      min_conf: 273
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2833,6 +3257,19 @@ rows:
       continuation:
       min_conf: 272
     tesseract:
+      key: A 65
+      key_prefix: A
+      marker:
+      part_no: N 11 006 2
+      description: Nut, hex. M 6 DIN 934 galvanized
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 76/A65 N 11 006 2 Nut, hex. M 6 DIN 934 galvanized .............. 1
+      continuation:
+      min_conf: 272
+    third:
       key: A 65
       key_prefix: A
       marker:
@@ -2913,6 +3350,23 @@ rows:
       text: 77/A66} 211 129 643 Gasket — Elbow ...... ee 1
       continuation: from Chassis No. 216 100 001
       min_conf: 272
+    third:
+      key: A 66
+      key_prefix: A
+      marker:
+      part_no: 211 129 643
+      description: Gasket — Elbow
+      quantity: '1'
+      applicability: |-
+        tate
+        from Chassis No. 216 100 001
+      applicability_inline: false
+      type_and_model:
+      text: 77/A66} 211 129 643 Gasket — Elbow ...... e eee sete eeeneees 1
+      continuation: |-
+        tate
+        from Chassis No. 216 100 001
+      min_conf: 273
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2981,6 +3435,19 @@ rows:
       text: "- *261 129 643 Gasket — Elbow ............ 0... scence ee ee ees 1"
       continuation: up to Chassis No. 216 100 000
       min_conf: 282
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '261129643'
+      description: "| Gasket - Elbow eee hr ve oem er ehh eK eRe aH OHH OEE EHH"
+      quantity: '1'
+      applicability: up to Chassis No. 216 100 000
+      applicability_inline: false
+      type_and_model:
+      text: "- | #261129643 | Gasket - Elbow eee hr ve oem er ehh eK eRe aH OHH OEE EHH 1"
+      continuation: up to Chassis No. 216 100 000
+      min_conf: 282
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3001,7 +3468,7 @@ rows:
   marker: "*"
   part_no: 211 129 653 A
   part_no_norm: 211129653A
-  description: Connecting tube for oi,I breather
+  description: Connecting tube for oil breather
   quantity: '1'
   applicability: from Engine No. 5 870 191
   applicability_inline: false
@@ -3033,6 +3500,19 @@ rows:
       continuation: from Engine No. 5 870 191
       min_conf: 360
     tesseract:
+      key: A 67
+      key_prefix: A
+      marker: "*"
+      part_no: 211 129653 A
+      description: "| Connecting tube for oil breather"
+      quantity: '1'
+      applicability: from Engine No. 5 870 191
+      applicability_inline: false
+      type_and_model:
+      text: 78/A67 | *211 129653 A | Connecting tube for oil breather ............... 1
+      continuation: from Engine No. 5 870 191
+      min_conf: 360
+    third:
       key: A 67
       key_prefix: A
       marker: "*"
@@ -3109,6 +3589,19 @@ rows:
       text: 79/A68| 211129655C j Elbow — Air cleaner ..............- cere renee 1
       continuation:
       min_conf: 361
+    third:
+      key: A 68
+      key_prefix: A
+      marker:
+      part_no: 211129655C
+      description: "| Elbow — Air cleaner"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 79/A68| 211129655C | Elbow — Air cleaner ............- eee e eee eeee 1
+      continuation:
+      min_conf: 362
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3176,11 +3669,23 @@ rows:
       text: M 215, M 216 and from Chassis No. 1 199 841
       continuation:
       min_conf: 823
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 215 M 216
+      description: and
+      quantity:
+      applicability: from Chassis No. 1 199 841
+      applicability_inline: true
+      type_and_model:
+      text: M 215, M 216 and from Chassis No. 1 199 841
+      continuation: "|"
+      min_conf: 823
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3240,6 +3745,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 80/A69 N 10 238 1 Bolt, hex. head M 8X15 DIN 933 .............- 2
+      continuation:
+      min_conf: 360
+    third:
+      key: A 69
+      key_prefix: A
+      marker:
+      part_no: N 10 238 1
+      description: Bolt, hex. head M 8X15 DIN 933 Lecce ee eee
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 80/A69 N 10 238 1 Bolt, hex. head M 8X15 DIN 933 Lecce ee eee eee 2
       continuation:
       min_conf: 360
   disagreements: []
@@ -3306,6 +3824,19 @@ rows:
       text: 81/A70 N 12 2291 Spring washer A 8 DIN 137 galvanized .......... 2
       continuation:
       min_conf: 360
+    third:
+      key: A 70
+      key_prefix: A
+      marker:
+      part_no: N 12 229 1
+      description: Spring washer A 8 DIN 137 galvanized
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 81/A70 N 12 229 1 Spring washer A 8 DIN 137 galvanized .......... 2
+      continuation:
+      min_conf: 360
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3358,6 +3889,19 @@ rows:
       continuation:
       min_conf: 357
     tesseract:
+      key: A 71
+      key_prefix: A
+      marker:
+      part_no: N 11 008 3
+      description: Nut, hex. M 8 DIN 934 galvanized
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 82/A71 N 11 008 3 Nut, hex. M 8 DIN 934 galvanized .............. 2
+      continuation:
+      min_conf: 357
+    third:
       key: A 71
       key_prefix: A
       marker:
@@ -3434,6 +3978,19 @@ rows:
       text: 83/A72 | *261 129 683 Gasket — Air cleaner ........... 0... eee e ee eee 1
       continuation:
       min_conf: 360
+    third:
+      key: A 72
+      key_prefix: A
+      marker: "*"
+      part_no: 261 129 683
+      description: Gasket — Air cleaner
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 83/A72 | *261 129 683 Gasket — Air cleaner .............. cee eee eens 1
+      continuation:
+      min_conf: 360
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3456,11 +4013,11 @@ rows:
   part_no_norm: '261129687'
   description: Bracket - Air cleaner
   quantity: '1'
-  applicability: up to Chassis No. 1 199 840
+  applicability: up to Chassis No. 1199840
   applicability_inline: true
   chassis_from:
   chassis_to:
-    printed: 1 199 840
+    printed: '1199840'
     seq: 1199840
     format: 7-digit
   chassis_ranges:
@@ -3501,11 +4058,23 @@ rows:
       text: 84 | *261 129 687 Bracket — Air cleaner up to Chassis No. 1 199 840 1
       continuation:
       min_conf: 362
-  disagreements:
-  - applicability
-  confidence: needs checking
+    third:
+      key: 84
+      key_prefix:
+      marker: "*"
+      part_no: 261 129 687
+      description: Bracket — Air cleaner
+      quantity: '1'
+      applicability: up to Chassis No. 1199840
+      applicability_inline: true
+      type_and_model:
+      text: 84 | *261 129 687 Bracket — Air cleaner up to Chassis No. 1199840 | 1
+      continuation:
+      min_conf: 362
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3565,6 +4134,19 @@ rows:
       applicability_inline: true
       type_and_model:
       text: "- | *261 129 689 Support — Air cleaner up to Engine No. 6914250 | 1"
+      continuation:
+      min_conf: 370
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 261 129 689
+      description: Support — Air cleaner
+      quantity: '1'
+      applicability: up to Engine No. 6914
+      applicability_inline: true
+      type_and_model:
+      text: "— | *261 129 689 Support — Air cleaner up to Engine No. 6914 250 | 1"
       continuation:
       min_conf: 370
   disagreements: []
@@ -3634,6 +4216,19 @@ rows:
       text: 85 *211 129 689 Support — Air cleaner ............. 000 eee eee 1
       continuation: from Engine No. 6 914 251 up to 1 199 840
       min_conf: 353
+    third:
+      key: 85
+      key_prefix:
+      marker: "*"
+      part_no: 211 129 689
+      description: Support — Air cleaner ed
+      quantity: '1'
+      applicability: from Engine No. 6 914 251 up to 1 199 840
+      applicability_inline: false
+      type_and_model:
+      text: 85 | *211 129 689 Support — Air cleaner ed 1
+      continuation: from Engine No. 6 914 251 up to 1 199 840
+      min_conf: 353
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3696,6 +4291,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 86 N 102154 | Bolt, hex. head M 6X15 DIN 933 galvanized .... 2
+      continuation:
+      min_conf: 361
+    third:
+      key: 86
+      key_prefix:
+      marker:
+      part_no: N 10 215 4
+      description: Bolt, hex. head M 6X15 DIN 933 galvanized
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 86 N 10 215 4 Bolt, hex. head M 6X15 DIN 933 galvanized .... 2
       continuation:
       min_conf: 361
   disagreements: []
@@ -3762,6 +4370,19 @@ rows:
       text: 87 N 12 006 2 Lock washer B 6 DIN 127 galvanized ........... 2
       continuation:
       min_conf: 360
+    third:
+      key: 87
+      key_prefix:
+      marker:
+      part_no: N 120062
+      description: "| Lock washer B 6 DIN 127 galvanized"
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 87 N 120062 | Lock washer B 6 DIN 127 galvanized ........... 2
+      continuation:
+      min_conf: 360
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3814,6 +4435,19 @@ rows:
       continuation:
       min_conf: 361
     tesseract:
+      key: 88
+      key_prefix:
+      marker:
+      part_no: N 10 238 3
+      description: Bolt, hex. head M 8X15 DIN 933 galvanized
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 88 N 10 238 3 Bolt, hex. head M 8X15 DIN 933 galvanized .... 1
+      continuation:
+      min_conf: 361
+    third:
       key: 88
       key_prefix:
       marker:
@@ -3890,6 +4524,19 @@ rows:
       text: 89 N 122282 | Spring washer B 8 DIN 137 galvanized ........ 1
       continuation:
       min_conf: 362
+    third:
+      key: 89
+      key_prefix:
+      marker:
+      part_no: N 122282
+      description: "| Spring washer B 8 DIN 137 galvanized"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 89 N 122282 | Spring washer B 8 DIN 137 galvanized ........ 1
+      continuation:
+      min_conf: 362
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3954,6 +4601,19 @@ rows:
       text: 90 N 11 008 3 Nut, hex. M 8 DIN 934 galvanized ............. 1
       continuation:
       min_conf: 359
+    third:
+      key: 90
+      key_prefix:
+      marker:
+      part_no: N 11 008 3
+      description: Nut, hex. M 8 DIN 934 galvanized
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 90 N 11 008 3 Nut, hex. M 8 DIN 934 galvanized ............. 1
+      continuation:
+      min_conf: 360
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4030,6 +4690,19 @@ rows:
       text: "- |*113129701D | Manifold —Intake and pre-heating pipe ......... 1 Engine — 1.2 Liter"
       continuation: "(see Workshop Bulletin M-59)"
       min_conf: 371
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 1113129701D
+      description: "| Manifold —Intake and pre-heating pipe"
+      quantity: '1'
+      applicability: "(see Workshop Bulletin M-59)"
+      applicability_inline: false
+      type_and_model: Engine — 1.2 Liter
+      text: "~ 1*113129701D | Manifold —Intake and pre-heating pipe ......... 1 Engine — 1.2 Liter"
+      continuation: "(see Workshop Bulletin M-59)"
+      min_conf: 372
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4141,6 +4814,19 @@ rows:
       text: "— | #113 129 707 Sealing washer — Manifold 113129 701D ........ 2"
       continuation:
       min_conf: 371
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 113 129707
+      description: Sealing washer — Manifold 113129 701D
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- | *113 129707 Sealing washer — Manifold 113129 701D ........ 2"
+      continuation:
+      min_conf: 372
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -4206,6 +4892,19 @@ rows:
       text: "- 211129701 B | Manifold — Intake and pre-heating pipe ......... 1 Engine — 1.5 Liter"
       continuation: up to Engine No. 1 100 000
       min_conf: 371
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211129701'
+      description: B} Manifold — Intake and pre-heating pipe
+      quantity: '1'
+      applicability: up to Engine No. 1 100 000
+      applicability_inline: false
+      type_and_model: Engine — 1.5 Liter
+      text: "- 211129701 B} Manifold — Intake and pre-heating pipe ......... 1 Engine — 1.5 Liter"
+      continuation: up to Engine No. 1 100 000
+      min_conf: 371
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4268,6 +4967,19 @@ rows:
       applicability_inline: false
       type_and_model: Engine — 1.2 Liter
       text: "- 211129701 C | Manifold — Intake and pre-heating pipe x Engine — 1.2 Liter"
+      continuation: "(Speed limiter 211 129 551 A)"
+      min_conf: 371
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211129701 C
+      description: "| Manifold — Intake and pre-heating pipe oeeoese"
+      quantity: "×"
+      applicability: "(Speed limiter 211 129 551 A)"
+      applicability_inline: false
+      type_and_model: Engine — 1.2 Liter
+      text: "~ 211129701 C | Manifold — Intake and pre-heating pipe oeeoese x Engine — 1.2 Liter"
       continuation: "(Speed limiter 211 129 551 A)"
       min_conf: 371
   disagreements: []
@@ -4344,6 +5056,23 @@ rows:
         (Speed limiter 211 129 551 C)
         up to Engine No. 1 100 000
       min_conf: 251
+    third:
+      key: 91
+      key_prefix:
+      marker:
+      part_no: 211 129701 D
+      description: "| Manifold ~ Intake and pre-heating pipe"
+      quantity: "×"
+      applicability: |-
+        (Speed limiter 211 129 551 C)
+        up to Engine No. 1 100 000
+      applicability_inline: false
+      type_and_model: "— 1.5 Liter"
+      text: 91 211 129701 D | Manifold ~ Intake and pre-heating pipe ......... x Engine — 1.5 Liter
+      continuation: |-
+        (Speed limiter 211 129 551 C)
+        up to Engine No. 1 100 000
+      min_conf: 251
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4408,6 +5137,19 @@ rows:
       text: "~ N 13 821 1 Sealing washer C 26X32 DIN 7603 whee nr nan wree Engine ~ 1.2 Liter"
       continuation: up fo Engine No. 6 914 250
       min_conf: 259
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 13 821 1
+      description: Sealing washer C 26X32 DIN 7603 . conkhw on aeeneove
+      quantity:
+      applicability: up to Engine No. 6914 256
+      applicability_inline: false
+      type_and_model: "— 1.2 Liter"
+      text: "- N 13 821 1 Sealing washer C 26X32 DIN 7603 . conkhw on aeeneove Engine — 1.2 Liter"
+      continuation: up to Engine No. 6914 256
+      min_conf: 259
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4428,7 +5170,7 @@ rows:
   marker:
   part_no: N 13 823 1
   part_no_norm: N138231
-  description: Sei:iling wi:isher C 28X34 DIN 761J3
+  description: Sealing washer C 28X34 DIN 7603
   quantity: '2'
   applicability: from Engine No. 6 914 25,1 up to 8 964 971
   applicability_inline: false
@@ -4475,6 +5217,19 @@ rows:
       text: "- N 13 823 1 Sealing washer C 28X34 DIN 7603 ...... fe vere Engine ~ 1.2 Liter"
       continuation: from Engine No. 6 914 251 up to 8 964 971
       min_conf: 262
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 13 823 1
+      description: Sealing washer C 28X34 DIN 7603 So
+      quantity:
+      applicability: from Engine No. 6 914 251 up to 8 964971
+      applicability_inline: false
+      type_and_model: "~ 1.2 Liter"
+      text: _ N 13 823 1 Sealing washer C 28X34 DIN 7603 So Engine ~ 1.2 Liter
+      continuation: from Engine No. 6 914 251 up to 8 964971
+      min_conf: 262
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4497,7 +5252,7 @@ rows:
   part_no_norm: 211129701F
   description: Manifold - Intake and pre-heating pipe
   quantity:
-  applicability: from Engine No. HO 000 001
+  applicability: from Engine No. H 0 000 001
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -4539,11 +5294,23 @@ rows:
       text: A73 211 129 701 F Manifold — Intake and pre-heating pipe ......... Engine -- 1.5 Liter
       continuation: from Engine No. H 0 000 001
       min_conf: 256
-  disagreements:
-  - applicability
-  confidence: needs checking
+    third:
+      key: A 73
+      key_prefix: A
+      marker:
+      part_no: 211 129 701 F
+      description: Manifold — Intake and pre-heating pipe = ¥ > > > oO ww
+      quantity:
+      applicability: from Engine No. H 0 000 001
+      applicability_inline: false
+      type_and_model: "-- 1.5 Liter"
+      text: A73 211 129 701 F Manifold — Intake and pre-heating pipe = ¥ > > > oO ww Engine -- 1.5 Liter
+      continuation: from Engine No. H 0 000 001
+      min_conf: 256
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4561,7 +5328,7 @@ rows:
   marker:
   part_no: 311 129 707
   part_no_norm: '311129707'
-  description: Sea,ling wi:isher 32X38 - Manifold
+  description: Sealing washer 32X38 - Manifold
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -4603,6 +5370,19 @@ rows:
       applicability_inline: false
       type_and_model: "— 1.5 Lifer"
       text: 92/A74 | 311129 707 Sealing washer 32X38 ~ Manifold a es Engine — 1.5 Lifer
+      continuation:
+      min_conf: 256
+    third:
+      key: A 74
+      key_prefix: A
+      marker:
+      part_no: 311129 707
+      description: Sealing washer 3238 — Manifold eee em eee ewe aewe
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: "— 1.5 Liter"
+      text: 92/A74 | 311129 707 Sealing washer 3238 — Manifold eee em eee ewe aewe Engine — 1.5 Liter
       continuation:
       min_conf: 256
   disagreements: []
@@ -4669,6 +5449,19 @@ rows:
       text: 93/A75 | N 102154 Bolt, hex. head M 6X15 DIN 933 galvanized ....
       continuation:
       min_conf: 256
+    third:
+      key: A 75
+      key_prefix: A
+      marker:
+      part_no: N102154
+      description: Bolt, hex. head M 6X15 DIN 933 galvanized
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 93/A75 | N102154 Bolt, hex. head M 6X15 DIN 933 galvanized ....
+      continuation:
+      min_conf: 257
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4689,7 +5482,7 @@ rows:
   marker:
   part_no: N 12 226 2
   part_no_norm: N122262
-  description: "· Spring washer B 6 DIN 137 galvanized"
+  description: Spring washer B 6 DIN 137 galvanized
   quantity: '4'
   applicability:
   applicability_inline: false
@@ -4733,11 +5526,23 @@ rows:
       text: 9A/AT76 N 12 226 2 - Spring washer B 6 DIN 137 galvanized
       continuation:
       min_conf: 256
-  disagreements:
-  - key
-  confidence: needs checking
+    third:
+      key: A 76
+      key_prefix: A
+      marker:
+      part_no: N122262
+      description: "- Spring washer B 6 DIN 137 galvanized een ee veeos"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 94/A76 | N122262 - Spring washer B 6 DIN 137 galvanized een ee veeos
+      continuation:
+      min_conf: 256
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - key_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4797,6 +5602,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: A77 113 129 881 Return spring — Accelerator cable a ee
+      continuation: "(Carburetors 211 129 023 R/027 K)"
+      min_conf: 259
+    third:
+      key: A 77
+      key_prefix: A
+      marker:
+      part_no: 113 129 881
+      description: Return spring — Accelerator cable . ee 6 oO EHH HER HO
+      quantity:
+      applicability: "(Carburetors 211 129 023 R/027 K)"
+      applicability_inline: false
+      type_and_model:
+      text: A77 113 129 881 Return spring — Accelerator cable . ee 6 oO EHH HER HO
       continuation: "(Carburetors 211 129 023 R/027 K)"
       min_conf: 259
   disagreements: []
@@ -4861,6 +5679,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: A78 113 129 885 Bracket — Return spring ......... ee ad
+      continuation: "(Carburetors 211 129 023 R/027 K)"
+      min_conf: 259
+    third:
+      key: A 78
+      key_prefix: A
+      marker:
+      part_no: 113 129 885
+      description: Bracket — Return spring
+      quantity:
+      applicability: "(Carburetors 211 129 023 R/027 K)"
+      applicability_inline: false
+      type_and_model:
+      text: A78 113 129 885 Bracket — Return spring .......... oe 9 Ow eee ewe
       continuation: "(Carburetors 211 129 023 R/027 K)"
       min_conf: 259
   disagreements: []
@@ -4946,6 +5777,25 @@ rows:
         from Engine No. 3 400 000 up to 8 964 971 Engine — 1.2 Liter
         up to Engine No. 713 541 Engine — 1.5 Liter
       min_conf: 265
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 129 893
+      description: Conduit ~— Accelerator cable, rear . ee es
+      quantity:
+      applicability: |-
+        from Engine No. 3 400 000 up to 8 964 971
+        up to Engine No. 713 541
+      applicability_inline: false
+      type_and_model: |-
+        — 1.2 Liter
+        — 1.5 Liter
+      text: "- 211 129 893 Conduit ~— Accelerator cable, rear . ee es"
+      continuation: |-
+        from Engine No. 3 400 000 up to 8 964 971 Engine — 1.2 Liter
+        up to Engine No. 713 541 Engine — 1.5 Liter
+      min_conf: 265
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4968,7 +5818,7 @@ rows:
   part_no_norm: '211129891'
   description: Conduit Accelerator cable, rear
   quantity:
-  applicability: from Engine No. 713 542 up to H O 085 359
+  applicability: from Engine No. 713 542 up to H 0 085 359
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -5010,11 +5860,23 @@ rows:
       text: 95/A79 | 211 129 891 Conduit — Accelerator cable, rear
       continuation: from Engine No. 713 542 up to H 0 085 359
       min_conf: 257
-  disagreements:
-  - applicability
-  confidence: needs checking
+    third:
+      key: A 79
+      key_prefix: A
+      marker:
+      part_no: 211 129 891
+      description: Conduit — Accelerator cable, rear . Ce ee
+      quantity:
+      applicability: from Engine No. 713 542 up to H 0 085 359
+      applicability_inline: false
+      type_and_model:
+      text: 95/A79 | 211 129 891 Conduit — Accelerator cable, rear . Ce ee
+      continuation: from Engine No. 713 542 up to H 0 085 359
+      min_conf: 257
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5034,7 +5896,7 @@ rows:
   part_no_norm: 113129893A
   description: Conduit - Accelerator cable, rear
   quantity:
-  applicability: from Engine No. HO 085 360
+  applicability: "‘from Engine No. H 0 085 360"
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -5076,11 +5938,23 @@ rows:
       text: A 80 113 129 893 A Conduit ~ Accelerator cable, rear Be eee weak
       continuation: from Engine No. H 0 085 360
       min_conf: 235
-  disagreements:
-  - applicability
-  confidence: needs checking
+    third:
+      key: A 80
+      key_prefix: A
+      marker:
+      part_no: 113 129 893 A
+      description: Conduit — Accelerator cable, rear . |
+      quantity:
+      applicability: "‘from Engine No. H 0 085 360"
+      applicability_inline: false
+      type_and_model:
+      text: A 80 113 129 893 A Conduit — Accelerator cable, rear . |
+      continuation: "‘from Engine No. H 0 085 360"
+      min_conf: 235
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5098,7 +5972,7 @@ rows:
   marker:
   part_no: 113 129 895
   part_no_norm: '113129895'
-  description: Retainer - Conduit lube
+  description: Retainer - Conduit tube
   quantity: "×"
   applicability: "(part required only when replacing"
   applicability_inline: false
@@ -5140,6 +6014,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "- 113 129 895 Retainer — Conduit tube ........ ee a od"
+      continuation: "(part required only when replacing"
+      min_conf: 267
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 129 895
+      description: Retainer —- Conduit tube
+      quantity:
+      applicability: "(part required only when replacing"
+      applicability_inline: false
+      type_and_model:
+      text: _ 113 129 895 Retainer —- Conduit tube ......... es ee eee ee ee & &
       continuation: "(part required only when replacing"
       min_conf: 267
   disagreements: []
@@ -5206,6 +6093,19 @@ rows:
       text: fan housing 113 119025 D by 113 119 025 E)
       continuation:
       min_conf: 732
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 119025 D
+      description: by 113 119 025 E)
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: fan housing 113 119025 D by 113 119 025 E)
+      continuation:
+      min_conf: 732
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5228,7 +6128,7 @@ rows:
   part_no_norm: '113129901'
   description: Spring - Accelerator cable
   quantity:
-  applicability: from Engine No. 3 400 000 up to H O 085 359
+  applicability: from Engine No. 3 400 000 up to H 0 085 359
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -5270,11 +6170,23 @@ rows:
       text: 96/A81 | 113 129 901 Spring ~ Accelerator cable ...... ee as
       continuation: from Engine No. 3 400 000 up to H 0 085 359
       min_conf: 256
-  disagreements:
-  - applicability
-  confidence: needs checking
+    third:
+      key: A 81
+      key_prefix: A
+      marker:
+      part_no: 113 129 901
+      description: Spring — Accelerator cable
+      quantity:
+      applicability: from Engine No. 3 400 000 up to H 0 085 359
+      applicability_inline: false
+      type_and_model:
+      text: 96/A81 | 113 129 901 Spring — Accelerator cable ....... oo ee ee anaes eee ey
+      continuation: from Engine No. 3 400 000 up to H 0 085 359
+      min_conf: 256
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5294,7 +6206,7 @@ rows:
   part_no_norm: '113129905'
   description: Tube Accelerator cable spring
   quantity:
-  applicability: up lo Engine No. H O 085 359
+  applicability: up to Engine No. H 0 085 359
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -5336,11 +6248,23 @@ rows:
       text: 97/A82 | 113 129 905 Tube -- Accelerator cable spring .
       continuation: up to Engine No. H 0 085 359
       min_conf: 259
-  disagreements:
-  - applicability
-  confidence: needs checking
+    third:
+      key: A 82
+      key_prefix: A
+      marker:
+      part_no: 113 129 905
+      description: Tube ~ Accelerator cable spring .. +o ve ve mw eee we
+      quantity:
+      applicability: up to Engine No. H 0 085 359
+      applicability_inline: false
+      type_and_model:
+      text: 97/A82 | 113 129 905 Tube ~ Accelerator cable spring .. +o ve ve mw eee we
+      continuation: up to Engine No. H 0 085 359
+      min_conf: 260
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5353,21 +6277,21 @@ rows:
   printed_page: 1-120
   pdf_page: 148
   row_order: 17
-  key: 3
+  key: A 83
   key_prefix: A
   marker:
   part_no: 113 129 909
   part_no_norm: '113129909'
   description: Spring seal
   quantity: '1'
-  applicability: up lo Engine No. H O 085 359
+  applicability: up to Engine No. H 0 085 359
   applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill18a18-k3
+  position: ill18a18-ka83
   position_status: suggested
   bbox_px:
   - 170
@@ -5402,13 +6326,23 @@ rows:
       text: 98/A83 | 113 129909 Spring seat ...............0005 ee a
       continuation: up to Engine No. H 0 085 359
       min_conf: 258
-  disagreements:
-  - key
-  - applicability
-  confidence: needs checking
+    third:
+      key: A 83
+      key_prefix: A
+      marker:
+      part_no: 113 129909
+      description: Spring seat
+      quantity:
+      applicability: up to Engine No. H 0 085 359
+      applicability_inline: false
+      type_and_model:
+      text: 98/A83 | 113 129.909 Spring seat ...........2...0 008 ee ee 2
+      continuation: up to Engine No. H 0 085 359
+      min_conf: 258
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - key_differs
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5468,6 +6402,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 99/A84 | 111 129 921 Swivel pin, rear -- Accelerator cable a a es
+      continuation:
+      min_conf: 259
+    third:
+      key: A 84
+      key_prefix: A
+      marker:
+      part_no: 111 129 921
+      description: Swivel pin, rear —- Accelerator cable So a ee Se
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 99/A84 | 111 129 921 Swivel pin, rear —- Accelerator cable So a ee Se
       continuation:
       min_conf: 259
   disagreements: []
@@ -5534,5363 +6481,25 @@ rows:
       text: 100/A85 N 13 105 1 Grub screw M5X5 DIN 551.....
       continuation:
       min_conf: 255
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 100A85 N13
+      description: 105 1 Grub screw M5X5 DIN 551
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 100/A85 N13 105 1 Grub screw M5X5 DIN 551....... we ere era eee nene
+      continuation:
+      min_conf: 255
   disagreements:
   - part_no
   confidence: needs checking
   confidence_reasons:
   - part_no_differs
   - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-1-121-01
-  edition: vw-tpl-1963-08
-  printed_page: 1-121
-  pdf_page: 149
-  row_order: 1
-  key:
-  key_prefix:
-  marker:
-  part_no: 315 198 165
-  part_no_norm: '315198165'
-  description: 1 set of piston rings IJ..5 mm dla.
-  quantity:
-  applicability: |-
-    from Engine No. HO 000 001 up to HO 703 230
-    comprising:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-ka84
-  position_status: suggested
-  bbox_px:
-  - 297
-  - 454
-  - 2421
-  - 663
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: '315198165'
-      description: 1 set of piston rings IJ..5 mm dla.
-      quantity:
-      applicability: |-
-        from Engine No. HO 000 001 up to HO 703 230
-        comprising:
-      applicability_inline: false
-      type_and_model:
-      text: 315198165 1 set of piston rings IJ..5 mm dla.
-      continuation: |-
-        from Engine No. HO 000 001 up to HO 703 230
-        comprising:
-      min_conf: 422
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 315 198 165
-      description: 1 set of piston rings 83.5 mm dia.
-      quantity:
-      applicability: |-
-        from Engine No. H 0000 001 up to H 0 703 230
-        comprising:
-      applicability_inline: false
-      type_and_model:
-      text: 315 198 165 1 set of piston rings 83.5 mm dia.
-      continuation: |-
-        from Engine No. H 0000 001 up to H 0 703 230
-        comprising:
-      min_conf: 355
-  disagreements:
-  - applicability
-  confidence: needs checking
-  confidence_reasons:
-  - applicability_differs
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-1-121-02
-  edition: vw-tpl-1963-08
-  printed_page: 1-121
-  pdf_page: 149
-  row_order: 2
-  key:
-  key_prefix:
-  marker:
-  part_no: 311 107 305 C
-  part_no_norm: 311107305C
-  description: Ring - Piston (upper)
-  quantity: '4'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-ka84
-  position_status: suggested
-  bbox_px:
-  - 296
-  - 643
-  - 2421
-  - 731
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311107 305 C
-      description: Ring - Piston (upper)
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 311107 305 C Ring - Piston (upper) .....................•........................ 4
-      continuation:
-      min_conf: 387
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311 107 305 C
-      description: Ring — Piston (upper)
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 311 107 305 C Ring — Piston (upper) .......
-      continuation:
-      min_conf: 350
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-1-121-03
-  edition: vw-tpl-1963-08
-  printed_page: 1-121
-  pdf_page: 149
-  row_order: 3
-  key:
-  key_prefix:
-  marker:
-  part_no: 311 107 315
-  part_no_norm: '311107315'
-  description: Ring - Piston (lower)
-  quantity: '4'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-ka84
-  position_status: suggested
-  bbox_px:
-  - 296
-  - 695
-  - 2421
-  - 802
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: '311107315'
-      description: Ring - Piston (lower)
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 311107315 Ring - Piston (lower) ..................................•..... · ..... . 4
-      continuation:
-      min_conf: 420
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: '311107315'
-      description: "——- Ring ~ Piston (lower)"
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 311107315 ——- Ring ~ Piston (lower)
-      continuation:
-      min_conf: 420
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-1-121-04
-  edition: vw-tpl-1963-08
-  printed_page: 1-121
-  pdf_page: 149
-  row_order: 4
-  key:
-  key_prefix:
-  marker:
-  part_no: 311 107 333 A
-  part_no_norm: 311107333A
-  description: Expander spring
-  quantity: '4'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-ka84
-  position_status: suggested
-  bbox_px:
-  - 295
-  - 778
-  - 2421
-  - 867
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311107333A
-      description: Expander spring
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 311107333A Expander spring ...........................••...•...........•..... 4
-      continuation:
-      min_conf: 437
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311107 333 A
-      description: Expander spring
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 311107 333 A Expander spring ...........
-      continuation:
-      min_conf: 386
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-1-121-05
-  edition: vw-tpl-1963-08
-  printed_page: 1-121
-  pdf_page: 149
-  row_order: 5
-  key:
-  key_prefix:
-  marker:
-  part_no: 311 107 335
-  part_no_norm: '311107335'
-  description: Scraper ting
-  quantity: '4'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-ka84
-  position_status: suggested
-  bbox_px:
-  - 296
-  - 845
-  - 2421
-  - 935
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311107 335
-      description: Scraper ting
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 311107 335 Scraper ting 4
-      continuation:
-      min_conf: 387
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311 107 335
-      description: Scraper ring .
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 311 107 335 Scraper ring .
-      continuation:
-      min_conf: 351
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-1-121-06
-  edition: vw-tpl-1963-08
-  printed_page: 1-121
-  pdf_page: 149
-  row_order: 6
-  key:
-  key_prefix:
-  marker:
-  part_no: 315 198 165 A
-  part_no_norm: 315198165A
-  description: 1 set of piston rings 83.S mm dla.
-  quantity:
-  applicability: |-
-    from Engine No. HO 703 231
-    comprising:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-ka84
-  position_status: suggested
-  bbox_px:
-  - 295
-  - 1009
-  - 2421
-  - 1238
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 315198165 A
-      description: 1 set of piston rings 83.S mm dla.
-      quantity:
-      applicability: |-
-        from Engine No. HO 703 231
-        comprising:
-      applicability_inline: false
-      type_and_model:
-      text: 315198165 A 1 set of piston rings 83.S mm dla.
-      continuation: |-
-        from Engine No. HO 703 231
-        comprising:
-      min_conf: 420
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 315198 165A
-      description: 1 set of piston rings 83.5 mm dia.
-      quantity:
-      applicability: |-
-        from Engine No. H 0703 231
-        comprising:
-        XY
-      applicability_inline: false
-      type_and_model:
-      text: 315.198 165A 1 set of piston rings 83.5 mm dia.
-      continuation: |-
-        from Engine No. H 0703 231
-        comprising:
-        XY
-      min_conf: 387
-  disagreements:
-  - applicability
-  confidence: needs checking
-  confidence_reasons:
-  - applicability_differs
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-1-121-07
-  edition: vw-tpl-1963-08
-  printed_page: 1-121
-  pdf_page: 149
-  row_order: 7
-  key:
-  key_prefix:
-  marker:
-  part_no: 311 107 305 C
-  part_no_norm: 311107305C
-  description: Ring - Piston (upper)
-  quantity: '4'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-ka84
-  position_status: suggested
-  bbox_px:
-  - 295
-  - 1200
-  - 2421
-  - 1288
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311107 305 C
-      description: Ring - Piston (upper)
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 311107 305 C Ring - Piston (upper) .........••............•.....•.. ·- .......... . 4
-      continuation:
-      min_conf: 385
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311 107 305 C
-      description: Ring — Pistan (upper)
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 311 107 305 C Ring — Pistan (upper) ...........055.
-      continuation:
-      min_conf: 350
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-1-121-08
-  edition: vw-tpl-1963-08
-  printed_page: 1-121
-  pdf_page: 149
-  row_order: 8
-  key:
-  key_prefix:
-  marker:
-  part_no: 311 107 365 A
-  part_no_norm: 311107365A
-  description: Ring - Piston (lower), (stepped)
-  quantity: '4'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-ka84
-  position_status: suggested
-  bbox_px:
-  - 297
-  - 1268
-  - 2421
-  - 1357
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311107 365 A
-      description: Ring - Piston (lower), (stepped)
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: ". ·\\__. 311107 365 A Ring - Piston (lower), (stepped) ................................... . 4"
-      continuation:
-      min_conf: 30
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311 107 365A
-      description: Ring — Piston (lower), (stepped)
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 311 107 365A Ring — Piston (lower), (stepped) ......
-      continuation:
-      min_conf: 352
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-1-121-09
-  edition: vw-tpl-1963-08
-  printed_page: 1-121
-  pdf_page: 149
-  row_order: 9
-  key:
-  key_prefix:
-  marker:
-  part_no: 311 107 375
-  part_no_norm: '311107375'
-  description: Coil spring scraper ring
-  quantity: '4'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-ka84
-  position_status: suggested
-  bbox_px:
-  - 294
-  - 1331
-  - 2421
-  - 1425
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311107 375
-      description: Coil spring scraper ring
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 311107 375 Coil spring scraper ring ..............•............................ 4
-      continuation:
-      min_conf: 385
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311 107 375
-      description: Coil spring scraper ring
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 311 107 375 Coil spring scraper ring ............+-
-      continuation:
-      min_conf: 349
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-1-121-10
-  edition: vw-tpl-1963-08
-  printed_page: 1-121
-  pdf_page: 149
-  row_order: 10
-  key:
-  key_prefix:
-  marker:
-  part_no: 311 198 167 A
-  part_no_norm: 311198167A
-  description: 1 set of piston rings 84 mm dla. Engine - 1.S Liter
-  quantity:
-  applicability: |-
-    up to Engine No. 1100 000
-    l:omprising:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-ka84
-  position_status: suggested
-  bbox_px:
-  - 293
-  - 1499
-  - 2421
-  - 1712
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311198167 A
-      description: 1 set of piston rings 84 mm dla. Engine - 1.S Liter
-      quantity:
-      applicability: |-
-        up to Engine No. 1100 000
-        l:omprising:
-      applicability_inline: false
-      type_and_model:
-      text: 311198167 A 1 set of piston rings 84 mm dla. Engine - 1.S Liter
-      continuation: |-
-        up to Engine No. 1100 000
-        l:omprising:
-      min_conf: 418
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311198 167A
-      description: 1 set of piston rings 84 mm dia. Engine — 1.5 Liter
-      quantity:
-      applicability: |-
-        up to Engine No. 1 100 000
-        tomprising:
-      applicability_inline: false
-      type_and_model:
-      text: 311198 167A 1 set of piston rings 84 mm dia. Engine — 1.5 Liter
-      continuation: |-
-        up to Engine No. 1 100 000
-        tomprising:
-      min_conf: 385
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-1-121-11
-  edition: vw-tpl-1963-08
-  printed_page: 1-121
-  pdf_page: 149
-  row_order: 11
-  key:
-  key_prefix:
-  marker:
-  part_no: 341 107 309
-  part_no_norm: '341107309'
-  description: Ring - Piston
-  quantity: '8'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: eee nae
-  position: ill18a18-ka84
-  position_status: suggested
-  bbox_px:
-  - 293
-  - 1697
-  - 2421
-  - 1792
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 341107 309
-      description: Ring - Piston
-      quantity: '8'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 341107 309 Ring - Piston 8
-      continuation:
-      min_conf: 383
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 341 107 309
-      description: Ring ~ Piston
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model: eee nae
-      text: 341 107 309 Ring ~ Piston 1... 0... cece cece ee ee ener ence ee etn tee eee nae
-      continuation:
-      min_conf: 348
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-1-121-12
-  edition: vw-tpl-1963-08
-  printed_page: 1-121
-  pdf_page: 149
-  row_order: 12
-  key:
-  key_prefix:
-  marker:
-  part_no: 311 107 333 A
-  part_no_norm: 311107333A
-  description: Expander spring
-  quantity: '4'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-ka84
-  position_status: suggested
-  bbox_px:
-  - 293
-  - 1772
-  - 2421
-  - 1868
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311107 333 A
-      description: Expander spring
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 311107 333 A Expander spring ................................................. . 4
-      continuation:
-      min_conf: 384
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311 107 333 A
-      description: Expander spring
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 311 107 333 A Expander spring ...
-      continuation:
-      min_conf: 348
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-1-121-13
-  edition: vw-tpl-1963-08
-  printed_page: 1-121
-  pdf_page: 149
-  row_order: 13
-  key:
-  key_prefix:
-  marker:
-  part_no: 311 107 339
-  part_no_norm: '311107339'
-  description: Scraper ring
-  quantity: '4'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-ka84
-  position_status: suggested
-  bbox_px:
-  - 292
-  - 1857
-  - 2421
-  - 1945
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311107 339
-      description: Scraper ring
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 311107 339 Scraper ring ........•.•.•...•...••••......•...................... 4
-      continuation:
-      min_conf: 383
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311 107 339
-      description: Scraper ring
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 311 107 339 Scraper ring .......eseserseneeevaas
-      continuation:
-      min_conf: 347
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-1-121-14
-  edition: vw-tpl-1963-08
-  printed_page: 1-121
-  pdf_page: 149
-  row_order: 14
-  key:
-  key_prefix:
-  marker:
-  part_no: 315 198 167
-  part_no_norm: '315198167'
-  description: 1 set of piston rings 84 mm dla.
-  quantity:
-  applicability: |-
-    from Engine No. HO 000 001 up to HO 703 230
-    comprising:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-ka84
-  position_status: suggested
-  bbox_px:
-  - 293
-  - 2020
-  - 2421
-  - 2232
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: '315198167'
-      description: 1 set of piston rings 84 mm dla.
-      quantity:
-      applicability: |-
-        from Engine No. HO 000 001 up to HO 703 230
-        comprising:
-      applicability_inline: false
-      type_and_model:
-      text: 315198167 1 set of piston rings 84 mm dla.
-      continuation: |-
-        from Engine No. HO 000 001 up to HO 703 230
-        comprising:
-      min_conf: 418
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 315 198 167
-      description: 1 set of piston rings 84 mm dia.
-      quantity:
-      applicability: |-
-        fram Engine No. H 0 000 001 up ta H 0 703 230
-        comprising:
-      applicability_inline: false
-      type_and_model:
-      text: 315 198 167 1 set of piston rings 84 mm dia.
-      continuation: |-
-        fram Engine No. H 0 000 001 up ta H 0 703 230
-        comprising:
-      min_conf: 351
-  disagreements:
-  - applicability
-  confidence: needs checking
-  confidence_reasons:
-  - applicability_differs
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-1-121-15
-  edition: vw-tpl-1963-08
-  printed_page: 1-121
-  pdf_page: 149
-  row_order: 15
-  key:
-  key_prefix:
-  marker:
-  part_no: 311 107 309 C
-  part_no_norm: 311107309C
-  description: Ring - Piston (upper)
-  quantity: '4'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-ka84
-  position_status: suggested
-  bbox_px:
-  - 292
-  - 2218
-  - 2421
-  - 2307
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311107 309 C
-      description: Ring - Piston (upper)
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 311107 309 C Ring - Piston (upper) ...............•....................•......... 4
-      continuation:
-      min_conf: 383
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311 107 309 C
-      description: Ring — Piston (upper)
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 311 107 309 C Ring — Piston (upper)
-      continuation:
-      min_conf: 346
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-1-121-16
-  edition: vw-tpl-1963-08
-  printed_page: 1-121
-  pdf_page: 149
-  row_order: 16
-  key:
-  key_prefix:
-  marker:
-  part_no: 311 107 319
-  part_no_norm: '311107319'
-  description: Ring - pj5fon (lower)
-  quantity: '4'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-ka84
-  position_status: suggested
-  bbox_px:
-  - 293
-  - 2293
-  - 2421
-  - 2387
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311107 319
-      description: Ring - pj5fon (lower)
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 311107 319 Ring - pj5fon (lower) .............••..•.. , ..•...................... 4
-      continuation:
-      min_conf: 383
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311 107 319
-      description: Ring — Piston (lower)
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 311 107 319 Ring — Piston (lower)
-      continuation:
-      min_conf: 347
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-1-121-17
-  edition: vw-tpl-1963-08
-  printed_page: 1-121
-  pdf_page: 149
-  row_order: 17
-  key:
-  key_prefix:
-  marker:
-  part_no: 311 107 333 A
-  part_no_norm: 311107333A
-  description: Expander spring
-  quantity: '4'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-ka84
-  position_status: suggested
-  bbox_px:
-  - 291
-  - 2355
-  - 2421
-  - 2473
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311107 333 A
-      description: Expander spring
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 311107 333 A Expander spring ................................•.................. 4
-      continuation:
-      min_conf: 382
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311 107 333
-      description: 'A: Expander spring'
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: '311 107 333 A: Expander spring ....'
-      continuation:
-      min_conf: 346
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-1-121-18
-  edition: vw-tpl-1963-08
-  printed_page: 1-121
-  pdf_page: 149
-  row_order: 18
-  key:
-  key_prefix:
-  marker:
-  part_no: 311 107 339
-  part_no_norm: '311107339'
-  description: Scraper ring
-  quantity: '4'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-ka84
-  position_status: suggested
-  bbox_px:
-  - 286
-  - 2458
-  - 2421
-  - 2546
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311 107 339
-      description: Scraper ring
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 311 107 339 Scraper ring .............. , .....•................................ 4
-      continuation:
-      min_conf: 340
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311 107 339
-      description: "| Scraper ring"
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 311 107 339 | Scraper ring ........
-      continuation:
-      min_conf: 340
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-1-121-19
-  edition: vw-tpl-1963-08
-  printed_page: 1-121
-  pdf_page: 149
-  row_order: 19
-  key:
-  key_prefix:
-  marker:
-  part_no: 315 198 167 A
-  part_no_norm: 315198167A
-  description: 1 set of piston rings 84 mm dla.
-  quantity:
-  applicability: |-
-    from Engine No. HO 703 231
-    comprising:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-ka84
-  position_status: suggested
-  bbox_px:
-  - 291
-  - 2621
-  - 2421
-  - 2838
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 315198167 A
-      description: 1 set of piston rings 84 mm dla.
-      quantity:
-      applicability: |-
-        from Engine No. HO 703 231
-        comprising:
-      applicability_inline: false
-      type_and_model:
-      text: 315198167 A 1 set of piston rings 84 mm dla.
-      continuation: |-
-        from Engine No. HO 703 231
-        comprising:
-      min_conf: 417
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 315 198 167 A
-      description: 1 set of piston rings 84 mm dla.
-      quantity:
-      applicability: |-
-        from Engine No. H 0 703 231
-        comprising:
-      applicability_inline: false
-      type_and_model:
-      text: 315 198 167 A 1 set of piston rings 84 mm dla.
-      continuation: |-
-        from Engine No. H 0 703 231
-        comprising:
-      min_conf: 350
-  disagreements:
-  - applicability
-  confidence: needs checking
-  confidence_reasons:
-  - applicability_differs
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-1-121-20
-  edition: vw-tpl-1963-08
-  printed_page: 1-121
-  pdf_page: 149
-  row_order: 20
-  key:
-  key_prefix:
-  marker:
-  part_no: 311 107 309 C
-  part_no_norm: 311107309C
-  description: Ring - Piston (upper)
-  quantity: '4'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-ka84
-  position_status: suggested
-  bbox_px:
-  - 291
-  - 2824
-  - 2421
-  - 2921
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311107 309 C
-      description: Ring - Piston (upper)
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 311107 309 C Ring - Piston (upper) 4
-      continuation:
-      min_conf: 382
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311107309 C
-      description: "= Ring — Pistan (upper)"
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 311107309 C = Ring — Pistan (upper) .......-. 2.6 cence ee nee eee eens
-      continuation:
-      min_conf: 445
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-1-121-21
-  edition: vw-tpl-1963-08
-  printed_page: 1-121
-  pdf_page: 149
-  row_order: 21
-  key:
-  key_prefix:
-  marker:
-  part_no: 311 107 369 A
-  part_no_norm: 311107369A
-  description: Ring - Piston (lower), (stepped)
-  quantity: '4'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-ka84
-  position_status: suggested
-  bbox_px:
-  - 292
-  - 2907
-  - 2421
-  - 2997
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311107 369 A
-      description: Ring - Piston (lower), (stepped)
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 311107 369 A Ring - Piston (lower), (stepped) ................................... . 4
-      continuation:
-      min_conf: 383
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311 107 369A
-      description: Ring — Piston (lower), (stepped)
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 311 107 369A Ring — Piston (lower), (stepped) .............. 000005
-      continuation:
-      min_conf: 347
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-1-121-22
-  edition: vw-tpl-1963-08
-  printed_page: 1-121
-  pdf_page: 149
-  row_order: 22
-  key:
-  key_prefix:
-  marker:
-  part_no: 311 107 379
-  part_no_norm: '311107379'
-  description: Coil spring scraper ring
-  quantity: '4'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: enneeeenens
-  position: ill18a18-ka84
-  position_status: suggested
-  bbox_px:
-  - 292
-  - 2985
-  - 2421
-  - 3083
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311107 379
-      description: Coil spring scraper ring
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 311107 379 Coil spring scraper ring ...............•................•........... 4
-      continuation:
-      min_conf: 383
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311 107 379
-      description: Coil spring scraper ring 1.0
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model: enneeeenens
-      text: 311 107 379 Coil spring scraper ring 1.0... cece e cree cence centr etree enneeeenens
-      continuation:
-      min_conf: 346
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-1-122-01
-  edition: vw-tpl-1963-08
-  printed_page: 1-122
-  pdf_page: 150
-  row_order: 1
-  key: 198
-  key_prefix:
-  marker:
-  part_no: 111 198 254
-  part_no_norm: '111198254'
-  description: 1 set of piston rings 75 mm dia. (stepped)
-  quantity:
-  applicability: |-
-    (for engines with excessive oil consumption)
-    * comprising:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-k198
-  position_status: suggested
-  bbox_px:
-  - 223
-  - 446
-  - 2430
-  - 674
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 198
-      key_prefix:
-      marker:
-      part_no: 251 1
-      description: set of piston rings 75 mm dia. (stepped)
-      quantity:
-      applicability: |-
-        (for engines with excessive oil consumption)
-        comprising:
-      applicability_inline: false
-      type_and_model:
-      text: 1ff198 251 1 set of piston rings 75 mm dia. (stepped)
-      continuation: |-
-        (for engines with excessive oil consumption)
-        comprising:
-      min_conf: 315
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 111198 254
-      description: 1 set of piston rings 75 mm dia. (stepped)
-      quantity:
-      applicability: |-
-        (for engines with excessive oil consumption)
-        * comprising:
-      applicability_inline: false
-      type_and_model:
-      text: 111198 254 1 set of piston rings 75 mm dia. (stepped)
-      continuation: |-
-        (for engines with excessive oil consumption)
-        * comprising:
-      min_conf: 314
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-1-122-02
-  edition: vw-tpl-1963-08
-  printed_page: 1-122
-  pdf_page: 150
-  row_order: 2
-  key:
-  key_prefix:
-  marker:
-  part_no: 111 107 301
-  part_no_norm: '111107301'
-  description: Ring - Piston (upper)
-  quantity: '4'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-k198
-  position_status: suggested
-  bbox_px:
-  - 222
-  - 662
-  - 2430
-  - 768
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 111107 301
-      description: Ring - Piston (upper)
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 111107 301 Ring - Piston (upper) 4
-      continuation:
-      min_conf: 313
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 111 107 301
-      description: Ring — Piston (upper) «0
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 111 107 301 Ring — Piston (upper) «0... 6... cece eee cece cent eee e cent eet neenees 4
-      continuation:
-      min_conf: 276
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-1-122-03
-  edition: vw-tpl-1963-08
-  printed_page: 1-122
-  pdf_page: 150
-  row_order: 3
-  key:
-  key_prefix:
-  marker:
-  part_no: 111 107 311 A
-  part_no_norm: 111107311A
-  description: Ring - Piston (lower), (stepped)
-  quantity: '4'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-k198
-  position_status: suggested
-  bbox_px:
-  - 222
-  - 728
-  - 2430
-  - 842
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 111107 311 A
-      description: Ring - Piston (lower), (stepped)
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 111107 311 A Ring - Piston (lower), (stepped) ................................... . 4
-      continuation:
-      min_conf: 313
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 111107 311 A
-      description: Ring — Piston (lower), (stepped) beeen ceeee bees see eeeteeeebeetebeees
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 111107 311 A Ring — Piston (lower), (stepped) beeen ceeee bees see eeeteeeebeetebeees 4
-      continuation:
-      min_conf: 313
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-1-122-04
-  edition: vw-tpl-1963-08
-  printed_page: 1-122
-  pdf_page: 150
-  row_order: 4
-  key:
-  key_prefix:
-  marker:
-  part_no: 111 107 321
-  part_no_norm: '111107321'
-  description: Scraper ring
-  quantity: '4'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-k198
-  position_status: suggested
-  bbox_px:
-  - 222
-  - 799
-  - 2430
-  - 928
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 111107 321
-      description: Scraper ring
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 111107 321 Scraper ring ..............•.....•....... , .........•................ 4
-      continuation:
-      min_conf: 313
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: '111107321'
-      description: Scraper ting
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 111107321 Scraper ting .......0eceeeeeeeeceeeeeeeeeeeerttteeeteteseteeeneees
-      continuation:
-      min_conf: 343
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-1-122-05
-  edition: vw-tpl-1963-08
-  printed_page: 1-122
-  pdf_page: 150
-  row_order: 5
-  key: 41
-  key_prefix:
-  marker:
-  part_no: 111 198 253
-  part_no_norm: '111198253'
-  description: 1 set of piston rings 75;5 mm dia. (stepped)
-  quantity:
-  applicability: |-
-    (for engines with excessive oil consumption)
-    comprising:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-k41
-  position_status: suggested
-  bbox_px:
-  - 210
-  - 1007
-  - 2430
-  - 1262
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 111198 253
-      description: 1 set of piston rings 75;5 mm dia. (stepped)
-      quantity:
-      applicability: |-
-        (for engines with excessive oil consumption)
-        comprising:
-      applicability_inline: false
-      type_and_model:
-      text: 111198 253 1 set of piston rings 75;5 mm dia. (stepped)
-      continuation: |-
-        (for engines with excessive oil consumption)
-        comprising:
-      min_conf: 314
-    tesseract:
-      key: 41
-      key_prefix:
-      marker:
-      part_no: 198253 1
-      description: set of piston rings 75.5 mm dia. (stepped)
-      quantity:
-      applicability: |-
-        (for engines with excessive oil consumption)
-        , comprising:
-      applicability_inline: false
-      type_and_model:
-      text: 41 198.253 1 set of piston rings 75.5 mm dia. (stepped)
-      continuation: |-
-        (for engines with excessive oil consumption)
-        , comprising:
-      min_conf: 273
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-1-122-06
-  edition: vw-tpl-1963-08
-  printed_page: 1-122
-  pdf_page: 150
-  row_order: 6
-  key:
-  key_prefix:
-  marker:
-  part_no: 111 107 305
-  part_no_norm: '111107305'
-  description: Ring - Piston (upper)
-  quantity: '4'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-k41
-  position_status: suggested
-  bbox_px:
-  - 222
-  - 1247
-  - 2430
-  - 1335
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 111107 305
-      description: Ring - Piston (upper)
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 111107 305 Ring - Piston (upper) 4
-      continuation:
-      min_conf: 313
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 111 107 305
-      description: Ring — Piston (upper)
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 111 107 305 Ring — Piston (upper) ..... cc ec ce cece eee cee rene eee eee ene eee eeaes 4
-      continuation:
-      min_conf: 276
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-1-122-07
-  edition: vw-tpl-1963-08
-  printed_page: 1-122
-  pdf_page: 150
-  row_order: 7
-  key:
-  key_prefix:
-  marker:
-  part_no: 111 107 315 A
-  part_no_norm: 111107315A
-  description: Ring - Piston (lower), (stepped)
-  quantity: '4'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-k41
-  position_status: suggested
-  bbox_px:
-  - 222
-  - 1299
-  - 2430
-  - 1421
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 111107 315 A
-      description: Ring - Piston (lower), (stepped)
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 111107 315 A Ring - Piston (lower), (stepped) ................................... . 4
-      continuation:
-      min_conf: 313
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 111107 315A
-      description: Ring — Piston (lower), (stepped)
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 111107 315A Ring — Piston (lower), (stepped) ....... ceca e eee eee Seek cee eee ee 4
-      continuation:
-      min_conf: 312
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-1-122-08
-  edition: vw-tpl-1963-08
-  printed_page: 1-122
-  pdf_page: 150
-  row_order: 8
-  key:
-  key_prefix:
-  marker:
-  part_no: 111 107 325
-  part_no_norm: '111107325'
-  description: Scraper ring
-  quantity: '4'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-k41
-  position_status: suggested
-  bbox_px:
-  - 223
-  - 1407
-  - 2430
-  - 1505
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 111107 325
-      description: Scraper ring
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 111107 325 Scraper ring .......•...............•...•.....•.................... 4
-      continuation:
-      min_conf: 314
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 111 107 325
-      description: Scraper ring
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 111 107 325 Scraper ring 2... cece cee eee nee e een e teen rete eee ten teens 4
-      continuation:
-      min_conf: 278
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-1-122-09
-  edition: vw-tpl-1963-08
-  printed_page: 1-122
-  pdf_page: 150
-  row_order: 9
-  key:
-  key_prefix:
-  marker:
-  part_no: 111 198 255
-  part_no_norm: '111198255'
-  description: 1 s~t of piston rings 76 mm dia. (stepped)
-  quantity:
-  applicability: |-
-    (for engines with excessive oil consumption)
-    comprising:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-k41
-  position_status: suggested
-  bbox_px:
-  - 224
-  - 1595
-  - 2430
-  - 1851
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 111198 255
-      description: 1 s~t of piston rings 76 mm dia. (stepped)
-      quantity:
-      applicability: |-
-        (for engines with excessive oil consumption)
-        comprising:
-      applicability_inline: false
-      type_and_model:
-      text: 111198 255 1 s~t of piston rings 76 mm dia. (stepped)
-      continuation: |-
-        (for engines with excessive oil consumption)
-        comprising:
-      min_conf: 315
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 111 198 255
-      description: 1 set of piston rings 76 mm dia. (stepped)
-      quantity:
-      applicability: |-
-        (for engines with excessive oil consumption)
-        comprising:
-      applicability_inline: false
-      type_and_model:
-      text: 111 198 255 1 set of piston rings 76 mm dia. (stepped)
-      continuation: |-
-        (for engines with excessive oil consumption)
-        comprising:
-      min_conf: 279
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-1-122-10
-  edition: vw-tpl-1963-08
-  printed_page: 1-122
-  pdf_page: 150
-  row_order: 10
-  key:
-  key_prefix:
-  marker:
-  part_no: 111 107 309
-  part_no_norm: '111107309'
-  description: Ring - Piston (upper)
-  quantity: '4'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-k41
-  position_status: suggested
-  bbox_px:
-  - 223
-  - 1819
-  - 2430
-  - 1924
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 111107 309
-      description: Ring - Piston (upper)
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 111107 309 Ring - Piston (upper) 4
-      continuation:
-      min_conf: 314
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 111 107 309
-      description: Ring — Piston (upper) «0.0
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 111 107 309 Ring — Piston (upper) «0.0... cece cece cece eee e cree eet ee teen ennees 4
-      continuation:
-      min_conf: 277
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-1-122-11
-  edition: vw-tpl-1963-08
-  printed_page: 1-122
-  pdf_page: 150
-  row_order: 11
-  key:
-  key_prefix:
-  marker:
-  part_no: 111 107 319 A
-  part_no_norm: 111107319A
-  description: Ring - Piston (lower), (stepped)
-  quantity: '4'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-k41
-  position_status: suggested
-  bbox_px:
-  - 214
-  - 1887
-  - 2430
-  - 2007
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 111107 319 A
-      description: Ring - Piston (lower), (stepped)
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 111107 319 A Ring - Piston (lower), (stepped) ................................... . 4
-      continuation:
-      min_conf: 314
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 111107 319A
-      description: Ring — Piston (lower), (stepped) . shee eeeee Scene eee eee eter eee nee
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 111107 319A Ring — Piston (lower), (stepped) . shee eeeee Scene eee eee eter eee nee 4
-      continuation:
-      min_conf: 310
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-1-122-12
-  edition: vw-tpl-1963-08
-  printed_page: 1-122
-  pdf_page: 150
-  row_order: 12
-  key:
-  key_prefix:
-  marker:
-  part_no: 111 107 329
-  part_no_norm: '111107329'
-  description: Scraper ring
-  quantity: '4'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-k41
-  position_status: suggested
-  bbox_px:
-  - 223
-  - 1963
-  - 2430
-  - 2081
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 111107 329
-      description: Scraper ring
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 111107 329 Scraper ring ..................................................... . 4
-      continuation:
-      min_conf: 314
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 111 107 329
-      description: "© Scraper ring 2.0"
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 111 107 329 © Scraper ring 2.0... cc cece ccc ce cee nee e ee eee eee eee eens 4
-      continuation:
-      min_conf: 278
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-1-122-13
-  edition: vw-tpl-1963-08
-  printed_page: 1-122
-  pdf_page: 150
-  row_order: 13
-  key:
-  key_prefix:
-  marker:
-  part_no: 111 198 257 A
-  part_no_norm: 111198257A
-  description: 1 set of piston rings 77 mm dla. with.coll spring scraper rings
-  quantity:
-  applicability: |-
-    (for engines with excessive oil consumption)
-    comprising:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: "—"
-  position: ill18a18-k41
-  position_status: suggested
-  bbox_px:
-  - 225
-  - 2188
-  - 2430
-  - 2427
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 111198 257 A
-      description: 1 set of piston rings 77 mm dla. with.coll spring scraper rings
-      quantity:
-      applicability: |-
-        (for engines with excessive oil consumption)
-        comprising:
-      applicability_inline: false
-      type_and_model:
-      text: 111198 257 A 1 set of piston rings 77 mm dla. with.coll spring scraper rings
-      continuation: |-
-        (for engines with excessive oil consumption)
-        comprising:
-      min_conf: 316
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 111 198 257 A
-      description: 1 set of piston rings 77 mm dia. with coil spring scraper rings
-      quantity:
-      applicability: |-
-        (for engines with excessive oil consumption)
-        comprising:
-      applicability_inline: false
-      type_and_model: "—"
-      text: 111 198 257 A 1 set of piston rings 77 mm dia. with coil spring scraper rings —
-      continuation: |-
-        (for engines with excessive oil consumption)
-        comprising:
-      min_conf: 280
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-1-122-14
-  edition: vw-tpl-1963-08
-  printed_page: 1-122
-  pdf_page: 150
-  row_order: 14
-  key:
-  key_prefix:
-  marker:
-  part_no: 111 107 351 A
-  part_no_norm: 111107351A
-  description: Ring - Piston
-  quantity: '8'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-k41
-  position_status: suggested
-  bbox_px:
-  - 229
-  - 2413
-  - 2430
-  - 2517
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 111107 351 A
-      description: Ring - Piston
-      quantity: '8'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 111107 351 A Ring - Piston 8
-      continuation:
-      min_conf: 320
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 111107351 A
-      description: Ring — Piston 1.1.1
-      quantity: '8'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 111107351 A Ring — Piston 1.1.1... cece eee eee eee cece e eee n nen e ene nens 8
-      continuation:
-      min_conf: 373
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-1-122-15
-  edition: vw-tpl-1963-08
-  printed_page: 1-122
-  pdf_page: 150
-  row_order: 15
-  key:
-  key_prefix:
-  marker:
-  part_no: 113 107 371
-  part_no_norm: '113107371'
-  description: Scraper ring with coil spring
-  quantity: '4'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-k41
-  position_status: suggested
-  bbox_px:
-  - 225
-  - 2493
-  - 2430
-  - 2597
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 113107 371
-      description: Scraper ring with coil spring
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 113107 371 Scraper ring with coil spring ...................................... . 4
-      continuation:
-      min_conf: 316
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 113 107 371
-      description: Scraper ring with coil spring
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 113 107 371, Scraper ring with coil spring ........... 66. s eee e cece ee eee ee tes 4
-      continuation:
-      min_conf: 282
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-1-122-16
-  edition: vw-tpl-1963-08
-  printed_page: 1-122
-  pdf_page: 150
-  row_order: 16
-  key:
-  key_prefix:
-  marker:
-  part_no: 111 198 259 A
-  part_no_norm: 111198259A
-  description: 1 set of piston rings 77.5 mm dia. with coil spring scraper rings
-  quantity:
-  applicability: |-
-    (for engines with excessive oil consumption)
-    comprising:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: a
-  position: ill18a18-k41
-  position_status: suggested
-  bbox_px:
-  - 227
-  - 2686
-  - 2493
-  - 2932
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 111198 259 A
-      description: 1 set of piston rings 77.5 mm dia. with coil spring scraper rings
-      quantity:
-      applicability: |-
-        (for engines with excessive oil consumption)
-        comprising:
-      applicability_inline: false
-      type_and_model:
-      text: 111198 259 A 1 set of piston rings 77.5 mm dia. with coil spring scraper rings
-      continuation: |-
-        (for engines with excessive oil consumption)
-        comprising:
-      min_conf: 318
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 111 198 259 A
-      description: 1 set of piston rings 77.5 mm dia. with coil spring scraper rings
-      quantity:
-      applicability: |-
-        (for engines with excessive oil consumption)
-        comprising: ;
-      applicability_inline: false
-      type_and_model: a
-      text: 111 198 259 A 1 set of piston rings 77.5 mm dia. with coil spring scraper rings
-      continuation: |-
-        (for engines with excessive oil consumption)
-        comprising: ; . a
-      min_conf: 282
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-1-122-17
-  edition: vw-tpl-1963-08
-  printed_page: 1-122
-  pdf_page: 150
-  row_order: 17
-  key:
-  key_prefix:
-  marker:
-  part_no: 111 107 355 C
-  part_no_norm: 111107355C
-  description: Ring - Piston
-  quantity: '8'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-k41
-  position_status: suggested
-  bbox_px:
-  - 225
-  - 2915
-  - 2430
-  - 3012
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 111107 355 C
-      description: Ring - Piston
-      quantity: '8'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 111107 355 C Ring - Piston 8
-      continuation:
-      min_conf: 316
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 111107 355C
-      description: Ring — Piston
-      quantity: '8'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 111107 355C Ring — Piston ........ cece cee cee cee rete ee tenn ee naee 8
-      continuation:
-      min_conf: 316
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-1-122-18
-  edition: vw-tpl-1963-08
-  printed_page: 1-122
-  pdf_page: 150
-  row_order: 18
-  key:
-  key_prefix:
-  marker:
-  part_no: 113 107 375
-  part_no_norm: '113107375'
-  description: Scraper ring with coil spring
-  quantity: '4'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-k41
-  position_status: suggested
-  bbox_px:
-  - 225
-  - 2973
-  - 2430
-  - 3099
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 113107 375
-      description: Scraper ring with coil spring
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 113107 375 Scraper ring with coil spring ...................................... . 4
-      continuation:
-      min_conf: 316
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 113 107 375
-      description: Scraper ring with coil spring bocce ecesteuesueetiesreteueeteeereeees
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 113 107 375 Scraper ring with coil spring bocce ecesteuesueetiesreteueeteeereeees 4
-      continuation:
-      min_conf: 282
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-p151-01
-  edition: vw-tpl-1963-08
-  printed_page:
-  pdf_page: 151
-  row_order: 1
-  key:
-  key_prefix:
-  marker:
-  part_no: 111 198 261 A
-  part_no_norm: 111198261A
-  description: 1 set of piston rings 78 mm dla. with coll spring scraper rings
-  quantity:
-  applicability: |-
-    (for engines with excessive oil consumption)
-    comprising:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-k41
-  position_status: suggested
-  bbox_px:
-  - 276
-  - 469
-  - 2430
-  - 702
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 111198 261 A
-      description: 1 set of piston rings 78 mm dla. with coll spring scraper rings
-      quantity:
-      applicability: |-
-        (for engines with excessive oil consumption)
-        comprising:
-      applicability_inline: false
-      type_and_model:
-      text: 111198 261 A 1 set of piston rings 78 mm dla. with coll spring scraper rings
-      continuation: |-
-        (for engines with excessive oil consumption)
-        comprising:
-      min_conf: 384
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 111 198 261 A
-      description: 1 set of piston rings 78 mm dia. with coll spring scraper rings
-      quantity:
-      applicability: |-
-        ,
-        ; (for engines with.excessive oi! consumption)
-        comprising:
-      applicability_inline: false
-      type_and_model:
-      text: 111 198 261 A 1 set of piston rings 78 mm dia. with coll spring scraper rings
-      continuation: |-
-        ,
-        ; (for engines with.excessive oi! consumption)
-        comprising:
-      min_conf: 348
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-p151-02
-  edition: vw-tpl-1963-08
-  printed_page:
-  pdf_page: 151
-  row_order: 2
-  key:
-  key_prefix:
-  marker:
-  part_no: 113 107 359 C
-  part_no_norm: 113107359C
-  description: Ring - Piston
-  quantity: '8'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-k41
-  position_status: suggested
-  bbox_px:
-  - 290
-  - 692
-  - 2430
-  - 780
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 113107359C
-      description: Ring - Piston
-      quantity: '8'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 113107359C Ring - Piston ..•......• · ...•.........•... -........................ . 8
-      continuation:
-      min_conf: 434
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 113 107 359 C
-      description: Ring — Piston
-      quantity: '8'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 113 107 359 C Ring — Piston ......... 0... cece ee eee eee e bene eee enenes 8
-      continuation:
-      min_conf: 347
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-p151-03
-  edition: vw-tpl-1963-08
-  printed_page:
-  pdf_page: 151
-  row_order: 3
-  key:
-  key_prefix:
-  marker:
-  part_no: 111 107 379
-  part_no_norm: '111107379'
-  description: Scraper ring with coil spring
-  quantity: '4'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-k41
-  position_status: suggested
-  bbox_px:
-  - 291
-  - 765
-  - 2430
-  - 866
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 111107 379
-      description: Scraper ring with coil spring
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 111107 379 Scraper ring with coil spring ...................................... . 4
-      continuation:
-      min_conf: 382
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 111 107 379
-      description: Scraper ring with coil spring
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 111 107 379 Scraper ring with coil spring ......... 0. cccccc cence eee te etteeeenaes 4
-      continuation:
-      min_conf: 345
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-p151-04
-  edition: vw-tpl-1963-08
-  printed_page:
-  pdf_page: 151
-  row_order: 4
-  key:
-  key_prefix:
-  marker:
-  part_no: 311 198 263 A
-  part_no_norm: 311198263A
-  description: 1 set of piston rings 83 mm dla., with coll spring scraper rings
-  quantity:
-  applicability: |-
-    (for engines with excessive oil consumption)
-    Engine - 1 .S Liter
-    up to Engine No. 1 100 000
-    comprising:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-k41
-  position_status: suggested
-  bbox_px:
-  - 290
-  - 962
-  - 2430
-  - 1284
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311198263 A
-      description: 1 set of piston rings 83 mm dla., with coll spring scraper rings
-      quantity:
-      applicability: |-
-        (for engines with excessive oil consumption)
-        Engine - 1 .S Liter
-        up to Engine No. 1 100 000
-        comprising:
-      applicability_inline: false
-      type_and_model:
-      text: 311198263 A 1 set of piston rings 83 mm dla., with coll spring scraper rings
-      continuation: |-
-        (for engines with excessive oil consumption)
-        Engine - 1 .S Liter
-        up to Engine No. 1 100 000
-        comprising:
-      min_conf: 415
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311 198 263 A
-      description: 1 set of piston rings 83 mm dia., with coll spring scraper rings
-      quantity:
-      applicability: |-
-        (for engines with excessive oil consumption)
-        Engine — 1.5 Liter
-        up to Engine No. 1 100 000
-        comprising:
-      applicability_inline: false
-      type_and_model:
-      text: 311 198 263 A 1 set of piston rings 83 mm dia., with coll spring scraper rings
-      continuation: |-
-        (for engines with excessive oil consumption)
-        Engine — 1.5 Liter
-        up to Engine No. 1 100 000
-        comprising:
-      min_conf: 346
-  disagreements:
-  - applicability
-  confidence: needs checking
-  confidence_reasons:
-  - applicability_differs
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-p151-05
-  edition: vw-tpl-1963-08
-  printed_page:
-  pdf_page: 151
-  row_order: 5
-  key:
-  key_prefix:
-  marker:
-  part_no: 341 107 301
-  part_no_norm: '341107301'
-  description: Ring - Piston
-  quantity: '8'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-k41
-  position_status: suggested
-  bbox_px:
-  - 42
-  - 1256
-  - 2430
-  - 1350
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 341107 301
-      description: Ring - Piston
-      quantity: '8'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 341107 301 Ring - Piston ................................................... . 8
-      continuation:
-      min_conf: 381
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 341 107 301
-      description: Ring — Piston
-      quantity: '8'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: QL 341 107 301 Ring — Piston ............ eect e cere cere e eens sce e eee eee eee 8
-      continuation:
-      min_conf: 104
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-p151-06
-  edition: vw-tpl-1963-08
-  printed_page:
-  pdf_page: 151
-  row_order: 6
-  key:
-  key_prefix:
-  marker:
-  part_no: 311 107 371
-  part_no_norm: '311107371'
-  description: Coil spring scraper ring
-  quantity: '4'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-k41
-  position_status: suggested
-  bbox_px:
-  - 290
-  - 1309
-  - 2430
-  - 1415
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311107 371
-      description: Coil spring scraper ring
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 311107 371 Coil spring scraper ring 4
-      continuation:
-      min_conf: 381
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311 107 374
-      description: Coil spring scraper ring
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 311 107 374 Coil spring scraper ring ....-.......0-- be ceeeeeeueees veceueeeeenees 4
-      continuation:
-      min_conf: 344
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-p151-07
-  edition: vw-tpl-1963-08
-  printed_page:
-  pdf_page: 151
-  row_order: 7
-  key:
-  key_prefix:
-  marker:
-  part_no: 315 198 263
-  part_no_norm: '315198263'
-  description: 1 set of piston rings 83 mm dla., with coll spring scraper rings
-  quantity:
-  applicability: |-
-    (for engines with excessive oil consumption)
-    from Engine No. HO 000 001 up to HO 703 230
-    comprising:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-k41
-  position_status: suggested
-  bbox_px:
-  - 0
-  - 1526
-  - 2430
-  - 1785
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 315198 263
-      description: 1 set of piston rings 83 mm dla., with coll spring scraper rings
-      quantity:
-      applicability: |-
-        (for engines with excessive oil consumption)
-        from Engine No. HO 000 001 up to HO 703 230
-        comprising:
-      applicability_inline: false
-      type_and_model:
-      text: 315198 263 1 set of piston rings 83 mm dla., with coll spring scraper rings
-      continuation: |-
-        (for engines with excessive oil consumption)
-        from Engine No. HO 000 001 up to HO 703 230
-        comprising:
-      min_conf: 380
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 315 198 263
-      description: 1 set of piston rings 83 mm dia., with coil spring scraper rings
-      quantity:
-      applicability: |-
-        (for engines with excessive oil consumption) ‘
-        from Engine No. H 0 000 001 up to H0 703 230
-        a comprising:
-      applicability_inline: false
-      type_and_model:
-      text: 315 198 263 1 set of piston rings 83 mm dia., with coil spring scraper rings
-      continuation: |-
-        (for engines with excessive oil consumption) ‘
-        from Engine No. H 0 000 001 up to H0 703 230
-        a comprising:
-      min_conf: 346
-  disagreements:
-  - applicability
-  confidence: needs checking
-  confidence_reasons:
-  - applicability_differs
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-p151-08
-  edition: vw-tpl-1963-08
-  printed_page:
-  pdf_page: 151
-  row_order: 8
-  key:
-  key_prefix:
-  marker:
-  part_no: 311 107 301 C
-  part_no_norm: 311107301C
-  description: Ring - Piston (upper)
-  quantity: '4'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-k41
-  position_status: suggested
-  bbox_px:
-  - 288
-  - 1752
-  - 2430
-  - 1841
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311107 301 C
-      description: Ring - Piston (upper)
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 311107 301 C Ring - Piston (upper) 4
-      continuation:
-      min_conf: 379
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311 107 301 C
-      description: Ring — Piston (upper)
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 311 107 301 C Ring — Piston (upper) ...... cece eee eee e eee tees e ee eeee cece eee eee 4
-      continuation:
-      min_conf: 342
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-p151-09
-  edition: vw-tpl-1963-08
-  printed_page:
-  pdf_page: 151
-  row_order: 9
-  key:
-  key_prefix:
-  marker:
-  part_no: 311 107 311
-  part_no_norm: '311107311'
-  description: Ring - Piston (lower)
-  quantity: '4'
-  applicability: "”"
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-k41
-  position_status: suggested
-  bbox_px:
-  - 0
-  - 1817
-  - 2430
-  - 1935
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311 107 311
-      description: Ring - Piston (lower)
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 311 107 311 Ring - Piston (lower) ................................ ·-· .......... . 4
-      continuation:
-      min_conf: 343
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311 107 311
-      description: Ring — Piston (lower)
-      quantity: '4'
-      applicability: "”"
-      applicability_inline: false
-      type_and_model:
-      text: ", 311 107 311 Ring — Piston (lower) ......... ec cee cece cere cece eee eer crete sevens 4"
-      continuation: "”"
-      min_conf: 5
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-p151-10
-  edition: vw-tpl-1963-08
-  printed_page:
-  pdf_page: 151
-  row_order: 10
-  key:
-  key_prefix:
-  marker:
-  part_no: 311 107 371
-  part_no_norm: '311107371'
-  description: Coil spring scraper ring
-  quantity: '4'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-k41
-  position_status: suggested
-  bbox_px:
-  - 288
-  - 1890
-  - 2430
-  - 1978
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311107 371
-      description: Coil spring scraper ring
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 311107 371 Coil spring scraper ring ..•......................................... 4
-      continuation:
-      min_conf: 378
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311 107 371
-      description: Coil spring scraper ring
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 311 107 371 Coil spring scraper ring ........ be ceeeeeees Lecce ete ences beceeeee 4
-      continuation:
-      min_conf: 342
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-p151-11
-  edition: vw-tpl-1963-08
-  printed_page:
-  pdf_page: 151
-  row_order: 11
-  key:
-  key_prefix:
-  marker:
-  part_no: 311 198 265 A
-  part_no_norm: 311198265A
-  description: 1 set of piston rings 83.S mm dia., with coil spring scraper rings
-  quantity:
-  applicability: |-
-    Engine - 1.5 Liter
-    (for engines with excessive oil consumption)
-    up to Engine No. 1 100 000
-    comprising:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-k41
-  position_status: suggested
-  bbox_px:
-  - 287
-  - 2089
-  - 2430
-  - 2391
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311198265 A
-      description: 1 set of piston rings 83.S mm dia., with coil spring scraper rings
-      quantity:
-      applicability: |-
-        Engine - 1.5 Liter
-        (for engines with excessive oil consumption)
-        up to Engine No. 1 100 000
-        comprising:
-      applicability_inline: false
-      type_and_model:
-      text: 311198265 A 1 set of piston rings 83.S mm dia., with coil spring scraper rings
-      continuation: |-
-        Engine - 1.5 Liter
-        (for engines with excessive oil consumption)
-        up to Engine No. 1 100 000
-        comprising:
-      min_conf: 411
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311 198 265 A
-      description: 1 set of piston rings 83.5 mm dia., with coil spring scraper rings
-      quantity:
-      applicability: |-
-        Engine — 1.5 Lifer
-        (for engines with excessive oil consumption)
-        up to Engine No. 1 100 000
-        comprising:
-      applicability_inline: false
-      type_and_model:
-      text: 311 198 265 A 1 set of piston rings 83.5 mm dia., with coil spring scraper rings
-      continuation: |-
-        Engine — 1.5 Lifer
-        (for engines with excessive oil consumption)
-        up to Engine No. 1 100 000
-        comprising:
-      min_conf: 343
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-p151-12
-  edition: vw-tpl-1963-08
-  printed_page:
-  pdf_page: 151
-  row_order: 12
-  key:
-  key_prefix:
-  marker:
-  part_no: 341 107 305
-  part_no_norm: '341107305'
-  description: Ring - Piston
-  quantity: '8'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-k41
-  position_status: suggested
-  bbox_px:
-  - 286
-  - 2362
-  - 2430
-  - 2459
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 341107 305
-      description: Ring - Piston
-      quantity: '8'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 341107 305 Ring - Piston ................................................... . 8
-      continuation:
-      min_conf: 377
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 341 107 305
-      description: Ring — Piston
-      quantity: '8'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 341 107 305 Ring — Piston ...... Lee eee cee cee cee eee eee eee eee eee eee se eeee 8
-      continuation:
-      min_conf: 340
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-p151-13
-  edition: vw-tpl-1963-08
-  printed_page:
-  pdf_page: 151
-  row_order: 13
-  key:
-  key_prefix:
-  marker:
-  part_no: 311 107 375
-  part_no_norm: '311107375'
-  description: Coil spring scraper ring
-  quantity: '4'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-k41
-  position_status: suggested
-  bbox_px:
-  - 286
-  - 2430
-  - 2430
-  - 2527
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311107 375
-      description: Coil spring scraper ring
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 311107 375 Coil spring scraper ring ........................................... . 4
-      continuation:
-      min_conf: 377
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311 107 375
-      description: Coil spring scraper ring
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 311 107 375 Coil spring scraper ring ........ 0... cece cee eee eee een eens 4
-      continuation:
-      min_conf: 340
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-p151-14
-  edition: vw-tpl-1963-08
-  printed_page:
-  pdf_page: 151
-  row_order: 14
-  key:
-  key_prefix:
-  marker:
-  part_no: 315 198 265
-  part_no_norm: '315198265'
-  description: 1 set of piston rings 83.S mm dla., with coll spring scraper rings
-  quantity:
-  applicability: |-
-    (for engines with excessive oil consumption)
-    from Engine No. HO 000 001 up to H O 703 230
-    comprising:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-k41
-  position_status: suggested
-  bbox_px:
-  - 285
-  - 2633
-  - 2430
-  - 2890
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 315198 265
-      description: 1 set of piston rings 83.S mm dla., with coll spring scraper rings
-      quantity:
-      applicability: |-
-        (for engines with excessive oil consumption)
-        from Engine No. HO 000 001 up to H O 703 230
-        comprising:
-      applicability_inline: false
-      type_and_model:
-      text: 315198 265 1 set of piston rings 83.S mm dla., with coll spring scraper rings
-      continuation: |-
-        (for engines with excessive oil consumption)
-        from Engine No. HO 000 001 up to H O 703 230
-        comprising:
-      min_conf: 377
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 315 198 265
-      description: 1 set of piston rings 83.5 mm dia., with coll spring scraper rings
-      quantity:
-      applicability: |-
-        (for engines with excessive oil consumption)
-        from Engine No. H 0000 001 up to H 0 703 230
-        comprising:
-      applicability_inline: false
-      type_and_model:
-      text: 315 198 265 1 set of piston rings 83.5 mm dia., with coll spring scraper rings
-      continuation: |-
-        (for engines with excessive oil consumption)
-        from Engine No. H 0000 001 up to H 0 703 230 :
-        comprising:
-      min_conf: 342
-  disagreements:
-  - applicability
-  confidence: needs checking
-  confidence_reasons:
-  - applicability_differs
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-p151-15
-  edition: vw-tpl-1963-08
-  printed_page:
-  pdf_page: 151
-  row_order: 15
-  key:
-  key_prefix:
-  marker:
-  part_no: 311 107 305 C
-  part_no_norm: 311107305C
-  description: Ring - Piston (upper)
-  quantity: '4'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-k41
-  position_status: suggested
-  bbox_px:
-  - 284
-  - 2850
-  - 2430
-  - 2958
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311107 305 C
-      description: Ring - Piston (upper)
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 311107 305 C Ring - Piston (upper) 4
-      continuation:
-      min_conf: 375
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311107305C
-      description: "— Ring — Piston (upper)"
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 311107305C — Ring — Piston (upper) ........0..ccee ce cecccaeeceeeeseueeeeseesenes 4
-      continuation:
-      min_conf: 427
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-p151-16
-  edition: vw-tpl-1963-08
-  printed_page:
-  pdf_page: 151
-  row_order: 16
-  key:
-  key_prefix:
-  marker:
-  part_no: 311 107 315
-  part_no_norm: '311107315'
-  description: Ring - Piston (lower)
-  quantity: '4'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-k41
-  position_status: suggested
-  bbox_px:
-  - 285
-  - 2917
-  - 2430
-  - 3026
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311107 315
-      description: Ring - Piston (lower)
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 311107 315 Ring - Piston (lower) 4
-      continuation:
-      min_conf: 376
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311 107 315
-      description: Ring — Piston (lower) 0.0.0
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 311 107 315 Ring — Piston (lower) 0.0.0... 000 cece ce ecee ccc ceseeeceeeereeeeeeues 4
-      continuation:
-      min_conf: 340
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-p151-17
-  edition: vw-tpl-1963-08
-  printed_page:
-  pdf_page: 151
-  row_order: 17
-  key:
-  key_prefix:
-  marker:
-  part_no: 311 107 375
-  part_no_norm: '311107375'
-  description: "~oil spring scraper ring"
-  quantity: '4'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-k41
-  position_status: suggested
-  bbox_px:
-  - 284
-  - 2997
-  - 2430
-  - 3101
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311107 375
-      description: "~oil spring scraper ring"
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 311107 375 ~oil spring scraper ring .......................•....•.•............. 4
-      continuation:
-      min_conf: 375
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311 107 375
-      description: Coil spring scraper ring
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 311 107 375 Coil spring scraper ring ..... 0... cee eee eee ee eee eect nett eee | 4
-      continuation:
-      min_conf: 338
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-p152-01
-  edition: vw-tpl-1963-08
-  printed_page:
-  pdf_page: 152
-  row_order: 1
-  key:
-  key_prefix:
-  marker:
-  part_no: 311 198 267 A
-  part_no_norm: 311198267A
-  description: 1 set of piston rings 84 mm dla., with coil spring scraper rings
-  quantity:
-  applicability: |-
-    Engine - 1.5 Lifer
-    (for engines with excessive oil consumption)
-    up to Engine No. 1 100 000
-    comprising:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-k41
-  position_status: suggested
-  bbox_px:
-  - 248
-  - 427
-  - 2405
-  - 748
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311198 267 A
-      description: 1 set of piston rings 84 mm dla., with coil spring scraper rings
-      quantity:
-      applicability: |-
-        Engine - 1.5 Lifer
-        (for engines with excessive oil consumption)
-        up to Engine No. 1 100 000
-        comprising:
-      applicability_inline: false
-      type_and_model:
-      text: 311198 267 A 1 set of piston rings 84 mm dla., with coil spring scraper rings
-      continuation: |-
-        Engine - 1.5 Lifer
-        (for engines with excessive oil consumption)
-        up to Engine No. 1 100 000
-        comprising:
-      min_conf: 338
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311 198 267 A
-      description: 1 set of piston rings 84 mm dia., with coil spring scraper rings
-      quantity:
-      applicability: |-
-        Engine -— 1.5 Liter ;
-        (for engines with excessive oil consumption)
-        up fo Engine No. 1 100 000
-        comprising:
-      applicability_inline: false
-      type_and_model:
-      text: 311 198 267 A 1 set of piston rings 84 mm dia., with coil spring scraper rings
-      continuation: |-
-        Engine -— 1.5 Liter ;
-        (for engines with excessive oil consumption)
-        up fo Engine No. 1 100 000
-        comprising:
-      min_conf: 303
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-p152-02
-  edition: vw-tpl-1963-08
-  printed_page:
-  pdf_page: 152
-  row_order: 2
-  key:
-  key_prefix:
-  marker:
-  part_no: 341 107 309
-  part_no_norm: '341107309'
-  description: Ring - Piston
-  quantity: '8'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-k41
-  position_status: suggested
-  bbox_px:
-  - 247
-  - 700
-  - 2405
-  - 815
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 341107 309
-      description: Ring - Piston
-      quantity: '8'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 341107 309 Ring - Piston .....••................•..•......•..............••.. 8
-      continuation:
-      min_conf: 337
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: '341107309'
-      description: Ring — Piston
-      quantity: '8'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 341107309 Ring — Piston ...... ces ccccecceecceuceccencceuceeasenteunecseeeaes 8
-      continuation:
-      min_conf: 370
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-p152-03
-  edition: vw-tpl-1963-08
-  printed_page:
-  pdf_page: 152
-  row_order: 3
-  key:
-  key_prefix:
-  marker:
-  part_no: 311 107 379
-  part_no_norm: '311107379'
-  description: Coil spring scraper ..ring
-  quantity: '4'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-k41
-  position_status: suggested
-  bbox_px:
-  - 246
-  - 775
-  - 2405
-  - 886
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311107 379
-      description: Coil spring scraper ..ring
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 311107 379 Coil spring scraper ..ring ............................................ . 4
-      continuation:
-      min_conf: 336
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: '311107379'
-      description: Coil spring scraper ring
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 311107379 Coil spring scraper ring 6... .... see eeeeeece cece eee ceen eee eeneeeeeees 4
-      continuation:
-      min_conf: 370
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-p152-04
-  edition: vw-tpl-1963-08
-  printed_page:
-  pdf_page: 152
-  row_order: 4
-  key:
-  key_prefix:
-  marker:
-  part_no: 315 198 267
-  part_no_norm: '315198267'
-  description: 1 set of piston rings 84 mm dla., with coll spring scraper rings
-  quantity:
-  applicability: |-
-    (for engines with excessive oil consumption)
-    from Engine No. HO 000 001 up to H O 703 230
-    comprising:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-k41
-  position_status: suggested
-  bbox_px:
-  - 228
-  - 952
-  - 2405
-  - 1211
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 315198 267
-      description: 1 set of piston rings 84 mm dla., with coll spring scraper rings
-      quantity:
-      applicability: |-
-        (for engines with excessive oil consumption)
-        from Engine No. HO 000 001 up to H O 703 230
-        comprising:
-      applicability_inline: false
-      type_and_model:
-      text: 315198 267 1 set of piston rings 84 mm dla., with coll spring scraper rings
-      continuation: |-
-        (for engines with excessive oil consumption)
-        from Engine No. HO 000 001 up to H O 703 230
-        comprising:
-      min_conf: 337
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 315 198 267
-      description: 1 set of piston rings 84 mm dia., with coll spring scraper rings
-      quantity:
-      applicability: |-
-        (for engines with excessive oil consumption)
-        from Engine No. H 0 000 001 up to HO 703 230
-        comprising: .
-      applicability_inline: false
-      type_and_model:
-      text: 315 198 267 1 set of piston rings 84 mm dia., with coll spring scraper rings
-      continuation: |-
-        (for engines with excessive oil consumption)
-        from Engine No. H 0 000 001 up to HO 703 230
-        comprising: .
-      min_conf: 294
-  disagreements:
-  - applicability
-  confidence: needs checking
-  confidence_reasons:
-  - applicability_differs
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-p152-05
-  edition: vw-tpl-1963-08
-  printed_page:
-  pdf_page: 152
-  row_order: 5
-  key:
-  key_prefix:
-  marker:
-  part_no: 311 107 309 C
-  part_no_norm: 311107309C
-  description: Ring - Piston (upper)
-  quantity: '4'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: "-"
-  position: ill18a18-k41
-  position_status: suggested
-  bbox_px:
-  - 234
-  - 1169
-  - 2405
-  - 1276
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311107 309 C
-      description: Ring - Piston (upper)
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 311107 309 C Ring - Piston (upper) ....•.....•...•...........•.•................ 4
-      continuation:
-      min_conf: 337
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311107309C
-      description: "= Ring — Piston (upper)"
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model: "-"
-      text: "-311107309C = Ring — Piston (upper) ....... 00. cece cece cece ners cece eee eteneeeuees 4 -"
-      continuation:
-      min_conf: 382
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-p152-06
-  edition: vw-tpl-1963-08
-  printed_page:
-  pdf_page: 152
-  row_order: 6
-  key:
-  key_prefix:
-  marker:
-  part_no: 311 107 319
-  part_no_norm: '311107319'
-  description: Ring - Piston (lower)
-  quantity: '4'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: "="
-  position: ill18a18-k41
-  position_status: suggested
-  bbox_px:
-  - 246
-  - 1228
-  - 2405
-  - 1344
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311107 319
-      description: Ring - Piston (lower)
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 311107 319 Ring - Piston (lower) 4
-      continuation:
-      min_conf: 336
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311 107 319
-      description: Ring — Piston (lower)
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model: "="
-      text: 311 107 319 Ring — Piston (lower) ........cccecceceaccucccceceeecesetsensenens 4 =
-      continuation:
-      min_conf: 300
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-p152-07
-  edition: vw-tpl-1963-08
-  printed_page:
-  pdf_page: 152
-  row_order: 7
-  key:
-  key_prefix:
-  marker:
-  part_no: 311 107 379
-  part_no_norm: '311107379'
-  description: Coil spring scraper ring
-  quantity: '4'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-k41
-  position_status: suggested
-  bbox_px:
-  - 228
-  - 1303
-  - 2405
-  - 1411
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311107 379
-      description: Coil spring scraper ring
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 311107 379 Coil spring scraper ring ...........•.•.............................. 4
-      continuation:
-      min_conf: 336
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311 107 379
-      description: Coil spring scraper ring
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: "- 311 107 379 Coil spring scraper ring ..... 02.00 cece cece cece nee c ee ee tee teeentuees 4"
-      continuation:
-      min_conf: 260
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-p152-08
-  edition: vw-tpl-1963-08
-  printed_page:
-  pdf_page: 152
-  row_order: 8
-  key:
-  key_prefix:
-  marker:
-  part_no: 111 198 451
-  part_no_norm: '111198451'
-  description: 1 set of crankshaft bearings
-  quantity:
-  applicability: |-
-    up to Engine No. 3 399 999
-    c:omprising:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-k41
-  position_status: suggested
-  bbox_px:
-  - 247
-  - 1485
-  - 2405
-  - 1694
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: '111198451'
-      description: 1 set of crankshaft bearings
-      quantity:
-      applicability: |-
-        up to Engine No. 3 399 999
-        c:omprising:
-      applicability_inline: false
-      type_and_model:
-      text: ", 111198451 1 set of crankshaft bearings"
-      continuation: |-
-        up to Engine No. 3 399 999
-        c:omprising:
-      min_conf: 234
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 111 198 451
-      description: 4 set of crankshaft bearings ©
-      quantity:
-      applicability: |-
-        up to Engine No. 3 399 999
-        ; comprising:
-      applicability_inline: false
-      type_and_model:
-      text: 111 198 451 4 set of crankshaft bearings ©
-      continuation: |-
-        up to Engine No. 3 399 999
-        ; comprising:
-      min_conf: 301
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-p152-09
-  edition: vw-tpl-1963-08
-  printed_page:
-  pdf_page: 152
-  row_order: 9
-  key:
-  key_prefix:
-  marker:
-  part_no: 111 105 501 A
-  part_no_norm: 111105501A
-  description: Bearing No. 1 - Crankshaft
-  quantity: '1'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-k41
-  position_status: suggested
-  bbox_px:
-  - 245
-  - 1658
-  - 2405
-  - 1755
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 111105 501 A
-      description: Bearing No. 1 - Crankshaft
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 111105 501 A Bearing No. 1 - Crankshaft 1
-      continuation:
-      min_conf: 335
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 111105 501A
-      description: Bearing No. { — Crankshaft
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 111105 501A Bearing No. { — Crankshaft .......0. 0... cece cee eee e nec eennnatene 1
-      continuation:
-      min_conf: 335
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-p152-10
-  edition: vw-tpl-1963-08
-  printed_page:
-  pdf_page: 152
-  row_order: 10
-  key:
-  key_prefix:
-  marker:
-  part_no: 111 105 531 A
-  part_no_norm: 111105531A
-  description: Bearing shell No. 2 Crankshaft
-  quantity: '2'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-k41
-  position_status: suggested
-  bbox_px:
-  - 226
-  - 1716
-  - 2405
-  - 1817
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 111105 531 A
-      description: Bearing shell No. 2 Crankshaft
-      quantity: '2'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 111105 531 A Bearing shell No. 2 Crankshaft ................................... . 2
-      continuation:
-      min_conf: 335
-    tesseract:
-      key:
-      key_prefix:
-      marker: "°"
-      part_no: 111105531A
-      description: Bearing shell No. 2.~ Crankshaft
-      quantity: '2'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: "°111105531A Bearing shell No. 2.~ Crankshaft .........--.cceeeccececcececeeeeeees 2"
-      continuation:
-      min_conf: 376
-  disagreements:
-  - marker
-  confidence: needs checking
-  confidence_reasons:
-  - marker_differs
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-p152-11
-  edition: vw-tpl-1963-08
-  printed_page:
-  pdf_page: 152
-  row_order: 11
-  key:
-  key_prefix:
-  marker:
-  part_no: 111 105 561
-  part_no_norm: '111105561'
-  description: Bearing No. 3 — Crankshaft
-  quantity: '1'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-k41
-  position_status: suggested
-  bbox_px:
-  - 244
-  - 1797
-  - 2405
-  - 1885
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 1111 OS 561
-      description: Bearing No. 3 - Crankshaft
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 1111 OS 561 Bearing No. 3 - Crankshaft •..•..•.....•.•.....•.................... 1
-      continuation:
-      min_conf: 312
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 111 105 561
-      description: Bearing No. 3 — Crankshaft
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 111 105 561 Bearing No. 3 — Crankshaft ........ 0... cect eee s cece tence ene reneces 1
-      continuation:
-      min_conf: 299
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-p152-12
-  edition: vw-tpl-1963-08
-  printed_page:
-  pdf_page: 152
-  row_order: 12
-  key:
-  key_prefix:
-  marker:
-  part_no: 111 105 591
-  part_no_norm: '111105591'
-  description: Bearing No. 4 — Crankshaft
-  quantity: '1'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-k41
-  position_status: suggested
-  bbox_px:
-  - 246
-  - 1866
-  - 2405
-  - 1959
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 1111 OS 591
-      description: Bearing No. 4 Crankshaft
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 1111 OS 591 Bearing No. 4 Crankshaft ........................................ . 1
-      continuation:
-      min_conf: 313
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 111 105 591
-      description: Bearing No. 4 — Crankshaft
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 111 105 591 Bearing No. 4 — Crankshaft .......... 00. eee eee cece tent cent eetnaees 1
-      continuation:
-      min_conf: 300
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-p152-13
-  edition: vw-tpl-1963-08
-  printed_page:
-  pdf_page: 152
-  row_order: 13
-  key:
-  key_prefix:
-  marker:
-  part_no: 111 198 453
-  part_no_norm: '111198453'
-  description: 1 set of crankshaft bearings, O.lS mm u.s.
-  quantity:
-  applicability: |-
-    up to Engine No. 3 399 999
-    comprising:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: |-
-    ;
-    —
-  position: ill18a18-k41
-  position_status: suggested
-  bbox_px:
-  - 221
-  - 2023
-  - 2405
-  - 2269
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 111198 453
-      description: 1 set of crankshaft bearings, O.lS mm u.s.
-      quantity:
-      applicability: |-
-        up to Engine No. 3 399 999
-        comprising:
-      applicability_inline: false
-      type_and_model:
-      text: 111198 453 1 set of crankshaft bearings, O.lS mm u.s.
-      continuation: |-
-        up to Engine No. 3 399 999
-        comprising:
-      min_conf: 337
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 114198 453
-      description: 1 set of crankshaft bearings, 0.25 mm u.s.
-      quantity:
-      applicability: |-
-        up to Engine No. 3 399 999
-        comprising:
-      applicability_inline: false
-      type_and_model: |-
-        ;
-        —
-      text: 114-198 453. 1 set of crankshaft bearings, 0.25 mm u.s.
-      continuation: |-
-        up to Engine No. 3 399 999
-        comprising: ;
-        —
-      min_conf: 325
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-p152-14
-  edition: vw-tpl-1963-08
-  printed_page:
-  pdf_page: 152
-  row_order: 14
-  key:
-  key_prefix:
-  marker:
-  part_no: 111 105 507 A
-  part_no_norm: 111105507A
-  description: Bearing No. t — Crankshaft
-  quantity: '1'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-k41
-  position_status: suggested
-  bbox_px:
-  - 246
-  - 2213
-  - 2405
-  - 2300
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 111 1 OS 507 A
-      description: Bearing No. t - Crankshaft
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 111 1 OS 507. A Bearing No. t - Crankshaft ...•••.••......•....•...........••...•.... 1
-      continuation:
-      min_conf: 300
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 111105507A
-      description: Bearing No. t — Crankshaft
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 111105507A Bearing No. t — Crankshaft ...........ccccccseeececeeeeeesueeueeceens 1
-      continuation:
-      min_conf: 387
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-p152-15
-  edition: vw-tpl-1963-08
-  printed_page:
-  pdf_page: 152
-  row_order: 15
-  key:
-  key_prefix:
-  marker:
-  part_no: 111 105 537 A
-  part_no_norm: 111105537A
-  description: Bearing shell No. 2 - Crankshaft
-  quantity: '2'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-k41
-  position_status: suggested
-  bbox_px:
-  - 246
-  - 2276
-  - 2405
-  - 2380
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 111105 537 A
-      description: Bearing shell No. 2 - Crankshaft
-      quantity: '2'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 111105 537 A Bearing shell No. 2 - Crankshaft , ••...••..••.•••..•......•.•.••.•.... 2
-      continuation:
-      min_conf: 336
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 111 405537 A
-      description: Bearing shell No. 2 — Crankshaft
-      quantity: '2'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 111 405537 A Bearing shell No. 2 — Crankshaft .......... eee eeceeecn cece terete n eens 2
-      continuation:
-      min_conf: 300
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-p152-16
-  edition: vw-tpl-1963-08
-  printed_page:
-  pdf_page: 152
-  row_order: 16
-  key:
-  key_prefix:
-  marker:
-  part_no: 111 105 567
-  part_no_norm: '111105567'
-  description: Bearing No. 3 - Crankshaft
-  quantity: '1'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: "."
-  position: ill18a18-k41
-  position_status: suggested
-  bbox_px:
-  - 246
-  - 2346
-  - 2413
-  - 2444
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 111105 567
-      description: Bearing No. 3 - Crankshaft
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 111105 567 Bearing No. 3 - Crankshaft ............•..•.. · ....•.......•.•••.......
-      continuation:
-      min_conf: 335
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 111 105 567
-      description: Bearing No. 3 — Crankshaft . 0.0.6.0
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model: "."
-      text: 111 105 567 Bearing No. 3 — Crankshaft . 0.0.6.0... eect eee ee eee nner renee eee ne ees 1 .
-      continuation:
-      min_conf: 300
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-p152-17
-  edition: vw-tpl-1963-08
-  printed_page:
-  pdf_page: 152
-  row_order: 17
-  key:
-  key_prefix:
-  marker:
-  part_no: 111 105 597
-  part_no_norm: '111105597'
-  description: Bearing No. 4 - Crankshaft
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-k41
-  position_status: suggested
-  bbox_px:
-  - 248
-  - 2411
-  - 2405
-  - 2519
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 111105 597
-      description: Bearing No. 4 - Crankshaft
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 111105 597. Bearing No. 4 - Crankshaft .....••........••.........................
-      continuation:
-      min_conf: 338
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 111 105 597
-      description: Bearing No. 4 - Crankshaft
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 111 105 597. Bearing No. 4 - Crankshaft ..... 2... -sseee cesses eee e tense ceeteneeeere 9 A
-      continuation:
-      min_conf: 302
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-p152-18
-  edition: vw-tpl-1963-08
-  printed_page:
-  pdf_page: 152
-  row_order: 18
-  key:
-  key_prefix:
-  marker:
-  part_no: 111 198 455
-  part_no_norm: '111198455'
-  description: 1 set of crankshaft bearings, 0.50 mm u.s.
-  quantity:
-  applicability: |-
-    up to Engine No. 3 399 999
-    comprising:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-k41
-  position_status: suggested
-  bbox_px:
-  - 247
-  - 2587
-  - 2405
-  - 2793
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 111198 455
-      description: 1 set of crankshaft bearings, 0.50 mm u.s.
-      quantity:
-      applicability: |-
-        up to Engine No. 3 399 999
-        comprising:
-      applicability_inline: false
-      type_and_model:
-      text: 111198 455 1 set of crankshaft bearings, 0.50 mm u.s.
-      continuation: |-
-        up to Engine No. 3 399 999
-        comprising:
-      min_conf: 337
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 111 198 455
-      description: 1 set of crankshaft bearings, 0.50 mm u.s.
-      quantity:
-      applicability: |-
-        . up to Engine No. 3 399 999 -
-        comprising:
-      applicability_inline: false
-      type_and_model:
-      text: 111 198 455 1 set of crankshaft bearings, 0.50 mm u.s.
-      continuation: |-
-        . up to Engine No. 3 399 999 -
-        comprising:
-      min_conf: 302
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-p152-19
-  edition: vw-tpl-1963-08
-  printed_page:
-  pdf_page: 152
-  row_order: 19
-  key:
-  key_prefix:
-  marker:
-  part_no: 111 105 513 A
-  part_no_norm: 111105513A
-  description: Bearing No. t - Crankshaft
-  quantity: '1'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-k41
-  position_status: suggested
-  bbox_px:
-  - 246
-  - 2761
-  - 2405
-  - 2860
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 111105 513 A
-      description: Bearing No. t - Crankshaft
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 111105 513 A Bearing No. t - Crankshaft .........•....•........................... 1
-      continuation:
-      min_conf: 336
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 111105 513A
-      description: Bearing No. 1 — Crankshaft
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 111105 513A Bearing No. 1 — Crankshaft ........ 00... cece ccc eee cere ene teens 1
-      continuation:
-      min_conf: 337
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-p152-20
-  edition: vw-tpl-1963-08
-  printed_page:
-  pdf_page: 152
-  row_order: 20
-  key:
-  key_prefix:
-  marker:
-  part_no: 111 105 543 A
-  part_no_norm: 111105543A
-  description: Bearing shell No. 2 - Crankshaft
-  quantity: '2'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-k41
-  position_status: suggested
-  bbox_px:
-  - 246
-  - 2828
-  - 2405
-  - 2928
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 111105 543 A
-      description: Bearing shell No. 2 - Crankshaft
-      quantity: '2'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 111105 543 A Bearing shell No. 2 - Crankshaft ..........•...••...•.... ; ........... . 2
-      continuation:
-      min_conf: 336
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 111105543 A
-      description: "= Bearing shell No, 2 ~ Crankshaft"
-      quantity: '2'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 111105543 A = Bearing shell No, 2 ~ Crankshaft ......... 0.0 cece eecer eee cereeeee eens | 2
-      continuation:
-      min_conf: 388
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-p152-21
-  edition: vw-tpl-1963-08
-  printed_page:
-  pdf_page: 152
-  row_order: 21
-  key:
-  key_prefix:
-  marker:
-  part_no: 111 105 573
-  part_no_norm: '111105573'
-  description: Bearing No. 3 - Crankshaft
-  quantity: '1'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-k41
-  position_status: suggested
-  bbox_px:
-  - 246
-  - 2894
-  - 2405
-  - 2987
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 111105 573
-      description: Bearing No. 3 - Crankshaft
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 111105 573 Bearing No. 3 - Crankshaft .............•..............•.....••...... 1
-      continuation:
-      min_conf: 336
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 111105 573
-      description: Bearing No. 3 ~ Crankshaft 0.20
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 111105 573 Bearing No. 3 ~ Crankshaft 0.20... 00.0 ccc cccececcececeeeeecesesveas 1
-      continuation:
-      min_conf: 335
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: 18+A18
-  cross_edition: not_available
-- id: ill18a18-p152-22
-  edition: vw-tpl-1963-08
-  printed_page:
-  pdf_page: 152
-  row_order: 22
-  key:
-  key_prefix:
-  marker:
-  part_no: 111 105 603
-  part_no_norm: '111105603'
-  description: Bearing No. 4 - Crankshaft
-  quantity: '1'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill18a18-k41
-  position_status: suggested
-  bbox_px:
-  - 247
-  - 2964
-  - 2405
-  - 3055
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 111105 603
-      description: Bearing No. 4 - Crankshaft
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 111105 603 Bearing No. 4 - Crankshaft ...•.•..........•••..•••.....•.....•...•.. 1
-      continuation:
-      min_conf: 336
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 111 105 603
-      description: Bearing No, 4 — Crankshaft»
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 111 105 603 Bearing No, 4 — Crankshaft»... 00... 2c cece cece erect eee e ec eeteerees 1
-      continuation:
-      min_conf: 302
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:

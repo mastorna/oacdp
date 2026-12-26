@@ -131,6 +131,60 @@ module Rows
   end
 
   # The confidence rule. Returns [label, reasons].
+  # A third reading (tesseract on an enlarged copy of the page) breaks ties:
+  # where the two main readings differ on a field and the third reads it the
+  # same as one of them, two of the three independent readings agree, and that
+  # value is used. Returns [label, reasons, votes] with votes = {field => value}.
+  def confidence3(pdf, tess, third)
+    label, reasons = confidence(pdf, tess)
+    return [label, reasons, {}] if third.nil? || label == "readings agree"
+    if pdf.nil? || tess.nil?
+      # one main reading and the third: they agree if they read the same
+      # well-shaped part number, quantity and key
+      one = pdf || tess
+      l2, r2 = confidence(one, third)
+      return [label, reasons, {}] unless l2 == "readings agree"
+      return ["readings agree", ["two_of_three_readings"], {}]
+    end
+    # a number of another maker (Bosch "LM 51 LKM 51") that all three
+    # readings read exactly alike: its unusual shape is no sign of a misreading
+    a3 = [pdf, tess, third].map { |r| r["part_no"].to_s.gsub(/\s+/, " ").strip }
+    if reasons == ["bad_shape"] && a3.uniq.length == 1 && a3.first.gsub(/\W/, "").length >= 5
+      return ["readings agree", ["all_three_readings_alike"], {}]
+    end
+    votes = {}
+    left = reasons.dup
+    a, b, c = [pdf, tess, third].map { |r| Parts.norm_part(r["part_no"]) }
+    if left.include?("part_no_differs") || left.include?("bad_shape")
+      win = [a, b].find { |x| x == c && norm_shape_ok?(x) }
+      if win
+        votes["part_no"] = win == a ? pdf["part_no"] : tess["part_no"]
+        left -= %w[part_no_differs bad_shape]
+      end
+    end
+    if left.include?("qty_differs") && qty_s(third["quantity"]) && [qty_s(pdf["quantity"]), qty_s(tess["quantity"])].include?(qty_s(third["quantity"]))
+      votes["quantity"] = third["quantity"]
+      left -= ["qty_differs"]
+    end
+    if left.include?("key_differs") && third["key"] && [pdf["key"], tess["key"]].include?(third["key"])
+      votes["key"] = third["key"]
+      left -= ["key_differs"]
+    end
+    if left.include?("marker_differs") && [pdf["marker"].nil?, tess["marker"].nil?].include?(third["marker"].nil?)
+      votes["marker"] = third["marker"]
+      left -= ["marker_differs"]
+    end
+    if left.include?("applicability_differs")
+      dc = Readings.digits(third["applicability"])
+      if dc && [Readings.digits(pdf["applicability"]), Readings.digits(tess["applicability"])].include?(dc)
+        votes["applicability"] = third["applicability"]
+        left -= ["applicability_differs"]
+      end
+    end
+    return [label, reasons, {}] if left.length == reasons.length
+    [left.empty? ? "readings agree" : "needs checking", left + ["third_reading_decided"], votes]
+  end
+
   def confidence(pdf, tess)
     reasons = []
     if pdf.nil? || tess.nil?
@@ -165,8 +219,9 @@ module Rows
     pairs.sort_by { |a, b| (a || b)[:box][1] }
   end
 
-  def for_page(page, tess_lines, pdf_lines, w, h, slug)
+  def for_page(page, tess_lines, pdf_lines, w, h, slug, third_lines = nil)
     readers = { "pdf_text" => pdf_lines, "tesseract" => tess_lines }
+    readers["third"] = third_lines if third_lines
     colx = readers.transform_values { |ls| Readings.qty_column_x(ls) }
     items = readers.to_h do |name, ls|
       cx = colx[name]
@@ -175,16 +230,30 @@ module Rows
       not_item = lambda do |l|
         l[:words].all? { |_t, _c, xc| xc > cx - COL } ||
           l[:text].match?(COLOUR_START_RE) ||
-          l[:text].match?(/\A\W*(?:\S\W+)?(?:up\s?to|from|Chassis\s+No|Engine\s+No)\b/i)
+          l[:text].match?(/\A\W*(?:\S\W+)?(?:up\s?to|from|Chassis\s+No|Engine\s+No)\b/i) ||
+          # the end of a chassis or engine number wrapped onto its own line ("117 902")
+          l[:text].strip.match?(/\A[-–—~.,:;\s]*\d{1,3}(?:\s+\d{3})+[\s.,;:)]*\z/)
       end
       [name, Readings.items_for(body_lines(ls, h), h, not_item: not_item)]
     end
     # row ids use the printed page, or "pNNN" (PDF page) when it is unknown or not unique
     printed = page["_id_page"] || page["printed_page"] || "p#{page['pdf_page']}"
+    # the third reading's items, matched to the tesseract reading's items by their text
+    third_of = {}
+    if items["third"]
+      %w[tesseract pdf_text].each do |name|
+        tl = items[name]
+        idx3 = Parts.align(tl.map { |i| Parts.squash(i[:text]) }, items["third"].map { |i| Parts.squash(i[:text]) })
+        tl.each_with_index { |it, i| third_of[it.object_id] = items["third"][idx3[i]] if idx3[i] }
+      end
+    end
     merge(items["pdf_text"], items["tesseract"]).each_with_index.map do |(pi, ti), n|
       rd = { "pdf_text" => pi && fields(pi, colx["pdf_text"]), "tesseract" => ti && fields(ti, colx["tesseract"]) }
+      t3 = (ti && third_of[ti.object_id]) || (pi && third_of[pi.object_id])
+      th = t3 && fields(t3, colx["third"])
+      rd["third"] = th if th
       rd.each_value { |x| check_prefix!(x, page["illustration"]) }
-      label, reasons = confidence(rd["pdf_text"], rd["tesseract"])
+      label, reasons, votes = confidence3(rd["pdf_text"], rd["tesseract"], th)
       # layouts the machine does not parse yet: kept verbatim, always checked by a person
       extra = []
       extra << "sp_set_layout" if page["layout"] == "sp_set"
@@ -217,6 +286,14 @@ module Rows
         "confidence" => label, "confidence_reasons" => reasons,
         "status" => "unverified", "reviewed_by" => nil, "reviewed_at" => nil, "corrections" => []
       }
+      votes.each do |f, v|
+        if f == "part_no"
+          row["part_no_norm"] = Parts.norm_part(v)
+          row["part_no"] = canonical(row["part_no_norm"]) || v
+        else
+          row[f] = v
+        end
+      end
       row["quantity"] = row["quantity"].map(&:to_s) if row["quantity"].is_a?(Array)
       Parts.derive!(row)
       row
@@ -243,5 +320,145 @@ module Rows
       r["position"] = current
     end
     out.values
+  end
+end
+
+# Choosing a row's description from its readings, word by word.
+#
+# The book's descriptions repeat a small vocabulary ("Bolt, hex. head",
+# "Brake line from master cylinder to T-piece"). A word that the readings of
+# the whole book use again and again is a word of the book; a word read once
+# ("cylinde'r") is usually a misreading. For each row, each reading's words
+# are tidied (stray marks inside a word, accents tesseract adds, "=" read for
+# "-") where the tidied word is a word of the book, a word still unknown is
+# replaced by the other readings' word at the same place when that one is
+# known, and the reading with the most known words is used. Nothing is
+# invented: every word comes from one of the readings.
+module Desc
+  module_function
+
+  ACCENTS = { "é" => "e", "è" => "e", "ê" => "e", "ë" => "e", "á" => "a", "à" => "a", "â" => "a", "ä" => "a",
+              "í" => "i", "ì" => "i", "î" => "i", "ï" => "i", "ó" => "o", "ò" => "o", "ô" => "o", "ö" => "o",
+              "ú" => "u", "ù" => "u", "û" => "u", "ü" => "u", "—" => "-", "–" => "-", "=" => "-" }.freeze
+
+  def key(w)
+    w.downcase.gsub(/\A[^a-z0-9]+|[^a-z0-9]+\z/, "")
+  end
+
+  # words of the book: read by both kinds of reader (the text layer and
+  # tesseract), so a reader's own habit ("eee" for leader dots) is not one
+  def vocab(pdf_descriptions, tess_descriptions)
+    count = lambda do |ds|
+      c = Hash.new(0)
+      ds.compact.each { |d| d.split.each { |w| k = key(w); c[k] += 1 unless k.empty? } }
+      c
+    end
+    a, b = count.call(pdf_descriptions), count.call(tess_descriptions)
+    v = Hash.new(0)
+    a.each { |k, n| m = [n, b[k]].min; v[k] = m if m.positive? }
+    v
+  end
+
+  def known?(w, v, min)
+    k = key(w)
+    return true if k.empty? || k.match?(/\A[\d.,x\/-]+\z/)
+    # a lone capital is a suffix or size letter ("211 609 701 E", "6 V");
+    # a lone small letter is a word of the book only if it is common ("x")
+    return true if k.length == 1 && w.match?(/\A[^a-z]*[A-Z][^a-z]*\z/)
+    v[k] >= (k.length == 1 ? min * 25 : min)
+  end
+
+  def one_edit?(a, b)
+    return false if (a.length - b.length).abs > 1 || a == b
+    if a.length == b.length
+      a.chars.zip(b.chars).count { |x, y| x != y } == 1
+    else
+      s, l = [a, b].sort_by(&:length)
+      (0..s.length).any? { |i| l[0...i] + l[i + 1..] == s }
+    end
+  end
+
+  # a misread word one letter away from a common word of the book ("plece")
+  def near_word(k, v)
+    return nil if k.length < 4 || !k.match?(/\A[a-z-]+\z/) || v[k] > 2
+    @common ||= {}
+    common = (@common[v.object_id] ||= v.select { |w, c| c >= 20 && w.length >= 3 && w.match?(/\A[a-z-]+\z/) }.keys)
+    c = common.select { |w| one_edit?(k, w) }
+    c.length == 1 ? c.first : nil
+  end
+
+  def recase(word, core_old, core_new)
+    core_new = core_new.capitalize if core_old[0] =~ /[A-Z]/
+    core_new = core_new.upcase if core_old.length > 1 && core_old == core_old.upcase
+    word.sub(core_old, core_new)
+  end
+
+  # the word tidied, if the tidied form is a word of the book
+  def tidy(w, v, min, others = [])
+    w = w.sub(/\A['`’:;,]+(?=[A-Za-z])/, "")
+    return w if known?(w, v, min)
+    cands = [w.gsub(/[ÉéèêëáàâäíìîïóòôöúùûüÜÖÄ—–=]/) { |c| ACCENTS[c.downcase] || c },
+             w.gsub(/(?<=[a-z])['`’,:;](?=[a-z])/i, ""),
+             w.gsub(/[ÉéèêëáàâäíìîïóòôöúùûüÜÖÄ—–=]/) { |c| ACCENTS[c.downcase] || c }.gsub(/(?<=[a-z])['`’,:;](?=[a-z])/i, "")]
+    found = cands.find { |c| c != w && known?(c, v, min) }
+    return found if found
+    core = w[/[A-Za-z][A-Za-z-]*[A-Za-z]/]
+    # only where the readings disagree on the word: a rare word that every
+    # reading has ("plane") is the book's own
+    return w if others.include?(key(w))
+    nw = core && near_word(core.downcase, v)
+    nw ? recase(w, core, nw) : w
+  end
+
+  def score(words, v, min)
+    return -99 if words.empty?
+    # stray marks between words (":", "..") count against a reading
+    marks = words[0...-1].count { |w| key(w).empty? && !w.match?(/\A[-–—+&\/]\z/) }
+    known = words.count { |w| known?(w, v, min) && !key(w).empty? }
+    unknown = words.count { |w| !known?(w, v, min) }
+    known - unknown - 0.3 * marks
+  end
+
+  # leader dots read as letters or numbers ("ccc cece", "6.0.00") and stray
+  # marks at either end of a description
+  def trim(words, v, min)
+    junk = ->(w) { k = key(w); k.empty? || w.match?(/\A[\d.]*\.[\d.]*\.[\d.]*\z/) || (w.match?(/\A[«»•·.,:;ceonrt]*(?:ee|cc|oo|«)[«»•·.,:;ceonrt]*\z/) && !known?(w, v, min)) }
+    words = words.drop_while { |w| key(w).empty? && !w.match?(/\A\d/) }
+    words = words[0...-1] while words.length > 1 && junk.call(words.last) && !words.last.match?(/\A[)\]]\z/)
+    words
+  end
+
+  # best description from the readings' descriptions (first = the usual choice)
+  def best(cands, v, min: 4)
+    all = cands.compact
+    cands = all.uniq
+    return nil if cands.empty?
+    keysets = cands.map { |d| d.split.map { |w| key(w) } }
+    fixed = cands.each_with_index.map do |d, i|
+      others = keysets.each_with_index.reject { |_k, j| j == i }.flat_map(&:first)
+      # readings that all read the same words: those words are the book's own
+      others = keysets[i] if cands.length == 1 && all.length > 1
+      d.split.map { |w| tidy(w, v, min, others) }
+    end
+    # an unknown word: the other readings' known word at the same place
+    fixed = fixed.each_with_index.map do |ws, i|
+      others = fixed.each_with_index.reject { |_o, j| j == i }.map(&:first)
+      maps = others.map { |o| [o, Parts.align(ws.map { |x| key(x) }, o.map { |x| key(x) }, min: 0.5)] }
+      ws.each_with_index.map do |w, k|
+        next w if known?(w, v, min)
+        # only a word spelled much the same: a misreading, not a different word
+        maps.filter_map { |o, m| m[k] && o[m[k]] }.find do |a|
+          known?(a, v, min) && !key(a).empty? && (key(a).length - key(w).length).abs <= 2 && Parts.ratio(key(a), key(w)) >= 0.6
+        end || w
+      end
+    end
+    fixed = fixed.map { |ws| trim(ws, v, min) }
+    # the usual choice (first), repaired, unless it still has an unknown word
+    # and another reading of about the same length has none of them
+    first = fixed.first
+    unknown = ->(ws) { ws.count { |w| !known?(w, v, min) } }
+    return first.join(" ") if unknown.call(first).zero?
+    alts = fixed.drop(1).select { |ws| ws.length <= first.length * 1.5 + 2 && unknown.call(ws) < unknown.call(first) && score(ws, v, min) >= score(first, v, min) }
+    (alts.max_by { |ws| score(ws, v, min) } || first).join(" ")
   end
 end

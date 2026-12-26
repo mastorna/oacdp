@@ -332,3 +332,9 @@ html.pp-noscroll, html.pp-noscroll body { overflow: hidden; }
 .pp-dend.pp-sel { animation: pp-endpulse 1.6s cubic-bezier(.2,.8,.2,1) infinite; }
 @keyframes pp-endpulse { 0% { transform: scale(.6); opacity: 1; } 70% { transform: scale(1.4); opacity: .15; } 100% { transform: scale(1.4); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .pp-dend.pp-sel { animation: none; } }
+
+/* combined illustration (1+A1): one card per drawing */
+.pp-chooser { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.pp-chooser-card { display: flex; flex-direction: column; gap: 6px; padding: 20px; text-decoration: none; color: inherit; }
+.pp-chooser-card:hover, .pp-chooser-card:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.pp-chooser-num { font-size: 1.25rem; font-weight: 600; }

@@ -4,7 +4,7 @@
 edition:
   id: vw-tpl-1963-08
   title: VW Transporter Parts List 1960-1967 (August 1963)
-  source_file: August 1963 VW Transporter Parts List 1960-1967.pdf
+  source_file: August_1963_VW_Transporter_Parts_List_1960-1967.pdf
   source_sha256: 9ca023e3b7704c381f4f8f21fe8c02e9d993d4c519952de89595786fa95611a9
 illustration:
   number:
@@ -23,9 +23,9 @@ illustration:
     - 710
     - 711
 conventions:
-  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4). No AI or person reading.'
+  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4; third = tesseract 5 on the page enlarged 1.5 times, used only to break ties). No AI or person reading.'
   part_no: the chosen reading's part number with the book's usual spacing ("211 609 237 C") when its shape is recognised, otherwise as read; each reading's raw text is in readings
-  confidence: '"readings agree" or "needs checking"; computed only from the two machine readings and the part-number shape rules'
+  confidence: '"readings agree" or "needs checking"; computed only from the machine readings and the part-number shape rules. Where the two main readings differ and the third reads a field as one of them, two of three agree and that value is used (reason third_reading_decided)'
   cross_edition: 'Main Group 6 only: whether the part number also appears in tesseract''s reading of the site''s 1958-67 scans. Not found does not mean wrong.'
   position: 'suggested: a keyed row starts a position; following rows without a key join it'
   status: unverified until a person confirms or corrects the row
@@ -141,8 +141,8 @@ rows:
   - '1'
   - '1'
   applicability: |-
-    LKL 23 silver grey
-    LKL 28 grey ....................•......•.•......... , ... , ..
+    LKL 23 Silver Grey... ... cece cee eee ee ee ee ete ene
+    LKL 28 ek) a a
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -197,15 +197,32 @@ rows:
         LKL 23 Silver grey 2... ce cece cee cee eee teen eee 1 kg
         LKL 28 ce a 1kg
       min_conf: 387
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: L 21 LKL 21
+      description: pearl grey
+      quantity:
+      - '1'
+      - '1'
+      - '1'
+      applicability: |-
+        LKL 23 Silver Grey... ... cece cee eee ee ee ee ete ene
+        LKL 28 ek) a a
+      applicability_inline: false
+      type_and_model:
+      text: L 21 LKL 21 pearl grey ..... cece cee eee eee eee tee tee ene 1 kg
+      continuation: |-
+        LKL 23 Silver Grey... ... cece cee eee ee ee ee ete ene 1 kg
+        LKL 28 ek) a a 1 kg
+      min_conf: 388
   disagreements:
   - part_no
-  - quantity
-  - applicability
   confidence: needs checking
   confidence_reasons:
   - bad_shape
-  - qty_differs
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -271,6 +288,23 @@ rows:
       text: L 314 LKL 31 dove blue 2.1... . cece eee eee eee nee ee nnes 1kg
       continuation: LKL 37 medium blue ........-.. 2. cece eee eee e ee eee eee n eens 1kg
       min_conf: 389
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: L 31 LKL 31
+      description: dove blue
+      quantity: '1'
+      applicability: |-
+        LKL 37 medium blue ............ cece cece re cee ec acee essence
+        L At LKL 41 ee ee
+      applicability_inline: false
+      type_and_model:
+      text: L 31 LKL 31 dove blue ....... cece cece cee eee eee een e eens 1kg
+      continuation: |-
+        LKL 37 medium blue ............ cece cece re cee ec acee essence 1kg
+        L At LKL 41 ee ee 1 kg
+      min_conf: 390
   disagreements:
   - part_no
   - applicability
@@ -410,6 +444,19 @@ rows:
       text: L53 . LKL53 sealing-wax red 2.0.0... cee cece eee eee eens eees 1kg
       continuation: LKL 59 cherry redo... cece cece tee eeeeteneneeee 1kg
       min_conf: 413
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: L53  LKL 53
+      description: sealing-wax red 0.0.0
+      quantity: '1'
+      applicability: LKL 59 Cherry red 2... ccc ccc ec ce eee eee teen eens
+      applicability_inline: false
+      type_and_model:
+      text: L53) . LKL 53 sealing-wax red 0.0.0... . ccc eee e eee eee e eee eeeee 1 kg
+      continuation: LKL 59 Cherry red 2... ccc ccc ec ce eee eee teen eens 1kg
+      min_conf: 413
   disagreements:
   - part_no
   confidence: needs checking
@@ -495,6 +542,26 @@ rows:
         LKE 63 post-office yellow (semi-gloss) ...........-.ee eee eee 1 kg
         LKF 63 post-office yellow (glossy) .........0. cece eee eee eens 1 kg
       min_conf: 389
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: L 62 LKL 62 Le
+      description: a a
+      quantity:
+      - '1'
+      - '1'
+      - '1'
+      applicability: |-
+        LKE 63 post-office yellow (semi-gloss) ..........22 eee ee eee
+        LKF 63 post-office yellow (glossy) ............ ee eee eee eee
+      applicability_inline: false
+      type_and_model:
+      text: L 62 LKL 62 Le) a a 1 kg
+      continuation: |-
+        LKE 63 post-office yellow (semi-gloss) ..........22 eee ee eee 1 kg
+        LKF 63 post-office yellow (glossy) ............ ee eee eee eee 1 kg
+      min_conf: 390
   disagreements:
   - part_no
   - applicability
@@ -586,6 +653,29 @@ rows:
       text: L70X grey silver 66 22... ccc cc cc eee cee eee ete eee ikg
       continuation:
       min_conf: 415
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: L70X
+      description: grey Silver 66 0.1
+      quantity:
+      - '1'
+      - '1'
+      applicability: |-
+        LKL 73 chestnut brown ....... ccc cece eee eee eee reece eee eeee
+        LKL 75 light beige 2... cece ccc eee eee tee tence
+        LKL 76 brown-beige ........ cece eee eect eee rect e ete eeeees
+        LKL 80 white-grey ..... 0. cece eee eee te teen teen e eee
+      applicability_inline: false
+      type_and_model:
+      text: L70X grey Silver 66 0.1... ccc ccc cee eee tence eens ikg
+      continuation: |-
+        LKL 73 chestnut brown ....... ccc cece eee eee eee reece eee eeee 1 kg
+        LKL 75 light beige 2... cece ccc eee eee tee tence 1kg
+        LKL 76 brown-beige ........ cece eee eect eee rect e ete eeeees 1kg
+        LKL 80 white-grey ..... 0. cece eee eee te teen teen e eee 1 kg
+      min_conf: 416
   disagreements:
   - part_no
   confidence: needs checking
@@ -713,6 +803,19 @@ rows:
       text: LKL 80 whife-grey . 6.0... . cece ce cee ee eee ete tebe eens 1 kg
       continuation:
       min_conf: 620
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: L82  LKL 82
+      description: silver White 2.0.0.0
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: L82 .- LKL 82 silver White 2.0.0.0... ccc ce eee ee ce ee eee e ence eens 1 kg
+      continuation:
+      min_conf: 417
   disagreements:
   - part_no
   confidence: needs checking
@@ -736,7 +839,7 @@ rows:
   marker:
   part_no: L 84 LKL 84
   part_no_norm: L84LKL84
-  description: White 2.0.2 cece eee cee ee eee ene e ener e nee teeee
+  description: White 2.0.2 cece eee cee ee eee ene e ener e
   quantity:
   applicability:
   applicability_inline: false
@@ -835,6 +938,19 @@ rows:
       text: L82 - LKL 82 silver White 0.2.2.0... ccc eee cence teen naee 1kg
       continuation:
       min_conf: 417
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: L 84 LKL 84
+      description: While 2.0
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: L 84 LKL 84 While 2.0... ccc eee ce cee ee eee eee e ee eee eee eens 1 kg
+      continuation:
+      min_conf: 392
   disagreements:
   - part_no
   confidence: needs checking
@@ -902,11 +1018,23 @@ rows:
       text: L 87 LKL 87 pearl white 2.0.0... ec cece ee etree ence teens 1kg
       continuation: L249 dove grey ..... ce cece reece ee eee cece t ene eens 1 kg
       min_conf: 392
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: L 87 LKL 87
+      description: pearl white 2.0.0
+      quantity:
+      applicability: L 249 Gove Grey... cece ce cee ce ee eee teen ete ees
+      applicability_inline: false
+      type_and_model:
+      text: L 87 LKL 87 pearl white 2.0.0... 0... cece cee ce eee eee teen ens 1kg
+      continuation: L 249 Gove Grey... cece ce cee ce ee eee teen ete ees 1kg
+      min_conf: 392
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1023,11 +1151,23 @@ rows:
       text: L 282 LKL 282 lotus white 2.0... . ccc cece ete rece reece ee eeeenres 1kg
       continuation:
       min_conf: 391
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 282 LKL 282
+      description: lotus whife
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: L 282 LKL 282 lotus whife ............ee eens sec e ee cece eee eee e nes 1 kg
+      continuation:
+      min_conf: 392
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1089,11 +1229,30 @@ rows:
       text: L 289 LKL 289 blue white ......... cece cece eee cette eaten en eeens 1kg
       continuation:
       min_conf: 392
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 289 LKL 289
+      description: blue white
+      quantity:
+      - '1'
+      - '1'
+      - '1'
+      applicability: |-
+        LKL 314 SANd GION ..... eee eee cree eee cence ence eeees
+        LKL 342 Palm Green ....... cece cece eee eee tee cette eeeeee
+      applicability_inline: false
+      type_and_model:
+      text: L 289 LKL 289 blue white ..... 0... cece were ee cere rece tence eees 1 kg
+      continuation: |-
+        LKL 314 SANd GION ..... eee eee cree eee cence ence eeees 1 kg
+        LKL 342 Palm Green ....... cece cece eee eee tee cette eeeeee 1 kg
+      min_conf: 392
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1111,7 +1270,7 @@ rows:
   marker:
   part_no: '311'
   part_no_norm: '311'
-  description: sand green
+  description: '0'
   quantity: '1'
   applicability: LKL 312 palm green ...... cece eee eee e een eee te eeeenetes
   applicability_inline: false
@@ -1277,11 +1436,23 @@ rows:
       text: L 325 LKL 325 MOUSE GleY ..... eee eect ete eet e reer eect eeeerees 1 kg
       continuation:
       min_conf: 393
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 325 LKL 325
+      description: MOUSE GFCY
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: L 325 LKL 325 MOUSE GFCY .... cece cece eter eee e nee eee eneees 1 kg
+      continuation:
+      min_conf: 394
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1343,11 +1514,23 @@ rows:
       text: L 345 LKL 345 light grey . 0... cece cece cere tree eee nese nnee 1kg
       continuation:
       min_conf: 393
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 345 LKL 345
+      description: light grey
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: L 345 LKL 345 light grey 2... cece cece cee cee cee tetera eee eenes 1kg
+      continuation:
+      min_conf: 394
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1409,11 +1592,23 @@ rows:
       text: L 346 LKL 346 MANGO GrEEN ... cece eee eee eee nett eee ees 1 kg
       continuation:
       min_conf: 393
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 346 LKL 346
+      description: MANGO GFEEN
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: L 346 LKL 346 MANGO GFEEN .... cee ec eee eee ee ee cette ee eeeeene 1 kg
+      continuation:
+      min_conf: 394
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1433,7 +1628,7 @@ rows:
   part_no_norm: 347LKL347
   description: sea gull grey
   quantity: '1'
-  applicability: "N"
+  applicability: N
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -1456,11 +1651,11 @@ rows:
       part_no: 347 LKL 347
       description: sea gull grey
       quantity: '1'
-      applicability: "N"
+      applicability: N
       applicability_inline: false
       type_and_model:
       text: c:, L 347 LKL 347 sea gull grey ................................... , .. . 1 kg
-      continuation: "N"
+      continuation: N
       min_conf: 114
     tesseract:
       key:
@@ -1475,11 +1670,23 @@ rows:
       text: L 347 LKL 347 sea gull grey .. 1... cee ccc cece eee nets 1kg
       continuation:
       min_conf: 393
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 347 LKL 347
+      description: sea gull grey
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: L 347 LKL 347 sea gull grey ..... 6... cee eee ee tee teen ete 1kg
+      continuation:
+      min_conf: 394
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1541,6 +1748,19 @@ rows:
       text: L 360 LKL 360 sea blue .. 1... ke cee eee et eee eee eeans 1 kg
       continuation:
       min_conf: 395
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 360 LKL 360
+      description: sea blue 2.0
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: L 360 LKL 360 sea blue 2.0... ee cee eee eee eee nen 1 kg
+      continuation:
+      min_conf: 396
   disagreements:
   - part_no
   confidence: needs checking
@@ -1651,6 +1871,19 @@ rows:
       text: L 380 LKL 380 turquoise ...... Cee nee eee teen eee nas 1kg
       continuation:
       min_conf: 394
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 380 LKL 380
+      description: turquoise
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: L 380 LKL 380 turquoise ...... eee eee e eee e eee e eee eee eees 1 kg
+      continuation:
+      min_conf: 394
   disagreements:
   - part_no
   confidence: needs checking
@@ -1736,11 +1969,23 @@ rows:
       text: L 456 LKL 456 ruby red oo. cc eee eee ccc ce cee ene e ee eee tee reas 1kg
       continuation:
       min_conf: 394
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 456 LKL 456
+      description: ruby red
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: L 456 LKL 456 ruby red... eee ee ccc ee cette teen eeeees 1 kg
+      continuation:
+      min_conf: 394
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1788,6 +2033,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: L 466 silver beige ...... 2... . cece cece ee ene nent eee eeee 1kg
+      continuation:
+      min_conf: 394
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '466'
+      description: silver beige 22.0
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: L 466 silver beige 22.0... cece ee cee eee teen ences 1kg
       continuation:
       min_conf: 394
   disagreements:
@@ -1857,11 +2115,23 @@ rows:
       text: L 472 LKL 472 beige grey ........ cece cece eee eee e ener netnens 1kg
       continuation:
       min_conf: 396
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 472 LKL 472
+      description: beige grey
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: L 472 LKL 472 beige grey ...... 0... eee ecw ee eee tence ete eeeees 1 kg
+      continuation:
+      min_conf: 396
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1927,11 +2197,23 @@ rows:
       text: L 512 LKL 512 velvet Green 20... cee eee tenet ees 1kg
       continuation:
       min_conf: 393
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 512 LKL 512
+      description: velvet Green
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: L 512 LKL 512 velvet Green 2... cece eee teens 1 kg
+      continuation:
+      min_conf: 394
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1981,6 +2263,19 @@ rows:
       text: L 528 co 1kg
       continuation:
       min_conf: 395
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '528'
+      description: ok)
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: L 528 ok) 1kg
+      continuation:
+      min_conf: 396
   disagreements:
   - part_no
   confidence: needs checking
@@ -2048,6 +2343,19 @@ rows:
       text: L555 LKL 555 fizilan red 2.0... cece ee enter eeneeeeees 1 kg
       continuation:
       min_conf: 430
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 555 LKL 555
+      description: fizian red
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: L 555 LKL 555 fizian red 2... ccc cee cece eee cent ee eees 1 kg
+      continuation:
+      min_conf: 398
   disagreements:
   - part_no
   confidence: needs checking
@@ -2115,11 +2423,23 @@ rows:
       text: L 567 LKL 567 Ae) a 1kg
       continuation:
       min_conf: 395
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 567 LKL 567
+      description: 2) a
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: L 567 LKL 567 2) a 1 kg
+      continuation:
+      min_conf: 396
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2185,11 +2505,23 @@ rows:
       text: L 680 LKL 680 cumulus white ........e cece cece ene e ence nee e eens 1kg
       continuation:
       min_conf: 396
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 680 LKL 680
+      description: cumulus white
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: L 680 LKL 680 cumulus white ..... 0... ccc c cece eee cece erence eeees . 1 kg
+      continuation:
+      min_conf: 396
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2207,7 +2539,7 @@ rows:
   marker:
   part_no: '693'
   part_no_norm: '693'
-  description: grey silver ..
+  description: grey silver
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -2239,6 +2571,19 @@ rows:
       text: L 693 grey silver .. 6... ccc eee e eee ete eee en eens 1 kg
       continuation:
       min_conf: 395
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: L693
+      description: grey silver
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: L693 grey silver 6... cece ee cee eee recente rere er enes 1 kg
+      continuation:
+      min_conf: 444
   disagreements:
   - part_no
   confidence: needs checking
@@ -2306,11 +2651,23 @@ rows:
       text: LM 10 LKM 10 Mixing enamel, green ........ 00. e eee eee 1kg
       continuation:
       min_conf: 315
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: LM 10 LKM 10
+      description: Mixing enamel, green
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: LM 10 LKM 10 Mixing enamel, green ......... 2 eee eee eer cee eens 1 kg
+      continuation:
+      min_conf: 315
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2370,6 +2727,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: LM 114 LKM 11 Mixing enamel, dark green ............ 000 cee ee eae 1 kg
+      continuation:
+      min_conf: 316
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: LM 11 LKM 11
+      description: Mixing enamel, dark green
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: LM 11 LKM 11 Mixing enamel, dark green ........-..2 0c esse eee enes 1 kg
       continuation:
       min_conf: 316
   disagreements:
@@ -2439,6 +2809,19 @@ rows:
       text: LM 30 LKM 30 Mixing enamel, medium blue ...............22 02000 es 1 kg
       continuation:
       min_conf: 316
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: LM 30 LKM 30
+      description: Mixing enamel, medium blue
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: LM 30 LKM 30 Mixing enamel, medium blue ......... 0.0.0.0 ee eee ees 1 kg
+      continuation:
+      min_conf: 316
   disagreements:
   - part_no
   confidence: needs checking
@@ -2463,9 +2846,7 @@ rows:
   part_no: LM 40 LKM40
   part_no_norm: LM40LKM40
   description: Mixing enamel, black
-  quantity:
-  - '1'
-  - '1'
+  quantity: '1'
   applicability: LM SO LKM SD Mixing enamel, fiery-red
   applicability_inline: false
   chassis_from:
@@ -2510,13 +2891,25 @@ rows:
       text: LM 40 LKM 40 Mixing enamel, black .........00 02... eee e eee eee eee 1 kg
       continuation:
       min_conf: 315
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: LM 40 LKM 40
+      description: Mixing enamel, black
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: LM 40 LKM 40 Mixing enamel, black ................. bene e eee enees 1 kg
+      continuation:
+      min_conf: 315
   disagreements:
   - part_no
-  - quantity
   confidence: needs checking
   confidence_reasons:
   - bad_shape
-  - qty_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2564,6 +2957,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: LM 50 LKM 50 Mixing enamel, fiery-red 0.6... 1 kg
+      continuation:
+      min_conf: 316
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: LM 50 LKM 50
+      description: Mixing enamel, fiery-red ..
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: LM 50 LKM 50 Mixing enamel, fiery-red .. 0... cece eee eee eee 1 kg
       continuation:
       min_conf: 316
   disagreements:
@@ -2633,11 +3039,23 @@ rows:
       text: LM 51 LKM 51 Mixing enamel, ruby red ....... 0.02 e cece reece eens 1 kg
       continuation:
       min_conf: 315
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: LM 51 LKM 51
+      description: Mixing enamel, ruby red
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: LM 51 LKM 51 Mixing enamel, ruby red ....... 0.00 cee cee eee eens 1 kg
+      continuation:
+      min_conf: 315
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2699,11 +3117,23 @@ rows:
       text: LM 60 LKM 60 Mixing enamel, yellow ........-..0cc sees eee ee renee 1 kg
       continuation:
       min_conf: 315
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: LM 60 LKM 60
+      description: Mixing enamel, yellow
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: LM 60 LKM 60 Mixing enamel, yellow ...........cce eee e ee ee eee ete 1 kg
+      continuation:
+      min_conf: 316
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2763,6 +3193,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: LM 61 LKM 61 Mixing enamel, ocherous ...........00 eevee ee eres 1 kg
+      continuation:
+      min_conf: 316
+    third:
+      key: 0
+      key_prefix:
+      marker:
+      part_no: 000 e
+      description: cee e etter
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: LM 61 LKM 61 Mixing enamel, ocherous ...........0 000 e cee e etter 1 kg
       continuation:
       min_conf: 316
   disagreements:
@@ -2831,6 +3274,19 @@ rows:
       text: LM 70 LKM 70 Mixing enamel, red-brown ..........00 000 eee een aees 1 kg
       continuation:
       min_conf: 316
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: LM 70 LKM 70
+      description: Mixing enamel, red-brown
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: LM 70 LKM 70 Mixing enamel, red-brown ......... 00. 0c eee eee eens 1 kg
+      continuation:
+      min_conf: 316
   disagreements:
   - part_no
   confidence: needs checking
@@ -2896,6 +3352,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: LM 80 LKM 80 Mixing enamel, white 2.0.0.0... 20.0000. e eee eee eee 1 kg
+      continuation:
+      min_conf: 317
+    third:
+      key: 80
+      key_prefix:
+      marker:
+      part_no: 02006 c
+      description: ee ee eee eee
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: LM 80 LKM 80 Mixing enamel, white ............. 02006 c ee ee eee eee 1 kg
       continuation:
       min_conf: 317
   disagreements:
@@ -2973,11 +3442,23 @@ rows:
       text: LM 90 LKM 90 Mixing enamel, aluminium colored ...........00 eee. 1 kg
       continuation:
       min_conf: 317
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: LM 90 LKM 90
+      description: Mixing enamel, aluminium colored
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: LM 90 LKM 90 Mixing enamel, aluminium colored ...........0 00. eee. 1 kg
+      continuation:
+      min_conf: 317
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3027,6 +3508,19 @@ rows:
       text: L 31.1 dove blue ...... 0.00. eee 1
       continuation:
       min_conf: 411
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: L 311
+      description: dove blue
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: L 31.1 dove blue .... 26... eee 1
+      continuation:
+      min_conf: 412
   disagreements:
   - part_no
   confidence: needs checking
@@ -3050,7 +3544,7 @@ rows:
   marker:
   part_no: L 531
   part_no_norm: L531
-  description: sealing-wax red 2.0.2
+  description: sealing-wax red
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -3082,6 +3576,19 @@ rows:
       text: L 53.1 sealing-wax red 2.0.2... ees 1
       continuation:
       min_conf: 412
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: L 531
+      description: sealing-wax red 2.6
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: L 53.1 sealing-wax red 2.6. ....0. 00. ee ee eee 1
+      continuation:
+      min_conf: 412
   disagreements:
   - part_no
   confidence: needs checking
@@ -3105,7 +3612,7 @@ rows:
   marker:
   part_no: '2000'
   part_no_norm: '2000'
-  description: etc tenes
+  description: pearl white
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -3135,6 +3642,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: L 87.4 pearl white ©2000... etc tenes 1
+      continuation:
+      min_conf: 412
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: L 871
+      description: pearl white 2.0.0.0
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: L 87.1 pearl white 2.0.0.0... ccc cc eee ene eee 1
       continuation:
       min_conf: 412
   disagreements:
@@ -3204,6 +3724,19 @@ rows:
       text: L 282.1 lotus white 20... ee eet eens 1
       continuation:
       min_conf: 411
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '2821'
+      description: lotus White 2.0
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: L 282.1 lotus White 2.0... ce ee ee cet eee ee 1
+      continuation:
+      min_conf: 411
   disagreements:
   - part_no
   confidence: needs checking
@@ -3226,7 +3759,7 @@ rows:
   marker:
   part_no: '2891'
   part_no_norm: '2891'
-  description: blue-white
+  description: lotus White 2.0
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -3270,6 +3803,19 @@ rows:
       text: L 289.1 blue-white 0.00006 te cee 1
       continuation:
       min_conf: 413
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '2821'
+      description: lotus White 2.0
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: L 282.1 lotus White 2.0... ce ee ee cet eee ee 1
+      continuation:
+      min_conf: 411
   disagreements:
   - part_no
   confidence: needs checking
@@ -3334,6 +3880,19 @@ rows:
       applicability_inline: false
       type_and_model: ed
       text: L 325.1 MOUSE QFeY 66. eee ete eres 1 ed
+      continuation:
+      min_conf: 412
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 3251 MOUSE
+      description: GFeY 6 ete eens
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: ed
+      text: L 325.1 MOUSE GFeY 6 ete eens 1 ed
       continuation:
       min_conf: 412
   disagreements:
@@ -3403,6 +3962,19 @@ rows:
       text: L 345.1 fight grey 2.0... cece ce eet teens 1
       continuation:
       min_conf: 413
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '3451'
+      description: light grey 2.6
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: L 345.1 light grey 2.6... cece ee cee ee tee tte teens 1
+      continuation:
+      min_conf: 413
   disagreements:
   - part_no
   confidence: needs checking
@@ -3425,7 +3997,7 @@ rows:
   marker:
   part_no: '3461'
   part_no_norm: '3461'
-  description: mango green
+  description: Green
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -3467,6 +4039,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: L 346.1 MANGO Green .. 0... trees 1
+      continuation:
+      min_conf: 413
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 3461 MANGO
+      description: Green
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: L 346.1 MANGO Green .... 2... ee eee 1
       continuation:
       min_conf: 413
   disagreements:
@@ -3536,6 +4121,19 @@ rows:
       text: L 347.1 sea gull grey 2.0.0... 6c ee eet 1
       continuation: cc
       min_conf: 412
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '3471'
+      description: sea gull grey 2.0.0
+      quantity: '1'
+      applicability: occu
+      applicability_inline: false
+      type_and_model:
+      text: L 347.1 sea gull grey 2.0.0... eee ees 1
+      continuation: occu
+      min_conf: 412
   disagreements:
   - part_no
   confidence: needs checking
@@ -3600,6 +4198,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: L 360.1 sea blue .............. cueeveeeeeecerereeesene. 1
+      continuation:
+      min_conf: 414
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '3601'
+      description: sea blue
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: L 360.1 sea blue .............. se cvuveeeeenreveenreee, 1
       continuation:
       min_conf: 414
   disagreements:
@@ -3668,6 +4279,19 @@ rows:
       text: L 380.1 turquoise 260. eee ccc eee eee 1
       continuation:
       min_conf: 414
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 3801 HUPQUOISE
+      description: 26 eee eee eee eet
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: L 380.1 HUPQUOISE 26 eee eee eee eet 1
+      continuation:
+      min_conf: 414
   disagreements:
   - part_no
   confidence: needs checking
@@ -3732,6 +4356,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: L 456.1 ruby red 2... cee eee eee ene 1
+      continuation:
+      min_conf: 414
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '4561'
+      description: ruby red .1 ee ee nee eens
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: L 456.1 ruby red .1 ee ee nee eens 1
       continuation:
       min_conf: 414
   disagreements:
@@ -3800,6 +4437,19 @@ rows:
       text: L 472.1 beige grey 0... cee ee eee tenes 1
       continuation:
       min_conf: 413
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '4721'
+      description: beige grey
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: L 472.1 beige grey 2... icc ee eee etna 1
+      continuation:
+      min_conf: 413
   disagreements:
   - part_no
   confidence: needs checking
@@ -3822,7 +4472,7 @@ rows:
   marker:
   part_no: '5121'
   part_no_norm: '5121'
-  description: velvel green .
+  description: Velvet green
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -3852,6 +4502,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: L 512.1 velvel green . 2... eee cee eee e een e eee 1
+      continuation:
+      min_conf: 413
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '5121'
+      description: Velvet green 2.0
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: L 512.1 Velvet green 2.0... . cc cee eee eens 1
       continuation:
       min_conf: 413
   disagreements:
@@ -3921,6 +4584,19 @@ rows:
       text: L 555.1 tizgian red 2. cee ene nee eens 1
       continuation:
       min_conf: 413
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '5551'
+      description: tizian red 2. ee ee eee tenet
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: L 555.1 tizian red 2. ee ee eee tenet 1
+      continuation:
+      min_conf: 414
   disagreements:
   - part_no
   confidence: needs checking
@@ -3987,6 +4663,19 @@ rows:
       text: L 680.1 cumulus while .. 2.0.0.0... 0002 cee ee eee 1
       continuation:
       min_conf: 414
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '6801'
+      description: cumulus white .. 00.0000
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: L 680.1 cumulus white .. 00.0000... cee ee eee 1
+      continuation:
+      min_conf: 414
   disagreements:
   - part_no
   confidence: needs checking
@@ -4041,6 +4730,19 @@ rows:
       text: L 21.2 Pearl grey 26... cece cece ee eee cece ene nneens 1
       continuation:
       min_conf: 506
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: L 212
+      description: pearl grey
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: L 21.2 pearl grey 2... ec cee eee teens
+      continuation:
+      min_conf: 507
   disagreements:
   - part_no
   confidence: needs checking
@@ -4100,6 +4802,19 @@ rows:
       text: L 31.2 dove blue 2... ce eee entre nee ees 4
       continuation: L 53.2 sealing-wax red .........ceeeee cee ce cee e eee eecceeees 1
       min_conf: 506
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: L 312
+      description: dove blue
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: L 31.2 dove blue 2... kee cece ee eee ete
+      continuation:
+      min_conf: 507
   disagreements:
   - part_no
   confidence: needs checking
@@ -4159,6 +4874,19 @@ rows:
       text: L 82.2 silver Whife 20... cc ccc ccc ener eee ener eens 1
       continuation: L 87.2 pearl white loceceecceeeececucatetsncueetutentevecas 1
       min_conf: 506
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: L 822
+      description: silver Whife
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: L 82.2 silver Whife 20... eee ec ce eee eens
+      continuation:
+      min_conf: 507
   disagreements:
   - part_no
   confidence: needs checking
@@ -4224,6 +4952,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: L 282.2 lotus whife 2.2.0.0... ccc cece cece nena ene n eee neees 1
+      continuation:
+      min_conf: 502
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '2622'
+      description: "| lotus wWhife 2.0"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: L 262.2 | lotus wWhife 2.0... . cece cee cee te eee eee etees
       continuation:
       min_conf: 502
   disagreements:
@@ -4292,6 +5033,19 @@ rows:
       text: L 289.2 blue white ........ 0. eee cece eet eee e teen ee eee 1
       continuation:
       min_conf: 502
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '2892'
+      description: blue white
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: L 289.2 blue white ...........0sceeeseeeeeeeeeeeeeeees
+      continuation:
+      min_conf: 503
   disagreements:
   - part_no
   confidence: needs checking
@@ -4358,6 +5112,19 @@ rows:
       text: "— L 311.2 sand green ...... 66... cence terre eee ee"
       continuation:
       min_conf: 108
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '3112'
+      description: Sand Green
+      quantity:
+      applicability: "|"
+      applicability_inline: false
+      type_and_model:
+      text: "— L 311.2 Sand Green... 2... eee eee eee terete eens"
+      continuation: "|"
+      min_conf: 110
   disagreements:
   - part_no
   confidence: needs checking
@@ -4424,6 +5191,19 @@ rows:
       text: L 312.2 Palm green... . cc cece eee ee eee een eens 1
       continuation:
       min_conf: 503
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '3122'
+      description: Palm Green
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: L 312.2 Palm Green 2... ccc ccc cece e eee ee eee
+      continuation:
+      min_conf: 504
   disagreements:
   - part_no
   confidence: needs checking
@@ -4557,6 +5337,19 @@ rows:
       text: L 345.2 light grey 2.0.0.0... e cece cetera ine
       continuation:
       min_conf: 504
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '3452'
+      description: light grey
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: L 345.2 light grey ........ cee ec ee eee tee einen
+      continuation:
+      min_conf: 504
   disagreements:
   - part_no
   confidence: needs checking
@@ -4579,7 +5372,7 @@ rows:
   marker:
   part_no: '3462'
   part_no_norm: '3462'
-  description: mango green
+  description: Green
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -4621,6 +5414,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "“L 346.2 MANGO Green ......-.. eee eee cee eens"
+      continuation:
+      min_conf: 494
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 3462 MANGO
+      description: GFeON
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: L 346.2 MANGO GFeON ..... 6. ccc eee cece teens
       continuation:
       min_conf: 494
   disagreements:
@@ -4690,6 +5496,19 @@ rows:
       text: L 347,2 sea gull grey 2... ccc cece eee erect eres nnees 1
       continuation:
       min_conf: 503
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '3472'
+      description: sea gull grey
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: L 347.2 sea gull grey... 6... cee ee cc eee ete nes
+      continuation:
+      min_conf: 504
   disagreements:
   - part_no
   confidence: needs checking
@@ -4754,6 +5573,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: L 360.2 sea blue .................
+      continuation:
+      min_conf: 501
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '3602'
+      description: sea blue
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: L 360.2 sea blue ... 0... ccc ee eee ee eens
       continuation:
       min_conf: 501
   disagreements:
@@ -4822,6 +5654,19 @@ rows:
       text: L 380.2 Le [Le a 4
       continuation:
       min_conf: 501
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 3602 FUrQUOISe
+      description: 6c teeter
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: L 360.2 FUrQUOISe 6c teeter etter ones
+      continuation:
+      min_conf: 502
   disagreements:
   - part_no
   confidence: needs checking
@@ -4889,6 +5734,19 @@ rows:
       text: L 456.2 ruby red 20... cee cece ee ee eee ee eter eee aeee 1
       continuation: "|"
       min_conf: 503
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '4562'
+      description: ruby redo
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: L 456.2 ruby redo... .. cece eee ee eee ee eee eens
+      continuation:
+      min_conf: 503
   disagreements:
   - part_no
   confidence: needs checking
@@ -4955,6 +5813,19 @@ rows:
       text: L 472.2 beige grey 6... cece cece eee eect eens 1
       continuation:
       min_conf: 500
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '4722'
+      description: beige grey
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: L 472.2 beige grey... . cece eee cee ee cence eee
+      continuation:
+      min_conf: 501
   disagreements:
   - part_no
   confidence: needs checking
@@ -5025,6 +5896,19 @@ rows:
       text: L 555.2 titian red
       continuation:
       min_conf: 502
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '5552'
+      description: "| fitian red 22.2.2"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: L 555.2 | fitian red 22.2.2... ccc c eee eee eee eecceuuaees
+      continuation:
+      min_conf: 502
   disagreements:
   - part_no
   confidence: needs checking
@@ -5047,7 +5931,7 @@ rows:
   marker:
   part_no: '6802'
   part_no_norm: '6802'
-  description: cumulus white 0.000000 0. ccc cece cee etree ence cece
+  description: cumulus white
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -5079,6 +5963,19 @@ rows:
       text: L 680.2 cumulus white 0.000000 0. ccc cece cee etree ence cece 1
       continuation:
       min_conf: 501
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '6802'
+      description: cumulus white
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: L 680.2 cumulus white ........... 000 ccc cece cece cetccecs
+      continuation:
+      min_conf: 502
   disagreements:
   - part_no
   confidence: needs checking
@@ -5146,6 +6043,19 @@ rows:
       text: "— L 140.2 Standard primer, red-brown ..........- 00 0ceeeeee eee 1"
       continuation:
       min_conf: 104
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '1402'
+      description: Standard primer, red-brown
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "— L 140.2 Standard primer, red-brown ..........-..0000005"
+      continuation:
+      min_conf: 106
   disagreements:
   - part_no
   confidence: needs checking
@@ -5168,7 +6078,7 @@ rows:
   marker:
   part_no: L141
   part_no_norm: L141
-  description: _ Filler, grey -1kg Intermediate filler
+  description: Filler, grey -1kg Intermediate filler
   quantity:
   applicability: ";"
   applicability_inline: false
@@ -5223,7 +6133,7 @@ rows:
   marker:
   part_no: '147'
   part_no_norm: '147'
-  description: "; 7 , Otherwise use"
+  description: 7 , Otherwise use
   quantity:
   applicability: |-
     L142: Spotting putty, grey-green 1 kg For smoothing
@@ -5390,6 +6300,53 @@ rows:
         LKL 146 Universal filler, grey 1kg For smoothing of minor roughness but not on :
         bare metal. Pretreatment by L 143
       min_conf: 239
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: L144 7
+      description: Additive solution — O5kg . Additional solvent
+      quantity:
+      applicability: |-
+        Universal filler, gray . a | | { kg . For smoothing
+        | bare mefal.
+        Filler grey os | 25kg ~~ As intermediate
+        Filler grey . I kg | As intermediate
+        | Thinners -
+        L 160. Thinner.for nitrocellulose 2.5'kg For thinning of
+        | - lacquer —— . LKL 147 and for
+        Thinner for synthetic resin °—s- 2.5 kg For thinning of
+        lacquer | a paints. For
+        “LIKE 161 - Thinner for synthetic => 2.5kg _—_—s For thinning LKL
+        resin lacquer
+      applicability_inline: false
+      type_and_model: |-
+        primer —
+        roughness but not on ‘
+        L 143
+        ensure good filling
+        ensure good filling
+        fillers except
+        L 142
+        |
+        LKL .... single tone
+        146 yee
+        paints oO
+      text: L144 7 Additive solution — O5kg . Additional solvent for wash primer —
+      continuation: |-
+        Universal filler, gray . a | | { kg . For smoothing of minor roughness but not on ‘
+        | bare mefal. Pretreatment by L 143
+        Filler grey os | 25kg ~~ As intermediate layer to ensure good filling
+        Filler grey . I kg | As intermediate layer to ensure good filling
+        | Thinners -
+        L 160. Thinner.for nitrocellulose 2.5'kg For thinning of primers and fillers except
+        | - lacquer —— . LKL 147 and for softening L 142
+        |
+        Thinner for synthetic resin °—s- 2.5 kg For thinning of LKL 147 and LKL .... single tone
+        lacquer | a paints. For softening of LKL 146 yee
+        “LIKE 161 - Thinner for synthetic => 2.5kg _—_—s For thinning LKL ... metallic paints oO
+        resin lacquer
+      min_conf: 288
   disagreements:
   - part_no
   confidence: needs checking
@@ -5605,6 +6562,23 @@ rows:
       text: "~ L 180.5 Polishing paste “0.5 kg For polishing areas painted with L ... paints"
       continuation: Lubricants
       min_conf: 223
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '1805'
+      description: Polishing paste. | ; 7 a 0.5 kg ~ _ For polishing
+      quantity:
+      applicability: Lubricants | |
+      applicability_inline: false
+      type_and_model: |-
+        with L... paints
+        / oe : ae
+      text: L 180.5 Polishing paste. | ; 7 a 0.5 kg ~ _ For polishing areas painted with L... paints
+      continuation: |-
+        |
+        Lubricants | | / oe : ae
+      min_conf: 257
   disagreements:
   - part_no
   confidence: needs checking
@@ -5692,6 +6666,29 @@ rows:
         - ‘and hinges hinges
         Preservative 1 Spray’can for preserving brake discs - .
       min_conf: 275
+    third:
+      key: 7
+      key_prefix:
+      marker:
+      part_no: 250g
+      description: Care of lock
+      quantity:
+      applicability: |-
+        G4 . ——_—_ Lubricant for locks 1 kg Lubrication of all
+        “and hinges. . hinges
+        a
+        G5” | Preservative 7 1 : - Spray’can for
+      applicability_inline: false
+      type_and_model: |-
+        locks and hood
+        brake discs _
+      text: Graphite - 7 | 250g Care of lock cylinder
+      continuation: |-
+        G4 . ——_—_ Lubricant for locks 1 kg Lubrication of all rotary | latch locks and hood
+        “and hinges. . hinges
+        a
+        G5” | Preservative 7 1 : - Spray’can for preserving brake discs _
+      min_conf: 592
   disagreements:
   - part_no
   - applicability
@@ -5770,6 +6767,27 @@ rows:
         tor housings
         D10 _ Glazing cement 1tkg Sealing of window glasses
       min_conf: 335
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 100g
+      description: ". Sealing of"
+      quantity:
+      applicability: |-
+        for housings
+        D10 _ . Glazing cement oo — tkg —_ Sealing of
+        .
+      applicability_inline: false
+      type_and_model: |-
+        transmission cases
+        .
+      text: ". D2 Sealing compound — 100g . Sealing of engine and transmission cases"
+      continuation: |-
+        for housings
+        D10 _ . Glazing cement oo — tkg —_ Sealing of window glasses .
+        .
+      min_conf: 32
   disagreements:
   - part_no
   confidence: needs checking
@@ -5907,6 +6925,46 @@ rows:
         ;
         : through cross members
       min_conf: 321
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 375g
+      description: _ Sealing of
+      quantity:
+      applicability: |-
+        oS - Dt Plastic glue | 1kg For PVC foils
+        |
+        D 12. | _._ Universal adhesive | | | 1kg For sticking
+        rubber parts,
+        ; textiles and
+        7 p14, Sealing | compound | kg Weather-resistant
+        a | ; | | : wood, steel
+        Di6 Tape oe 1 roll For binding
+        oO _ SO ; through crass
+      applicability_inline: false
+      type_and_model: |-
+        leatherette...
+        .
+        deadeners, insulation,. '
+        upholstery filler,
+        foil
+        of joints between
+        parts, e. g. slats on.
+        lines where. they pass
+      text: D 10.5 Glazing cement a 375g _ Sealing of window glasses
+      continuation: |-
+        oS - Dt Plastic glue | 1kg For PVC foils and leatherette...
+        .
+        |
+        D 12. | _._ Universal adhesive | | | 1kg For sticking of sound deadeners, insulation,. '
+        rubber parts, carpeting, upholstery filler,
+        ; textiles and polyethylene foil
+        7 p14, Sealing | compound | kg Weather-resistant sealing of joints between
+        a | ; | | : wood, steel and plastic parts, e. g. slats on.
+        Di6 Tape oe 1 roll For binding of brake lines where. they pass
+        oO _ SO ; through crass members
+      min_conf: 321
   disagreements:
   - part_no
   - applicability
@@ -6001,6 +7059,30 @@ rows:
         ,
         : (rear edge) and front quarter panel on Type 3
       min_conf: 344
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 750g
+      description: "| | For sealing"
+      quantity:
+      applicability: |-
+        frame seal
+        D1? . Plastic sealing strip 1 roll Stopping
+        | _ (rear edge)
+      applicability_inline: false
+      type_and_model: |-
+        seams and joints in
+        .
+        between front fender.
+        quarter panel on Type 3 ~
+      text: D17 Sealing compound 750g | | For sealing of spot weld seams and joints in
+      continuation: |-
+        frame seal
+        .
+        D1? . Plastic sealing strip 1 roll Stopping leaks, sealing between front fender.
+        | _ (rear edge) and front quarter panel on Type 3 ~
+      min_conf: 348
   disagreements:
   - part_no
   - applicability
@@ -6026,7 +7108,7 @@ rows:
   marker:
   part_no: '020'
   part_no_norm: '020'
-  description: Joint sealer 750 g Application
+  description: Application
   quantity:
   applicability: "\\.._. (e.g. roof"
   applicability_inline: false
@@ -6076,6 +7158,21 @@ rows:
       text: D 20 Joint sealer 750g Application to visible joints and folds
       continuation: Nee . . {e. g. roof members on Type 3) (paintable)
       min_conf: 318
+    third:
+      key: 20
+      key_prefix:
+      marker:
+      part_no: 750g
+      description: _ Application
+      quantity:
+      applicability: Qe oo, | {e. g. roof
+      applicability_inline: false
+      type_and_model: |-
+        joints and folds
+        Type 3) (paintable) _
+      text: oo D 20 | Joint sealer . | 750g _ Application to visible joints and folds
+      continuation: Qe oo, | {e. g. roof members on Type 3) (paintable) _
+      min_conf: 169
   disagreements:
   - part_no
   confidence: needs checking
@@ -6102,13 +7199,12 @@ rows:
   description: Sticking rubber
   quantity:
   applicability: |-
-    I
-    la
-    i!!
-    @ i Brake Flulds and Pastes
-    Ill
-    C,
-    .5
+    go
+    R
+    |
+    : a | | Brake Fluids and Pastes
+    - Bt Brake cylinder paste 180g _—_—— For fitting
+    |
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -6184,13 +7280,41 @@ rows:
         i - Bi Brake cylinder paste : 180g For fitting hydraulic brake components
         .
       min_conf: 319
+    third:
+      key: 21
+      key_prefix:
+      marker:
+      part_no: 350g
+      description: Sticking rubber
+      quantity:
+      applicability: |-
+        go
+        R
+        |
+        : a | | Brake Fluids and Pastes
+        - Bt Brake cylinder paste 180g _—_—— For fitting
+        |
+      applicability_inline: false
+      type_and_model: |-
+        metal
+        |
+        ee
+        components
+      text: "- D 21 Rubber adhesive 350g Sticking rubber parts to metal"
+      continuation: |-
+        go |
+        R
+        |
+        : a | | Brake Fluids and Pastes ee
+        - Bt Brake cylinder paste 180g _—_—— For fitting hydraulic brake components
+        |
+      min_conf: 98
   disagreements:
   - part_no
-  - applicability
   confidence: needs checking
   confidence_reasons:
   - bad_shape
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6307,11 +7431,25 @@ rows:
       text: M 80/M 81 Divided cab partition 62
       continuation:
       min_conf: 557
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: M 80M 81
+      description: Divided cab partition |
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: |-
+        62 .
+        .
+      text: M 80/M 81 Divided cab partition | 62 .
+      continuation: "."
+      min_conf: 559
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6329,7 +7467,7 @@ rows:
   marker:
   part_no: 161M 162
   part_no_norm: 161M162
-  description:
+  description: ''
   quantity:
   applicability:
   applicability_inline: false
@@ -6373,6 +7511,19 @@ rows:
       text: M 161/M 162 a
       continuation:
       min_conf: 560
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 161M 162
+      description: "| |"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: M 161/M 162 | |
+      continuation:
+      min_conf: 550
   disagreements:
   - part_no
   confidence: needs checking
@@ -6441,6 +7592,26 @@ rows:
       text: "- M163/M 164. VW Transporter with sliding door 61"
       continuation: M 169
       min_conf: 113
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 164 VW
+      description: Transporter with sliding door
+      quantity:
+      applicability: |-
+        |
+        M 169 |
+      applicability_inline: false
+      type_and_model: |-
+        61 . ;
+        |
+      text: a M163/M 164. VW Transporter with sliding door 61 . ;
+      continuation: |-
+        |
+        M 169 |
+        |
+      min_conf: 98
   disagreements:
   - part_no
   confidence: needs checking
@@ -6543,11 +7714,38 @@ rows:
         M 201 VW Pick-Up with enlarged wooden platform —_
         M 207 Tilt and bows — Double cab - 60 aa
       min_conf: 558
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 183M 184
+      description: Divided cab partition
+      quantity:
+      applicability: |-
+        M 199 Driver's seat as swivel seat
+        M 200 VW Pick-Up with extended platform
+        M 201 vw Pick-Up with enlarged wooden platform
+        M 207 Tilt and bows — Double cab -
+      applicability_inline: false
+      type_and_model: |-
+        62
+        62
+        —
+        —
+        .
+        60
+      text: M 183/M 184 Divided cab partition | 62
+      continuation: |-
+        M 199 Driver's seat as swivel seat . 62
+        M 200 VW Pick-Up with extended platform —
+        M 201 vw Pick-Up with enlarged wooden platform — —
+        .
+        M 207 Tilt and bows — Double cab - 60
+      min_conf: 558
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6639,6 +7837,32 @@ rows:
         KW 502 Lining — Side panel (hardboard) —
         98 SP sets ~~
       min_conf: 550
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221M222 VW
+      description: High Roofed Delivery Van
+      quantity:
+      applicability: |-
+        |
+        KW 503 Lining ~ Roof (hardboard) ~
+        | KW 502 Lining — Side panel (hardboard)
+        98 SP sets |
+      applicability_inline: false
+      type_and_model: |-
+        63
+        —
+        —
+        —
+      text: M 221/M222_ VW High Roofed Delivery Van | 63
+      continuation: |-
+        |
+        KW 503 Lining ~ Roof (hardboard) ~ —
+        | KW 502 Lining — Side panel (hardboard) —
+        |
+        98 SP sets | —
+      min_conf: 556
   disagreements:
   - part_no
   confidence: needs checking
@@ -6693,6 +7917,19 @@ rows:
       text: L 21.2 pearl grey 20... cece cece ete ee teen 1
       continuation:
       min_conf: 499
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: L 212
+      description: pearl grey ee ee 2 2d « te 8 a es
+      quantity:
+      applicability: L 31.2 dove blue e¢ © + OOH a a
+      applicability_inline: false
+      type_and_model:
+      text: L 21.2 pearl grey ee ee 2 2d « te 8 a es
+      continuation: L 31.2 dove blue e¢ © + OOH a a
+      min_conf: 500
   disagreements:
   - part_no
   confidence: needs checking
@@ -6803,6 +8040,23 @@ rows:
       text: L 53.2 sealing-wax red 22... ce ee cece eee cee eee 1
       continuation:
       min_conf: 500
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: L 532
+      description: sealing-wax i =1 r eee ee eee
+      quantity:
+      applicability: |-
+        L 82.2 silver white Ce ee Pr ed oeovvveve « a ee
+        L 87.2 pearl white a ee ee em ee Ce ed *
+      applicability_inline: false
+      type_and_model:
+      text: L 53.2 sealing-wax i =1 r eee ee eee
+      continuation: |-
+        L 82.2 silver white Ce ee Pr ed oeovvveve « a ee
+        L 87.2 pearl white a ee ee em ee Ce ed *
+      min_conf: 500
   disagreements:
   - part_no
   confidence: needs checking
@@ -6858,6 +8112,19 @@ rows:
       text: L 82.2 Silver White 2.0.0 occ eee ee teen enn 1
       continuation:
       min_conf: 500
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '2822'
+      description: lotus white ee cece e eee wane eee enees
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: L 282.2 lotus white ee cece e eee wane eee enees
+      continuation:
+      min_conf: 498
   disagreements:
   - part_no
   confidence: needs checking
@@ -6881,7 +8148,7 @@ rows:
   marker:
   part_no: L 872
   part_no_norm: L872
-  description: pearl white 2.0.0.2
+  description: pearl white
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -6980,6 +8247,19 @@ rows:
       text: L 282.2 lotus white ©0022... eee ee cee eee tenes Lave eee 1
       continuation:
       min_conf: 497
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '2822'
+      description: lotus white ee cece e eee wane eee enees
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: L 282.2 lotus white ee cece e eee wane eee enees
+      continuation:
+      min_conf: 498
   disagreements:
   - part_no
   confidence: needs checking
@@ -7046,6 +8326,19 @@ rows:
       text: L 289.2 blue white 2.0... 0. ec cee cee ene 1
       continuation:
       min_conf: 497
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '2892'
+      description: blue white Pe ee eS ee oe
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: L 289.2 blue white Pe ee eS ee oe
+      continuation:
+      min_conf: 498
   disagreements:
   - part_no
   confidence: needs checking
@@ -7110,6 +8403,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: L 311.2 sand Green oo... ee ee eee eee eee 1
+      continuation:
+      min_conf: 499
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '3112'
+      description: sand green re D over eee we a ee oF we ew
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: L 311.2 sand green re D over eee we a ee oF we ew
       continuation:
       min_conf: 499
   disagreements:
@@ -7178,6 +8484,19 @@ rows:
       text: L 312.2 palm green 2... ce cece cece eens 1
       continuation:
       min_conf: 499
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '3122'
+      description: palm green ey ee 2 ec * ee
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: L 312.2 palm green ey ee 2 ec * ee
+      continuation:
+      min_conf: 500
   disagreements:
   - part_no
   confidence: needs checking
@@ -7242,6 +8561,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: L 325.2 MOUSE Grey «6.6.6 ete ete eer tere eees 1
+      continuation:
+      min_conf: 499
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '3252'
+      description: 'mouse grey oe e eee ee eee eae eo ee oe zrawe eo. “ee # oe Kr oo'
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 'L 325.2 mouse grey oe e eee ee eee eae eo ee oe zrawe eo. “ee # oe Kr oo'
       continuation:
       min_conf: 499
   disagreements:
@@ -7311,6 +8643,19 @@ rows:
       text: L 345.2 light grey 2.02.26. cee ee eee nee 1
       continuation:
       min_conf: 500
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '3452'
+      description: light grey oe eh eee we ee ec epee ver ezroes * Ca a » * Pe ed
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: L 345.2 light grey oe eh eee we ee ec epee ver ezroes * Ca a » * Pe ed
+      continuation:
+      min_conf: 500
   disagreements:
   - part_no
   confidence: needs checking
@@ -7333,7 +8678,7 @@ rows:
   marker:
   part_no: '3462'
   part_no_norm: '3462'
-  description: mango green
+  description: Green
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -7375,6 +8720,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: L 346.2 MANGO Green . 1... eee ccc eee ete tenet nea 1
+      continuation:
+      min_conf: 500
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 3462 MANGO
+      description: Green
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: L 346.2 MANGO Green ..... 2. ee eee ee eee tees a es
       continuation:
       min_conf: 500
   disagreements:
@@ -7444,6 +8802,19 @@ rows:
       text: L 347.2 sea gull grey 2... cee eee ete 1
       continuation:
       min_conf: 500
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '3472'
+      description: sea gull grey
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: L 347.2 sea gull grey ............005 x em we eR OR ER Re ee ee
+      continuation:
+      min_conf: 500
   disagreements:
   - part_no
   confidence: needs checking
@@ -7510,6 +8881,19 @@ rows:
       text: L 360.2 sea blue «6.2... ce eee tenets 1
       continuation:
       min_conf: 498
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '3602'
+      description: sea blue .. eee ee eve eanee
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: L 360.2 sea blue .. eee ee eve eanee
+      continuation:
+      min_conf: 498
   disagreements:
   - part_no
   confidence: needs checking
@@ -7574,6 +8958,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: L 380.2 HUTQUOISS eect ee teen teens 1
+      continuation:
+      min_conf: 499
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '3802'
+      description: turquoise ed > & oe * * oe
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: L 380.2 turquoise ed > & oe * * oe
       continuation:
       min_conf: 499
   disagreements:
@@ -7643,6 +9040,19 @@ rows:
       text: L 456.2 ruby red 2... ce eee eee tence ener ten eeen 1
       continuation:
       min_conf: 499
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '4562'
+      description: ruby red .. ee ee 2, on eR * e*
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: L 456.2 ruby red .. ee ee 2, on eR * e*
+      continuation:
+      min_conf: 499
   disagreements:
   - part_no
   confidence: needs checking
@@ -7707,6 +9117,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: L 472.2 beige grey . 0.6... ec eee ete eee 1
+      continuation:
+      min_conf: 498
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '4722'
+      description: beige grey 2 2 hr ee
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: L 472.2 beige grey 2 2 hr ee
       continuation:
       min_conf: 498
   disagreements:
@@ -7775,6 +9198,19 @@ rows:
       text: L 555.2 fitlan red ok ee ete teens 1
       continuation:
       min_conf: 500
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '5552'
+      description: titian red . a oa wm eae « ry
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: L 555.2 titian red . a oa wm eae « ry
+      continuation:
+      min_conf: 500
   disagreements:
   - part_no
   confidence: needs checking
@@ -7797,7 +9233,7 @@ rows:
   marker:
   part_no: '6802'
   part_no_norm: '6802'
-  description: cumulus while
+  description: cumulus white
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -7839,6 +9275,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: L 680.2 cumulus whife ....... 00.0. 2c cee eee eet 1
+      continuation:
+      min_conf: 499
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '6802'
+      description: cumulus white Ce ee ey * °
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: L 680.2 cumulus white Ce ee ey * °
       continuation:
       min_conf: 499
   disagreements:
@@ -7916,6 +9365,19 @@ rows:
       text: L 140.2 Standard primer, red-brown ........0-002cc cere eee nnee 1
       continuation:
       min_conf: 498
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '1402'
+      description: Standard primer, red-brown
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: L 140.2 Standard primer, red-brown ...........2086- qe aoe * 4 *
+      continuation:
+      min_conf: 498
   disagreements:
   - part_no
   confidence: needs checking
@@ -7969,6 +9431,21 @@ rows:
       type_and_model:
       text: L141 Filler, grey... 0... ccc ccc ee cee cece renee 1kg
       continuation: L142 Spotting putty, grey green ...... 0.6.2 cece eens 1kg
+      min_conf: 445
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: L141
+      description: Filler, grey ..
+      quantity:
+      - '1'
+      - '1'
+      applicability: L142 Spotting putty, grey green ......... 6. cee eee ee eee
+      applicability_inline: false
+      type_and_model:
+      text: L141 Filler, grey .. 00... ccc ee cece eee eee cence rece nees 1 kg
+      continuation: L142 Spotting putty, grey green ......... 6. cee eee ee eee 1 kg
       min_conf: 445
   disagreements:
   - part_no
@@ -8037,6 +9514,19 @@ rows:
         L 144 Additive solution ......0.0. 0... ccc cee ee eee ee 625 cm?
         LKL 146 Universal filler, grey 2.0... . 00. cece ce ce ee cee 1 kg
         LKL 147 Synthetic resin filler .. 00.0... cee eee ee een eee 2.5 kg
+      min_conf: 415
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '143'
+      description: Wash primer
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: L 143 Wash primer ......... 0. cece cece ee cece eee eee eee 1 kg
+      continuation:
       min_conf: 415
   disagreements:
   - part_no
@@ -8127,6 +9617,26 @@ rows:
         L 160 Thinners — Lacquer, nitrocellulose ...............0..5. 2.5 kg
         LKL 160 Thinners ~ Lacquer, synthetic resin ...........-. 000005 2.5 kg
       min_conf: 441
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '1471'
+      description: Synthetic resin filler
+      quantity:
+      - '1'
+      - '25'
+      - '25'
+      applicability: |-
+        L 160 Thinners — Lacquer, nitrocellulose .........-.-...000-5
+        LKL 160 Thinners ~ Lacquer, synthetic resin .........+....0-000:
+      applicability_inline: false
+      type_and_model:
+      text: LKL 147.1 Synthetic resin filler 0... 00.0. eee ce eee een 1 kg
+      continuation: |-
+        L 160 Thinners — Lacquer, nitrocellulose .........-.-...000-5 2.5 kg
+        LKL 160 Thinners ~ Lacquer, synthetic resin .........+....0-000: 2.5 kg
+      min_conf: 441
   disagreements:
   - part_no
   - applicability
@@ -8193,6 +9703,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: LKL 160.1 Thinners - Lacquer, synthetic resin ...........02- eee eee 1 kg
+      continuation:
+      min_conf: 443
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '1601'
+      description: Thinners -- Lacquer, synthetic resin
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: LKL 160.1 Thinners -- Lacquer, synthetic resin ...........20 eee ees 1 kg
       continuation:
       min_conf: 443
   disagreements:
@@ -8276,6 +9799,30 @@ rows:
         G4 Lubricant for lacks and hinges ...........-.. 0c: ee euee 1kg
         DIA Sealing compound (for housings) ...........220.0eeeue 1 kg
         D2 Sealing compound (for housings) ..............-...065 100 g
+      min_conf: 420
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '1805'
+      description: Polishing paste
+      quantity:
+      - '05'
+      - '1'
+      - '1'
+      applicability: |-
+        G2 Graphite 20... ccc cece ce eee ene eee teen ee nes
+        G4 Lubricant for lacks and hinges ...........-.2-- 000s sees
+        D1A Sealing compound (for housings) ................0005-
+        D2 Sealing compound (far housings) ............-.0.2005
+      applicability_inline: false
+      type_and_model:
+      text: L 180.5 Polishing paste ........... 00 cee eee ee ee eee eens 0.5 kg
+      continuation: |-
+        G2 Graphite 20... ccc cece ce eee ene eee teen ee nes 250 g
+        G4 Lubricant for lacks and hinges ...........-.2-- 000s sees 1 kg
+        D1A Sealing compound (for housings) ................0005- 1 kg
+        D2 Sealing compound (far housings) ............-.0.2005 100 g
       min_conf: 420
   disagreements:
   - part_no
@@ -8460,6 +10007,19 @@ rows:
         D 16 Tape oo ec eee een neene rolls of 50 meters
         D17 Sealing compound ......... 00.60.00 2c cece eens 750 g
       min_conf: 424
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: D 10
+      description: Glazing cement
+      quantity: '1'
+      applicability: "|"
+      applicability_inline: false
+      type_and_model:
+      text: D 10 Glazing cement .......0 00... cece eee nee ee eens 1 kg
+      continuation: "|"
+      min_conf: 424
   disagreements:
   - part_no
   - applicability
@@ -8548,13 +10108,37 @@ rows:
         B3 Genuine brake fluid ... 20.0.0... 2 cc ce cee eee 5 liters
         BS Genuine brake fluid . 0.0.6.2. ee eee eee 0.25 liter
       min_conf: 426
+    third:
+      key: 21
+      key_prefix:
+      marker:
+      part_no: 350g
+      description: D 21 Adhesive for rubber 2.2.0
+      quantity:
+      - '1'
+      - '5'
+      applicability: |-
+        B1 Brake cylinder paste ........ 0. cee eee cette eee eens
+        B2 Genuine brake fluid 6.0... 0. eee ee eee eee
+        |
+        B3 Genuine brake fluid ... 20.0.0... ec cee eee
+        BS Genuine brake fluid ............. 0.000000 es sects ewes
+      applicability_inline: false
+      type_and_model:
+      text: D 21 Adhesive for rubber 2.2.0... ccc ee cee ccc eer reece 350g
+      continuation: |-
+        B1 Brake cylinder paste ........ 0. cee eee cette eee eens 180 g
+        B2 Genuine brake fluid 6.0... 0. eee ee eee eee 1 liter
+        |
+        B3 Genuine brake fluid ... 20.0.0... ec cee eee 5 liters
+        BS Genuine brake fluid ............. 0.000000 es sects ewes 0,25 liter
+      min_conf: 426
   disagreements:
   - part_no
-  - key
   confidence: needs checking
   confidence_reasons:
   - bad_shape
-  - key_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:

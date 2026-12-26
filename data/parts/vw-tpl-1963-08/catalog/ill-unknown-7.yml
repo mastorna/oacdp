@@ -4,7 +4,7 @@
 edition:
   id: vw-tpl-1963-08
   title: VW Transporter Parts List 1960-1967 (August 1963)
-  source_file: August 1963 VW Transporter Parts List 1960-1967.pdf
+  source_file: August_1963_VW_Transporter_Parts_List_1960-1967.pdf
   source_sha256: 9ca023e3b7704c381f4f8f21fe8c02e9d993d4c519952de89595786fa95611a9
 illustration:
   number:
@@ -17,9 +17,9 @@ illustration:
     - 374
     - 404
 conventions:
-  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4). No AI or person reading.'
+  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4; third = tesseract 5 on the page enlarged 1.5 times, used only to break ties). No AI or person reading.'
   part_no: the chosen reading's part number with the book's usual spacing ("211 609 237 C") when its shape is recognised, otherwise as read; each reading's raw text is in readings
-  confidence: '"readings agree" or "needs checking"; computed only from the two machine readings and the part-number shape rules'
+  confidence: '"readings agree" or "needs checking"; computed only from the machine readings and the part-number shape rules. Where the two main readings differ and the third reads a field as one of them, two of three agree and that value is used (reason third_reading_decided)'
   cross_edition: 'Main Group 6 only: whether the part number also appears in tesseract''s reading of the site''s 1958-67 scans. Not found does not mean wrong.'
   position: 'suggested: a keyed row starts a position; following rows without a key join it'
   status: unverified until a person confirms or corrects the row
@@ -73,7 +73,7 @@ rows:
   marker:
   part_no: 211 703 021
   part_no_norm: '211703021'
-  description: Side member, front, a.tt
+  description: Side member, front, left
   quantity: '1'
   applicability: up to Chassis No. 20 117 901
   applicability_inline: false
@@ -121,6 +121,19 @@ rows:
       text: 211-703 021 Side member, front, lett . be ccucveuewevecend ,
       continuation: up to Chassis No..20 — 117 901
       min_conf: 518
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211703021'
+      description: Side member, tront, left
+      quantity:
+      applicability: up to Chassis No. 20~117 901
+      applicability_inline: false
+      type_and_model:
+      text: '211703021 Side member, tront, left .......:'
+      continuation: up to Chassis No. 20~117 901
+      min_conf: 548
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -192,6 +205,19 @@ rows:
         from Chassis No. 20 — 117 902
         '
       min_conf: 570
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 703 021 A
+      description: 'Sida member, front, left ceeeean:'
+      quantity:
+      applicability: from Chassis No. 20 — 1 17 902
+      applicability_inline: false
+      type_and_model:
+      text: '211 703 021 A Sida member, front, left ceeeean:'
+      continuation: from Chassis No. 20 — 1 17 902
+      min_conf: 484
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -212,7 +238,7 @@ rows:
   marker:
   part_no: 214 703 022
   part_no_norm: '214703022'
-  description: Side member, front, right " " .. "
+  description: Side member, front, right
   quantity: '1'
   applicability: up to Chassis No. 20 - 117 901
   applicability_inline: false
@@ -263,6 +289,25 @@ rows:
         _
         up to Chassis No. 20-117 901 -
       min_conf: 484
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214 703 022
+      description: 'Side member, : veees'
+      quantity:
+      applicability: |-
+        _ up to Chassis No. 20-117 901
+        (211.703 022A Side member, front, right ".......
+        a from Chassis No. 20 — 117 902
+      applicability_inline: false
+      type_and_model:
+      text: '214 703 022 Side member, : veees'
+      continuation: |-
+        _ up to Chassis No. 20-117 901
+        (211.703 022A Side member, front, right ".......
+        a from Chassis No. 20 — 117 902
+      min_conf: 486
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -394,11 +439,23 @@ rows:
       text: 241703029A — ' Cross member, front (LHD) .........¢.1c.0s0s eee 44-273 ©
       continuation: up to Chassis No. 20-117 901
       min_conf: 568
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211703029A
+      description: "- — Cross member, front (LHD)"
+      quantity:
+      applicability: up to Chassis No. 20 - 117 901
+      applicability_inline: false
+      type_and_model:
+      text: 211703029A - — Cross member, front (LHD) .......
+      continuation: up to Chassis No. 20 - 117 901
+      min_conf: 568
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -466,6 +523,19 @@ rows:
       text: 211703 029B - Cross member, front (LHD) ........ 0c ees e eee 211-273
       continuation: from Chassis No. 20 ~ 117 902 up fo 501 706
       min_conf: 516
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 703029B
+      description: Cross member, front (LHD)
+      quantity:
+      applicability: from Chassis No. 20 — 117 902 up fo 501 704
+      applicability_inline: false
+      type_and_model:
+      text: 211 703029B Cross member, front (LHD) ...........+.0- 4244-273
+      continuation: from Chassis No. 20 — 117 902 up fo 501 704
+      min_conf: 480
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -484,8 +554,8 @@ rows:
   key:
   key_prefix:
   marker:
-  part_no: 211 703 029 C
-  part_no_norm: 211703029C
+  part_no: 211 703 029
+  part_no_norm: '211703029'
   description: Cross member, front (LHD)
   quantity: '1'
   applicability: from Chassis No. 501 706 .
@@ -533,11 +603,29 @@ rows:
       text: 211 703029 Cross member, front (LHD) .....:.....0.e.00- 014-273
       continuation: from Chassis No. 501 706 .
       min_conf: 481
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211703029'
+      description: Cross member, front (LHD)
+      quantity:
+      applicability: |-
+        |
+        from Chassis No. 501 706 .
+        *
+      applicability_inline: false
+      type_and_model: 244-273
+      text: 211703029 Cross member, front (LHD) .....:.-ceeeeeeee- 244-273
+      continuation: |-
+        |
+        from Chassis No. 501 706 . |
+        *
+      min_conf: 569
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -555,7 +643,7 @@ rows:
   marker:
   part_no: 114 703 029 C
   part_no_norm: 114703029C
-  description: Cross member, ·front (RHO)
+  description: Cross member, ·front (RHD)
   quantity: '1'
   applicability: |-
     from Chassis· No. 20 111902.
@@ -612,6 +700,19 @@ rows:
         from Chassis No. 20-117 902 |
         ‘(up to Chassis No. 501 706 use 211 703 221)
       min_conf: 515
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '214703029'
+      description: ". Cross ‘from member, Chassis front No. 20 (RHD) ~ 117 902"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 214-274
+      text: 214703029 . Cross ‘from member, Chassis front No. 20 (RHD) ~ 117 902 ......0..0cseeeeeee og 214-274
+      continuation:
+      min_conf: 569
   disagreements:
   - part_no
   - applicability
@@ -683,6 +784,23 @@ rows:
       text: 211 703039B Steering support (LHD) eva ee wees beveeee
       continuation: "~ from Chassis No. 20 ~ 117 902"
       min_conf: 479
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211703039B
+      description: Steering suppor! (LHD)
+      quantity:
+      applicability: |-
+        ’ from Chassis No. 20 - 117 902
+        4
+      applicability_inline: false
+      type_and_model: 294-273
+      text: "-211703039B Steering suppor! (LHD) ...........cceeceeeeeee 4) 294-273"
+      continuation: |-
+        ’ from Chassis No. 20 - 117 902
+        4
+      min_conf: 558
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -703,7 +821,7 @@ rows:
   marker:
   part_no: 214 703 039 B
   part_no_norm: 214703039B
-  description: Steering support (RHO)
+  description: Steering support (RHD)
   quantity: '1'
   applicability: from Chassis No. 20 - 117 902
   applicability_inline: false
@@ -750,6 +868,19 @@ rows:
       text: 214703 039B Steering support (RHD) ...........0c0c cence 214-274
       continuation: from Chassis No, 20~ 117 902
       min_conf: 514
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214 703 039 B
+      description: ". Steering"
+      quantity:
+      applicability: from Chassis support No, (RHD) 20 _ 497 . vec eeeuceererserene 902
+      applicability_inline: true
+      type_and_model: 214-274 |
+      text: 214 703 039 B . Steering from Chassis support No, (RHD) 20 _ 497 . vec eeeuceererserene 902 214-274 |
+      continuation:
+      min_conf: 482
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -770,7 +901,7 @@ rows:
   marker:
   part_no: 211 703 045 A
   part_no_norm: 211703045A
-  description: Reinforcement between side members, front (LHD)
+  description: Reinforcement between side member, front (LHD)
   quantity: '1'
   applicability: ". from Chassis No. 20--117 902"
   applicability_inline: false
@@ -814,12 +945,27 @@ rows:
       text: 211 703 045 A Reinforcement between side members, front (LHD) . 211-273
       continuation: ". from Chassis No. 20--117 902"
       min_conf: 478
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 703 045 A
+      description: Reinforcement between side members, front (LHD)
+      quantity:
+      applicability: |-
+        from Chassis No. 20 -- oe 2 17 902
+        +
+      applicability_inline: false
+      type_and_model: 211-273
+      text: 211 703 045 A Reinforcement between side members, front (LHD) | 211-273
+      continuation: |-
+        from Chassis No. 20 -- oe 2 17 902
+        +
+      min_conf: 478
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -837,7 +983,7 @@ rows:
   marker:
   part_no: 214 703 045 A
   part_no_norm: 214703045A
-  description: Reinforcement between side members, front (RHO)
+  description: Reinforcement between side members, front (RHD)
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -881,6 +1027,23 @@ rows:
       text: 214703 045 A Reinforcement between side members, front (RHD) 214-274
       continuation:
       min_conf: 514
+    third:
+      key: 24
+      key_prefix:
+      marker:
+      part_no: 4703 045 A
+      description: Reinforcement between side members, front (RHD)
+      quantity:
+      applicability: |-
+        _ from ‘Chassis No. 20 117 902
+        ve
+      applicability_inline: false
+      type_and_model:
+      text: 24 . 4703 045 A Reinforcement between side members, front (RHD)
+      continuation: |-
+        _ from ‘Chassis No. 20 117 902
+        ve
+      min_conf: 448
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -967,7 +1130,7 @@ rows:
   marker:
   part_no: 261 703 051
   part_no_norm: '261703051'
-  description: Engine mounting ftame with side member
+  description: Engine mounting frame with side member
   quantity: '1'
   applicability: up lo Chasliis No. 20 - 117 901
   applicability_inline: false
@@ -1011,6 +1174,19 @@ rows:
       text: 261 703 051 Engine mounting frame with side member ...... .
       continuation: up to Chassis No. 20-117 901 .
       min_conf: 479
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 261 703 051
+      description: Engine mounting frame with side member reece,
+      quantity:
+      applicability: up to Chassis No. 20 — 17 901 ty
+      applicability_inline: false
+      type_and_model:
+      text: 261 703 051 Engine mounting frame with side member reece, |
+      continuation: up to Chassis No. 20 — 17 901 ty
+      min_conf: 472
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1073,6 +1249,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 211 798 041 1 set of bumper guards for subsequent installation in VW Transporters
+      continuation: 'comprising:'
+      min_conf: 381
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 798 041
+      description: 1 set of bumper guards for subsequent Installation in
+      quantity:
+      applicability: 'comprising:'
+      applicability_inline: false
+      type_and_model:
+      text: 211 798 041 1 set of bumper guards for subsequent Installation in VW Transporters
       continuation: 'comprising:'
       min_conf: 381
   disagreements: []
@@ -1140,6 +1329,19 @@ rows:
       text: 213 707 155A Overrider — Bumper, front ............ 0 ces ec cece cee r eer eeceeeneneeee 2
       continuation:
       min_conf: 383
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 213707155A
+      description: "§ Overrider — Bumper, front"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: eeecteneaee 2
+      text: 213707155A § Overrider — Bumper, front .......... ccc cece cece eter cette eeecteneaee 2
+      continuation:
+      min_conf: 468
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -1205,6 +1407,19 @@ rows:
       text: 213 707 177 Guard — Bumper ........ 000.0 cece cece eee cence ec ebeeeeenseneeaees 1
       continuation:
       min_conf: 382
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 243707 177
+      description: Guard — Bumper
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: een eens
+      text: a 243.707 177 Guard — Bumper ...... 6.02.2 ccc e eee eee e erent ee een een eens
+      continuation:
+      min_conf: 46
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -1270,6 +1485,21 @@ rows:
       text: 213 707 195 Packing ..... ccc cece ee ee eee ees
       continuation:
       min_conf: 382
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 213 707 195
+      description: ek To <a
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: |-
+        4
+        |
+      text: 213 707 195 ek To <a 4
+      continuation: "|"
+      min_conf: 383
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -1335,6 +1565,19 @@ rows:
       text: '213.707 225. Distance tube, front (length: 55mm) .....-. 2 eee c eee ee cece ee eeees 2.'
       continuation:
       min_conf: 417
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 213 707 225
+      description: 'Distance tube, front (length: 55 mm) obec ee cues'
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: eben eens 2
+      text: '213 707 225 Distance tube, front (length: 55 mm) obec ee cues enaebeeeeeee eben eens 2'
+      continuation:
+      min_conf: 383
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -1400,6 +1643,19 @@ rows:
       text: 213 707 355A Overrider, rear, left ........ ccc cc ce rc e ee eter eee er tet eeeenetees 4
       continuation:
       min_conf: 384
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 213707355A
+      description: Overrider, rear, left
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: ene ee | 4
+      text: ": - 213707355A Overrider, rear, left... 0... . cece ccc cece cece eee e eee tence ene ee | 4"
+      continuation:
+      min_conf: 21
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -1463,6 +1719,19 @@ rows:
       applicability_inline: false
       type_and_model: eeeeene 1
       text: 213 707 356A Overrider, rear, right ........ 2... ccc ccc eee ee eee cece the tent eeeeene 1
+      continuation:
+      min_conf: 383
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 213 707 356A
+      description: Overrider, rear, |
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: '1'
+      text: 213 707 356A Overrider, rear, | 1
       continuation:
       min_conf: 383
   disagreements: []
@@ -1530,6 +1799,19 @@ rows:
       text: 263 707 385 Guard, rear, left ............2.
       continuation: a
       min_conf: 384
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 263707 385
+      description: Guard, rear, left
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: '1'
+      text: 263707 385 Guard, rear, left ........0cceceeceeeeecescuecteceteeeteeeereeneenes 1
+      continuation:
+      min_conf: 417
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -1595,6 +1877,19 @@ rows:
       text: 263 707 386 . Guard, rear, right ............ cece cette eee ee eet ee te eeneeees ae |
       continuation:
       min_conf: 384
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 263 707 386
+      description: Guard, rear, right 6.0.6.6
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: n nee |
+      text: 263 707 386 Guard, rear, right 6.0.6.6... cece cece eee eee e eter eee een n nee |
+      continuation:
+      min_conf: 382
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -1660,6 +1955,19 @@ rows:
       text: '213 707425 ——_— Distance tube, rear (length: 50mm) .............0- cece ec eee eee eeeeee 2'
       continuation:
       min_conf: 384
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 213707 425
+      description: 'Distance tube, rear (length: 50mm)'
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: "| 4"
+      text: "| 213.707 425 Distance tube, rear (length: 50mm) ..........0eeeeeeeeeeenerenenenees | 4"
+      continuation:
+      min_conf: 253
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -1681,7 +1989,7 @@ rows:
   marker:
   part_no: N 10 241 3
   part_no_norm: N102413
-  description: Bolt, ~ex. head M 8X22
+  description: Bolt, hex. head M 8X22
   quantity:
   applicability:
   applicability_inline: false
@@ -1725,6 +2033,19 @@ rows:
       text: N 10 241 3 Bolt, hex. head M 8X22 ..... ccc cc ee cee cece tee ee te eee te nesters 4
       continuation:
       min_conf: 411
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '102413'
+      description: Bolt, hex. head M 8X22
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: '4'
+      text: ON 102413 Bolt, hex. head M 8X22 ......seseeceeeeeeeceeeeeceusseeeeaneeees 4
+      continuation:
+      min_conf: 365
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -1790,6 +2111,21 @@ rows:
       text: i N 103503 Bolt, hex. head M 8X50 ...... ec ccc ccc e cece cee e eee tee eee e ten eeee 2
       continuation:
       min_conf: 27
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 10 3503
+      description: Bolt, hex. head M 8X50
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: |-
+        eneeneee 2
+        9
+      text: N 10 3503 Bolt, hex. head M 8X50 ..... cee cece cece center erence eet ee eneeneee 2
+      continuation: '9'
+      min_conf: 413
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -1855,6 +2191,19 @@ rows:
       text: oe N 10 3602 Bolt, hex. head BM 8X60 ................ ecco
       continuation:
       min_conf: 38
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 103602
+      description: "— Bolt, hex. head BM 8X60"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: eetenereeeees 2
+      text: N 103602 — Bolt, hex. head BM 8X60 ......... cece eee ce eset eee ete eetenereeeees 2
+      continuation:
+      min_conf: 415
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -1920,6 +2269,19 @@ rows:
       text: N 103701 — Bolt, hex. head BM 8X70 .......cceecccceueeees
       continuation:
       min_conf: 414
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 103701
+      description: Bolt, hex. head BM 8X70 1.0.2
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: '4'
+      text: N 103701 Bolt, hex. head BM 8X70 1.0.2... eee eeeeeeeceeeneeeereeeseeeeasees 4
+      continuation:
+      min_conf: 416
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -1983,6 +2345,19 @@ rows:
       applicability_inline: false
       type_and_model: eee eeee ee 12 ‘
       text: N 12 008 2 Lock washer BB ..... cece cee cece eee een eee e een eee nee eee eeee ee 12 ‘
+      continuation:
+      min_conf: 413
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 12 008 2
+      description: Lock washer B
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 12 008 2 Lock washer B 8 .........
       continuation:
       min_conf: 413
   disagreements: []

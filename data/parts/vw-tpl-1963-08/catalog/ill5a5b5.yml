@@ -4,7 +4,7 @@
 edition:
   id: vw-tpl-1963-08
   title: VW Transporter Parts List 1960-1967 (August 1963)
-  source_file: August 1963 VW Transporter Parts List 1960-1967.pdf
+  source_file: August_1963_VW_Transporter_Parts_List_1960-1967.pdf
   source_sha256: 9ca023e3b7704c381f4f8f21fe8c02e9d993d4c519952de89595786fa95611a9
 illustration:
   number: 5+A5+B5
@@ -31,9 +31,9 @@ illustration:
     - 88
     - 89
 conventions:
-  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4). No AI or person reading.'
+  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4; third = tesseract 5 on the page enlarged 1.5 times, used only to break ties). No AI or person reading.'
   part_no: the chosen reading's part number with the book's usual spacing ("211 609 237 C") when its shape is recognised, otherwise as read; each reading's raw text is in readings
-  confidence: '"readings agree" or "needs checking"; computed only from the two machine readings and the part-number shape rules'
+  confidence: '"readings agree" or "needs checking"; computed only from the machine readings and the part-number shape rules. Where the two main readings differ and the third reads a field as one of them, two of three agree and that value is used (reason third_reading_decided)'
   cross_edition: 'Main Group 6 only: whether the part number also appears in tesseract''s reading of the site''s 1958-67 scans. Not found does not mean wrong.'
   position: 'suggested: a keyed row starts a position; following rows without a key join it'
   status: unverified until a person confirms or corrects the row
@@ -348,9 +348,9 @@ positions:
   label: Key 39
   key: 39
   status: suggested
-- id: ill5a5b5-k35
-  label: Key 35
-  key: 35
+- id: ill5a5b5-kb35
+  label: Key B 35
+  key: B 35
   status: suggested
 - id: ill5a5b5-kb36
   label: Key B 36
@@ -491,7 +491,7 @@ rows:
   marker:
   part_no: 231238 261264
   part_no_norm: '231238261264'
-  description: ". mS"
+  description: mS
   quantity:
   applicability:
   applicability_inline: false
@@ -523,6 +523,19 @@ rows:
       text: ". mS 231-238, 261-264 :"
       continuation:
       min_conf: 107
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 231238 261264
+      description: Ko BS |
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 231-238, 261-264
+      text: Ko BS | 231-238, 261-264
+      continuation:
+      min_conf: 170
   disagreements:
   - part_no
   confidence: needs checking
@@ -546,7 +559,7 @@ rows:
   marker:
   part_no: 216 211 274
   part_no_norm: '216211274'
-  description: "."
+  description: ''
   quantity:
   applicability: |-
     from Engine No. 713 768 up to 1 100 000
@@ -597,6 +610,30 @@ rows:
         44 bhp engine
         from Engine No. HO 000 001 up to HO761 325 211-274
       min_conf: 40
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 216 211274
+      description: "- _—_ | a"
+      quantity:
+      applicability: |-
+        from Engine No. 713 768 up to 1 100 000
+        44 bhp engine
+        from Engine No. H0 000 001 up io HO761 325
+      applicability_inline: false
+      type_and_model: |-
+        M 216: 211-274
+        211-274
+        211-274
+        |
+      text: "- _—_ | a | M 216: 211-274"
+      continuation: |-
+        from Engine No. 713 768 up to 1 100 000 SO 211-274
+        44 bhp engine
+        from Engine No. H0 000 001 up io HO761 325 211-274
+        |
+      min_conf: 49
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -695,6 +732,28 @@ rows:
         from Engine No. 7 336 420 up to 8 785 397 1 34 bhp
         up fo Engine No. 627 598 1 42 bhp
       min_conf: 339
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113119025B
+      description: "| Housing — Fan"
+      quantity:
+      - '1'
+      - '1'
+      applicability: |-
+        from Engine No. 7 336 420 up to 8 785 397
+        up to Engine No. 627 598 .
+      applicability_inline: false
+      type_and_model: |-
+        a
+        34 bhp
+        42 bhp
+      text: At 113119025B | Housing — Fan ........ccccc eee eeeeeeseeeeee a
+      continuation: |-
+        from Engine No. 7 336 420 up to 8 785 397 1 _ 34 bhp
+        up to Engine No. 627 598 . 1 42 bhp
+      min_conf: 353
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -717,7 +776,7 @@ rows:
   part_no_norm: 113119025C
   description: Housing - Fan
   quantity: '1'
-  applicability: up to Engine No. 7 336 419
+  applicability: "‘up to Engine No, 7 336 419"
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -759,11 +818,23 @@ rows:
       text: 1 113119025C = Housing — Fan ..... ccc 9 cee cece cece dese uues 1 25-, 30-, 34 bhp
       continuation: ": up to Engine No. 7 336"
       min_conf: 347
-  disagreements:
-  - applicability
-  confidence: needs checking
+    third:
+      key: 1
+      key_prefix:
+      marker:
+      part_no: 113 119025C
+      description: Housing - Fan
+      quantity: '1'
+      applicability: "‘up to Engine No, 7 336 419"
+      applicability_inline: false
+      type_and_model: 255, 306, 34 bhp
+      text: 1 113 119.025C Housing - Fan ......c.cceeeececeesedeveeees 1 255, 306, 34 bhp
+      continuation: "‘up to Engine No, 7 336 419"
+      min_conf: 347
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -782,7 +853,9 @@ rows:
   part_no: 113 119 025 E
   part_no_norm: 113119025E
   description: Housing - Fan
-  quantity: '1'
+  quantity:
+  - '1'
+  - '1'
   applicability: |-
     from Engine No. 8 785 398
     (only together with 113 129 895)
@@ -854,11 +927,38 @@ rows:
         from Engine No. 627 579 1 42-, 44 bhp
         (up to Engine No. 1 100 000 ;
       min_conf: 339
-  disagreements:
-  - quantity
-  confidence: needs checking
+    third:
+      key: B 1
+      key_prefix: B
+      marker:
+      part_no: 113119025E
+      description: Housing ~ Fan
+      quantity:
+      - '1'
+      - '1'
+      applicability: |-
+        from Engine No. 8 785 398
+        (only together with 113 129 895)
+        from Engine No. 627 579
+        |
+        | (up to Engine No. 1100000 —
+      applicability_inline: false
+      type_and_model: |-
+        34 bhp
+        42-, 44 bhp
+        :
+      text: B1 113119025E Housing ~ Fan ........ esc eeeeee eee eee ee —_
+      continuation: |-
+        from Engine No. 8 785 398 1. 34 bhp
+        (only together with 113 129 895)
+        from Engine No. 627 579 1 42-, 44 bhp
+        |
+        | (up to Engine No. 1100000 — | :
+      min_conf: 340
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - qty_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -920,6 +1020,19 @@ rows:
       text: "— . . only together with 113 129 895)"
       continuation:
       min_conf: 110
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 129 895
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: aot , only together with 113 129 895)
+      continuation:
+      min_conf: 108
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -984,6 +1097,19 @@ rows:
       text: 2JA2/B2 N116521 Washer 7 galvanized ................ 000000 2.
       continuation:
       min_conf: 322
+    third:
+      key: B 2
+      key_prefix: B
+      marker:
+      part_no: N116521
+      description: Washer 7 galvanized
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 2/A2/B2 | N116521 Washer 7 galvanized ...........20.00e0eeeeee 2,
+      continuation:
+      min_conf: 335
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1048,6 +1174,19 @@ rows:
       text: 3/A3/B3 N 107101 Screw, cheese head AM 6X10 DIN 84 galvanized 2
       continuation:
       min_conf: 320
+    third:
+      key: B 3
+      key_prefix: B
+      marker:
+      part_no: N 107101
+      description: Screw, cheese head AM 610 DIN 84 galvanized
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 3/A3/B3 | N 107101 Screw, cheese head AM 610 DIN 84 galvanized 2
+      continuation:
+      min_conf: 321
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1115,11 +1254,23 @@ rows:
       text: 4 N 200221 Plug ~ Choke cable hole ........2...,..0000ee 336 x 30-, 34 bhp
       continuation: from Engine No. 3 400 000 up to 7 419
       min_conf: 351
-  disagreements:
-  - applicability
-  confidence: needs checking
+    third:
+      key: 4
+      key_prefix:
+      marker:
+      part_no: N 200221
+      description: Plug ~ Choke cable hole
+      quantity:
+      applicability: from Engine No. 3 400 000 up to 7 336 419
+      applicability_inline: false
+      type_and_model: 30-, 34 bhp
+      text: 4 N 200221 Plug ~ Choke cable hole ........c.-0eceeceeeee & 30-, 34 bhp
+      continuation: from Engine No. 3 400 000 up to 7 336 419
+      min_conf: 351
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1181,6 +1332,19 @@ rows:
       text: "— 1931990381 Fan oo cc cece evcccnceeeeceeevuvereenenees 1. 25+, 30+, 34 bhp"
       continuation: up to Engine No. 6 914 250
       min_conf: 351
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '193119031'
+      description: Fan to occ Engine ceccecc No. 6 eee 14 euseeesevecseeeecereecs 250. | Be
+      quantity: '4'
+      applicability: up
+      applicability_inline: false
+      type_and_model: 25s, 305, | 34 bhp |
+      text: "— | 193119031 Fan to occ Engine ceccecc No. 6 eee 14 euseeesevecseeeecereecs 250. | Be 4: 25s, 305, | 34 bhp |"
+      continuation: up
+      min_conf: 352
   disagreements:
   - part_no
   confidence: needs checking
@@ -1248,6 +1412,19 @@ rows:
       text: S/A4 113119031 A Fan oo. cece le eee bene eee nee ne eee 1 34-, 42 bhp
       continuation: from Engine No. 6 914 251
       min_conf: 342
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113119031 A
+      description: Fan
+      quantity: '4'
+      applicability: from Engine No. 6 914 251 |
+      applicability_inline: false
+      type_and_model: 34-, 42 bhp.
+      text: BIAS 113119031 A Fan... eee eee eee cet ec cece seceeeeeeee 4 34-, 42 bhp.
+      continuation: from Engine No. 6 914 251 |
+      min_conf: 343
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1268,7 +1445,7 @@ rows:
   marker:
   part_no: 131 119 031
   part_no_norm: '131119031'
-  description: Fan ccc cect eee eet e ee nen ee eees sees
+  description: Fan cece ccecccccccccccecccceurenncencevnneees
   quantity:
   - '1'
   - '44'
@@ -1304,6 +1481,19 @@ rows:
       text: 131 119 031 Fan ccc cect eee eet e ee nen ee eees sees 1 44 bhp
       continuation:
       min_conf: 423
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '4311190310'
+      description: Fan cece ccecccccccccccecccceurenncencevnneees
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: bhp
+      text: 4311190310 Fan cece ccecccccccccccecccceurenncencevnneees 1 4& bhp
+      continuation:
+      min_conf: 490
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -1422,6 +1612,19 @@ rows:
       text: 111119123 A Hub — Fan ....
       continuation:
       min_conf: 490
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111119123A
+      description: Hub — Fan 0.00
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: B/AS/BS 111119123A Hub — Fan 0.00... cece cece cee eee ec eeeeeeeee 4
+      continuation:
+      min_conf: 271
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1484,6 +1687,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 111119133B Washer.......... bebe ceseeteeneaes be neneeaes 3
+      continuation:
+      min_conf: 507
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111119133B
+      description: '09 Washer'
+      quantity: '3'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 111119133B 09 Washer ...... 00... cece ec ee eee e eects 3
       continuation:
       min_conf: 507
   disagreements: []
@@ -1550,6 +1766,23 @@ rows:
       text: "-S/A7/B7 111 119.135 Spring washer ....... becceeveeecceeteeseeses 14"
       continuation:
       min_conf: 253
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 119135
+      description: Spring washer
+      quantity:
+      applicability: |-
+        ¢
+        ;
+      applicability_inline: false
+      type_and_model:
+      text: 111 119.135 Spring washer
+      continuation: |-
+        ¢
+        ;
+      min_conf: 420
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1614,6 +1847,19 @@ rows:
       text: YAB/BB 111119141 A Nuf, special — Fan 0.0.2.0... ccc cece ee eee es 1
       continuation:
       min_conf: 267
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111119141 A
+      description: Nut, special — Fan 2.0.0
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 9AB/BB- 111119141 A Nut, special — Fan 2.0.0... 0... c cece eee eee 1
+      continuation:
+      min_conf: 274
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1680,6 +1926,19 @@ rows:
       text: "- 111119151 A | Bracket — Thermostat ......... 0.000 e eee , eee eee 1 25-, 30 bhp . \\"
       continuation: 'up to Engine No. 3 399 999 :'
       min_conf: 295
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111119151 A
+      description: ". Bracket — Thermostat"
+      quantity: '4'
+      applicability: up to Engine No. 3 399 999 |
+      applicability_inline: false
+      type_and_model: 25-, 30 bhp .
+      text: _ 111119151 A . Bracket — Thermostat ........ 00.0.0 cee ee eeucs 4 25-, 30 bhp .
+      continuation: up to Engine No. 3 399 999 |
+      min_conf: 296
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1749,6 +2008,19 @@ rows:
         from Engine No. 3 400 G00 “ee
         :
       min_conf: 188
+    third:
+      key: B 9
+      key_prefix: B
+      marker:
+      part_no: 113119151B
+      description: Bracket — Thermostat
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 306, 34, 42+, 44 bhp -
+      text: 40/A9/B9 113119151B Bracket — Thermostat .........0ccceeceeeeecees 1° 306, 34, 42+, 44 bhp -
+      continuation:
+      min_conf: 267
   disagreements:
   - applicability
   confidence: needs checking
@@ -1815,6 +2087,27 @@ rows:
       text: "- 111119159 Thermostat .......0.0.ceeeee eee becca eeuees . 1 > 25+, 30-, 34 bhp"
       continuation: up to Engine No. 6 120 730
       min_conf: 294
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111119159'
+      description: Thermostat
+      quantity:
+      applicability: |-
+        |
+        | up fo Engine No. 6 120 730
+      applicability_inline: false
+      type_and_model: |-
+        25+, 30-, 34 bhp
+        |
+      text: "- 111119159 Thermostat .......ccccccceceececsecersecsecae 1° 25+, 30-, 34 bhp"
+      continuation: |-
+        |
+        |
+        |
+        | up fo Engine No. 6 120 730 |
+      min_conf: 294
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1878,6 +2171,21 @@ rows:
       type_and_model: 3d, 42+, 44 bhp
       text: 11/A10/B10 111119159A Thermostat ..........cccscc cece eseeeeeceseeas 10> 3d, 42+, 44 bhp
       continuation: from Engine No. 6 120 731
+      min_conf: 285
+    third:
+      key: B 10
+      key_prefix: B
+      marker:
+      part_no: 111119159A
+      description: Thermostat
+      quantity:
+      applicability: "° from Engine No. 6 120 731"
+      applicability_inline: false
+      type_and_model: |-
+        3+, 42-, 44 bhp
+        | a
+      text: 11/A10/B10 111119159A Thermostat ....... 0... cece cee e etree eee eeeeees | 1) 3+, 42-, 44 bhp
+      continuation: "° from Engine No. 6 120 731 | a"
       min_conf: 285
   disagreements: []
   confidence: readings agree
@@ -1943,6 +2251,19 @@ rows:
       text: 12/A11/B11. N116542 Washer 9.5 galvanized bebe beeen ene eee 1
       continuation: ";"
       min_conf: 282
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '116542'
+      description: "= Washer 9.5 galvanized"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 12/A11/B11.-N 116542 = Washer 9.5 galvanized ..........000.000000ee 1
+      continuation:
+      min_conf: 322
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2007,6 +2328,19 @@ rows:
       text: 13/A12/B12 N 102383 Bolt, hex. head M 8X15 DIN 933 galvanized sae 1
       continuation:
       min_conf: 284
+    third:
+      key: B 12
+      key_prefix: B
+      marker:
+      part_no: N102383
+      description: Bolt, hex. head M 8X15 DIN 933 galvanized
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 13/A12/B12 N102383 Bolt, hex. head M 8X15 DIN 933 galvanized .... 1
+      continuation:
+      min_conf: 284
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2069,6 +2403,19 @@ rows:
       applicability_inline: false
       type_and_model: 25-, 30 bhp
       text: "- 111119163 Connecting rod ............ veces | 25-, 30 bhp"
+      continuation: up to Engine No. 3 399 999
+      min_conf: 281
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111119 163
+      description: Connecting rod
+      quantity: '1'
+      applicability: up to Engine No. 3 399 999
+      applicability_inline: false
+      type_and_model: 25-, 30 bhp
+      text: "= 111119 163 Connecting rod ........ eee eects e eee 1 25-, 30 bhp"
       continuation: up to Engine No. 3 399 999
       min_conf: 281
   disagreements: []
@@ -2148,6 +2495,23 @@ rows:
         from Engine No. 3 400000 up to 8 785 397
         . Se
       min_conf: 277
+    third:
+      key: 14
+      key_prefix:
+      marker:
+      part_no: 113119 163
+      description: Connecting rod
+      quantity: '4'
+      applicability: from Engine No. 3 400000 up to 8 785 397
+      applicability_inline: false
+      type_and_model: |-
+        30-, 34 bhp
+        Ne
+      text: 14° 113119 163 Connecting rod ..... cece eee seeccecaneencee 4 30-, 34 bhp
+      continuation: |-
+        from Engine No. 3 400000 up to 8 785 397
+        Ne
+      min_conf: 303
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2215,6 +2579,19 @@ rows:
       type_and_model: bhp
       text: '_ 113119163 A Connecting rod ............... : eee eter ees 1 34 bhp'
       continuation: from Engine No, 8 785 398 .
+      min_conf: 281
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 143119163A
+      description: Connecting rod
+      quantity: '4'
+      applicability: from Engine No. 8 785 398
+      applicability_inline: false
+      type_and_model: 34bhp
+      text: "= 143119163A Connecting rod ......... cc ccc eeeeeeeeeegecee . 4 34bhp"
+      continuation: from Engine No. 8 785 398
       min_conf: 281
   disagreements: []
   confidence: readings agree
@@ -2284,6 +2661,21 @@ rows:
       text: A13 211119163 Connecting rod 1... 6... cece ree ene te 1 42 bhp
       continuation: up to Engine No. 627 578
       min_conf: 282
+    third:
+      key: A 13
+      key_prefix: A
+      marker:
+      part_no: 211 119 163
+      description: Connecting rod
+      quantity:
+      - '1'
+      - '42'
+      applicability: up fo Engine No. 627 578
+      applicability_inline: false
+      type_and_model: bhp
+      text: A13 = 211 119 163 Connecting rod ..... 0... cece eee cee eens 1 42 bhp
+      continuation: up fo Engine No. 627 578
+      min_conf: 283
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2347,6 +2739,21 @@ rows:
       type_and_model: 42-, 44 bhp
       text: B13 211119163 A Connecting rod ...... ccc ee ccc eee ene 1 42-, 44 bhp
       continuation: from Engine No, 627 579
+      min_conf: 283
+    third:
+      key: B 13
+      key_prefix: B
+      marker:
+      part_no: 211119163 A
+      description: Connecting rod
+      quantity: '1'
+      applicability: from Engine No, 627 579
+      applicability_inline: false
+      type_and_model: |-
+        42-, 44 bhp
+        .
+      text: B13 211119163 A Connecting rod ........ ccc cece cece ee een eee 1 42-, 44 bhp
+      continuation: from Engine No, 627 579 .
       min_conf: 283
   disagreements: []
   confidence: readings agree
@@ -2434,6 +2841,29 @@ rows:
         up fo Engine No. 8 785 397 1 25+, 30-, 34 bhp
         =
         up to Engine No. 627 578 1 42 bhp
+      min_conf: 281
+    third:
+      key: A 14
+      key_prefix: A
+      marker:
+      part_no: 111119167A
+      description: Rod — Throttle ring support (length 250 mm)
+      quantity:
+      - '1'
+      - '25'
+      - '1'
+      - '42'
+      applicability: |-
+        up to Engine No. 8 785 397
+        up to Engine No. 627 578 oo
+      applicability_inline: false
+      type_and_model: |-
+        30-, 34 bhp
+        bhp
+      text: 15/A14 111119167A Rod — Throttle ring support (length 250 mm) ....
+      continuation: |-
+        up to Engine No. 8 785 397 1 25, 30-, 34 bhp
+        up to Engine No. 627 578 oo 1 42 bhp
       min_conf: 281
   disagreements: []
   confidence: readings agree
@@ -2524,6 +2954,19 @@ rows:
         7 ‘up to Engine No, 8 785 397 1 25-, 30-, 34 bhp
         up to Engine No. 627 578 1 42 bhp
       min_conf: 191
+    third:
+      key: 8
+      key_prefix:
+      marker:
+      part_no: '137'
+      description: galvanized
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: so
+      text: "° 16/A15.-N122282 — Spring washer B 8 DIN 137 galvanized ......... so"
+      continuation:
+      min_conf: 190
   disagreements:
   - applicability
   confidence: needs checking
@@ -2618,6 +3061,25 @@ rows:
         , up to Engine No. 8 785 397 ; 25-, 30-, 34 bhp
         up to Engine No. 627 578 42 bhp
       min_conf: 351
+    third:
+      key: A 16
+      key_prefix: A
+      marker:
+      part_no: N 110083
+      description: Nut, hex. M 8 DIN 934 galvanized
+      quantity:
+      applicability: |-
+        up to Engine No. 8 785 397 . .
+        up to Engine No. 627 578
+      applicability_inline: false
+      type_and_model: |-
+        25-, 30-, 34 bhp
+        42 bhp
+      text: 17/A16 =N 110083 Nut, hex. M 8 DIN 934 galvanized ....
+      continuation: |-
+        up to Engine No. 8 785 397 . . . 25-, 30-, 34 bhp
+        up to Engine No. 627 578 ee 42 bhp
+      min_conf: 340
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2712,6 +3174,26 @@ rows:
         up to Engine No. 8 785 397 25-, 30-, 34 bhp
         up to Engine No. 627578 ~ 42 bhp
       min_conf: 347
+    third:
+      key: A 17
+      key_prefix: A
+      marker:
+      part_no: '111119171'
+      description: Throttle ring
+      quantity: '4'
+      applicability: |-
+        up to Engine No. 8 785 397°
+        up to Engine No. 627578 ~ oe
+      applicability_inline: false
+      type_and_model: |-
+        |
+        25-, 30-, 34 bhp
+        42 bhp.
+      text: 18/A17 111119171 Throttle ring ...........eeec eee eee |
+      continuation: |-
+        up to Engine No. 8 785 397° 4 25-, 30-, 34 bhp
+        up to Engine No. 627578 ~ oe 42 bhp.
+      min_conf: 347
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2804,6 +3286,26 @@ rows:
         up to Engine No. 8 785 397 25-, 30-, 34 bhp
         up to Engine No. 627 578 42 bhp
       min_conf: 345
+    third:
+      key: A 18
+      key_prefix: A
+      marker:
+      part_no: '111119189'
+      description: Plug — Throttle ring
+      quantity:
+      applicability: |-
+        up to Engine No. 8 785 397 a
+        up to Engine No. 627 578
+      applicability_inline: false
+      type_and_model: |-
+        |
+        25-, 30-, 34 bhp
+        42 bhp
+      text: 19/A18 111119189 Plug — Throttle ring ..........-.2005. | sO |
+      continuation: |-
+        up to Engine No. 8 785 397 a 25-, 30-, 34 bhp
+        up to Engine No. 627 578 42 bhp
+      min_conf: 345
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2891,6 +3393,23 @@ rows:
         up to Engine No. 8 785 397 — 25-, 30-, 34 bhp
         ‘up fo Engine No. 627 578 , 42 bhp
       min_conf: 344
+    third:
+      key: A 19
+      key_prefix: A
+      marker:
+      part_no: N122262
+      description: Spring washer B 6 DIN 137 galvanized
+      quantity:
+      applicability: |-
+        up to Engine No. 8 785 397 - .
+        |
+      applicability_inline: false
+      type_and_model: 25-, 30-, 34 bhp |
+      text: 20/A19 .N122262 Spring washer B 6 DIN 137 galvanized
+      continuation: |-
+        up to Engine No. 8 785 397 - . 25-, 30-, 34 bhp |
+        |
+      min_conf: 345
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2979,6 +3498,21 @@ rows:
         up to Engine No. 8 785 397 , 25-, 30-, 34 bhp
         ‘up to Engine No. 627 578 42 bhp
       min_conf: 344
+    third:
+      key: A 20
+      key_prefix: A
+      marker:
+      part_no: N102101
+      description: "| Bolt, _up hex. to Engine head No. M 6X10 8 785 DIN 397 933 7 galvanized . . |"
+      quantity:
+      applicability: up to Engine No. 627 578
+      applicability_inline: false
+      type_and_model: |-
+        25-, 30-, | 34 bhp
+        42 bhp
+      text: 21/A20 | N102101 | Bolt, _up hex. to Engine head No. M 6X10 8 785 DIN 397 933 7 galvanized . . | | 25-, 30-, | 34 bhp
+      continuation: up to Engine No. 627 578 42 bhp
+      min_conf: 315
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2999,7 +3533,7 @@ rows:
   marker:
   part_no: 111 119 175 A
   part_no_norm: 111119175A
-  description: Shaft - Throttle ring control (length 173 mrri)
+  description: Shaft ~ Throttle ring control (length 173 mm)
   quantity:
   - '1'
   - '1'
@@ -3071,6 +3605,21 @@ rows:
         , up to Engine No. 8 785 397 25-, 30-, 34 bhp
         up to Engine No. 627 578 42 bhp
       min_conf: 342
+    third:
+      key: A 24
+      key_prefix: A
+      marker:
+      part_no: 411 119175A
+      description: ", Shaft up to ~ Throttle Engine No. ring 8 control 785 397 (length 173 | wae"
+      quantity:
+      applicability: up fo Engine No. 627 578 . |
+      applicability_inline: false
+      type_and_model: |-
+        25-, 30-, 34 bhp
+        42 bhp.
+      text: 22/A 24 411 119175A , Shaft up to ~ Throttle Engine No. ring 8 control 785 397 (length 173 | wae 25-, 30-, 34 bhp
+      continuation: up fo Engine No. 627 578 . | 42 bhp.
+      min_conf: 317
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3158,6 +3707,26 @@ rows:
         up to Engine No. 8 785 397 25-, 30-, 34 bhp
         up to Engine No. 627 578 42 bhp
       min_conf: 342
+    third:
+      key: A 22
+      key_prefix: A
+      marker:
+      part_no: '111119179'
+      description: Return spring
+      quantity:
+      applicability: |-
+        . up to Engine No. 8 785 397
+        up to Engine No. 627 578
+      applicability_inline: false
+      type_and_model: |-
+        |
+        25-, 30-, 34 bhp
+        42 bhp
+      text: 23/A22 111119179 Return spring ........... cece ee eee . |
+      continuation: |-
+        . up to Engine No. 8 785 397 25-, 30-, 34 bhp
+        up to Engine No. 627 578 42 bhp
+      min_conf: 343
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3249,6 +3818,25 @@ rows:
       continuation: |-
         up to Engine No. 8 785 397 25-, 30-, 34 bhp
         up to Engine No. 627 578 42 bhp
+      min_conf: 340
+    third:
+      key: A 23
+      key_prefix: A
+      marker:
+      part_no: 111119183 A
+      description: Lever — Operating shaft
+      quantity:
+      applicability: |-
+        | up to Engine No. 8 785 397
+        up to Engine No. 627 578
+      applicability_inline: false
+      type_and_model: |-
+        25-, 30-, 34 bhp
+        42 bhp
+      text: 24/A23 111119183 A Lever — Operating shaft .......... | |
+      continuation: |-
+        | up to Engine No. 8 785 397 _ | 25-, 30-, 34 bhp
+        up to Engine No. 627 578 . 42 bhp
       min_conf: 340
   disagreements: []
   confidence: readings agree
@@ -3342,6 +3930,27 @@ rows:
         up to Engine No. 8 785 397 25-, 30-, 34 bhp
         up to Engine No. 627 578 42 bhp
       min_conf: 505
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 103421
+      description: Bolt, hex. head M 6X20 DIN 931
+      quantity:
+      applicability: |-
+        up to Engine No. 8 785 397
+        up to Engine No. 627 578
+      applicability_inline: false
+      type_and_model: |-
+        -
+        25-, 30-, 34 bhp
+        42 bhp
+      text: N 103421 Bolt, hex. head M 6X20 DIN 931 ... | -
+      continuation: |-
+        up to Engine No. 8 785 397 25-, 30-, 34 bhp
+        up to Engine No. 627 578 42 bhp
+        |
+      min_conf: 505
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3434,6 +4043,25 @@ rows:
         up to Engine No. 8 785.397 25-, 30-, 34 bhp
         up to Engine No. 627 578 42 bhp
       min_conf: 316
+    third:
+      key: A 25
+      key_prefix: A
+      marker:
+      part_no: N 11 652 1
+      description: Washer 7 galvanized
+      quantity:
+      applicability: |-
+        up to Engine No. 8 785.397
+        up to Engine No. 627 578 .
+      applicability_inline: false
+      type_and_model: |-
+        25-, 30-, 34 bhp
+        42 bhp
+      text: 26/A 25 N 11 652 1 Washer 7 galvanized ..............
+      continuation: |-
+        up to Engine No. 8 785.397 25-, 30-, 34 bhp
+        up to Engine No. 627 578 . 42 bhp
+      min_conf: 315
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3526,6 +4154,27 @@ rows:
         up to Engine No. 8 785 397 25-, 30-, 34 bhp
         up to Engine No. 627 578 42 bhp
       min_conf: 337
+    third:
+      key: A 26
+      key_prefix: A
+      marker:
+      part_no: N 110062
+      description: Nut, hex. M 6 DIN 934 galvanized veceee
+      quantity:
+      applicability: |-
+        |
+        | | up to Engine No. 8 785 397
+        up to Engine No. 627 578 |
+      applicability_inline: false
+      type_and_model: |-
+        25-, 30-, 34 bhp
+        42 bhp
+      text: 27/A 26 N 110062 Nut, hex. M 6 DIN 934 galvanized veceee
+      continuation: |-
+        |
+        | | up to Engine No. 8 785 397 25-, 30-, 34 bhp
+        up to Engine No. 627 578 | 42 bhp
+      min_conf: 315
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3606,6 +4255,25 @@ rows:
         up to Engine No. 8 785 397 25-, 30-, 34 bhp
         up to Engine No. 627 578 42 bhp
       min_conf: 314
+    third:
+      key: A 27
+      key_prefix: A
+      marker:
+      part_no: N 12 437 1
+      description: Lock washer 7 DIN 6799
+      quantity:
+      applicability: |-
+        up to Engine No. 8 785 397
+        up to Engine No. 627 578 ;
+      applicability_inline: false
+      type_and_model: |-
+        25-, 30-, 34 bhp
+        42 bhp ©
+      text: 28/A 27 N 12 437 1 Lock washer 7 DIN 6799 ........... .
+      continuation: |-
+        up to Engine No. 8 785 397 25-, 30-, 34 bhp
+        up to Engine No. 627 578 ; | 42 bhp ©
+      min_conf: 313
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3697,6 +4365,25 @@ rows:
       continuation: |-
         from Engine No. 8 785 398 34 bhp
         from Engine No. 627 579 ; 42-, 44 bhp
+      min_conf: 315
+    third:
+      key: B 14
+      key_prefix: B
+      marker:
+      part_no: 113 119 209
+      description: Cooling air regulator, left
+      quantity:
+      applicability: |-
+        a from Engine No. 8 785 398
+        from Engine No. 627 579
+      applicability_inline: false
+      type_and_model: |-
+        34 bhp
+        42-, 44 bhp
+      text: B14 113 119 209 Cooling air regulator, left . . .
+      continuation: |-
+        a from Engine No. 8 785 398 34 bhp
+        from Engine No. 627 579 42-, 44 bhp
       min_conf: 315
   disagreements: []
   confidence: readings agree
@@ -3792,6 +4479,40 @@ rows:
         ’ from Engine No. 8 785 398 1 34 bhp
         from Engine No. 627 579 1 42-, 44 bhp
       min_conf: 298
+    third:
+      key: B 15
+      key_prefix: B
+      marker:
+      part_no: '113119210'
+      description: Cooling air regulator, right
+      quantity:
+      - '4'
+      - '1'
+      - '2'
+      - '2'
+      applicability: |-
+        |
+        | from Engine No. 8785398
+        from Engine No. 627 579 — .
+        (B16 = N 200221. Plug A BX1 ve eeeceececcceecceeceveeeeeenere
+        , ‘from Engine No. 8 785 398 -
+        from Engine No. 627 579 oe
+      applicability_inline: false
+      type_and_model: |-
+        |
+        34 bhp
+        42-, 44 bhp
+        34 bhp
+        42-, 44 bhp
+      text: "“. B15 113119210 Cooling air regulator, right ...........e scene |"
+      continuation: |-
+        |
+        | from Engine No. 8785398 4 34 bhp
+        from Engine No. 627 579 — . 1 42-, 44 bhp
+        (B16 = N 200221. Plug A BX1 ve eeeceececcceecceeceveeeeeenere
+        , ‘from Engine No. 8 785 398 - 2 34 bhp
+        from Engine No. 627 579 oe 2 42-, 44 bhp
+      min_conf: 184
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3982,6 +4703,25 @@ rows:
         from Engine No. 627 579 8 42-, 44 bhp
         a
       min_conf: 280
+    third:
+      key: 11
+      key_prefix:
+      marker:
+      part_no: '6521'
+      description: Washer 7 galvanized
+      quantity: '8'
+      applicability: |-
+        from Engine No. 8 785 398 os
+        from Engine No. 627 579 oe |
+      applicability_inline: false
+      type_and_model: |-
+        34 bhp
+        42-, 44 bhp
+      text: BAT N11 . 6521 Washer 7 galvanized ......... neces ee ee ence
+      continuation: |-
+        from Engine No. 8 785 398 os B 34 bhp
+        from Engine No. 627 579 oe | 8 42-, 44 bhp
+      min_conf: 271
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4002,7 +4742,7 @@ rows:
   marker:
   part_no: N 10 714 1
   part_no_norm: N107141
-  description: ". Screw, cheese head AM 6X12 DIN"
+  description: Screw, cheese head AM 6X12 DIN
   quantity:
   - '8'
   - '8'
@@ -4076,12 +4816,29 @@ rows:
         from Engine No. 8 785 398 — 8. 34 bhp
         from Engine No. 627 579° 8 42-, 44 bhp
       min_conf: 257
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: B 18
+      key_prefix: B
+      marker:
+      part_no: N107141
+      description: ". Screw, cheese head AM 6X12 DIN"
+      quantity: '8'
+      applicability: |-
+        —_ from Engine No. 8 785 398 :
+        from Engine No. 627579 8B
+      applicability_inline: false
+      type_and_model: |-
+        34 bhp
+        42-, 44 bhp
+      text: B18 N107141 . Screw, cheese head AM 6X12 DIN 84.........
+      continuation: |-
+        —_ from Engine No. 8 785 398 : 8. 34 bhp
+        from Engine No. 627579 8B 42-, 44 bhp
+      min_conf: 274
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4167,6 +4924,19 @@ rows:
         ; trom Engine No. 8 785 398 1 - 34 bhp
         from Engine No. 627 579 1 42-, 44 bhp
       min_conf: 292
+    third:
+      key: B 19
+      key_prefix: B
+      marker:
+      part_no: N115222
+      description: Washer A 4.3 DIN 125 galvanized
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: "| _"
+      text: B19 ©N115222 Washer A 4.3 DIN 125 galvanized ............. | _
+      continuation:
+      min_conf: 292
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4187,7 +4957,7 @@ rows:
   marker:
   part_no: 785 398 34
   part_no_norm: '78539834'
-  description: tram Engine No. 8 785 398
+  description: trim Engine No. 8 785 398
   quantity:
   applicability: from Engine No. 627 579
   applicability_inline: false
@@ -4223,6 +4993,21 @@ rows:
       continuation: from Engine No. 627 579 42-. 44 bhp
       min_conf: 778
     tesseract:
+    third:
+      key: 8
+      key_prefix:
+      marker:
+      part_no: 785 398
+      description: ". oo"
+      quantity: '1'
+      applicability: from Engine No. 627 579
+      applicability_inline: false
+      type_and_model: |-
+        34bhp
+        42-, 44 bhp
+      text: oo | trom Engine No. 8 785 398 . oo 1» 34bhp
+      continuation: from Engine No. 627 579 1 42-, 44 bhp
+      min_conf: 361
   disagreements:
   - part_no
   confidence: needs checking
@@ -4318,6 +5103,28 @@ rows:
         from Engine No. 8 785 398 ; 1 34 bhp
         from Engine No. 627 579 - 7 4 42-, 44 bhp
       min_conf: 299
+    third:
+      key: B 20
+      key_prefix: B
+      marker:
+      part_no: '113119249'
+      description: "— External-tooth lock washer"
+      quantity:
+      - '1'
+      - '41'
+      applicability: |-
+        ; from Engine No. 8 785 398 — :
+        from Engine No, 627 579 __- -
+      applicability_inline: false
+      type_and_model: |-
+        a
+        34 bhp »
+        42-, 44 bhp
+      text: B20. 113119249 — External-tooth lock washer .........0..0s0s000. a
+      continuation: |-
+        ; from Engine No. 8 785 398 — : 1. 34 bhp »
+        from Engine No, 627 579 __- - 41 42-, 44 bhp
+      min_conf: 303
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4382,6 +5189,19 @@ rows:
       text: B21. 131119259 Cover, inner — Fan ......... 0.000 ec cueeevecace 1 44 bhp
       continuation:
       min_conf: 296
+    third:
+      key: B 21
+      key_prefix: B
+      marker:
+      part_no: '131119259'
+      description: Cover, inner — Fan
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: b&b bhp
+      text: B21 131119259 Cover, inner — Fan ...........cceeeeecesevgeee 1. b&b bhp
+      continuation:
+      min_conf: 301
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4446,6 +5266,21 @@ rows:
       text: 29/A28 113119 261 B Cover — Fan 2... cece eee cee ee eens 1 25-, 30-, 34-, 42 bhp
       continuation:
       min_conf: 299
+    third:
+      key: A 28
+      key_prefix: A
+      marker:
+      part_no: 113119261 B
+      description: Cover — Fan Co ovcecceeeseeesevseeteseeeseccs
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model: |-
+        30-, 34-, 42 bhp
+        |
+      text: "‘29/A28 113119261 B Cover — Fan Co ovcecceeeseeesevseeteseeeseccs 4 25+, 30-, 34-, 42 bhp"
+      continuation: "|"
+      min_conf: 304
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4510,6 +5345,19 @@ rows:
       text: B22 131119261 Cover, outer — Fan ......... 0 cece eee e eet ee ees 1 44 bhp
       continuation:
       min_conf: 300
+    third:
+      key: B 22
+      key_prefix: B
+      marker:
+      part_no: 131119 261
+      description: Cover, outer — Fan
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 44 bhp |
+      text: "- B22 131119 261 Cover, outer — Fan... 0... 0. 0c ee eee ee 1 44 bhp |"
+      continuation:
+      min_conf: 213
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4574,6 +5422,19 @@ rows:
       text: 7 30/A29 111119271 Reinforcement flange — Fan cover ............. 1 25-, 30-, 34-, 42 bhp
       continuation:
       min_conf: 184
+    third:
+      key: A 29
+      key_prefix: A
+      marker:
+      part_no: '111119271'
+      description: Reinforcement flange — Fan cover
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 25-, 30-, 34-, 42 bhp
+      text: "~. 30/A29 111119271 Reinforcement flange — Fan cover ........ cece 1 25-, 30-, 34-, 42 bhp"
+      continuation:
+      min_conf: 183
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4661,6 +5522,19 @@ rows:
         :
         .
       min_conf: 299
+    third:
+      key: B 23
+      key_prefix: B
+      marker:
+      part_no: '131119271'
+      description: Reinforcement flange — Fan cover . eeueeeeenes
+      quantity: '1'
+      applicability: "="
+      applicability_inline: false
+      type_and_model: 44 bhp
+      text: B 23 131119271 Reinforcement flange — Fan cover . eeueeeeenes 1 44 bhp
+      continuation: "="
+      min_conf: 274
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4725,6 +5599,19 @@ rows:
       text: _ 31/A30/B24 N 102101 Bolt, hex. head M 6X10 DIN 933 galvanized ... 4
       continuation:
       min_conf: 146
+    third:
+      key: B 24
+      key_prefix: B
+      marker:
+      part_no: N102101
+      description: "— Bolt, hex. head M 6X10 DIN 933 galvanized"
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: _ 31/A30/B24 N102101 — Bolt, hex. head M 6X10 DIN 933 galvanized ... 4
+      continuation:
+      min_conf: 152
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4789,6 +5676,21 @@ rows:
       text: 32/A31/B25 N122262 Spring washer B 6 DIN 137 galvanized teeeecees 4.
       continuation:
       min_conf: 299
+    third:
+      key: B 25
+      key_prefix: B
+      marker:
+      part_no: N 122262
+      description: Spring washer B 6 DIN 137 galvanized
+      quantity:
+      - '0'
+      - '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ". 32/A31/B25 N 122262 Spring washer B 6 DIN 137 galvanized .......... 0 4"
+      continuation:
+      min_conf: 162
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4879,6 +5781,26 @@ rows:
       text: "-B26 113119 279 Return spring — Connecting rod ...........4645"
       continuation: |-
         trom Engine No. 8 785 398 1 34 bhp
+        . from Engine No. 627 579 1. 42-, 44 bhp
+      min_conf: 294
+    third:
+      key: B 26
+      key_prefix: B
+      marker:
+      part_no: 113 119 279
+      description: Return spring — Connecting rod)
+      quantity: '1'
+      applicability: |-
+        | _ from Engine No, 8 785 398
+        . from Engine No. 627 579
+      applicability_inline: false
+      type_and_model: |-
+        |
+        bhp
+        42-, 44 bhp
+      text: B26 113 119 279 Return spring — Connecting rod)... eee eee eee |
+      continuation: |-
+        | _ from Engine No, 8 785 398 1-34 bhp
         . from Engine No. 627 579 1. 42-, 44 bhp
       min_conf: 294
   disagreements: []
@@ -4973,6 +5895,19 @@ rows:
         a from Engine No. 8 785 398 ; 1 34 bhp
         from Engine No, 627 579 1 42-, 44 bhp
       min_conf: 304
+    third:
+      key: B 27
+      key_prefix: B
+      marker:
+      part_no: '113119289'
+      description: Connecting rod -- Cooling air regulator
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: B27 113119289 Connecting rod -- Cooling air regulator ........
+      continuation:
+      min_conf: 286
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5067,6 +6002,27 @@ rows:
         from Engine No. 8 785 398 . 8 34 bhp
         from Engine No, 627 579 8 8 42-, 44 bhp |
       min_conf: 300
+    third:
+      key: B 28
+      key_prefix: B
+      marker:
+      part_no: N115571
+      description: Washer 6.4 DIN 433
+      quantity:
+      - '8'
+      - '8'
+      applicability: |-
+        a from Engine No. 8 785 398 ee
+        from Engine No. 627 579 4 oe
+      applicability_inline: false
+      type_and_model: |-
+        34 bhp
+        42-,44 bhp
+      text: B28. , N115571. Washer 6.4 DIN 433 ..........cccecceeeeseeees = |
+      continuation: |-
+        a from Engine No. 8 785 398 ee 8 34 bhp
+        from Engine No. 627 579 4 oe 8 42-,44 bhp
+      min_conf: 318
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5161,6 +6117,25 @@ rows:
         from Engine No, 8 785 398 4 34 bhp
         from Engine No. 627 579 4 _ 42-, 44 bhp
       min_conf: 340
+    third:
+      key: B 29
+      key_prefix: B
+      marker:
+      part_no: 211721 617
+      description: Spring ~ Connecting rod be vceeeeeeeeeeeeeuens
+      quantity: '4'
+      applicability: |-
+        from Engine No. 8 785 398 |
+        from Engine No.627579
+      applicability_inline: false
+      type_and_model: |-
+        -34bhp
+        . 42-, 44 bhp
+      text: B29 211721 617 Spring ~ Connecting rod be vceeeeeeeeeeeeeuens
+      continuation: |-
+        from Engine No. 8 785 398 | 4 -34bhp
+        from Engine No.627579 A . 42-, 44 bhp
+      min_conf: 341
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5224,6 +6199,19 @@ rows:
       type_and_model: "—-:25-, 30 bhp"
       text: "- 111119303B Cover plate - Cylinder left ................... 1 —-:25-, 30 bhp"
       continuation: "' up to Engine No. 3 399 999"
+      min_conf: 346
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111119303B
+      description: Cover plate - Cylinder left
+      quantity:
+      applicability: up to Engine No. 3 399 999
+      applicability_inline: false
+      type_and_model: 1-25, 30 bhp
+      text: "- 111119303B Cover plate - Cylinder left .........0...50.... 1-25, 30 bhp"
+      continuation: up to Engine No. 3 399 999
       min_conf: 346
   disagreements: []
   confidence: readings agree
@@ -5292,6 +6280,19 @@ rows:
       text: 33 113119303 A | Cover plate ~ Cylinder leff ............0.004.. 1 30-, 34 bhp
       continuation: from Engine No. 3 400 000 up to 8 785 397
       min_conf: 336
+    third:
+      key: 33
+      key_prefix:
+      marker:
+      part_no: 113119 303A
+      description: Cover plate ~ Cylinder left
+      quantity: '1'
+      applicability: ". from Engine No. 3 400 000 up to 8 785 397"
+      applicability_inline: false
+      type_and_model: 30,34 bhp
+      text: 33. 113119 303A. Cover plate ~ Cylinder left ................... 1 30,34 bhp
+      continuation: ". from Engine No. 3 400 000 up to 8 785 397"
+      min_conf: 336
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5356,6 +6357,23 @@ rows:
       text: "- 113.119 303B Cover plate ~ Cylinder leff ................... 1 34 bhp"
       continuation: from Engine No. 8 785 398
       min_conf: 346
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113119 303B
+      description: Cover plate — Cylinder left
+      quantity: '1'
+      applicability: |-
+        |
+        - from Engine No. 8 785 398 oe
+      applicability_inline: false
+      type_and_model: 34 bhp
+      text: "- 113.119 303B Cover plate — Cylinder left .................5. 1 34 bhp"
+      continuation: |-
+        |
+        - from Engine No. 8 785 398 oe a
+      min_conf: 346
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5418,6 +6436,19 @@ rows:
       applicability_inline: false
       type_and_model: 42 bhp
       text: A32 211 119 303 Cover plate — Cylinder left ................6. ‘ 1 42 bhp
+      continuation: up to Engine No. 627 578
+      min_conf: 336
+    third:
+      key: A 32
+      key_prefix: A
+      marker:
+      part_no: '211119303'
+      description: "—° Cover plate — Cylinder left"
+      quantity: '1'
+      applicability: up to Engine No. 627 578
+      applicability_inline: false
+      type_and_model: 42 bhp
+      text: A32 211119303 —° Cover plate — Cylinder left .........:......22, 1 42 bhp
       continuation: up to Engine No. 627 578
       min_conf: 336
   disagreements: []
@@ -5484,6 +6515,23 @@ rows:
       text: Ko B30 §211119303B Cover plate — Cylinder left ..............-.04. 1 42-, 44 bhp
       continuation: ": from Engine No. 627 479"
       min_conf: 124
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 30211119 303B
+      description: "= Cover plate ~ Cylinder left"
+      quantity: '1'
+      applicability: from Engine No. 627 479
+      applicability_inline: false
+      type_and_model: |-
+        42-, 44 bhp
+        -
+      text: "\\. °s«B 30211119 303B = Cover plate ~ Cylinder left ............. . eeeee 1 42-, 44 bhp"
+      continuation: |-
+        from Engine No. 627 479
+        -
+      min_conf: 101
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5548,6 +6596,23 @@ rows:
       text: "- 111119304B Cover plate — Cylinder right ................43 1 25-, 30 bhp"
       continuation: up to Engine No. 3 399 999
       min_conf: 345
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111119304B
+      description: ". Cover plate — Cylinder right"
+      quantity:
+      applicability: up to Engine No. 3 399 999
+      applicability_inline: false
+      type_and_model: |-
+        30 bhp»
+        |
+      text: "-~ 111119304B . Cover plate — Cylinder right ..............0005 125s, 30 bhp»"
+      continuation: |-
+        |
+        up to Engine No. 3 399 999 |
+      min_conf: 345
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5566,8 +6631,8 @@ rows:
   key:
   key_prefix:
   marker:
-  part_no: 113 119 304 C
-  part_no_norm: 113119304C
+  part_no: 113 119 304
+  part_no_norm: '113119304'
   description: Cover plate -- Cylinder right
   quantity: '1'
   applicability: from Engine No. 3 400 000 up to 8 785 397
@@ -5615,11 +6680,23 @@ rows:
       text: "~ 113119304 Cover plate ~ Cylinder right ............-.005. 1: 30-, 34 bhp"
       continuation: from Engine No. 3 400 000 up to 8 785 397
       min_conf: 344
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '113119304'
+      description: Cover plate ~ Cylinder right
+      quantity:
+      applicability: from Engine No. 3 400 000 up to 8 785 397
+      applicability_inline: false
+      type_and_model: 34 bhp
+      text: "~ 113119304 Cover plate ~ Cylinder right ...............66. 430+, 34 bhp"
+      continuation: from Engine No. 3 400 000 up to 8 785 397
+      min_conf: 344
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5684,12 +6761,23 @@ rows:
       text: "- N 200071 9 Plug A 20.5 20... cece cece cece cence eee eens 1 34 bhp"
       continuation: trom Engine No. 5 870 191 up to 8 785 397
       min_conf: 344
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 200071
+      description: Plug A 21.5, ze eae re
+      quantity:
+      applicability: from Engine No. 5 870 191 up to 8 785 397
+      applicability_inline: false
+      type_and_model: 34 bhp
+      text: "- N 200071 Plug A 21.5, ze eae re | 34 bhp"
+      continuation: from Engine No. 5 870 191 up to 8 785 397
+      min_conf: 344
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5751,6 +6839,19 @@ rows:
       text: "- —' 113119304D Cover plate ~ Cylinder right...............-... 1 34 bhp"
       continuation: trom Engine No. 8 785 398
       min_conf: 343
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113119304D
+      description: Cover plate — Cylinder right)
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 34 bhp
+      text: es ~ - 113119304D Cover plate — Cylinder right).................. 1 34 bhp
+      continuation:
+      min_conf: 52
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5819,6 +6920,19 @@ rows:
         up to Engine No. 627 578
         :
       min_conf: 344
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211119 304
+      description: Cover plate — Cylinder right
+      quantity: '1'
+      applicability: up to Engine No. 627 578
+      applicability_inline: false
+      type_and_model: 42 bhp
+      text: "— 211.119 304 Cover plate — Cylinder right .................. 1. 42 bhp"
+      continuation: up to Engine No. 627 578
+      min_conf: 344
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5882,6 +6996,27 @@ rows:
       type_and_model: 42-, 44 bhp
       text: "-~ 211119304B = Cover plate ~ Cylinder right .......... 000.000, 1 42-, 44 bhp"
       continuation:
+      min_conf: 344
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211119304B
+      description: Cover plate ~ Cylinder right
+      quantity: '1'
+      applicability: |-
+        |
+        oe
+        | from Engine No. 627 579
+      applicability_inline: false
+      type_and_model: |-
+        42-, 44 bhp
+        —
+      text: "~ 211119304B Cover plate ~ Cylinder right ...... Levene enees 1 == 42-, 44 bhp"
+      continuation: |-
+        |
+        oe
+        | from Engine No. 627 579 —
       min_conf: 344
   disagreements: []
   confidence: readings agree
@@ -6002,6 +7137,19 @@ rows:
       text: 34 113 119 583 Captive nut M 6 for cylinder cover plate ....... 2
       continuation:
       min_conf: 337
+    third:
+      key: 34
+      key_prefix:
+      marker:
+      part_no: '113119583'
+      description: Captive nut M 6 for cylinder cover plate
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 34. 113119583 Captive nut M 6 for cylinder cover plate ........ 2
+      continuation:
+      min_conf: 338
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6066,6 +7214,19 @@ rows:
       text: '35/A33/B31 N 116521 Washer 7 galvanized ...........-.. 00: cence 12'
       continuation:
       min_conf: 339
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 95A33B31N1165241
+      description: "| Washer 7 galvanized"
+      quantity: '12'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 95/A33/B31_N1165241 | Washer 7 galvanized ...........-.cecseeeeeee 12
+      continuation:
+      min_conf: 450
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6128,6 +7289,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 36/A34/B32 N107101 Screw, cheese head AM 6X10 DIN 84 galvanized 12
+      continuation:
+      min_conf: 342
+    third:
+      key: B 32
+      key_prefix: B
+      marker:
+      part_no: N107101
+      description: Screw, cheese head AM 6X10 DIN 84 galvanized
+      quantity: '12'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 36/A34/B32 N107101 Screw, cheese head AM 6X10 DIN 84 galvanized = 12
       continuation:
       min_conf: 342
   disagreements: []
@@ -6194,6 +7368,19 @@ rows:
       text: "- 111119317. Deflector, left and right .........2.000ccece eee 2 25-, 30 bhp"
       continuation: up to Engine No. 3 399 999
       min_conf: 343
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111119317'
+      description: Deflector, left and right
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: 25-, 30 bhp
+      text: "- 111119317. Deflector, left and right ...........ce0cc0eeeeee . . 2 25-, 30 bhp"
+      continuation:
+      min_conf: 346
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6258,6 +7445,21 @@ rows:
       text: 37 113 119 317 Deflector, leff and right ............. 00... 0000- 2 30-, 34 bhp
       continuation: trom Engine No. 3 400.000
       min_conf: 334
+    third:
+      key: 37
+      key_prefix:
+      marker:
+      part_no: '113119317'
+      description: Deflector, left and right
+      quantity: '2'
+      applicability: from Engine No. 3 400.000
+      applicability_inline: false
+      type_and_model: |-
+        30-, 34 bhp
+        -
+      text: 37. «113119317 Deflector, left and right .............00e00c0008 2 30-, 34 bhp
+      continuation: from Engine No. 3 400.000 -
+      min_conf: 342
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6322,6 +7524,19 @@ rows:
       text: ". A35/B33 311 119 317 . Deflector, left and right ........ 0. cscs eens 2 42-, 44 bhp"
       continuation:
       min_conf: 11
+    third:
+      key: B 33
+      key_prefix: B
+      marker:
+      part_no: '311119317'
+      description: Deflector, left and right
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: 42, 4 bhp
+      text: A35/B33 311119317 Deflector, left and right ........-.e0eeceeeeeeee 2 42, 4 bhp
+      continuation:
+      min_conf: 333
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6389,6 +7604,21 @@ rows:
       text: "- 113 119 319 Protection plate — Cylinder cover plate ......... 2 30-, 34 bhp"
       continuation: from Engine No. 3 400 000 up to 7 336 419
       min_conf: 299
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '113119319'
+      description: Protection plate — Cylinder cover plate
+      quantity: '2'
+      applicability: from Engine No, 3 400 000 up to 7 336 419
+      applicability_inline: false
+      type_and_model: 30-, 34 bhp
+      text: "- 113119319 Protection plate — Cylinder cover plate ......... 2 30-, 34 bhp"
+      continuation: |-
+        .
+        from Engine No, 3 400 000 up to 7 336 419 |
+      min_conf: 299
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6453,6 +7683,19 @@ rows:
       text: "- 111 119 350 Heater channel, lower, front, right ............. 1 34 bhp"
       continuation: from Engine No. 7 336 420
       min_conf: 296
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111119350'
+      description: "| Heater channel, lower, front, right"
+      quantity: '1'
+      applicability: from Engine No. 7 336 420
+      applicability_inline: false
+      type_and_model: a 34 bhp
+      text: "- 111119350 | Heater channel, lower, front, right ............. 1 a 34 bhp"
+      continuation: from Engine No. 7 336 420
+      min_conf: 295
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6517,6 +7760,19 @@ rows:
       text: B34 113119350 - Heater channel, lower, front, right ............. 1 42-, 44 bhp
       continuation:
       min_conf: 289
+    third:
+      key: B 34
+      key_prefix: B
+      marker:
+      part_no: '113119350'
+      description: "-. Heater thannel, lower, front, right"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 42-, 44 bhp
+      text: B34 113119350 -. Heater thannel, lower, front, right ............. 1 42-, 44 bhp
+      continuation:
+      min_conf: 287
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6581,11 +7837,23 @@ rows:
       text: "~- 111 119 354 Heater channel, lower, left with shutter, front .... 1 25-, 30 bhp"
       continuation: up to Engine No. 3 399 999
       min_conf: 297
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111119351'
+      description: Heater up to channel, Engine No. lower, 3 399 left 999 with shutter, front | |
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 25-, 30 bhp
+      text: "- 111119351 Heater up to channel, Engine No. lower, 3 399 left 999 with shutter, front | | | 25-, 30 bhp"
+      continuation:
+      min_conf: 296
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6658,6 +7926,27 @@ rows:
         up-to Engine No. 3 399 999 a : oO
         a
       min_conf: 229
+    third:
+      key: 38
+      key_prefix:
+      marker:
+      part_no: 111119351 C
+      description: "= Heater channel, lower, left"
+      quantity: '1'
+      applicability: |-
+        up.to Engine No. 3 399 999 — | .
+        =
+      applicability_inline: false
+      type_and_model: |-
+        25-~, 30 bhp
+        SO
+        1 a
+      text: ". 38 111119351 C = Heater channel, lower, left ........6.-..e eee ees 1 25-~, 30 bhp"
+      continuation: |-
+        up.to Engine No. 3 399 999 — | . os SO
+        1 a
+        =
+      min_conf: 222
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6725,6 +8014,25 @@ rows:
       text: 39 , 113 119 351 Heater channel, lower, left ............ 00000 00- 1 30-,34 bhp © —
       continuation: from Engine No. 3 400 000 up to 7 336 419
       min_conf: 274
+    third:
+      key: 39
+      key_prefix:
+      marker:
+      part_no: '113119351'
+      description: Heater channel, lower, left
+      quantity: '1'
+      applicability: |-
+        .
+        a from Engine No. 3 400 000 up to 7 336 419
+      applicability_inline: false
+      type_and_model: |-
+        30-, 34 bhp | —
+        oo
+      text: 39 113119351 Heater channel, lower, left ............c000000. 1 30-, 34 bhp | —
+      continuation: |-
+        .
+        a from Engine No. 3 400 000 up to 7 336 419 oo
+      min_conf: 283
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6740,7 +8048,7 @@ rows:
   printed_page: 1-70
   pdf_page: 86
   row_order: 7
-  key: 35
+  key: B 35
   key_prefix: B
   marker:
   part_no: 211 119 351
@@ -6756,7 +8064,7 @@ rows:
   type_and_model: |-
     42-, 44 bhp I
     ' '
-  position: ill5a5b5-k35
+  position: ill5a5b5-kb35
   position_status: suggested
   bbox_px:
   - 181
@@ -6793,11 +8101,23 @@ rows:
       text: A36/B35 211119351 Heater channel, lower, left .........0.02200055. 12s, bd bhp a
       continuation:
       min_conf: 284
-  disagreements:
-  - key
-  confidence: needs checking
+    third:
+      key: B 35
+      key_prefix: B
+      marker:
+      part_no: '211119351'
+      description: Heater channel, lower, left
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 44 bhp
+      text: "-A36/B35 211119351 Heater channel, lower, left .........-20.0.0055. 142+, 44 bhp"
+      continuation:
+      min_conf: 272
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - key_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6824,7 +8144,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 25-, 30 bhp
-  position: ill5a5b5-k35
+  position: ill5a5b5-kb35
   position_status: suggested
   bbox_px:
   - 254
@@ -6859,11 +8179,23 @@ rows:
       text: "—~ 141119352 Heater channel, lower, right with shutter, front... 1 25-, 30 bhp"
       continuation: ". up to Engine No. 3 399 999"
       min_conf: 295
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 119 352
+      description: Heater channel, lower, right with shutter, front ; wee
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: "—25-, . 30 bhp"
+      text: "- 111 119 352 Heater channel, lower, right with shutter, front ; wee 1 —25-, . 30 bhp"
+      continuation:
+      min_conf: 295
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6890,7 +8222,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 25-, 30 bhp
-  position: ill5a5b5-k35
+  position: ill5a5b5-kb35
   position_status: suggested
   bbox_px:
   - 231
@@ -6927,6 +8259,21 @@ rows:
       text: "- 111 119 352 D ‘Heater channel, lower, right .....--.....-ce05 1 25-, 30 bhp - -"
       continuation: up to Engine No. 3 399 999 _
       min_conf: 283
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111119352D
+      description: Heater channel, lower, right
+      quantity: '1'
+      applicability: ". up to Engine No. 3 399 999"
+      applicability_inline: false
+      type_and_model: |-
+        25+, 30 bhp
+        .
+      text: "= 111119352D Heater channel, lower, right ...............22. 1 . 25+, 30 bhp"
+      continuation: ". up to Engine No. 3 399 999 ."
+      min_conf: 282
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6956,7 +8303,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 34 bhp
-  position: ill5a5b5-k35
+  position: ill5a5b5-kb35
   position_status: suggested
   bbox_px:
   - 254
@@ -6990,6 +8337,19 @@ rows:
       type_and_model: 34 bhp
       text: "-. 111119352G Heater channel, lower, rear, right .......... wees 1 34 bhp"
       continuation: ": from Engine No. 7 336 420"
+      min_conf: 306
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111119352G
+      description: Heater channel, lower, rear, right
+      quantity: '1'
+      applicability: from Engine No. 7 336 420
+      applicability_inline: false
+      type_and_model: 34 bhp
+      text: "-. 111119352G Heater channel, lower, rear, right ............... 1 34 bhp"
+      continuation: from Engine No. 7 336 420
       min_conf: 306
   disagreements: []
   confidence: readings agree
@@ -7026,7 +8386,7 @@ rows:
     30-, 34 bhp
     .,.
     , __ ..-,
-  position: ill5a5b5-k35
+  position: ill5a5b5-kb35
   position_status: suggested
   bbox_px:
   - 253
@@ -7071,6 +8431,23 @@ rows:
         from Engine No. 3 400 000 up to 7 336 419 co
         Nee ey
       min_conf: 293
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 119 352
+      description: Heater channel, lower, right ccenectecseeeeeess
+      quantity: '4'
+      applicability: from Engine No. 3 400 000 up to 7 336 419
+      applicability_inline: false
+      type_and_model: |-
+        30-, 34 bhp
+        oo -
+      text: _ 113 119 352 Heater channel, lower, right ccenectecseeeeeess 4 30-, 34 bhp
+      continuation: |-
+        from Engine No. 3 400 000 up to 7 336 419 . oo -
+        |
+      min_conf: 288
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7135,6 +8512,19 @@ rows:
       text: B 36 113 119352 C Heater channel, lower, rear, right ............... 1 42-, 44 bhp
       continuation:
       min_conf: 262
+    third:
+      key: B 36
+      key_prefix: B
+      marker:
+      part_no: 9113119352 C
+      description: "= Heater channel, lower, rear, right . . veceeeecnnees"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 42-, 44 bhp .
+      text: B36 9113119352 C = Heater channel, lower, rear, right . . veceeeecnnees 1 42-, 44 bhp .
+      continuation:
+      min_conf: 287
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7199,6 +8589,19 @@ rows:
       text: "= ° 113119357A Air deflector plate, rear, left ...............05. 1 34 bhp"
       continuation: from Engine No. 7 336 420
       min_conf: 282
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113119357A
+      description: Air deflector plate, rear, left
+      quantity: '1'
+      applicability: from Engine No. 7 336 420
+      applicability_inline: false
+      type_and_model: 34 bhp
+      text: "= ° 113119357A Air deflector plate, rear, left .........0.....-.. 1 34 bhp"
+      continuation: from Engine No. 7 336 420
+      min_conf: 288
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7263,6 +8666,19 @@ rows:
       text: A37 = 211119357 Air deflector plate, rear, left .................. 1 42 bhp
       continuation:
       min_conf: 285
+    third:
+      key: A 37
+      key_prefix: A
+      marker:
+      part_no: 211 119 357
+      description: Air deflector plate, rear, left
+      quantity: '1'
+      applicability: "*"
+      applicability_inline: false
+      type_and_model: 42 bhp
+      text: A37 = (211 119 357 Air deflector plate, rear, left .................. 1 42 bhp
+      continuation: "*"
+      min_conf: 285
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7283,7 +8699,7 @@ rows:
   marker:
   part_no: 211 119 357 A
   part_no_norm: 211119357A
-  description: Air deflector plate, rear, left • o- o- o-
+  description: Air deflector plate, rear, left
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -7327,6 +8743,21 @@ rows:
       text: _. B37 211 119 357 A _ Air deflector plate, rear, left .............0006- 1 44 bhp
       continuation:
       min_conf: 214
+    third:
+      key: B 37
+      key_prefix: B
+      marker:
+      part_no: 211119357A
+      description: Air deflector plate, rear, left
+      quantity:
+      - '0'
+      - '4'
+      applicability:
+      applicability_inline: false
+      type_and_model: 44 bhp
+      text: B37 -211119357A Air deflector plate, rear, left .........0:00000. 0 4 44 bhp
+      continuation:
+      min_conf: 260
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7391,6 +8822,19 @@ rows:
       text: "- 113 119 358 Air deflector plate, rear, right ................. - 1 34 bhp"
       continuation: "; from Engine No. 7 336 420"
       min_conf: 293
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '113119358'
+      description: Air deflector plate, rear, right
+      quantity:
+      applicability: "| from Engine No. 7 336420"
+      applicability_inline: false
+      type_and_model: 34 bhp
+      text: "= 113119358 Air deflector plate, rear, right ........--....052 501 34 bhp"
+      continuation: "| from Engine No. 7 336420"
+      min_conf: 284
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7409,8 +8853,8 @@ rows:
   key:
   key_prefix:
   marker:
-  part_no: 211 119 158
-  part_no_norm: '211119158'
+  part_no: 211 119 358
+  part_no_norm: '211119358'
   description: Air deflector plate, rear, right
   quantity: '1'
   applicability:
@@ -7455,11 +8899,23 @@ rows:
       text: 211 119 358 Air deflector plate, rear, right... 42 bhp
       continuation:
       min_conf: 417
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211119358'
+      description: Air deflector plate, rear, right
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 42 bhp
+      text: "~ 211119358 Air deflector plate, rear, right.............2.... 1. 42 bhp"
+      continuation:
+      min_conf: 293
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -7479,7 +8935,9 @@ rows:
   part_no_norm: 211119358A
   description: Air deflector plate, rear, right
   quantity: '1'
-  applicability: up to Engine No. H O 150 202
+  applicability: |-
+    up to Engine No. H 0 150 202
+    “
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -7527,11 +8985,29 @@ rows:
         up to Engine No. H 0 150 202 .
         N
       min_conf: 350
-  disagreements:
-  - applicability
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211119358 A
+      description: Air deflector plate, rear, right
+      quantity:
+      applicability: |-
+        up to Engine No. H 0 150 202
+        “
+      applicability_inline: false
+      type_and_model: |-
+        hh bhp
+        .
+      text: 211119358 A Air deflector plate, rear, right ..... . . hh bhp
+      continuation: |-
+        up to Engine No. H 0 150 202 .
+        “
+      min_conf: 546
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -7551,7 +9027,9 @@ rows:
   part_no_norm: '131119358'
   description: Air deflector plate, rear, right
   quantity: '1'
-  applicability: from Engine No. H O 150 203
+  applicability: |-
+    from Engine No. H 0 150 203
+    4
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -7597,11 +9075,27 @@ rows:
         from Engine No. H 0 150 203
         ‘
       min_conf: 349
-  disagreements:
-  - applicability
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 131 119 358
+      description: Air deflector plate, rear, right
+      quantity:
+      applicability: |-
+        from Engine No. H 0 150 203
+        4
+      applicability_inline: false
+      type_and_model: 44 bhp
+      text: 131 119 358 Air deflector plate, rear, right ............e000- 44 bhp
+      continuation: |-
+        from Engine No. H 0 150 203
+        4
+      min_conf: 476
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -7672,6 +9166,19 @@ rows:
       text: A 38/B 38 N 11 652 1 Washer 7 galvanized ............ es cee eee venee 8 34-, 42-, 44 bhp
       continuation: from Engine No. 7 336 420
       min_conf: 276
+    third:
+      key: B 38
+      key_prefix: B
+      marker:
+      part_no: N116521
+      description: Washer 7 galvanized
+      quantity:
+      applicability: from Engine No. 7 336 420
+      applicability_inline: false
+      type_and_model: 34-, 42-, 44 bhp
+      text: A38/B38 N116521 Washer 7 galvanized ............cceeeeceeeees 34-, 42-, 44 bhp
+      continuation: from Engine No. 7 336 420
+      min_conf: 340
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7736,6 +9243,19 @@ rows:
       text: A39/B39 N107101 Screw, cheese head AM 6X10 DIN 84 galvanized 8 34-, 42-, 44 bhp
       continuation: from Engine No. 7 336 420 ,
       min_conf: 340
+    third:
+      key: B 39
+      key_prefix: B
+      marker:
+      part_no: N107101
+      description: Screw, cheese head AM 6X10 DIN 84 galvanized
+      quantity:
+      applicability: from Engine No. 7 336 420 .
+      applicability_inline: false
+      type_and_model: Be, 42-, 44 bhp
+      text: A39/B39 N107101 Screw, cheese head AM 6X10 DIN 84 galvanized Be, 42-, 44 bhp
+      continuation: from Engine No. 7 336 420 . .
+      min_conf: 340
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7756,7 +9276,7 @@ rows:
   marker:
   part_no: 111 119 385 B
   part_no_norm: 111119385B
-  description: Control flap, rear, left -
+  description: Control flap, rear, left
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -7800,6 +9320,19 @@ rows:
       text: "- 111 119385B Control flap, rear, leff— ................. 00. 1 25-, 30 bhp"
       continuation:
       min_conf: 349
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 119 385B
+      description: Control flap, rear, left—
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 25-, 30 bhp
+      text: 111 119 385B Control flap, rear, left— .............-..22008 25-, 30 bhp
+      continuation:
+      min_conf: 474
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7864,6 +9397,19 @@ rows:
       text: Heater channel, lower 111 119 351 B
       continuation: up to Engine No. 3 399 999
       min_conf: 844
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 119 351 B
+      description:
+      quantity:
+      applicability: up to Engine No. 3 399 999
+      applicability_inline: false
+      type_and_model:
+      text: Heater channel, lower 111 119 351 B
+      continuation: up to Engine No. 3 399 999
+      min_conf: 845
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7884,7 +9430,7 @@ rows:
   marker:
   part_no: 111 119 385 C
   part_no_norm: 111119385C
-  description: Contro·I flap, rear, left -
+  description: Control flap, rear, left
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -7928,11 +9474,23 @@ rows:
       text: 40-111 119385 — Control flap, rear, left—.........ce000cceeeeeee 1 25-, 30 bhp
       continuation:
       min_conf: 410
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111119385C
+      description: Control flap, rear, left—
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 25-, 30 bhp
+      text: 111119385C Control flap, rear, left—...............06. | 25-, 30 bhp
+      continuation:
+      min_conf: 563
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -7994,6 +9552,19 @@ rows:
       text: Heater channel, lower 111 119 351 C
       continuation: up to Engine No. 3 399 999
       min_conf: 843
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 119 351 C
+      description:
+      quantity:
+      applicability: up to Engine No. 3 399 999
+      applicability_inline: false
+      type_and_model:
+      text: Heater channel, lower 111 119 351 C .
+      continuation: up to Engine No. 3 399 999
+      min_conf: 843
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8014,7 +9585,7 @@ rows:
   marker:
   part_no: 113 119 385
   part_no_norm: '113119385'
-  description: Control flap, rear, left -
+  description: Control flap, rear, left
   quantity: '1'
   applicability: from Engine No. 3 400 000 up to 7 336 419
   applicability_inline: false
@@ -8061,6 +9632,19 @@ rows:
       text: Al 113 119 385 Control flap, rear, left—.........:0cceceeeeeeee 1 30-, 34 bhp
       continuation: from Engine No. 3 400 000 up to 7 336 419
       min_conf: 336
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 119 385
+      description: Control flap, rear, leff—
+      quantity:
+      applicability: from Engine No. 3 400 000 up to 7 336 419
+      applicability_inline: false
+      type_and_model: 30-, 34 bhp
+      text: 113 119 385 Control flap, rear, leff—.............0.085 | 30-, 34 bhp
+      continuation: from Engine No. 3 400 000 up to 7 336 419
+      min_conf: 477
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8081,7 +9665,7 @@ rows:
   marker:
   part_no: 111 119 386 B
   part_no_norm: 111119386B
-  description: Control flap, rear, right -
+  description: Control flap, rear, right
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -8125,6 +9709,19 @@ rows:
       text: "- 111.119 386B Control flap, rear, right — ........... eee eens 1 25-, 30 bhp :"
       continuation:
       min_conf: 349
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111119 386B
+      description: "= Control flap, rear, right —"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 25-, 30 bhp
+      text: 111.119 386B = Control flap, rear, right — ...........0000 5 25-, 30 bhp
+      continuation:
+      min_conf: 511
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8145,7 +9742,7 @@ rows:
   marker:
   part_no: 111 119 352
   part_no_norm: '111119352'
-  description: "'8/C"
+  description: B/C
   quantity:
   applicability: up to Engine No. 3 399 999
   applicability_inline: false
@@ -8189,6 +9786,19 @@ rows:
       text: Heater channel, lower 111 119 352 B/C
       continuation: up to Engine No. 3 399 999
       min_conf: 843
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 119 352
+      description: B/C
+      quantity:
+      applicability: up to Engine No. 3 399 999
+      applicability_inline: false
+      type_and_model:
+      text: Heater channel, lower 111 119 352 B/C
+      continuation: up to Engine No. 3 399 999
+      min_conf: 843
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8209,7 +9819,7 @@ rows:
   marker:
   part_no: 111 119 386 C
   part_no_norm: 111119386C
-  description: Control flap, rear, right -
+  description: Control flap, rear, right
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -8253,6 +9863,19 @@ rows:
       text: "- 111119386 C Control flap, rear, right — ..................06. 1 25-, 30 bhp"
       continuation:
       min_conf: 348
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111119386 C
+      description: Control flap, rear, right —
+      quantity: '7'
+      applicability:
+      applicability_inline: false
+      type_and_model: 25-, 30 bhp
+      text: 111119386 C Control flap, rear, right — ..... eee eee ee eee 7 25-, 30 bhp
+      continuation:
+      min_conf: 563
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8273,7 +9896,7 @@ rows:
   marker:
   part_no: 111 119 352 D
   part_no_norm: 111119352D
-  description:
+  description: D.
   quantity:
   applicability: up fo Engine No. 3 399 999
   applicability_inline: false
@@ -8317,6 +9940,23 @@ rows:
       text: Heater channel, lower 111 119 352 D
       continuation: up fo Engine No. 3 399 999
       min_conf: 842
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 119 352
+      description: D.
+      quantity:
+      applicability: |-
+        up to Engine No. 3 399999 —
+        ‘
+      applicability_inline: false
+      type_and_model:
+      text: Heater channel, lower 111 119 352 D.
+      continuation: |-
+        up to Engine No. 3 399999 —
+        ‘
+      min_conf: 842
   disagreements:
   - part_no
   confidence: needs checking
@@ -8340,7 +9980,7 @@ rows:
   marker:
   part_no: 113 119 386
   part_no_norm: '113119386'
-  description: Control flap, rear, right -
+  description: Control flap, rear, right
   quantity: '1'
   applicability: from Engine No. 3 400000 up to 7 336 419
   applicability_inline: false
@@ -8387,6 +10027,19 @@ rows:
       text: "- 113119386 Control flap, rear, right —.......00.ceeceeeeeee 4 30-, 34 bhp"
       continuation: from Engine No. 3 400 000 up to 7 336 419
       min_conf: 348
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '113119386'
+      description: Control flap, rear, right -
+      quantity:
+      applicability: from Engine No. 3 400 000 up to 7 336 419
+      applicability_inline: false
+      type_and_model: 30-, 34 bhp
+      text: 113119386 Control flap, rear, right - .............0-- | 30-, 34 bhp
+      continuation: from Engine No. 3 400 000 up to 7 336 419
+      min_conf: 544
   disagreements:
   - quantity
   confidence: needs checking
@@ -8453,6 +10106,19 @@ rows:
       text: 42 N 20 022 1 Plug A 8X1 oo... eee ccc cee eter eeee 2 25-, 30-, 34 bhp
       continuation: up to Engine No. 7 336 419
       min_conf: 339
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 200221 9
+      description: Plug A 8X1 oe. ccc ccc eee nena es
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 25-, 30-, 34 bhp
+      text: N 200221 9 Plug A 8X1 oe. ccc ccc eee nena es ; 25-, 30-, 34 bhp
+      continuation:
+      min_conf: 506
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8521,6 +10187,19 @@ rows:
       text: "- 111119517 Cover plate — Engine (front) ...........0.0000. 0 1 25-, 30 bhp"
       continuation: up to Engine No. 3 399 999
       min_conf: 347
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111119517'
+      description: Cover plate — Engine (front)
+      quantity:
+      applicability: up to Engine No. 3 399 999 ;
+      applicability_inline: false
+      type_and_model: 25-, 30 bhp
+      text: 111119517 Cover plate — Engine (front) .........-.e.eeec- 25-, 30 bhp
+      continuation: up to Engine No. 3 399 999 ;
+      min_conf: 543
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8585,6 +10264,19 @@ rows:
       text: 43 113119517B Cover plate — Engine (front) .................. 1 30-, 34 bhp
       continuation: from Engine No. 3 400 000
       min_conf: 337
+    third:
+      key: 43
+      key_prefix:
+      marker:
+      part_no: 113119 517B
+      description: Cover plate — Engine (front)
+      quantity: '1'
+      applicability: _ from Engine No. 3 400 000
+      applicability_inline: false
+      type_and_model: 30-, 34 bhp
+      text: '43: 113119 517B Cover plate — Engine (front) ................5. 1 30-, 34 bhp'
+      continuation: _ from Engine No. 3 400 000
+      min_conf: 338
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8608,7 +10300,7 @@ rows:
   description: Cover plate - Engine (front)
   quantity:
   applicability: |-
-    (up to Engine No. H O 150 202
+    (up to Engine No. H 0 150 202.
     the 38 mm dia. hole must be sealed
   applicability_inline: false
   chassis_from:
@@ -8659,11 +10351,27 @@ rows:
         (up to Engine No. H 0 150 202
         the 38 mm dia. hole must be sealed
       min_conf: 337
-  disagreements:
-  - applicability
-  confidence: needs checking
+    third:
+      key: B 40
+      key_prefix: B
+      marker:
+      part_no: 211119517B
+      description: ". Cover plate — Engine (front)"
+      quantity:
+      applicability: |-
+        (up to Engine No. H 0 150 202.
+        the 38 mm dia. hole must be sealed
+      applicability_inline: false
+      type_and_model: 42-, 44 bhp
+      text: A40/B40 211119517B . Cover plate — Engine (front) .............2.06. 42-, 44 bhp
+      continuation: |-
+        (up to Engine No. H 0 150 202.
+        the 38 mm dia. hole must be sealed
+      min_conf: 338
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -8725,6 +10433,19 @@ rows:
       text: with 113 119 581)
       continuation:
       min_conf: 818
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 119 581
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: with 113 119 581)
+      continuation:
+      min_conf: 819
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8789,6 +10510,19 @@ rows:
       text: "“Ah/AM1/B41 =N 116521 Washer 7 galvanized ..........00cseeeseeeees 2"
       continuation:
       min_conf: 273
+    third:
+      key: B 41
+      key_prefix: B
+      marker:
+      part_no: N 116521
+      description: Washer 7 galvanized
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: "—— a"
+      text: AbjAM1 B41 =N 116521 Washer 7 galvanized ...........60ce0ec0eeeee 2 —— a
+      continuation:
+      min_conf: 202
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8809,7 +10543,7 @@ rows:
   marker:
   part_no: N 10 710 1
   part_no_norm: N107101
-  description: Screw, cheese head AM 6 X 10 DlN 84 galvanized
+  description: Screw, cheese head AM 6 X 10 DIN 84 galvanized
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -8853,6 +10587,19 @@ rows:
       text: yes 45/A42/B42 N 107101 Screw, cheese head AM 6X10 DIN 84 galvanized 2
       continuation: "~—"
       min_conf: 138
+    third:
+      key: B 42
+      key_prefix: B
+      marker:
+      part_no: N107101
+      description: Screw, cheese head AM 6X10 DIN 84 galvanized
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ~" 45/A42/B42 N107101 Screw, cheese head AM 6X10 DIN 84 galvanized 2
+      continuation:
+      min_conf: 143
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8917,6 +10664,19 @@ rows:
       text: B 43 N 200921. Grommet ~ Accelerator cable conduit ......... 2 42, 44 bhp
       continuation:
       min_conf: 259
+    third:
+      key: B 43
+      key_prefix: B
+      marker:
+      part_no: N 200921
+      description: Grommet ~ Accelerator cable conduit Leceeeees
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: 42-, 44 bhp
+      text: B43 N 200921. Grommet ~ Accelerator cable conduit Leceeeees 2 42-, 44 bhp
+      continuation:
+      min_conf: 296
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8981,6 +10741,19 @@ rows:
       text: "- 111119523A Cover plate — Engine (rear) .............0 eee 1 25-, 30 bhp"
       continuation: up to Engine No. 3 399 999
       min_conf: 291
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111119523A
+      description: Cover plate — Engine (rear)
+      quantity: '1'
+      applicability: "| up to Engine No. 3 399 999"
+      applicability_inline: false
+      type_and_model: 25-, 30 bhp
+      text: "~ 111119523A Cover plate — Engine (rear) ..............0065. 1 25-, 30 bhp"
+      continuation: "| up to Engine No. 3 399 999"
+      min_conf: 292
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9002,7 +10775,9 @@ rows:
   part_no: 113 119 523 A
   part_no_norm: 113119523A
   description: Cover plate - Engine (rear)
-  quantity: '1'
+  quantity:
+  - '1'
+  - '34'
   applicability: from Engine No. 7 336 420
   applicability_inline: false
   chassis_from:
@@ -9047,11 +10822,25 @@ rows:
       text: "~ 113119523A Cover plate ~ Engine (rear) ......5.. 000.000 ees 1 34 bhp"
       continuation: from Engine No. 7 336 420
       min_conf: 292
-  disagreements:
-  - quantity
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113119523A
+      description: Cover plate — Engine (rear)
+      quantity:
+      - '1'
+      - '34'
+      applicability: ". from Engine No. 7 336 420 ."
+      applicability_inline: false
+      type_and_model: bhp
+      text: "- 113119523A Cover plate — Engine (rear) ......5..0....-.05. 1 34 bhp"
+      continuation: ". from Engine No. 7 336 420 . |"
+      min_conf: 292
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - qty_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9067,8 +10856,8 @@ rows:
   key: A 43
   key_prefix: A
   marker:
-  part_no: 113 119 523 C
-  part_no_norm: 113119523C
+  part_no: 113 119 523
+  part_no_norm: '113119523'
   description: Cover plate - Engine (rear)
   quantity: '1'
   applicability:
@@ -9115,13 +10904,25 @@ rows:
       text: A43 113119523 Cover plate — Engine (rear) ...........-0.000. 1 42 bhp
       continuation:
       min_conf: 283
+    third:
+      key: A 43
+      key_prefix: A
+      marker:
+      part_no: '113119523'
+      description: Cover plate — Engine (rear)
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: bhp
+      text: A43 113119523 Cover plate — Engine (rear) .......00..ecc---2. 1s AZ bhp
+      continuation:
+      min_conf: 284
   disagreements:
-  - part_no
   - quantity
   confidence: needs checking
   confidence_reasons:
-  - part_no_differs
   - qty_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9144,20 +10945,13 @@ rows:
   - '1'
   - '44'
   applicability: |-
-    (from Engine No. HO 150 203
+    |
+    | (from Engine No. H 0 150 203
     the 38 mm dia. hole must be sealed
   applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
-  - text: "(from Engine No. HO 150 203"
-    quantity: '1'
-    chassis_from:
-    chassis_to:
-  - text: the 38 mm dia. hole must be sealed
-    quantity: '44'
-    chassis_from:
-    chassis_to:
   option_codes: []
   type_and_model: 44 bhp
   position: ill5a5b5-kb44
@@ -9207,11 +11001,33 @@ rows:
         (from Engine No. H 0 150 203 —_
         the 38 mm dia. hole must be sealed
       min_conf: 272
-  disagreements:
-  - applicability
-  confidence: needs checking
+    third:
+      key: B 44
+      key_prefix: B
+      marker:
+      part_no: 113119523F
+      description: Cover plate — Engine (rear)
+      quantity:
+      - '1'
+      - '44'
+      applicability: |-
+        |
+        | (from Engine No. H 0 150 203
+        the 38 mm dia. hole must be sealed
+      applicability_inline: false
+      type_and_model: |-
+        bhp
+        a
+      text: "~B44 = 113119523F Cover plate — Engine (rear) .........-.....005. 1 44 bhp"
+      continuation: |-
+        |
+        | (from Engine No. H 0 150 203 a
+        the 38 mm dia. hole must be sealed
+      min_conf: 272
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9229,7 +11045,7 @@ rows:
   marker:
   part_no: 113 119 581
   part_no_norm: '113119581'
-  description:
+  description: ''
   quantity:
   applicability:
   applicability_inline: false
@@ -9273,6 +11089,19 @@ rows:
       text: with 113 119 581)
       continuation:
       min_conf: 762
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 119 581
+      description: "|"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: with 113 119 581) |
+      continuation:
+      min_conf: 762
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9293,7 +11122,7 @@ rows:
   marker:
   part_no: 113 119 527 C
   part_no_norm: 113119527C
-  description: Cover plate - Engine (rearf
+  description: Cover plate - Engine (rear
   quantity:
   - '1'
   - '30'
@@ -9364,11 +11193,33 @@ rows:
         from Chassis No. 520 045 oe 1 30 bhp
         up fo Engine No. 7 336 419 1 34 bhp
       min_conf: 290
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 46
+      key_prefix:
+      marker:
+      part_no: 113119527C
+      description: Cover plate ~ Engine (rear)
+      quantity:
+      - '1'
+      - '30'
+      - '1'
+      - '34'
+      applicability: |-
+        . from Chassis No. 520 045 oe
+        up fo Engine No. 7 336 419
+      applicability_inline: false
+      type_and_model: |-
+        bhp —
+        bhp
+      text: 46 113119527C Cover plate ~ Engine (rear)... 6.6... cee eee nee |
+      continuation: |-
+        . from Chassis No. 520 045 oe 1 30 bhp —
+        up fo Engine No. 7 336 419 1 34 bhp
+      min_conf: 290
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9457,11 +11308,29 @@ rows:
         from Engine No. 3 400 000 ;
         up to Chassis No. 520 044
       min_conf: 292
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211119527'
+      description: Cover plate — Engine (rear)
+      quantity:
+      - '4'
+      - '30'
+      applicability: |-
+        . from Engine No. 3 400 000
+        up to Chassis No. 520 044
+      applicability_inline: false
+      type_and_model: bhp
+      text: "~ 211119527 Cover plate — Engine (rear) .........00.000000. 0 4 30 bhp"
+      continuation: |-
+        . from Engine No. 3 400 000
+        up to Chassis No. 520 044
+      min_conf: 292
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9523,6 +11392,19 @@ rows:
       text: "- BT/A44[B45. N 116521 Washer 7 galvanized ................00eee eee 5"
       continuation:
       min_conf: 154
+    third:
+      key: B 45
+      key_prefix: B
+      marker:
+      part_no: N 116521
+      description: Washer 7 galvanized
+      quantity: '5'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "‘ < AT[A44/B45 N 116521 Washer 7 galvanized ...........:c000cc0eeeee 5"
+      continuation:
+      min_conf: 135
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9587,6 +11469,19 @@ rows:
       text: "- 48/A45/B46 N107101 Screw, cheese head AM.6X10 DIN 84 galvanized 5"
       continuation:
       min_conf: 162
+    third:
+      key: B 46
+      key_prefix: B
+      marker:
+      part_no: N107101
+      description: Screw, cheese head AM.6X10 DIN 84 galvanized
+      quantity: '5'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- ABJA45/B46 N107101 Screw, cheese head AM.6X10 DIN 84 galvanized 5"
+      continuation:
+      min_conf: 148
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9651,6 +11546,19 @@ rows:
       text: "- 111119533B Cover plate below crankshatt pulley ........... 1 25-, 30 bhp"
       continuation: up to Engine No. 3 399 999
       min_conf: 292
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111119533B
+      description: Cover plate below crankshaft pulley
+      quantity:
+      applicability: up to Engine No. 3 399 999
+      applicability_inline: false
+      type_and_model: 25-, 30 bhp
+      text: "- 111119533B Cover plate below crankshaft pulley ........... { 25-, 30 bhp"
+      continuation: up to Engine No. 3 399 999
+      min_conf: 292
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9671,7 +11579,7 @@ rows:
   marker:
   part_no: 113 119 533 G
   part_no_norm: 113119533G
-  description: "= Cover plate below crankshaft pulley"
+  description: Cover plate below crankshaft pulley
   quantity: '1'
   applicability: i from Engine No. 3 400 000
   applicability_inline: false
@@ -9719,14 +11627,25 @@ rows:
       text: "- 49/A46/B47 113119533 G = Cover plate below crankshaft pulley ........... 1 30-, 34-, 42-, 44 bhp Ne"
       continuation: i from Engine No. 3 400 000 .
       min_conf: 161
-  disagreements:
-  - part_no
-  - key
-  confidence: needs checking
+    third:
+      key: B 47
+      key_prefix: B
+      marker:
+      part_no: 113119533 G
+      description: Cover plate below crankshaft pulley
+      quantity: '1'
+      applicability: from Engine No. 3 400 000
+      applicability_inline: false
+      type_and_model: |-
+        30-, 34-, 42-, 44 bhp a
+        —
+      text: a » 49/A46/B47 113119533 G Cover plate below crankshaft pulley ....... vee 1 30-, 34-, 42-, 44 bhp a
+      continuation: from Engine No. 3 400 000 —
+      min_conf: 117
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  - key_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9788,6 +11707,19 @@ rows:
       text: 50/A47/B48 N 116521 Washer 7 galvanized ...............e0eeeeeeee 2
       continuation:
       min_conf: 290
+    third:
+      key: B 48
+      key_prefix: B
+      marker:
+      part_no: N 11 6521
+      description: "‘Washer 7 galvanized ween eee e eee eee ee"
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: oe _ =
+      text: 50/A47/B 48 N 11-6521 ‘Washer 7 galvanized ween eee e eee eee ee 2 oe _ =
+      continuation:
+      min_conf: 266
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9850,6 +11782,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "| 51/A 48/B 49, N107101 Screw, cheese head AM 6X10 DIN 84 galvanized 2"
+      continuation:
+      min_conf: 160
+    third:
+      key: B 49
+      key_prefix: B
+      marker:
+      part_no: N107101
+      description: Screw, cheese head AM 6X10 DIN 84 galvanized’
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "— 51/A48/B49 N107101 Screw, cheese head AM 6X10 DIN 84 galvanized’ 2"
       continuation:
       min_conf: 160
   disagreements: []
@@ -9942,13 +11887,25 @@ rows:
         from Engine No. 302631 1 42 bhp
         .
       min_conf: 254
+    third:
+      key: A 49
+      key_prefix: A
+      marker:
+      part_no: '211119549'
+      description: Clip — Pre-heating connecting pipe
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "-A49 211119549 Clip — Pre-heating connecting pipe .........--."
+      continuation:
+      min_conf: 274
   disagreements:
-  - key
   - applicability
   confidence: needs checking
   confidence_reasons:
-  - key_differs
   - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -10010,6 +11967,19 @@ rows:
       text: ": : A50/B50 211119551 Cover plate ~.Crankshaff pulley ................ 1. 34-, 42-, 44 bhp"
       continuation:
       min_conf: 114
+    third:
+      key: B 50
+      key_prefix: B
+      marker:
+      part_no: '211119551'
+      description: Cover plate — Crankshaft pulley
+      quantity: '1'
+      applicability: from Engine No. 7 336 420
+      applicability_inline: false
+      type_and_model: Bas, 42+, 44 bhp
+      text: "“ AS0/B50 211119551 Cover plate — Crankshaft pulley ................ 1 Bas, 42+, 44 bhp"
+      continuation: from Engine No. 7 336 420
+      min_conf: 149
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10129,6 +12099,19 @@ rows:
       text: "-A51/B51 N 116521 Washer 7 galvanized ..........-050 eee eeeenee 3 34, 42-, 44 bhp"
       continuation:
       min_conf: 271
+    third:
+      key: B 51
+      key_prefix: B
+      marker:
+      part_no: N 116521
+      description: Washer.7 galvanized
+      quantity: '3'
+      applicability:
+      applicability_inline: false
+      type_and_model: 34-, 42-, 44 bhp
+      text: "~ASI/B51 = -N 116521 Washer.7 galvanized ..........-.00ceeeesenee | 3 34-, 42-, 44 bhp"
+      continuation:
+      min_conf: 223
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10181,6 +12164,19 @@ rows:
       text: ", OO from Engine No. 7 336 420"
       continuation:
       min_conf: 193
+    third:
+      key: 7
+      key_prefix:
+      marker:
+      part_no: 336 420
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: vO a from Engine No. 7 336 420
+      continuation:
+      min_conf: 159
   disagreements:
   - part_no
   confidence: needs checking
@@ -10248,6 +12244,19 @@ rows:
       text: A 52/B 52 N 107101 Screw, cheese head AM 6X10 DIN 84 galvanized 3-34, 42-, 44 bhp
       continuation: from Engine No. 7 336 420
       min_conf: 269
+    third:
+      key: B 52
+      key_prefix: B
+      marker:
+      part_no: N107101
+      description: Screw,
+      quantity:
+      applicability: from Engine cheese head No. 7 AM 336 420° 6X10 DIN 84 galvanized
+      applicability_inline: true
+      type_and_model: 42-, 44 bhp |
+      text: A52/B52 N107101 Screw, from Engine cheese head No. 7 AM 336 420° 6X10 DIN 84 galvanized 3-34, | 42-, 44 bhp |
+      continuation:
+      min_conf: 333
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10312,6 +12321,19 @@ rows:
       text: "= . 111 119 567 Cover plate —~ Pump cee ebe esse eaeeedpeeeeens 1 25, 30 bhp"
       continuation: up to Engine No. 3 399 999
       min_conf: 341
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111119567'
+      description: Cover plate — PUMP
+      quantity: '1'
+      applicability: up to Engine No. 3 399.999 an
+      applicability_inline: false
+      type_and_model: 25+, 30 bhp
+      text: ". ~ . 111119567 Cover plate — PUMP ......ccceeeceeeseeeeeess . 1 25+, 30 bhp"
+      continuation: up to Engine No. 3 399.999 an
+      min_conf: 323
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10375,6 +12397,19 @@ rows:
       type_and_model: 25-, 30 bhp
       text: "- N 116521 Washer 7 galvanized ..........0.cceceseeeees 1 25-, 30 bhp"
       continuation: "‘up to Engine No. 3 399 999 ."
+      min_conf: 341
+    third:
+      key: 11
+      key_prefix:
+      marker:
+      part_no: '6521'
+      description: Washer
+      quantity: '4'
+      applicability: up to Engine 7 galvanized No. 3 399 cevveeeeeenentenennees 999.
+      applicability_inline: true
+      type_and_model: 25-, 30 bhp
+      text: "- . N11 6521 Washer up to Engine 7 galvanized No. 3 399 cevveeeeeenentenennees 999. a 4 25-, 30 bhp"
+      continuation:
       min_conf: 341
   disagreements: []
   confidence: readings agree
@@ -10440,6 +12475,19 @@ rows:
       text: "- N107101 Screw, cheese head AM 6X10 DIN 84 galvanized 1 —-25-, 30 bhp"
       continuation: up to Engine No. 3 399 999
       min_conf: 341
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N107101
+      description: Screw, cheese head AM 6X10 DIN 84 galvanized
+      quantity: '1'
+      applicability: up fo Engine No. 3 399 999
+      applicability_inline: false
+      type_and_model: 25-, . 30 . bhp
+      text: "- =N107101_ Screw, cheese head AM 6X10 DIN 84 galvanized 1 | | 25-, . 30 . bhp"
+      continuation: up fo Engine No. 3 399 999
+      min_conf: 341
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10460,7 +12508,7 @@ rows:
   marker:
   part_no: 113 119 571
   part_no_norm: '113119571'
-  description: Gromrnet - Pre-heating pipe
+  description: Grommet - Pre-heating pipe
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -10504,6 +12552,19 @@ rows:
       text: 52/A53/B53 113 119 571 Grommet — Pre-heating pipe ............... ves 1 34-, 42-, 44 bhp
       continuation:
       min_conf: 332
+    third:
+      key: B 53
+      key_prefix: B
+      marker:
+      part_no: 113 119 571
+      description: Grommet — Pre-heating Pipe
+      quantity: '1'
+      applicability: "|"
+      applicability_inline: false
+      type_and_model: 3h-, 42-, 44 bhp
+      text: 52/A53/B53 113 119 571 Grommet — Pre-heating Pipe ....e cee ceeeeeeeee 1 3h-, 42-, 44 bhp
+      continuation: "|"
+      min_conf: 331
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10568,6 +12629,19 @@ rows:
       text: "— 113 119 577 Protection plate — Pre-heating pipe left ......... 1 34 bhp"
       continuation:
       min_conf: 324
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 119 577
+      description: "© - Protection plate — Pre-heating pipe left"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 34 bhp
+      text: _ _ | 113 119 577 © - Protection plate — Pre-heating pipe left ..... veee 1 34 bhp
+      continuation:
+      min_conf: 314
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10588,7 +12662,7 @@ rows:
   marker:
   part_no: 336 420
   part_no_norm: '336420'
-  description:
+  description: ''
   quantity:
   applicability:
   applicability_inline: false
@@ -10620,6 +12694,19 @@ rows:
       text: Ne - from Engine No. 7 336 420
       continuation:
       min_conf: 115
+    third:
+      key: 7
+      key_prefix:
+      marker:
+      part_no: 336 420
+      description: ":"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 'Qe . _ from Engine No. 7 336 420 :'
+      continuation:
+      min_conf: 101
   disagreements:
   - part_no
   confidence: needs checking
@@ -10687,6 +12774,19 @@ rows:
       text: A54/B54 211119577 Protection plate — Pre-heating pipe left 2... ..00. 1 42-, bh bhp
       continuation: from Engine No. 7 336 420
       min_conf: 330
+    third:
+      key: B 54
+      key_prefix: B
+      marker:
+      part_no: '211119577'
+      description: "| Protection plate - Pre-heating pipe left . beens"
+      quantity: '1'
+      applicability: trom Engine No. 7 336 420.
+      applicability_inline: false
+      type_and_model: 42-, bh bhp |
+      text: A54/B54 211119577 | Protection plate - Pre-heating pipe left . beens 1 42-, bh bhp |
+      continuation: trom Engine No. 7 336 420.
+      min_conf: 330
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10751,6 +12851,19 @@ rows:
       text: "- 113 119 578 Protection plate ~ Pre-heating pipe right Lee eeee 1 34 bhp"
       continuation: ". from Engine No. 7 336 420"
       min_conf: 339
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 119 578
+      description: ". Protection plate = Pre-heating 7 420 pipe right. see tee ."
+      quantity: '1'
+      applicability: from Engine No. 336
+      applicability_inline: false
+      type_and_model: 34 bhp
+      text: "- - 113 119 578 . Protection plate = Pre-heating 7 420 pipe right. see tee . 1 34 bhp"
+      continuation: from Engine No. 336
+      min_conf: 341
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10815,6 +12928,19 @@ rows:
       text: "- 211 119 578 Protection plate — Pre-heating pipe right ........ 1 °° 42-, 44 bhp"
       continuation: from Engine No. 7 336420
       min_conf: 339
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211119 578
+      description: ". Protection"
+      quantity:
+      applicability: from Engine plate No. — Pre-heating 7 336 420 pipe right veveeeee
+      applicability_inline: true
+      type_and_model: 2s, bb bhp .
+      text: "- 211.119 578 . Protection from Engine plate No. — Pre-heating 7 336 420 pipe right veveeeee ; 400 2s, bb bhp ."
+      continuation:
+      min_conf: 340
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10879,12 +13005,23 @@ rows:
       text: A55/B55 N.116521 ‘Washer 7 galvanized ......:......0cc cece ee eee 6 34-, 42-, 44 bhp
       continuation: from Engine No. 7 336 420
       min_conf: 328
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: B 55
+      key_prefix: B
+      marker:
+      part_no: N116521
+      description: Washer 7 galvanized
+      quantity: '6'
+      applicability: from Engine No. 7 336 420
+      applicability_inline: false
+      type_and_model: 34-, 42-, 44 bhp
+      text: A5S/B55 N116521 Washer 7 galvanized ...................0 000, 6 34-, 42-, 44 bhp
+      continuation: from Engine No. 7 336 420
+      min_conf: 329
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -10946,6 +13083,19 @@ rows:
       text: A 56/B 56 N 10 710 1 Screw, cheese head AM 6X10 DIN 84 galvanized 6 34-, 42-, 44 bhp
       continuation: trom Engine No. 7 336 420
       min_conf: 264
+    third:
+      key: B 56
+      key_prefix: B
+      marker:
+      part_no: N Oo 10 7101
+      description: Screw, from cheese Engine head’ No. 7 AM 336 420, 6X10 DIN 84 galvanized
+      quantity: '6'
+      applicability:
+      applicability_inline: false
+      type_and_model: 34-, 42-, 44 _ bhp
+      text: A 56/B 56 N Oo 10 7101 Screw, from cheese Engine head’ No. 7 AM 336 420, 6X10 DIN 84 galvanized 6 oe 34-, 42-, 44 _ bhp
+      continuation:
+      min_conf: 265
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -11053,6 +13203,19 @@ rows:
         from Engine No. 7 336 420 1 34 bhp
         up to Engine No. H 0 150 202 1 42-, 44 bhp
       min_conf: 102
+    third:
+      key: 7
+      key_prefix:
+      marker:
+      part_no: 113 119 581
+      description: Plug 38 — Engine cover plate front
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: ee
+      text: 7 ae Nae ; - 113 119 581 Plug 38 — Engine cover plate front ............. | ee
+      continuation:
+      min_conf: 16
   disagreements:
   - applicability
   confidence: needs checking
@@ -11077,7 +13240,7 @@ rows:
   part_no_norm: '113119581'
   description: Plug 38 - Engine cover plate rear
   quantity: '1'
-  applicability: from Engine No. H O 150 203
+  applicability: from Engine No. H 0 150 203
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -11119,11 +13282,23 @@ rows:
       text: "- 113 119 581 Plug 38 ~ Engine cover plate rear .............. 1 44 bhp"
       continuation: ". from Engine No. H 0 150 203"
       min_conf: 337
-  disagreements:
-  - applicability
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '113119581'
+      description: "| Plug 38 ~ Engine cover plate rear"
+      quantity: '1'
+      applicability: from Engine No. H 0 150 203
+      applicability_inline: false
+      type_and_model: 44 bhp
+      text: "— 113119581 | Plug 38 ~ Engine cover plate rear ... _ Liveeees 1 44 bhp"
+      continuation: from Engine No. H 0 150 203
+      min_conf: 338
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -11185,6 +13360,19 @@ rows:
       text: 'A57/B57 113119 585A Grommet from Engine — Fan No. housing 7 336 420 to heat exchanger hose 2 34-, : 42-, 44 bhp ,'
       continuation:
       min_conf: 326
+    third:
+      key: B 57
+      key_prefix: B
+      marker:
+      part_no: 113119 585 A
+      description: Grommet
+      quantity: '2'
+      applicability: from Engine — Fan No. housing 7 336 420 to heat exchanger hose
+      applicability_inline: true
+      type_and_model: 34», - 42-, 44 bhp
+      text: A57/B 57 _ 113119 585 A Grommet from Engine — Fan No. housing 7 336 420 to heat exchanger hose 2 = 34», - 42-, 44 bhp
+      continuation:
+      min_conf: 304
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -11249,6 +13437,19 @@ rows:
       text: A58/B58 113119 597 Half-round gasket, rear — Pre-heating pipe cee 2 ' 34-, 42-, 44 bhp
       continuation: 'from Engine No. 7 336 420 :'
       min_conf: 326
+    third:
+      key: B 58
+      key_prefix: B
+      marker:
+      part_no: 113119 597
+      description: Half-round gasket, rear — Pre-heating pipe weceee
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: '34-, 42-, 44 bhp :'
+      text: 'A58/B58 . 113119 597 Half-round gasket, rear — Pre-heating pipe weceee 7 2 BF | 34-, 42-, 44 bhp :'
+      continuation:
+      min_conf: 255
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -11312,6 +13513,19 @@ rows:
       type_and_model: 34-, 42-, 44 bhp.
       text: A59/B59 113119599 Half-round gasket, front — Pre-heating pipe ..... 2 34-, 42-, 44 bhp.
       continuation: from Engine No. 7 336 420
+      min_conf: 325
+    third:
+      key: B 59
+      key_prefix: B
+      marker:
+      part_no: '113119599'
+      description: oe ——_ Half-round from gasket, No. 7 front 336 — 420 Pre- -heating Pipe seeae
+      quantity: '2'
+      applicability: Engine
+      applicability_inline: false
+      type_and_model: Bhs . 42-, 44 bhp |
+      text: A59/B59 113119599 oe ——_ Half-round from gasket, No. 7 front 336 — 420 Pre- -heating Pipe seeae | 2 Bhs . 42-, 44 bhp |
+      continuation: Engine
       min_conf: 325
   disagreements: []
   confidence: readings agree

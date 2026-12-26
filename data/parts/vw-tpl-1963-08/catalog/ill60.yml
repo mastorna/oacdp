@@ -4,7 +4,7 @@
 edition:
   id: vw-tpl-1963-08
   title: VW Transporter Parts List 1960-1967 (August 1963)
-  source_file: August 1963 VW Transporter Parts List 1960-1967.pdf
+  source_file: August_1963_VW_Transporter_Parts_List_1960-1967.pdf
   source_sha256: 9ca023e3b7704c381f4f8f21fe8c02e9d993d4c519952de89595786fa95611a9
 illustration:
   number: '60'
@@ -19,9 +19,9 @@ illustration:
     - 718
     - 719
 conventions:
-  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4). No AI or person reading.'
+  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4; third = tesseract 5 on the page enlarged 1.5 times, used only to break ties). No AI or person reading.'
   part_no: the chosen reading's part number with the book's usual spacing ("211 609 237 C") when its shape is recognised, otherwise as read; each reading's raw text is in readings
-  confidence: '"readings agree" or "needs checking"; computed only from the two machine readings and the part-number shape rules'
+  confidence: '"readings agree" or "needs checking"; computed only from the machine readings and the part-number shape rules. Where the two main readings differ and the third reads a field as one of them, two of three agree and that value is used (reason third_reading_decided)'
   cross_edition: 'Main Group 6 only: whether the part number also appears in tesseract''s reading of the site''s 1958-67 scans. Not found does not mean wrong.'
   position: 'suggested: a keyed row starts a position; following rows without a key join it'
   status: unverified until a person confirms or corrects the row
@@ -182,11 +182,27 @@ rows:
       text: "~ 221 841 081 A| Door — Double cab, right ....... 0.0... 000 e eee 1 265, 267, 268"
       continuation: from Chassis No. 397 347 up to 705 619
       min_conf: 371
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221841081A
+      description: Door - Double cab, right
+      quantity: '1'
+      applicability: |-
+        from Chassis No. 397 347 up to 705 619
+        |
+      applicability_inline: false
+      type_and_model: 265, 267, 268
+      text: "~ | 221841081A| Door - Double cab, right ........... 0.000 eee 1 | 265, 267, 268"
+      continuation: |-
+        from Chassis No. 397 347 up to 705 619
+        |
+      min_conf: 371
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -202,8 +218,8 @@ rows:
   key:
   key_prefix:
   marker:
-  part_no: 221 841 081 C
-  part_no_norm: 221841081C
+  part_no: 221 841 081
+  part_no_norm: '221841081'
   description: Door Double cab, right
   quantity: '1'
   applicability: from Chassis No. 705 620 up lo 1 019 924
@@ -251,11 +267,23 @@ rows:
       text: "~ 221 841081 C] Door — Double cab, right ............22 022 eee 1 265, 267, 268"
       continuation: from Chassis No. 705 620 up to 1 019 924
       min_conf: 371
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '221841081'
+      description: C] Door — Double cab, right
+      quantity: '1'
+      applicability: from Chassis No. 705 620 up to 1 019 924
+      applicability_inline: false
+      type_and_model: 265, 267, 268
+      text: "~ | 221841081 C] Door — Double cab, right 1 | 265, 267, 268"
+      continuation: from Chassis No. 705 620 up to 1 019 924
+      min_conf: 371
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -320,11 +348,23 @@ rows:
       text: 1 221 841081 E} Door — Double cab, right Pr a i ee ee SS 1 265, 267, 268
       continuation: from Chassis No. 1 019 925
       min_conf: 369
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 1
+      key_prefix:
+      marker:
+      part_no: 221 841 081 E
+      description: Door — Double cab, right
+      quantity: '1'
+      applicability: from Chassis No. 1019 925
+      applicability_inline: false
+      type_and_model: 265, 267, 268
+      text: '1 221 841 081 E Door — Double cab, right ..........: cece renee 1 265, 267, 268'
+      continuation: from Chassis No. 1019 925
+      min_conf: 369
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -384,6 +424,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 2 221 809179 Hinge ~ Hinged side window ...........++-+5- 2
+      continuation:
+      min_conf: 373
+    third:
+      key: 2
+      key_prefix:
+      marker:
+      part_no: 221 809 179
+      description: Hinge — Hinged side window
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: '2 221 809 179 Hinge — Hinged side window .............-46: 2'
       continuation:
       min_conf: 373
   disagreements: []
@@ -450,6 +503,19 @@ rows:
       text: 3 265 841 771 Striker plate - Cab door .........:c cece eeeeeee 1
       continuation:
       min_conf: 373
+    third:
+      key: 3
+      key_prefix:
+      marker:
+      part_no: 265 841 771
+      description: Striker plate - Cab door
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 3 265 841 771 Striker plate - Cab door ....... 0... cece eee eee 1
+      continuation:
+      min_conf: 373
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -514,6 +580,19 @@ rows:
       text: "- 221 847 081 Fastener — Side window, left and right ........... 2"
       continuation: up to Chassis No. 832 732
       min_conf: 374
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 847 081
+      description: Fastener — Side window, left and right
+      quantity: '2'
+      applicability: up to Chassis No. 832 732
+      applicability_inline: false
+      type_and_model:
+      text: _ 221 847 081 Fastener — Side window, left and right ........... 2
+      continuation: up to Chassis No. 832 732
+      min_conf: 375
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -532,8 +611,8 @@ rows:
   key: 4
   key_prefix:
   marker:
-  part_no: 221 847 081 D
-  part_no_norm: 221847081D
+  part_no: 221 847 081
+  part_no_norm: '221847081'
   description: Fastener - Side window, left and right
   quantity: '2'
   applicability: from Chassis No. 832 733
@@ -581,11 +660,23 @@ rows:
       text: 4 221 847 081 D]_ Fastener — Side window, left and right ........... 2
       continuation: from Chassis No. 832 733
       min_conf: 375
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 4
+      key_prefix:
+      marker:
+      part_no: 221 847 081
+      description: D] Fastener — Side window, lefl and right
+      quantity: '2'
+      applicability: from Chassis No. 832 733
+      applicability_inline: false
+      type_and_model:
+      text: 4 221 847 081 D] Fastener — Side window, lefl and right ........... 2
+      continuation: from Chassis No. 832 733
+      min_conf: 375
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -638,6 +729,19 @@ rows:
       continuation: up to Chassis No. 832 732
       min_conf: 502
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 265 847 105
+      description: Frame — Window (hinged), left and right
+      quantity: '2'
+      applicability: up to Chassis No. 832 732
+      applicability_inline: false
+      type_and_model:
+      text: "- 265 847 105 Frame — Window (hinged), left and right ....... 2"
+      continuation: up to Chassis No. 832 732
+      min_conf: 375
+    third:
       key:
       key_prefix:
       marker:
@@ -717,6 +821,19 @@ rows:
       text: 5 221 847105A| Frame — Window (hinged), left and right ....... 2
       continuation: 'from Chassis No. 832 733 :'
       min_conf: 376
+    third:
+      key: 5
+      key_prefix:
+      marker:
+      part_no: 221 847105A
+      description: Frame ~ Window (hinged), left and right
+      quantity: '2'
+      applicability: from Chassis No. 832 733
+      applicability_inline: false
+      type_and_model:
+      text: 5 221 847105A] Frame ~ Window (hinged), left and right ....... 2
+      continuation: from Chassis No. 832 733
+      min_conf: 376
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -781,12 +898,23 @@ rows:
       text: 6 221 B47 219 Threaded plate — Fastener ..........0-++-2200- 2
       continuation:
       min_conf: 377
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 6
+      key_prefix:
+      marker:
+      part_no: 221 847 219
+      description: Threaded plate — Fastener
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 6 221 847 219 Threaded plate — Fastener ..........00eeeeeeee 2
+      continuation:
+      min_conf: 377
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -846,6 +974,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 7 265 863 731 Floor covering — Passenger compartment ........ 1
+      continuation:
+      min_conf: 376
+    third:
+      key: 7
+      key_prefix:
+      marker:
+      part_no: 265 863 731
+      description: Floor covering — Passenger compartment
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: '7 265 863 731 Floor covering — Passenger compartment ...... .: 1'
       continuation:
       min_conf: 376
   disagreements: []
@@ -912,6 +1053,19 @@ rows:
       text: 8 265 867 203 Lining for cab door ......... ccc cee renee eeee 1
       continuation:
       min_conf: 376
+    third:
+      key: 8
+      key_prefix:
+      marker:
+      part_no: 265 867 203
+      description: Lining for cab door .. Seen ee tennant sete eee
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 8 265 867 203 Lining for cab door .. Seen ee tennant sete eee ees 1
+      continuation:
+      min_conf: 376
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -976,6 +1130,19 @@ rows:
       text: 9 | 265 867 405 Lining for side panel ...........-000eee eee eee 1
       continuation:
       min_conf: 377
+    third:
+      key: 9
+      key_prefix:
+      marker:
+      part_no: 265 867 405
+      description: Lining for side panel
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 9 | 265 867 405 Lining for side panel ............00e0ec eee e eee 1
+      continuation:
+      min_conf: 378
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1040,6 +1207,19 @@ rows:
       text: 10 261 867 517 Roof lining ~ Cab, center ....... 000s. e eee euees 1
       continuation:
       min_conf: 370
+    third:
+      key: 10
+      key_prefix:
+      marker:
+      part_no: 261 867 517
+      description: Roof lining ~ Cab, center
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 10 261 867 517 Roof lining ~ Cab, center ...... 0c. ee cece n eens 1
+      continuation:
+      min_conf: 370
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1058,8 +1238,8 @@ rows:
   key: 11
   key_prefix:
   marker:
-  part_no: 265 867 521 A
-  part_no_norm: 265867521A
+  part_no: 265 867 521
+  part_no_norm: '265867521'
   description: Lining Roof (rear)
   quantity: '1'
   applicability: '... ., "'
@@ -1104,11 +1284,23 @@ rows:
       text: 11 265 867 521 A] Lining ~ Roof (rear) ........6. 00. cece eee eee 1
       continuation:
       min_conf: 368
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 11
+      key_prefix:
+      marker:
+      part_no: 265 867 521
+      description: A] ~—_ Lining — Roof (rear)
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 11 265 867 521 A] ~—_ Lining — Roof (rear) .... 0.2.6. eee eee eee eee 1
+      continuation:
+      min_conf: 368
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1170,6 +1362,19 @@ rows:
       text: 12 261 871 061 Hoop — Tilt, front ©... 06. cc cece eens 1
       continuation:
       min_conf: 369
+    third:
+      key: 12
+      key_prefix:
+      marker:
+      part_no: 261 871 061
+      description: Hoop — Tilt, front 2.6
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 12 261 871 061 Hoop — Tilt, front 2.6... cece cee eee eens 1
+      continuation:
+      min_conf: 370
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1240,6 +1445,19 @@ rows:
       text: 13 261 871 065 Hoop — Tilt, rear .6 6... eee eet er eee eee 1
       continuation:
       min_conf: 369
+    third:
+      key: 13
+      key_prefix:
+      marker:
+      part_no: 261 871 065
+      description: Hoop — Tilt, rear
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 13 261 871 065 Hoop — Tilt, rear... eee eee ee tee eres 1
+      continuation:
+      min_conf: 369
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1302,6 +1520,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 14 265 871 071 Tit... cece nee e ee eee bee eeeeneas ' 1
+      continuation:
+      min_conf: 370
+    third:
+      key: 14
+      key_prefix:
+      marker:
+      part_no: 265 871 071
+      description: s | a
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 14 265 871 071 s | a ‘- 1
       continuation:
       min_conf: 370
   disagreements: []
@@ -1368,6 +1599,19 @@ rows:
       text: 15 261 871 141 Auxiliary tilf hoop, front and rear ........00--00e 2
       continuation:
       min_conf: 371
+    third:
+      key: 15
+      key_prefix:
+      marker:
+      part_no: 261 871 141
+      description: Auxiliary tilt hoop, front and rear
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 15 261 871 141 Auxiliary tilt hoop, front and rear ...........-+4. 2
+      continuation:
+      min_conf: 371
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1432,6 +1676,19 @@ rows:
       text: 16 265 871 151 Slat, tit hoop connecting .......6.6eee cence eee 6
       continuation:
       min_conf: 370
+    third:
+      key: 16
+      key_prefix:
+      marker:
+      part_no: 265 871 151
+      description: Slat, tit hoop connecting
+      quantity: '6'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 16 265 871 151 Slat, tit hoop connecting ..........-see eee e ees 6
+      continuation:
+      min_conf: 371
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1503,6 +1760,23 @@ rows:
         up to Chassis No. 1 270 002
         1/58 ~ 3/84 009 grey 58 - 30
       min_conf: 294
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 881 031A
+      description: "| Seat bench in passenger compartment"
+      quantity: '1'
+      applicability: |-
+        up to Chassis No. 1 270 002
+        11/58 - 3/64 009 grey 58-50
+      applicability_inline: false
+      type_and_model:
+      text: _ 211 881 031A | Seat bench in passenger compartment .......... 1
+      continuation: |-
+        up to Chassis No. 1 270 002
+        11/58 - 3/64 009 grey 58-50
+      min_conf: 294
   disagreements:
   - applicability
   confidence: needs checking
@@ -1526,7 +1800,7 @@ rows:
   marker:
   part_no: '009'
   part_no_norm: '009'
-  description: grey 58 -
+  description: grey 58
   quantity:
   applicability:
   applicability_inline: false
@@ -1632,6 +1906,23 @@ rows:
         from Chassis No. 1 270 003
         4/64 ~ 716d 009 grey 58-0
       min_conf: 284
+    third:
+      key: 17
+      key_prefix:
+      marker:
+      part_no: 265 881 031
+      description: Seat bench in passenger compartment
+      quantity: '1'
+      applicability: |-
+        from Chassis No. 1 270 003
+        4/64 - 7/64 009 grey 58-0
+      applicability_inline: false
+      type_and_model:
+      text: 17 265 881 031 Seat bench in passenger compartment .......... 1
+      continuation: |-
+        from Chassis No. 1 270 003
+        4/64 - 7/64 009 grey 58-0
+      min_conf: 285
   disagreements:
   - applicability
   confidence: needs checking
@@ -1655,7 +1946,7 @@ rows:
   marker:
   part_no: 7164 009
   part_no_norm: '7164009'
-  description: grey 58 -
+  description: grey 58
   quantity:
   applicability:
   applicability_inline: false
@@ -1710,7 +2001,7 @@ rows:
   marker:
   part_no: '307'
   part_no_norm: '307'
-  description: mesh grey/grey -
+  description: mesh grey/grey
   quantity:
   applicability:
   applicability_inline: false
@@ -1752,6 +2043,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: a/6A 307 mesh grey/grey - a3
+      continuation:
+      min_conf: 459
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '307'
+      description: mesh grey/grey -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: B/6a - 307. mesh grey/grey - 33
       continuation:
       min_conf: 459
   disagreements:
@@ -1824,6 +2128,19 @@ rows:
         11/58 ~ 7/64 00? grey 58 ~ a0
         8/64 -. 307 mesh grey/grey - 83
       min_conf: 285
+    third:
+      key: 18
+      key_prefix:
+      marker:
+      part_no: 211 881 043
+      description: Back — Seat bench in passenger compartment
+      quantity: '1'
+      applicability: 11/58 - 7/64 00? grey 58 - 20
+      applicability_inline: false
+      type_and_model:
+      text: 18 211 881 043 Back — Seat bench in passenger compartment .... 1
+      continuation: 11/58 - 7/64 00? grey 58 - 20
+      min_conf: 285
   disagreements:
   - applicability
   confidence: needs checking
@@ -1847,7 +2164,7 @@ rows:
   marker:
   part_no: 8164 307
   part_no_norm: '8164307'
-  description: mesh grey/grey -
+  description: mesh grey/grey
   quantity:
   applicability:
   applicability_inline: false
@@ -1879,6 +2196,19 @@ rows:
       continuation:
       min_conf: 458
     tesseract:
+    third:
+      key: 84
+      key_prefix:
+      marker:
+      part_no: '307'
+      description: mesh grey/grey -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: B/84 -. 307. mesh grey/grey - 83
+      continuation:
+      min_conf: 459
   disagreements:
   - part_no
   confidence: needs checking
@@ -1946,6 +2276,19 @@ rows:
       text: "- 211881 895A] Rubber buffer — Seat and seat back in passenger | 1"
       continuation: compartment
       min_conf: 293
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 881 895A
+      description: Rubber buffer — Seat and seat back in passenger |
+      quantity: '1'
+      applicability: compartment
+      applicability_inline: false
+      type_and_model:
+      text: "- 211 881 895A] Rubber buffer — Seat and seat back in passenger | 1"
+      continuation: compartment
+      min_conf: 293
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2010,6 +2353,19 @@ rows:
       text: "- 265 881 305A] Spring cushion — Seat bench 265 881 031 ........ 1"
       continuation:
       min_conf: 293
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 265 881 305A
+      description: "| Spring cushion — Seat bench 265 881 031"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 265 881 305A | Spring cushion — Seat bench 265 881 031 ........ 1"
+      continuation:
+      min_conf: 294
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2030,7 +2386,7 @@ rows:
   marker:
   part_no: 211 881 405 A
   part_no_norm: 211881405A
-  description: Cover Seat bench in passenger compartment ..
+  description: Cover Seat bench in passenger compartment
   quantity: '1'
   applicability: up to Chassis No. 1 270 002
   applicability_inline: false
@@ -2077,11 +2433,28 @@ rows:
       text: "~ 211 887 405A Cover - Seat bench in passenger compartment .. 1"
       continuation: up to Chassis No. 1 270 002
       min_conf: 293
-  disagreements:
-  - part_no
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 881 405A
+      description: Cover — Seat bench in passenger compartment ..
+      quantity: '1'
+      applicability: |-
+        up jo Chassis No. 1 270 002
+        11/58 - 3/64 00? grey 58 ~ s0
+      applicability_inline: false
+      type_and_model:
+      text: "~ 211 881 405A} Cover — Seat bench in passenger compartment .. 1"
+      continuation: |-
+        up jo Chassis No. 1 270 002
+        11/58 - 3/64 00? grey 58 ~ s0
+      min_conf: 294
+  disagreements: []
   confidence: needs checking
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
+  - colour_date_lines
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2099,7 +2472,7 @@ rows:
   marker:
   part_no: 158 364 009
   part_no_norm: '158364009'
-  description: grey 58 ~
+  description: grey 58
   quantity:
   applicability:
   applicability_inline: false
@@ -2216,6 +2589,19 @@ rows:
       text: "- 211 881 4058 Cover — Seat bench in passenger compartment ... 1"
       continuation: from Chassis No. 1 270003 up to 1 328 871
       min_conf: 293
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 881 4058
+      description: Cover — Seat bench in passenger compartment
+      quantity: '1'
+      applicability: from Chassis No. 1 270 003 up to 1 328 871
+      applicability_inline: false
+      type_and_model:
+      text: "- 211 881 4058 Cover — Seat bench in passenger compartment ... 1"
+      continuation: from Chassis No. 1 270 003 up to 1 328 871
+      min_conf: 293
   disagreements:
   - part_no
   confidence: needs checking
@@ -2283,6 +2669,19 @@ rows:
       text: 4Af6d 7/84 00 grey 58 - 20
       continuation:
       min_conf: 459
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 464 764 00
+      description: grey 58 -e0
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 4/64 7/64 00? grey 58 -e0
+      continuation:
+      min_conf: 472
   disagreements:
   - part_no
   confidence: needs checking
@@ -2306,11 +2705,9 @@ rows:
   marker:
   part_no: 265 881 405
   part_no_norm: '265881405'
-  description: Cover - Seat bench in passenger compa,rtment
+  description: Cover - Seat bench in passenger compartment
   quantity: '1'
-  applicability: |-
-    from Chassis No. 265 000 001
-    8/64 - 307 mesh grey/grey - 83
+  applicability: from Chassis No. 265 000 001
   applicability_inline: false
   chassis_from:
     printed: 265 000 001
@@ -2360,11 +2757,23 @@ rows:
       text: "- 265 881 405 Cover — Seat bench in passenger compartment ... 1"
       continuation: from Chassis No. 265 000 001
       min_conf: 293
-  disagreements:
-  - applicability
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 265 881 405
+      description: Cover — Seat bench in passenger compartment
+      quantity: '1'
+      applicability: from Chassis No. 265 000 001
+      applicability_inline: false
+      type_and_model:
+      text: "- 265 881 405 Cover — Seat bench in passenger compartment ... 1"
+      continuation: from Chassis No. 265 000 001
+      min_conf: 293
+  disagreements: []
   confidence: needs checking
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   - colour_date_lines
   status: unverified
   reviewed_by:
@@ -2383,7 +2792,7 @@ rows:
   marker:
   part_no: '307'
   part_no_norm: '307'
-  description: mesh grey/grey ~
+  description: mesh grey/grey
   quantity:
   applicability:
   applicability_inline: false
@@ -2415,6 +2824,19 @@ rows:
       text: W/64 307. mesh grey/grey ~ 33
       continuation:
       min_conf: 458
+    third:
+      key: 64
+      key_prefix:
+      marker:
+      part_no: '307'
+      description: mesh grey/grey -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: B64 — 307 mesh grey/grey - 83
+      continuation:
+      min_conf: 458
   disagreements:
   - part_no
   confidence: needs checking
@@ -2438,7 +2860,7 @@ rows:
   marker:
   part_no: 211 881 805
   part_no_norm: '211881805'
-  description: Cover-Seat bench back in passenger compartment
+  description: Cover~ Seat bench back in passenger compartment
   quantity: '1'
   applicability: up to Chassis No, 1 328 871
   applicability_inline: false
@@ -2486,6 +2908,23 @@ rows:
         up to Chassis No. 1 328 871
         11/58 — 7/64 009 grey 58-80
       min_conf: 293
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 881 805
+      description: Cover ~ Seat bench back in passenger compartment
+      quantity: '1'
+      applicability: |-
+        up to Chassis No. 1 328 871
+        11/58 — 7/64 009 grey 58 - 80
+      applicability_inline: false
+      type_and_model:
+      text: "~ 211 881 805 Cover ~ Seat bench back in passenger compartment 1"
+      continuation: |-
+        up to Chassis No. 1 328 871
+        11/58 — 7/64 009 grey 58 - 80
+      min_conf: 294
   disagreements:
   - applicability
   confidence: needs checking
@@ -2622,6 +3061,19 @@ rows:
         from Chassis No. 265 000 001
         8/64 ~ 307 mesh grey/grey - 83
       min_conf: 292
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 265 881 805A
+      description: "| Cover-~Seat bench back in passenger compartment"
+      quantity: '1'
+      applicability: from Chassis No. 265 000 001
+      applicability_inline: false
+      type_and_model:
+      text: "- 265 881 805A | Cover-~Seat bench back in passenger compartment 1"
+      continuation: from Chassis No. 265 000 001
+      min_conf: 292
   disagreements:
   - applicability
   confidence: needs checking
@@ -2698,6 +3150,23 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "~ 265 885 253 Reinforcement tor seat bench in passenger ...... 1"
+      continuation: |-
+        compartment
+        up to Chassis No. 1 270 002
+      min_conf: 292
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 265 885 253
+      description: Reinforcement for seat bench in passenger
+      quantity: '1'
+      applicability: |-
+        compartment
+        up to Chassis No. 1 270 002
+      applicability_inline: false
+      type_and_model:
+      text: "~ 265 885 253 Reinforcement for seat bench in passenger ...... 1"
       continuation: |-
         compartment
         up to Chassis No. 1 270 002
@@ -2779,6 +3248,23 @@ rows:
         compariment
         from Chassis No. 1 270 003
       min_conf: 282
+    third:
+      key: 19
+      key_prefix:
+      marker:
+      part_no: 265 885 253 A
+      description: "| Reinforcement for seat bench in passenger"
+      quantity: '1'
+      applicability: |-
+        compartment
+        from Chassis Na. 1 270 003
+      applicability_inline: false
+      type_and_model:
+      text: 19 265 885 253 A | Reinforcement for seat bench in passenger ...... 1
+      continuation: |-
+        compartment
+        from Chassis Na. 1 270 003
+      min_conf: 283
   disagreements: []
   confidence: readings agree
   confidence_reasons: []

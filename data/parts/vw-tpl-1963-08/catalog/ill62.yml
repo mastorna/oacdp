@@ -4,7 +4,7 @@
 edition:
   id: vw-tpl-1963-08
   title: VW Transporter Parts List 1960-1967 (August 1963)
-  source_file: August 1963 VW Transporter Parts List 1960-1967.pdf
+  source_file: August_1963_VW_Transporter_Parts_List_1960-1967.pdf
   source_sha256: 9ca023e3b7704c381f4f8f21fe8c02e9d993d4c519952de89595786fa95611a9
 illustration:
   number: '62'
@@ -12,6 +12,8 @@ illustration:
   title:
   main_group: S
   drawing:
+    pdf_pages:
+    - 733
   lists:
     pdf_pages:
     - 734
@@ -21,9 +23,9 @@ illustration:
     - 738
     - 739
 conventions:
-  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4). No AI or person reading.'
+  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4; third = tesseract 5 on the page enlarged 1.5 times, used only to break ties). No AI or person reading.'
   part_no: the chosen reading's part number with the book's usual spacing ("211 609 237 C") when its shape is recognised, otherwise as read; each reading's raw text is in readings
-  confidence: '"readings agree" or "needs checking"; computed only from the two machine readings and the part-number shape rules'
+  confidence: '"readings agree" or "needs checking"; computed only from the machine readings and the part-number shape rules. Where the two main readings differ and the third reads a field as one of them, two of three agree and that value is used (reason third_reading_decided)'
   cross_edition: 'Main Group 6 only: whether the part number also appears in tesseract''s reading of the site''s 1958-67 scans. Not found does not mean wrong.'
   position: 'suggested: a keyed row starts a position; following rows without a key join it'
   status: unverified until a person confirms or corrects the row
@@ -197,11 +199,23 @@ rows:
       text: M 80/M 81
       continuation:
       min_conf: 1129
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: M 80M 81
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: M 80/M 81
+      continuation:
+      min_conf: 1129
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -263,11 +277,23 @@ rows:
       text: M 183/M 184
       continuation:
       min_conf: 1113
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 183M 184
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: M 183/M 184
+      continuation:
+      min_conf: 1113
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -332,6 +358,19 @@ rows:
       text: "- 211 703 595 Support for driver’s seat (LHD) ................ 1"
       continuation: up to Chassis No. 971 549
       min_conf: 364
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 703 595
+      description: Support for driver’s seat (LHD)
+      quantity: '1'
+      applicability: up to Chassis No. 971 549
+      applicability_inline: false
+      type_and_model:
+      text: "- 211 703 595 Support for driver’s seat (LHD) ................ 1"
+      continuation: up to Chassis No. 971 549
+      min_conf: 365
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -401,6 +440,19 @@ rows:
       text: 1 211 703595A | Support for driver's seat (LHD) ...........005 1 M 80, M 81
       continuation: from Chassis No. 971 550
       min_conf: 364
+    third:
+      key: 1
+      key_prefix:
+      marker:
+      part_no: 211 703595A
+      description: Support for driver's seat (LHD)
+      quantity: '1'
+      applicability: from Chassis No. 971 550
+      applicability_inline: false
+      type_and_model: M 80, M 81
+      text: 1 211 703595A} Support for driver's seat (LHD) ..........0e.- 1 M 80, M 81
+      continuation: from Chassis No. 971 550
+      min_conf: 364
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -467,6 +519,19 @@ rows:
       text: 2 211 703 600 Support for passenger's seat (LHD) ............. 1 M 80, M 81
       continuation:
       min_conf: 364
+    third:
+      key: 2
+      key_prefix:
+      marker:
+      part_no: 211 703 600
+      description: Support for passenger's seat (LHD)
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: M 80, M 81
+      text: 2 211 703 600 Support for passenger's seat (LHD) ............. 1 M 80, M 81
+      continuation:
+      min_conf: 365
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -533,6 +598,19 @@ rows:
       text: "- 214 703 600 Support for driver's seat (RHD) ................ 1 M 183, M 184"
       continuation:
       min_conf: 364
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214 703 600
+      description: Support for driver’s seat (RHD)
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: M 183, M 184
+      text: "- 214 703 600 Support for driver’s seat (RHD) ................ 1 M 183, M 184"
+      continuation:
+      min_conf: 364
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -595,6 +673,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 3 211 711 629 C | Cable — Heating control (length 5750 mm) ...... 1
+      continuation:
+      min_conf: 364
+    third:
+      key: 3
+      key_prefix:
+      marker:
+      part_no: 211 711629 C
+      description: "| Cable — Heating control (length 5750 mm)"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 3 211 711629 C | Cable — Heating control (length 5750 mm) ...... 1
       continuation:
       min_conf: 364
   disagreements: []
@@ -661,6 +752,19 @@ rows:
       text: 4 211711705 A | Bowden cable — Fuel tap (length 2815 mm) ..... 1
       continuation:
       min_conf: 364
+    third:
+      key: 4
+      key_prefix:
+      marker:
+      part_no: 211711705 A
+      description: "| Bowden cable — Fuel tap (length 2815 mm)"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 4 211711705 A | Bowden cable — Fuel tap (length 2815 mm) ..... 1
+      continuation:
+      min_conf: 365
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -727,6 +831,19 @@ rows:
       text: 5 211 801 240 Lower runner, right for driver's seat ............ 1 M 80, M 81
       continuation:
       min_conf: 367
+    third:
+      key: 5
+      key_prefix:
+      marker:
+      part_no: 211 801 240
+      description: Lower runner, right for driver’s seat
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: M 80, M 81
+      text: 5 211 801 240 Lower runner, right for driver’s seat ............ 1 M 80, M 81
+      continuation:
+      min_conf: 368
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -791,6 +908,19 @@ rows:
       applicability_inline: false
       type_and_model: M 80, M 81
       text: 6 211 801 239B | Lower runner, left for driver's seat ............. 1 M 80, M 81
+      continuation:
+      min_conf: 367
+    third:
+      key: 6
+      key_prefix:
+      marker:
+      part_no: 211 801 239 B
+      description: "| Lower runner, left for driver's seat"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: M 80, M 81
+      text: 6 211 801 239 B | Lower runner, left for driver's seat ............. 1 M 80, M 81
       continuation:
       min_conf: 367
   disagreements: []
@@ -862,6 +992,19 @@ rows:
       text: 7 211 801 505A | Partition, left (LHD) up to Chassis No. 767 800 ... 1 M 80, M 81
       continuation:
       min_conf: 363
+    third:
+      key: 7
+      key_prefix:
+      marker:
+      part_no: 211801505A
+      description: "| Partition, left (LHD)"
+      quantity: '1'
+      applicability: up to Chassis No. 767800
+      applicability_inline: true
+      type_and_model: M 80, M 81
+      text: 7 211.801505A | Partition, left (LHD) up to Chassis No. 767800 ... | 1 M 80, M 81
+      continuation:
+      min_conf: 363
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -931,6 +1074,19 @@ rows:
       text: "- 211 801505 C | Partition, left (LHD) from Chassis No. 767801 .... | 1 M 80, M 81"
       continuation:
       min_conf: 360
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 801 505 C
+      description: Partition, left (LHD)
+      quantity: '1'
+      applicability: from Chassis No. 767 801
+      applicability_inline: true
+      type_and_model: M 80, M 81
+      text: "- 211 801 505 C Partition, left (LHD) from Chassis No. 767 801 .... 1 M 80, M 81"
+      continuation:
+      min_conf: 360
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -995,6 +1151,19 @@ rows:
       text: "- 214 801 505A | Partition, left (RHD) ......0.. 0... cece eee 1"
       continuation:
       min_conf: 363
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214 801 505A
+      description: "| Partition, left (RHD)"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 214 801 505A | Partition, left (RHD) ..... bene e erect ene eee ees 1"
+      continuation:
+      min_conf: 363
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1013,8 +1182,8 @@ rows:
   key:
   key_prefix:
   marker:
-  part_no: 211 801 506 A
-  part_no_norm: 211801506A
+  part_no: 214 801 506 A
+  part_no_norm: 214801506A
   description: Partition, right (LHD)
   quantity: '1'
   applicability: NL
@@ -1059,11 +1228,23 @@ rows:
       text: "- 214 801 506A Partition, right (LHD) ........... 0.2 cee eee eee 1"
       continuation: NL
       min_conf: 363
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214 801 506A
+      description: "| Partition, right (LHD)"
+      quantity: '1'
+      applicability: "\\"
+      applicability_inline: false
+      type_and_model:
+      text: "- 214 801 506A | Partition, right (LHD) ............-- eee eee eee 1"
+      continuation: "\\"
+      min_conf: 363
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1124,6 +1305,19 @@ rows:
       type_and_model:
       text: "— | 214801506 A | Partition, right (RHD) ..........0c ccc ceee eee ees 1"
       continuation: a
+      min_conf: 363
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214801506 A
+      description: "| Partition, right (RHD)"
+      quantity: '1'
+      applicability: nN
+      applicability_inline: false
+      type_and_model:
+      text: "— | 214801506 A | Partition, right (RHD) .........000cccceee eee ees 1"
+      continuation: nN
       min_conf: 363
   disagreements: []
   confidence: readings agree
@@ -1189,6 +1383,19 @@ rows:
       text: wo a - 211 809173 D | Side panel upper part, left ..............0.006, 1
       continuation:
       min_conf: 107
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211809173D
+      description: "| Side panel upper part, left"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: iS - | 211809173D | Side panel upper part, left ................006- 1
+      continuation:
+      min_conf: 106
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1211,10 +1418,16 @@ rows:
   part_no_norm: 211809174B
   description: Side panel upper part, right
   quantity: '1'
-  applicability: ">,"
+  applicability: |-
+    a up to Chassis No. 705 619
+    E
+    g
   applicability_inline: false
   chassis_from:
   chassis_to:
+    printed: 705 619
+    seq: 705619
+    format: 6-digit
   chassis_ranges:
   option_codes: []
   type_and_model:
@@ -1259,11 +1472,29 @@ rows:
         E
         &
       min_conf: 362
-  disagreements:
-  - applicability
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 809174B
+      description: "| Side panel upper part, right"
+      quantity: '1'
+      applicability: |-
+        a up to Chassis No. 705 619
+        E
+        g
+      applicability_inline: false
+      type_and_model:
+      text: "= 211 809174B | Side panel upper part, right ...............-.- 1"
+      continuation: |-
+        a up to Chassis No. 705 619
+        E
+        g
+      min_conf: 335
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1402,6 +1633,23 @@ rows:
         3 from Chassis No. 705 620
         5
       min_conf: 107
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 809174D
+      description: "| Side panel upper part, right"
+      quantity: '1'
+      applicability: |-
+        2 from Chassis No. 705 620
+        :
+      applicability_inline: false
+      type_and_model:
+      text: E - 211 809174D | Side panel upper part, right ...........00 eee eee 1
+      continuation: |-
+        2 from Chassis No. 705 620
+        :
+      min_conf: 108
   disagreements:
   - applicability
   confidence: needs checking
@@ -1466,6 +1714,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 8 211 863 781 Floor mat for passage .... 6.0.6... cece e eee eens 1
+      continuation:
+      min_conf: 362
+    third:
+      key: 8
+      key_prefix:
+      marker:
+      part_no: 211 863 781
+      description: Floor mat for passage
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 8 211 863 781 Floor mat for passage ........... cece eee eens 1
       continuation:
       min_conf: 362
   disagreements: []
@@ -1544,6 +1805,23 @@ rows:
       text: "- 241 867 707 A | Lining — Partition, left (LHD) ..............0.-65 1 M 81"
       continuation: |-
         up to Chassis No. 767 800
+        3/61 - 4/61 291 phosphor/como green
+      min_conf: 358
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 241 867707A
+      description: "| Lining — Partition, left (LHD)"
+      quantity: '1'
+      applicability: |-
+        | up to Chassis No. 767 800
+        3/61 - 4/61 291 phosphor/como green
+      applicability_inline: false
+      type_and_model: M81
+      text: "~ | 241 867707A | Lining — Partition, left (LHD) ............00000e- 1 =| M81"
+      continuation: |-
+        | up to Chassis No. 767 800
         3/61 - 4/61 291 phosphor/como green
       min_conf: 358
   disagreements: []
@@ -1640,6 +1918,29 @@ rows:
         8/65 - 493 aerobalearic/sienna beige - 71
         8/65 - 494 mesh platinum/platinum silver - 70
       min_conf: 278
+    third:
+      key: 9
+      key_prefix:
+      marker:
+      part_no: 241 867 707 B
+      description: "| Lining ~ Partition, left (LHD)"
+      quantity: '1'
+      applicability: |-
+        from Chassis No. 767 801
+        8/64 — 307 mesh grey/grey - 83
+        8/65 - 492 aeropapyrus white/steel - 72
+        8/65 - 493 aerobalearic/sienna beige - 71
+        8/65 - 494 mesh platinum/platinum silver - 70
+      applicability_inline: false
+      type_and_model: '81'
+      text: 9 241 867 707 B | Lining ~ Partition, left (LHD) ................... 1 M 81
+      continuation: |-
+        from Chassis No. 767 801
+        8/64 — 307 mesh grey/grey - 83
+        8/65 - 492 aeropapyrus white/steel - 72
+        8/65 - 493 aerobalearic/sienna beige - 71
+        8/65 - 494 mesh platinum/platinum silver - 70
+      min_conf: 278
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -1721,6 +2022,19 @@ rows:
       text: "- 241 867 708 A | Lining — Partition, right (LHD) ................. 1 M81"
       continuation:
       min_conf: 277
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 241 867 708A
+      description: "| Lining — Partition, right (LHD)"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: '81'
+      text: "- 241 867 708A | Lining — Partition, right (LHD) ................. 1 M 81"
+      continuation:
+      min_conf: 277
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -1783,6 +2097,19 @@ rows:
         8/65 - 492 aeropapyrus white/steel - 72
         8/65 - 493 aerobalearic/sienna beige - 71
       min_conf: 438
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '292'
+      description: silver beige/basalt grey - 75,
+      quantity:
+      applicability: 8/64 - 307 mesh grey/grey - 83
+      applicability_inline: false
+      type_and_model:
+      text: 4/61 = 7/64 - 292 silver beige/basalt grey - 75, 80
+      continuation: 8/64 - 307 mesh grey/grey - 83
+      min_conf: 421
   disagreements:
   - part_no
   confidence: needs checking
@@ -1807,7 +2134,7 @@ rows:
   marker:
   part_no: '494'
   part_no_norm: '494'
-  description: mesh platinum/platinum silver -
+  description: mesh platinum/platinum silver
   quantity:
   applicability:
   applicability_inline: false
@@ -1839,6 +2166,19 @@ rows:
       text: 8/65. - 494 mesh platinum/platinum silver - 70
       continuation:
       min_conf: 441
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '494'
+      description: mesh platinum/platinum silver -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: '8/65: - 494 mesh platinum/platinum silver - 70'
+      continuation:
+      min_conf: 443
   disagreements:
   - part_no
   confidence: needs checking
@@ -1920,6 +2260,19 @@ rows:
         8/57 - 7/62 009 grey 58 - 80
         _
       min_conf: 266
+    third:
+      key: 10
+      key_prefix:
+      marker:
+      part_no: 211 881 071B
+      description: "| Driver’s seat (LHD) (sliding seat)"
+      quantity: '1'
+      applicability: "| up to Chassis No. 971 549"
+      applicability_inline: false
+      type_and_model: '80'
+      text: 10 211 881 071B | Driver’s seat (LHD) (sliding seat) ..............4. 1 M 80
+      continuation: "| up to Chassis No. 971 549"
+      min_conf: 266
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -1945,7 +2298,7 @@ rows:
   quantity: '1'
   applicability: |-
     from Chassis No. 971 550
-    8/57 - 7164 009 grey 58 - 00
+    8/57 - 7/64 009 grey 58 - 80
     8/64 - 307 mesh grey/grey - 83
   applicability_inline: false
   chassis_from:
@@ -2004,11 +2357,29 @@ rows:
         8/57 - 7/64 009 grey 58 - 80
         8/64 ~ 307 mesh grey/grey - 83
       min_conf: 277
-  disagreements:
-  - applicability
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 881 031 C
+      description: "| Driver’s seat (LHD) (sliding seat)"
+      quantity: '1'
+      applicability: |-
+        from Chassis No. 971 550
+        8/57 - 7/64 009 grey 58 - 80
+        8/64 - 307 mesh grey/grey - 83
+      applicability_inline: false
+      type_and_model: '80'
+      text: "- 211 881 031 C | Driver’s seat (LHD) (sliding seat) ............... 1 M 80"
+      continuation: |-
+        from Chassis No. 971 550
+        8/57 - 7/64 009 grey 58 - 80
+        8/64 - 307 mesh grey/grey - 83
+      min_conf: 278
+  disagreements: []
   confidence: needs checking
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   - colour_date_lines
   status: unverified
   reviewed_by:
@@ -2027,7 +2398,7 @@ rows:
   marker:
   part_no: 214 881 071 B
   part_no_norm: 214881071B
-  description: Driver's seal (RHO)
+  description: Driver's seal (RHD)
   quantity: '1'
   applicability: |-
     8/57 - 7/64 009 grey 58 - 80
@@ -2082,6 +2453,19 @@ rows:
         8/57 - 7/64 009 grey 58 - 80
         8/64 - 307 mesh grey/grey - 83
       min_conf: 276
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214 881 071B
+      description: "| Driver's seat (RHD)"
+      quantity: '1'
+      applicability: 8/57 - 7/64 009 grey 58 - 80
+      applicability_inline: false
+      type_and_model: '183'
+      text: "- 214 881 071B | Driver's seat (RHD) .............. 0.0. eee ee eee 1 M 183"
+      continuation: 8/57 - 7/64 009 grey 58 - 80
+      min_conf: 277
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -2158,6 +2542,23 @@ rows:
         8/57 - 7/64 009 grey 58 - 80
         8/64 - 307. mesh grey/grey - 83
       min_conf: 264
+    third:
+      key: 11
+      key_prefix:
+      marker:
+      part_no: 211 881072 C
+      description: "|} Passenger’s seat (LHD)"
+      quantity: '1'
+      applicability: |-
+        8/57 - 7/64 009 grey 58 - 80
+        8/64 - 307 mesh grey/grey - 83
+      applicability_inline: false
+      type_and_model: '80'
+      text: 11 211 881072 C |} Passenger’s seat (LHD) ............... 00 eee eee 1 M 80
+      continuation: |-
+        8/57 - 7/64 009 grey 58 - 80
+        8/64 - 307 mesh grey/grey - 83
+      min_conf: 264
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -2179,7 +2580,7 @@ rows:
   marker:
   part_no: 214 881 072 B
   part_no_norm: 214881072B
-  description: Passenger's seal (RHO)
+  description: Passenger's seal (RHD)
   quantity: '1'
   applicability: |-
     8/57 - 7/64 009 grey 58 - 00
@@ -2233,6 +2634,23 @@ rows:
       continuation: |-
         8/57 - 7/64 009 grey 58 - 80
         8/64 - . 307 mesh grey/grey - 83
+      min_conf: 275
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214 881072B
+      description: "| Passenger’s seat (RHD)"
+      quantity: '1'
+      applicability: |-
+        8/57 - 7/64 009 grey 58 - 80
+        8/64 ~ 307. mesh grey/grey - 83
+      applicability_inline: false
+      type_and_model: '183'
+      text: "- 214 881072B | Passenger’s seat (RHD) .............. eee evens 1 M 183"
+      continuation: |-
+        8/57 - 7/64 009 grey 58 - 80
+        8/64 ~ 307. mesh grey/grey - 83
       min_conf: 275
   disagreements: []
   confidence: needs checking
@@ -2309,6 +2727,23 @@ rows:
       applicability_inline: false
       type_and_model: '80'
       text: 12 211 881 073 A Backrest — Driver’s seat ........ 0.00.0 eee eee 1 M 80
+      continuation: |-
+        up to Chassis No. 971 549
+        8/57 - 7/64 009 grey 58 - 80
+      min_conf: 267
+    third:
+      key: 12
+      key_prefix:
+      marker:
+      part_no: 211 881073
+      description: Aj Backrest — Driver's seat
+      quantity: '1'
+      applicability: |-
+        up to Chassis No. 971 549
+        8/57 - 7/64 009 grey 58 - 80
+      applicability_inline: false
+      type_and_model: '80'
+      text: 12 211 881073 Aj Backrest — Driver's seat ....... 0... 0c eee eee 1 M 80
       continuation: |-
         up to Chassis No. 971 549
         8/57 - 7/64 009 grey 58 - 80
@@ -2397,6 +2832,25 @@ rows:
         8/62 - 7/64 009 grey 58 - 80
         8/64 - 307 mesh grey/grey - 83
       min_conf: 277
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 881 041 B
+      description: Backrest — Driver's seat
+      quantity: '1'
+      applicability: |-
+        from Chassis No. 971 550
+        8/62 - 7/64 009 grey 58-80
+        8/64 - 307 mesh grey/grey - 83
+      applicability_inline: false
+      type_and_model: '80'
+      text: "-~ 211 881 041 B Backrest — Driver's seat ..........-..- 0. ee eee 1 M 80"
+      continuation: |-
+        from Chassis No. 971 550
+        8/62 - 7/64 009 grey 58-80
+        8/64 - 307 mesh grey/grey - 83
+      min_conf: 276
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -2418,7 +2872,7 @@ rows:
   marker:
   part_no: 214 881 073 A
   part_no_norm: 214881073A
-  description: Backrest - Drivers seal (RHO)
+  description: Backrest - Drivers seal (RHD)
   quantity: '1'
   applicability: |-
     8/57 - 7/64 009 grey 58 - 00
@@ -2473,6 +2927,23 @@ rows:
         8/57 - 7/64 009 grey 58 - 80
         8/64 - 307 mesh grey/grey - 83
       min_conf: 274
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214 881073 A
+      description: "| Backrest ~ Drivers seat (RHD)"
+      quantity: '1'
+      applicability: |-
+        8/57 - 7/64 009 grey 58-80
+        8/64 - 307. mesh grey/grey - 83
+      applicability_inline: false
+      type_and_model: '183'
+      text: "- 214 881073 A | Backrest ~ Drivers seat (RHD) .................. 1 M 183"
+      continuation: |-
+        8/57 - 7/64 009 grey 58-80
+        8/64 - 307. mesh grey/grey - 83
+      min_conf: 275
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -2549,6 +3020,23 @@ rows:
         8/57 - 7/64 009 grey 58 - 80
         8/64 — 307 mesh grey/grey - 83
       min_conf: 265
+    third:
+      key: 13
+      key_prefix:
+      marker:
+      part_no: 211 881 074A
+      description: Backrest — Passenger’s seat (LHD)
+      quantity: '1'
+      applicability: |-
+        8/57 - 7/64 009 grey 58 - 80
+        8/64 - 307 mesh grey/grey - 83
+      applicability_inline: false
+      type_and_model: '80'
+      text: 13 211 881 074A Backrest — Passenger’s seat (LHD) ............... 1 M 80
+      continuation: |-
+        8/57 - 7/64 009 grey 58 - 80
+        8/64 - 307 mesh grey/grey - 83
+      min_conf: 266
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -2615,6 +3103,19 @@ rows:
       text: "- 214881074A | Backrest ~ Passenger’s seat (RHD) ..............- 1 M 183"
       continuation:
       min_conf: 370
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214881 074A
+      description: "| Backrest ~ Passenger’s seat (RHD)"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: M 183
+      text: "~ 214881 074A | Backrest ~ Passenger’s seat (RHD) .............. 1 M 183"
+      continuation:
+      min_conf: 370
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2679,6 +3180,19 @@ rows:
       text: 57 - 7764 009 grey 58~ 80
       continuation: 8/64 ~ 307 mesh grey/grey ~ 83
       min_conf: 538
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '009'
+      description: grey 58-280
+      quantity:
+      applicability: 9/64 - 307. mesh grey/gtey ~ 83
+      applicability_inline: false
+      type_and_model:
+      text: B57 ~ 7/64 009 grey 58-280
+      continuation: 9/64 - 307. mesh grey/gtey ~ 83
+      min_conf: 538
   disagreements:
   - part_no
   confidence: needs checking
@@ -2703,7 +3217,7 @@ rows:
   marker:
   part_no: '307'
   part_no_norm: '307'
-  description: mesh grey/grey -
+  description: mesh grey/grey
   quantity:
   applicability:
   applicability_inline: false
@@ -2760,14 +3274,13 @@ rows:
   part_no_norm: 221881071B
   description: Driver's seat (LHD) (sliding seal)
   quantity: '1'
-  applicability: |-
-    up lo Chassis No. 971 549
-    3/61 - 7/62 388 como green - 81
-    3/61 - 7/62 467 basalt grey - 80
-    3/61 - 7/62 292 silver beige/basalt grey - 75
+  applicability: up to Chassis No. 971 549
   applicability_inline: false
   chassis_from:
   chassis_to:
+    printed: 971 549
+    seq: 971549
+    format: 6-digit
   chassis_ranges:
   option_codes:
   - M81
@@ -2815,11 +3328,23 @@ rows:
       text: "- 221 881071 B | Driver's seat (LHD) (sliding seat) ..........-.45. 1 M 81"
       continuation: up to Chassis No. 971 549
       min_conf: 373
-  disagreements:
-  - applicability
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 8810718
+      description: Driver's seat (LHD) (sliding seat)
+      quantity: '1'
+      applicability: up to Chassis No. 971 549
+      applicability_inline: false
+      type_and_model: M 81
+      text: "~ 221 8810718} Driver's seat (LHD) (sliding seat) ............... 1 M 81"
+      continuation: up to Chassis No. 971 549
+      min_conf: 373
+  disagreements: []
   confidence: needs checking
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   - colour_date_lines
   status: unverified
   reviewed_by:
@@ -2875,6 +3400,23 @@ rows:
       continuation: |-
         3/61 - 7/62 467 basalt grey ~ 0
         3/61 - 7/62 292 silver beige/basalt grey - 75
+      min_conf: 536
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '388'
+      description: como green ~31
+      quantity:
+      applicability: |-
+        3/61 - 7/62 467 basalt grey - 80
+        3/61 - 7/62 292 silver beige/basalt grey ~ 75
+      applicability_inline: false
+      type_and_model:
+      text: a6 - 7/62 388 como green ~31
+      continuation: |-
+        3/61 - 7/62 467 basalt grey - 80
+        3/61 - 7/62 292 silver beige/basalt grey ~ 75
       min_conf: 536
   disagreements:
   - part_no
@@ -2966,6 +3508,19 @@ rows:
         8/62 - 7/64 388 como green=~3s
         8/62 - 7/64 467 basalt grey - 80
       min_conf: 372
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 881 031 E
+      description: Driver's Seat 2.0
+      quantity: '1'
+      applicability: from Chassis No. 974 550
+      applicability_inline: false
+      type_and_model: M 81
+      text: "~ 221 881 031 E Driver's Seat 2.0... cece ee er cece eens 1 M 81"
+      continuation: from Chassis No. 974 550
+      min_conf: 372
   disagreements:
   - applicability
   confidence: needs checking
@@ -2989,7 +3544,7 @@ rows:
   marker:
   part_no: 716A 292
   part_no_norm: 716A292
-  description: silver beige/basalt grey ~
+  description: silver beige/basalt grey
   quantity:
   applicability: |-
     8/64 - 307 mesh grey/grey - 83
@@ -3027,6 +3582,19 @@ rows:
         8/64 - 307 mesh grey/grey - 83
         8/65 ~ 492 aeropapyrus white/steel - 72
       min_conf: 537
+    third:
+      key: 62
+      key_prefix:
+      marker:
+      part_no: 7164 292
+      description: silver beige/basalt grey -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: B/62 - 7164 292 silver beige/basalt grey - 75
+      continuation:
+      min_conf: 538
   disagreements:
   - part_no
   confidence: needs checking
@@ -3051,7 +3619,7 @@ rows:
   marker:
   part_no: '307'
   part_no_norm: '307'
-  description: mesh grey/grey -
+  description: mesh grey/grey
   quantity:
   applicability:
   applicability_inline: false
@@ -3083,6 +3651,19 @@ rows:
       continuation:
       min_conf: 537
     tesseract:
+    third:
+      key: 64
+      key_prefix:
+      marker:
+      part_no: '307'
+      description: mesh grey/grey -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: a/64 - 307. mesh grey/grey - 83
+      continuation:
+      min_conf: 537
   disagreements:
   - part_no
   confidence: needs checking
@@ -3106,7 +3687,7 @@ rows:
   marker:
   part_no: '492'
   part_no_norm: '492'
-  description: aeropapyrus while/steel -
+  description: aeropapyrus white/steel
   quantity:
   applicability:
   applicability_inline: false
@@ -3138,6 +3719,19 @@ rows:
       continuation:
       min_conf: 537
     tesseract:
+    third:
+      key: 65
+      key_prefix:
+      marker:
+      part_no: '492'
+      description: aeropapyrus white/steel -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: B/65 — 492 aeropapyrus white/steel - 72
+      continuation:
+      min_conf: 537
   disagreements:
   - part_no
   confidence: needs checking
@@ -3161,7 +3755,7 @@ rows:
   marker:
   part_no: '493'
   part_no_norm: '493'
-  description: aerobalearic/sienna beige -
+  description: aerobalearic/sienna beige
   quantity:
   applicability: 8/65 - 494 mesh platinum/platinum silver - 70
   applicability_inline: false
@@ -3205,6 +3799,19 @@ rows:
       text: N. See 8/65 - 493 aerobalearic/sienna beige - 71
       continuation:
       min_conf: 113
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N
+      description: Meee 8/65 ~ 493 aerobalearic/sienna beige -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N Meee 8/65 ~ 493 aerobalearic/sienna beige - 71
+      continuation:
+      min_conf: 112
   disagreements:
   - part_no
   confidence: needs checking
@@ -3228,7 +3835,7 @@ rows:
   marker:
   part_no: '494'
   part_no_norm: '494'
-  description: mesh platinum/platinum silver -
+  description: mesh platinum/platinum silver
   quantity:
   applicability:
   applicability_inline: false
@@ -3258,6 +3865,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: B65 - 494 mesh platinum/platinum silver - 70
+      continuation:
+      min_conf: 537
+    third:
+      key: 65
+      key_prefix:
+      marker:
+      part_no: '494'
+      description: mesh platinum/platinum silver -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: B/65 ~ 494 mesh platinum/platinum silver - 70
       continuation:
       min_conf: 537
   disagreements:
@@ -3336,6 +3956,19 @@ rows:
         8/65 ~ 493 aerobalearic/sienna beige - 71
         8/65 ~ 494 mesh platinum/platinum silver ~ 70
       min_conf: 370
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 224 881071 B
+      description: "| Driver's seat (RHD)"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: M 184
+      text: "~ 224 881071 B | Driver's seat (RHD) ............. veveceeceeese | 1 M 184"
+      continuation:
+      min_conf: 370
   disagreements:
   - applicability
   confidence: needs checking
@@ -3359,7 +3992,7 @@ rows:
   marker:
   part_no: '492'
   part_no_norm: '492'
-  description: aeropapyrus white/steel -
+  description: aeropapyrus white/steel
   quantity:
   applicability: 8/65 - 493 aerobalearic/sienna beige - 71
   applicability_inline: false
@@ -3403,6 +4036,19 @@ rows:
       text: Q/65 - 492 aeropapyrus white/steel - 72
       continuation:
       min_conf: 537
+    third:
+      key: 5
+      key_prefix:
+      marker:
+      part_no: '492'
+      description: aeropapyrus white/steel -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Q/é5 - 492 aeropapyrus white/steel - 72
+      continuation:
+      min_conf: 537
   disagreements:
   - part_no
   confidence: needs checking
@@ -3426,7 +4072,7 @@ rows:
   marker:
   part_no: 8165 494
   part_no_norm: '8165494'
-  description: mesh platinum/platinum silver -
+  description: mesh platinum/platinum silver
   quantity:
   applicability:
   applicability_inline: false
@@ -3538,10 +4184,23 @@ rows:
         8/65 - 494 mesh platinum/platinum silver - 70
       min_conf: 371
     tesseract:
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 881072 C
+      description: "| Passenger’s seat (LHD)"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: M 81
+      text: "~ 221 881072 C | Passenger’s seat (LHD) ...........-.. 000s ee eee 1 M 81"
+      continuation:
+      min_conf: 370
   disagreements: []
   confidence: needs checking
   confidence_reasons:
-  - only_text_layer
+  - two_of_three_readings
   - colour_date_lines
   status: unverified
   reviewed_by:
@@ -3560,7 +4219,7 @@ rows:
   marker:
   part_no: 221 881 072
   part_no_norm: '221881072'
-  description: "| Passenger’s seat (LHD)"
+  description: Passenger’s seat (LHD)
   quantity: '1'
   applicability: '8/64 ~ 307. mesh grey/grey - #3'
   applicability_inline: false
@@ -3593,6 +4252,19 @@ rows:
       text: "~ 221 881072 | Passenger’s seat (LHD) ...........-..0e seen eens 1 M 81"
       continuation: '8/64 ~ 307. mesh grey/grey - #3'
       min_conf: 370
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 881072 C
+      description: "| Passenger’s seat (LHD)"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: M 81
+      text: "~ 221 881072 C | Passenger’s seat (LHD) ...........-.. 000s ee eee 1 M 81"
+      continuation:
+      min_conf: 370
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -3615,7 +4287,7 @@ rows:
   marker:
   part_no: '493'
   part_no_norm: '493'
-  description: aerobalearic/sienna beige -
+  description: aerobalearic/sienna beige
   quantity:
   applicability:
   applicability_inline: false
@@ -3647,12 +4319,26 @@ rows:
       text: a/65 - 493 aerobalearic/sienna beige - 71
       continuation:
       min_conf: 537
+    third:
+      key: 65
+      key_prefix:
+      marker:
+      part_no: '493'
+      description: aerobalearic/sienna beige -
+      quantity:
+      applicability: 8/65 - 494 mesh platinum/platinum silver - 70
+      applicability_inline: false
+      type_and_model:
+      text: g/65 - 493 aerobalearic/sienna beige - 71
+      continuation: 8/65 - 494 mesh platinum/platinum silver - 70
+      min_conf: 537
   disagreements:
   - part_no
   confidence: needs checking
   confidence_reasons:
   - only_tesseract
   - bad_shape
+  - colour_date_lines
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3727,6 +4413,19 @@ rows:
       text: "~ 224 881072B | Passenger’s seat (RHD) ............. 00. cee eee ' 1 M 184"
       continuation:
       min_conf: 372
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 224 881072B
+      description: "| Passenger’s seat (RHD)"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: M 184
+      text: "~ 224 881072B | Passenger’s seat (RHD) .............-.0 cee eee . {| 1 M 184"
+      continuation:
+      min_conf: 372
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -3748,7 +4447,7 @@ rows:
   marker:
   part_no: '388'
   part_no_norm: '388'
-  description: como green -
+  description: como green
   quantity:
   applicability:
   applicability_inline: false
@@ -3780,12 +4479,38 @@ rows:
       text: "¥61 - 7/64 388 como green - 33"
       continuation:
       min_conf: 535
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '388'
+      description: como green ~
+      quantity:
+      applicability: |-
+        3/61 - 7/64 467 basalt grey ~ 80 -
+        3/61 - 7/6d 292 silver beige/basalt grey - 75
+        8/64 - 307. mesh grey/grey - a3
+        8/65 - 492 aeropapyrus white/steel - 72
+        8/65 - 493 aerobalearic/sienna beige - 71
+        8/65 - 494 mesh platinum/platinum silver - 70
+      applicability_inline: false
+      type_and_model:
+      text: "¥/61 - 7/64 388 como green ~ 38"
+      continuation: |-
+        3/61 - 7/64 467 basalt grey ~ 80 -
+        3/61 - 7/6d 292 silver beige/basalt grey - 75
+        8/64 - 307. mesh grey/grey - a3
+        8/65 - 492 aeropapyrus white/steel - 72
+        8/65 - 493 aerobalearic/sienna beige - 71
+        8/65 - 494 mesh platinum/platinum silver - 70
+      min_conf: 535
   disagreements:
   - part_no
   confidence: needs checking
   confidence_reasons:
   - only_tesseract
   - bad_shape
+  - colour_date_lines
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3803,7 +4528,7 @@ rows:
   marker:
   part_no: 361 764 467
   part_no_norm: '361764467'
-  description: basalt grey ~
+  description: basalt grey
   quantity:
   applicability: 3/61 - 7/64 292 silver beige/basalt grey - 75
   applicability_inline: false
@@ -3912,7 +4637,7 @@ rows:
   marker:
   part_no: '492'
   part_no_norm: '492'
-  description: aeropapyrus white/steel -
+  description: aeropapyrus white/steel
   quantity:
   applicability: 8/65 - 493 aerobalearic/sienna beige - 71
   applicability_inline: false
@@ -3956,6 +4681,19 @@ rows:
       text: B65 - 492 aeropapyrus white/steel ~ 72
       continuation: 8/65 - 493 aerobalearic/sienna beige - 71
       min_conf: 535
+    third:
+      key: 5
+      key_prefix:
+      marker:
+      part_no: '492'
+      description: aeropapyrus white/steel -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Q/é5 - 492 aeropapyrus white/steel - 72
+      continuation:
+      min_conf: 537
   disagreements:
   - part_no
   confidence: needs checking
@@ -3979,7 +4717,7 @@ rows:
   marker:
   part_no: '493'
   part_no_norm: '493'
-  description: aerobalearic/sienna beige -
+  description: aerobalearic/sienna beige
   quantity:
   applicability:
   applicability_inline: false
@@ -4011,12 +4749,26 @@ rows:
       continuation:
       min_conf: 537
     tesseract:
+    third:
+      key: 65
+      key_prefix:
+      marker:
+      part_no: '493'
+      description: aerobalearic/sienna beige -
+      quantity:
+      applicability: 8/65 - 494 mesh platinum/platinum silver - 70
+      applicability_inline: false
+      type_and_model:
+      text: g/65 - 493 aerobalearic/sienna beige - 71
+      continuation: 8/65 - 494 mesh platinum/platinum silver - 70
+      min_conf: 537
   disagreements:
   - part_no
   confidence: needs checking
   confidence_reasons:
   - only_text_layer
   - bad_shape
+  - colour_date_lines
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4034,7 +4786,7 @@ rows:
   marker:
   part_no: '494'
   part_no_norm: '494'
-  description: mesh platinum/platinum silver -
+  description: mesh platinum/platinum silver
   quantity:
   applicability:
   applicability_inline: false
@@ -4089,7 +4841,7 @@ rows:
   marker:
   part_no: N 86 549 4
   part_no_norm: N865494
-  description: mesh plafinum/platinum silver -
+  description: mesh plafinum/platinum silver
   quantity:
   applicability: "!:I"
   applicability_inline: false
@@ -4187,6 +4939,19 @@ rows:
       text: "- 221 881 073 A | Backrest — Driver's seat 221 881071B .......... 1 M 81"
       continuation: up to Chassis No. 971 549
       min_conf: 373
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 881073
+      description: A! Backrest — Driver's seat 221 881071B
+      quantity: '1'
+      applicability: up to Chassis No. 971 549
+      applicability_inline: false
+      type_and_model: M 81
+      text: "- 221 881073 A! Backrest — Driver's seat 221 881071B .......... 1 M 81"
+      continuation: up to Chassis No. 971 549
+      min_conf: 373
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4207,7 +4972,7 @@ rows:
   marker:
   part_no: '388'
   part_no_norm: '388'
-  description: como green -
+  description: como green
   quantity:
   applicability:
   applicability_inline: false
@@ -4262,7 +5027,7 @@ rows:
   marker:
   part_no: '388'
   part_no_norm: '388'
-  description: como green -
+  description: como green
   quantity:
   applicability:
   applicability_inline: false
@@ -4294,6 +5059,19 @@ rows:
       text: Y6l - 7/62 388 como green - 38
       continuation:
       min_conf: 535
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '388'
+      description: como green -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Y6l - 7/62 388 como green - 31
+      continuation:
+      min_conf: 536
   disagreements:
   - part_no
   confidence: needs checking
@@ -4317,7 +5095,7 @@ rows:
   marker:
   part_no: '467'
   part_no_norm: '467'
-  description: basalt grey -
+  description: basalt grey
   quantity:
   applicability:
   applicability_inline: false
@@ -4349,12 +5127,26 @@ rows:
       text: vel ~ 7/62 467 basalt grey - 80
       continuation:
       min_conf: 536
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '467'
+      description: basalt grey ~ so
+      quantity:
+      applicability: 3/61 - 7/62 292 silver beige/basalt grey - 75
+      applicability_inline: false
+      type_and_model:
+      text: "¥61 ~ 7/62 467 basalt grey ~ so"
+      continuation: 3/61 - 7/62 292 silver beige/basalt grey - 75
+      min_conf: 536
   disagreements:
   - part_no
   confidence: needs checking
   confidence_reasons:
   - only_tesseract
   - bad_shape
+  - colour_date_lines
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4372,7 +5164,7 @@ rows:
   marker:
   part_no: 292 467
   part_no_norm: '292467'
-  description: silver basalt beige/basalt grey - eo grey -
+  description: silver basalt beige/basalt grey - eo grey
   quantity:
   applicability: "\" .: 'O ."
   applicability_inline: false
@@ -4416,12 +5208,26 @@ rows:
       text: 3/6) - 7/62 292 silver beige/basalt grey - 75
       continuation:
       min_conf: 536
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '467'
+      description: basalt grey ~ so
+      quantity:
+      applicability: 3/61 - 7/62 292 silver beige/basalt grey - 75
+      applicability_inline: false
+      type_and_model:
+      text: "¥61 ~ 7/62 467 basalt grey ~ so"
+      continuation: 3/61 - 7/62 292 silver beige/basalt grey - 75
+      min_conf: 536
   disagreements:
   - part_no
   confidence: needs checking
   confidence_reasons:
   - part_no_differs
   - bad_shape
+  - colour_date_lines
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4489,6 +5295,25 @@ rows:
       continuation: |-
         3/41 - 7/64 388 como green - 8!
         3/61 - 7/64 467 basalt grey - so
+      min_conf: 371
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 881073 A
+      description: "| Backrest -- Driver's seat (RHD) a ee ee"
+      quantity:
+      - '2'
+      - '1'
+      applicability: |-
+        3/61 - 7/64 388 como green - 3)
+        3/61 - 7/64 467 basalt grey - 80
+      applicability_inline: false
+      type_and_model: M 184
+      text: "- 221 881073 A | Backrest -- Driver's seat (RHD) a ee ee 2 2 1 M 184"
+      continuation: |-
+        3/61 - 7/64 388 como green - 3)
+        3/61 - 7/64 467 basalt grey - 80
       min_conf: 371
   disagreements: []
   confidence: needs checking
@@ -4582,7 +5407,7 @@ rows:
   marker:
   part_no: '292'
   part_no_norm: '292'
-  description: silver beige/basalt grey -
+  description: silver beige/basalt grey
   quantity:
   applicability: |-
     8/64 - 307 mesh grey/grey - 83
@@ -4623,6 +5448,19 @@ rows:
         8/65 ~ 492. aeropapyrus white/steel - 72
         6/45 ~ 493 aerobalearic/sienna beige - 7:
       min_conf: 542
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '292'
+      description: silver beige/basait grey -
+      quantity:
+      applicability: 8/64 - 307 mesh grey/grey - 83
+      applicability_inline: false
+      type_and_model:
+      text: "/61 - 7/64 292 silver beige/basait grey - 75"
+      continuation: 8/64 - 307 mesh grey/grey - 83
+      min_conf: 542
   disagreements:
   - part_no
   confidence: needs checking
@@ -4647,7 +5485,7 @@ rows:
   marker:
   part_no: 8165  494
   part_no_norm: '8165494'
-  description: mesh platinum/piatinum silver -
+  description: mesh platinum/piatinum silver
   quantity:
   applicability:
   applicability_inline: false
@@ -4691,6 +5529,19 @@ rows:
       text: B65 ~ 494 mesh platinum/piatinum silver - 70
       continuation:
       min_conf: 537
+    third:
+      key: 5
+      key_prefix:
+      marker:
+      part_no: '494'
+      description: mesh platinum/piatinum silver -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: B/é5 ~ 494 mesh platinum/piatinum silver - 70
+      continuation:
+      min_conf: 537
   disagreements:
   - part_no
   confidence: needs checking
@@ -4717,17 +5568,13 @@ rows:
   description: Backrest Driver's seal
   quantity: '1'
   applicability: |-
-    from Chassis No. 971 550
-    8/62 - 7/64 388 como green - 81
-    8/62 - 7/64 467 basalt grey - ao
-    8/62 - 7164 292 sliver beige/basalt grey - 75
-    8/64 - 307 mesh grey/grey - a3
-    8/65 - 492 aeropapyrus white/steel - 72
+    from Chassis No, 971 550
+    8/62 ~ 7/64 388 como green - 3)
+    8/62 - 7/64 467 basalt grey - so
+    8/62 - 7/64 292 silver beige/basalt grey ~ 75
+    8/64 — 307. mesh grey/grey - a3
   applicability_inline: false
   chassis_from:
-    printed: 971 550
-    seq: 971550
-    format: 6-digit
   chassis_to:
   chassis_ranges:
   option_codes:
@@ -4790,11 +5637,33 @@ rows:
         8/62 - 7/64 292 silver beige/basalt grey ~ 75
         8/64 - 307 mesh grey/grey - a3
       min_conf: 278
-  disagreements:
-  - applicability
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 881041 C
+      description: "| Backrest — Driver's seat"
+      quantity: '1'
+      applicability: |-
+        from Chassis No, 971 550
+        8/62 ~ 7/64 388 como green - 3)
+        8/62 - 7/64 467 basalt grey - so
+        8/62 - 7/64 292 silver beige/basalt grey ~ 75
+        8/64 — 307. mesh grey/grey - a3
+      applicability_inline: false
+      type_and_model: M 81
+      text: os 221 881041 C | Backrest — Driver's seat ............ 00 eee eee eee 1 M 81
+      continuation: |-
+        from Chassis No, 971 550
+        8/62 ~ 7/64 388 como green - 3)
+        8/62 - 7/64 467 basalt grey - so
+        8/62 - 7/64 292 silver beige/basalt grey ~ 75
+        8/64 — 307. mesh grey/grey - a3
+      min_conf: 276
+  disagreements: []
   confidence: needs checking
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   - colour_date_lines
   status: unverified
   reviewed_by:
@@ -4813,7 +5682,7 @@ rows:
   marker:
   part_no: '492'
   part_no_norm: '492'
-  description: aeropapyrus white/steel -
+  description: aeropapyrus white/steel
   quantity:
   applicability:
   applicability_inline: false
@@ -4845,6 +5714,19 @@ rows:
       text: a/65 - 492 aeropapyrus white/steel - 72
       continuation:
       min_conf: 442
+    third:
+      key: 65
+      key_prefix:
+      marker:
+      part_no: '492'
+      description: aeropapyrus white/steel ~
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: B/65 - 492 aeropapyrus white/steel ~ 72
+      continuation:
+      min_conf: 443
   disagreements:
   - part_no
   confidence: needs checking
@@ -4868,7 +5750,7 @@ rows:
   marker:
   part_no: 8165  493
   part_no_norm: '8165493'
-  description: aerobalearic/sienna beige -
+  description: aerobalearic/sienna beige
   quantity:
   applicability: 8/65 - 494 mesh platinum/platinum silver - 70
   applicability_inline: false
@@ -4910,6 +5792,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 'W655 - 493 aerobalearic/sienna beige - 7:'
+      continuation: 8/65 ~ 494 mesh platinum/platinum silver - 70
+      min_conf: 442
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 865  493
+      description: aerobalearic/sienna beige -
+      quantity:
+      applicability: 8/65 ~ 494 mesh platinum/platinum silver - 70
+      applicability_inline: false
+      type_and_model:
+      text: 865 - 493 aerobalearic/sienna beige - 71
       continuation: 8/65 ~ 494 mesh platinum/platinum silver - 70
       min_conf: 442
   disagreements:
@@ -4993,6 +5888,27 @@ rows:
         8/65 - 493 aerobalearic/sienna beige - 71
         8/65 ~ 494 mesh platinum/platinum silver ~ 70
       min_conf: 276
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221881 074A
+      description: Backrest - Passenger’s seat (LHD)
+      quantity: '1'
+      applicability: |-
+        8/64 ~ 307 mesh grey/grey - 83
+        8/65 - 492 aeropapyrus white/steel - 72
+        8/65 ~ 493 aerobalearic/sienna beige - 71
+        8/65 ~ 494 mesh platinum/platinum silver - 70
+      applicability_inline: false
+      type_and_model: M 81
+      text: "- 221881 074A Backrest - Passenger’s seat (LHD) .............. 1 M 81"
+      continuation: |-
+        8/64 ~ 307 mesh grey/grey - 83
+        8/65 - 492 aeropapyrus white/steel - 72
+        8/65 ~ 493 aerobalearic/sienna beige - 71
+        8/65 ~ 494 mesh platinum/platinum silver - 70
+      min_conf: 276
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -5014,7 +5930,7 @@ rows:
   marker:
   part_no: '307'
   part_no_norm: '307'
-  description: mesh grey/grey -
+  description: mesh grey/grey
   quantity:
   applicability:
   applicability_inline: false
@@ -5069,7 +5985,7 @@ rows:
   marker:
   part_no: '492'
   part_no_norm: '492'
-  description: aeropapyrus while/steel -
+  description: aeropapyrus while/steel
   quantity:
   applicability:
   applicability_inline: false
@@ -5124,7 +6040,7 @@ rows:
   marker:
   part_no: '493'
   part_no_norm: '493'
-  description: aerobalearic/sienna beige -
+  description: aerobalearic/sienna beige
   quantity:
   applicability:
   applicability_inline: false
@@ -5179,7 +6095,7 @@ rows:
   marker:
   part_no: '494'
   part_no_norm: '494'
-  description: mesh platinum/platinum silver -
+  description: mesh platinum/platinum silver
   quantity:
   applicability:
   applicability_inline: false
@@ -5294,6 +6210,33 @@ rows:
       text: "~ 224 881074A;} Backrest ~ Passenger's seat (RHD) ............. 1 M 184 ~"
       continuation: 3/61 - 7/64 388 como green -
       min_conf: 275
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 224 881 074A
+      description: "| Backrest ~ Passenger’s seat (RHD)"
+      quantity: '1'
+      applicability: |-
+        3/61 - 7/64 388 como green -#
+        3/61 - 7/64 467 basalt grey = s0
+        3/61 — 7/64 292 silver beige/basalf grey = 75
+        8/64 ~ 307 mesh grey/grey - 83
+        8/65 - 492 aeropapyrus white/steel - 72
+        8/65 ~ 493 aerobalearic/sienna beige - 71
+        8/65 - 494 mesh platinum/platinum silver - 70
+      applicability_inline: false
+      type_and_model: M 184 _ ~
+      text: "~ 224 881 074A | Backrest ~ Passenger’s seat (RHD) .......... . 1 M 184 _ ~"
+      continuation: |-
+        3/61 - 7/64 388 como green -#
+        3/61 - 7/64 467 basalt grey = s0
+        3/61 — 7/64 292 silver beige/basalf grey = 75
+        8/64 ~ 307 mesh grey/grey - 83
+        8/65 - 492 aeropapyrus white/steel - 72
+        8/65 ~ 493 aerobalearic/sienna beige - 71
+        8/65 - 494 mesh platinum/platinum silver - 70
+      min_conf: 276
   disagreements:
   - applicability
   confidence: needs checking
@@ -5317,7 +6260,7 @@ rows:
   marker:
   part_no: '467'
   part_no_norm: '467'
-  description: basalt grey -
+  description: basalt grey
   quantity:
   applicability: |-
     3/61 - 7/64 292 silver beige/basalf grey - 75
@@ -5388,7 +6331,7 @@ rows:
   marker:
   part_no: '493'
   part_no_norm: '493'
-  description: aerobalearic/sienna beige -
+  description: aerobalearic/sienna beige
   quantity:
   applicability:
   applicability_inline: false
@@ -5443,7 +6386,7 @@ rows:
   marker:
   part_no: '494'
   part_no_norm: '494'
-  description: mesh platinum/platinum silver -
+  description: mesh platinum/platinum silver
   quantity:
   applicability:
   applicability_inline: false
@@ -5542,6 +6485,19 @@ rows:
       text: _ 214 881074A | Back - Passenger's seat (RHD) ...............-. 1 M 183
       continuation:
       min_conf: 361
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214881074A
+      description: Back — Passenger’s seat (RHD)
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: M 183
+      text: "= 214881074A}] Back — Passenger’s seat (RHD) ................. 1 M 183"
+      continuation:
+      min_conf: 361
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5594,6 +6550,19 @@ rows:
       continuation:
       min_conf: 830
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: '331'
+      description: grey
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: K 331 grey 331
+      continuation:
+      min_conf: 828
+    third:
       key:
       key_prefix:
       marker:
@@ -5672,11 +6641,23 @@ rows:
       text: 6/64 K 450/K 423 mesh grey/grey 307
       continuation:
       min_conf: 240
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 450K 423
+      description: mesh grey/grey
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 6/64 K 450/K 423 mesh grey/grey 307
+      continuation:
+      min_conf: 240
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5738,6 +6719,19 @@ rows:
       text: "~ 221 881071 B | Driver's seat (LHD) (sliding seal) ............... 1 M 81"
       continuation:
       min_conf: 377
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 881071B
+      description: "| Driver's seal (LHD) (sliding seat)"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: M 81
+      text: "~ 221 881071B | Driver's seal (LHD) (sliding seat) ............... 1 M 81"
+      continuation:
+      min_conf: 377
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5790,6 +6784,19 @@ rows:
       continuation:
       min_conf: 830
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: '377'
+      description: como green
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: K 377 como green 289
+      continuation:
+      min_conf: 828
+    third:
       key:
       key_prefix:
       marker:
@@ -5866,6 +6873,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: K 378 basalt grey ; 290
+      continuation:
+      min_conf: 828
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '378'
+      description: basalt grey
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: K 378 basalt grey 290
       continuation:
       min_conf: 828
   disagreements:
@@ -5945,6 +6965,23 @@ rows:
         up to Chassis No. 971 549
         6/64 - 221 881 O31 E Driver's seal 2.0.0... ee ccc cee teen nee 1 M 81
       min_conf: 827
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 357K 378
+      description: silver beige/basalt grey
+      quantity: '1'
+      applicability: |-
+        up to Chassis No. 971 549
+        6/64 - 221 881 031E | Driver's seal... 1... ce ce eee
+      applicability_inline: false
+      type_and_model: M 81
+      text: K 357/K 378 silver beige/basalt grey 293
+      continuation: |-
+        up to Chassis No. 971 549
+        6/64 - 221 881 031E | Driver's seal... 1... ce ce eee 1 M 81
+      min_conf: 827
   disagreements:
   - part_no
   - applicability
@@ -6002,6 +7039,19 @@ rows:
       continuation:
       min_conf: 824
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: '377'
+      description: como green
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: K 377 como green 289
+      continuation:
+      min_conf: 822
+    third:
       key:
       key_prefix:
       marker:
@@ -6080,6 +7130,19 @@ rows:
       text: K 378 basalt grey 290
       continuation:
       min_conf: 821
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '378'
+      description: basalt grey
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: K 378 basalt grey 290
+      continuation:
+      min_conf: 821
   disagreements:
   - part_no
   confidence: needs checking
@@ -6146,11 +7209,23 @@ rows:
       text: K 357/K 378 silver beige/basalt grey 293
       continuation:
       min_conf: 821
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 357K 378
+      description: silver beige/basalt grey
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: K 357/K 378 silver beige/basalt grey 293
+      continuation:
+      min_conf: 821
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6212,11 +7287,23 @@ rows:
       text: K 450/K 423 mesh grey/grey 307
       continuation:
       min_conf: 821
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 450K 423
+      description: mesh grey/grey
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: K 450/K 423 mesh grey/grey 307
+      continuation:
+      min_conf: 821
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6278,11 +7365,23 @@ rows:
       text: 15/69 K 516/K 515. aero papyrus white/steel 492
       continuation:
       min_conf: 242
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 516K 515
+      description: aero papyrus white/steel
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 15/65 K 516/K 515 aero papyrus white/steel 492
+      continuation:
+      min_conf: 242
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6300,7 +7399,7 @@ rows:
   marker:
   part_no: 517K 521
   part_no_norm: 517K521
-  description: aero ba,learic/sienna beige 493
+  description: aero balearic/sienna beige 493
   quantity:
   applicability:
   applicability_inline: false
@@ -6344,11 +7443,23 @@ rows:
       text: 15/65 K 517/K 521 aero balearic/sienna beige 493
       continuation:
       min_conf: 241
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 517K 521
+      description: aero balearic/sienna beige
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 15/65 K 517/K 521 aero balearic/sienna beige 493
+      continuation:
+      min_conf: 241
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6423,6 +7534,23 @@ rows:
         platinum silver
         from Chassis No. 971 550
       min_conf: 242
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 518 BK 514B
+      description: mesh platinum/
+      quantity:
+      applicability: |-
+        platinum silver
+        from Chassis No. 971 550
+      applicability_inline: false
+      type_and_model:
+      text: KN. 15/65 K 518 B/K 514B mesh platinum/ 494
+      continuation: |-
+        platinum silver
+        from Chassis No. 971 550
+      min_conf: 107
   disagreements:
   - part_no
   confidence: needs checking
@@ -6490,6 +7618,19 @@ rows:
       text: "~ 224881 071B j Driver's seat (RHD) .........0..ceeceee ener eee 1 M 184"
       continuation:
       min_conf: 373
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 224 881071B
+      description: 7 Driver's seat (RHD)
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: M 184
+      text: "~ 224 881071B 7 Driver's seat (RHD) ............0ceeeeeeeeeres 1 M 184"
+      continuation:
+      min_conf: 373
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6542,6 +7683,19 @@ rows:
       continuation:
       min_conf: 824
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: '208'
+      description: caramel brown
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: K 208 caramel brown 288
+      continuation:
+      min_conf: 822
+    third:
       key:
       key_prefix:
       marker:
@@ -6620,6 +7774,19 @@ rows:
       text: K 377 como green 289
       continuation:
       min_conf: 822
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '377'
+      description: como green
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: K 377 como green 289
+      continuation:
+      min_conf: 822
   disagreements:
   - part_no
   confidence: needs checking
@@ -6674,6 +7841,19 @@ rows:
       continuation:
       min_conf: 823
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: '378'
+      description: basalt grey
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: K 378 basalt grey 290
+      continuation:
+      min_conf: 821
+    third:
       key:
       key_prefix:
       marker:
@@ -6752,11 +7932,23 @@ rows:
       text: K 357/K. 378 silver beige/basalt grey 293
       continuation:
       min_conf: 821
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 357K 378
+      description: silver beige/basalt grey
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: K 357/K 378 silver beige/basalt grey 293
+      continuation:
+      min_conf: 821
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6818,11 +8010,23 @@ rows:
       text: 6/64 K 450/K 423 mesh grey/grey 307
       continuation:
       min_conf: 237
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 450K 423
+      description: mesh grey/grey
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 6/64 K 450/K 423 mesh grey/grey 307
+      continuation:
+      min_conf: 237
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6884,11 +8088,23 @@ rows:
       text: 15/65 K 516/K 515 aero papyrus white/steel | 492
       continuation:
       min_conf: 242
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 516K 515
+      description: aero papyrus white/steel |
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 15/65 K 516/K 515 aero papyrus white/steel | 492
+      continuation:
+      min_conf: 242
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6906,7 +8122,7 @@ rows:
   marker:
   part_no: '521'
   part_no_norm: '521'
-  description: aero balearic/sienna be·ige 493
+  description: aero balearic/sienna beige 493
   quantity:
   applicability:
   applicability_inline: false
@@ -6948,6 +8164,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 15/65 K 547/K 521 aero balearic/sienna beige 493
+      continuation:
+      min_conf: 241
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 517K 521
+      description: aero balearic/sienna beige
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 15/65 ; K 517/K 521 aero balearic/sienna beige 493
       continuation:
       min_conf: 241
   disagreements:
@@ -7017,6 +8246,19 @@ rows:
       text: 15/65 K 548 B/K 514B mesh platinum/ 494
       continuation: platinum silver
       min_conf: 242
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 518 BK 514B
+      description: mesh platinuny/
+      quantity:
+      applicability: platinum silver
+      applicability_inline: false
+      type_and_model:
+      text: 15/65 K 518 B/K 514B mesh platinuny/ 494
+      continuation: platinum silver
+      min_conf: 242
   disagreements:
   - part_no
   confidence: needs checking
@@ -7084,6 +8326,19 @@ rows:
       text: "~ 221 881072 C | Passenger’s seat (LHD) ................0 0.00005 1 M 81"
       continuation:
       min_conf: 372
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 881072 C
+      description: "| Passenger’s seat (LHD)"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: M 81
+      text: "= 221 881072 C | Passenger’s seat (LHD) ...............0 0050 eee 1 M 81"
+      continuation:
+      min_conf: 372
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7136,6 +8391,19 @@ rows:
       continuation:
       min_conf: 824
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: '377'
+      description: como green
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: K 377 como green 289
+      continuation:
+      min_conf: 822
+    third:
       key:
       key_prefix:
       marker:
@@ -7214,6 +8482,19 @@ rows:
       text: K 378 basalt grey 290
       continuation:
       min_conf: 821
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '378'
+      description: basalt grey
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: K 378 basalt grey 290
+      continuation:
+      min_conf: 821
   disagreements:
   - part_no
   confidence: needs checking
@@ -7280,11 +8561,23 @@ rows:
       text: K 357/K 378 silver beige/basalt grey 293
       continuation:
       min_conf: 821
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 357K 378
+      description: silver beige/basalt grey
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: K 357/K 378 silver beige/basalt grey 293
+      continuation:
+      min_conf: 821
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -7346,11 +8639,23 @@ rows:
       text: 6/64 ; K 450/K 423 mesh grey/grey 307
       continuation:
       min_conf: 237
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 450K 423
+      description: mesh grey/grey
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 6/64 K 450/K 423 mesh grey/grey 307
+      continuation:
+      min_conf: 238
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -7368,7 +8673,7 @@ rows:
   marker:
   part_no: 516K 515
   part_no_norm: 516K515
-  description: aero papy·rus while/steel 492
+  description: aero papyrus white/steel 492
   quantity:
   applicability:
   applicability_inline: false
@@ -7412,11 +8717,23 @@ rows:
       text: 15/65 K 516/K 515 aero papyrus white/steel A492
       continuation:
       min_conf: 241
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 516K 515
+      description: aero papyrus white/steel
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 15/65 K 516/K 515 aero papyrus white/steel A92
+      continuation:
+      min_conf: 190
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -7434,7 +8751,7 @@ rows:
   marker:
   part_no: '521'
   part_no_norm: '521'
-  description: aero ba.lea,ric/sienna beige 493
+  description: aero balearic/sienna beige 493
   quantity:
   applicability:
   applicability_inline: false
@@ -7478,6 +8795,19 @@ rows:
       text: 15/65 K 517/K 521 aero balearic/sienna beige 493
       continuation:
       min_conf: 241
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 547K 521
+      description: aero balearic/sienna beige
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 15/65 K 547/K 521 aero balearic/sienna beige 493
+      continuation:
+      min_conf: 242
   disagreements:
   - part_no
   confidence: needs checking
@@ -7545,6 +8875,25 @@ rows:
       text: 15/65) K 518 B/K 514B mesh platinum/ 494
       continuation: platinum silver
       min_conf: 244
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 518 BK514B
+      description: mesh platinum/
+      quantity:
+      applicability: |-
+        platinum silver
+        @
+        a .
+      applicability_inline: false
+      type_and_model:
+      text: 15/65 K 518 B/K514B mesh platinum/ 494
+      continuation: |-
+        platinum silver
+        @
+        a .
+      min_conf: 241
   disagreements:
   - part_no
   confidence: needs checking
@@ -7611,6 +8960,19 @@ rows:
       text: "~ 224 881072B 1 Passenger’s seat (RHD) .................-.000- 1 M 184"
       continuation:
       min_conf: 372
+    third:
+      key: 3
+      key_prefix:
+      marker:
+      part_no: 224 881072 B
+      description: "{| Passenger’s seat (RHD)"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: M 184
+      text: 3 - 224 881072 B {| Passenger’s seat (RHD) ..............000 eee eee 1 M 184
+      continuation:
+      min_conf: 114
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7663,6 +9025,19 @@ rows:
       continuation:
       min_conf: 821
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: '377'
+      description: como green
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: K 377 como green 289
+      continuation:
+      min_conf: 819
+    third:
       key:
       key_prefix:
       marker:
@@ -7741,6 +9116,19 @@ rows:
       text: K 378 basalt grey 290
       continuation:
       min_conf: 819
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '378'
+      description: basalt grey
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: K 378 basalt grey 290
+      continuation:
+      min_conf: 819
   disagreements:
   - part_no
   confidence: needs checking
@@ -7807,11 +9195,23 @@ rows:
       text: K 357/K 378. silver beige/basalt grey 293
       continuation:
       min_conf: 819
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 357K 378
+      description: silver beige/basalt grey
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "= K 357/K 378 silver beige/basalt grey 293"
+      continuation:
+      min_conf: 117
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -7873,11 +9273,23 @@ rows:
       text: 6/64 K 450/K 423 mesh grey/grey 307
       continuation:
       min_conf: 236
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 450K 423
+      description: mesh grey/grey
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: E 6/64 K 450/K 423 mesh grey/grey 307
+      continuation:
+      min_conf: 115
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -7939,11 +9351,23 @@ rows:
       text: 15/65] K 516/K 515 aero papyrus white/steel 492
       continuation:
       min_conf: 245
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 9
+      key_prefix:
+      marker:
+      part_no: 516K 515
+      description: aero papyrus white/sleel
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 9 15/65] K 516/K 515 aero papyrus white/sleel 492
+      continuation:
+      min_conf: 112
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -7961,7 +9385,7 @@ rows:
   marker:
   part_no: 517K 521
   part_no_norm: 517K521
-  description: aero ba.lea,ric/sienna beige 493
+  description: aero balearic/sienna beige 493
   quantity:
   applicability:
   applicability_inline: false
@@ -8005,11 +9429,23 @@ rows:
       text: 15/65 K 517/K 521 aero balearic/sienna beige 493
       continuation:
       min_conf: 240
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 3
+      key_prefix:
+      marker:
+      part_no: 517K 521
+      description: aero balearic/sienna beige
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 3 15/65 K 517/K 521 aero balearic/sienna beige 493
+      continuation:
+      min_conf: 112
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -8071,6 +9507,19 @@ rows:
       text: 15/65 K 518 B/K 514B mesh platinum/ 494
       continuation: platinum silver
       min_conf: 240
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 518 BK 514B
+      description: mesh platinum/
+      quantity:
+      applicability: oy platinum silver
+      applicability_inline: false
+      type_and_model:
+      text: "= 15/65 K 518 B/K 514B mesh platinum/ 494"
+      continuation: oy platinum silver
+      min_conf: 113
   disagreements:
   - part_no
   confidence: needs checking
@@ -8138,6 +9587,19 @@ rows:
       text: "- 221 881073 A | Backrest — Driver's seat 221 881071B .......... 1 M 81"
       continuation:
       min_conf: 373
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 881073 A
+      description: "| Backrest ~ Driver's seat 221 881071B"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: "|M81"
+      text: "- 221 881073 A | Backrest ~ Driver's seat 221 881071B.......... 1 |M81"
+      continuation:
+      min_conf: 373
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8190,6 +9652,19 @@ rows:
       continuation:
       min_conf: 821
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: '377'
+      description: como green
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: K 377 como green 289
+      continuation:
+      min_conf: 819
+    third:
       key:
       key_prefix:
       marker:
@@ -8268,6 +9743,19 @@ rows:
       text: K 378 basalt grey 290
       continuation:
       min_conf: 818
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '378'
+      description: basalt grey
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: K 378 basalt grey 290
+      continuation:
+      min_conf: 819
   disagreements:
   - part_no
   confidence: needs checking
@@ -8334,11 +9822,23 @@ rows:
       text: K 357/K 378 silver beige/basalt grey 293
       continuation:
       min_conf: 819
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 357K 378
+      description: silver beige/basalt grey
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: K 357/K 378 silver beige/basalt grey 293
+      continuation:
+      min_conf: 819
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -8400,11 +9900,23 @@ rows:
       text: 6/64 up to Chassis No. 971 549
       continuation:
       min_conf: 236
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 971 549
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 6/64 up to Chassis No. 971 549
+      continuation:
+      min_conf: 236
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -8467,6 +9979,19 @@ rows:
       text: "~ 221 881073 A | Backrest — Driver's seat (RHD) ..............+.. 1 iM 184"
       continuation:
       min_conf: 267
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 881073 A
+      description: "| Backrest — Driver’s seat (RHD)"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "~ 221 881073 A | Backrest — Driver’s seat (RHD) ..............-.- 1 M 184"
+      continuation:
+      min_conf: 267
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8487,7 +10012,7 @@ rows:
   marker:
   part_no: '377'
   part_no_norm: '377'
-  description: coma green 289
+  description: como green 289
   quantity:
   applicability:
   applicability_inline: false
@@ -8519,6 +10044,19 @@ rows:
       continuation:
       min_conf: 717
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: '377'
+      description: como green 289
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: K 377 como green 289
+      continuation:
+      min_conf: 715
+    third:
       key:
       key_prefix:
       marker:
@@ -8597,6 +10135,19 @@ rows:
       text: K 378 basalt grey 290
       continuation:
       min_conf: 715
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '378'
+      description: basalt grey 290
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: K 378 basalt grey 290
+      continuation:
+      min_conf: 715
   disagreements:
   - part_no
   confidence: needs checking
@@ -8663,11 +10214,23 @@ rows:
       text: K 357/K 378 silver beige/basalt grey 293
       continuation:
       min_conf: 715
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 357K 378
+      description: silver beige/basalt grey 293
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: K 357/K 378 silver beige/basalt grey 293
+      continuation:
+      min_conf: 716
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -8729,11 +10292,23 @@ rows:
       text: 6/64 K 450/K 423 mesh grey/grey 307
       continuation:
       min_conf: 134
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 450K 423
+      description: mesh grey/grey 307
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 6/64 K 450/K 423 mesh grey/grey 307
+      continuation:
+      min_conf: 134
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -8795,11 +10370,23 @@ rows:
       text: 15/65 K 516/K 515 aero papyrus white/stee! 492
       continuation:
       min_conf: 137
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 516K 515
+      description: aero papyrus white/stee! 492
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 15/65 K 516/K 515 aero papyrus white/stee! 492
+      continuation:
+      min_conf: 131
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -8861,6 +10448,19 @@ rows:
       text: 15/65 K 517/K 521 aero balearic/sienna beige 493
       continuation:
       min_conf: 138
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 517K 521
+      description: aero balearic/sienna beige 493
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 15/65 K 517/K 521 aero balearic/sienna beige 493
+      continuation:
+      min_conf: 139
   disagreements:
   - part_no
   confidence: needs checking
@@ -8941,6 +10541,25 @@ rows:
         platinum siiver
         6/64 - 221 881 041 C } Backrest ~ Driver's seat .......... 0... cee eee eee 1 IM 81
       min_conf: 138
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 518 BK 514B
+      description: mesh platinum/ 494
+      quantity:
+      - '1'
+      - '61'
+      applicability: |-
+        platinum silver
+        6/64 - 221 881 041 C | Backrest — Driver's seat ....... 0.0.0 eee eee
+      applicability_inline: false
+      type_and_model:
+      text: 15/65 K 518 B/K 514B mesh platinum/ 494
+      continuation: |-
+        platinum silver
+        6/64 - 221 881 041 C | Backrest — Driver's seat ....... 0.0.0 eee eee 1 M 61
+      min_conf: 139
   disagreements:
   - part_no
   - quantity
@@ -8968,7 +10587,7 @@ rows:
   marker:
   part_no: '377'
   part_no_norm: '377'
-  description: coma green 289
+  description: como green 289
   quantity:
   applicability:
   applicability_inline: false
@@ -9012,6 +10631,19 @@ rows:
       text: K 377 como green 289
       continuation:
       min_conf: 717
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '377'
+      description: como green 289
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: K 377 como green 289
+      continuation:
+      min_conf: 718
   disagreements:
   - part_no
   confidence: needs checking
@@ -9066,6 +10698,19 @@ rows:
       continuation:
       min_conf: 720
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: '378'
+      description: basalt grey 290
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: K 378 basalt grey 290
+      continuation:
+      min_conf: 716
+    third:
       key:
       key_prefix:
       marker:
@@ -9144,11 +10789,23 @@ rows:
       text: K 357/K 378 silver beige/basalt grey 293
       continuation:
       min_conf: 717
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 357K 378
+      description: silver beige/basalt grey 293
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: K 357/K 378 silver beige/basalt grey 293
+      continuation:
+      min_conf: 718
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9210,11 +10867,23 @@ rows:
       text: K 450/K 423 mesh grey/grey 307
       continuation:
       min_conf: 716
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 450K 423
+      description: mesh grey/grey 307
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: K 450/K 423 mesh grey/grey 307
+      continuation:
+      min_conf: 716
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9276,11 +10945,23 @@ rows:
       text: 15/65 K 516/K 515 aero papyrus white/steel 492
       continuation:
       min_conf: 139
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 516K 515
+      description: aero papyrus white/steel 492
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 15/65 K 516/K 515 aero papyrus white/steel 492
+      continuation:
+      min_conf: 129
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9330,6 +11011,19 @@ rows:
       continuation:
       min_conf: 139
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 517K 521
+      description: aero balearic/sienna beige 493
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 15/65 K 517/K 521 aero balearic/sienna beige 493
+      continuation:
+      min_conf: 139
+    third:
       key:
       key_prefix:
       marker:
@@ -9422,6 +11116,23 @@ rows:
         platinum silver
         from Chassis No. 971 550
       min_conf: 140
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 518 BK 514B
+      description: mesh _ platinum/ 494
+      quantity:
+      applicability: |-
+        platinum silver
+        from Chassis No. 971 550
+      applicability_inline: false
+      type_and_model: "~~"
+      text: 15/65 K 518 B/K 514B mesh _ platinum/ 494 ~~
+      continuation: |-
+        platinum silver
+        from Chassis No. 971 550
+      min_conf: 140
   disagreements:
   - part_no
   confidence: needs checking
@@ -9490,6 +11201,21 @@ rows:
       text: "~ 221 881074A | Backrest — Passenger’s seat (LHD) .............. 1 M61"
       continuation:
       min_conf: 271
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 881 074A
+      description: "| Backrest — Passenger’s seat (LHD)"
+      quantity:
+      - '1'
+      - '81'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: _ 221 881 074A | Backrest — Passenger’s seat (LHD) .............. 1 M 81
+      continuation:
+      min_conf: 271
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9510,7 +11236,7 @@ rows:
   marker:
   part_no: '377'
   part_no_norm: '377'
-  description: coma green 289
+  description: como green 289
   quantity:
   applicability:
   applicability_inline: false
@@ -9542,6 +11268,19 @@ rows:
       continuation:
       min_conf: 721
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: '377'
+      description: como green 289
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: K 377 como green 289
+      continuation:
+      min_conf: 719
+    third:
       key:
       key_prefix:
       marker:
@@ -9620,6 +11359,19 @@ rows:
       text: K 378 basalt grey 290
       continuation:
       min_conf: 718
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '378'
+      description: basalt grey 290
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: K 378 basalt grey 290
+      continuation:
+      min_conf: 718
   disagreements:
   - part_no
   confidence: needs checking
@@ -9686,11 +11438,23 @@ rows:
       text: K 357/K 378 silver beige/basalt grey 293
       continuation:
       min_conf: 718
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 357K 378
+      description: silver beige/basalt grey 293
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: K 357/K 378 silver beige/basalt grey 293
+      continuation:
+      min_conf: 718
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9752,11 +11516,23 @@ rows:
       text: 6/64 K 450/K 423 mesh grey/grey 307
       continuation:
       min_conf: 137
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 450K 423
+      description: mesh grey/grey 307
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 6/64 K 450/K 423 mesh grey/grey 307
+      continuation:
+      min_conf: 137
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9816,6 +11592,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 15/65 K 514/K 515 aero papyrus white/steel 492
+      continuation:
+      min_conf: 141
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 516K 515
+      description: aero papyrus white/steel 492
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 15/65 K 516/K 515 aero papyrus white/steel 492
       continuation:
       min_conf: 141
   disagreements:
@@ -9885,11 +11674,23 @@ rows:
       text: 15/65 K 517/K 521 aero balearic/sienna beige ~493
       continuation:
       min_conf: 140
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 517K 521
+      description: aero balearic/sienna beige 493
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 15/65 K 517/K 521 aero balearic/sienna beige 493
+      continuation:
+      min_conf: 141
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9951,6 +11752,19 @@ rows:
       text: 15/65 K 518 B/K 514B mesh platinum/ 494
       continuation: platinum silver
       min_conf: 140
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 518 BK 514B
+      description: mesh platinum?/ 494
+      quantity:
+      applicability: platinum silver
+      applicability_inline: false
+      type_and_model:
+      text: 45/65 K 518 B/K 514B mesh platinum?/ 494
+      continuation: platinum silver
+      min_conf: 116
   disagreements:
   - part_no
   confidence: needs checking
@@ -10019,6 +11833,19 @@ rows:
       text: "~ 224 881 074A | Backrest — Passenger’s seat (RHD) ............. 1 M 184"
       continuation:
       min_conf: 272
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 224 881 074A
+      description: "| Backrest — Passenger’s seat (RHD)"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "~ 224 881 074A | Backrest — Passenger’s seat (RHD) ............. 1 M 184"
+      continuation:
+      min_conf: 272
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10039,7 +11866,7 @@ rows:
   marker:
   part_no: '377'
   part_no_norm: '377'
-  description: coma green 289
+  description: como green 289
   quantity:
   applicability:
   applicability_inline: false
@@ -10071,6 +11898,19 @@ rows:
       continuation:
       min_conf: 721
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: '377'
+      description: como green 289
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: K 377 como green 289
+      continuation:
+      min_conf: 718
+    third:
       key:
       key_prefix:
       marker:
@@ -10149,6 +11989,19 @@ rows:
       text: K 378 basalt grey 290
       continuation:
       min_conf: 718
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '378'
+      description: basalt grey 290
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: K 378 basalt grey 290
+      continuation:
+      min_conf: 718
   disagreements:
   - part_no
   confidence: needs checking
@@ -10215,11 +12068,23 @@ rows:
       text: K 357/K 378 silver beige/basalt grey 293
       continuation:
       min_conf: 720
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 357K 378
+      description: silver beige/basalt grey 293
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: K 357/K 378 silver beige/basalt grey 293
+      continuation:
+      min_conf: 720
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -10281,11 +12146,23 @@ rows:
       text: 6/64 K 450/K 423 mesh grey/grey 307
       continuation:
       min_conf: 138
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 450K 423
+      description: mesh grey/grey 307
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 6/64 K 450/K 423 mesh grey/grey 307
+      continuation:
+      min_conf: 138
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -10347,11 +12224,23 @@ rows:
       text: 15/65 K 516/K 515 aero papyrus white/steel 492
       continuation:
       min_conf: 141
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 516K 515
+      description: aero papyrus white/steel 492
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 15/65 K 516/K 515 aero papyrus white/steel 492
+      continuation:
+      min_conf: 141
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -10369,7 +12258,7 @@ rows:
   marker:
   part_no: '521'
   part_no_norm: '521'
-  description: aero balea.ric/sienna beige 493
+  description: aero balearic/sienna beige 493
   quantity:
   applicability:
   applicability_inline: false
@@ -10401,6 +12290,19 @@ rows:
       continuation:
       min_conf: 142
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 517K 521
+      description: aero balearic/sienna beige 493
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 15/65 K 517/K 521 aero balearic/sienna beige 493
+      continuation:
+      min_conf: 142
+    third:
       key:
       key_prefix:
       marker:
@@ -10478,6 +12380,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 15/65 K 518 B/K 5148 mesh platinurn/ 494
+      continuation: platinum silver
+      min_conf: 142
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 518 BK 5148
+      description: mesh platinurm/ 494
+      quantity:
+      applicability: platinum silver
+      applicability_inline: false
+      type_and_model:
+      text: 15/65 K 518 B/K 5148 mesh platinurm/ 494
       continuation: platinum silver
       min_conf: 142
   disagreements:

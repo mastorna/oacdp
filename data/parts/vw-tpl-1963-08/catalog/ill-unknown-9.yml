@@ -4,7 +4,7 @@
 edition:
   id: vw-tpl-1963-08
   title: VW Transporter Parts List 1960-1967 (August 1963)
-  source_file: August 1963 VW Transporter Parts List 1960-1967.pdf
+  source_file: August_1963_VW_Transporter_Parts_List_1960-1967.pdf
   source_sha256: 9ca023e3b7704c381f4f8f21fe8c02e9d993d4c519952de89595786fa95611a9
 illustration:
   number:
@@ -18,9 +18,9 @@ illustration:
     - 659
     - 660
 conventions:
-  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4). No AI or person reading.'
+  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4; third = tesseract 5 on the page enlarged 1.5 times, used only to break ties). No AI or person reading.'
   part_no: the chosen reading's part number with the book's usual spacing ("211 609 237 C") when its shape is recognised, otherwise as read; each reading's raw text is in readings
-  confidence: '"readings agree" or "needs checking"; computed only from the two machine readings and the part-number shape rules'
+  confidence: '"readings agree" or "needs checking"; computed only from the machine readings and the part-number shape rules. Where the two main readings differ and the third reads a field as one of them, two of three agree and that value is used (reason third_reading_decided)'
   cross_edition: 'Main Group 6 only: whether the part number also appears in tesseract''s reading of the site''s 1958-67 scans. Not found does not mean wrong.'
   position: 'suggested: a keyed row starts a position; following rows without a key join it'
   status: unverified until a person confirms or corrects the row
@@ -145,15 +145,39 @@ rows:
         Cable ~ Coil to distributor eee eee eee ee eee eee 1
         ~
       min_conf: 355
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 998 031
+      description: 1 set of Ignition cables, suppressed
+      quantity: '1'
+      applicability: |-
+        comprising:
+        Ignition cable ~ Cylinder 1 ..... 0... cc cece ccc eee cee entrees
+        Ignition cable — Cylinder 2 20... 2... ccc cece cece e ence een e nce e en enees
+        Ignition cable — Cylinders 3 and 4.2.0.2... 00. ces ceeee eee eee eee eens
+        Cable ~ Coil to distributor cae ev OF HHH HH HH OHO He HER ETH OHH EE HE HEHE EHR OH EEE RR AE
+      applicability_inline: false
+      type_and_model: |-
+        .
+        _
+      text: 111 998 031 1 set of Ignition cables, suppressed
+      continuation: |-
+        comprising: .
+        Ignition cable ~ Cylinder 1 ..... 0... cc cece ccc eee cee entrees 1 _
+        Ignition cable — Cylinder 2 20... 2... ccc cece cece e ence een e nce e en enees
+        Ignition cable — Cylinders 3 and 4.2.0.2... 00. ces ceeee eee eee eee eens
+        Cable ~ Coil to distributor cae ev OF HHH HH HH OHO He HER ETH OHH EE HE HEHE EHR OH EEE RR AE
+      min_conf: 355
   disagreements:
-  - part_no
   - quantity
   - applicability
   confidence: needs checking
   confidence_reasons:
-  - part_no_differs
   - qty_differs
   - applicability_differs
+  - third_reading_decided
   - sp_set_layout
   status: unverified
   reviewed_by:
@@ -249,15 +273,37 @@ rows:
         Ignition cable ~ Cylinders 3 and 4.1.2... ccc ccc cece cern eee ees 2
         Cable — Coil to distributor 2.0.0.0... ccc eee ee tenet eee reeset ens 1
       min_conf: 424
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111998033'
+      description: "- 1 sef of Ignition cables, specially suppressed (M 123]"
+      quantity:
+      applicability: |-
+        comprising:
+        ; Ignition cable ~ Cylinder 1 ..... 00... cece eect ene
+        Ignition cable — Cylinder 2 Lene ee eee teen eee ee eee eee Eee ees
+        ignition cable — Cylinders 3 and 4 0.0... ccc ccc cence ee cence
+        Cable -— Coil to distributor eonmeeo vee eevee eae Poe eH He Hee HRA HD HDUDULUDUCURDUOHMUh OC FH FH HE +H TH HH E+
+      applicability_inline: false
+      type_and_model:
+      text: "~~ | 111998033 - 1 sef of Ignition cables, specially suppressed (M 123]"
+      continuation: |-
+        comprising:
+        ; Ignition cable ~ Cylinder 1 ..... 00... cece eect ene
+        Ignition cable — Cylinder 2 Lene ee eee teen eee ee eee eee Eee ees
+        ignition cable — Cylinders 3 and 4 0.0... ccc ccc cence ee cence
+        Cable -— Coil to distributor eonmeeo vee eevee eae Poe eH He Hee HRA HD HDUDULUDUCURDUOHMUh OC FH FH HE +H TH HH E+
+      min_conf: 108
   disagreements:
-  - part_no
   - quantity
   - applicability
   confidence: needs checking
   confidence_reasons:
-  - part_no_differs
   - qty_differs
   - applicability_differs
+  - third_reading_decided
   - sp_set_layout
   status: unverified
   reviewed_by:
@@ -276,7 +322,7 @@ rows:
   marker:
   part_no: 111 998 051
   part_no_norm: '111998051'
-  description: 1 set of breaker polnb for dlslrlbutor VE BR$ 383,111 905105 C/E/F
+  description: 1 set of breaker polnb for distributor VE BR$ 383,111 905105 C/E/F
   quantity: '1'
   applicability: |-
     comprising:
@@ -335,13 +381,31 @@ rows:
         Breaker point ....... 0.0.0. cece ete ne eee ete nen eee e cnet ene aeaes
         Arm -- Breaker point ..... 0... cece cee eee eee eee eee e ene anes
       min_conf: 352
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 998 051
+      description: 1 set of breaker polnts for distributor VE BRS 383, 211 905 205 C/E/F
+      quantity:
+      applicability: |-
+        comprising:
+        Breaker point ....... 0.00 ccc ccc cece eee ce tence ee eee reece neeeees
+        Arm ~ Breaker ©) 1)
+      applicability_inline: false
+      type_and_model:
+      text: 111 998 051 1 set of breaker polnts for distributor VE BRS 383, 211 905 205 C/E/F
+      continuation: |-
+        comprising:
+        Breaker point ....... 0.00 ccc ccc cece eee ce tence ee eee reece neeeees
+        Arm ~ Breaker ©) 1)
+      min_conf: 353
   disagreements:
-  - part_no
   - applicability
   confidence: needs checking
   confidence_reasons:
-  - part_no_differs
   - applicability_differs
+  - third_reading_decided
   - sp_set_layout
   status: unverified
   reviewed_by:
@@ -421,6 +485,27 @@ rows:
         Breaker point... 6... ccc cee cee cere ee eres ee eee ere e eens eee eannere
         z Arm — Breaker point .......... 00. c eee ccc ee eee ce eee tee eee eeneenen
       min_conf: 352
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 998 057
+      description: 4 set of breaker points for distributor 113 905 205 A
+      quantity:
+      applicability: |-
+        8 comprising:
+        xs “
+        Breaker point 2.0.0... ce cece cence eee tenner eeee sent ee tenner
+        = Arm - Breaker point 2 ae ame ee eee ee ee He ee Pee ee OP TH HHH HO HOH HEE EHH HEHE AeA RAH
+      applicability_inline: false
+      type_and_model:
+      text: 111 998 057 4 set of breaker points for distributor 113 905 205 A 7 |
+      continuation: |-
+        8 comprising:
+        xs “
+        Breaker point 2.0.0... ce cece cence eee tenner eeee sent ee tenner
+        = Arm - Breaker point 2 ae ame ee eee ee ee He ee Pee ee OP TH HHH HO HOH HEE EHH HEHE AeA RAH
+      min_conf: 352
   disagreements:
   - applicability
   confidence: needs checking
@@ -488,6 +573,19 @@ rows:
       text: "= 111 998 059 1 sef of breaker points for distributor ZV/JU 4 R 3;"
       continuation:
       min_conf: 104
+    third:
+      key: 2
+      key_prefix:
+      marker:
+      part_no: 111998 059
+      description: 1 sef of breaker points for distributor ZV/JU 4 R
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 2 111.998 059 1 sef of breaker points for distributor ZV/JU 4 R 3;
+      continuation:
+      min_conf: 104
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -507,8 +605,8 @@ rows:
   key:
   key_prefix:
   marker:
-  part_no: 111 905 105
-  part_no_norm: '111905105'
+  part_no: 111 905 205
+  part_no_norm: '111905205'
   description: H; 131 905 105
   quantity: '1'
   applicability: |-
@@ -568,13 +666,31 @@ rows:
         Breaker point ..... 20... cc cece cere cern merece cee eset eneenrcenae
         Arm — Breaker point .......... 00. c cece ccc cece e eaten ree eeneees
       min_conf: 104
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 905 205
+      description: N; 131 905 205
+      quantity:
+      applicability: |-
+        comprising:
+        Breaker point ....... 00. ccc cece ewe cere eee e eee e tenn e ears eeeereenae
+        Arm — Breaker point eee ee ee ee HRT DOH He RED aE eee meee enreveeseseons
+      applicability_inline: false
+      type_and_model:
+      text: 'a : 111 905 205 N; 131 905 205'
+      continuation: |-
+        comprising:
+        Breaker point ....... 00. ccc cece ewe cere eee e eee e tenn e ears eeeereenae
+        Arm — Breaker point eee ee ee ee HRT DOH He RED aE eee meee enreveeseseons
+      min_conf: 104
   disagreements:
-  - part_no
   - applicability
   confidence: needs checking
   confidence_reasons:
-  - part_no_differs
   - applicability_differs
+  - third_reading_decided
   - sp_set_layout
   status: unverified
   reviewed_by:
@@ -593,7 +709,7 @@ rows:
   marker:
   part_no: 111 998 061
   part_no_norm: '111998061'
-  description: 1- sel of breaker polnll for distributor t t 3 90S 20S B
+  description: 1. sel of breaker points for distributor 113 905 205 B
   quantity: '1'
   applicability: |-
     comprising:
@@ -654,6 +770,27 @@ rows:
         comprising:
         Breaker point ....... 0. ccc cece cc eee eee pect e eens eteeeneeeeere 1
       min_conf: 347
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111998061'
+      description: 1. sel of breaker points for distributor 113 905 205 B
+      quantity: '1'
+      applicability: |-
+        |
+        comprising:
+        |
+        Breaker point 1.0... .. 0 ccc cee cece cece nee rece eee e esac eee eanene
+      applicability_inline: false
+      type_and_model: "|"
+      text: 111998061 1. sel of breaker points for distributor 113 905 205 B
+      continuation: |-
+        |
+        comprising: |
+        |
+        Breaker point 1.0... .. 0 ccc cee cece cece nee rece eee e esac eee eanene 1
+      min_conf: 347
   disagreements:
   - applicability
   confidence: needs checking
@@ -676,7 +813,7 @@ rows:
   marker:
   part_no: ''
   part_no_norm: ''
-  description: Arm — Breaker point 2.0.0.0. ccc ccc cee een cee cece tere as enen wens
+  description: Arm ~ Breaker point
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -708,6 +845,33 @@ rows:
       text: Arm — Breaker point 2.0.0.0. ccc ccc cee een cee cece tere as enen wens 1
       continuation:
       min_conf: 597
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: ''
+      description: Arm ~ Breaker point 2.0.0.0
+      quantity:
+      - '1'
+      - '4'
+      - '4'
+      applicability: |-
+        1 emergency light set 6 V for service Installation
+        comprising:
+        Emergency light — Relay 6 V ..... 0.0... ccc cece cece eee eeeaee
+        Switch spindle with knob 12 V ...c.cccccceesceseeeeeesevateceueenss
+      applicability_inline: false
+      type_and_model: |-
+        .
+        ~
+      text: Arm ~ Breaker point 2.0.0.0... cece cece ene cee eee eens cesar nnweee 1
+      continuation: |-
+        1 emergency light set 6 V for service Installation
+        comprising:
+        Emergency light — Relay 6 V ..... 0.0... ccc cece cece eee eeeaee 4
+        Switch spindle with knob 12 V ...c.cccccceesceseeeeeesevateceueenss 4 .
+        ~
+      min_conf: 661
   disagreements:
   - part_no
   confidence: needs checking
@@ -731,7 +895,7 @@ rows:
   marker:
   part_no: 111 998 105
   part_no_norm: '111998105'
-  description: t emergency light set 6 V for service lnlfallatlon
+  description: emergency light set 6 V for service Installation
   quantity:
   applicability: 'comprising:'
   applicability_inline: false
@@ -842,12 +1006,10 @@ rows:
       text: 111 953 225 Emergency light — Relay 6 V ......... 00s cece cee e erence reece eet ennees 1
       continuation:
       min_conf: 276
-  disagreements:
-  - part_no
-  confidence: needs checking
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - part_no_confirmed_elsewhere
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -973,6 +1135,25 @@ rows:
       text: 111 953 235 A Switch - Emergency light .........esceeeceee cece nese eet ec eee teens 1
       continuation:
       min_conf: 273
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111953 235
+      description: Switch — Emergency light
+      quantity: '1'
+      applicability: |-
+        :
+        |
+        Escutcheon — Emergency light switch ..... cece cece eee cee ee tee eee eee
+      applicability_inline: false
+      type_and_model:
+      text: 111.953 235. Switch — Emergency light .......6.esceeeeeeeceeee ee ee eens eter eee | ‘
+      continuation: |-
+        :
+        |
+        Escutcheon — Emergency light switch ..... cece cece eee cee ee tee eee eee 1
+      min_conf: 306
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1102,6 +1283,19 @@ rows:
       text: 411.937 079 Cable divider (for type 111-118 only) vo eceuuceceueseeeseseceeseeess 2
       continuation:
       min_conf: 303
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111118'
+      description: only)
+      quantity: '2'
+      applicability: Cable divider — Fuse box .......ccccsccccccccccecescecescrseeceess 7
+      applicability_inline: false
+      type_and_model:
+      text: Cable divider (for type 111-118 only) ......... 0... cece eee ee ener ees 2
+      continuation: Cable divider — Fuse box .......ccccsccccccccccecescecescrseeceess 7 Ab
+      min_conf: 610
   disagreements:
   - part_no
   confidence: needs checking
@@ -1210,6 +1404,19 @@ rows:
       text: '411971961 Flat terminal 2.0... 0. 00 cc cece eee eeeee eee ueeeeceeset seen eeta nee: 14'
       continuation:
       min_conf: 340
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 411971 944
+      description: Flat terminal Locdeceacueuueceuseeuceeuceeacueatecsseeseavenenenens
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "“411971 944 Flat terminal Locdeceacueuueceuseeuceeuceeacueatecsseeseavenenenens 1"
+      continuation:
+      min_conf: 299
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -1231,7 +1438,7 @@ rows:
   marker:
   part_no: N 13 978 1
   part_no_norm: N139781
-  description: Tapping screw, fillister head B 4.BX55
+  description: Tapping screw, fillister head B 4.8X55
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -1275,6 +1482,19 @@ rows:
       text: "‘N 139781 Tapping screw, fillister head B 4.8X55 ......... 02 cece eee eee reese 1"
       continuation:
       min_conf: 302
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '9781'
+      description: Tapping screw, fillister head B 4.8X55 “co bbccetueecutevecsteeetsieees
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: OND 9781 Tapping screw, fillister head B 4.8X55 “co bbccetueecutevecsteeetsieees 1
+      continuation:
+      min_conf: 311
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1339,6 +1559,19 @@ rows:
       text: N177511 Bulb JIG 6V 1.2 W vo.cccciecececececncncceecvcuseeeeusvevereeaes 1
       continuation:
       min_conf: 383
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 177514
+      description: Bulb JG 6. V1.2 Woo
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 177514 Bulb JG 6. V1.2 Woo... eeeeiececeeececeneceeeeeeeteereeneetenens 1
+      continuation:
+      min_conf: 311
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1423,7 +1656,7 @@ rows:
   marker:
   part_no: 111 998 107
   part_no_norm: '111998107'
-  description: t emergency light set 12 V for service lnstallatlon
+  description: 1 emergency light set 12 V for service installation
   quantity:
   applicability: 'comprising:'
   applicability_inline: false
@@ -1467,6 +1700,23 @@ rows:
       text: 111 998 107° 1 emergency light set 12 V for service installation
       continuation: 'comprising:'
       min_conf: 282
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 998 107
+      description: 1 emergency light set 12 V.for service installation
+      quantity:
+      applicability: |-
+        we comprising:
+        _
+      applicability_inline: false
+      type_and_model:
+      text: "| | 111 998 107 1 emergency light set 12 V.for service installation"
+      continuation: |-
+        we comprising:
+        _
+      min_conf: 226
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1531,6 +1781,19 @@ rows:
       text: "“211.953 227 Emergency light Relay 12 V 4X21 W ..... 22. cece cece rece erence enes 4"
       continuation:
       min_conf: 305
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211953 227
+      description: Emergency light Relay 12 V 4X21 W
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211-953 227 Emergency light Relay 12 V 4X21 W ........c cece eee c cece ener eneees 4
+      continuation:
+      min_conf: 288
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1595,6 +1858,19 @@ rows:
       text: 111953243.A Switch spindle with knob 12 V .....-0..ecceeeeceeeeeereeeeeeeeeens 1
       continuation:
       min_conf: 368
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111953 243 A
+      description: Switch spindle with knob 12 V
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "\"111-953 243 A Switch spindle with knob 12 V .......c.ccceeeccccecceceuccceueeeeas 1"
+      continuation:
+      min_conf: 288
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1659,6 +1935,19 @@ rows:
       text: "- 111 953 235 A Switch — Emergency light .........0. 02s ccs e reece eee e cee ee ne nnw atone 1"
       continuation:
       min_conf: 234
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 411953 235A
+      description: Switch — Emergency light
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 411.953 235A Switch — Emergency light ............ccccceceeeeeeeeeeeeeeeeeenioes 1
+      continuation:
+      min_conf: 301
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1677,8 +1966,8 @@ rows:
   key:
   key_prefix:
   marker:
-  part_no: 111 941 515 C
-  part_no_norm: 111941515C
+  part_no: 111 941 515
+  part_no_norm: '111941515'
   description: Escutcheon - Emergency light switch
   quantity: '1'
   applicability:
@@ -1723,11 +2012,23 @@ rows:
       text: 111 941 515 Escutcheon ~ Emergency light switch .......sccccceececesecccuceccaee 1
       continuation:
       min_conf: 279
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111941 515
+      description: Escutcheon ~ Emergency light switch
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "; 111.941 515 Escutcheon ~ Emergency light switch .........ccccseeee nese nn eweeeees 4"
+      continuation:
+      min_conf: 228
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1789,11 +2090,23 @@ rows:
       text: 114 971 511 Cable divider — Fuse box .......... 0... e eee eeeneeeeeeeeeteeeenees 4
       continuation:
       min_conf: 273
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 114971 541
+      description: Cable divider — Fuse box
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 114.971 541 Cable divider — Fuse box .......cccccsceeesecenecceuceccuresseners h
+      continuation:
+      min_conf: 308
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - part_no_confirmed_elsewhere
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1855,11 +2168,29 @@ rows:
       text: "“111.974 944 Flat terminal .....0.6c0cccceeccececseceeeseeeceeetaeeuseeeneeees 15"
       continuation: "-"
       min_conf: 305
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 971 941
+      description: Flat terminal
+      quantity:
+      - '15'
+      - '1'
+      applicability: |-
+        Tapping screw, fillister head B 48X55 1.0... cece cece e eee eee eneees
+        Cable B. 1.5 wee eee evreevunn eer a eeeueseerweonpsaae Bese tveoeveene eee eae vot nvneoat eee
+      applicability_inline: false
+      type_and_model: ":"
+      text: '111 971 941 Flat terminal ........... ccc ec cnc ccccnccccevevcevcceusetcaeecenes 15 :'
+      continuation: |-
+        Tapping screw, fillister head B 48X55 1.0... cece cece e eee eee eneees 1
+        Cable B. 1.5 wee eee evreevunn eer a eeeueseerweonpsaae Bese tveoeveene eee eae vot nvneoat eee 3m
+      min_conf: 281
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2005,7 +2336,7 @@ rows:
   marker:
   part_no: 111 998 133
   part_no_norm: '111998133'
-  description: 1 sel of lnstallaHon parts for glass (heatable t1 VJ - Rear
+  description: 1 set of Installation parts for glass (heatable 12 V) — Rear
   quantity:
   applicability: |-
     from Chassis No. 216 000 001
@@ -2063,6 +2394,23 @@ rows:
         from Chassis No. 216 000 001
         comprising: ;
       min_conf: 351
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 998 133
+      description: 1 set of Installation parts for glass (heatable 12 V) — Rear
+      quantity:
+      applicability: |-
+        from Chassis No. 216 000 001
+        comprising: ;
+      applicability_inline: false
+      type_and_model: 7 _
+      text: 111 998 133 1 set of Installation parts for glass (heatable 12 V) — Rear window 7 _
+      continuation: |-
+        from Chassis No. 216 000 001
+        comprising: ; ;
+      min_conf: 353
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2125,6 +2473,19 @@ rows:
       applicability_inline: false
       type_and_model: '1'
       text: 311 963 141 Relay 12 Vv... ccc ccccccceceeseeee cede veeeeeeeeeuseseueneceuneenes 1
+      continuation:
+      min_conf: 350
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 311 963 141 SY
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: '4'
+      text: 311 963 141 SY 4
       continuation:
       min_conf: 350
   disagreements: []
@@ -2191,6 +2552,19 @@ rows:
       text: 211 947 511 C Tumbler switch 2.0.0... cece reece cree eens tenons ence enes 1
       continuation:
       min_conf: 350
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211947511 C
+      description: Tumbler switch
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 1 es
+      text: 211947511 C Tumbler switch ...... ccc cccececcceeeeceeeeeeeuueseeuesteteeesenes 1 es
+      continuation:
+      min_conf: 438
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2255,6 +2629,19 @@ rows:
       text: 113 919 237 Warning light .. 0.0.6... csc cee cece e etree ee beret ene tenet btenenen 1
       continuation:
       min_conf: 352
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 919 237
+      description: Warning light
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: '1'
+      text: ". | 113 919 237 Warning light ......ccccccaecseecceeeceeeececucceuersneseeubeceuues 1"
+      continuation:
+      min_conf: 7
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2275,7 +2662,7 @@ rows:
   marker:
   part_no: 111 937 093 A
   part_no_norm: 111937093A
-  description: COMMGCHOr 26. e ee ccc ee ete cee teen ene eee
+  description: COMMGCHOr 26. e ee ccc ee ete cee teen ene
   quantity:
   applicability:
   applicability_inline: false
@@ -2360,10 +2747,23 @@ rows:
       continuation:
       min_conf: 348
     tesseract:
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 937 093 A
+      description: ComnectOr ..
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: reeesenas 1
+      text: 111 937 093 A ComnectOr .. 2... cece cece nee eben ene ener eens reeesenas 1
+      continuation:
+      min_conf: 351
   disagreements: []
-  confidence: needs checking
+  confidence: readings agree
   confidence_reasons:
-  - only_text_layer
+  - two_of_three_readings
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2425,6 +2825,19 @@ rows:
       text: 111.971 511 Cable adaptor ......... 0. ccc cece eee eee eee te cece een eee teens 2
       continuation:
       min_conf: 383
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111971511'
+      description: Cable adaptor 6.0.0
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: ee nen es 2
+      text: 111971511 Cable adaptor 6.0.0... 6.0. cc ec cec cece cence cece ee neeee seen ee nen es 2
+      continuation:
+      min_conf: 432
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2489,6 +2902,19 @@ rows:
       text: 111971941 Flat terminal 0.20... ..c cece eeceeseceeeeeeeeeeceeeseceeeteneraeees 10
       continuation:
       min_conf: 416
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111971941'
+      description: Flat terminal 0.0.0.0
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: "= 100004"
+      text: 111971941 Flat terminal 0.0.0.0... 0eceecceeseeeeeeeeeeeeeeenttetenteeceteners = 100004
+      continuation:
+      min_conf: 423
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2553,6 +2979,19 @@ rows:
       text: 'A 311971939) = Terminal ...... cece cence eect ence e tence net r eee tree e te eneneen 1 :'
       continuation:
       min_conf: 90
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 311 971 939
+      description: Terminal .
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: tneynee 1 .
+      text: "“ea 311 971 939 Terminal . 0... ccc ccc ccc cece eee ten eee e cent teeta ees nae tneynee 1 ."
+      continuation:
+      min_conf: 92
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2573,7 +3012,7 @@ rows:
   marker:
   part_no: N 17 722 2
   part_no_norm: N177222
-  description: Bulb S12 V2W oc cc cc ccc cece cece eee e een n eee
+  description: Bulb 12 V2W oo. cece cc cen cnc eee ee ene
   quantity:
   applicability:
   applicability_inline: false
@@ -2605,10 +3044,23 @@ rows:
       text: N 17 722 2 Bulb S12 V2W oc cc cc ccc cece cece eee e een n eee r recesses teeenes . 4
       continuation:
       min_conf: 379
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N177222
+      description: "§ BulbJ 12 V2W oo. cece cc cen cnc eee ee ene"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: oe
+      text: N177222 § BulbJ 12 V2W oo. cece cc cen cnc eee ee ene ceueeveeneeeeteueeueueeuss oe
+      continuation:
+      min_conf: 457
   disagreements: []
-  confidence: needs checking
+  confidence: readings agree
   confidence_reasons:
-  - only_tesseract
+  - two_of_three_readings
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2723,6 +3175,19 @@ rows:
       text: N 13 968 1 Tapping screw, fillister head B 4.8 X13 .......... ccc eee eee eee eens 1
       continuation:
       min_conf: 380
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 13 966 1
+      description: Tapping screw, fillister head B 4.813.200.0020
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: eee e eee 1 _
+      text: N 13 966 1 Tapping screw, fillister head B 4.813.200.0020... cece eee eee eee e eee 1 _
+      continuation:
+      min_conf: 381
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2743,15 +3208,9 @@ rows:
   marker:
   part_no: N 12 104 2
   part_no_norm: N121042
-  description: ". Spring washer A 5.3"
+  description: Spring washer A 5.3
   quantity:
-  applicability: |-
-    Fitting Instructions •......•...........•....•.......................
-    I
-    .5 "
-    ]
-    C
-    1:
+  applicability: Fitting Instructions ...........+..-.
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -2805,11 +3264,23 @@ rows:
       text: N 121042 “Spring washer A 5.3... ccc cece cence cence een e teens nent tein eee ee 1
       continuation: Fiffing Instructions ........
       min_conf: 382
-  disagreements:
-  - applicability
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N121042
+      description: "| Spring washer A 5.3"
+      quantity:
+      applicability: Fitting Instructions ...........+..-.
+      applicability_inline: false
+      type_and_model: ieneenes 1
+      text: N121042 | Spring washer A 5.3 2... cece cece cece eet e eter e eee n eet ta ieneenes 1
+      continuation: Fitting Instructions ...........+..-.
+      min_conf: 468
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:

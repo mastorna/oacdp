@@ -4,7 +4,7 @@
 edition:
   id: vw-tpl-1963-08
   title: VW Transporter Parts List 1960-1967 (August 1963)
-  source_file: August 1963 VW Transporter Parts List 1960-1967.pdf
+  source_file: August_1963_VW_Transporter_Parts_List_1960-1967.pdf
   source_sha256: 9ca023e3b7704c381f4f8f21fe8c02e9d993d4c519952de89595786fa95611a9
 illustration:
   number: '55'
@@ -23,9 +23,9 @@ illustration:
     - 636
     - 637
 conventions:
-  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4). No AI or person reading.'
+  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4; third = tesseract 5 on the page enlarged 1.5 times, used only to break ties). No AI or person reading.'
   part_no: the chosen reading's part number with the book's usual spacing ("211 609 237 C") when its shape is recognised, otherwise as read; each reading's raw text is in readings
-  confidence: '"readings agree" or "needs checking"; computed only from the two machine readings and the part-number shape rules'
+  confidence: '"readings agree" or "needs checking"; computed only from the machine readings and the part-number shape rules. Where the two main readings differ and the third reads a field as one of them, two of three agree and that value is used (reason third_reading_decided)'
   cross_edition: 'Main Group 6 only: whether the part number also appears in tesseract''s reading of the site''s 1958-67 scans. Not found does not mean wrong.'
   position: 'suggested: a keyed row starts a position; following rows without a key join it'
   status: unverified until a person confirms or corrects the row
@@ -322,11 +322,23 @@ rows:
       text: 1 191953021 E Direction Indicator up to Chassis No. 614455 .... 2
       continuation: 2 no fonger available
       min_conf: 365
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 1
+      key_prefix:
+      marker:
+      part_no: 111 953 011 E
+      description: Direction Indicator
+      quantity: '2'
+      applicability: up to Chassis No. 614455
+      applicability_inline: true
+      type_and_model:
+      text: 1 111 953 011 E Direction Indicator up to Chassis No. 614455 .... 2
+      continuation: 2 no longer available
+      min_conf: 362
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -387,6 +399,19 @@ rows:
       type_and_model:
       text: _ 2114 953 025 Pendulum type indicator .............-+ sevecee 2
       continuation:
+      min_conf: 351
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214953 025
+      description: Pendulum type indicator
+      quantity: '2'
+      applicability: "-"
+      applicability_inline: false
+      type_and_model: ": -"
+      text: "\"- 214.953 025 Pendulum type indicator ..........-seeeeceeeee 2 : -"
+      continuation: "-"
       min_conf: 351
   disagreements:
   - part_no
@@ -515,6 +540,21 @@ rows:
       text: cup to Ch No. 1 144 281
       continuation: Ns
       min_conf: 802
+    third:
+      key: 1
+      key_prefix:
+      marker:
+      part_no: 144 281
+      description:
+      quantity:
+      applicability: ce
+      applicability_inline: false
+      type_and_model: "~"
+      text: oe vup to Cr No. 1 144 281
+      continuation: |-
+        ce
+        ~
+      min_conf: 432
   disagreements:
   - part_no
   confidence: needs checking
@@ -540,16 +580,10 @@ rows:
   part_no_norm: 211953051A
   description: Bulb holder Flashing indicator, front, left
   quantity: '1'
-  applicability: |-
-    (for USA only)
-    .... ~ up to Chassis No. 216 190 000
+  applicability: "| | _ (tor USA only)"
   applicability_inline: false
   chassis_from:
   chassis_to:
-    printed: 216 190 000
-    seq:
-    format: 9-digit
-    note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
   chassis_ranges:
   option_codes:
   - M24
@@ -593,11 +627,23 @@ rows:
       text: _ 211953051 A —_ Bulb holder — Flashing indicator, front, left
       continuation: "(for USA only)"
       min_conf: 358
-  disagreements:
-  - applicability
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211953051 A
+      description: "= Bulb holder — Flashing indicator, front, left"
+      quantity: '1'
+      applicability: "| | _ (tor USA only)"
+      applicability_inline: false
+      type_and_model: M 24
+      text: _ 211953051 A = Bulb holder — Flashing indicator, front, left ...... 1 M 24
+      continuation: "| | _ (tor USA only)"
+      min_conf: 358
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -647,10 +693,23 @@ rows:
       text: MA up to Chassis No. 216 190 000
       continuation:
       min_conf: 103
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 216 190 000
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ww up to Chassis No. 216 190 000
+      continuation:
+      min_conf: 104
   disagreements: []
-  confidence: needs checking
+  confidence: readings agree
   confidence_reasons:
-  - only_tesseract
+  - two_of_three_readings
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -672,13 +731,10 @@ rows:
   quantity: '1'
   applicability: |-
     (for USA only)
-    from Chassis No. 217 000 001
+    . from Chassis No, 247 000 001
+    |
   applicability_inline: false
   chassis_from:
-    printed: 217 000 001
-    seq:
-    format: 9-digit
-    note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
   chassis_to:
   chassis_ranges:
   option_codes:
@@ -727,11 +783,32 @@ rows:
         (for USA only)
         . ' from Chassis No. 247 000 001
       min_conf: 378
-  disagreements:
-  - applicability
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211953051 F
+      description: "= Bulb holder -- Flashing indicator, front, left"
+      quantity: '1'
+      applicability: |-
+        (for USA only)
+        . from Chassis No, 247 000 001
+        |
+      applicability_inline: false
+      type_and_model: |-
+        M 24
+        . |
+        _
+      text: "-- 211953051 F = Bulb holder -- Flashing indicator, front, left ...¥.. 1 M 24"
+      continuation: |-
+        (for USA only) . |
+        . from Chassis No, 247 000 001 _
+        |
+      min_conf: 378
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -796,11 +873,23 @@ rows:
       text: "- 241953051E — Bulb holder ~ Flashing indicator, front, left ...... 1"
       continuation: from Chassis No. 1 144 282
       min_conf: 369
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 953 051 E
+      description: Bulb holder ~ Flashing indicator, front, left
+      quantity: '1'
+      applicability: from Chassis No. 1 144 282
+      applicability_inline: false
+      type_and_model:
+      text: "- 211 953 051 E Bulb holder ~ Flashing indicator, front, left ...... 1"
+      continuation: from Chassis No. 1 144 282
+      min_conf: 369
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -876,6 +965,25 @@ rows:
       continuation: |-
         (ior USA only)
         up to Chassis No. 216 190 000
+      min_conf: 369
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 953 052
+      description: Bulb holder — Flashing indicator, front, right wise
+      quantity: '1'
+      applicability: |-
+        (for USA only)
+        up to Chassis No. 216 190 000
+        ee
+      applicability_inline: false
+      type_and_model: M 24
+      text: "~ 211 953 052 Bulb holder — Flashing indicator, front, right wise 1 M 24"
+      continuation: |-
+        (for USA only)
+        up to Chassis No. 216 190 000
+        ee
       min_conf: 369
   disagreements: []
   confidence: readings agree
@@ -956,12 +1064,23 @@ rows:
         {tor USA only)
         . from Chassis No. 217 000 001
       min_conf: 370
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211953052F
+      description: Bulb holder ~ Flashing indicator, front, right
+      quantity: '1'
+      applicability: "| {ior USA only)"
+      applicability_inline: false
+      type_and_model: M24
+      text: "- 211953052F Bulb holder ~ Flashing indicator, front, right... 1 M24"
+      continuation: "| {ior USA only)"
+      min_conf: 370
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1023,6 +1142,19 @@ rows:
       text: 4 211953-052 E Bulb holder — Flashing indicator, front, right ..... 1
       continuation:
       min_conf: 370
+    third:
+      key: 4
+      key_prefix:
+      marker:
+      part_no: 241953052E
+      description: Bulb holder — Flashing indicator, front, right
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 4 241953-052E Bulb holder — Flashing indicator, front, right ..... 1
+      continuation:
+      min_conf: 370
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1075,6 +1207,19 @@ rows:
       text: NL from Chassis No. 1 144 282
       continuation:
       min_conf: 99
+    third:
+      key: 1
+      key_prefix:
+      marker:
+      part_no: 144 282
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: NE oe - from Chassis No. 1 144 282
+      continuation:
+      min_conf: 84
   disagreements:
   - part_no
   confidence: needs checking
@@ -1142,6 +1287,19 @@ rows:
       text: "- N 177311 Bulb R 6 V 18 W DIN 72601 .................- 2"
       continuation:
       min_conf: 369
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N177311
+      description: BulbR6V18W DIN 72601
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: a N177311 BulbR6V18W DIN 72601 .................. 2
+      continuation:
+      min_conf: 369
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1206,6 +1364,19 @@ rows:
       text: "~ N 17 7312 Bulb R 12 V 18 W DIN 72601 .................. 2"
       continuation:
       min_conf: 369
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N177312
+      description: BulbR12V18WDIN72601
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "~ N177312 BulbR12V18WDIN72601 ........ beeeeeee 2"
+      continuation:
+      min_conf: 370
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1270,6 +1441,19 @@ rows:
       text: 5 N 17 732 2 Bulb RL 12 V 21 W DIN 72601 ........ se eeene 2
       continuation:
       min_conf: 370
+    third:
+      key: 5
+      key_prefix:
+      marker:
+      part_no: N177322
+      description: Bulb RL 12 V 21 W DIN 72601
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 5 N177322 Bulb RL 12 V 21 W DIN 72601 ............... 2
+      continuation:
+      min_conf: 369
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1290,7 +1474,7 @@ rows:
   marker:
   part_no: 111 953 061
   part_no_norm: '111953061'
-  description: Side flashing indicator (for Denma,rk and Italy) ..
+  description: Side flashing indicator (for Denma,rk and Italy)
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -1336,11 +1520,23 @@ rows:
       text: "- 111 953 064 Side flashing indicator (lor Denmark and Italy) .. 2 M 46, M36"
       continuation:
       min_conf: 370
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 953 061
+      description: Side flashing indicator (for Denmark and Italy)
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: M 46, M36
+      text: "- 111 953 061 Side flashing indicator (for Denmark and Italy) .. 2 M 46, M36"
+      continuation:
+      min_conf: 370
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1404,6 +1600,19 @@ rows:
       text: "~ 111 953 309 Lens ~ Side flashing indicator ........0c<+05- wee 2 M 46, M 36"
       continuation: ": (for Denmark and Italy)"
       min_conf: 368
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111953309'
+      description: "—_ Lens — Side flashing indicator"
+      quantity:
+      applicability: "(for Denmark and Italy)"
+      applicability_inline: false
+      type_and_model: M46,M36
+      text: "~ ; 111953309 —_ Lens — Side flashing indicator ..........c..0005. 2) M46,M36"
+      continuation: "(for Denmark and Italy)"
+      min_conf: 369
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1466,6 +1675,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "- N 177171 Buib HL é'V 4 W DIN 72601 ......... eee aeaae 2"
+      continuation:
+      min_conf: 370
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N177171
+      description: Bulb HL6éV 4 W DIN 72601
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- N177171 Bulb HL6éV 4 W DIN 72601 ...............025 2"
       continuation:
       min_conf: 370
   disagreements: []
@@ -1532,6 +1754,19 @@ rows:
       text: "- N 17 717 2 Bulb HL 12 V 4 W DIN 72601 ................. 2"
       continuation:
       min_conf: 286
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 17 717 2
+      description: Bulb HL 12 V 4 W DIN 72601
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 17 717 2 Bulb HL 12 V 4 W DIN 72601 ................. 2
+      continuation:
+      min_conf: 441
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1552,7 +1787,7 @@ rows:
   marker:
   part_no: N 14 085 1
   part_no_norm: N140851
-  description: Tapping screw, button head B 3.5X9.5 DIN 7974 ..
+  description: Tapping screw, button head B 3.5X9.5 DIN 7974
   quantity: '4'
   applicability: chromium plated
   applicability_inline: false
@@ -1596,6 +1831,19 @@ rows:
       text: "- N 14085 1 Tapping screw, button head B 3.5X9.5 DIN 7974. . 4"
       continuation: chromium plated
       min_conf: 283
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 14 085 1
+      description: Tapping screw, button head B 3.5 X9.5 DIN 7974. .
+      quantity: '4'
+      applicability: chromium plated
+      applicability_inline: false
+      type_and_model:
+      text: N 14 085 1 Tapping screw, button head B 3.5 X9.5 DIN 7974. . 4
+      continuation: chromium plated
+      min_conf: 439
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1660,6 +1908,19 @@ rows:
       text: 6 141 953 153 Gasket — Bulb holder 211 953051 .............. 2
       continuation:
       min_conf: 283
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 141 953 153
+      description: Gasket — Bulb holder 211 953051
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 141 953 153 Gasket — Bulb holder 211 953051 ...... veceeeee 2
+      continuation:
+      min_conf: 408
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1724,6 +1985,19 @@ rows:
       text: 7 N 12 135 1 Shake-proof washer J 21 DIN 6797 ............4. 2
       continuation:
       min_conf: 280
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 12 135 1
+      description: Shake-proof washer J 21 DIN 6797
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 12 135 1 Shake-proof washer J 21 DIN 6797 .............. 2
+      continuation:
+      min_conf: 440
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1788,6 +2062,19 @@ rows:
       text: 8 141 953 159 Nut, hex. M 20X12... eee ee eee eee eee 2
       continuation:
       min_conf: 282
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 141 953 159
+      description: Nut, hex. M 20X11
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 141 953 159 Nut, hex. M 20X11 2... 0. cece cee eee tenes 2
+      continuation:
+      min_conf: 408
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1855,6 +2142,19 @@ rows:
       text: "- 111 953 161 Lens — Flashing indicator, front (white) ..7... 2"
       continuation: up to Chassis No. 1 144 281 SS
       min_conf: 283
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 953 161
+      description: Lens — Flashing indicator, front (white) .
+      quantity:
+      applicability: up to Chassis No. 1 144 281
+      applicability_inline: false
+      type_and_model:
+      text: 111 953 161 Lens — Flashing indicator, front (white) . 07>... oe
+      continuation: up to Chassis No. 1 144 281 Sa,
+      min_conf: 408
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1924,6 +2224,21 @@ rows:
       text: 9 211 953 161 Lens ~ Flashing indicator, front (yellow) ........ 2 a
       continuation: up to Chassis No. 1 144 281 NL
       min_conf: 282
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 953 161
+      description: Lens ~ Flashing indicator, front (yellow)
+      quantity: '2'
+      applicability: up to Chassis No. 1 144 281
+      applicability_inline: false
+      type_and_model: |-
+        a
+        a
+      text: 211 953 161 Lens ~ Flashing indicator, front (yellow) ........ 2 a
+      continuation: up to Chassis No. 1 144 281 a
+      min_conf: 406
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2005,6 +2320,23 @@ rows:
         (for USA only) up to Chassis No. 1 144 281
         (for Italy only) from Chassis No. 1 144 282
       min_conf: 281
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 953 161 A
+      description: Lens — Flashing indicator, front, left
+      quantity: '1'
+      applicability: |-
+        (for USA only) up to Chassis No. 1 144 281
+        (for Ifaly only) from Chassis No. 1 144 282
+      applicability_inline: false
+      type_and_model: '24'
+      text: 211 953 161 A Lens — Flashing indicator, front, left ............ 1 M 24
+      continuation: |-
+        (for USA only) up to Chassis No. 1 144 281 .
+        (for Ifaly only) from Chassis No. 1 144 282
+      min_conf: 406
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2072,6 +2404,19 @@ rows:
       text: "- 211953 161B Lens ~ Flashing indicator, front, left (yellow) .... 1"
       continuation: from Chassis No. 1 144 282
       min_conf: 281
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 953 161B
+      description: "~~ Lens — Flashing indicator, front, left (yellow)"
+      quantity: '1'
+      applicability: from Chassis No. 1 144 282°
+      applicability_inline: false
+      type_and_model:
+      text: 211 953 161B ~~ Lens — Flashing indicator, front, left (yellow) .... 1
+      continuation: from Chassis No. 1 144 282°
+      min_conf: 407
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2153,6 +2498,23 @@ rows:
         (for USA only) up to Chassis No. 1 144 281
         (for Italy only) from Chassis No. 1 144 282
       min_conf: 282
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 953162A
+      description: Lens — Flashing indicator, front, right
+      quantity: '1'
+      applicability: |-
+        (for USA only) up to Chassis No. 1 144 281
+        (for Italy only) from Chassis No. 1 144 282
+      applicability_inline: false
+      type_and_model: '24'
+      text: 211 953162A Lens — Flashing indicator, front, right ........... 1 M 24
+      continuation: |-
+        (for USA only) up to Chassis No. 1 144 281
+        (for Italy only) from Chassis No. 1 144 282
+      min_conf: 408
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2220,6 +2582,19 @@ rows:
       text: 10 211 953 162B —_ Lens — Flashing indicator, front, right (yellow) .... 1
       continuation: ". from Chassis No. 1 144 282"
       min_conf: 271
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 953162B
+      description: "— Lens — Flashing indicator, front, right (yellow)"
+      quantity: '1'
+      applicability: from Chassis No. 1 144 282
+      applicability_inline: false
+      type_and_model:
+      text: 211 953162B — Lens — Flashing indicator, front, right (yellow) .... 1
+      continuation: from Chassis No. 1 144 282
+      min_conf: 406
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2284,6 +2659,19 @@ rows:
       text: 11 N 141181 Screw, fillister head AM 4X28 DIN 7985 ........ 4
       continuation:
       min_conf: 269
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 141181
+      description: Screw, fillister head AM 4X28 DIN 7985
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 141181 Screw, fillister head AM 4X28 DIN 7985 ........ 4
+      continuation:
+      min_conf: 439
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2355,6 +2743,21 @@ rows:
       text: "- 211 953163 - Housing - Flashing indicator, front, left ......... 1 ~"
       continuation: up to Chassis No. 1 144 281 —
       min_conf: 281
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 953163
+      description: "- Housing — Flashing indicator, front, leff"
+      quantity: '1'
+      applicability: up to Chassis No. 1 144 281
+      applicability_inline: false
+      type_and_model: |-
+        ~
+        an
+      text: 211 953163 - Housing — Flashing indicator, front, leff ......... 1 ~
+      continuation: up to Chassis No. 1 144 281 an
+      min_conf: 402
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2422,6 +2825,19 @@ rows:
       text: 12 211 953 164 Housing — Flashing indicator, front, right ........ 1
       continuation: up to Chassis No. 1 144 281
       min_conf: 272
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 953 164
+      description: Housing — Flashing indicator, front, right
+      quantity: '1'
+      applicability: up to Chassis No. 1 144 281
+      applicability_inline: false
+      type_and_model:
+      text: 211 953 164 Housing — Flashing indicator, front, right ........ 1
+      continuation: up to Chassis No. 1 144 281
+      min_conf: 406
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2489,6 +2905,19 @@ rows:
       text: 13-111 953 165 Packing - Housing ........ Lecce ce ee ewes wees 2
       continuation: up to Chassis No. 1 144 281
       min_conf: 340
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 953 165
+      description: Packing — Housing
+      quantity: '2'
+      applicability: up to Chassis No. 1 144 281
+      applicability_inline: false
+      type_and_model:
+      text: 111 953 165 Packing — Housing .............ccceeeeeceuees 2
+      continuation: up to Chassis No. 1 144 281
+      min_conf: 404
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2553,6 +2982,19 @@ rows:
       text: 14 N 10 866 1 Screw, countersunk raised head M 4X10X2.5 ... 4
       continuation: DIN 924, chromium plated
       min_conf: 275
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 10 866 1
+      description: Screw, countersunk raised head M 4X10X2.5
+      quantity: '4'
+      applicability: DIN 924, chromium plated
+      applicability_inline: false
+      type_and_model:
+      text: N 10 866 1 Screw, countersunk raised head M 4X10X2.5 ... 4
+      continuation: DIN 924, chromium plated
+      min_conf: 437
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2617,6 +3059,19 @@ rows:
       text: 15 211.953165A Packing (rubber) ~ Flashing indicator, front ...... 2
       continuation:
       min_conf: 270
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 953 165A
+      description: Packing (rubber) — Flashing indicator, front
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211 953 165A Packing (rubber) — Flashing indicator, front ...... 2
+      continuation:
+      min_conf: 404
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2709,6 +3164,19 @@ rows:
         up to Chassis No. 215 190 000)
         ~
       min_conf: 281
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 953183B
+      description: "= Relay — Flashing indicator 12 V2X18W"
+      quantity: '1'
+      applicability: "| up to Chassis No. 216 190 000"
+      applicability_inline: false
+      type_and_model: '620'
+      text: 113 953183B = Relay — Flashing indicator 12 V2X18W........ 1 M 620
+      continuation: "| up to Chassis No. 216 190 000"
+      min_conf: 408
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2789,6 +3257,23 @@ rows:
         (for trailer operation)
         up to Chassis No. 216 190 000
       min_conf: 367
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '241953183'
+      description: "—- Relay — Flashing indicator 12 V3X18W"
+      quantity: '1'
+      applicability: |-
+        (for trailer operation)
+        up to Chassis No. 216 190 000
+      applicability_inline: false
+      type_and_model: M620;M140 |
+      text: "- 241953183 —- Relay — Flashing indicator 12 V3X18W.......- 1. M620;M140 |"
+      continuation: |-
+        (for trailer operation)
+        up to Chassis No. 216 190 000
+      min_conf: 367
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2857,6 +3342,23 @@ rows:
       text: 16 211953183 A —_ Relay ~ Flashing indicator 12 V 2X21 W........
       continuation: from Chassis No. 217 000 001
       min_conf: 357
+    third:
+      key: 16
+      key_prefix:
+      marker:
+      part_no: 211953183 A
+      description: Relay ~ Flashing indicator 12 V2X21W
+      quantity: '1'
+      applicability: |-
+        |
+        | | from Chassis No. 217 000 001
+      applicability_inline: false
+      type_and_model:
+      text: 16 211953183 A Relay ~ Flashing indicator 12 V2X21W........ 1
+      continuation: |-
+        |
+        | | from Chassis No. 217 000 001
+      min_conf: 358
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2920,6 +3422,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "- 211 953 187 Dual flasher relay 12 V 2+1X21 W"
+      continuation: "(don’t use together with M 24)"
+      min_conf: 366
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 953 187
+      description: Dual flasher relay 12 V2+1X21 W
+      quantity: '1'
+      applicability: "(don’t use together with M 24)"
+      applicability_inline: false
+      type_and_model:
+      text: "- 211 953 187 Dual flasher relay 12 V2+1X21 W.........005 1"
       continuation: "(don’t use together with M 24)"
       min_conf: 366
   disagreements: []
@@ -3007,11 +3522,23 @@ rows:
         (use 211 971 119 A ground strap
         up to Chassis No. 215 190 000)
       min_conf: 367
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111953185 C
+      description: Relay — Flashing indicator 6 V2X18W
+      quantity: '1'
+      applicability: "|"
+      applicability_inline: false
+      type_and_model:
+      text: "~ 111953185 C Relay — Flashing indicator 6 V2X18W ......... 1"
+      continuation: "|"
+      min_conf: 368
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3088,6 +3615,23 @@ rows:
         (for trailer operation)
         up to Chassis No. 216 190 000
       min_conf: 106
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 261953187B
+      description: "— Relay — Flashing indicator 6 V3X18W"
+      quantity: '1'
+      applicability: |-
+        . (tor trailer operation)
+        up to Chassis No. 216 190 000
+      applicability_inline: false
+      type_and_model: M 140
+      text: NS - 261953187B — Relay — Flashing indicator 6 V3X18W....:.... 1 M 140
+      continuation: |-
+        . (tor trailer operation)
+        up to Chassis No. 216 190 000
+      min_conf: 105
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3156,6 +3700,23 @@ rows:
       type_and_model: M 208
       text: "~ 211 953 201 Relay — Flashing indicator 6 V 2X1B W eee ease ae 1 M 208"
       continuation: up to Chassis No. 216 190 000
+      min_conf: 364
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 953 201
+      description: Relay — Flashing indicator 6 V 2X18 W
+      quantity: '1'
+      applicability: |-
+        up to Chassis No. 216 190 000
+        ——
+      applicability_inline: false
+      type_and_model: M 208
+      text: _ 211 953 201 Relay — Flashing indicator 6 V 2X18 W ......... 1 M 208
+      continuation: |-
+        up to Chassis No. 216 190 000
+        ——
       min_conf: 364
   disagreements: []
   confidence: readings agree
@@ -3226,6 +3787,19 @@ rows:
       text: "~ 211 953 203 Relay — Flashing indicator 6 V 1X18 W vee eee eae 2 M 208"
       continuation: up to Chassis No. 216 190 000
       min_conf: 361
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211953203'
+      description: Relay ~ Flashing indicator 6 V1X18W
+      quantity: '2'
+      applicability: up to Chassis No. 216 190 000
+      applicability_inline: false
+      type_and_model: M208
+      text: "- 211953203 Relay ~ Flashing indicator 6 V1X18W......... 2 M208"
+      continuation: up to Chassis No. 216 190 000
+      min_conf: 362
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3246,7 +3820,7 @@ rows:
   marker:
   part_no: 211 953 205
   part_no_norm: '211953205'
-  description: Flasher mofo1' 6 V
+  description: Flasher motor 6 V
   quantity: '1'
   applicability: up to Chassis No. 216 190 000
   applicability_inline: false
@@ -3293,6 +3867,19 @@ rows:
       applicability_inline: false
       type_and_model: M 208
       text: "~ 211 953 205 Flasher motor 6V 1 M 208"
+      continuation: up to Chassis No. 216 190 000
+      min_conf: 360
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 953 205
+      description: Flasher motor 6V
+      quantity: '1'
+      applicability: up to Chassis No. 216 190 000
+      applicability_inline: false
+      type_and_model: M 208
+      text: "- 211 953 205 Flasher motor 6V .......c.eeee cc eee eee eneeee 1 M 208"
       continuation: up to Chassis No. 216 190 000
       min_conf: 360
   disagreements: []
@@ -3365,6 +3952,19 @@ rows:
       text: "- 211 953 207 Emergency light — Relay 12 V 1M 26/M 621"
       continuation: up to Chassis No. 215 190 000
       min_conf: 362
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 953 207
+      description: Emergency light — Relay 12V
+      quantity: '1'
+      applicability: up to Chassis No. 215 190 000
+      applicability_inline: false
+      type_and_model: M 24/M 621
+      text: "~ 211 953 207 Emergency light — Relay 12V ..............4.. 1 M 24/M 621"
+      continuation: up to Chassis No. 215 190 000
+      min_conf: 362
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3429,6 +4029,23 @@ rows:
       type_and_model: M 208
       text: "- 211 953.209 B = Support — Flasher moter ........ beeen eee wens 1 M 208"
       continuation: "\\"
+      min_conf: 361
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 953209 B
+      description: Support — Flasher motor
+      quantity: '1'
+      applicability: |-
+        |
+        Ne |
+      applicability_inline: false
+      type_and_model: M 208
+      text: "- 211 953.209 B Support — Flasher motor ............cee eee eee 1 M 208"
+      continuation: |-
+        |
+        Ne |
       min_conf: 361
   disagreements: []
   confidence: readings agree
@@ -3495,6 +4112,19 @@ rows:
       text: "~ 211 953 211 Relay — Flashing indicator 12 V 2X18 W ........ 1 M 208"
       continuation:
       min_conf: 359
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 953 211
+      description: Relay — Flashing indicator 12 V2X18W
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: M 208
+      text: "- 211 953 211 Relay — Flashing indicator 12 V2X18W ........ 1 M 208"
+      continuation:
+      min_conf: 360
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3563,6 +4193,19 @@ rows:
       text: M 620 and from Chassis No. 217 000 001
       continuation:
       min_conf: 813
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '620'
+      description: and
+      quantity:
+      applicability: from Chassis No. 217 000 001
+      applicability_inline: true
+      type_and_model:
+      text: M 620 and from Chassis No. 217 000 001
+      continuation:
+      min_conf: 814
   disagreements:
   - part_no
   confidence: needs checking
@@ -3630,6 +4273,19 @@ rows:
       text: "~ 211 953 213 Relay ~ Flashing indicator 12 V1X18W........ 1 M 208"
       continuation:
       min_conf: 358
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211953 213
+      description: Relay — Flashing indicator 12 V1X18W
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: M 208
+      text: "~ 211953 213 Relay — Flashing indicator 12 V1X18W........ 1 M 208"
+      continuation:
+      min_conf: 358
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3686,6 +4342,19 @@ rows:
       continuation:
       min_conf: 811
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: '620'
+      description: and
+      quantity:
+      applicability: from Chassis No. 217 000 001
+      applicability_inline: true
+      type_and_model:
+      text: M 620 and from Chassis No. 217 000 001
+      continuation:
+      min_conf: 811
+    third:
       key:
       key_prefix:
       marker:
@@ -3765,6 +4434,19 @@ rows:
       text: "- 211 953 215 Flasher motor 12 V ..... cence eee e eee neeenes 1 M 208"
       continuation:
       min_conf: 357
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 953 215
+      description: Flasher motor 12 V
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: M 208
+      text: "- 211 953 215 Flasher motor 12 V .......cccceuesvevrnecvees 1 M 208"
+      continuation:
+      min_conf: 357
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3821,6 +4503,19 @@ rows:
       continuation:
       min_conf: 810
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: '620'
+      description: and
+      quantity:
+      applicability: from Chassis No. 217 000 001
+      applicability_inline: true
+      type_and_model:
+      text: M 620 and from Chassis No. 217 000 001
+      continuation:
+      min_conf: 810
+    third:
       key:
       key_prefix:
       marker:
@@ -3904,6 +4599,19 @@ rows:
       text: "~ 211.953 225 Emergency light — Relay 6V ...............2055 1 M24"
       continuation: up to Chassis No. 215 190 000
       min_conf: 360
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211953 225
+      description: Emergency light — Relay 6 V ee 2 ee SS sun e eens
+      quantity: '1'
+      applicability: up to Chassis No. 215 190 000
+      applicability_inline: false
+      type_and_model: M24
+      text: "~ 211.953 225 Emergency light — Relay 6 V ee 2 ee SS sun e eens 1 . M24"
+      continuation: up to Chassis No. 215 190 000
+      min_conf: 361
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3973,6 +4681,19 @@ rows:
       text: "- 211 953 221 Warning light — Emergency light ............... 1 M24"
       continuation: up to Chassis No. 215 190 000
       min_conf: 356
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 241953 221
+      description: Warning light — Emergency light
+      quantity:
+      applicability: up to Chassis No. 215 190 000
+      applicability_inline: false
+      type_and_model: M26
+      text: "- 241953 221 Warning light — Emergency light ............... 1° M26"
+      continuation: up to Chassis No. 215 190 000
+      min_conf: 356
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4038,6 +4759,19 @@ rows:
       text: "~ 211 953 235 Switch ~ Emergency light relay"
       continuation: up to Chassis No. 215 190 000
       min_conf: 271
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 953 235
+      description: Switch — Emergency light relay
+      quantity: '1'
+      applicability: up to Chassis No. 215 190 000
+      applicability_inline: false
+      type_and_model: M 24
+      text: "~ 211 953 235 Switch — Emergency light relay ....... 0.00.00 1 M 24"
+      continuation: up to Chassis No. 215 190 000
+      min_conf: 271
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4101,6 +4835,19 @@ rows:
       applicability_inline: false
       type_and_model: M24
       text: "- 211 955 541 Knob, red — Switch 211 953 235 ........... 22 ee 1 M24"
+      continuation:
+      min_conf: 269
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 955 541
+      description: Knob, red — Switch 211 953 235
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: M24
+      text: "- 211 955 541 Knob, red — Switch 211 953 235 .......ccse0eeee 1 M24"
       continuation:
       min_conf: 269
   disagreements: []
@@ -4176,6 +4923,19 @@ rows:
       text: "~ 111 953 225 Relay -- Emergency light 6 V 4X18 W es 1 M 24:211-268"
       continuation: from Chassis No. 216 000 001 up to 216 190 000
       min_conf: 271
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 953 225
+      description: Relay - Emergency light6 V4X18W
+      quantity: '1'
+      applicability: from Chassis No. 216 000 001 up to 216 190 000
+      applicability_inline: false
+      type_and_model: M 24:211-268
+      text: "- 111 953 225 Relay - Emergency light6 V4X18W........... 1 M 24:211-268"
+      continuation: from Chassis No. 216 000 001 up to 216 190 000
+      min_conf: 271
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4249,6 +5009,19 @@ rows:
       text: "- 111.953 227 Relay — Emergency light 12 V4 X18 W .......... 1 M 621: 211-268"
       continuation: from Chassis No. 216 000 001 up to 216 190 000
       min_conf: 270
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111953 227
+      description: Relay — Emergency light 12 V4X18W
+      quantity: '1'
+      applicability: from Chassis No. 216 000 001 up to 216 190 000
+      applicability_inline: false
+      type_and_model: M 621; 211-268
+      text: "- 111.953 227 Relay — Emergency light 12 V4X18W .......... 1 M 621; 211-268"
+      continuation: from Chassis No. 216 000 001 up to 216 190 000
+      min_conf: 271
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4318,6 +5091,19 @@ rows:
       text: "- 211 953 227 Relay -- Emergency light 12 V4X21W...... Lee 1 M 24 : 211-268"
       continuation: from Chassis No. 217 000 001
       min_conf: 270
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 953 227
+      description: Relay -- Emergency light 12 V4X21W
+      quantity: '1'
+      applicability: from Chassis No. 217 000 001
+      applicability_inline: false
+      type_and_model: 'M 24 : 211-268'
+      text: "- 211 953 227 Relay -- Emergency light 12 V4X21W......... 1 M 24 : 211-268"
+      continuation: from Chassis No. 217 000 001
+      min_conf: 270
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4338,7 +5124,7 @@ rows:
   marker:
   part_no: N 13 978 1
   part_no_norm: N139781
-  description: Tapping mew, fillisfer head B 4.8 X55 DIN 7981
+  description: Tapping screw, fillister head B 4.8X55 DIN 7981
   quantity: '1'
   applicability: galvanized
   applicability_inline: false
@@ -4389,6 +5175,23 @@ rows:
       text: "~ N 13 978 1 Tapping screw, fillister head B 4.8X55 DIN 7981 1 M 24: 211-268"
       continuation: galvanized Me
       min_conf: 271
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 13 978 1
+      description: Tapping screw, fillister head B 48X55 DIN 7981
+      quantity: '1'
+      applicability: galvanized
+      applicability_inline: false
+      type_and_model: |-
+        M 24: 211-268
+        |
+      text: "~ N 13 978 1 Tapping screw, fillister head B 48X55 DIN 7981 1 M 24: 211-268"
+      continuation: |-
+        galvanized
+        |
+      min_conf: 280
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4409,7 +5212,7 @@ rows:
   marker:
   part_no: 111 953 241
   part_no_norm: '111953241'
-  description: Switch spindle with knob ,(6 V) -
+  description: Switch spindle with knob ,(6 V)
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -4452,6 +5255,19 @@ rows:
       applicability_inline: false
       type_and_model: 'M 24: 211-268'
       text: "- 111 953 241 Switch spindle with knob (6 V) - ...... ceeceee 1 M 24: 211-268"
+      continuation:
+      min_conf: 270
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 953 241
+      description: Switch spindle with knob (6 vy) eee cece eens
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 'M 24: 211-268'
+      text: "~ 111 953 241 Switch spindle with knob (6 vy) eee cece eens 1 M 24: 211-268"
       continuation:
       min_conf: 270
   disagreements: []
@@ -4518,6 +5334,19 @@ rows:
       text: Switch 111 953 235
       continuation:
       min_conf: 761
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 953 235
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Switch 111 953 235
+      continuation:
+      min_conf: 761
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4538,7 +5367,7 @@ rows:
   marker:
   part_no: 111 953 243 A
   part_no_norm: 111953243A
-  description: Switch spindle with knob (12 V) -
+  description: Switch spindle with knob (12 V)
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -4583,6 +5412,19 @@ rows:
       text: _ 111 953 243 A Switch spindle with knob (12 V) — ............. 1 M 24; 211-268
       continuation:
       min_conf: 254
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 953243 A
+      description: "= Switch spindle with knob (12 V) —"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 'M 24: 211-268'
+      text: "- 111 953243 A = Switch spindle with knob (12 V) — ............. 1 M 24: 211-268"
+      continuation:
+      min_conf: 270
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4647,6 +5489,19 @@ rows:
       text: Switch 111953 235 A
       continuation:
       min_conf: 762
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 953 235 A
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Switch 111 953 235 A
+      continuation:
+      min_conf: 729
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4711,6 +5566,19 @@ rows:
       text: B56 ~ 043 grey black
       continuation:
       min_conf: 436
+    third:
+      key: 665
+      key_prefix:
+      marker:
+      part_no: '043'
+      description: grey black
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: W665 - | 043 grey black
+      continuation:
+      min_conf: 431
   disagreements:
   - part_no
   confidence: needs checking
@@ -4775,6 +5643,19 @@ rows:
       applicability_inline: false
       type_and_model: 211-268
       text: 7 N 17 751 1 Bulb JG 6 V 1.2 W oo... ee cen eens 1 211-268
+      continuation:
+      min_conf: 263
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 17 751 1
+      description: Bulb IG 6V1.2W
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 211-268
+      text: "- N 17 751 1 Bulb IG 6V1.2W..........-. vee ee ne eueres 1 211-268"
       continuation:
       min_conf: 263
   disagreements: []
@@ -4842,6 +5723,19 @@ rows:
       text: "~ N 17 751 2 Bulb JG 12 V1.2 Wooo... cece cece ee eens 1 M 621: 211-268"
       continuation:
       min_conf: 270
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N177512
+      description: Bulb JG 12 V1.2 Woo
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 'M624: 214-268'
+      text: "~ N177512 Bulb JG 12 V1.2 Woo... eee cee eee eeee cess 1) M624: 214-268"
+      continuation:
+      min_conf: 275
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4905,6 +5799,19 @@ rows:
       applicability_inline: false
       type_and_model: 'M 24: 211-268'
       text: "- 111 953 255 Lens — Knob on switch spindle ......... rn | M 24: 211-268"
+      continuation:
+      min_conf: 271
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 953 255
+      description: Lens — Knob on switch spindle
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 'M 24: 211-268'
+      text: 'a 111 953 255 Lens — Knob on switch spindle ................ 1 M 24: 211-268'
       continuation:
       min_conf: 271
   disagreements: []
@@ -4983,6 +5890,19 @@ rows:
         , from Chassis No. 216 000 001 up to 216 190 000
         Ne
       min_conf: 270
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 953 235
+      description: Switch from — Chassis Emergency No. 216 light 000 eee 001 up teen to 216 e nee 190 000 eee
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 'M 24: 211-268'
+      text: "-~ 111 953 235 Switch from — Chassis Emergency No. 216 light 000 eee 001 up teen to 216 e nee 190 000 eee 1 M 24: 211-268"
+      continuation:
+      min_conf: 269
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5052,11 +5972,23 @@ rows:
       text: "- 111953235 Switch — Emergency light ............. veeees 1 - M24: 211-268"
       continuation: from Chassis No. 217 000 001
       min_conf: 275
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111953 235A
+      description: Switch — Emergency light
+      quantity: '1'
+      applicability: from Chassis No. 217 000 001
+      applicability_inline: false
+      type_and_model: 'M 24: 211-268'
+      text: "- 111953 235A Switch — Emergency light ..........---eeeeeees 1 M 24: 211-268"
+      continuation: from Chassis No. 217 000 001
+      min_conf: 275
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5074,7 +6006,7 @@ rows:
   marker:
   part_no: 111 941 515
   part_no_norm: '111941515'
-  description: "= Escutcheon (length 8 mm) — Switch 111953235A"
+  description: Escutcheon (length 8 mm) — Switch 111 953 235 A
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -5119,12 +6051,23 @@ rows:
       text: i 111941515 = Escutcheon (length 8 mm) — Switch 111953235A 1 M24
       continuation:
       min_conf: 260
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111941515'
+      description: "= Escutcheon (length 8 mm) — Switch 111 953 235 A"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: M 24
+      text: "~ 111.941515€ = Escutcheon (length 8 mm) — Switch 111 953 235 A 1 M 24"
+      continuation:
+      min_conf: 276
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5142,7 +6085,7 @@ rows:
   marker:
   part_no: 211 953 513 B
   part_no_norm: 211953513B
-  description: Flashing indicato·r - Self-cancelling switch
+  description: Flashing indicator - Self-cancelling switch
   quantity: '1'
   applicability: from Chassis No. 614 456 up to 802 985
   applicability_inline: false
@@ -5199,6 +6142,27 @@ rows:
         5/60 ~ 7/61 041 black
         5/60 - 2/6t 471 stone beige
         3/61 - 7/8) 466 silver beige
+      min_conf: 276
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 953513 B
+      description: Flashing indicator — Self-cancelling switch
+      quantity: '1'
+      applicability: |-
+        | | from Chassis No. 614 456 up to 802 985°
+        5/60 ~ 7/61 041 black
+        5/60 - 2/67 471 stone beige
+        3/61 - 7/6) 466 silver beige
+      applicability_inline: false
+      type_and_model:
+      text: "- 211 953513 B Flashing indicator — Self-cancelling switch ...... 1"
+      continuation: |-
+        | | from Chassis No. 614 456 up to 802 985°
+        5/60 ~ 7/61 041 black
+        5/60 - 2/67 471 stone beige
+        3/61 - 7/6) 466 silver beige
       min_conf: 276
   disagreements:
   - applicability
@@ -5285,11 +6249,9 @@ rows:
   marker:
   part_no: 211 953 513 B
   part_no_norm: 211953513B
-  description: Flashing indicefor - Self-cancelling switch
+  description: Flashing indicator - Self-cancelling switch
   quantity: '1'
-  applicability: |-
-    from Chassis No. 802 986 up to 215 190 000
-    8/61 - 7/65 041 black
+  applicability: from Chassis No. 802 986 up to 215 190 000
   applicability_inline: false
   chassis_from:
     printed: 802 986
@@ -5343,11 +6305,23 @@ rows:
       text: "~ 211953 513B = Flashing indicator — Self-cancelling switch ....... 1 M 24"
       continuation: from Chassis No. 802 986 up to 215 190 000
       min_conf: 278
-  disagreements:
-  - applicability
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 953 513B
+      description: "= Flashing indicator — Self-cancelling switch"
+      quantity: '1'
+      applicability: from Chassis No. 802 986 up to 215 190 000
+      applicability_inline: false
+      type_and_model: M 24 | .
+      text: "- 211 953 513B = Flashing indicator — Self-cancelling switch ....... 1 M 24 | ."
+      continuation: from Chassis No. 802 986 up to 215 190 000
+      min_conf: 278
+  disagreements: []
   confidence: needs checking
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   - colour_date_lines
   status: unverified
   reviewed_by:
@@ -5396,6 +6370,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: B61 - 7768 ' 041 black
+      continuation:
+      min_conf: 441
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '041'
+      description: black
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: B61 ~ 7/65 — 041 black
       continuation:
       min_conf: 441
   disagreements:
@@ -5465,6 +6452,19 @@ rows:
       text: B61 - 7/85 466 silver beige
       continuation:
       min_conf: 442
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '466'
+      description: silver beige
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: W/6t - 7/65 466 silver beige
+      continuation:
+      min_conf: 443
   disagreements:
   - part_no
   confidence: needs checking
@@ -5552,6 +6552,19 @@ rows:
         from Chassis No. 802 986 up to 215 190 000
         8/61 - 7/65 041 black
       min_conf: 380
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211953513'
+      description: "— Flashing indicator — Self-cancelling switch"
+      quantity: '1'
+      applicability: "| from Chassis No. 802 986 up to 215 190 000"
+      applicability_inline: false
+      type_and_model:
+      text: "- 211953513 — Flashing indicator — Self-cancelling switch ....... 1"
+      continuation: "| from Chassis No. 802 986 up to 215 190 000"
+      min_conf: 378
   disagreements:
   - applicability
   confidence: needs checking
@@ -5607,6 +6620,19 @@ rows:
       text: Qél - 7/65 466 silver beige
       continuation:
       min_conf: 539
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '466'
+      description: silver beige
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Wél - 7/65 466 silver beige
+      continuation:
+      min_conf: 540
   disagreements:
   - part_no
   confidence: needs checking
@@ -5693,6 +6719,30 @@ rows:
         8/65 - 041 black ‘
         8/65 - 466 silver beige
       min_conf: 368
+    third:
+      key: 17
+      key_prefix:
+      marker:
+      part_no: 211 953513D
+      description: "= Flashing indicator — Self-cancelling switch"
+      quantity: '1'
+      applicability: |-
+        fram Chassis No. 216 000 001 |
+        8/65 - 041 black
+        8/65 - «466 silver beige .
+      applicability_inline: false
+      type_and_model: |-
+        .
+        -
+        .
+      text: 17 211 953513D = Flashing indicator — Self-cancelling switch ....... 1
+      continuation: |-
+        fram Chassis No. 216 000 001 |
+        .
+        8/65 - 041 black -
+        .
+        8/65 - «466 silver beige .
+      min_conf: 368
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -5758,6 +6808,19 @@ rows:
       text: "- 211953513E Flashing indicator ~ Self~cancelling switch ....... 1 M 24"
       continuation: from Chassis No. 216 000 001
       min_conf: 376
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211953513 E
+      description: Flashing indicator ~ Self-cancelling switch
+      quantity: '1'
+      applicability: ". from Chassis No. 216 000 001"
+      applicability_inline: false
+      type_and_model: M 24
+      text: "- 211953513 E Flashing indicator ~ Self-cancelling switch ....... 1 M 24"
+      continuation: ". from Chassis No. 216 000 001"
+      min_conf: 376
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5822,6 +6885,19 @@ rows:
       text: ': " a65 - 041 black'
       continuation:
       min_conf: 7
+    third:
+      key: 65
+      key_prefix:
+      marker:
+      part_no: '041'
+      description: black
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ": 65 - 041 black"
+      continuation:
+      min_conf: 7
   disagreements:
   - part_no
   confidence: needs checking
@@ -5875,6 +6951,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 65 ~ 466 silver beige
+      continuation:
+      min_conf: 542
+    third:
+      key: 65
+      key_prefix:
+      marker:
+      part_no: '466'
+      description: silver beige
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: B65 ~ 466 silver beige
       continuation:
       min_conf: 542
   disagreements:
@@ -5956,6 +7045,19 @@ rows:
       text: 18 211 953 515 Housing — Switch 211953521 ..........08e eevee 1
       continuation:
       min_conf: 366
+    third:
+      key: 18
+      key_prefix:
+      marker:
+      part_no: 211953 515
+      description: Housing — Switch 211953521
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 18 = 211.953 515 Housing — Switch 211953521 ..............--2. 1
+      continuation:
+      min_conf: 367
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -6008,6 +7110,19 @@ rows:
       type_and_model:
       text: NL from Chassis No. 20 — 117 902 up to 614 455
       continuation: 3/55 - 5/60 041 black
+      min_conf: 101
+    third:
+      key: 20
+      key_prefix:
+      marker:
+      part_no: 117 902
+      description: up to 614 455
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: QL from Chassis No. 20 - 117 902 up to 614 455
+      continuation:
       min_conf: 101
   disagreements:
   - part_no
@@ -6063,6 +7178,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: as8- 7860 © 471° stone beige
+      continuation:
+      min_conf: 554
+    third:
+      key: 8
+      key_prefix:
+      marker:
+      part_no: 760  471
+      description: stone beige
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: es8- 760 - 471° stone beige
       continuation:
       min_conf: 554
   disagreements:
@@ -6138,6 +7266,19 @@ rows:
       text: 19 211 953 521 Switch ~ Direction indicator ............-.0008 1
       continuation: from Chassis No. 20 — 117 902 up to 614 455
       min_conf: 366
+    third:
+      key: 19
+      key_prefix:
+      marker:
+      part_no: 211 953 521
+      description: Switch ~— Direction indicator
+      quantity: '1'
+      applicability: from Chassis No. 20 —- 117 902 up to 614 455
+      applicability_inline: false
+      type_and_model:
+      text: 19 211 953 521 Switch ~— Direction indicator ..............000- 1
+      continuation: from Chassis No. 20 —- 117 902 up to 614 455
+      min_conf: 366
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6155,10 +7296,10 @@ rows:
   row_order: 11
   key: 20
   key_prefix:
-  marker: "•"
+  marker:
   part_no: 111 953 523
   part_no_norm: '111953523'
-  description: Screw, fillisfer head - Self-cancelling switch
+  description: Screw, fillister head - Self-cancelling switch
   quantity: '2'
   applicability: up to Chassis No. 215 190 000
   applicability_inline: false
@@ -6206,13 +7347,25 @@ rows:
       text: 200 *111 953 523 Screw, fillister head ~ Self-cancelling switch ..... 2
       continuation: up fo Chassis No. 215 190 000
       min_conf: 365
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 2029 111953523
+      description: "~—- Screw, fillister head -- Self-cancelling switch"
+      quantity: '2'
+      applicability: up to Chassis No. 215 190 000
+      applicability_inline: false
+      type_and_model:
+      text: 2029 *111953523 ~—- Screw, fillister head -- Self-cancelling switch ..... 2
+      continuation: up to Chassis No. 215 190 000
+      min_conf: 365
   disagreements:
   - part_no
-  - marker
   confidence: needs checking
   confidence_reasons:
   - part_no_differs
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6230,7 +7383,7 @@ rows:
   marker:
   part_no: N 10 781 1
   part_no_norm: N107811
-  description: Screw, fillisler head M 3 X 12 DIN 920
+  description: Screw, fillister head M 3 X 12 DIN 920
   quantity: '2'
   applicability: from Chassis No. 216 000 001
   applicability_inline: false
@@ -6278,6 +7431,21 @@ rows:
       text: "- N 10 781 1 Screw, fillister head M 3X12 DIN 920........... 2"
       continuation: from Chassis No. 216 000 001
       min_conf: 375
+    third:
+      key: 7
+      key_prefix:
+      marker:
+      part_no: N 107811
+      description: Screw, fillister head M 3X12 DIN 920
+      quantity: '2'
+      applicability: "| from Chassis No. 216 000 001"
+      applicability_inline: false
+      type_and_model:
+      text: 7 Oe N 107811 Screw, fillister head M 3X12 DIN 920........... 2
+      continuation: |-
+        |
+        | from Chassis No. 216 000 001
+      min_conf: 15
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6298,7 +7466,7 @@ rows:
   marker:
   part_no: 211 953 531
   part_no_norm: '211953531'
-  description: Cl&mp - Direction indicator· swifch
+  description: Clamp - Direction indicator· switch
   quantity: '1'
   applicability: from Chass is No. 20 - 117 902 up to 614 455
   applicability_inline: false
@@ -6343,6 +7511,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 21 211 953 531 Clamp — Direction indicator swifch ............. 1
+      continuation: from Chassis No. 20 — 117 902 up to 614 455
+      min_conf: 362
+    third:
+      key: 21
+      key_prefix:
+      marker:
+      part_no: 211 953 531
+      description: Clamp — Direction indicator switch
+      quantity: '1'
+      applicability: from Chassis No. 20 — 117 902 up to 614 455
+      applicability_inline: false
+      type_and_model:
+      text: 21 211 953 531 Clamp — Direction indicator switch ......... ae 1
       continuation: from Chassis No. 20 — 117 902 up to 614 455
       min_conf: 362
   disagreements: []
@@ -6419,6 +7600,19 @@ rows:
         chromium plated
         —
       min_conf: 365
+    third:
+      key: 22
+      key_prefix:
+      marker:
+      part_no: N112281
+      description: Screw, button head AM 3X8DIN
+      quantity: '2'
+      applicability: chromium plated |
+      applicability_inline: false
+      type_and_model:
+      text: 22 N112281 Screw, button head AM 3X8DIN 86............ 2
+      continuation: chromium plated |
+      min_conf: 365
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6492,6 +7686,23 @@ rows:
         &
         .
       min_conf: 362
+    third:
+      key: 23
+      key_prefix:
+      marker:
+      part_no: '211953539'
+      description: Screw fillister head — Clamp
+      quantity: '1'
+      applicability: |-
+        - from Chassis No. 20-117 902 up to 614 455.
+        a |
+      applicability_inline: false
+      type_and_model:
+      text: 23° «211953539 Screw fillister head — Clamp .......0....0eeeee8 1
+      continuation: |-
+        - from Chassis No. 20-117 902 up to 614 455.
+        a |
+      min_conf: 365
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6556,6 +7767,19 @@ rows:
       text: "§ yy N 107851 Screw, fillister head M 412 DIN 920 galvanized 2"
       continuation: z
       min_conf: 113
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 107851
+      description: Screw, fillister head M 4X12 DIN 920 galvanized
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ": 2h N 107851 Screw, fillister head M 4X12 DIN 920 galvanized == 2"
+      continuation:
+      min_conf: 113
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6573,7 +7797,7 @@ rows:
   row_order: 17
   key:
   key_prefix:
-  marker: "•"
+  marker:
   part_no: 111 953 541
   part_no_norm: '111953541'
   description: Knob black - Direction indicator switch
@@ -6642,13 +7866,29 @@ rows:
         from Chassis No. 20-117 902 up to 1 144 281 261-274
         F ;
       min_conf: 342
-  disagreements:
-  - part_no
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111953 541
+      description: Knob black — Direction indicator switch
+      quantity: '1'
+      applicability: |-
+        e from Chassis No. 20~117 902 up to 1 144 281
+        E .
+      applicability_inline: false
+      type_and_model: |-
+        211-216, 231-238,» 7 :
+        261-274
+      text: ". — 111953 541 Knob black — Direction indicator switch ......... 1. 211-216, 231-238,» 7 :"
+      continuation: |-
+        e from Chassis No. 20~117 902 up to 1 144 281 | 261-274
+        E .
+      min_conf: 124
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6663,24 +7903,41 @@ rows:
   row_order: 18
   key: 25
   key_prefix:
-  marker: "•"
+  marker: "*"
   part_no: 113 953 541
   part_no_norm: '113953541'
   description: Knob - Direction indicator switch
-  quantity: '1'
+  quantity:
+  - '1'
+  - '1'
   applicability: |-
     ,:i from Chassis No. 20 - 117 902 up to 1 144 281
     .! ,: from Chassis No. 1 144 282 up to 215 190 000
   applicability_inline: false
   chassis_from:
-    printed: 20 - 117 902
-    seq: 117902
-    format: 20-NNN NNN
   chassis_to:
-    printed: 1 144 281
-    seq: 1144281
-    format: 7-digit
   chassis_ranges:
+  - text: ",:i from Chassis No. 20 - 117 902 up to 1 144 281"
+    quantity: '1'
+    chassis_from:
+      printed: 20 - 117 902
+      seq: 117902
+      format: 20-NNN NNN
+    chassis_to:
+      printed: 1 144 281
+      seq: 1144281
+      format: 7-digit
+  - text: ".! ,: from Chassis No. 1 144 282 up to 215 190 000"
+    quantity: '1'
+    chassis_from:
+      printed: 1 144 282
+      seq: 1144282
+      format: 7-digit
+    chassis_to:
+      printed: 215 190 000
+      seq:
+      format: 9-digit
+      note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
   option_codes: []
   type_and_model: 221-228,241-244
   position: ill55-k25
@@ -6730,15 +7987,34 @@ rows:
         2 from Chassis No, 20 — 117 902 up to 1 144 281 1 221-228, 241-244.
         & from Chassis No. 1 144 282 up fo 215 190 000 1 ;
       min_conf: 112
+    third:
+      key: 25
+      key_prefix:
+      marker: "*"
+      part_no: 113 953 41
+      description: Knob — Direction indicator switch
+      quantity:
+      - '1'
+      - '1'
+      applicability: |-
+        3 . | from Chassis No, 20 — 117 902 up to 1 144 281
+        s : from Chassis No. 1 144 282 up to 215 190 000
+      applicability_inline: false
+      type_and_model: |-
+        221-228, 241-244.
+        fe
+      text: 2 25 *113 953 $41 Knob — Direction indicator switch ..............
+      continuation: |-
+        |
+        3 . | from Chassis No, 20 — 117 902 up to 1 144 281 1 221-228, 241-244.
+        s : from Chassis No. 1 144 282 up to 215 190 000 1 fe
+      min_conf: 112
   disagreements:
-  - marker
-  - quantity
   - applicability
   confidence: needs checking
   confidence_reasons:
-  - marker_differs
-  - qty_differs
   - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6800,6 +8076,19 @@ rows:
       text: a 3/55 - 7/65 466 silver beige
       continuation: no longer available
       min_conf: 112
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '466'
+      description: silver beige
+      quantity:
+      applicability: 16 no longer available
+      applicability_inline: false
+      type_and_model: uo
+      text: o 3/55 - 7/65 466 silver beige uo
+      continuation: 16 no longer available
+      min_conf: 112
   disagreements:
   - part_no
   - applicability
@@ -6824,7 +8113,7 @@ rows:
   marker: "•"
   part_no: 111 953 601 E
   part_no_norm: 111953601E
-  description: Arrow - Direction indlcaton 111 953 021 C/E
+  description: Arrow - Direction indicators 111 953 021 C/E
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -6868,6 +8157,19 @@ rows:
       text: "*111 953 601 E Arrow — Direction indicators 111 953021 C/E ...."
       continuation:
       min_conf: 487
+    third:
+      key: 27
+      key_prefix:
+      marker: "*"
+      part_no: 111953601E
+      description: Arrow — Direction indicators 111 953021 C/E
+      quantity: '2'
+      applicability: "|"
+      applicability_inline: false
+      type_and_model: "‘"
+      text: 27 *111953601E Arrow — Direction indicators 111 953021 C/E .... 2 ‘
+      continuation: "|"
+      min_conf: 361
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6885,7 +8187,7 @@ rows:
   row_order: 1
   key:
   key_prefix:
-  marker: "•"
+  marker: "*"
   part_no: 111 953 607 B
   part_no_norm: 111953607B
   description: Cover plate - Direction indicator 111 953 021 D
@@ -6932,11 +8234,23 @@ rows:
       text: '- "111953607B Cover plate — Direction indicator 111953021D .. 2'
       continuation:
       min_conf: 299
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 111953607B
+      description: Cover plate ~ Direction indicator 111953 021D ..
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- *111953607B Cover plate ~ Direction indicator 111953 021D .. 2"
+      continuation:
+      min_conf: 299
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6951,10 +8265,10 @@ rows:
   row_order: 2
   key: 28
   key_prefix:
-  marker: "•"
+  marker: "*"
   part_no: 111 953 607 C
   part_no_norm: 111953607C
-  description: Cover plate -
+  description: Cover plate
   quantity: '2'
   applicability: Direction indicators 111 C/E
   applicability_inline: false
@@ -6998,11 +8312,23 @@ rows:
       text: 28 © "111953607C Cover plate - ............ 953 021 be cuaeeeeaeeeees 2
       continuation: Direction indicators 111 C/E
       min_conf: 289
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key: 28
+      key_prefix:
+      marker: "*"
+      part_no: 111953607C
+      description: Cover plate —
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 28 © *111953607C Cover plate — ........ cece cececeseeecerceee 2
+      continuation:
+      min_conf: 289
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -7052,10 +8378,23 @@ rows:
       continuation:
       min_conf: 811
     tesseract:
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 953 021
+      description: C/E
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Direction indicators 111 953 021 C/E
+      continuation:
+      min_conf: 811
   disagreements: []
-  confidence: needs checking
+  confidence: readings agree
   confidence_reasons:
-  - only_text_layer
+  - two_of_three_readings
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -7117,6 +8456,19 @@ rows:
       text: 29° *111.953607D = Cover plate — Direction indicator 111953021F .. 2
       continuation:
       min_conf: 289
+    third:
+      key: 29
+      key_prefix:
+      marker: "*"
+      part_no: 111953607D
+      description: "= Cover plate — Direction indicator 111953 021F .."
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 29 -*111953607D = Cover plate — Direction indicator 111953 021F .. 2
+      continuation:
+      min_conf: 305
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7181,6 +8533,19 @@ rows:
       text: 30 *111 953 609 Pin ~ Cover plates .......2 0.0... ce ene eae 2
       continuation:
       min_conf: 288
+    third:
+      key: 30
+      key_prefix:
+      marker: "*"
+      part_no: 111 953 609
+      description: Pin — Cover plates
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 30 = *111 953 609 Pin — Cover plates ............ceceeevenesenes 2
+      continuation:
+      min_conf: 288
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7233,6 +8598,19 @@ rows:
       continuation:
       min_conf: 756
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 953021
+      description: D/F
+      quantity:
+      applicability: "|"
+      applicability_inline: false
+      type_and_model:
+      text: for direction indicators 111 953021 D/F
+      continuation: "|"
+      min_conf: 757
+    third:
       key:
       key_prefix:
       marker:
@@ -7309,6 +8687,19 @@ rows:
       text: 31 *111 953 611 Spring — Bulb retaining ............-..06..0045 2
       continuation: ": for direction indicator 111 953 021"
       min_conf: 285
+    third:
+      key: 31
+      key_prefix:
+      marker: "*"
+      part_no: 111 953 611
+      description: Spring — Bulb retaining
+      quantity: '2'
+      applicability: "| for direction indicator 111 953 021"
+      applicability_inline: false
+      type_and_model:
+      text: 31 *111 953 611 Spring — Bulb retaining ............-.0.00e eae 2
+      continuation: "| for direction indicator 111 953 021"
+      min_conf: 285
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7379,7 +8770,7 @@ rows:
   row_order: 9
   key: 32
   key_prefix:
-  marker: "•"
+  marker:
   part_no: 111 953 611 A
   part_no_norm: 111953611A
   description: Spring - Bulb retaining
@@ -7426,11 +8817,23 @@ rows:
       text: 32, "111953611 A = Spring ~ Bulb retaining .............2-00ce cere 2
       continuation:
       min_conf: 288
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 320 111953611
+      description: A = Spring ~ Bulb retaining
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 320 111953611 A = Spring ~ Bulb retaining ..............2....2.-. 2
+      continuation:
+      min_conf: 288
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -7490,6 +8893,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: for direction indicators 111 953 021 C/E
+      continuation:
+      min_conf: 757
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 953021
+      description: C/E
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: for direction indicators 111 953021 C/E
       continuation:
       min_conf: 757
   disagreements: []
@@ -7556,6 +8972,19 @@ rows:
       text: 33 *111 953 615 Socket ~ Bulb ................- cece eee anseee 2
       continuation:
       min_conf: 286
+    third:
+      key: 33
+      key_prefix:
+      marker: "*"
+      part_no: 111 953 615
+      description: Socket — Bulb 2.0
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 33 *111 953 615 Socket — Bulb 2.0... ... cece cee ee eee 2
+      continuation:
+      min_conf: 286
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7608,6 +9037,19 @@ rows:
       continuation:
       min_conf: 754
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 953 021DF
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: for direction indicator 111 953 021/D/F
+      continuation:
+      min_conf: 755
+    third:
       key:
       key_prefix:
       marker:
@@ -7684,6 +9126,19 @@ rows:
       text: 34 *111953615A Socket — Bulb 0.2.00... 0. cc ceesee cece eu ee es 2
       continuation:
       min_conf: 287
+    third:
+      key: 34
+      key_prefix:
+      marker:
+      part_no: 111953615A
+      description: Socket — Bulb
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 34 "111953615A Socket — Bulb .............cceeeeeeccceeseeee 2
+      continuation:
+      min_conf: 287
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7748,6 +9203,19 @@ rows:
       text: for direction indicator 111 953 021 C/E
       continuation:
       min_conf: 756
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 953 021
+      description: C/E
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: for direction indicator 111 953 021 C/E
+      continuation:
+      min_conf: 757
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7812,6 +9280,19 @@ rows:
       text: 35 "111 953 619 Screw, fillister head — Direction indicator ...... . 4
       continuation:
       min_conf: 286
+    third:
+      key: 35
+      key_prefix:
+      marker:
+      part_no: 111953 619
+      description: Screw, fillister head — Direction indicator
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 35 "111953 619 Screw, fillister head — Direction indicator ....... 4
+      continuation:
+      min_conf: 286
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7829,10 +9310,10 @@ rows:
   row_order: 16
   key: 36
   key_prefix:
-  marker: "•"
+  marker: "*"
   part_no: 111 953 621
   part_no_norm: '111953621'
-  description: Washer -
+  description: Washer
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -7876,11 +9357,23 @@ rows:
       text: 36 = ¥111 953 621 Washer — ......... 0... e ccc e ee eee cence ees 2
       continuation:
       min_conf: 285
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key: 36
+      key_prefix:
+      marker: "*"
+      part_no: 111 953 621
+      description: Washer —
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 36 = *111 953 621 Washer — ......... 00. ete cece eee e eee eeee eae 2
+      continuation:
+      min_conf: 286
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -7942,6 +9435,19 @@ rows:
       text: Direction indicator 111 953 021 D/F
       continuation:
       min_conf: 808
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 953 021
+      description: D/F
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Direction indicator 111 953 021 D/F
+      continuation:
+      min_conf: 808
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7959,7 +9465,7 @@ rows:
   row_order: 18
   key: 37
   key_prefix:
-  marker: "•"
+  marker: "*"
   part_no: 111 953 623
   part_no_norm: '111953623'
   description: Nut, hex. Direction indicators 111 953 021
@@ -8006,11 +9512,23 @@ rows:
       text: '37) #111 953 623 Nut, hex, ~ Direction indicators 111953 021 ..... 4'
       continuation:
       min_conf: 285
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key: 37
+      key_prefix:
+      marker: "*"
+      part_no: 111 953 623
+      description: Nut, hex, — Direction indicators 111953021
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "; 37. *111 953 623 Nut, hex, — Direction indicators 111953021 ..... 4"
+      continuation:
+      min_conf: 177
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -8026,9 +9544,9 @@ rows:
   key: 38
   key_prefix:
   marker: "•"
-  part_no: 111 953 627
-  part_no_norm: '111953627'
-  description: Rivet, tubular, 3 X 12.3 -
+  part_no: 117 953 627
+  part_no_norm: '117953627'
+  description: Rivet, tubular, 3 X 12.3
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -8072,11 +9590,23 @@ rows:
       text: 38 © *117.953627 Rivet, tubular, 3X123 — ........... been eee 2
       continuation:
       min_conf: 284
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 9
+      key_prefix:
+      marker: "*"
+      part_no: '117953627'
+      description: Rivet, tubular, 3X12.3 —
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 38 «9 *117.953627 Rivet, tubular, 3X12.3 — .........cecceeeeeeees 2
+      continuation:
+      min_conf: 284
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -8126,6 +9656,19 @@ rows:
       continuation:
       min_conf: 808
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111953 021
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: "~"
+      text: Direction indicator 111953 021
+      continuation: "~"
+      min_conf: 808
+    third:
       key:
       key_prefix:
       marker:
@@ -8202,6 +9745,19 @@ rows:
       text: '39 #111 953 631 Rivet, tubular, 3X15.2 — 2.0... ceca cece nee 2 —'
       continuation:
       min_conf: 284
+    third:
+      key: 39
+      key_prefix:
+      marker:
+      part_no: 111 953 631
+      description: Rivet, tubular, 3X15.2 — 6.0.0.2
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: WL
+      text: 39 "111 953 631 Rivet, tubular, 3X15.2 — 6.0.0.2... cece ee seeee 2 WL
+      continuation:
+      min_conf: 285
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8266,6 +9822,19 @@ rows:
       text: Direction indicator 111 953 021
       continuation:
       min_conf: 807
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 953 021
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Direction indicator 111 953 021
+      continuation:
+      min_conf: 807
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8283,10 +9852,10 @@ rows:
   row_order: 23
   key: 40
   key_prefix:
-  marker:
+  marker: "*"
   part_no: 111 953 635
   part_no_norm: '111953635'
-  description: Rivet plate - Diredion indicaior 111 953 021
+  description: Rivet plate - Direction indicator 111 953 021
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -8330,11 +9899,23 @@ rows:
       text: 40 *111 953 635 Rivet plate — Direction indicator 111 953021 ..... 2
       continuation:
       min_conf: 284
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key: 40
+      key_prefix:
+      marker: "*"
+      part_no: 111 953 635
+      description: Rivet plate — Direction indicator 111953021
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 40 *111 953 635 Rivet plate — Direction indicator 111953021 ..... 2
+      continuation:
+      min_conf: 284
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -8349,10 +9930,10 @@ rows:
   row_order: 24
   key: 41
   key_prefix:
-  marker: "•"
+  marker: "*"
   part_no: 111 953 639
   part_no_norm: '111953639'
-  description: "· Screw, countersunk head 3X8"
+  description: Screw, countersunk head 3X8
   quantity: '2'
   applicability: pointed for direction indicator
   applicability_inline: false
@@ -8396,11 +9977,23 @@ rows:
       text: "— At #111953 639 “Screw, countersunk head 3X8, .............065 2"
       continuation: pointed for direction indicator
       min_conf: 218
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key: 41
+      key_prefix:
+      marker: "*"
+      part_no: 111 953 639
+      description: "‘Screw, countersunk head 3X8"
+      quantity: '2'
+      applicability: pointed for direction indicator
+      applicability_inline: false
+      type_and_model:
+      text: 41. *111 953 639 ‘Screw, countersunk head 3X8, ............006- 2
+      continuation: pointed for direction indicator
+      min_conf: 301
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -8460,6 +10053,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 42 *111 953 651 Rubber plug — Direction indicator stop .......... 2
+      continuation:
+      min_conf: 283
+    third:
+      key: 42
+      key_prefix:
+      marker: "*"
+      part_no: 111 953 651
+      description: Rubber plug — Direction indicator stop
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 42 = *111 953 651 Rubber plug — Direction indicator stop .......... 2
       continuation:
       min_conf: 283
   disagreements: []
@@ -8526,6 +10132,19 @@ rows:
       text: 43 N 17 7261 Bulb M6 V 3W DIN 72601 ......... 0... ae 2
       continuation:
       min_conf: 281
+    third:
+      key: 43
+      key_prefix:
+      marker:
+      part_no: N177261
+      description: Bulb M6V3WODIN 72601
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 43 N177261 Bulb M6V3WODIN 72601 ............000000. 2
+      continuation:
+      min_conf: 281
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8590,6 +10209,19 @@ rows:
       text: 44 *111°953 671 Mounting screw — Direction indicator ........... 2
       continuation:
       min_conf: 281
+    third:
+      key: 44
+      key_prefix:
+      marker: "*"
+      part_no: 111953 671
+      description: Mounting screw — Direction indicator
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 44 = *111.953 671 Mounting screw — Direction indicator ........... 2
+      continuation:
+      min_conf: 283
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8656,6 +10288,21 @@ rows:
         |
         ™
       min_conf: 282
+    third:
+      key: 45
+      key_prefix:
+      marker: "*"
+      part_no: 111 953 673
+      description: Securing washer
+      quantity: '2'
+      applicability: "|"
+      applicability_inline: false
+      type_and_model: _
+      text: 45 = *111 953 673 Securing washer ......-.ceeceeeeeeeceeeeeeees 2
+      continuation: |-
+        |
+        _
+      min_conf: 269
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
