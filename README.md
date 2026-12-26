@@ -211,6 +211,11 @@ prefilled GitHub issue instead.
 While the new site is a preview, set `noindex: true` in a layered config
 to add a "noindex, nofollow" tag to the new pages.
 
+A build outside oacdp.org (such as the preview) has none of the scan and PDF
+folders listed under `keep_files`. Set `scans_base_url: http://oacdp.org/` in
+a layered config and the old document pages' links into those folders point
+at oacdp.org instead (`src/_plugins/scan_links.rb`).
+
 ## Deploying
 
 If you wish to deploy from source you can execute the publish.sh

@@ -2,16 +2,6 @@
    Jost (self-hosted, weights 300-700, SIL Open Font License: jost-OFL.txt),
    ground #FAFAF8, white cards, accent #9E1B22, tan #B9AE97, dark drifting
    "Your bus" band with Pearl White text, lines #CFD3D4/#E4E6E6, muted #5B5F60. */
-@font-face { font-family: "Jost"; font-style: normal; font-weight: 300; font-display: swap;
-  src: url("jost-latin-300-normal.woff2") format("woff2"); }
-@font-face { font-family: "Jost"; font-style: normal; font-weight: 400; font-display: swap;
-  src: url("jost-latin-400-normal.woff2") format("woff2"); }
-@font-face { font-family: "Jost"; font-style: normal; font-weight: 500; font-display: swap;
-  src: url("jost-latin-500-normal.woff2") format("woff2"); }
-@font-face { font-family: "Jost"; font-style: normal; font-weight: 600; font-display: swap;
-  src: url("jost-latin-600-normal.woff2") format("woff2"); }
-@font-face { font-family: "Jost"; font-style: normal; font-weight: 700; font-display: swap;
-  src: url("jost-latin-700-normal.woff2") format("woff2"); }
 :root {
   --pp-ground: #FAFAF8; --pp-card: #FFFFFF; --pp-ink: #000000; --pp-muted: #5B5F60;
   --pp-line: #CFD3D4; --pp-line2: #E4E6E6; --pp-red: #9E1B22; --pp-tan: #B9AE97;
@@ -28,7 +18,7 @@ body.pp { margin: 0; background: var(--pp-ground); color: var(--pp-ink);
 .pp-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .pp-skip { position: absolute; left: -999px; top: 8px; background: #fff; padding: 8px 12px; z-index: 100; }
 .pp-skip:focus { left: 8px; }
-.pp-wrap { max-width: 1400px; margin: 0 auto; padding-left: 32px; padding-right: 32px; }
+.pp-wrap { max-width: 1320px; margin: 0 auto; padding-left: 32px; padding-right: 32px; }
 .pp :focus-visible { outline: 3px solid var(--pp-red); outline-offset: 2px; }
 
 /* header */
@@ -320,3 +310,25 @@ a.pp-tab { text-decoration: none; }
 .pp-machine { display: block; margin-top: 4px; color: var(--pp-ink, #111); }
 .pp-live { color: var(--pp-red, #9E1B22); font-weight: 600; }
 .pp-dring.pp-dring-norow { stroke-dasharray: 4 4; opacity: .7; }
+
+/* full screen drawing: the browser's full screen or the whole window (iPhone) */
+.pp-ibtn .pp-i-close { display: none; }
+.pp-dstage.pp-full .pp-i-open { display: none; }
+.pp-dstage.pp-full .pp-i-close { display: inline; }
+.pp-dstage.pp-full { position: fixed; inset: 0; z-index: 3000; margin: 0; border: 0; border-radius: 0; width: 100vw; height: 100vh; height: 100dvh;
+  display: flex; align-items: center; justify-content: center; background: #fff; }
+.pp-dstage.pp-full .pp-dsvg { width: auto; height: auto; max-width: 100%; max-height: 100%; }
+.pp-dstage.pp-full .pp-dbar { position: absolute; top: 12px; left: 12px; right: 12px; z-index: 2; }
+.pp-dstage.pp-full .pp-dchip { position: absolute; bottom: 16px; left: 16px; right: 16px; }
+html.pp-noscroll, html.pp-noscroll body { overflow: hidden; }
+
+/* leader lines and their end points: every key lights up, with or without its own shape */
+.pp-dleader { fill: #111; transition: fill .25s cubic-bezier(.2,.8,.2,1), opacity .25s; }
+.pp-dsvg.pp-hovering .pp-dleader { opacity: .4; }
+.pp-dleader.pp-hov, .pp-dleader.pp-sel, .pp-dsvg.pp-hovering .pp-dleader.pp-hov { fill: #9E1B22; opacity: 1; }
+.pp-dend { fill: rgba(158,27,34,.16); stroke: #9E1B22; stroke-width: 3; opacity: 0; pointer-events: none;
+  transform-box: fill-box; transform-origin: center; transition: opacity .25s; }
+.pp-dend.pp-hov, .pp-dend.pp-sel { opacity: 1; }
+.pp-dend.pp-sel { animation: pp-endpulse 1.6s cubic-bezier(.2,.8,.2,1) infinite; }
+@keyframes pp-endpulse { 0% { transform: scale(.6); opacity: 1; } 70% { transform: scale(1.4); opacity: .15; } 100% { transform: scale(1.4); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .pp-dend.pp-sel { animation: none; } }

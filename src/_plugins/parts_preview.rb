@@ -134,6 +134,8 @@ module PartsPreview
     boxes = {}
     labels = []
     scans = []
+    leaders = {}
+    ends = {}
     pages.each do |pg|
       fr = pg.fetch("frame")
       x0, y0, x1, y1 = fr.fetch("crop").map(&num)
@@ -153,6 +155,8 @@ module PartsPreview
         boxes[key.call(k)] = o ? [[o[0], nb[0]].min, [o[1], nb[1]].min, [o[2], nb[2]].max, [o[3], nb[3]].max] : nb
       end
       j.fetch("labels").each { |k, x, y| labels << [key.call(k), (num.call(x) + dx).round(1), num.call(y)] }
+      (j["leaders"] || {}).each { |k, d| (leaders[key.call(k)] ||= +"") << shift_path(path.call(d), dx) }
+      (j["ends"] || {}).each { |k, pts| (ends[key.call(k)] ||= []).concat(pts.map { |x, y| [(num.call(x) + dx).round(1), num.call(y)] }) }
       scans << pg.fetch("scan").merge("w" => pg["img_w"], "h" => pg["img_h"],
                                       "matrix" => scan_matrix(rot, x0, y0, sc, pg["img_w"], pg["img_h"], dx),
                                       "x" => dx, "cw" => w, "ch" => h)
@@ -167,9 +171,11 @@ module PartsPreview
     {
       "vw" => vw, "vh" => vh, "lines" => lines.join, "parts" => parts.map { |k, d| { "k" => k, "d" => d } }, "hits" => hits,
       "labels" => labels.map { |k, x, y| { "k" => k, "x" => x, "y" => y } },
+      "leaders" => leaders.map { |k, d| { "k" => k, "d" => d } },
+      "ends" => ends.flat_map { |k, pts| pts.map { |x, y| { "k" => k, "x" => x, "y" => y } } },
       "scan" => scans.first, "scans" => scans,
       # for the page script (no path data)
-      "js" => { "vw" => vw, "vh" => vh, "boxes" => boxes, "labels" => labels, "pdf" => scans.first["pdf"], "pdfs" => scans.map { |s| s["pdf"] } }
+      "js" => { "vw" => vw, "vh" => vh, "boxes" => boxes, "labels" => labels, "ends" => ends, "pdf" => scans.first["pdf"], "pdfs" => scans.map { |s| s["pdf"] } }
     }
   end
 
