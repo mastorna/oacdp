@@ -1,13 +1,16 @@
 ---
-title: Thanks, thanks, thanks
+title: Contributors and thanks
+layout: site
+nav: about
 ---
-<fieldset>
-
-  <legend>
-    Wow!  Who archived this stuff for us?
-  </legend>
-
-  <p>The following people have made meaningful contributions to
+<div class="st-wrap st-info">
+{% include info-nav.html here="thanks" %}
+<article class="st-prose">
+  <span class="st-kicker">Contributors</span>
+  <h1>Wow! Who archived this stuff for us?</h1>
+  <p class="st-lede">The people who lent, scanned and put together the documents in this archive.</p>
+  <section aria-label="Contributors">
+<p>The following people have made meaningful contributions to
      the Obsolete Air-Cooled Documentation Project, and are
      deserving of your gratitude.  Where possible these people are
      credited on the pages where their work appears, as well as on
@@ -27,7 +30,7 @@ title: Thanks, thanks, thanks
      hundreds of dollars across the nation without blinking an
      eye.</p>
 
-  <ul id="contributors">
+  <ul id="contributors" class="st-people">
     <li>Eric &amp; Barb</li>
     <li>Dave Easterwood</li> 
     <li>Thom Fitzpatrick</li> 
@@ -47,6 +50,11 @@ title: Thanks, thanks, thanks
      "this link is broken".  But any and all help improving the
      site is welcomed, and I thank you! </p>
 
-  <p>-Andrew Whitlock</p>
-
-</fieldset>
+  <p class="st-sig">— Andrew Whitlock</p>
+  </section>
+  <section aria-labelledby="new-h">
+    <h2 id="new-h">The interactive parts catalog</h2>
+    <p>The interactive Type 2 parts pages, living drawings and search are built from the scans above, which stay one click away on every page. They are being added in <a href="https://github.com/mastorna/oacdp">a fork of the project</a>, with Claude (Anthropic’s AI assistant) making the machine readings and drawings, for review by the maintainer, Elliott Johnson.</p>
+  </section>
+</article>
+</div>

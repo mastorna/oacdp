@@ -16,7 +16,7 @@
       <a href="{{ r }}parts/index.html"{% if include.nav == "parts" %} aria-current="page"{% endif %}>Parts</a>
       <a href="{{ r }}library.html"{% if include.nav == "library" %} aria-current="page"{% endif %}>Library</a>
       <a href="{{ r }}your-bus.html"{% if include.nav == "bus" %} aria-current="page"{% endif %}>Your bus</a>
-      <a href="{{ r }}aboutdoc.html">About</a>
+      <a href="{{ r }}aboutdoc.html"{% if include.nav == "about" %} aria-current="page"{% endif %}>About</a>
       <form action="{{ r }}parts/search.html" method="get" role="search">
         <label class="st-vh" for="st-q">Search parts</label>
         <input id="st-q" class="st-search" type="search" name="q" placeholder="Part number or part name">

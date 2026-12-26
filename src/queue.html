@@ -1,25 +1,27 @@
 ---
-title: upcoming
+title: Upcoming documents
+layout: site
+nav: about
 ---
-<fieldset>
-  <legend>Pending document queue</legend>
-  <p>
-    The following documents have been secured and are on the way by
+<div class="st-wrap st-info">
+{% include info-nav.html here="queue" %}
+<article class="st-prose">
+  <span class="st-kicker">Upcoming</span>
+  <h1>Pending document queue</h1>
+  <p class="st-lede">Documents that have been secured and are on their way to the archive.</p>
+  <section aria-label="Pending documents">
+    <p>The following documents have been secured and are on the way by
     mail or waiting to be scanned, or have their html generated.  You
-    can watch the progress on 
-    <a href="http://twitter.com/#search?q=%23oacdp">
-      <img alt="Follow oacdp on Twitter" src="http://twitter-badges.s3.amazonaws.com/twitter-a.png" />
-    </a>.
-  </p>
-  <ul id="queue">
+    can watch the progress on <a href="https://twitter.com/search?q=%23oacdp">Twitter (#oacdp)</a>.</p>
+    <ul id="queue" class="st-tiles">
     <li><a href="bayparts.html">A bay window parts manual from Thom</a></li>
     <li><a href="type181.html">A type 181 parts manual from Thom</a></li>
     <li><a href="type3.html">A type 3 parts manual from Thom</a></li>
     <li><a href="karmannghia.html">A karmann ghia parts manual from Thom</a></li>
-    <li><a href="type1part.html">A type 1 parts manual from Andrew Whitlock</a></li> 
-  </ul>
-  <p>
-    Please <a href="contact.html">drop us a line</a> if you 
-    might have something else to contribute :-)
-  </p>
-</fieldset>
+    <li><a href="type1part.html">A type 1 parts manual from Andrew Whitlock</a></li>
+    </ul>
+    <p>Please <a href="contact.html">drop us a line</a> if you
+    might have something else to contribute :-)</p>
+  </section>
+</article>
+</div>

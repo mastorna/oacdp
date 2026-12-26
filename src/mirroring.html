@@ -1,9 +1,17 @@
 ---
-title: Mirroring
+title: Mirroring and source
+layout: site
+nav: about
 ---
-<fieldset>
-  <legend>Mirroring</legend>
-  <p>Would you like to house a mirror locally on your computer or
+<div class="st-wrap st-info">
+{% include info-nav.html here="mirroring" %}
+<article class="st-prose">
+  <span class="st-kicker">Mirroring and source</span>
+  <h1>Mirroring the archive</h1>
+  <p class="st-lede">Keep your own copy of the OACDP, or build the site from its source.</p>
+  <section aria-labelledby="m-h">
+    <h2 id="m-h">Mirroring</h2>
+<p>Would you like to house a mirror locally on your computer or
      server?   A good method is with a utility
      called <a href="http://en.wikipedia.org/wiki/Rsync">rsync</a>,
      which most UNIX's have installed.  For windows machines
@@ -11,31 +19,29 @@ title: Mirroring
      via <a href="http://www.cygwin.com">cygwin</a>. To mirror
      OACDP I've setup a rsync server that can be used as
      follows:</p>
-  <pre class="cli">
-    rsync -avz rsync://oacdp.org/oacdp /path/to/a/local/directory
-  </pre>
+  <pre class="st-cli">rsync -avz rsync://oacdp.org/oacdp /path/to/a/local/directory</pre>
   <p>I suggest running this on a regular basis such as a unix cronjob.</p>
-  <h4>Current known mirrors</h4>
+  <h3>Current known mirrors</h3>
   <ul>
     <li>
       <a href="http://oacdp.freeweb7.com/">historical oacdp site</a> 
       (currently offline)
     </li>
   </ul>
-</fieldset>
-<fieldset>
-  <legend>Building from source</legend>
-  <p>
+  </section>
+  <section aria-labelledby="b-h">
+    <h2 id="b-h">Building from source</h2>
+<p>
     This website's source is published on 
-    <a href="http://github.com/elliottjohnson/oacdp" target="_BLANK">github</a>.  Feel free to
-    <a href="http://git-scm.com" target="_BLANK">clone</a> it via
-    <tt>git clone git://github.com/elliottjohnson/oacdp.git</tt>
+    <a href="http://github.com/elliottjohnson/oacdp">github</a>.  Feel free to
+    <a href="http://git-scm.com">clone</a> it via
+    <code>git clone git://github.com/elliottjohnson/oacdp.git</code>
   </p>
   <p>
-    The project uses <a href="http://webgen.rubyforge.org" target="_BLANK">
+    The project uses <a href="http://webgen.rubyforge.org">
     webgen 0.5</a> to render out the final html, which coupled with the
     overlay creates the site.  The command to render out the site is
-    <tt>webgen render</tt>.  This should be run in the root directory
+    <code>webgen render</code>.  This should be run in the root directory
     of the cloned repo.  Feel free to <a href="contact.html">email</a>
     if you have any questions about the process.
   </p>
@@ -54,4 +60,7 @@ title: Mirroring
     back into the project I'm <a href="contact.html">glad to accept</a>
     patches or pushes of your revisions.
   </p>
-</fieldset>
+    <p class="st-note">Since this page was written, the site has moved from webgen to Jekyll; the README in the source has the current build steps.</p>
+  </section>
+</article>
+</div>

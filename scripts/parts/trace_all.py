@@ -76,6 +76,14 @@ def main():
 
     tf = os.path.join(REPO, "data/parts", ED, "drawing-tuning.yml")
     tuning = {int(k): v for k, v in ((yaml.safe_load(open(tf)) or {}).get("pages") or {}).items()} if os.path.exists(tf) else {}
+    # callouts checked by eye: their added and dropped rings join the page's tuning
+    rf = os.path.join(REPO, "data/parts", ED, "callout-review.yml")
+    if os.path.exists(rf):
+        for k, v in ((yaml.safe_load(open(rf)) or {}).get("pages") or {}).items():
+            t = tuning.setdefault(int(k), {})
+            for f in ("add_labels", "drop_labels"):
+                if v.get(f):
+                    t[f] = list(t.get(f, [])) + list(v[f])
     turns = {}
     if a.reuse_turns and os.path.exists(os.path.join(out, "report.json")):
         for r in json.load(open(os.path.join(out, "report.json"))):
@@ -97,6 +105,10 @@ def main():
             print(f"PDF {n} ({number}): skipped")
             continue
         res["slug"] = slug
+        review = res.pop("review", None)
+        if review is not None:
+            os.makedirs(os.path.join(out, "review"), exist_ok=True)
+            json.dump(review, open(os.path.join(out, "review", "pdf-%03d.json" % n), "w"))
         json.dump(res, open(os.path.join(out, "pdf-%03d.json" % n), "w"), separators=(",", ":"))
         s = res["stats"]
         report.append({"slug": slug, "number": number, "pdf": n, "turn": res["frame"]["rotate"], "keys_found": s["keys_found"],

@@ -144,14 +144,35 @@ def learn_glyphs(inks):
     for d, s in samples.items():
         if len(s) >= 3:
             v = np.mean(s, 0); v = v - v.mean(); tm[d] = v / np.linalg.norm(v)
+            # the examples themselves too: the book letters its numbers in two
+            # styles (bold in circles, thin without), which one average blurs
+            tm["S_" + d] = np.stack(s[:400]).reshape(len(s[:400]), -1)
     return tm, {d: len(s) for d, s in samples.items()}
+
+
+def scores(g, tm):
+    """How well a blob matches each character: the better of the average shape
+    and the closest few real examples of it."""
+    out = {}
+    flat = g.reshape(-1)
+    for c, v in tm.items():
+        if c.startswith("S_"):
+            continue
+        s = float((g * v).sum())
+        ex = tm.get("S_" + c)
+        if ex is not None and len(ex) >= 3:
+            d = ex @ flat
+            k = min(3, len(d))
+            s = max(s, float(np.sort(d)[-k:].mean()))
+        out[c] = s
+    return out
 
 
 def classify(ink, tk, tm, thr=0.72, margin=0.06):
     txt = ""; low = 1.0
     for b in tk["blobs"]:
         g = glyph(ink, b)
-        sc = sorted(((float((g * v).sum()), d) for d, v in tm.items()), reverse=True)
+        sc = sorted(((s, d) for d, s in scores(g, tm).items()), reverse=True)
         if sc[0][0] < thr or (len(sc) > 1 and sc[0][0] - sc[1][0] < margin):
             return None, 0
         txt += sc[0][1]; low = min(low, sc[0][0])
@@ -179,6 +200,8 @@ def page_glyphs(ink, toks, tm):
     for ch, s in samples.items():
         if len(s) >= 2:
             v = np.mean(s, 0) + 0.5 * tm.get(ch, 0); v = v - v.mean(); out[ch] = v / np.linalg.norm(v)
+            mine = np.stack(s).reshape(len(s), -1)
+            out["S_" + ch] = np.concatenate([tm["S_" + ch], mine]) if ("S_" + ch) in tm else mine
     return out
 
 
@@ -227,10 +250,11 @@ def read_numbers(ink, keys, tm):
             if os.environ.get("TRACE_DEBUG3"):
                 print("crowded", tk["box"], file=sys.stderr)
             continue
-        gl = []
+        gl, glk = [], []
         for b in tk["blobs"]:
             g = glyph(ink, b)
-            gl.append({c: float((g * v).sum()) for c, v in tm.items()})
+            gl.append({c: float((g * v).sum()) for c, v in tm.items() if not c.startswith("S_")})
+            glk.append(scores(g, tm))
         strict = dict(min_mean=0.8, margin=0.08) if len(gl) == 1 else {}
         txt, sc = decode(gl, by_len.get(len(gl), []), **strict)
         if os.environ.get("TRACE_DEBUG3"):
@@ -242,6 +266,7 @@ def read_numbers(ink, keys, tm):
         # a letter hidden by a leader line: the digits alone, read as numbers
         if all(c in "0123456789" for c in texts) is False:
             alt = decode(gl, [t for t in by_len.get(len(gl), []) if t[0].isdigit()], **strict)
+        tk["glk"] = glk
         reads.append((tk, txt, sc, alt))
     letters = [txt[0] for _, txt, _, _ in reads if txt and txt[0].isalpha() and txt in texts]
     plain = [txt for _, txt, _, _ in reads if txt and txt[0].isdigit() and txt in texts]
@@ -261,7 +286,7 @@ def read_numbers(ink, keys, tm):
             # inside the list's range of keys a clear single digit is a callout
             return txt != "1" and (sc >= 0.93 or (sc >= 0.85 and int(txt) <= top_plain))
         return sc >= 0.85
-    found = []
+    found, left = [], []
     for tk, txt, sc, alt in reads:
         if prefix and (txt is None or txt[0].isdigit()) and alt and alt[0] and (prefix + alt[0]) in texts:
             txt, sc = prefix + alt[0], alt[1]
@@ -274,6 +299,48 @@ def read_numbers(ink, keys, tm):
             if k[0].isalpha() and int(k[1:]) > prefix_max + 10:
                 continue
             found.append({"k": int(k) if k.isdigit() else k[0] + " " + k[1:], "box": tk["box"], "conf": round(sc * 100, 1), "unlisted": True})
+        else:
+            left.append(tk)
+    # second pass, for numbers still unread: the closest real examples of each
+    # digit, and the list itself. A reading is taken when, of the near-best
+    # readings, exactly one is a key of the list not yet found on the drawing.
+    have = {str(f["k"]).replace(" ", "") for f in found}
+    second = []
+    for tk in left:
+        glk = tk["glk"]
+        cands = by_len.get(len(glk), [])
+        sc = sorted(((sum(g.get(c, -1) for g, c in zip(glk, x)) / len(x), x) for x in cands), reverse=True)
+        if not sc:
+            continue
+        best = sc[0][0]
+        if best < (0.80 if len(glk) == 1 else 0.68):
+            continue
+        near = [x for s, x in sc if best - s < 0.06]
+        if min(g.get(c, -1) for g, c in zip(glk, sc[0][1])) < 0.5:
+            continue
+        keyish = [x for x in near if x in texts and x not in have]
+        if prefix:
+            keyish += [prefix + x for x in near if x[0].isdigit() and (prefix + x) in texts and (prefix + x) not in have]
+        keyish = sorted(set(keyish))
+        if len(keyish) == 1 and not (keyish[0] == "1" and len(glk) == 1):
+            second.append((best, tk, keyish[0], True))
+            continue
+        # clear on its own: one reading well ahead of the rest (a key printed
+        # twice, or one the machine-read list is missing)
+        top = sc[0][1]
+        gap = best - sc[1][0] if len(sc) > 1 else 1
+        if gap >= 0.06 and best >= (0.88 if len(glk) == 1 else 0.80) and top != "1":
+            k = prefix + top if prefix and (prefix + top) in texts else top
+            if k in texts or unlisted_ok(top, best, len(glk)) or best >= 0.88:
+                if k[0].isdigit() and int(k) > max(top_plain, prefix_max) + 10:
+                    continue
+                second.append((best, tk, k, k in texts and k not in have))
+    for best, tk, x, fresh in sorted(second, key=lambda s: -s[0]):
+        if fresh and x in have:
+            continue
+        have.add(x)
+        key = texts[x] if x in texts else (int(x) if x.isdigit() else x[0] + " " + x[1:])
+        found.append({"k": key, "box": tk["box"], "conf": round(best * 100, 1), "second_pass": True, **({} if x in texts else {"unlisted": True})})
     return found
 
 
@@ -636,17 +703,18 @@ def path_for(mask, off, tr, thr=0.5, sig=1.4, tol=1.2, up=2):
     return "".join(d)
 
 
-def clear_edges(ink, band=0.12):
+def clear_edges(ink, band=0.12, scale=1.0):
     """The page without the dark grain along its edges (the scanner's shadow of
     the page border). Ink near the edges that is joined, through small gaps, to
     an edge of the image is that shadow: it goes when nearly all of it lies in
     the edge band; where it reaches the drawing, only its small specks in the
     band go. Lines of the drawing itself are left alone."""
     import cv2
+    k9, k41, k61 = (max(3, int(round(k * scale)) | 1) for k in (9, 41, 61))
     h, w = ink.shape
     bh, bw = int(h * band), int(w * band)
     inband = np.zeros_like(ink); inband[:bh, :] = True; inband[-bh:, :] = True; inband[:, :bw] = True; inband[:, -bw:] = True
-    grown = cv2.dilate(ink.astype(np.uint8), np.ones((9, 9), np.uint8)) > 0
+    grown = cv2.dilate(ink.astype(np.uint8), np.ones((k9, k9), np.uint8)) > 0
     lab, n = ndimage.label(grown, structure=np.ones((3, 3)))
     if n == 0:
         return ink
@@ -658,13 +726,13 @@ def clear_edges(ink, band=0.12):
     inb = ndimage.sum(ink & inband, lab, range(1, n + 1))
     specks, m = ndimage.label(ink, structure=np.ones((3, 3)))
     ssz = ndimage.sum(ink, specks, range(1, m + 1))
-    small = np.zeros(m + 1, bool); small[1:] = ssz < 90   # grain specks; a printed digit is bigger
+    small = np.zeros(m + 1, bool); small[1:] = ssz < 90 * scale * scale   # grain specks; a printed digit is bigger
     # grain: specks crowded together (a printed number or a line end stands alone)
     sm = small[specks].astype(np.float32)
-    grainy = cv2.blur(sm, (61, 61)) > 0.10
+    grainy = cv2.blur(sm, (k61, k61)) > 0.10
     # the solid shadow of a page edge: ink covering most of the paper around it
-    shadow = cv2.blur(ink.astype(np.float32), (41, 41)) > 0.45
-    near_grain = cv2.dilate(grainy.astype(np.uint8), np.ones((61, 61), np.uint8)) > 0
+    shadow = cv2.blur(ink.astype(np.float32), (k41, k41)) > 0.45
+    near_grain = cv2.dilate(grainy.astype(np.uint8), np.ones((k61, k61), np.uint8)) > 0
     for c in edge:
         reg = lab == c
         if inb[c - 1] >= 0.9 * tot[c - 1]:
@@ -675,6 +743,25 @@ def clear_edges(ink, band=0.12):
             # fold or the edge of a page lying on another shows mid-page too
             out[reg & small[specks] & grainy] = False
             out[reg & shadow & near_grain] = False
+    return out
+
+
+def unread_marks(ink, nums, tm):
+    """Number-like marks the reader did not take, for a person to look at:
+    one to three digit-sized blobs, not on a number already read."""
+    ink = erase_lines(ndimage.median_filter(ink, size=3))
+    out = []
+    for tk in digit_tokens(ink):
+        if not 1 <= len(tk["blobs"]) <= 3:
+            continue
+        x0, y0, x1, y1 = tk["box"]
+        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+        if any(abs(n["cx"] - cx) < 25 and abs(n["cy"] - cy) < 25 for n in nums):
+            continue
+        best = [max(scores(glyph(ink, b), tm).items(), key=lambda kv: kv[1]) for b in tk["blobs"]]
+        if min(s for _, s in best) < 0.55 or sum(s for _, s in best) / len(best) < 0.65:
+            continue
+        out.append([int(x0), int(y0), int(x1), int(y1), "".join(c for c, _ in best)])
     return out
 
 
@@ -757,6 +844,10 @@ def trace(image, pdf_page, keys, tm, turn=None, tune=None):
         "leaders": leaders,
         "ends": {str(k): [[round((x - X0) * SCALE, 1), round((y - Y0) * SCALE, 1)] for x, y in pts]
                  for k, pts in ends.items() if X0 <= pts[0][0] <= X1},
+        # for review only (trace_all.py writes it to its own file): marks not
+        # read, and readings from the riskier rules, in turned-page pixels
+        "review": {"turn": rot, "unread": unread_marks(ink, nums, tm),
+                   "risky": [[str(n["k"]), [int(v) for v in n["box"]]] for n in nums if n.get("second_pass") or n.get("unlisted")]},
         "stats": {"keys_in_list": len(keys), "keys_found": len(found), "shapes": len(parts), "hand_tuned": bool(tune),
                   "missing": sorted(map(str, set(keys) - set(found))),
                   "method": "automatic: digit shapes learned from the book, callouts filtered by list keys; each key\u2019s part found by flooding along the ink from its leader"},
