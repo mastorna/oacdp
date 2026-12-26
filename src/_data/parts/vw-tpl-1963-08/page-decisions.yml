@@ -61,3 +61,29 @@ decisions:
     duplicates:
       - { pdf_pages: [251, 279], same_as_offset: -70 }   # 251 = 181 ... 279 = 209
     prefer_copy: [254, 260, 270]                         # full fold-outs: 184, 190, 200 become the duplicates
+
+  - id: unlinked-drawings-by-callouts
+    decided: 2026-12-25
+    decided_by: Claude, asked by the project owner to find the missing drawings
+    reason: >-
+      Seven illustrations had no drawing page in the map although their
+      drawings are in the PDF: the footer reading missed "Illustration N" on
+      these pages (or typed them "other"). Each page sits just before the
+      illustration's own parts list, and the callout numbers read on it are
+      that list's keys (scripts/parts/trace_drawing.py, reading only numbers
+      that are keys of the illustration; counts below).
+    checked: >-
+      Machine matching of callout numbers against each illustration's keys
+      (2026-12-25), then all eight pages looked at on the page images by
+      Claude: each is an exploded drawing whose footer prints that
+      illustration (A18, 30, 34, 48, 56, A56, 61, 62). Not yet confirmed by
+      a person.
+    pages:
+      - { pdf_page: 138, illustration: "18+A18", page_type: drawing }   # 28 of the list's 57 keys read on it
+      - { pdf_page: 315, illustration: "30", page_type: drawing }   # 62 of the list's 66 keys read on it
+      - { pdf_page: 373, illustration: "34", page_type: drawing }   # 22 of the list's 30 keys read on it
+      - { pdf_page: 553, illustration: "48", page_type: drawing }   # 14 of the list's 18 keys read on it
+      - { pdf_page: 639, illustration: "56+A56", page_type: drawing }   # 56 of the list's 83 keys read on it
+      - { pdf_page: 641, illustration: "56+A56", page_type: drawing }   # 33 of the list's 83 keys read on it
+      - { pdf_page: 721, illustration: "61", page_type: drawing }   # 42 of the list's 44 keys read on it
+      - { pdf_page: 733, illustration: "62", page_type: drawing }   # 6 of the list's 16 keys read on it

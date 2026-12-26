@@ -100,7 +100,11 @@ def main():
         report.append({"slug": slug, "number": number, "pdf": n, "turn": res["frame"]["rotate"], "keys_found": s["keys_found"],
                        "keys_in_list": s["keys_in_list"], "shapes": s["shapes"], "seconds": round(time.time() - t0, 1)})
         print(f"PDF {n} ({number}): turn {res['frame']['rotate']}, {s['keys_found']}/{s['keys_in_list']} keys, {s['shapes']} shapes, {time.time() - t0:.0f}s")
-    json.dump(report, open(os.path.join(out, "report.json"), "w"), indent=1)
+    rp = os.path.join(out, "report.json")
+    if a.only and os.path.exists(rp):   # keep the other pages' entries
+        done = {r["pdf"] for r in report}
+        report = sorted([r for r in json.load(open(rp)) if r["pdf"] not in done] + report, key=lambda r: r["pdf"])
+    json.dump(report, open(rp, "w"), indent=1)
 
 
 if __name__ == "__main__":
