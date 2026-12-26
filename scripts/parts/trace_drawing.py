@@ -191,8 +191,13 @@ def read_numbers(ink, keys, tm):
     toks = digit_tokens(ink)
     tm = page_glyphs(ink, toks, tm)
     texts = {str(k).replace(" ", ""): k for k in keys}
+    # every number a callout could be, not only the list's keys: a callout whose
+    # key the list is missing must not be "corrected" into a similar key that it has
+    universe = set(texts) | {str(n) for n in range(1, 200)}
+    if any(t[0].isalpha() for t in texts):
+        universe |= {L + str(n) for L in {t[0] for t in texts if t[0].isalpha()} for n in range(1, 200)}
     by_len = {}
-    for txt in texts:
+    for txt in universe:
         by_len.setdefault(len(txt), []).append(txt)
     reads = []
     H, W = ink.shape
@@ -212,11 +217,10 @@ def read_numbers(ink, keys, tm):
         alt = None
         # a letter hidden by a leader line: the digits alone, read as numbers
         if all(c in "0123456789" for c in texts) is False:
-            dig = [t for t in texts if t[0].isalpha() and len(t) == len(gl) + 1]
-            alt = decode(gl, [t[1:] for t in dig] + [t for t in by_len.get(len(gl), []) if t[0].isdigit()], **strict)
+            alt = decode(gl, [t for t in by_len.get(len(gl), []) if t[0].isdigit()], **strict)
         reads.append((tk, txt, sc, alt))
-    letters = [txt[0] for _, txt, _, _ in reads if txt and txt[0].isalpha()]
-    plain = [txt for _, txt, _, _ in reads if txt and txt[0].isdigit()]
+    letters = [txt[0] for _, txt, _, _ in reads if txt and txt[0].isalpha() and txt in texts]
+    plain = [txt for _, txt, _, _ in reads if txt and txt[0].isdigit() and txt in texts]
     prefix = None
     if letters:
         top = max(set(letters), key=letters.count)
@@ -226,7 +230,7 @@ def read_numbers(ink, keys, tm):
     for tk, txt, sc, alt in reads:
         if prefix and (txt is None or txt[0].isdigit()) and alt and alt[0] and (prefix + alt[0]) in texts:
             txt, sc = prefix + alt[0], alt[1]
-        if txt:
+        if txt and txt in texts:
             found.append({"k": texts[txt], "box": tk["box"], "conf": round(sc * 100, 1)})
     return found
 
@@ -274,16 +278,20 @@ def drawing_box(ink, nums, pad=220, edge=40):
     xs0 = min(n["box"][0] for n in nums); ys0 = min(n["box"][1] for n in nums)
     xs1 = max(n["box"][2] for n in nums); ys1 = max(n["box"][3] for n in nums)
     P = [max(edge, xs0 - pad), max(edge, ys0 - pad), min(w - edge, xs1 + pad), min(h - edge, ys1 + pad)]
-    sub = ink[P[1]:P[3], P[0]:P[2]]
-    lab, n = ndimage.label(sub, structure=np.ones((3, 3)))
-    sz = ndimage.sum(sub, lab, range(1, n + 1))
+    lab, n = ndimage.label(ink, structure=np.ones((3, 3)))
+    sz = ndimage.sum(ink, lab, range(1, n + 1))
+    inside = np.unique(lab[P[1]:P[3], P[0]:P[2]])
     box = list(P)
-    for i, sl in enumerate(ndimage.find_objects(lab)):
-        if sl is None or sz[i] < 1000:
+    obs = ndimage.find_objects(lab)
+    for c in inside.tolist():
+        if not c or sz[c - 1] < 1000:
             continue
-        x0, y0 = sl[1].start + P[0], sl[0].start + P[1]
-        x1, y1 = sl[1].stop + P[0], sl[0].stop + P[1]
-        # an outline cut by the window: follow it out (within the page, minus its edges)
+        sl = obs[c - 1]
+        # an outline the window cuts through: take it whole, but grow at most
+        # `grow` px past the window, so dark page edges and grain stay out
+        grow = 600
+        x0 = max(sl[1].start, P[0] - grow); y0 = max(sl[0].start, P[1] - grow)
+        x1 = min(sl[1].stop, P[2] + grow); y1 = min(sl[0].stop, P[3] + grow)
         box = [min(box[0], x0), min(box[1], y0), max(box[2], x1), max(box[3], y1)]
     return [max(edge, box[0] - 24), max(edge, box[1] - 24), min(w - edge, box[2] + 24), min(h - edge, box[3] + 24)]
 
@@ -345,12 +353,23 @@ def path_for(mask, off, tr, thr=0.5, sig=1.4, tol=1.2, up=2):
     return "".join(d)
 
 
-def trace(image, pdf_page, keys, tm, turn=None):
+def trace(image, pdf_page, keys, tm, turn=None, tune=None):
+    """tune: a page's hand corrections (drawing-tuning.yml), in turned-page pixels."""
+    tune = tune or {}
+    if turn is None and tune.get("turn") is not None:
+        turn = tune["turn"]
     im = Image.open(image)
     raw = np.array(im.convert("L")) < 128
     rot, score, nums = best_turn(raw, keys, [turn] if turn is not None else [90, 0, 270], tm)
     ink = turned(raw, rot)
     nums = dedupe(nums)
+    # hand corrections to the rings
+    near = lambda n, x, y: abs(n["cx"] - x) < 40 and abs(n["cy"] - y) < 40
+    for k, x, y in tune.get("drop_labels", []):
+        nums = [n for n in nums if not (str(n["k"]) == str(k) and near(n, x, y))]
+    for k, x, y in tune.get("add_labels", []):
+        k = int(k) if str(k).isdigit() else str(k)
+        nums.append({"k": k, "box": [x - 15, y - 12, x + 15, y + 12], "conf": 100.0, "cx": x, "cy": y, "hand": True})
     X0, Y0, X1, Y1 = drawing_box(ink, nums)
     sub = ink.copy(); sub[:, :X0] = False; sub[:, X1:] = False; sub[:Y0, :] = False; sub[Y1:, :] = False
     lab, n = ndimage.label(sub, structure=np.ones((3, 3)))
@@ -366,6 +385,17 @@ def trace(image, pdf_page, keys, tm, turn=None):
             if (sl[0].stop - sl[0].start) * (sl[1].stop - sl[1].start) > 0.12 * area:
                 continue
             owner[c] = k
+    # hand corrections to the shapes: drop a key's shape, or give a key the outline under a point
+    for k in tune.get("no_shape", []):
+        owner = {c: kk for c, kk in owner.items() if str(kk) != str(k)}
+    for k, pts in (tune.get("shapes") or {}).items():
+        k = int(k) if str(k).isdigit() else str(k)
+        for x, y in pts:
+            win = lab[max(0, y - 15):y + 16, max(0, x - 15):x + 16]
+            ids, cnt = np.unique(win[win > 0], return_counts=True)
+            if not len(ids):
+                raise ValueError(f"PDF {pdf_page}: no ink near ({x}, {y}) for key {k}")
+            owner[int(ids[np.argmax(cnt)])] = k
     tr = lambda x, y: ((x - X0) * SCALE, (y - Y0) * SCALE)
     parts, boxes, lines = {}, {}, []
     for i, sl in enumerate(ob):
@@ -390,7 +420,7 @@ def trace(image, pdf_page, keys, tm, turn=None):
         "parts": parts,
         "boxes": {k: [round(v) for v in b] for k, b in boxes.items()},
         "labels": sorted(labels, key=lambda l: (l[0], l[1])),
-        "stats": {"keys_in_list": len(keys), "keys_found": len(found), "shapes": len(parts),
+        "stats": {"keys_in_list": len(keys), "keys_found": len(found), "shapes": len(parts), "hand_tuned": bool(tune),
                   "missing": sorted(map(str, set(keys) - set(found))),
                   "method": "automatic: digit shapes learned from the book, callouts filtered by list keys; leader-line shape assignment"},
     }

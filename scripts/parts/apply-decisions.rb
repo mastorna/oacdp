@@ -19,8 +19,10 @@ DECIDABLE = %w[illustration printed_page page_type].freeze
 data = Parts.load(map_path)
 map = data["pages"]
 changed = []
+titles = {}
 (Parts.load(dec_path)["decisions"] || []).each do |d|
   next if only.any? && !only.include?(d["id"])
+  (d["illustration_titles"] || {}).each { |num, tt| titles[num.to_s] = [tt["title"], "decision #{d['id']}: #{tt['source']}"] }
   (d["pages"] || []).each do |dp|
     e = map.find { |p| p["pdf_page"] == dp["pdf_page"] } or abort "decision #{d['id']}: no PDF page #{dp['pdf_page']}"
     next if e["decision"] == d["id"] && DECIDABLE.all? { |f| !dp.key?(f) || e[f] == dp[f] }
@@ -43,6 +45,7 @@ data["illustrations"] = Book.illustrations(map.reject { |p| p["duplicate_of"] })
   was = old[i["number"]] || {}
   # a decided page that now comes first has no title of its own: keep the illustration's title
   %w[title title_source].each { |f| i[f] = was[f] if i[f].nil? }
+  i["title"], i["title_source"] = titles[i["number"]] if titles.key?(i["number"])
   i.merge("notes" => was["notes"] || [], "footer_says_this_illustration" => footer_pages)
 end
 Parts.dump(map_path, data)

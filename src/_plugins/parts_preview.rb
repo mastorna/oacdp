@@ -14,6 +14,7 @@
 # Every value shown is an unverified machine (or AI) reading.
 
 require "json"
+require "set"
 require "yaml"
 require "date"
 
@@ -240,10 +241,15 @@ module PartsPreview
           end
           unless traced.empty?
             living = PartsPreview.drawing_for(traced)
-            living_source = "machine"
+            living_source = traced.any? { |pg| pg["json"].dig("stats", "hand_tuned") } ? "tuned" : "machine"
           end
         end
         markers = [] if living
+        if living
+          # a ring whose key has no row: the machine reading of the list missed it
+          row_keys = rows.map { |r| r["key"].to_s }.to_set
+          living["labels"].each { |l| l["row"] = row_keys.include?(l["k"]) }
+        end
         group = groups.find { |g| g["id"] == i["main_group"] }
         agree = rows.count { |r| r["conf"] == "agree" }
         summary = {

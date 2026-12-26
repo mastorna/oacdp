@@ -74,6 +74,8 @@ def main():
         np.savez(gl, **tm)
     tm = dict(np.load(gl))
 
+    tf = os.path.join(REPO, "data/parts", ED, "drawing-tuning.yml")
+    tuning = {int(k): v for k, v in ((yaml.safe_load(open(tf)) or {}).get("pages") or {}).items()} if os.path.exists(tf) else {}
     turns = {}
     if a.reuse_turns and os.path.exists(os.path.join(out, "report.json")):
         for r in json.load(open(os.path.join(out, "report.json"))):
@@ -86,7 +88,7 @@ def main():
             keys = set()
         with tempfile.TemporaryDirectory() as td:
             img, _ = page_image(a.pdf, n, td)
-            res = T.trace(img, n, keys, tm, turns.get(n)) if keys else None
+            res = T.trace(img, n, keys, tm, turns.get(n) if n not in tuning else None, tuning.get(n)) if keys else None
         if res is None or res["stats"]["keys_found"] < 3:
             if os.path.exists(os.path.join(out, "pdf-%03d.json" % n)):
                 os.remove(os.path.join(out, "pdf-%03d.json" % n))

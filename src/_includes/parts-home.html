@@ -27,7 +27,7 @@
         <span class="pp-ill-num pp-num">{{ s.number }}</span>
         <span class="pp-ill-body">
           <span class="pp-ill-title">{{ s.title | default: "Untitled illustration" }}</span>
-          <span class="pp-ill-meta pp-num">{{ s.rows }} rows{% if s.rows > 0 %} · {{ s.agree | times: 100 | divided_by: s.rows }}% readings agree{% endif %} · {% if s.drawings > 0 %}{{ s.drawings }} drawing page{% if s.drawings > 1 %}s{% endif %}{% if s.fold_out %} (fold-out){% endif %}{% else %}no drawing page found{% endif %}{% if s.source == "ai" %} · read by AI, not yet checked{% endif %}{% if s.living %} · <b class="pp-live">interactive drawing</b>{% endif %}</span>
+          <span class="pp-ill-meta pp-num">{{ s.rows }} rows{% if s.rows > 0 %} · {{ s.agree | times: 100 | divided_by: s.rows }}% readings agree{% endif %} · {% if s.drawings > 0 %}{{ s.drawings }} drawing page{% if s.drawings > 1 %}s{% endif %}{% if s.fold_out %} (fold-out){% endif %}{% else %}no drawing page found{% endif %}{% if s.source == "ai" %} · read by AI, not yet checked{% endif %}{% if s.living %} · <b class="pp-live">interactive drawing{% if s.living == "tuned" or s.living == "hand" %}, checked{% endif %}</b>{% endif %}</span>
         </span>
       </a>
     </li>

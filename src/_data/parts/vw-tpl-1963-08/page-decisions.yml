@@ -87,3 +87,18 @@ decisions:
       - { pdf_page: 641, illustration: "56+A56", page_type: drawing }   # 33 of the list's 83 keys read on it
       - { pdf_page: 721, illustration: "61", page_type: drawing }   # 42 of the list's 44 keys read on it
       - { pdf_page: 733, illustration: "62", page_type: drawing }   # 6 of the list's 16 keys read on it
+
+  - id: demo-illustration-titles
+    decided: 2026-12-25
+    decided_by: Claude, asked by the project owner to fix the demo illustrations
+    reason: >-
+      Titles of the demo illustrations that the contents-page reading got
+      wrong or missed. Titles are as the book prints them.
+    checked: >-
+      Read from the PDF's text layer of the contents pages (PDF 408, 572),
+      and the page image of PDF 721 (its heading). Not yet confirmed by a
+      person.
+    illustration_titles:
+      "42": { title: "Mouldings; Instrument panel fittings and rear view mirror", source: "contents page PDF 408 (text layer: Mouldihgs, recir)" }
+      "52": { title: "Starting motor", source: "contents page PDF 572" }
+      "61": { title: "Sliding door", source: "heading of the drawing page PDF 721" }
