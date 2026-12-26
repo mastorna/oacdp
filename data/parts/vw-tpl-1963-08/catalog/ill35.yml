@@ -4,7 +4,7 @@
 edition:
   id: vw-tpl-1963-08
   title: VW Transporter Parts List 1960-1967 (August 1963)
-  source_file: August 1963 VW Transporter Parts List 1960-1967.pdf
+  source_file: August_1963_VW_Transporter_Parts_List_1960-1967.pdf
   source_sha256: 9ca023e3b7704c381f4f8f21fe8c02e9d993d4c519952de89595786fa95611a9
 illustration:
   number: '35'
@@ -16,19 +16,28 @@ illustration:
     - 381
   lists:
     pdf_pages:
+    - 382
     - 383
     - 384
     - 385
     - 386
     - 387
 conventions:
-  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4). No AI or person reading.'
+  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4; third = tesseract 5 on the page enlarged 1.5 times, used only to break ties). No AI or person reading.'
   part_no: the chosen reading's part number with the book's usual spacing ("211 609 237 C") when its shape is recognised, otherwise as read; each reading's raw text is in readings
-  confidence: '"readings agree" or "needs checking"; computed only from the two machine readings and the part-number shape rules'
+  confidence: '"readings agree" or "needs checking"; computed only from the machine readings and the part-number shape rules. Where the two main readings differ and the third reads a field as one of them, two of three agree and that value is used (reason third_reading_decided)'
   cross_edition: 'Main Group 6 only: whether the part number also appears in tesseract''s reading of the site''s 1958-67 scans. Not found does not mean wrong.'
   position: 'suggested: a keyed row starts a position; following rows without a key join it'
   status: unverified until a person confirms or corrects the row
 pages:
+- pdf_page: 382
+  printed_page: 7-13
+  revision_stamp: Typ 2 29/67
+  stamp_readings:
+    pdf_text:
+    tesseract:
+    footer: Typ 2 29/67
+  stamp_status: unverified
 - pdf_page: 383
   printed_page: 7-14
   revision_stamp:
@@ -71,6 +80,42 @@ pages:
   stamp_status: unverified
 callouts: []
 positions:
+- id: ill35-k1
+  label: Key 1
+  key: 1
+  status: suggested
+- id: ill35-k2
+  label: Key 2
+  key: 2
+  status: suggested
+- id: ill35-k3
+  label: Key 3
+  key: 3
+  status: suggested
+- id: ill35-k4
+  label: Key 4
+  key: 4
+  status: suggested
+- id: ill35-k6
+  label: Key 6
+  key: 6
+  status: suggested
+- id: ill35-k7
+  label: Key 7
+  key: 7
+  status: suggested
+- id: ill35-k8
+  label: Key 8
+  key: 8
+  status: suggested
+- id: ill35-k11
+  label: Key 11
+  key: 11
+  status: suggested
+- id: ill35-k10
+  label: Key 10
+  key: 10
+  status: suggested
 - id: ill35-k43
   label: Key 43
   key: 43
@@ -102,14 +147,6 @@ positions:
 - id: ill35-k21
   label: Key 21
   key: 21
-  status: suggested
-- id: ill35-k2
-  label: Key 2
-  key: 2
-  status: suggested
-- id: ill35-k10
-  label: Key 10
-  key: 10
   status: suggested
 - id: ill35-k25
   label: Key 25
@@ -363,10 +400,6 @@ positions:
   label: Key 90
   key: 90
   status: suggested
-- id: ill35-k4
-  label: Key 4
-  key: 4
-  status: suggested
 - id: ill35-k92
   label: Key 92
   key: 92
@@ -380,6 +413,1600 @@ positions:
   key: 95
   status: suggested
 rows:
+- id: ill35-7-13-01
+  edition: vw-tpl-1963-08
+  printed_page: 7-13
+  pdf_page: 382
+  row_order: 1
+  key: 1
+  key_prefix:
+  marker:
+  part_no: 111 707 105
+  part_no_norm: '111707105'
+  description: Bumper. front
+  quantity: '1'
+  applicability: up to Chassis No, 384 999 . seas
+  applicability_inline: true
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill35-k1
+  position_status: suggested
+  bbox_px:
+  - 451
+  - 677
+  - 2418
+  - 780
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key: 1
+      key_prefix:
+      marker:
+      part_no: 111 707105
+      description: Bumper. front
+      quantity: '1'
+      applicability: up to Chassis No. 384 999
+      applicability_inline: true
+      type_and_model:
+      text: 1 111 707105 Bumper. front up to Chassis No. 384 999 ••.••••• 1
+      continuation:
+      min_conf: 381
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211707105'
+      description: "| Bumper, front"
+      quantity:
+      applicability: up to Chassis No. 384999 2.0.4
+      applicability_inline: true
+      type_and_model:
+      text: 211707105 | Bumper, front up to Chassis No. 384999 2.0.4...
+      continuation:
+      min_conf: 576
+    third:
+      key: 21
+      key_prefix:
+      marker:
+      part_no: 707 105
+      description: _ Bumper, front
+      quantity:
+      applicability: up to Chassis No, 384 999 . seas
+      applicability_inline: true
+      type_and_model:
+      text: 21 707 105 _ Bumper, front up to Chassis No, 384 999 . seas we
+      continuation:
+      min_conf: 500
+  disagreements:
+  - part_no
+  confidence: needs checking
+  confidence_reasons:
+  - part_no_differs
+  - third_reading_decided
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '7'
+  illustration: '35'
+  cross_edition: not_available
+- id: ill35-7-13-02
+  edition: vw-tpl-1963-08
+  printed_page: 7-13
+  pdf_page: 382
+  row_order: 2
+  key: 2
+  key_prefix:
+  marker:
+  part_no: 211 707 105 D
+  part_no_norm: 211707105D
+  description: Bumper, front
+  quantity: '1'
+  applicability: |-
+    from Chassis No. 385 000
+    (from Chassis No. 385 000 up to 215190 000
+  applicability_inline: false
+  chassis_from:
+    printed: 385 000
+    seq: 385000
+    format: 6-digit
+  chassis_to:
+    printed: '215190'
+    seq: 215190
+    format: 6-digit
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill35-k2
+  position_status: suggested
+  bbox_px:
+  - 453
+  - 795
+  - 2418
+  - 978
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key: 2
+      key_prefix:
+      marker:
+      part_no: 211707105 D
+      description: ". Bumper, front"
+      quantity: '1'
+      applicability: |-
+        from Chassis No. 385 000
+        (from Chassis No. 385 000 up to 215190 000
+      applicability_inline: false
+      type_and_model:
+      text: 2 211707105 D . Bumper, front ........•...•.........•.•...•... 1
+      continuation: |-
+        from Chassis No. 385 000
+        (from Chassis No. 385 000 up to 215190 000
+      min_conf: 383
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211707105 D
+      description: Bumper, front
+      quantity:
+      applicability: |-
+        from Chassis No. 385 G00
+        (from Chassis No. 385 000 up to 215.190 000
+      applicability_inline: false
+      type_and_model:
+      text: 211707105 D Bumper, front ........c0 esse cee eee e teen enn eees
+      continuation: |-
+        from Chassis No. 385 G00
+        (from Chassis No. 385 000 up to 215.190 000
+      min_conf: 598
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211707105 D
+      description: _ Bumper, —
+      quantity:
+      applicability: from Chassis front bebe No. hace 385 G00 nner eect eee . aeeeebe beens
+      applicability_inline: true
+      type_and_model:
+      text: 211707105 D _ Bumper, — from Chassis front bebe No. hace 385 G00 nner eect eee . aeeeebe beens
+      continuation: "(from Chassis No. 385 000 up to 215. 190 000"
+      min_conf: 598
+  disagreements:
+  - applicability
+  confidence: needs checking
+  confidence_reasons:
+  - applicability_differs
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '7'
+  illustration: '35'
+  cross_edition: not_available
+- id: ill35-7-13-03
+  edition: vw-tpl-1963-08
+  printed_page: 7-13
+  pdf_page: 382
+  row_order: 3
+  key:
+  key_prefix:
+  marker:
+  part_no: 241 244
+  part_no_norm: '241244'
+  description: the following parts ara
+  quantity: '1'
+  applicability: 'additionally required:'
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill35-k2
+  position_status: suggested
+  bbox_px:
+  - 789
+  - 928
+  - 2418
+  - 1115
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 241 244
+      description: the following parts ara
+      quantity:
+      applicability: 'additionally required:'
+      applicability_inline: false
+      type_and_model:
+      text: fortypes 241, 244 the following parts ara
+      continuation: 'additionally required:'
+      min_conf: 894
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: '241'
+      description: 'required: 244 the following parts are'
+      quantity: '1'
+      applicability: '214 additionally 707. 212A Molding right : — Bumper; front'
+      applicability_inline: false
+      type_and_model:
+      text: 'for types 241, required: 244 the following parts are'
+      continuation: '214 additionally 707. 212A Molding right : — Bumper; front 1'
+      min_conf: 845
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 241 244
+      description: the following parts are.
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: for types 241, 244 the following parts are.
+      continuation:
+      min_conf: 841
+  disagreements:
+  - part_no
+  - applicability
+  confidence: needs checking
+  confidence_reasons:
+  - part_no_differs
+  - bad_shape
+  - applicability_differs
+  - colour_date_lines
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '7'
+  illustration: '35'
+  cross_edition: not_available
+- id: ill35-7-13-04
+  edition: vw-tpl-1963-08
+  printed_page: 7-13
+  pdf_page: 382
+  row_order: 4
+  key:
+  key_prefix:
+  marker:
+  part_no: 241 707 211
+  part_no_norm: '241707211'
+  description: Molding left - Bumper, front
+  quantity: '1'
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill35-k2
+  position_status: suggested
+  bbox_px:
+  - 790
+  - 1062
+  - 2418
+  - 1154
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214 241
+      description: 7rrl 707 211 212 A C Molding Molding left righf - Bumper, Bumper, front front
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ". 214 241 7rrl 707 211 212 A C Molding Molding left righf - Bumper, Bumper, front front 1) 1"
+      continuation:
+      min_conf: 152
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 241 707211
+      description: "© Molding left - Bumper, front"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 241 707.211 © Molding left - Bumper, front 1)
+      continuation:
+      min_conf: 846
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '214707'
+      description: 'additionally 212A required: Molding right— Bumper; front'
+      quantity: '1'
+      applicability: "(241707211 C Molding left - Bumper, front"
+      applicability_inline: false
+      type_and_model:
+      text: '214707 additionally 212A required: Molding right— Bumper; front 1'
+      continuation: "(241707211 C Molding left - Bumper, front 1)"
+      min_conf: 887
+  disagreements:
+  - part_no
+  confidence: needs checking
+  confidence_reasons:
+  - part_no_differs
+  - bad_shape
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '7'
+  illustration: '35'
+  cross_edition: not_available
+- id: ill35-7-13-05
+  edition: vw-tpl-1963-08
+  printed_page: 7-13
+  pdf_page: 382
+  row_order: 5
+  key: 3
+  key_prefix:
+  marker:
+  part_no: 213 707 105 B
+  part_no_norm: 213707105B
+  description: Bumper, .front (bumper guard)
+  quantity: '1'
+  applicability: "(irom Chassis No. 385 000 up lo 215 190 000"
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes:
+  - M 176
+  type_and_model: M 17S, M 176
+  position: ill35-k3
+  position_status: suggested
+  bbox_px:
+  - 453
+  - 1176
+  - 2418
+  - 1316
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key: 3
+      key_prefix:
+      marker:
+      part_no: 213 707105 B
+      description: Bumper, .front (bumper guard)
+      quantity: '1'
+      applicability: "(irom Chassis No. 385 000 up lo 215 190 000"
+      applicability_inline: false
+      type_and_model: M 17S, M 176
+      text: 3 213 707105 B Bumper, .front (bumper guard) ..•.............. 1 M 17S, M 176
+      continuation: "(irom Chassis No. 385 000 up lo 215 190 000"
+      min_conf: 383
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 213 707105B
+      description: Bumper, front (bumper guard)
+      quantity:
+      applicability: ". (from Chassis No. 385 000 up te 215 190 000"
+      applicability_inline: false
+      type_and_model: |-
+        M175, M 176
+        -
+      text: 213 707105B Bumper, front (bumper guard) ...............5. M175, M 176
+      continuation: ". (from Chassis No. 385 000 up te 215 190 000 -"
+      min_conf: 510
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 213 707105 B
+      description: Bumper, front (bumper guard)
+      quantity:
+      applicability: "(from Chassis No. 385 000 up to 215 190 000"
+      applicability_inline: false
+      type_and_model: |-
+        M175, M 176
+        oo
+      text: 213 707105 B Bumper, front (bumper guard) ...............5. M175, M 176
+      continuation: "(from Chassis No. 385 000 up to 215 190 000 | oo"
+      min_conf: 511
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '7'
+  illustration: '35'
+  cross_edition: not_available
+- id: ill35-7-13-06
+  edition: vw-tpl-1963-08
+  printed_page: 7-13
+  pdf_page: 382
+  row_order: 6
+  key:
+  key_prefix:
+  marker:
+  part_no: 175 241 244
+  part_no_norm: '175241244'
+  description: the following parts
+  quantity:
+  applicability: 'are additionally required:'
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill35-k3
+  position_status: suggested
+  bbox_px:
+  - 774
+  - 1271
+  - 2418
+  - 1370
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 175 241 244
+      description: the following parts
+      quantity:
+      applicability: 'are additionally required:'
+      applicability_inline: false
+      type_and_model:
+      text: "· fo; types M 175, 241, 244 the following parts"
+      continuation: 'are additionally required:'
+      min_conf: 807
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 175 241 244
+      description: the following parts
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "‘for types M 175, 241, 244 the following parts"
+      continuation:
+      min_conf: 836
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '175'
+      description: 'required: 241, 244 the following parts'
+      quantity:
+      applicability: are additionally |
+      applicability_inline: false
+      type_and_model:
+      text: "‘for types M 175, required: 241, 244 the following parts"
+      continuation: are additionally |
+      min_conf: 836
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '7'
+  illustration: '35'
+  cross_edition: not_available
+- id: ill35-7-13-07
+  edition: vw-tpl-1963-08
+  printed_page: 7-13
+  pdf_page: 382
+  row_order: 7
+  key:
+  key_prefix:
+  marker:
+  part_no: 241 707 213 A
+  part_no_norm: 241707213A
+  description: Molding left- Bumper, front
+  quantity: '1'
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill35-k3
+  position_status: suggested
+  bbox_px:
+  - 789
+  - 1361
+  - 2418
+  - 1449
+  bbox_source: pdf_text
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 241707213 A
+      description: Motding left- Bumper, front
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 241707213 A Motding left- Bumper, front 1
+      continuation:
+      min_conf: 918
+    tesseract:
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 241707 213A
+      description: Molding ieff Bumper, front
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 241707 213A Molding ieff Bumper, front 1
+      continuation:
+      min_conf: 872
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons:
+  - two_of_three_readings
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '7'
+  illustration: '35'
+  cross_edition: not_available
+- id: ill35-7-13-08
+  edition: vw-tpl-1963-08
+  printed_page: 7-13
+  pdf_page: 382
+  row_order: 8
+  key:
+  key_prefix:
+  marker:
+  part_no: 241 707 214 A
+  part_no_norm: 241707214A
+  description: Molding right - Bumper, front
+  quantity: '1'
+  applicability: "\\"
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill35-k3
+  position_status: suggested
+  bbox_px:
+  - 790
+  - 1291
+  - 2418
+  - 1492
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 241 707214A
+      description: Molding right - Bumper, front
+      quantity:
+      applicability: "\\"
+      applicability_inline: false
+      type_and_model:
+      text: 241 707214A Molding right - Bumper, front 1)
+      continuation: "\\"
+      min_conf: 845
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 241 241
+      description: 'are. additionally 707.214 707 213A A Molding Molding required: right leff—Bumper, - Bumper, front front'
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: '241 241 are. additionally 707.214 707 213A A Molding Molding required: right leff—Bumper, - Bumper, front front 1 1)'
+      continuation:
+      min_conf: 846
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 241707 213A
+      description: Molding ieff Bumper, front
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 241707 213A Molding ieff Bumper, front 1
+      continuation:
+      min_conf: 872
+  disagreements:
+  - part_no
+  confidence: needs checking
+  confidence_reasons:
+  - part_no_differs
+  - bad_shape
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '7'
+  illustration: '35'
+  cross_edition: not_available
+- id: ill35-7-13-09
+  edition: vw-tpl-1963-08
+  printed_page: 7-13
+  pdf_page: 382
+  row_order: 9
+  key:
+  key_prefix:
+  marker:
+  part_no: 211 707 135
+  part_no_norm: '211707135'
+  description: Bracket - Bumper (front, left)
+  quantity: '1'
+  applicability: up to Chassis No. 20-:-117 901
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill35-k3
+  position_status: suggested
+  bbox_px:
+  - 450
+  - 1503
+  - 2418
+  - 1659
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 707135
+      description: Bracket - Bumper (front, left)
+      quantity: '1'
+      applicability: up to Chassis No. 20-:-117 901
+      applicability_inline: false
+      type_and_model:
+      text: ':"" 211 707135 Bracket - Bumper (front, left) ...••.••••••.••. , , 1'
+      continuation: up to Chassis No. 20-:-117 901
+      min_conf: 382
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211707135'
+      description: Bracket - Bumper (front, lef)
+      quantity:
+      applicability: up to Chassis No. 20-117 901
+      applicability_inline: false
+      type_and_model:
+      text: 211707135 Bracket - Bumper (front, lef) ......cccesuenaees
+      continuation: up to Chassis No. 20-117 901
+      min_conf: 575
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211707135'
+      description: Bracket - Bumper (front, left)
+      quantity:
+      applicability: "|"
+      applicability_inline: false
+      type_and_model:
+      text: 211707135 Bracket - Bumper (front, left) .....-.acesuease
+      continuation: "|"
+      min_conf: 575
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '7'
+  illustration: '35'
+  cross_edition: not_available
+- id: ill35-7-13-10
+  edition: vw-tpl-1963-08
+  printed_page: 7-13
+  pdf_page: 382
+  row_order: 10
+  key: 4
+  key_prefix:
+  marker:
+  part_no: 211 707 135 A
+  part_no_norm: 211707135A
+  description: Bracket - Bumper (front, left)
+  quantity: '1'
+  applicability: from Ctiassis No. 20 - 117 902 up to 384 999
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+    printed: 384 999
+    seq: 384999
+    format: 6-digit
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill35-k4
+  position_status: suggested
+  bbox_px:
+  - 452
+  - 1678
+  - 2418
+  - 1815
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key: 4
+      key_prefix:
+      marker:
+      part_no: 211 707135 A
+      description: Bracket - Bumper (front, left)
+      quantity: '1'
+      applicability: from Ctiassis No. 20 - 117 902 up to 384 999
+      applicability_inline: false
+      type_and_model:
+      text: 4 211 707135 A Bracket - Bumper (front, left) .................. ' 1
+      continuation: from Ctiassis No. 20 - 117 902 up to 384 999
+      min_conf: 381
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 707135A
+      description: Brackat - Bumper (front, loft)
+      quantity:
+      applicability: |-
+        '
+        from Chassis No. 20-117 902 up to 384.999
+      applicability_inline: false
+      type_and_model:
+      text: 211 707135A Brackat - Bumper (front, loft) .......e0.0000e00e
+      continuation: |-
+        '
+        from Chassis No. 20-117 902 up to 384.999 ~
+      min_conf: 511
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211707135A
+      description: "— Bracket Bumper (front, lefl)"
+      quantity:
+      applicability: "| from Chassis No. 20-117 902, up to 384 799"
+      applicability_inline: false
+      type_and_model:
+      text: "-211.707135A — Bracket Bumper (front, lefl) ......cees+eeees"
+      continuation: "| from Chassis No. 20-117 902, up to 384 799"
+      min_conf: 587
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '7'
+  illustration: '35'
+  cross_edition: not_available
+- id: ill35-7-13-11
+  edition: vw-tpl-1963-08
+  printed_page: 7-13
+  pdf_page: 382
+  row_order: 11
+  key:
+  key_prefix:
+  marker:
+  part_no: 211 707 135 B
+  part_no_norm: 211707135B
+  description: Bracket - Bumper (front, left)
+  quantity: '1'
+  applicability: from Chassis No. 385 000
+  applicability_inline: false
+  chassis_from:
+    printed: 385 000
+    seq: 385000
+    format: 6-digit
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill35-k4
+  position_status: suggested
+  bbox_px:
+  - 452
+  - 1816
+  - 2418
+  - 1978
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 707135 B
+      description: Bracket - Bumper (front, left)
+      quantity: '1'
+      applicability: from Chassis No. 385 000
+      applicability_inline: false
+      type_and_model:
+      text: ",, s 211 707135 B Bracket - Bumper (front, left) .. , , , . , • , •.•...... 1"
+      continuation: from Chassis No. 385 000
+      min_conf: 146
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211707135B
+      description: Bracket’ Bumper (front, leff)
+      quantity:
+      applicability: from Chasis No. 385 000
+      applicability_inline: false
+      type_and_model:
+      text: 211707135B Bracket’ Bumper (front, leff) ......ccesseseeeee
+      continuation: from Chasis No. 385 000
+      min_conf: 593
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 707135B
+      description: Bracket ~ Bumper (front, leff)
+      quantity:
+      applicability: from Chaasis No. 385 000
+      applicability_inline: false
+      type_and_model:
+      text: 211 707135B Bracket ~ Bumper (front, leff) .... cs scee ewan
+      continuation: from Chaasis No. 385 000
+      min_conf: 507
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '7'
+  illustration: '35'
+  cross_edition: not_available
+- id: ill35-7-13-12
+  edition: vw-tpl-1963-08
+  printed_page: 7-13
+  pdf_page: 382
+  row_order: 12
+  key:
+  key_prefix:
+  marker:
+  part_no: 211 707 136
+  part_no_norm: '211707136'
+  description: Bracket - Bumper (front, right)
+  quantity: '1'
+  applicability: up to Chassis No, 20 - 117 901
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill35-k4
+  position_status: suggested
+  bbox_px:
+  - 452
+  - 1967
+  - 2418
+  - 2131
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211707 Uo
+      description: Bracket - Bumper (front, right)
+      quantity: '1'
+      applicability: up to Chassis No. 20-117 901
+      applicability_inline: false
+      type_and_model:
+      text: 211707 Uo Bracket - Bumper (front, right) ... ~ ............. 1
+      continuation: up to Chassis No. 20-117 901
+      min_conf: 541
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 707 136
+      description: Bracket — Bumper (front, right) abn neeeeenere
+      quantity:
+      applicability: up to Chassis No, 20 - 117 901
+      applicability_inline: false
+      type_and_model:
+      text: 211 707 136 Bracket — Bumper (front, right) abn neeeeenere
+      continuation: up to Chassis No, 20 - 117 901
+      min_conf: 507
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 707 134
+      description: Bracket - Bumper (front, right) deseo . pees
+      quantity:
+      applicability: "; up to Chassis No. 20-117 901"
+      applicability_inline: false
+      type_and_model:
+      text: "| 211 707 134 Bracket - Bumper (front, right) deseo . pees"
+      continuation: "; up to Chassis No. 20-117 901"
+      min_conf: 467
+  disagreements:
+  - part_no
+  confidence: needs checking
+  confidence_reasons:
+  - part_no_differs
+  - bad_shape
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '7'
+  illustration: '35'
+  cross_edition: not_available
+- id: ill35-7-13-13
+  edition: vw-tpl-1963-08
+  printed_page: 7-13
+  pdf_page: 382
+  row_order: 13
+  key:
+  key_prefix:
+  marker:
+  part_no: 211 707 136 A
+  part_no_norm: 211707136A
+  description: Bracket - Bumper (front, right)
+  quantity: '1'
+  applicability: from Chassis No. 20 - 117 902 up to 384 999
+  applicability_inline: false
+  chassis_from:
+    printed: 20 - 117 902
+    seq: 117902
+    format: 20-NNN NNN
+  chassis_to:
+    printed: 384 999
+    seq: 384999
+    format: 6-digit
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill35-k4
+  position_status: suggested
+  bbox_px:
+  - 452
+  - 2137
+  - 2418
+  - 2274
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 707136 A
+      description: Bracket - Bumper (front, right)
+      quantity: '1'
+      applicability: from Chassis No. 20 - 117 902 up to 384 999
+      applicability_inline: false
+      type_and_model:
+      text: 211 707136 A Bracket - Bumper (front, right) .•..••••••••.• , • 1
+      continuation: from Chassis No. 20 - 117 902 up to 384 999
+      min_conf: 506
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211707136 A
+      description: Bracket ~ Bumper (front, right)
+      quantity:
+      applicability: from Chassis No. 20—117 902 up to 384 999 »
+      applicability_inline: false
+      type_and_model:
+      text: 211.707.136 A Bracket ~ Bumper (front, right) .........0.cse85
+      continuation: from Chassis No. 20—117 902 up to 384 999 »
+      min_conf: 576
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211707136A
+      description: Bracket ~ Bumper (front, right)
+      quantity:
+      applicability: from Chassis No. 20 - 117 902 up to 384 999 -
+      applicability_inline: false
+      type_and_model:
+      text: '211707.136A Bracket ~ Bumper (front, right) ...........6:'
+      continuation: from Chassis No. 20 - 117 902 up to 384 999 -
+      min_conf: 594
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '7'
+  illustration: '35'
+  cross_edition: not_available
+- id: ill35-7-13-14
+  edition: vw-tpl-1963-08
+  printed_page: 7-13
+  pdf_page: 382
+  row_order: 14
+  key: 6
+  key_prefix:
+  marker:
+  part_no: 211 707 136 B
+  part_no_norm: 211707136B
+  description: Bracket - Bumper (front, right)
+  quantity: '1'
+  applicability: from Chassis No. 385 000
+  applicability_inline: false
+  chassis_from:
+    printed: 385 000
+    seq: 385000
+    format: 6-digit
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill35-k6
+  position_status: suggested
+  bbox_px:
+  - 451
+  - 2285
+  - 2418
+  - 2430
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key: 6
+      key_prefix:
+      marker:
+      part_no: 211 707136 B
+      description: Bracket - Bumper (front, right)
+      quantity: '1'
+      applicability: from Chassis No. 385 000
+      applicability_inline: false
+      type_and_model:
+      text: 6 211 707136 B Bracket - Bumper (front, right)· ................ 1
+      continuation: from Chassis No. 385 000
+      min_conf: 382
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 707 136B
+      description: Bracket — Bumper (front, right)
+      quantity:
+      applicability: from Chassis No. 385 000
+      applicability_inline: false
+      type_and_model:
+      text: 211 707 136B Bracket — Bumper (front, right) ..........e.0005
+      continuation: from Chassis No. 385 000
+      min_conf: 506
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 707136B
+      description: ". Bracket"
+      quantity:
+      applicability: from Chassis _ Bumper No. (front, 385 000 right) bes nveeseees
+      applicability_inline: true
+      type_and_model:
+      text: 211 707136B . Bracket from Chassis _ Bumper No. (front, 385 000 right) bes nveeseees
+      continuation:
+      min_conf: 499
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '7'
+  illustration: '35'
+  cross_edition: not_available
+- id: ill35-7-13-15
+  edition: vw-tpl-1963-08
+  printed_page: 7-13
+  pdf_page: 382
+  row_order: 15
+  key: 7
+  key_prefix:
+  marker:
+  part_no: 113 707 191
+  part_no_norm: '113707191'
+  description: Screw — Bumper 211 707105
+  quantity: '6'
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill35-k7
+  position_status: suggested
+  bbox_px:
+  - 450
+  - 2418
+  - 2418
+  - 2524
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key: 7
+      key_prefix:
+      marker:
+      part_no: 113 707191
+      description: Screw - Bumper 211 707 1 OS
+      quantity: '6'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 7 113 707191 Screw - Bumper 211 707 1 OS ••••••••••••• ·• •••• 6
+      continuation:
+      min_conf: 380
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 707191
+      description: Serew — Bumper 211 707105
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 113 707191 Serew — Bumper 211 707105 ...c.csseeeseveeee
+      continuation:
+      min_conf: 509
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '113707191'
+      description: Serew — Bumper 211707105
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 113707191 Serew — Bumper 211707105 .....ssseecees
+      continuation:
+      min_conf: 573
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '7'
+  illustration: '35'
+  cross_edition: not_available
+- id: ill35-7-13-16
+  edition: vw-tpl-1963-08
+  printed_page: 7-13
+  pdf_page: 382
+  row_order: 16
+  key: 8
+  key_prefix:
+  marker:
+  part_no: N 10 240 2
+  part_no_norm: N102402
+  description: Bolt, hex. head M 8 x 20 DIN 933 galvanized
+  quantity: '6'
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill35-k8
+  position_status: suggested
+  bbox_px:
+  - 496
+  - 2503
+  - 2418
+  - 2642
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key: 8
+      key_prefix:
+      marker:
+      part_no: N 10240 2
+      description: Bolt, hex. head M 8 x 20 DIN 933 galvanized • ~
+      quantity: '6'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 8 N 10240 2 Bolt, hex. head M 8 x 20 DIN 933 galvanized • ~ .• 6
+      continuation:
+      min_conf: 383
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: N
+      description: fo 2602 Bolt, SN hex. head M 8X20 DIN 933 galvanized
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N fo 2602 Bolt, SN hex. head M 8X20 DIN 933 galvanized ....
+      continuation:
+      min_conf: 539
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 102402
+      description: Bolt, hex. head M 8X20 DIN 933 galvanized
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 102402 Bolt, hex. head M 8X20 DIN 933 galvanized
+      continuation:
+      min_conf: 539
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons:
+  - third_reading_decided
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '7'
+  illustration: '35'
+  cross_edition: not_available
+- id: ill35-7-13-17
+  edition: vw-tpl-1963-08
+  printed_page: 7-13
+  pdf_page: 382
+  row_order: 17
+  key: 11
+  key_prefix:
+  marker:
+  part_no: N 11 527 1
+  part_no_norm: N115271
+  description: Washer A ,0.5 DIN 125 galvanized
+  quantity: '4'
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill35-k11
+  position_status: suggested
+  bbox_px:
+  - 492
+  - 2641
+  - 2418
+  - 2772
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key: 9
+      key_prefix:
+      marker:
+      part_no: N 11 5271
+      description: Washer A ,0.5 DIN 125 galvanized
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 9 N 11 5271 Washer A ,0.5 DIN 125 galvanized •••..•....••• 4
+      continuation:
+      min_conf: 382
+    tesseract:
+      key: 11
+      key_prefix:
+      marker:
+      part_no: '52714'
+      description: Washer A 10.5 DIN 125 galvanized
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N11 52714 Washer A 10.5 DIN 125 galvanized ... bene eeeees
+      continuation:
+      min_conf: 560
+    third:
+      key: 11
+      key_prefix:
+      marker:
+      part_no: '5271'
+      description: Washer A 10.5 DIN 125 galvanized
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N11 5271. Washer A 10.5 DIN 125 galvanized ... ve
+      continuation:
+      min_conf: 560
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons:
+  - part_no_confirmed_elsewhere
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '7'
+  illustration: '35'
+  cross_edition: not_available
+- id: ill35-7-13-18
+  edition: vw-tpl-1963-08
+  printed_page: 7-13
+  pdf_page: 382
+  row_order: 18
+  key: 10
+  key_prefix:
+  marker:
+  part_no: 111 821 149 A
+  part_no_norm: 111821149A
+  description: Spring washer
+  quantity: '6'
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill35-k10
+  position_status: suggested
+  bbox_px:
+  - 453
+  - 2753
+  - 2418
+  - 2892
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key: 10
+      key_prefix:
+      marker:
+      part_no: 111 821149 A
+      description: Spring 'washer
+      quantity: '6'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 10 111 821149 A Spring 'washer ....•....... '. .•...•.• , ...•..••• 6
+      continuation:
+      min_conf: 373
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 821 149A
+      description: "‘Spring washer ee eee"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 111 821 149A ‘Spring washer ee eee eee
+      continuation:
+      min_conf: 507
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111821149A
+      description: "— Spring washer creer eneeeecnaes"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 111821149A — Spring washer creer eneeeecnaes
+      continuation:
+      min_conf: 615
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '7'
+  illustration: '35'
+  cross_edition: not_available
+- id: ill35-7-13-19
+  edition: vw-tpl-1963-08
+  printed_page: 7-13
+  pdf_page: 382
+  row_order: 19
+  key: 11
+  key_prefix:
+  marker:
+  part_no: N 12 008 2
+  part_no_norm: N120082
+  description: Lock washer B 8 DIN 127 galvanized
+  quantity: '6'
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill35-k11
+  position_status: suggested
+  bbox_px:
+  - 496
+  - 2871
+  - 2418
+  - 3003
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key: 11
+      key_prefix:
+      marker:
+      part_no: N120082
+      description: Lock washer B 8 DIN 127 galvanlz:ed
+      quantity: '6'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 11 N120082 Lock washer B 8 DIN 127 galvanlz:ed ••..•••••.• 6
+      continuation:
+      min_conf: 368
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 120082
+      description: Lock washer B 8 DIN 127 galvanized
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 120082 Lock washer B 8 DIN 127 galvanized ........00+
+      continuation:
+      min_conf: 539
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 120082
+      description: "“Lock washer B 8 DIN | 127 gelvenized bese ."
+      quantity:
+      applicability: "."
+      applicability_inline: false
+      type_and_model:
+      text: N 120082 “Lock washer B 8 DIN | 127 gelvenized bese .
+      continuation: "."
+      min_conf: 537
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '7'
+  illustration: '35'
+  cross_edition: not_available
+- id: ill35-7-13-20
+  edition: vw-tpl-1963-08
+  printed_page: 7-13
+  pdf_page: 382
+  row_order: 20
+  key: 11
+  key_prefix:
+  marker:
+  part_no: '0083'
+  part_no_norm: '0083'
+  description: Nut, hex. M 8 DIN 934 galvanized
+  quantity: '4'
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill35-k11
+  position_status: suggested
+  bbox_px:
+  - 496
+  - 2994
+  - 2418
+  - 3102
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key: 11
+      key_prefix:
+      marker:
+      part_no: '0083'
+      description: Nut, hex. M 8 DIN 934 gelvenlzed
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 12 M 11 0083 Nut, hex. M 8 DIN 934 gelvenlzed ••••• , • , •• ; , •• 4
+      continuation:
+      min_conf: 371
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: '110083'
+      description: Nut, hex. M @ DIN 934 galvanized
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: M 110083 Nut, hex. M @ DIN 934 galvanized .....,...00005,
+      continuation:
+      min_conf: 540
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '110083'
+      description: "— Nut, hex. M 8 DIN 934 galvanized veuaees"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "-M 110083 — Nut, hex. M 8 DIN 934 galvanized veuaees"
+      continuation:
+      min_conf: 530
+  disagreements:
+  - part_no
+  confidence: needs checking
+  confidence_reasons:
+  - part_no_differs
+  - bad_shape
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '7'
+  illustration: '35'
+  cross_edition: not_available
 - id: ill35-7-14-01
   edition: vw-tpl-1963-08
   printed_page: 7-14
@@ -434,6 +2061,19 @@ rows:
       text: "“43 N102425 Bolt, hex. head BM 8X25 DIN 931 ...ceceesceee 4"
       continuation:
       min_conf: 258
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 10 242 5
+      description: Bolt, hex. head BM 8X25 DIN 931
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 10 242 5 Bolt, hex. head BM 8X25 DIN 931 .....
+      continuation:
+      min_conf: 438
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -562,11 +2202,23 @@ rows:
       text: ": 45. N 120082 Lock washer B 8 DIN 127 galvanized ........... 6"
       continuation:
       min_conf: 213
-  disagreements:
-  - key
-  confidence: needs checking
+    third:
+      key: 15
+      key_prefix:
+      marker:
+      part_no: N120082
+      description: Lock washer B 8 DIN 127 galvanized
+      quantity: '6'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 15. — N120082 Lock washer B 8 DIN 127 galvanized ..... .. rere 6
+      continuation:
+      min_conf: 274
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - key_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -630,6 +2282,19 @@ rows:
       text: 16 213 707155A Overrider ~ Bumper 213 707 105/B ...........-. 2 M175, M176
       continuation:
       min_conf: 275
+    third:
+      key: 16
+      key_prefix:
+      marker:
+      part_no: 213707 155A
+      description: Overtider ~ Bumper 213 707 105/B
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: M476
+      text: "“16 213707 155A Overtider ~ Bumper 213 707 105/B .......... 2 M475, M476"
+      continuation:
+      min_conf: 267
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -696,6 +2361,19 @@ rows:
       text: 47 213707177 Bow ~ Bumper 213 707105/B ..........02.20..8 1 M175, M176
       continuation: "|"
       min_conf: 269
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 707 177
+      description: Bow ~ Bumper 213 707 105/B ..
+      quantity:
+      applicability: "|"
+      applicability_inline: false
+      type_and_model: 175,M 176
+      text: y og 707 177 Bow ~ Bumper 213 707 105/B .. 2... eee eee | we 1M 175,M 176
+      continuation: "|"
+      min_conf: 268
   disagreements:
   - key
   confidence: needs checking
@@ -764,6 +2442,19 @@ rows:
       text: ": 18 213 707 225 Distance tube, front (length: 55 mm) ......... 2 M175, M176"
       continuation: ":"
       min_conf: 229
+    third:
+      key: 18
+      key_prefix:
+      marker:
+      part_no: 213 707 225
+      description: 'Distance tube, front (length: 55 mm)'
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: M175,M 176
+      text: '18 : 213 707 225 Distance tube, front (length: 55 mm) ......... _ - 2 M175,M 176'
+      continuation:
+      min_conf: 272
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -832,6 +2523,19 @@ rows:
       text: 19 N 10 3701 Bolt, hex, head BM 8X70 DIN 931 galvanized ... 2 M175,M176
       continuation: "."
       min_conf: 274
+    third:
+      key: 19
+      key_prefix:
+      marker:
+      part_no: N 10 370 1
+      description: Bolt, hex. head BM 8x70 DIN 931 galvanized we
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: M176
+      text: 19 _ N 10 370 1 Bolt, hex. head BM 8x70 DIN 931 galvanized we 2 M175, M176
+      continuation:
+      min_conf: 258
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -898,12 +2602,23 @@ rows:
       text: 200 N120082 Lock washer B 8 DIN 127 galvanized ............ 2 M175,M176
       continuation:
       min_conf: 300
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 20
+      key_prefix:
+      marker:
+      part_no: N120082
+      description: Lock washer B 8 DIN 127 galvanized
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: M175,M176
+      text: 20 = N120082 Lock washer B 8 DIN 127 galvanized ............ 2 M175,M176
+      continuation:
+      min_conf: 260
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1010,10 +2725,23 @@ rows:
       continuation:
       min_conf: 441
     tesseract:
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 103602
+      description: ". Bolt, hex. head BM 8X60 DIN 931 galvanized"
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: M175, M176
+      text: N 103602 . Bolt, hex. head BM 8X60 DIN 931 galvanized ... 2 M175, M176
+      continuation:
+      min_conf: 440
   disagreements: []
-  confidence: needs checking
+  confidence: readings agree
   confidence_reasons:
-  - only_text_layer
+  - two_of_three_readings
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1077,6 +2805,19 @@ rows:
       text: 2 N 120082 Lock washer B 8 DIN 127 galvanized ........... 2 M175,M176
       continuation:
       min_conf: 262
+    third:
+      key: 2
+      key_prefix:
+      marker:
+      part_no: N 120082
+      description: Lock washer B 8 DIN 127 galvanized
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: _M175,M176
+      text: 2 N 120082 Lock washer B 8 DIN 127 galvanized ........... 2 _M175,M176
+      continuation:
+      min_conf: 257
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1143,6 +2884,19 @@ rows:
       text: 'Bb ''. 213 707 195 Packing ......... 02: ccc eee ce ener reer eeecerene 2 M 175, M176'
       continuation:
       min_conf: 270
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '993707195'
+      description: Packing
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: M175,M176
+      text: 993707195 Packing .....-.ecccvecececceucecaeeneceenseee 2 M175,M176
+      continuation:
+      min_conf: 442
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1209,12 +2963,23 @@ rows:
       text: "| “A N10 2413 Bolt, hex. head M 8X22 DIN 933 galvanized .... 2 M 175, M176"
       continuation:
       min_conf: 205
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 10
+      key_prefix:
+      marker:
+      part_no: 241 3
+      description: _ Bolt, hex. head M 8X22 DIN 933 galvanized
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: M176
+      text: N10 241 3 _ Bolt, hex. head M 8X22 DIN 933 galvanized .... 2 M175, M176
+      continuation:
+      min_conf: 461
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - part_no_confirmed_elsewhere
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1278,6 +3043,19 @@ rows:
       text: 25 N 120082 Lock washer B 8 DIN 127 galvanized ........... 2 | M175,M176
       continuation:
       min_conf: 272
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N120082
+      description: "— Lock washer B 8 DIN 127 galvanized"
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: M176
+      text: "-N120082 — Lock washer B 8 DIN 127 galvanized ........... 2 M175, M176"
+      continuation:
+      min_conf: 494
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1298,7 +3076,7 @@ rows:
   marker:
   part_no: 241 707 205
   part_no_norm: '241707205'
-  description: Molding 850 mm long (with rubber profile) -
+  description: Molding 850 mm long (with rubber profile)
   quantity: '2'
   applicability: Bumper, front
   applicability_inline: false
@@ -1346,6 +3124,19 @@ rows:
         Bumper, front
         |
       min_conf: 271
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '241707205'
+      description: Molding 850 mm long (with rubber profile)-
+      quantity:
+      applicability: Bumper, front
+      applicability_inline: false
+      type_and_model: '244'
+      text: 241707205 Molding 850 mm long (with rubber profile)-.... 2-241, 244
+      continuation: Bumper, front
+      min_conf: 473
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1368,11 +3159,11 @@ rows:
   part_no_norm: 241707211B
   description: Molding, left - Bumper, front
   quantity: '1'
-  applicability: up to Chassis No. 215 190 000
+  applicability: a up to Chassis No. 215190000
   applicability_inline: false
   chassis_from:
   chassis_to:
-    printed: 215 190 000
+    printed: '215190000'
     seq:
     format: 9-digit
     note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
@@ -1424,16 +3215,26 @@ rows:
         mW wATI1C Molding, lett — Bumper, front cooveeeceeeecseeee 4 Wy 2h
         from Chassis No. 216 000 001
       min_conf: 417
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '2417072118'
+      description: Molding, left — Bumper, front
+      quantity: '1'
+      applicability: a up to Chassis No. 215190000
+      applicability_inline: false
+      type_and_model: '244'
+      text: ". “= 2417072118 Molding, left — Bumper, front ........ vecceveee 1 241, 244"
+      continuation: a up to Chassis No. 215190000
+      min_conf: 233
   disagreements:
   - part_no
-  - quantity
-  - applicability
   confidence: needs checking
   confidence_reasons:
   - part_no_differs
   - bad_shape
-  - qty_differs
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1487,10 +3288,23 @@ rows:
       continuation: from Chassis No. 216 000 001
       min_conf: 441
     tesseract:
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 241707211 C
+      description: "— Molding, left — Bumper, front"
+      quantity:
+      applicability: ": from Chassis No. 216 000 001"
+      applicability_inline: false
+      type_and_model: '244'
+      text: 241707211 C — Molding, left — Bumper, front .........2...000.. 0 1) 241, 244
+      continuation: ": from Chassis No. 216 000 001"
+      min_conf: 458
   disagreements: []
-  confidence: needs checking
+  confidence: readings agree
   confidence_reasons:
-  - only_text_layer
+  - two_of_three_readings
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1560,6 +3374,24 @@ rows:
       text: 241 707 212 Molding, right ~ Bumper, front ................ 1 241, 244
       continuation: up to Chassis No. 215 190 000
       min_conf: 404
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 241707 212
+      description: _ Molding, right ~ Bumper, front
+      quantity: '1'
+      applicability: up to Chassis No. 215 190 000 .
+      applicability_inline: false
+      type_and_model: |-
+        244 —
+        a
+        |
+      text: 241-707 212 _ Molding, right ~ Bumper, front ............5... . 1 241, 244 —
+      continuation: |-
+        up to Chassis No. 215 190 000 . a
+        |
+      min_conf: 432
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1628,6 +3460,19 @@ rows:
       text: 26 241 707 212A = Molding, right - Bumper, front ................. 1 241, 244 an
       continuation: ";"
       min_conf: 271
+    third:
+      key: 26
+      key_prefix:
+      marker:
+      part_no: 241707212 A
+      description: Molding, right — Bumper, front
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 241,244 | - mats
+      text: 26 241707212 A Molding, right — Bumper, front ............0..5. °° 1 241,244 | - mats
+      continuation:
+      min_conf: 262
   disagreements:
   - applicability
   confidence: needs checking
@@ -1682,10 +3527,23 @@ rows:
       text: aa from Chassis No. 216 000 001 a
       continuation: _
       min_conf: 252
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 216 000 001
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: _from Chassis No. 216 000 001
+      continuation:
+      min_conf: 746
   disagreements: []
-  confidence: needs checking
+  confidence: readings agree
   confidence_reasons:
-  - only_tesseract
+  - two_of_three_readings
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1751,6 +3609,19 @@ rows:
       text: "- 241 707 213 Molding, left - Bumper, front (bumper guard) ... 1 M175: 241, 244"
       continuation: 'up to Chassis No. 215 190 000 :'
       min_conf: 281
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '241707213'
+      description: a Molding, left - Bumper, front (bumper guard)
+      quantity: '1'
+      applicability: up to Chassis No. 215 190.000 .
+      applicability_inline: false
+      type_and_model: 241, 244
+      text: 'a 241707213 a Molding, left - Bumper, front (bumper guard)... 1 M175: 241, 244'
+      continuation: up to Chassis No. 215 190.000 .
+      min_conf: 280
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1819,6 +3690,19 @@ rows:
       text: '28 241 707 213 A Molding, left - Bumper, front (bumper guard) ... 1 M 175: 241, 244 a A'
       continuation:
       min_conf: 259
+    third:
+      key: 28
+      key_prefix:
+      marker:
+      part_no: 241 707 213
+      description: A. Molding, left —- Bumper, front (bumper guard) ee
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 175; 241, 244
+      text: 28 241 707 213 A. Molding, left —- Bumper, front (bumper guard) ee 1 M 175; 241, 244
+      continuation:
+      min_conf: 261
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1871,6 +3755,19 @@ rows:
       text: Los co. from Chassis No..216 000 001 “.
       continuation:
       min_conf: 269
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 216 000 001
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ne from Chassis No. 216 000 001
+      continuation:
+      min_conf: 340
   disagreements:
   - part_no
   confidence: needs checking
@@ -1894,7 +3791,7 @@ rows:
   marker:
   part_no: 241 707 214
   part_no_norm: '241707214'
-  description: Molding, right - Bumper, front (bumper guard) ..
+  description: Molding, right - Bumper, front (bumper guard)
   quantity: '1'
   applicability: up to Chassis No. 215 190 000
   applicability_inline: false
@@ -1944,6 +3841,19 @@ rows:
       text: 241 707 214 Molding, right ~ Bumper, front (bumper guard) .. 1 M 175; 241, 244
       continuation: ": up to Chassis No. 215 190 000 ;"
       min_conf: 402
+    third:
+      key: 2
+      key_prefix:
+      marker:
+      part_no: '241707214'
+      description: Molding, right - Bumper, front (bumper guard)
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 241, 244
+      text: "‘2 241707214 Molding, right - Bumper, front (bumper guard)... 1 M175: 241, 244"
+      continuation:
+      min_conf: 273
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2012,6 +3922,19 @@ rows:
       text: "—_ 241 707 214A Molding, right - Bumper, front (bumper guard)... 1 M 175: 241, 244"
       continuation: trom Chassis No. 216 000 001
       min_conf: 256
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 241707 214A
+      description: 'Molding, right ~ - Bumper, front (bumper guard):'
+      quantity:
+      applicability: "| from Chassis No. 216 000 001"
+      applicability_inline: false
+      type_and_model: '175: 241, 244'
+      text: "= _ 241707 214A Molding, right ~ - Bumper, front (bumper guard): 4 M 175: 241, 244"
+      continuation: "| from Chassis No. 216 000 001"
+      min_conf: 258
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2076,6 +3999,19 @@ rows:
       text: 29 N 158902 . Tapping screw, fillister head A 4.9X13 DIN 7971 8
       continuation: oe galvanized
       min_conf: 259
+    third:
+      key: 99
+      key_prefix:
+      marker:
+      part_no: N 15 8902
+      description: "| Tapping screw, fillister head A 4.9X13 DIN 7971"
+      quantity: '8'
+      applicability: oe galvanized
+      applicability_inline: false
+      type_and_model:
+      text: 99 _ N 15 8902 | Tapping screw, fillister head A 4.9X13 DIN 7971 8
+      continuation: oe galvanized
+      min_conf: 260
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2094,8 +4030,8 @@ rows:
   key: 30
   key_prefix:
   marker:
-  part_no: 241 707 221 A
-  part_no_norm: 241707221A
+  part_no: 241 707 221
+  part_no_norm: '241707221'
   description: Rubber profile for moldings 241 707 211 A/B/212/ A
   quantity: '2'
   applicability:
@@ -2140,11 +4076,23 @@ rows:
       text: 30 241 707 221 A} Rubber profile for moldings 241 707 211 A/B/212/A | 2 241, 244
       continuation:
       min_conf: 348
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 30
+      key_prefix:
+      marker:
+      part_no: 241 707 221
+      description: A} Rubber profile for moldings 241 707 211 A/B/212/A
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: 241, 244
+      text: 30 241 707 221 A} Rubber profile for moldings 241 707 211 A/B/212/A | 2 241, 244
+      continuation:
+      min_conf: 349
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2162,7 +4110,7 @@ rows:
   marker:
   part_no: 241 707 223
   part_no_norm: '241707223'
-  description: Rubber profile for molding 241 707 213/ A/214/A ..
+  description: Rubber profile for molding 241 707 213/ A/214/A
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -2207,6 +4155,19 @@ rows:
       text: '31 241 707 223 Rubber profile for molding 241 707 213/A/214/A.. 2 M 175: 241, 244'
       continuation:
       min_conf: 343
+    third:
+      key: 31
+      key_prefix:
+      marker:
+      part_no: 241 707 223
+      description: Rubber profile for molding 241 707 213/A/214/A..
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: 'M 175: 241, 244'
+      text: '31 241 707 223 Rubber profile for molding 241 707 213/A/214/A.. 2 M 175: 241, 244'
+      continuation:
+      min_conf: 343
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2224,7 +4185,7 @@ rows:
   row_order: 3
   key: 32
   key_prefix:
-  marker: "•"
+  marker: "*"
   part_no: 211 707 189
   part_no_norm: '211707189'
   description: Spring washer
@@ -2271,11 +4232,23 @@ rows:
       text: 32 | ¥211 707 189 Spring washer ........0.c ese e eee eeee cee ceeeee 4
       continuation:
       min_conf: 345
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key: 32
+      key_prefix:
+      marker: "*"
+      part_no: 211 707 189
+      description: Spring washer
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 32 | *211 707 189 Spring washer ..... 6. cece eee cee cece ee eee ee 4
+      continuation:
+      min_conf: 345
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2335,6 +4308,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 33 N 120102 | Lock washer B 10 DIN 127 galvanized ...... eee 4
+      continuation:
+      min_conf: 345
+    third:
+      key: 33
+      key_prefix:
+      marker:
+      part_no: N 12 010 2
+      description: Lock washer B 10 DIN 127 galvanized
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 33 N 12 010 2 Lock washer B 10 DIN 127 galvanized .......... 4
       continuation:
       min_conf: 345
   disagreements: []
@@ -2399,6 +4385,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 34 N 10252 1 Bolt, hex. head M 10X20 DIN 933 galvanized ... 4
+      continuation:
+      min_conf: 345
+    third:
+      key: 34
+      key_prefix:
+      marker:
+      part_no: N 102521
+      description: Bolt, hex. head M 10X20 DIN 933 galvanized
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 34 N 102521 Bolt, hex. head M 10X20 DIN 933 galvanized ... 4
       continuation:
       min_conf: 345
   disagreements: []
@@ -2468,6 +4467,19 @@ rows:
       text: 35 211 707 305 Bumper, rear ............ 00.00 cece eee eee ee 1 211-244, 271-274
       continuation: up to Chassis No. 384 999
       min_conf: 344
+    third:
+      key: 35
+      key_prefix:
+      marker:
+      part_no: 211 707 305
+      description: Bumper, rear
+      quantity: '1'
+      applicability: up to Chassis No. 384 999
+      applicability_inline: false
+      type_and_model: 211~244, 271~274
+      text: 35 211 707 305 Bumper, rear ...... 62... eee ee eee eee 1 211~244, 271~274
+      continuation: up to Chassis No. 384 999
+      min_conf: 345
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2535,6 +4547,19 @@ rows:
       text: 36 211 707 305 B Bumper, rear ee
       continuation: from Chassis No. 385 000
       min_conf: 344
+    third:
+      key: 36
+      key_prefix:
+      marker:
+      part_no: 211 707 305B
+      description: "; Bumper, rear .."
+      quantity: '1'
+      applicability: from Chassis No. 385 000
+      applicability_inline: false
+      type_and_model:
+      text: 36 211 707 305B ; Bumper, rear .. 01... cece cee eee eee 1
+      continuation: from Chassis No. 385 000
+      min_conf: 345
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2601,6 +4626,19 @@ rows:
       text: 37 213 707 305 A | Bumper, rear (bumper guard) 1 M175, M 176
       continuation:
       min_conf: 344
+    third:
+      key: 37
+      key_prefix:
+      marker:
+      part_no: 213 707 305A
+      description: Bumper, rear (bumper guard)
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: M175,M 176
+      text: 37 213 707 305A} Bumper, rear (bumper guard) ................., 1 M175,M 176
+      continuation:
+      min_conf: 345
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2656,6 +4694,19 @@ rows:
       continuation:
       min_conf: 546
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 261 707 305
+      description: Bumper, rear up fo Chassis No. 384999
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 261-264
+      text: "- 261 707 305 Bumper, rear up fo Chassis No. 384999 ......... 1 261-264"
+      continuation:
+      min_conf: 353
+    third:
       key:
       key_prefix:
       marker:
@@ -2732,6 +4783,19 @@ rows:
       text: 38 211 707 329 Retaining plate ........ 2.2... cece cee eee eee 4
       continuation:
       min_conf: 343
+    third:
+      key: 38
+      key_prefix:
+      marker:
+      part_no: 211 707 329
+      description: Retaining plate
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 38 211 707 329 Retaining plate .......... 0. ccc cece eee eens 4
+      continuation:
+      min_conf: 343
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2796,6 +4860,19 @@ rows:
       text: 39 N 12 008 2 Lock washer B 8 DIN 127 galvanized ........... 4
       continuation:
       min_conf: 342
+    third:
+      key: 39
+      key_prefix:
+      marker:
+      part_no: N 12 008 2
+      description: Lock washer B 8 DIN 127 galvanized
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 39 N 12 008 2 Lock washer B 8 DIN 127 galvanized ........... 4
+      continuation:
+      min_conf: 343
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2848,6 +4925,19 @@ rows:
       continuation:
       min_conf: 342
     tesseract:
+      key: 40
+      key_prefix:
+      marker:
+      part_no: N 110083
+      description: "| Nut, hex. M 8 DIN 934 galvanized"
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 40 N 110083 | Nut, hex. M 8 DIN 934 galvanized ............. 4
+      continuation:
+      min_conf: 342
+    third:
       key: 40
       key_prefix:
       marker:
@@ -2930,6 +5020,19 @@ rows:
       text: A 211 707 333 Bracket ~ Bumper (rear, leff) .......-..2...-0005 1
       continuation: from Chassis No. 469 506 up to 1 167 862
       min_conf: 337
+    third:
+      key: 41
+      key_prefix:
+      marker:
+      part_no: 211 707 333
+      description: Bracket — Bumper (rear, left)
+      quantity: '1'
+      applicability: from Chassis No. 469 506 up to 1 167 862
+      applicability_inline: false
+      type_and_model:
+      text: 41 211 707 333 Bracket — Bumper (rear, left) .............500005 1
+      continuation: from Chassis No. 469 506 up to 1 167 862
+      min_conf: 337
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2996,6 +5099,19 @@ rows:
       type_and_model:
       text: 42 211 707 335 Bracket — Bumper (rear, leff) ..........s0seeaee 1
       continuation: up to Chassis No. 384 999
+      min_conf: 341
+    third:
+      key: 42
+      key_prefix:
+      marker:
+      part_no: 211 707 335
+      description: Bracket — Bumper (rear, left)
+      quantity: '1'
+      applicability: up fo Chassis No. 384 999
+      applicability_inline: false
+      type_and_model:
+      text: 42 211 707 335 Bracket — Bumper (rear, left) ...........eeeeeee 1
+      continuation: up fo Chassis No. 384 999
       min_conf: 341
   disagreements: []
   confidence: readings agree
@@ -3077,6 +5193,23 @@ rows:
         from Chassis No. 385 000 up to 469 505
         from Chassis No. 1 167 863
       min_conf: 339
+    third:
+      key: 43
+      key_prefix:
+      marker:
+      part_no: 211 707 335A
+      description: "| Bracket — Bumper (rear)"
+      quantity: '2'
+      applicability: |-
+        from Chassis No. 385 000 up to 469 505
+        from Chassis No. 1 167 863
+      applicability_inline: false
+      type_and_model:
+      text: 43 211 707 335A | Bracket — Bumper (rear) ........... seen reeene 2
+      continuation: |-
+        from Chassis No. 385 000 up to 469 505
+        from Chassis No. 1 167 863
+      min_conf: 340
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3097,7 +5230,7 @@ rows:
   marker:
   part_no: 211 707 335 A
   part_no_norm: 211707335A
-  description: Bracket Bumper {reair, right)
+  description: Bracket Bumper (rear, right)
   quantity: '2'
   applicability: from Chassis No. 469 506 up to 1 167 862
   applicability_inline: false
@@ -3145,6 +5278,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "~ 211 707 335 A | Bracket — Bumper (rear, right) .............00005 2"
+      continuation: from Chassis No. 469 506 up to 1 167 862
+      min_conf: 351
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 707 335A
+      description: "|} Bracket —- Bumper (rear, right)"
+      quantity: '2'
+      applicability: from Chassis No. 469 506 up to 1 167 862
+      applicability_inline: false
+      type_and_model:
+      text: "~ 211 707 335A |} Bracket —- Bumper (rear, right) .................. 2"
       continuation: from Chassis No. 469 506 up to 1 167 862
       min_conf: 351
   disagreements: []
@@ -3211,14 +5357,25 @@ rows:
       text: 44 MN 10 240 2 Bolt, hex. head M 8X20 DIN 933 galvanized .... 4
       continuation:
       min_conf: 338
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 102402
+      description: "| Bolt, hex. head M 8X20 DIN 933 galvanized"
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Ah N 102402 | Bolt, hex. head M 8X20 DIN 933 galvanized .... | 4
+      continuation:
+      min_conf: 340
   disagreements:
-  - part_no
   - key
   confidence: needs checking
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
   - key_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3280,6 +5437,19 @@ rows:
       text: 45 N 120082 | Lock washer B 8 DIN 127 galvanized ........... 4
       continuation:
       min_conf: 340
+    third:
+      key: 45
+      key_prefix:
+      marker:
+      part_no: N 120082
+      description: "{| Lock washer B 8 DIN 127 galvanized"
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 45 N 120082 {| Lock washer B 8 DIN 127 galvanized ........... 4
+      continuation:
+      min_conf: 340
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3302,7 +5472,7 @@ rows:
   part_no_norm: '211707336'
   description: Bracket - Bumper (rear, right)
   quantity: '1'
-  applicability: up to Chassis No. 384 m
+  applicability: up to Chassis No, 384 999
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -3344,11 +5514,23 @@ rows:
       text: "- 211 707 336 Bracket — Bumper (rear, right) .............000 1"
       continuation: up to Chassis No. 384 999
       min_conf: 349
-  disagreements:
-  - applicability
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 707 336
+      description: Bracket — Bumper (rear, right)
+      quantity: '1'
+      applicability: up to Chassis No, 384 999
+      applicability_inline: false
+      type_and_model:
+      text: "- 211 707 336 Bracket — Bumper (rear, right) ................. 1"
+      continuation: up to Chassis No, 384 999
+      min_conf: 349
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3410,12 +5592,23 @@ rows:
       text: 46 N 10252 14 Bolt, hex. head M 10X20 DIN 933 galvanized ... 4
       continuation:
       min_conf: 340
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 46
+      key_prefix:
+      marker:
+      part_no: N 10 252 1
+      description: Bolt, hex. head M 10X20 DIN 933 galvanized
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 46 N 10 252 1 Bolt, hex. head M 10X20 DIN 933 galvanized ... 4
+      continuation:
+      min_conf: 340
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3475,6 +5668,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "~~ | *211 707 189 Spring washer .......... 0... ee cece e eee eens 4"
+      continuation:
+      min_conf: 349
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 211 707 189
+      description: Spring washer
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- | *211 707 189 Spring washer ...... 00... cece ee ee ee eee 4"
       continuation:
       min_conf: 349
   disagreements: []
@@ -3541,6 +5747,19 @@ rows:
       text: 47 N 12.010 2 Lock washer B 10 DIN 127 galvanized .......... 4
       continuation:
       min_conf: 277
+    third:
+      key: 47
+      key_prefix:
+      marker:
+      part_no: N 120102
+      description: Lock washer B 10 DIN 127 galvanized
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 47 N 120102 Lock washer B 10 DIN 127 galvanized .......... 4
+      continuation:
+      min_conf: 277
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3605,6 +5824,19 @@ rows:
       text: 48 N 11.0102 Nut, hex. M 10 DIN 934 galvanized ............ 4
       continuation:
       min_conf: 277
+    third:
+      key: 48
+      key_prefix:
+      marker:
+      part_no: N 11 010 2
+      description: Nut, hex. M 10 DIN 934 galvanized
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 48 N 11 010 2 Nut, hex. M 10 DIN 934 galvanized ............ 4
+      continuation:
+      min_conf: 278
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3669,6 +5901,19 @@ rows:
       text: "~ 211 707 345 Reinforcement for leff corner pane! ............. 1"
       continuation:
       min_conf: 288
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 707 345
+      description: Reinforcement for left corner panel
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 211 707 345 Reinforcement for left corner panel ............. 1"
+      continuation:
+      min_conf: 289
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3721,6 +5966,19 @@ rows:
       continuation:
       min_conf: 279
     tesseract:
+      key: 49
+      key_prefix:
+      marker:
+      part_no: 211 707 346
+      description: Reinforcement for right corner panel
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 49 211 707 346 Reinforcement for right corner panel ............ 1
+      continuation:
+      min_conf: 279
+    third:
       key: 49
       key_prefix:
       marker:
@@ -3797,6 +6055,19 @@ rows:
       text: 50 211 707 349 Screw ~ Bumper 211 707 305/B ..............55. 4
       continuation:
       min_conf: 282
+    third:
+      key: 50
+      key_prefix:
+      marker:
+      part_no: 211 707 349
+      description: Screw ~ Bumper 211 707 305/B
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 50 211 707 349 Screw ~ Bumper 211 707 305/B ..............0-. 4
+      continuation:
+      min_conf: 283
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3863,11 +6134,23 @@ rows:
       text: 31 213707 355A] Overrider, rear, left 2.0.0.2... 000. c eee ee ee ee eee 1 M175, M176
       continuation:
       min_conf: 276
-  disagreements:
-  - key
-  confidence: needs checking
+    third:
+      key: 51
+      key_prefix:
+      marker:
+      part_no: 213707 355A
+      description: Overrider, rear, left
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: M176
+      text: 51 213707 355A] Overrider, rear, left ...... 20.00. cee eee eee eee 1 M175, M176
+      continuation:
+      min_conf: 276
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - key_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3931,6 +6214,19 @@ rows:
       text: "- 213707 356A; Overrider, rear, right ........ 0. cca c cece een 1 M175,M 176"
       continuation:
       min_conf: 288
+    third:
+      key: 7
+      key_prefix:
+      marker:
+      part_no: 213 707 356A
+      description: Overrider, rear, right
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 175,M 176
+      text: 7 213 707 356A} Overrider, rear, right ......... ccc eee eee ee een 1 M 175,M 176
+      continuation:
+      min_conf: 288
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3951,7 +6247,7 @@ rows:
   marker:
   part_no: 213 707 425
   part_no_norm: '213707425'
-  description: 'Distance lube, rear (length: 50 mm)'
+  description: 'Distance tube, rear (length: 50 mm)'
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -3995,6 +6291,19 @@ rows:
       applicability_inline: false
       type_and_model: M176
       text: '52 213 707 425 Distance tube, rear (length: 50 mm) ............ 2 M175, M176'
+      continuation:
+      min_conf: 279
+    third:
+      key: 52
+      key_prefix:
+      marker:
+      part_no: 213 707 425
+      description: 'Distance tube, rear (length: 50 mm)'
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: 175, M 176
+      text: '52 213 707 425 Distance tube, rear (length: 50 mm) ............ 2 M 175, M 176'
       continuation:
       min_conf: 279
   disagreements: []
@@ -4063,6 +6372,19 @@ rows:
       text: 53 N 10 3701 Bolt, hex. head BM 8X70 DIN 931 galvanized ... 2 M175, M176
       continuation:
       min_conf: 279
+    third:
+      key: 53
+      key_prefix:
+      marker:
+      part_no: N 10 3701
+      description: Bolt, hex. head BM 8X70 DIN 931 galvanized
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: 175, M176
+      text: 53 N 10 3701 Bolt, hex. head BM 8X70 DIN 931 galvanized ... 2 M 175, M176
+      continuation:
+      min_conf: 279
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4129,6 +6451,19 @@ rows:
       text: 54 N 12 008 2 Lock washer B 8 DIN 127 galvanized ..........- 2 M175, M176
       continuation:
       min_conf: 280
+    third:
+      key: 54
+      key_prefix:
+      marker:
+      part_no: N 120082
+      description: Lock washer B 8 DIN 127 galvanized
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: M175,M176
+      text: 54 N 120082) Lock washer B 8 DIN 127 galvanized ........... 2 M175,M176
+      continuation:
+      min_conf: 281
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4193,11 +6528,23 @@ rows:
       text: 55 241 707 361 Cover plate, left ..... 02.0... c cece eee ee eee 1 211-244, 271-274
       continuation: up to Chassis No. 384 999
       min_conf: 281
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 55
+      key_prefix:
+      marker:
+      part_no: 211 707 361
+      description: Cover plate, left 2.0
+      quantity: '1'
+      applicability: up to Chassis No. 384 999
+      applicability_inline: false
+      type_and_model: 211-244, 271-274
+      text: 55 211 707 361 Cover plate, left 2.0... 2.2... . 2 eee eee eee eee 1 211-244, 271-274
+      continuation: up to Chassis No. 384 999
+      min_conf: 281
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4260,6 +6607,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 56 211 707 361 B Cover plate, leff 0.0... 0... 0. eee eee eee 1
+      continuation: from Chassis No. 385 000
+      min_conf: 281
+    third:
+      key: 56
+      key_prefix:
+      marker:
+      part_no: 211 707 361B
+      description: Cover plate, leff
+      quantity: '1'
+      applicability: from Chassis No. 385 000
+      applicability_inline: false
+      type_and_model:
+      text: 56 211 707 361B{ Cover plate, leff .......... 0. cc cee eee ee eee 1
       continuation: from Chassis No. 385 000
       min_conf: 281
   disagreements: []
@@ -4329,6 +6689,19 @@ rows:
       text: "- 261 707 361 Cover plate, left ...... 0... eee cen 1 261-264"
       continuation: up to Chassis No. 384 999
       min_conf: 291
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 261 707 361
+      description: Cover plate, left
+      quantity: '1'
+      applicability: up to Chassis No. 384 999
+      applicability_inline: false
+      type_and_model:
+      text: _ 261 707 361 Cover plate, left ..... 20... eee eee ene 1 261-264
+      continuation: up to Chassis No. 384 999
+      min_conf: 292
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4393,14 +6766,23 @@ rows:
       text: 57 211 707 362 Cover plate, right ......... 0.6. e ee eee eee 1 211-244, 271-274
       continuation: up fo Chassis No. 384 999
       min_conf: 282
-  disagreements:
-  - part_no
-  - key
-  confidence: needs checking
+    third:
+      key: 57
+      key_prefix:
+      marker:
+      part_no: 211 707 362
+      description: Cover plate, right
+      quantity: '1'
+      applicability: up fo Chassis No. 384 999
+      applicability_inline: false
+      type_and_model: 211-244, 271-274
+      text: 57 211 707 362 Cover plate, right .......... 00.2 e ee eee ee eens 1 211-244, 271-274
+      continuation: up fo Chassis No. 384 999
+      min_conf: 282
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  - key_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4416,8 +6798,8 @@ rows:
   key: 58
   key_prefix:
   marker:
-  part_no: 211 707 362 B
-  part_no_norm: 211707362B
+  part_no: 211 707 362
+  part_no_norm: '211707362'
   description: Cover plate, right
   quantity: '1'
   applicability: from Chassis No. 385 000
@@ -4465,11 +6847,23 @@ rows:
       text: 58 211 707 362 Bj Cover plate, right ..........2......0 0.0.0 e ane 1
       continuation: from Chassis No. 385 000
       min_conf: 283
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 58
+      key_prefix:
+      marker:
+      part_no: 211 707 362
+      description: Bj Cover plate, right
+      quantity: '1'
+      applicability: from Chassis No. 385 000
+      applicability_inline: false
+      type_and_model:
+      text: 58 211 707 362 Bj Cover plate, right .............. 00.0 cee eee ee 1
+      continuation: from Chassis No. 385 000
+      min_conf: 283
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4532,6 +6926,19 @@ rows:
       applicability_inline: false
       type_and_model: 261-264
       text: "- 261 707 362 Cover plate, right .............. 0.0 cer cece eee 1 261-264"
+      continuation: up fo Chassis No. 384 999
+      min_conf: 292
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 261 707 362
+      description: Cover plate, right
+      quantity: '1'
+      applicability: up fo Chassis No. 384 999
+      applicability_inline: false
+      type_and_model: 261-264
+      text: "- 261 707 362 Cover plate, right .............. 6. c eer eee e ee: 1 261-264"
       continuation: up fo Chassis No. 384 999
       min_conf: 292
   disagreements: []
@@ -4601,6 +7008,19 @@ rows:
       text: 59 211 707 367 Balt - Cover plate 0... 0... cece eee eee eee 2
       continuation: up fo Chassis No. 384 999
       min_conf: 283
+    third:
+      key: 59
+      key_prefix:
+      marker:
+      part_no: 211 707 367
+      description: Bolt — Cover plate
+      quantity: '2'
+      applicability: up fo Chassis No. 384 999
+      applicability_inline: false
+      type_and_model:
+      text: 59 211 707 367 Bolt — Cover plate ... 02... .. cc ccc ene eee 2
+      continuation: up fo Chassis No. 384 999
+      min_conf: 283
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4663,6 +7083,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 60 N 11 6552 Washer 11.5 galvanized .................00200. 2
+      continuation:
+      min_conf: 283
+    third:
+      key: 60
+      key_prefix:
+      marker:
+      part_no: N 116552
+      description: Washer 11.5 galvanized
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 60 N 116552 Washer 11.5 galvanized ............. 0.000 econ 2
       continuation:
       min_conf: 283
   disagreements: []
@@ -4729,6 +7162,19 @@ rows:
       text: 61 N 116542 Washer 9.5 galvanized .............0. 2222 e ee 2
       continuation:
       min_conf: 280
+    third:
+      key: 61
+      key_prefix:
+      marker:
+      part_no: N 11 6542
+      description: Washer 9.5 galvanized
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 61 N 11 6542 Washer 9.5 galvanized ........... 0.0.0 ce ee eee 2
+      continuation:
+      min_conf: 281
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4781,6 +7227,19 @@ rows:
       continuation:
       min_conf: 284
     tesseract:
+      key: 62
+      key_prefix:
+      marker:
+      part_no: N 12 008 2
+      description: Lock washer B 8 DIN 127 galvanized
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 62 N 12 008 2 Lock washer B 8 DIN 127 galvanized ........... 2
+      continuation:
+      min_conf: 284
+    third:
       key: 62
       key_prefix:
       marker:
@@ -4857,6 +7316,19 @@ rows:
       text: 63 N 11 008 3 Nut, hex. M 8 DIN 934 galvanized ............. 2
       continuation:
       min_conf: 283
+    third:
+      key: 63
+      key_prefix:
+      marker:
+      part_no: N 11 008 3
+      description: Nut, hex. M 8 DIN 934 galvanized
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 63 N 11 008 3 Nut, hex. M 8 DIN 934 galvanized ............. 2
+      continuation:
+      min_conf: 283
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4919,6 +7391,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 64 211 707 379 Reinforcement plate .............. 00s cece eeaee 2
+      continuation:
+      min_conf: 285
+    third:
+      key: 64
+      key_prefix:
+      marker:
+      part_no: 211 707 379
+      description: Reinforcement plate
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 64 211 707 379 Reinforcement plate ............. cee ee eee eees 2
       continuation:
       min_conf: 285
   disagreements: []
@@ -4985,6 +7470,19 @@ rows:
       text: 65 N 102402 Bolt, hex. head M 8X20 DIN 933 galvanized .... 2
       continuation:
       min_conf: 398
+    third:
+      key: 65
+      key_prefix:
+      marker:
+      part_no: N 10 240 2
+      description: Bolt, hex. head M 8X20 DIN 933 galvanized
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 65 N 10 240 2 Bolt, hex. head M 8X20 DIN 933 galvanized .... 2
+      continuation:
+      min_conf: 398
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5049,6 +7547,19 @@ rows:
       text: 66 N 12 008 2 Lock washer B 8 DIN 127 galvanized ........... 2
       continuation:
       min_conf: 397
+    third:
+      key: 66
+      key_prefix:
+      marker:
+      part_no: N 12 008 2
+      description: Lock washer B 8 DIN 127 galvanized
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 66 N 12 008 2 Lock washer B 8 DIN 127 galvanized ...........- 2
+      continuation:
+      min_conf: 397
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5069,7 +7580,7 @@ rows:
   marker:
   part_no: N 11 008 3
   part_no_norm: N110083
-  description: Nut, hex. M 8 DIN 934 galvanized . "
+  description: Nut, hex. M 8 DIN 934 galvanized
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -5113,6 +7624,19 @@ rows:
       text: 67 N 11 008 3 Nut, hex. M 8 DIN 934 galvanized ..:.......... 2
       continuation:
       min_conf: 398
+    third:
+      key: 67
+      key_prefix:
+      marker:
+      part_no: N 110083
+      description: Nut, hex. M 8 DIN 934 galvanized
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 67 N 110083 Nut, hex. M 8 DIN 934 galvanized ............. 2
+      continuation:
+      min_conf: 399
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5133,7 +7657,7 @@ rows:
   marker:
   part_no: 263 707 385
   part_no_norm: '263707385'
-  description: Bow, rear, left -
+  description: Bow, rear, left
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -5176,6 +7700,19 @@ rows:
       applicability_inline: false
       type_and_model: M4175. M176
       text: 68 263 707 385 Bow, rear, left — 2.0.0.0... cece see ccaceseeeee 1 M4175. M176
+      continuation:
+      min_conf: 398
+    third:
+      key: 68
+      key_prefix:
+      marker:
+      part_no: 263 707 385
+      description: Bow, rear, left
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: M175,M176
+      text: 68 263 707 385 Bow, rear, left ~ ........cccececceceeseveeess 1 M175,M176
       continuation:
       min_conf: 398
   disagreements: []
@@ -5242,6 +7779,19 @@ rows:
       text: Bumpers 213/263 707 305
       continuation:
       min_conf: 919
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 213263 707
+      description: '305'
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Bumpers 213/263 707 305
+      continuation:
+      min_conf: 919
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5262,7 +7812,7 @@ rows:
   marker:
   part_no: 263 707 386
   part_no_norm: '263707386'
-  description: Bow, rea.r right -
+  description: Bow, rear right
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -5305,6 +7855,19 @@ rows:
       applicability_inline: false
       type_and_model: M175,M176
       text: 69 263 707 386 Bow, rear right — 2.2.2... ee cee eee ees 1 M175,M176
+      continuation:
+      min_conf: 396
+    third:
+      key: 69
+      key_prefix:
+      marker:
+      part_no: 263 707 386
+      description: Bow, rear right ~— . eee evn ees ata wa wrucressoseese
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 175,M176
+      text: 69 263 707 386 Bow, rear right ~— . eee evn ees ata wa wrucressoseese 1 M 175,M176
       continuation:
       min_conf: 396
   disagreements: []
@@ -5359,6 +7922,19 @@ rows:
       continuation:
       min_conf: 916
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 213263 707
+      description: '305'
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Bumpers 213/263 707 305
+      continuation:
+      min_conf: 916
+    third:
       key:
       key_prefix:
       marker:
@@ -5436,6 +8012,19 @@ rows:
       text: 70 N 10 350 3 Bolt, hex. head M 8X50 DIN 931 galvanized .... 2 M175,M176
       continuation:
       min_conf: 398
+    third:
+      key: 70
+      key_prefix:
+      marker:
+      part_no: N 10 350 3
+      description: Bolt, hex. head M 8x50 DIN 93% galvanized
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: M175,M 176
+      text: 70 N 10 350 3 Bolt, hex. head M 8x50 DIN 93% galvanized .... 2 M175,M 176
+      continuation:
+      min_conf: 404
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5500,6 +8089,21 @@ rows:
       type_and_model: M175, M176
       text: NL 71 N 12 008 2 Lock washer B 8 DIN 127 galvanized ......... te 2 M175, M176
       continuation:
+      min_conf: 132
+    third:
+      key: 71
+      key_prefix:
+      marker:
+      part_no: N 12 008 2
+      description: Lock washer B & DIN 127 galvanized
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: |-
+        175, M176
+        -
+      text: NO 71 N 12 008 2 Lock washer B & DIN 127 galvanized ........... 2 M 175, M176
+      continuation: "-"
       min_conf: 132
   disagreements: []
   confidence: readings agree
@@ -5566,6 +8170,19 @@ rows:
       text: 72 213 707 195 Packing ...... 00.222 ee ceeveeee anes er ee eeeee . 2 M475, M4176
       continuation:
       min_conf: 396
+    third:
+      key: 72
+      key_prefix:
+      marker:
+      part_no: 213707 195
+      description: Packing
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: M475, M176
+      text: 72° ~—-213707 195 Packing ........ccceccceeueeevsrsvvveeeesnee 2 M475, M176
+      continuation:
+      min_conf: 386
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5629,6 +8246,19 @@ rows:
       applicability_inline: false
       type_and_model: M175, M176
       text: 73 N102413 - Bolt, hex. head M 8X22 DIN 933 galvanized .... 2 M175, M176
+      continuation:
+      min_conf: 396
+    third:
+      key: 73
+      key_prefix:
+      marker:
+      part_no: N 102413
+      description: "- Bolt, hex. head M 8X22 DIN 933 galvanized"
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: 175, M176
+      text: 73 N 102413 - Bolt, hex. head M 8X22 DIN 933 galvanized .... 2 M 175, M176
       continuation:
       min_conf: 396
   disagreements: []
@@ -5696,6 +8326,19 @@ rows:
       text: 74 . N120082 ~~ Lock washer B & DIN 127 galvanized bance eeeees 2 M175,M176
       continuation:
       min_conf: 396
+    third:
+      key: 74
+      key_prefix:
+      marker:
+      part_no: N 120082
+      description: Lock washer B & DIN 127 galvanized sheen anes
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: 175, M176 |
+      text: 74 | _ N 12.0082 Lock washer B & DIN 127 galvanized sheen anes 2 M 175, M176 |
+      continuation:
+      min_conf: 409
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5761,12 +8404,23 @@ rows:
       text: "~ 261 829 577 Rubber buffer — Side panel ..........20.000005 4 M 176: 261-264"
       continuation:
       min_conf: 405
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '261829577'
+      description: "—- Rubber buffer — Side panel"
+      quantity: '4'
+      applicability: "»"
+      applicability_inline: false
+      type_and_model: 'M176: 261-264'
+      text: "- 261829577. —- Rubber buffer — Side panel ...........0.e0.02. 4 = M176: 261-264"
+      continuation: "»"
+      min_conf: 406
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5826,6 +8480,19 @@ rows:
       applicability_inline: false
       type_and_model: 'M 176: 261-264'
       text: "- N 10 724 1 Cheese head AM 5X40 DIN 84 galvanized ..... 4 M 176: 261-264"
+      continuation:
+      min_conf: 406
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 10724 1
+      description: Cheese head AM 5X40 DIN 84 galvanized
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model: 'M176: 261-264'
+      text: "- N 10724 1 Cheese head AM 5X40 DIN 84 galvanized ..... 4 M176: 261-264"
       continuation:
       min_conf: 406
   disagreements: []
@@ -5895,6 +8562,19 @@ rows:
       text: 75 211707397 A — Rubber strip — Cover plate ...............20. . 2
       continuation: from Chassis No. 385 000
       min_conf: 394
+    third:
+      key: 75
+      key_prefix:
+      marker:
+      part_no: 211707397 A
+      description: "= Rubber strip — Cover plate"
+      quantity: '2'
+      applicability: from Chassis No. 385 000
+      applicability_inline: false
+      type_and_model:
+      text: 75 211707397 A = Rubber strip — Cover plate ........... 0.000000 2
+      continuation: from Chassis No. 385 000
+      min_conf: 394
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5959,6 +8639,19 @@ rows:
       text: 76 111 821149A = Spring washer ................... eens saeeee 2
       continuation: XL
       min_conf: 396
+    third:
+      key: 76
+      key_prefix:
+      marker:
+      part_no: 111 821149A
+      description: Spring washer
+      quantity: '2'
+      applicability: "~"
+      applicability_inline: false
+      type_and_model:
+      text: 76 111 821149A Spring washer ....... eof eee oe ee ee ean wre meee ee KE 2
+      continuation: "~"
+      min_conf: 397
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6023,6 +8716,19 @@ rows:
       text: 77 N 12 008 2 Lock washer B 8 DIN 127 galvanized ........... 4
       continuation:
       min_conf: 393
+    third:
+      key: 77
+      key_prefix:
+      marker:
+      part_no: N 12 008 2
+      description: Lock washer B 8 DIN 127 galvanized
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 77 N 12 008 2 Lock washer B 8 DIN 127 galvanized ........... 4
+      continuation:
+      min_conf: 394
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6087,6 +8793,19 @@ rows:
       text: 78 N 10 240 2 Bolt, hex. head M 8X20 DIN 933 galvanized ..... 2
       continuation:
       min_conf: 395
+    third:
+      key: 78
+      key_prefix:
+      marker:
+      part_no: N 102402
+      description: Bolt, hex. head M 8X20 DIN 933 galvanized aes
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 78 N 102402 Bolt, hex. head M 8X20 DIN 933 galvanized aes 2
+      continuation:
+      min_conf: 396
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6151,6 +8870,19 @@ rows:
       text: 79 N 10 238 3 Bolf, hex. head M 8X15 DIN 933 galvanized .... 2
       continuation:
       min_conf: 395
+    third:
+      key: 79
+      key_prefix:
+      marker:
+      part_no: N 102383
+      description: Bolt, hex. head M 8X15 DIN 933 galvanized wees
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 79 ~N 102383 Bolt, hex. head M 8X15 DIN 933 galvanized wees 2
+      continuation:
+      min_conf: 396
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6224,6 +8956,25 @@ rows:
         .
         ’
       min_conf: 395
+    third:
+      key: 80
+      key_prefix:
+      marker:
+      part_no: 261 707 397
+      description: Rubber strip - Cover plate
+      quantity: '2'
+      applicability: |-
+        | | up to Chassis No. 384 999
+        .
+        ~
+      applicability_inline: false
+      type_and_model:
+      text: 80 261 707 397 Rubber strip - Cover plate ........ssseeseeeees 2
+      continuation: |-
+        | | up to Chassis No. 384 999
+        .
+        ~
+      min_conf: 395
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6288,14 +9039,23 @@ rows:
       text: 81 N10 2071 Bolt, hex. head M 5X12 DIN 933 galvanized .... ~ 4
       continuation:
       min_conf: 392
-  disagreements:
-  - part_no
-  - key
-  confidence: needs checking
+    third:
+      key: 81
+      key_prefix:
+      marker:
+      part_no: N 102071
+      description: Bolt, hex. head M 5X12 DIN 933 galvanized
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 81 N 102071 Bolt, hex. head M 5X12 DIN 933 galvanized .... — 4
+      continuation:
+      min_conf: 393
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  - key_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6357,6 +9117,19 @@ rows:
       text: 82 N 12 005 1 Lock washer B 5 DIN 127 galvanized ........... 4
       continuation:
       min_conf: 395
+    third:
+      key: 82
+      key_prefix:
+      marker:
+      part_no: N 12 005 1
+      description: Lock washer B 5 DIN 127 galvanized bee ceeenees
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 82 N 12 005 1 Lock washer B 5 DIN 127 galvanized bee ceeenees 4
+      continuation:
+      min_conf: 396
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6421,6 +9194,19 @@ rows:
       text: 83 N 110052 Nut, hex. M 5 DIN 934 galvanized ......... eee 4
       continuation:
       min_conf: 394
+    third:
+      key: 83
+      key_prefix:
+      marker:
+      part_no: N 110052
+      description: "= Nut, hex. M5 DIN 934 galvanized Leen eens :"
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: '83 N 110052 = Nut, hex. M5 DIN 934 galvanized Leen eens : 7 4'
+      continuation:
+      min_conf: 395
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6485,6 +9271,19 @@ rows:
       text: 84/85 241707411B Molding, left —- Bumper, rear .............0085 1 241, 244
       continuation: "{outer end symmetrical)"
       min_conf: 250
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 241707411B
+      description: Molding, left - Bumper, rear
+      quantity: '1'
+      applicability: i {outer end symmetrical)
+      applicability_inline: false
+      type_and_model: '244'
+      text: 84/85 241707411B Molding, left - Bumper, rear ..........eeceees 1 241, 244
+      continuation: i {outer end symmetrical)
+      min_conf: 248
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6505,7 +9304,7 @@ rows:
   marker:
   part_no: 241 707 412 B
   part_no_norm: 241707412B
-  description: Molding, right - Bumper, rea,r
+  description: Molding, right - Bumper, rear
   quantity: '1'
   applicability: "(outer end symmetrical)"
   applicability_inline: false
@@ -6549,6 +9348,19 @@ rows:
       text: 86 241.707 412B Molding, right — Bumper, rear .............-..- 1 241, 244 .
       continuation: "(outer and symmetrical)"
       min_conf: 257
+    third:
+      key: 86
+      key_prefix:
+      marker:
+      part_no: 241707412B
+      description: Molding, right — Bumper, rear
+      quantity:
+      applicability: "(outer and symmetrical)"
+      applicability_inline: false
+      type_and_model: 266 _
+      text: 86 241.707412B Molding, right — Bumper, rear ................. 1-244, 266 _
+      continuation: "(outer and symmetrical)"
+      min_conf: 259
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6613,6 +9425,19 @@ rows:
       text: 87 =N134471 Rivet ~ Button head 6X12 DIN 660 .........00.. 4 264,244
       continuation:
       min_conf: 276
+    third:
+      key: 87
+      key_prefix:
+      marker:
+      part_no: N134471
+      description: Rivet — Button head 6X12 DIN 660
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 87 =§N134471 Rivet — Button head 6X12 DIN 660 .............. 4 261,244
+      continuation:
+      min_conf: 258
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6676,6 +9501,19 @@ rows:
       type_and_model: 'M175: 241, 244'
       text: "~ 241 707 413 Molding, left —- Bumper with guard, rear ........ 1 M175: 241, 244"
       continuation: ", (outer end asymmetrical)"
+      min_conf: 267
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 241 707 413
+      description: Molding, left — Bumper with guard, rear
+      quantity: '1'
+      applicability: ". _ (outer end asymmetrical)"
+      applicability_inline: false
+      type_and_model: 241, 244
+      text: "~ 241 707 413 Molding, left — Bumper with guard, rear ........ 1 M175: 241, 244"
+      continuation: ". _ (outer end asymmetrical)"
       min_conf: 267
   disagreements: []
   confidence: readings agree
@@ -6741,6 +9579,19 @@ rows:
       text: "~ 88 241 707 413 A Molding, left ~ Bumper with guard, rear ......-. 1 M 175: 241, 244"
       continuation: "(outer end symmetrical)"
       min_conf: 218
+    third:
+      key: 88
+      key_prefix:
+      marker:
+      part_no: 241 707 413 A
+      description: Molding, left — Bumper with guard, | rear
+      quantity: '1'
+      applicability: "(outer end symmetrical)"
+      applicability_inline: false
+      type_and_model: 241, 244
+      text: '88 241 707 413 A Molding, left — Bumper with guard, | rear ........ 1 M 175: 241, 244'
+      continuation: "(outer end symmetrical)"
+      min_conf: 250
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6805,6 +9656,19 @@ rows:
       text: '89 =: , 241 707 414A Molding, right ~ Bumper with guard, rear ....... 1 M 175; 241, 244'
       continuation: "(outer end symmetrical)"
       min_conf: 256
+    third:
+      key: 89
+      key_prefix:
+      marker:
+      part_no: 241707414A
+      description: Molding, right — Bumper with guard, rear
+      quantity: '1'
+      applicability: ". | (outer end symmetrical)"
+      applicability_inline: false
+      type_and_model: 241, 244
+      text: '89 . ~=—-241.707414A_— Molding, right — Bumper with guard, rear....... 0 1 M175: 241, 244'
+      continuation: ". | (outer end symmetrical)"
+      min_conf: 234
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6869,6 +9733,19 @@ rows:
       text: "“90 N 158902 Metal screw, fillister head B 4.913 DIN 7981... 8"
       continuation: galvanized
       min_conf: 251
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 158902
+      description: Metal screw, fillister head B 4.913 DIN 7981
+      quantity: '8'
+      applicability: galvanized
+      applicability_inline: false
+      type_and_model:
+      text: N 158902 Metal screw, fillister head B 4.913 DIN 7981... 8
+      continuation: galvanized
+      min_conf: 423
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6933,6 +9810,23 @@ rows:
       text: ". 4 N 105062 = Screw, cup head M 6X15 DIN 603 galvanized... 8 —- 241, 244"
       continuation:
       min_conf: 196
+    third:
+      key: 94
+      key_prefix:
+      marker:
+      part_no: N 10 5062
+      description: Screw, cup head M 6X15 DIN 603 galvanized
+      quantity: '8'
+      applicability: "|"
+      applicability_inline: false
+      type_and_model: |-
+        244
+        ™,
+      text: 94 N 10 5062 Screw, cup head M 6X15 DIN 603 galvanized... 8 241, 244
+      continuation: |-
+        |
+        ™,
+      min_conf: 229
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6995,6 +9889,19 @@ rows:
       applicability_inline: false
       type_and_model: "—"
       text: 92 111821149 A = Spring washer ........... 22-0 cece eee ne ene ) —
+      continuation:
+      min_conf: 255
+    third:
+      key: 92
+      key_prefix:
+      marker:
+      part_no: 111 821149A
+      description: Spring washer
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: NS”
+      text: 92 111 821149A Spring washer ........... 0-0. cece eee eee ee ees ) NS”
       continuation:
       min_conf: 255
   disagreements: []
@@ -7061,6 +9968,19 @@ rows:
       text: B N 110062 Nut, hex. M 6X934 galvanized ................ 8 241, 244
       continuation:
       min_conf: 244
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N110062
+      description: "> = Nut, hex. M 6X934 galvanized"
+      quantity: '8'
+      applicability: "*"
+      applicability_inline: false
+      type_and_model: '244'
+      text: "—N110062 > = Nut, hex. M 6X934 galvanized ................ 8 241, 244"
+      continuation: "*"
+      min_conf: 487
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7125,6 +10045,19 @@ rows:
       text: 94 241707 421A Rubber profile, length 770 mm ...-......0.006. 2-241, 246
       continuation:
       min_conf: 247
+    third:
+      key: 94
+      key_prefix:
+      marker:
+      part_no: 244707 421 A
+      description: Rubber profile, length 770 mm
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 94 244.707 421 A Rubber profile, length 770 mm ................ 2 241,244
+      continuation:
+      min_conf: 244
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7189,6 +10122,19 @@ rows:
       text: for moldings 241 707 411 A/B/412 A/B
       continuation:
       min_conf: 725
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 241 707 411
+      description: 'A/B/412 A/B:'
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "~ | for moldings 241 707 411 A/B/412 A/B:"
+      continuation:
+      min_conf: 241
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7253,11 +10199,23 @@ rows:
       text: '95 , 241707423 Rubber profile, length 445 mm .. cu eeeveee 2 M 175: 241,244'
       continuation:
       min_conf: 244
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 95
+      key_prefix:
+      marker:
+      part_no: 241707423 A
+      description: "— Rubber profile, length 445 mm"
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: '241,244'
+      text: '95 Po 241707423 A — Rubber profile, length 445 mm ................ 2 M175: 241,244'
+      continuation:
+      min_conf: 247
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -7318,6 +10276,19 @@ rows:
       type_and_model:
       text: for moldings 241 707 413 A/414A
       continuation:
+      min_conf: 722
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 241 707 413
+      description: A/414A
+      quantity: '1'
+      applicability: Rubber profile for molding 241 707 414 .........
+      applicability_inline: false
+      type_and_model: 241, 244
+      text: for moldings 241 707 413 A/414A
+      continuation: 'Rubber profile for molding 241 707 414 ......... 1 M 175: 241, 244'
       min_conf: 722
   disagreements: []
   confidence: readings agree

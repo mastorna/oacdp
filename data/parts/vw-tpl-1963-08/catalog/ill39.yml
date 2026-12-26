@@ -4,7 +4,7 @@
 edition:
   id: vw-tpl-1963-08
   title: VW Transporter Parts List 1960-1967 (August 1963)
-  source_file: August 1963 VW Transporter Parts List 1960-1967.pdf
+  source_file: August_1963_VW_Transporter_Parts_List_1960-1967.pdf
   source_sha256: 9ca023e3b7704c381f4f8f21fe8c02e9d993d4c519952de89595786fa95611a9
 illustration:
   number: '39'
@@ -20,13 +20,10 @@ illustration:
     - 450
     - 451
     - 452
-    - 455
-    - 460
-    - 461
 conventions:
-  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4). No AI or person reading.'
+  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4; third = tesseract 5 on the page enlarged 1.5 times, used only to break ties). No AI or person reading.'
   part_no: the chosen reading's part number with the book's usual spacing ("211 609 237 C") when its shape is recognised, otherwise as read; each reading's raw text is in readings
-  confidence: '"readings agree" or "needs checking"; computed only from the two machine readings and the part-number shape rules'
+  confidence: '"readings agree" or "needs checking"; computed only from the machine readings and the part-number shape rules. Where the two main readings differ and the third reads a field as one of them, two of three agree and that value is used (reason third_reading_decided)'
   cross_edition: 'Main Group 6 only: whether the part number also appears in tesseract''s reading of the site''s 1958-67 scans. Not found does not mean wrong.'
   position: 'suggested: a keyed row starts a position; following rows without a key join it'
   status: unverified until a person confirms or corrects the row
@@ -54,30 +51,6 @@ pages:
     pdf_text:
     tesseract: Typ 2 30/68
     footer: Typ 2 20/63
-  stamp_status: unverified
-- pdf_page: 455
-  printed_page:
-  revision_stamp:
-  stamp_readings:
-    pdf_text:
-    tesseract:
-    footer:
-  stamp_status: unverified
-- pdf_page: 460
-  printed_page: 8-47
-  revision_stamp: Typ 2 29/67
-  stamp_readings:
-    pdf_text:
-    tesseract: Typ 2 29/67
-    footer: Typ 2 29/67
-  stamp_status: unverified
-- pdf_page: 461
-  printed_page: 8-48
-  revision_stamp:
-  stamp_readings:
-    pdf_text:
-    tesseract:
-    footer:
   stamp_status: unverified
 callouts: []
 positions:
@@ -257,134 +230,6 @@ positions:
   label: Key 44
   key: 44
   status: suggested
-- id: ill39-k48
-  label: Key 48
-  key: 48
-  status: suggested
-- id: ill39-k58
-  label: Key 58
-  key: 58
-  status: suggested
-- id: ill39-k59
-  label: Key 59
-  key: 59
-  status: suggested
-- id: ill39-k60
-  label: Key 60
-  key: 60
-  status: suggested
-- id: ill39-k61
-  label: Key 61
-  key: 61
-  status: suggested
-- id: ill39-k62
-  label: Key 62
-  key: 62
-  status: suggested
-- id: ill39-k63
-  label: Key 63
-  key: 63
-  status: suggested
-- id: ill39-k64
-  label: Key 64
-  key: 64
-  status: suggested
-- id: ill39-k65
-  label: Key 65
-  key: 65
-  status: suggested
-- id: ill39-k66
-  label: Key 66
-  key: 66
-  status: suggested
-- id: ill39-k67
-  label: Key 67
-  key: 67
-  status: suggested
-- id: ill39-k68
-  label: Key 68
-  key: 68
-  status: suggested
-- id: ill39-k69
-  label: Key 69
-  key: 69
-  status: suggested
-- id: ill39-k70
-  label: Key 70
-  key: 70
-  status: suggested
-- id: ill39-k71
-  label: Key 71
-  key: 71
-  status: suggested
-- id: ill39-k72
-  label: Key 72
-  key: 72
-  status: suggested
-- id: ill39-k73
-  label: Key 73
-  key: 73
-  status: suggested
-- id: ill39-k74
-  label: Key 74
-  key: 74
-  status: suggested
-- id: ill39-k75
-  label: Key 75
-  key: 75
-  status: suggested
-- id: ill39-k76
-  label: Key 76
-  key: 76
-  status: suggested
-- id: ill39-k77
-  label: Key 77
-  key: 77
-  status: suggested
-- id: ill39-k78
-  label: Key 78
-  key: 78
-  status: suggested
-- id: ill39-k79
-  label: Key 79
-  key: 79
-  status: suggested
-- id: ill39-k80
-  label: Key 80
-  key: 80
-  status: suggested
-- id: ill39-k81
-  label: Key 81
-  key: 81
-  status: suggested
-- id: ill39-k82
-  label: Key 82
-  key: 82
-  status: suggested
-- id: ill39-k83
-  label: Key 83
-  key: 83
-  status: suggested
-- id: ill39-k84
-  label: Key 84
-  key: 84
-  status: suggested
-- id: ill39-k85
-  label: Key 85
-  key: 85
-  status: suggested
-- id: ill39-k86
-  label: Key 86
-  key: 86
-  status: suggested
-- id: ill39-k87
-  label: Key 87
-  key: 87
-  status: suggested
-- id: ill39-k88
-  label: Key 88
-  key: 88
-  status: suggested
 rows:
 - id: ill39-8-41-01
   edition: vw-tpl-1963-08
@@ -457,6 +302,23 @@ rows:
         from Chassis No. 216 000 001
         {from Chassis No. 20-117 902 up to 1 222 025
       min_conf: 343
+    third:
+      key: 1
+      key_prefix:
+      marker:
+      part_no: '211827025'
+      description: E| Engine compartment Jid
+      quantity: '1'
+      applicability: |-
+        | from Chassis No. 216 000 001
+        {from Chassis No. 20-117 902 up to 1 222 025
+      applicability_inline: false
+      type_and_model:
+      text: 1 211827025 E| Engine compartment Jid ...................... 1
+      continuation: |-
+        | from Chassis No. 216 000 001
+        {from Chassis No. 20-117 902 up to 1 222 025
+      min_conf: 343
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -522,6 +384,25 @@ rows:
         see Workshop Bulletin A 4)
       min_conf: 809
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: '1963'
+      description: page A — 12/1 and
+      quantity:
+      applicability: |-
+        Workshop Bulletin A 4.
+        From Chassis No. 1 222 026 up to 215 190 000
+        see Workshop Bulletin A 4)
+      applicability_inline: false
+      type_and_model:
+      text: see Workshop Manual 1963 page A — 12/1 and
+      continuation: |-
+        Workshop Bulletin A 4.
+        From Chassis No. 1 222 026 up to 215 190 000
+        see Workshop Bulletin A 4)
+      min_conf: 809
+    third:
       key:
       key_prefix:
       marker:
@@ -609,6 +490,19 @@ rows:
       text: "“ 271 827 025 Engine compartment lid ......... 060 e ceca eeeee 1 271-274"
       continuation: up to Chassis No. 20-117 901
       min_conf: 342
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 271 827 025
+      description: Engine compartment lid
+      quantity: '1'
+      applicability: up to Chassis No. 20 ~ 117 901
+      applicability_inline: false
+      type_and_model: 271-274
+      text: _ 271 827 025 Engine compartment lid ..............0eeeeeeee 1 271-274
+      continuation: up to Chassis No. 20 ~ 117 901
+      min_conf: 342
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -675,6 +569,19 @@ rows:
       type_and_model: 211-244
       text: 2 211 827 031 A | Engine compartment lid ............... see eeeae 1 211-244
       continuation: up to Chassis No. 20 ~- 117 901
+      min_conf: 342
+    third:
+      key: 2
+      key_prefix:
+      marker:
+      part_no: 211 827 031 A
+      description: "| Engine compartment lid"
+      quantity: '1'
+      applicability: up to Chassis No. 20-117 901
+      applicability_inline: false
+      type_and_model: 211-244
+      text: 2 211 827 031 A | Engine compartment lid ............. tee eeeeae 1 211-244
+      continuation: up to Chassis No. 20-117 901
       min_conf: 342
   disagreements: []
   confidence: readings agree
@@ -743,6 +650,19 @@ rows:
       text: "~ 3 211 827 321 Hinge — Engine compartment fid ............... 1 211-244, 271-274"
       continuation: up to Chassis No. 20 ~ 117 901
       min_conf: 110
+    third:
+      key: 3
+      key_prefix:
+      marker:
+      part_no: 211 827 321
+      description: Hinge — Engine compartment lid
+      quantity: '1'
+      applicability: up to Chassis No. 20-117 901
+      applicability_inline: false
+      type_and_model: 211-244, 271-274
+      text: "~ 3 211 827 321 Hinge — Engine compartment lid ............. .. 1 211-244, 271-274"
+      continuation: up to Chassis No. 20-117 901
+      min_conf: 110
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -805,6 +725,19 @@ rows:
       applicability_inline: false
       type_and_model: 211-244, 271-274
       text: 4 N 10 986 1 Screw — Countersunk head AM 6X15 DIN 63 .... 9 211-244, 271-274
+      continuation:
+      min_conf: 342
+    third:
+      key: 4
+      key_prefix:
+      marker:
+      part_no: N 10 986 1
+      description: Screw ~ Countersunk head AM 6X15 DIN
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 211-244, 271-274
+      text: 4 N 10 986 1 Screw ~ Countersunk head AM 6X15 DIN 63 .... ? 211-244, 271-274
       continuation:
       min_conf: 342
   disagreements: []
@@ -871,6 +804,19 @@ rows:
       text: 5 261 829 551 Hinge ~ Engine compartment lid .............4. 2
       continuation:
       min_conf: 341
+    third:
+      key: 5
+      key_prefix:
+      marker:
+      part_no: 261 829 551
+      description: Hinge — Engine compartment lid
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 5 261 829 551 Hinge — Engine compartment lid ............... 2
+      continuation:
+      min_conf: 342
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -891,7 +837,7 @@ rows:
   marker:
   part_no: N 14 228 1
   part_no_norm: N142281
-  description: Screw - Countersunk head, AM 6 X 12 DIN 7987 ..
+  description: Screw - Countersunk head, AM 6 X 12 DIN 7987
   quantity: '8'
   applicability:
   applicability_inline: false
@@ -935,6 +881,19 @@ rows:
       text: 6 N 142281 Screw ~ Countersunk head, AM 6X12 DIN 7987 .. 8
       continuation:
       min_conf: 341
+    third:
+      key: 6
+      key_prefix:
+      marker:
+      part_no: N 14 228 1
+      description: Screw ~ Countersunk head, AM 6X12 DIN 7987 ..
+      quantity: '8'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 6 N 14 228 1 Screw ~ Countersunk head, AM 6X12 DIN 7987 .. 8
+      continuation:
+      min_conf: 341
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -952,7 +911,7 @@ rows:
   row_order: 9
   key:
   key_prefix:
-  marker: "•"
+  marker:
   part_no: 111 823 315
   part_no_norm: '111823315'
   description: Hinge stay - Lid
@@ -999,11 +958,23 @@ rows:
       text: "~ | #111 823 315 Hinge stay — Lid up to Chassis No. 5000 ........ 1 211-238"
       continuation:
       min_conf: 341
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 823 315
+      description: Hinge stay — Lid
+      quantity: '1'
+      applicability: up to Chassis No. 5000
+      applicability_inline: true
+      type_and_model: 211-238
+      text: "~ | #111 823 315 Hinge stay — Lid up to Chassis No. 5000 ........ 1 211-238"
+      continuation:
+      min_conf: 342
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1066,6 +1037,19 @@ rows:
       applicability_inline: false
       type_and_model: 211-244
       text: 7 211 827 361 Hinge stay — Lid 2... 0... ccc ese eee rece eens 1 211-244
+      continuation: from Chassis No. 5001 up to 20-117 901
+      min_conf: 341
+    third:
+      key: 7
+      key_prefix:
+      marker:
+      part_no: 211 827 361
+      description: Hinge stay — Lid ..
+      quantity: '1'
+      applicability: from Chassis No. 5001 up to 20-117 901
+      applicability_inline: false
+      type_and_model: 211-244
+      text: 7 211 827 361 Hinge stay — Lid .. 0... 2 ccc cee eee eee 1 211-244
       continuation: from Chassis No. 5001 up to 20-117 901
       min_conf: 341
   disagreements: []
@@ -1138,6 +1122,19 @@ rows:
       text: 8 261 827 361 Hinge slay — Lid 2.0.0... cece ee cece eee 1
       continuation: from Chassis No. 20 ~ 117 902 up to 1 222 025
       min_conf: 341
+    third:
+      key: 8
+      key_prefix:
+      marker:
+      part_no: 261 827 361
+      description: Hinge stay — Lid .. 0.0.0
+      quantity: '1'
+      applicability: from Chassis No. 20 — 117 902 up to 1 222 025
+      applicability_inline: false
+      type_and_model:
+      text: 8 261 827 361 Hinge stay — Lid .. 0.0.0... cece eee eeeee 1
+      continuation: from Chassis No. 20 — 117 902 up to 1 222 025
+      min_conf: 342
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1205,11 +1202,23 @@ rows:
       text: ". — - | 274 827361 Hinge stay — Lid .......... ccc cece cece eeeneees 1 | 271-274"
       continuation: up to Chassis No. 20 - 117 901
       min_conf: 80
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '271827361'
+      description: Hinge stay — Lid
+      quantity: '1'
+      applicability: up to Chassis No. 20 - 117 901
+      applicability_inline: false
+      type_and_model: 271-274
+      text: "| — - | 271827361 Hinge stay — Lid ......... cece cece cece eeeuuees 1 271-274"
+      continuation: up to Chassis No. 20 - 117 901
+      min_conf: 80
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1227,7 +1236,7 @@ rows:
   marker:
   part_no: 211 827 375
   part_no_norm: '211827375'
-  description: Spring - Hinge st11y
+  description: Spring - Hinge stay
   quantity: '1'
   applicability: q
   applicability_inline: false
@@ -1271,6 +1280,19 @@ rows:
       text: "- wl 9 211 827 375 Spring — Hinge stay ............ 02.0 - cece eee 1"
       continuation: q
       min_conf: 88
+    third:
+      key: 9
+      key_prefix:
+      marker:
+      part_no: 211 827 375
+      description: Spring — Hinge stay
+      quantity: '1'
+      applicability: a
+      applicability_inline: false
+      type_and_model:
+      text: 3 9 211 827 375 Spring — Hinge stay ...........00 cece eee eens 1
+      continuation: a
+      min_conf: 88
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1288,7 +1310,7 @@ rows:
   row_order: 14
   key: 10
   key_prefix:
-  marker:
+  marker: "*"
   part_no: 211 827 345
   part_no_norm: '211827345'
   description: Bolt, hex. head
@@ -1335,11 +1357,23 @@ rows:
       text: 2 10 | *211 827 345 Bolt, hex. head ....... 0. csscseeeeeeeeeeenees 1
       continuation:
       min_conf: 88
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key: 10
+      key_prefix:
+      marker: "*"
+      part_no: 211 827 345
+      description: Bolt, hex. head 2.0
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Fe 10 *211 827 345 Bolt, hex. head 2.0... ccc ee cece ewe eee eaes 1
+      continuation:
+      min_conf: 87
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1414,6 +1448,23 @@ rows:
         E
         é
       min_conf: 94
+    third:
+      key: 11
+      key_prefix:
+      marker:
+      part_no: N 122302
+      description: "| Spring washer B10 DIN 137 galvanized"
+      quantity: '1'
+      applicability: |-
+        s
+        é
+      applicability_inline: false
+      type_and_model:
+      text: Ee 11 N 122302 | Spring washer B10 DIN 137 galvanized ......... 1
+      continuation: |-
+        s
+        é
+      min_conf: 92
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1437,9 +1488,9 @@ rows:
   description: Spring - Engine compartment lid
   quantity: '1'
   applicability: |-
-    a, from Chassis No. 1 222 026
-    c
-    ;f
+    3 from Chassis No. 1 222 026
+    5
+    a .
   applicability_inline: false
   chassis_from:
     printed: 1 222 026
@@ -1496,11 +1547,29 @@ rows:
         [=
         o .
       min_conf: 89
-  disagreements:
-  - applicability
-  confidence: needs checking
+    third:
+      key: 12
+      key_prefix:
+      marker:
+      part_no: 211 827 401
+      description: Spring — Engine compartment lid
+      quantity: '1'
+      applicability: |-
+        3 from Chassis No. 1 222 026
+        5
+        a .
+      applicability_inline: false
+      type_and_model:
+      text: c 12 211 827 401 Spring — Engine compartment lid .............. 1
+      continuation: |-
+        3 from Chassis No. 1 222 026
+        5
+        a .
+      min_conf: 89
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1562,6 +1631,19 @@ rows:
       text: 13 211 827 409 Bolt, hex. head (length 12.5 mm) — Spring ...... 1
       continuation:
       min_conf: 331
+    third:
+      key: 13
+      key_prefix:
+      marker:
+      part_no: 211 827 409
+      description: Bolt, hex. head (length 12.5 mm) — Spring
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 13 211 827 409 Bolt, hex. head (length 12.5 mm) — Spring ...... 1
+      continuation:
+      min_conf: 332
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1624,6 +1706,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 14 N 122302 | Spring washer B10 DIN 137 galvanized ......... 1
+      continuation:
+      min_conf: 333
+    third:
+      key: 14
+      key_prefix:
+      marker:
+      part_no: N 122302
+      description: "| Spring washer B 10 DIN 137 galvanized"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 14 — N 122302 | Spring washer B 10 DIN 137 galvanized ......... 1
       continuation:
       min_conf: 333
   disagreements: []
@@ -1690,6 +1785,19 @@ rows:
       text: 15 211 827 423 Guide roller — Spring ........... 00. c scree ees 2
       continuation:
       min_conf: 332
+    third:
+      key: 15
+      key_prefix:
+      marker:
+      part_no: 211 827 423
+      description: Guide roller —- Spring
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 15 211 827 423 Guide roller —- Spring ........... ccs seen eeenes 2
+      continuation:
+      min_conf: 333
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1754,6 +1862,19 @@ rows:
       text: 16 N 12 4351 Lock washer 5 DIN 6799 ............0 ee ee eee 2
       continuation:
       min_conf: 275
+    third:
+      key: 16
+      key_prefix:
+      marker:
+      part_no: N 12 4351
+      description: Lock washer 5 DIN 6799
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 16 N 12 4351 Lock washer 5 DIN 6799 ........... ce eee eee eee 2
+      continuation:
+      min_conf: 275
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1810,6 +1931,19 @@ rows:
       continuation: up to Chassis No. 215 190 000
       min_conf: 275
     tesseract:
+      key: 17
+      key_prefix:
+      marker:
+      part_no: 261 827 505
+      description: Lock — Engine compartment lid
+      quantity: '1'
+      applicability: up to Chassis No. 215 190 000
+      applicability_inline: false
+      type_and_model:
+      text: 17 261 827 505 Lock — Engine compartment lid ................ 1
+      continuation: up to Chassis No. 215 190 000
+      min_conf: 275
+    third:
       key: 17
       key_prefix:
       marker:
@@ -1886,6 +2020,19 @@ rows:
       text: 18 N 14 264 1 Screw, countersunk raised head ............... 2
       continuation:
       min_conf: 275
+    third:
+      key: 18
+      key_prefix:
+      marker:
+      part_no: N 14 264 14
+      description: Screw, countersunk raised head
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 18 N 14 264 14 Screw, countersunk raised head ............... 2
+      continuation:
+      min_conf: 275
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1938,6 +2085,19 @@ rows:
       continuation:
       min_conf: 753
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: '7988'
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: AM 5X10 DIN 7988
+      continuation:
+      min_conf: 753
+    third:
       key:
       key_prefix:
       marker:
@@ -2016,6 +2176,19 @@ rows:
       text: 19 N 14 268 2 Screw, countersunk raised head ...............- 2
       continuation:
       min_conf: 276
+    third:
+      key: 19
+      key_prefix:
+      marker:
+      part_no: N 14 268 2
+      description: Screw, countersunk raised head
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 19 N 14 268 2 Screw, countersunk raised head ...........+.04+ 2
+      continuation:
+      min_conf: 276
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2078,6 +2251,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: AM 5% 20 DIN 7988 galvanized
+      continuation:
+      min_conf: 753
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '7988'
+      description: galvanized
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: AM 5X20 DIN 7988 galvanized
       continuation:
       min_conf: 753
   disagreements:
@@ -2154,6 +2340,19 @@ rows:
       text: 20 113 827 503 Lock -- Engine compartment lid ............-.-- 1
       continuation: from Chassis No. 216 000001 up to 216 190 000
       min_conf: 276
+    third:
+      key: 20
+      key_prefix:
+      marker:
+      part_no: 113 827 503
+      description: Lock -- Engine compartment lid
+      quantity: '1'
+      applicability: from Chassis No. 216000001 up to 216 190 000
+      applicability_inline: false
+      type_and_model:
+      text: 20 113 827 503 Lock -- Engine compartment lid ............-4-- 1
+      continuation: from Chassis No. 216000001 up to 216 190 000
+      min_conf: 276
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2214,6 +2413,19 @@ rows:
       continuation: from Chassis No. 216 000 001 up to 216 190 000
       min_conf: 286
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 827 503A
+      description: "| Lock — Engine compartment lid, lockable"
+      quantity: '1'
+      applicability: from Chassis No. 216000001 up to 216 190 000
+      applicability_inline: false
+      type_and_model:
+      text: "- 113 827 503A | Lock — Engine compartment lid, lockable ........ 1"
+      continuation: from Chassis No. 216000001 up to 216 190 000
+      min_conf: 286
+    third:
       key:
       key_prefix:
       marker:
@@ -2294,6 +2506,19 @@ rows:
       text: 21 113 827 503 E Lock — Engine compartment lid ...............- 1
       continuation: from Chassis No. 217 000 001
       min_conf: 274
+    third:
+      key: 21
+      key_prefix:
+      marker:
+      part_no: 113 827 503 E
+      description: Lock — Engine compartment lid
+      quantity: '1'
+      applicability: from Chassis No. 217 000 001
+      applicability_inline: false
+      type_and_model:
+      text: 21 113 827 503 E Lock — Engine compartment lid ................ 1
+      continuation: from Chassis No. 217 000 001
+      min_conf: 274
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2366,6 +2591,19 @@ rows:
       text: 22 113 827 507 A | Engine compartment Jid handle ..............-. 1
       continuation: from Chassis No. 216 000001 up to 216 190 000
       min_conf: 277
+    third:
+      key: 22
+      key_prefix:
+      marker:
+      part_no: 113 827 507 A
+      description: "| Engine compartment lid handle"
+      quantity: '1'
+      applicability: from Chassis No. 216 000 001 up fo 216 190 000
+      applicability_inline: false
+      type_and_model:
+      text: 22 113 827 507 A | Engine compartment lid handle ..............-- 1
+      continuation: from Chassis No. 216 000 001 up fo 216 190 000
+      min_conf: 278
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2433,6 +2671,19 @@ rows:
       type_and_model:
       text: 23 111 827 517 Packing — Engine compartment lid handle ....... 1
       continuation: up fo Chassis No. 216 190 000
+      min_conf: 277
+    third:
+      key: 23
+      key_prefix:
+      marker:
+      part_no: 111 827 517
+      description: Packing — Engine compartment lid handle
+      quantity: '1'
+      applicability: up to Chassis No. 216 190 000
+      applicability_inline: false
+      type_and_model:
+      text: 23 111 827 517 Packing — Engine compartment lid handle ....... 1
+      continuation: up to Chassis No. 216 190 000
       min_conf: 277
   disagreements: []
   confidence: readings agree
@@ -2502,6 +2753,19 @@ rows:
       text: 24 111 827517A| Packing — Engine compartment lid handle ....... 1
       continuation: from Chassis No. 217 000 001
       min_conf: 279
+    third:
+      key: 24
+      key_prefix:
+      marker:
+      part_no: 111 827517A
+      description: "| Packing — Engine compartment lid handle"
+      quantity: '1'
+      applicability: from Chassis No. 217 000 001 |
+      applicability_inline: false
+      type_and_model:
+      text: 24 111 827517A | Packing — Engine compartment lid handle ....... 1
+      continuation: from Chassis No. 217 000 001 |
+      min_conf: 279
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2564,6 +2828,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 25 N 12 005 1 Lock washer B 5 DIN 127 galvanized ........... 3
+      continuation:
+      min_conf: 279
+    third:
+      key: 25
+      key_prefix:
+      marker:
+      part_no: N 12005 1
+      description: Lock washer B 5 DIN 127 galvanized
+      quantity: '3'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 25 N 12.005 1 Lock washer B 5 DIN 127 galvanized ........... 3
       continuation:
       min_conf: 279
   disagreements: []
@@ -2630,6 +2907,19 @@ rows:
       text: 26 N 12 104 2 Spring washer A 5.3 DIN 6778 ...........--++-. 1
       continuation:
       min_conf: 279
+    third:
+      key: 26
+      key_prefix:
+      marker:
+      part_no: N 12 104 2
+      description: Spring washer A 5.3 DIN 6778
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 26 N 12 104 2 Spring washer A 5.3 DIN 6778 ...........+--.--- 1
+      continuation:
+      min_conf: 280
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2692,6 +2982,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "- N 14131 2 Screw, fillister head AM 5X15 DIN 7985 ....... 3"
+      continuation: high polish galvanized
+      min_conf: 290
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 14 131 2
+      description: Screw, fillister head AM 5X15 DIN 7985
+      quantity: '3'
+      applicability: high polish galvanized
+      applicability_inline: false
+      type_and_model:
+      text: _ N 14 131 2 Screw, fillister head AM 5X15 DIN 7985 ....... 3
       continuation: high polish galvanized
       min_conf: 290
   disagreements: []
@@ -2758,6 +3061,19 @@ rows:
       text: 27 N 14 1301 Screw, fillister head AM 5X11 DIN 7985 galvanized 1
       continuation:
       min_conf: 280
+    third:
+      key: 27
+      key_prefix:
+      marker:
+      part_no: N 14 130 1
+      description: Screw, fillister head AM 5X11 DIN 7985 galvanized
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 27 N 14 130 1 Screw, fillister head AM 5X11 DIN 7985 galvanized 1
+      continuation:
+      min_conf: 280
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2819,6 +3135,25 @@ rows:
         S 75 profile SV
       min_conf: 291
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 827573B
+      description: "| Lock cylinder with keys — Lock 113 827503A"
+      quantity: '1'
+      applicability: |-
+        $73 profile SC
+        $74 profile SU
+        $75 profile SV
+      applicability_inline: false
+      type_and_model:
+      text: "- 111 827573B | Lock cylinder with keys — Lock 113 827503A ... 1"
+      continuation: |-
+        $73 profile SC
+        $74 profile SU
+        $75 profile SV
+      min_conf: 291
+    third:
       key:
       key_prefix:
       marker:
@@ -2901,6 +3236,19 @@ rows:
       text: "- N 13 041 1 Stud M 2.6%5 DIN 417 ......... cc ee eee ee eee 1"
       continuation:
       min_conf: 291
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 13 041 1
+      description: Stud M 2.6%5 DIN 417
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- N 13 041 1 Stud M 2.6%5 DIN 417 ......... 0. cece e eee 1"
+      continuation:
+      min_conf: 292
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2968,6 +3316,19 @@ rows:
       text: 28 211 829 211 Lock — Engine compartment lid ................ 1 211-244
       continuation: up fo Chassis No. 20 — 117 901
       min_conf: 282
+    third:
+      key: 28
+      key_prefix:
+      marker:
+      part_no: 211 829 211
+      description: Lock ~ Engine compartment lid
+      quantity: '1'
+      applicability: up to Chassis No. 20 — 117 901
+      applicability_inline: false
+      type_and_model: 211-244
+      text: 28 211 829 211 Lock ~ Engine compartment lid ................ 1 211-244
+      continuation: up to Chassis No. 20 — 117 901
+      min_conf: 282
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3030,6 +3391,19 @@ rows:
       applicability_inline: false
       type_and_model: 211-244
       text: 29 N 10 346 2 Bolt hex. head BM 6X30 DIN 931 ............. 4 211-244
+      continuation:
+      min_conf: 282
+    third:
+      key: 29
+      key_prefix:
+      marker:
+      part_no: N 103462
+      description: "| Bolt hex. head BM 6X30 DIN 931"
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model: 211-244
+      text: 29 N 103462 | Bolt hex. head BM 6X30 DIN 931 ............. 4 211-244
       continuation:
       min_conf: 282
   disagreements: []
@@ -3096,6 +3470,19 @@ rows:
       text: 30 N 120062 | Lockring B 6 DIN 127 galvanized ............--- 4 211-244
       continuation:
       min_conf: 283
+    third:
+      key: 30
+      key_prefix:
+      marker:
+      part_no: N 120062
+      description: "| Lockring B 6 DIN 127 galvanized"
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model: 211-244
+      text: 30 N 120062 | Lockring B 6 DIN 127 galvanized ............--- 4 211-244
+      continuation:
+      min_conf: 283
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3114,8 +3501,8 @@ rows:
   key: 31
   key_prefix:
   marker:
-  part_no: 211 829 231 A
-  part_no_norm: 211829231A
+  part_no: 211 829 231
+  part_no_norm: '211829231'
   description: T-handle and escutcheon
   quantity: '1'
   applicability: up to Chassis No. 20 - 117 901
@@ -3163,11 +3550,23 @@ rows:
       text: 31 211 829 231 A| T-handle and escutcheon ......... ccc cece eee eee 1 211-244
       continuation: up to Chassis No. 20-117 901
       min_conf: 280
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 31
+      key_prefix:
+      marker:
+      part_no: 211 829231
+      description: A| T-handle and escutcheon
+      quantity: '1'
+      applicability: up fo Chassis No. 20-117 901
+      applicability_inline: false
+      type_and_model: 211-244
+      text: 31 211 829231 A| T-handle and escutcheon ............c eee eeees 1 211-244
+      continuation: up fo Chassis No. 20-117 901
+      min_conf: 280
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3185,7 +3584,7 @@ rows:
   marker:
   part_no: 211 827 573
   part_no_norm: '211827573'
-  description: Cylinder lock with keys - T-handle 211827561 ..
+  description: Cylinder lock with keys - T-handle 211827561
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -3227,6 +3626,19 @@ rows:
       applicability_inline: false
       type_and_model: 211-244
       text: "- 211 827 573 Cylinder lock wifh keys — T-handle 211 827 561 .. 1 211-244"
+      continuation:
+      min_conf: 293
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 827 573
+      description: Cylinder lock with keys — T-handle 211827561 ..
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 211-244
+      text: "- 211 827 573 Cylinder lock with keys — T-handle 211827561 .. | 1 211-244"
       continuation:
       min_conf: 293
   disagreements: []
@@ -3293,6 +3705,19 @@ rows:
       text: 32. *111837219A Key — Lid lock (quote indented number) ........ 1 211-244
       continuation:
       min_conf: 358
+    third:
+      key: 32
+      key_prefix:
+      marker: "*"
+      part_no: 141837219A
+      description: Key — Lid lock (quote indented number)
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 211-244
+      text: "- 32 *141837219A Key — Lid lock (quote indented number) ........ 1 211-244"
+      continuation:
+      min_conf: 272
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3357,6 +3782,19 @@ rows:
       text: 33. 211.841635B Escutcheon ~ T-handle .............000000se00e 4 211-244
       continuation:
       min_conf: 358
+    third:
+      key: 33
+      key_prefix:
+      marker:
+      part_no: 211841635B
+      description: "= Escutcheon ~ T-handle"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 211-244 _
+      text: 33 211.841635B = Escutcheon ~ T-handle ...........:0e ese ceuns 1 211-244 _
+      continuation:
+      min_conf: 358
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3375,8 +3813,8 @@ rows:
   key: 34
   key_prefix:
   marker: "*"
-  part_no: 111 823 581
-  part_no_norm: '111823581'
+  part_no: 411 823 581
+  part_no_norm: '411823581'
   description: Grommet - T-handle
   quantity: '1'
   applicability:
@@ -3421,11 +3859,23 @@ rows:
       text: 34 *411 823 581 ; Grommet — T-handle ......0..6e0000eeeeeee ees 1 211-244
       continuation:
       min_conf: 357
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 34
+      key_prefix:
+      marker: "*"
+      part_no: 411 823 581
+      description: "’ Grommet — T-handle"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 211-244 aE
+      text: oo 34 = *411 823 581 ’ Grommet — T-handle .... 0.2.0.0... 0. c eee ee eee 1 211-244 aE
+      continuation:
+      min_conf: 46
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3485,6 +3935,19 @@ rows:
       applicability_inline: false
       type_and_model: 211-244
       text: 35 *211 841 637 Washer — T-handle ............- 0-0 cesses ee eee 1 211-244
+      continuation:
+      min_conf: 357
+    third:
+      key: 35
+      key_prefix:
+      marker: "*"
+      part_no: '211841637'
+      description: "= Washer—T-handle"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 214-266 a
+      text: 35 *211.841637. = Washer—T-handle ............000ceeeeeeeeeee 1) 214-266 a
       continuation:
       min_conf: 357
   disagreements: []
@@ -3551,6 +4014,19 @@ rows:
       text: 36 N 12 006 2 Lockring B 6 DIN 127 galvanized ............... 1 211-244
       continuation: "| |"
       min_conf: 358
+    third:
+      key: 36
+      key_prefix:
+      marker:
+      part_no: N 120062
+      description: Lockring B 6 DIN 127 galvanized
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 211-244 oe
+      text: 36 N 120062 Lockring B 6 DIN 127 galvanized .............., 1 211-244 oe
+      continuation:
+      min_conf: 355
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3613,6 +4089,19 @@ rows:
       applicability_inline: false
       type_and_model: 211-244
       text: 37 N 11 006 2 Nut, hex. M 6 DIN 934 galvanized .............. 1 211-244
+      continuation:
+      min_conf: 357
+    third:
+      key: 37
+      key_prefix:
+      marker:
+      part_no: N 110062
+      description: Nut, hex. M 6 DIN 934 galvanized
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 211-244
+      text: 37 N 110062 Nut, hex. M 6 DIN 934 galvanized .............. 1 211-244
       continuation:
       min_conf: 357
   disagreements: []
@@ -3679,6 +4168,19 @@ rows:
       text: 38 261 829 565 A Key, square — Engine compartment lid .... veeees 1
       continuation:
       min_conf: 357
+    third:
+      key: 38
+      key_prefix:
+      marker:
+      part_no: 261829 565A
+      description: ". _—— Key, square — Engine compartment lid"
+      quantity: '1'
+      applicability: up to Chassis No. 215 190 000
+      applicability_inline: false
+      type_and_model:
+      text: '38 =: 261829 565A . _—— Key, square — Engine compartment lid .......... 1 -'
+      continuation: up to Chassis No. 215 190 000
+      min_conf: 358
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3800,6 +4302,19 @@ rows:
       text: 39 261 827 575 Escutcheon up to Chassis No. 215190000 ........ 1
       continuation:
       min_conf: 356
+    third:
+      key: 39
+      key_prefix:
+      marker:
+      part_no: 261 827 575
+      description: Escutcheon
+      quantity: '1'
+      applicability: up to Chassis No. 215 190000
+      applicability_inline: true
+      type_and_model: Oo
+      text: "| 39 261 827 575 Escutcheon up to Chassis No. 215 190000 ........ 1 Oo"
+      continuation:
+      min_conf: 2
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3852,6 +4367,19 @@ rows:
       continuation:
       min_conf: 355
     tesseract:
+      key: 40
+      key_prefix:
+      marker:
+      part_no: 261 827 579
+      description: Packing
+      quantity: '1'
+      applicability: up to Chassis No. 215190000
+      applicability_inline: true
+      type_and_model:
+      text: 40 261 827 579 Packing up to Chassis No. 215190000 .......... 1
+      continuation:
+      min_conf: 356
+    third:
       key: 40
       key_prefix:
       marker:
@@ -3928,6 +4456,23 @@ rows:
       text: 41 211 829191 A Beading — Engine compartment lid .............. 1 211-244, 271-274
       continuation: ", up to Chassis No. 20-117 901"
       min_conf: 352
+    third:
+      key: 41
+      key_prefix:
+      marker:
+      part_no: 211 829191 A
+      description: Beading — Engine compartment lid
+      quantity: '1'
+      applicability: |-
+        up to Chassis No. 20 — 117 901
+        .
+      applicability_inline: false
+      type_and_model: 211-244, 271-274
+      text: 41 , 211 829191 A Beading — Engine compartment lid... cece eee 1 211-244, 271-274
+      continuation: |-
+        up to Chassis No. 20 — 117 901
+        .
+      min_conf: 347
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3995,6 +4540,19 @@ rows:
       text: 42-211. 827 709 Weatherstrip — Engine compartment lid, ........ 211-244, 271-274
       continuation: length 910 mm up to Chassis No. 20 — 117 901
       min_conf: 425
+    third:
+      key: 42
+      key_prefix:
+      marker:
+      part_no: '211827709'
+      description: Weatherstrip -- Engine compartment lid
+      quantity: "×"
+      applicability: length 910 mm up to Chassis No. 20 — 117 901
+      applicability_inline: false
+      type_and_model: 211-244, 271-274
+      text: 42 211827709 Weatherstrip -- Engine compartment lid, ........ x 211-244, 271-274
+      continuation: length 910 mm up to Chassis No. 20 — 117 901
+      min_conf: 354
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4062,6 +4620,23 @@ rows:
       text: 43 261 827 711 Weatherstrip - Engine compartment lid .......... 1
       continuation: from Chassis No. 20 — 117 902
       min_conf: 354
+    third:
+      key: 43
+      key_prefix:
+      marker:
+      part_no: 261 827 711
+      description: Weatherstrip - Engine compartment lid
+      quantity: '1'
+      applicability: |-
+        from Chassis No. 20 — 117 902
+        ‘
+      applicability_inline: false
+      type_and_model:
+      text: 43 261 827 711 Weatherstrip - Engine compartment lid .......... 1
+      continuation: |-
+        from Chassis No. 20 — 117 902
+        ‘
+      min_conf: 354
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4126,2827 +4701,21 @@ rows:
       text: 44 261 829 573 Weatherstrip — Hinge .....2...20 ec eecceneeaee 2
       continuation:
       min_conf: 352
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '8'
-  illustration: '39'
-  cross_edition: not_available
-- id: ill39-p455-01
-  edition: vw-tpl-1963-08
-  printed_page:
-  pdf_page: 455
-  row_order: 1
-  key:
-  key_prefix:
-  marker:
-  part_no: 53 95 34 36 43
-  part_no_norm: '5395343643'
-  description: '53'
-  quantity:
-  - '95'
-  - '34'
-  - '36'
-  applicability: hi
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: |-
-    43 44 3]
-    30 40
-    i Fa
-    ff
-    =f)
-    @
-  position: ill39-k44
-  position_status: suggested
-  bbox_px:
-  - 1499
-  - 1720
-  - 4394
-  - 2143
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-    tesseract:
-      key:
+    third:
+      key: 44
       key_prefix:
       marker:
-      part_no: 53 95 34 36 43
-      description: '53'
-      quantity:
-      - '95'
-      - '34'
-      - '36'
-      applicability: hi
-      applicability_inline: false
-      type_and_model: |-
-        43 44 3]
-        30 40
-        i Fa
-        ff
-        =f)
-        @
-      text: 53 95 34 36 43 44 3]
-      continuation: |-
-        30 40
-        i Fa
-        ff
-        =f)
-        @
-        hi Ti,
-      min_conf: 1576
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - only_tesseract
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '8'
-  illustration: '39'
-  cross_edition: not_available
-- id: ill39-p455-02
-  edition: vw-tpl-1963-08
-  printed_page:
-  pdf_page: 455
-  row_order: 2
-  key: 48
-  key_prefix:
-  marker:
-  part_no: 474 927 505
-  part_no_norm: '474927505'
-  description: '53.'
-  quantity: '48'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: 27 50 5} 4) «2 190 He Ue
-  position: ill39-k48
-  position_status: suggested
-  bbox_px:
-  - 1476
-  - 2086
-  - 4394
-  - 2201
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-    tesseract:
-      key: 48
-      key_prefix:
-      marker:
-      part_no: 4749 27 50 5
-      description: '53.'
-      quantity: '48'
-      applicability:
-      applicability_inline: false
-      type_and_model: 27 50 5} 4) «2 190 He Ue
-      text: 53. 45 48 4749 27 50 5} 4) «2 190 He Ue
-      continuation:
-      min_conf: 1527
-  disagreements: []
-  confidence: needs checking
-  confidence_reasons:
-  - only_tesseract
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '8'
-  illustration: '39'
-  cross_edition: not_available
-- id: ill39-p455-03
-  edition: vw-tpl-1963-08
-  printed_page:
-  pdf_page: 455
-  row_order: 3
-  key: 48
-  key_prefix:
-  marker:
-  part_no: 4924 25 24 50
-  part_no_norm: '4924252450'
-  description: '53.'
-  quantity:
-  - '48'
-  - '25'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: |-
-    24 50 5] | ap
-    126 125 124 «124 :123 122
-  position: ill39-k48
-  position_status: suggested
-  bbox_px:
-  - 1428
-  - 2424
-  - 4394
-  - 2713
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-    tesseract:
-      key: 48
-      key_prefix:
-      marker:
-      part_no: 4924 25 24 50
-      description: '53.'
-      quantity:
-      - '48'
-      - '25'
-      applicability:
-      applicability_inline: false
-      type_and_model: |-
-        24 50 5] | ap
-        126 125 124 «124 :123 122
-      text: 53. 45 48 4924 25 24 50 5] | ap
-      continuation: 126 125 124 «124 :123 122
-      min_conf: 1478
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - only_tesseract
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '8'
-  illustration: '39'
-  cross_edition: not_available
-- id: ill39-8-47-01
-  edition: vw-tpl-1963-08
-  printed_page: 8-47
-  pdf_page: 460
-  row_order: 1
-  key: 58
-  key_prefix:
-  marker:
-  part_no: 361 827 302
-  part_no_norm: '361827302'
-  description: Hinge, right - Rear panel lid
-  quantity: '1'
-  applicability: from Chassis No. 1 144 282
-  applicability_inline: false
-  chassis_from:
-    printed: 1 144 282
-    seq: 1144282
-    format: 7-digit
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: 211-244
-  position: ill39-k58
-  position_status: suggested
-  bbox_px:
-  - 435
-  - 449
-  - 2430
-  - 586
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 58
-      key_prefix:
-      marker:
-      part_no: 361 827 302
-      description: Hinge, right - Rear panel lid
-      quantity: '1'
-      applicability: from Chassis No. 1 144 282
-      applicability_inline: false
-      type_and_model: 211-244
-      text: 58 361 827 302 Hinge, right - Rear panel lid .................. 1 211-244
-      continuation: from Chassis No. 1 144 282
-      min_conf: 355
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 361 827 302
-      description: Hinge, right — Rear panel lid
-      quantity:
-      applicability: from Chassis No. 1 144 282
-      applicability_inline: false
-      type_and_model: 211-244
-      text: 361 827 302 Hinge, right — Rear panel lid 211-244
-      continuation: from Chassis No. 1 144 282
-      min_conf: 489
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '8'
-  illustration: '39'
-  cross_edition: not_available
-- id: ill39-8-47-02
-  edition: vw-tpl-1963-08
-  printed_page: 8-47
-  pdf_page: 460
-  row_order: 2
-  key: 59
-  key_prefix:
-  marker:
-  part_no: 111 821 149 A
-  part_no_norm: 111821149A
-  description: Spring washer
-  quantity: '4'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: 211-244
-  position: ill39-k59
-  position_status: suggested
-  bbox_px:
-  - 434
-  - 596
-  - 2430
-  - 694
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 59
-      key_prefix:
-      marker:
-      part_no: 111 821149 A
-      description: Spring washer
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model: 211-244
-      text: 59 111 821149 A Spring washer ............................... 4 211-244
-      continuation:
-      min_conf: 355
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 111821149 A
-      description: "= Spring washer"
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model: 211-244
-      text: 111821149 A = Spring washer 211-244
-      continuation:
-      min_conf: 558
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '8'
-  illustration: '39'
-  cross_edition: not_available
-- id: ill39-8-47-03
-  edition: vw-tpl-1963-08
-  printed_page: 8-47
-  pdf_page: 460
-  row_order: 3
-  key: 60
-  key_prefix:
-  marker:
-  part_no: N 10 238 7
-  part_no_norm: N102387
-  description: Bolt, hex. head M BX 15 DIN 933 galvanized
-  quantity: '4'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: 211-244
-  position: ill39-k60
-  position_status: suggested
-  bbox_px:
-  - 479
-  - 714
-  - 2430
-  - 810
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 60
-      key_prefix:
-      marker:
-      part_no: N 10 238 7
-      description: Bolt, hex. head M BX 15 DIN 933 galvanized
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model: 211-244
-      text: ". 60 N 10 238 7 Bolt, hex. head M BX 15 DIN 933 galvanized 4 211-244"
-      continuation:
-      min_conf: 320
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: N 10 2387
-      description: Bolt, hex. head M 8X15 DIN 933 galvanized
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model: 211-244
-      text: N 10 2387 Bolt, hex. head M 8X15 DIN 933 galvanized .... 211-244
-      continuation:
-      min_conf: 522
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '8'
-  illustration: '39'
-  cross_edition: not_available
-- id: ill39-8-47-04
-  edition: vw-tpl-1963-08
-  printed_page: 8-47
-  pdf_page: 460
-  row_order: 4
-  key: 61
-  key_prefix:
-  marker:
-  part_no: 361 827 325
-  part_no_norm: '361827325'
-  description: Bolt - Hinge
-  quantity: '2'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: 211-244
-  position: ill39-k61
-  position_status: suggested
-  bbox_px:
-  - 435
-  - 837
-  - 2430
-  - 947
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 61
-      key_prefix:
-      marker:
-      part_no: 361 827 325
-      description: Bolt - Hinge
-      quantity: '2'
-      applicability:
-      applicability_inline: false
-      type_and_model: 211-244
-      text: 61 361 827 325 Bolt - Hinge ................................ 2 211-244
-      continuation:
-      min_conf: 352
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 361 827 325
-      description: Bolt — Hinge
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model: 211-244
-      text: 361 827 325. Bolt — Hinge 211-244
-      continuation:
-      min_conf: 490
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '8'
-  illustration: '39'
-  cross_edition: not_available
-- id: ill39-8-47-05
-  edition: vw-tpl-1963-08
-  printed_page: 8-47
-  pdf_page: 460
-  row_order: 5
-  key: 62
-  key_prefix:
-  marker:
-  part_no: N 12 436 2
-  part_no_norm: N124362
-  description: Lock washer 6 DIN 6799 galvanized
-  quantity: '2'
-  applicability: "~~,:"
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: 211-244
-  position: ill39-k62
-  position_status: suggested
-  bbox_px:
-  - 470
-  - 965
-  - 2430
-  - 1054
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 62
-      key_prefix:
-      marker:
-      part_no: N 124362
-      description: Lock washer 6 DIN 6799 galvanized
-      quantity: '2'
-      applicability: "~~,:"
-      applicability_inline: false
-      type_and_model: 211-244
-      text: "::•,} 62 .N 124362 Lock washer 6 DIN 6799 galvanized ........... 2 211-244"
-      continuation: "~~,:"
-      min_conf: 10
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: N 124362
-      description: Lock washer 6 DIN 6799 galvanized
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model: 211-244
-      text: ".N 124362 Lock washer 6 DIN 6799 galvanized 211-244"
-      continuation:
-      min_conf: 518
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '8'
-  illustration: '39'
-  cross_edition: not_available
-- id: ill39-8-47-06
-  edition: vw-tpl-1963-08
-  printed_page: 8-47
-  pdf_page: 460
-  row_order: 6
-  key: 63
-  key_prefix:
-  marker:
-  part_no: 211 829 331 A
-  part_no_norm: 211829331A
-  description: Torsion bar, left - Rear panel lid
-  quantity: '1'
-  applicability: from Chassis No. 1 144 282
-  applicability_inline: false
-  chassis_from:
-    printed: 1 144 282
-    seq: 1144282
-    format: 7-digit
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: 211-244
-  position: ill39-k63
-  position_status: suggested
-  bbox_px:
-  - 435
-  - 1090
-  - 2430
-  - 1219
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 63
-      key_prefix:
-      marker:
-      part_no: 211 829 331 A
-      description: Torsion bar, left - Rear panel lid
-      quantity: '1'
-      applicability: from Chassis No. 1 144 282
-      applicability_inline: false
-      type_and_model: 211-244
-      text: 63 211 829 331 A Torsion bar, left - Rear panel lid ............... 1 211-244
-      continuation: from Chassis No. 1 144 282
-      min_conf: 355
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 211 829331 A
-      description: "— Torsion bar, left - Rear panel lid"
-      quantity:
-      applicability: from Chassis No. 1 144 282
-      applicability_inline: false
-      type_and_model: 211-244
-      text: 211 829331 A — Torsion bar, left - Rear panel lid ..... se 211-244
-      continuation: from Chassis No. 1 144 282
-      min_conf: 490
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '8'
-  illustration: '39'
-  cross_edition: not_available
-- id: ill39-8-47-07
-  edition: vw-tpl-1963-08
-  printed_page: 8-47
-  pdf_page: 460
-  row_order: 7
-  key: 64
-  key_prefix:
-  marker:
-  part_no: 211 829 332 A
-  part_no_norm: 211829332A
-  description: Torsion bar, right - Rear panel lid
-  quantity: '1'
-  applicability: from Chassis No. 1 144 282
-  applicability_inline: false
-  chassis_from:
-    printed: 1 144 282
-    seq: 1144282
-    format: 7-digit
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: 211-244
-  position: ill39-k64
-  position_status: suggested
-  bbox_px:
-  - 435
-  - 1242
-  - 2430
-  - 1405
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 64
-      key_prefix:
-      marker:
-      part_no: 211829332 A
-      description: Torsion bar, right - Rear panel lid
-      quantity: '1'
-      applicability: from Chassis No. 1 144 282
-      applicability_inline: false
-      type_and_model: 211-244
-      text: "~ 64 211829332 A Torsion bar, right - Rear panel lid .............. 1 211-244"
-      continuation: from Chassis No. 1 144 282
-      min_conf: 107
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 211 829332 A
-      description: Torsion bar, right — Rear panel lid .
-      quantity:
-      applicability: |-
-        from Chassis No. 1 144 282
-        !
-      applicability_inline: false
-      type_and_model: 211-244
-      text: 211 829332 A Torsion bar, right — Rear panel lid . 211-244
-      continuation: |-
-        from Chassis No. 1 144 282
-        !
-      min_conf: 491
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '8'
-  illustration: '39'
-  cross_edition: not_available
-- id: ill39-8-47-08
-  edition: vw-tpl-1963-08
-  printed_page: 8-47
-  pdf_page: 460
-  row_order: 8
-  key: 65
-  key_prefix:
-  marker:
-  part_no: 211 829 147 B
-  part_no_norm: 211829147B
-  description: Distance piece (rubber)- Torsion ba,r
-  quantity: '2'
-  applicability: ":"
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: 211-244
-  position: ill39-k65
-  position_status: suggested
-  bbox_px:
-  - 436
-  - 1389
-  - 2430
-  - 1481
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 65
-      key_prefix:
-      marker:
-      part_no: 211 829147 B
-      description: Distance piece (rubber)- Torsion ba,r
-      quantity: '2'
-      applicability:
-      applicability_inline: false
-      type_and_model: 211-244
-      text: '65 211. 829147 B Distance piece (rubber)- Torsion ba,r ...... : .... 2 211-244'
-      continuation:
-      min_conf: 357
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 211829147B
-      description: Distance piece (rubber) — Torsion bar
-      quantity:
-      applicability: ":"
-      applicability_inline: false
-      type_and_model: 211-244
-      text: 211.829147B Distance piece (rubber) — Torsion bar 211-244
-      continuation: ":"
-      min_conf: 578
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '8'
-  illustration: '39'
-  cross_edition: not_available
-- id: ill39-8-47-09
-  edition: vw-tpl-1963-08
-  printed_page: 8-47
-  pdf_page: 460
-  row_order: 9
-  key: 66
-  key_prefix:
-  marker:
-  part_no: 361 827 361
-  part_no_norm: '361827361'
-  description: Hinge stay o O O Io O O O O I I I I I I I IO IO O 00 O I 00 IO O I IO
-  quantity: '2'
-  applicability: from Chassis No. 1 144 282
-  applicability_inline: false
-  chassis_from:
-    printed: 1 144 282
-    seq: 1144282
-    format: 7-digit
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: 211-244
-  position: ill39-k66
-  position_status: suggested
-  bbox_px:
-  - 436
-  - 1511
-  - 2430
-  - 1654
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 66
-      key_prefix:
-      marker:
-      part_no: 361 827 361
-      description: Hinge stay o O O Io O O O O I I I I I I I IO IO O 00 O I 00 IO O I IO
-      quantity: '2'
-      applicability: from Chassis No. 1 144 282
-      applicability_inline: false
-      type_and_model: 211-244
-      text: 66 361 827 361 Hinge stay o O O Io O O O O I I I I I I I IO IO O 00 O I 00 IO O I IO 2 211-244
-      continuation: from Chassis No. 1 144 282
-      min_conf: 355
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 361 827 361
-      description: Hinge stay
-      quantity:
-      applicability: from Chassis No. 1 144 282
-      applicability_inline: false
-      type_and_model: 211-244
-      text: 361 827 361 Hinge stay .....cccccceeeceecceceecueceeess 211-244
-      continuation: from Chassis No. 1 144 282
-      min_conf: 491
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '8'
-  illustration: '39'
-  cross_edition: not_available
-- id: ill39-8-47-10
-  edition: vw-tpl-1963-08
-  printed_page: 8-47
-  pdf_page: 460
-  row_order: 10
-  key: 67
-  key_prefix:
-  marker:
-  part_no: 361 827 399
-  part_no_norm: '361827399'
-  description: Bolt - Hinge stay
-  quantity: '2'
-  applicability: from Chassis No. 1 144 282
-  applicability_inline: false
-  chassis_from:
-    printed: 1 144 282
-    seq: 1144282
-    format: 7-digit
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: 211-244
-  position: ill39-k67
-  position_status: suggested
-  bbox_px:
-  - 436
-  - 1669
-  - 2430
-  - 1794
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 67
-      key_prefix:
-      marker:
-      part_no: 361 827 399
-      description: Bolt - Hinge stay
-      quantity: '2'
-      applicability: from Chassis No. 1 144 282
-      applicability_inline: false
-      type_and_model: 211-244
-      text: 67 361 827 399 Bolt - Hinge stay ............................ 2 211-244
-      continuation: from Chassis No. 1 144 282
-      min_conf: 355
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 361 827 399
-      description: Balt — Hinge stay
-      quantity:
-      applicability: from Chassis No. 1 144 282
-      applicability_inline: false
-      type_and_model:
-      text: 361 827 399 Balt — Hinge stay
-      continuation: from Chassis No. 1 144 282
-      min_conf: 491
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '8'
-  illustration: '39'
-  cross_edition: not_available
-- id: ill39-8-47-11
-  edition: vw-tpl-1963-08
-  printed_page: 8-47
-  pdf_page: 460
-  row_order: 11
-  key: 68
-  key_prefix:
-  marker:
-  part_no: N 12 436 2
-  part_no_norm: N124362
-  description: Lock washer 6 DIN 6799 galvanized
-  quantity: '2'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: 211-244
-  position: ill39-k68
-  position_status: suggested
-  bbox_px:
-  - 479
-  - 1824
-  - 2430
-  - 1912
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 68
-      key_prefix:
-      marker:
-      part_no: N 124362
-      description: Lock washer 6 DIN 6799 galvanized
-      quantity: '2'
-      applicability:
-      applicability_inline: false
-      type_and_model: 211-244
-      text: r. 68 N 124362 Lock washer 6 DIN 6799 galvanized ............ 2 211-244
-      continuation:
-      min_conf: 12
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: N 12 436 2
-      description: Lock washer 6 DIN 6799 galvanized
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model: 211-244
-      text: N 12 436 2 Lock washer 6 DIN 6799 galvanized 211-244
-      continuation:
-      min_conf: 523
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '8'
-  illustration: '39'
-  cross_edition: not_available
-- id: ill39-8-47-12
-  edition: vw-tpl-1963-08
-  printed_page: 8-47
-  pdf_page: 460
-  row_order: 12
-  key: 69
-  key_prefix:
-  marker:
-  part_no: 271 829 347 A
-  part_no_norm: 271829347A
-  description: Bolt, hex. head - Spring
-  quantity: '2'
-  applicability: |-
-    from Chassis No. 20 - 117 902
-    1•'
-    ':;-
-  applicability_inline: false
-  chassis_from:
-    printed: 20 - 117 902
-    seq: 117902
-    format: 20-NNN NNN
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: 271-274
-  position: ill39-k69
-  position_status: suggested
-  bbox_px:
-  - 434
-  - 1953
-  - 2430
-  - 2083
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 69
-      key_prefix:
-      marker:
-      part_no: 271829347 A
-      description: Bolt, hex. head - Spring
-      quantity: '2'
-      applicability: |-
-        from Chassis No. 20 - 117 902
-        1•'
-        ':;-
-      applicability_inline: false
-      type_and_model: 271-274
-      text: 69 271829347 A Bolt, hex. head - Spring ...................... 2 271-274
-      continuation: |-
-        from Chassis No. 20 - 117 902
-        1•'
-        ':;-
-      min_conf: 355
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 271 829347 A
-      description: 'Bolt, hex. head — Spring :'
-      quantity:
-      applicability: from Chassis No. 20— 117 902
-      applicability_inline: false
-      type_and_model: 271-274
-      text: '271 829347 A Bolt, hex. head — Spring : 271-274'
-      continuation: from Chassis No. 20— 117 902 ,
-      min_conf: 490
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '8'
-  illustration: '39'
-  cross_edition: not_available
-- id: ill39-8-47-13
-  edition: vw-tpl-1963-08
-  printed_page: 8-47
-  pdf_page: 460
-  row_order: 13
-  key: 70
-  key_prefix:
-  marker:
-  part_no: N 12 226 2
-  part_no_norm: N122262
-  description: Spring washer B 6 DIN 137 galvanized
-  quantity: '2'
-  applicability: "\\._"
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: 271-274
-  position: ill39-k70
-  position_status: suggested
-  bbox_px:
-  - 481
-  - 2110
-  - 2430
-  - 2203
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 70
-      key_prefix:
-      marker:
-      part_no: N 12 226 2
-      description: Spring washer B 6 DIN 137 galvanized
-      quantity: '2'
-      applicability: "\\._"
-      applicability_inline: false
-      type_and_model: 271-274
-      text: 70 N 12 226 2 Spring washer B 6 DIN 137 galvanized .......... 2 271-274
-      continuation: "\\._"
-      min_conf: 356
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: N 12 226 2
-      description: Spring washer B 6 DIN 137 galvanized
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model: 271-274
-      text: N 12 226 2 Spring washer B 6 DIN 137 galvanized 271-274
-      continuation:
-      min_conf: 524
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '8'
-  illustration: '39'
-  cross_edition: not_available
-- id: ill39-8-47-14
-  edition: vw-tpl-1963-08
-  printed_page: 8-47
-  pdf_page: 460
-  row_order: 14
-  key:
-  key_prefix:
-  marker:
-  part_no: 271 829 349
-  part_no_norm: '271829349'
-  description: Spring - Support, left
-  quantity: '1'
-  applicability: from Chassis No. 20 - 117 902 up to 1 218 058
-  applicability_inline: false
-  chassis_from:
-    printed: 20 - 117 902
-    seq: 117902
-    format: 20-NNN NNN
-  chassis_to:
-    printed: 1 218 058
-    seq: 1218058
-    format: 7-digit
-  chassis_ranges:
-  option_codes: []
-  type_and_model: 271-274
-  position: ill39-k70
-  position_status: suggested
-  bbox_px:
-  - 434
-  - 2238
-  - 2430
-  - 2372
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 271 829 349
-      description: Spring - Support, left
-      quantity: '1'
-      applicability: from Chassis No. 20 - 117 902 up to 1 218 058
-      applicability_inline: false
-      type_and_model: 271-274
-      text: 271 829 349 Spring - Support, left ......................... 1 271-274
-      continuation: from Chassis No. 20 - 117 902 up to 1 218 058
-      min_conf: 489
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 271 829 349
-      description: Spring — Support, left
-      quantity:
-      applicability: from Chassis No. 20 — 117 902 up to 1 218 058
-      applicability_inline: false
-      type_and_model: 271-274
-      text: 271 829 349 Spring — Support, left 271-274
-      continuation: from Chassis No. 20 — 117 902 up to 1 218 058
-      min_conf: 489
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '8'
-  illustration: '39'
-  cross_edition: not_available
-- id: ill39-8-47-15
-  edition: vw-tpl-1963-08
-  printed_page: 8-47
-  pdf_page: 460
-  row_order: 15
-  key:
-  key_prefix:
-  marker:
-  part_no: 271 829 349 A
-  part_no_norm: 271829349A
-  description: Spring - Support, left
-  quantity: '1'
-  applicability: from Chassis No. 1 218 059
-  applicability_inline: false
-  chassis_from:
-    printed: 1 218 059
-    seq: 1218059
-    format: 7-digit
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: 271-274
-  position: ill39-k70
-  position_status: suggested
-  bbox_px:
-  - 435
-  - 2388
-  - 2430
-  - 2514
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 271829349 A
-      description: Spring - Support, left
-      quantity: '1'
-      applicability: from Chassis No. 1 218 059
-      applicability_inline: false
-      type_and_model: 271-274
-      text: 271829349 A Spring - Support, left ......................... 1 271-274
-      continuation: from Chassis No. 1 218 059
-      min_conf: 559
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 271 829349
-      description: A. Spring — Support, left
-      quantity:
-      applicability: from Chassis No. 1 218 059
-      applicability_inline: false
-      type_and_model: 271-274
-      text: 271 829349 A. Spring — Support, left 271-274
-      continuation: from Chassis No. 1 218 059
-      min_conf: 490
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '8'
-  illustration: '39'
-  cross_edition: not_available
-- id: ill39-8-47-16
-  edition: vw-tpl-1963-08
-  printed_page: 8-47
-  pdf_page: 460
-  row_order: 16
-  key:
-  key_prefix:
-  marker:
-  part_no: 271 829 350
-  part_no_norm: '271829350'
-  description: Spring - Support, right
-  quantity: '1'
-  applicability: from Chassis No. 20-117 902 up to 1 218 058
-  applicability_inline: false
-  chassis_from:
-    printed: 20-117 902
-    seq: 117902
-    format: 20-NNN NNN
-  chassis_to:
-    printed: 1 218 058
-    seq: 1218058
-    format: 7-digit
-  chassis_ranges:
-  option_codes: []
-  type_and_model: 271-274
-  position: ill39-k70
-  position_status: suggested
-  bbox_px:
-  - 434
-  - 2524
-  - 2430
-  - 2669
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: '271829350'
-      description: Spring - Support, right
-      quantity: '1'
-      applicability: from Chassis No. 20-117 902 up to 1 218 058
-      applicability_inline: false
-      type_and_model: 271-274
-      text: 271829350 Spring - Support, right •...................... 1 271-274
-      continuation: from Chassis No. 20-117 902 up to 1 218 058
-      min_conf: 558
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 271 829 350
-      description: Spring — Support, right
-      quantity:
-      applicability: "; from Chassis No. 20-117 902 up fo 1 218 058"
-      applicability_inline: false
-      type_and_model: 271-274
-      text: 271 829 350 Spring — Support, right ..... 271-274
-      continuation: "; from Chassis No. 20-117 902 up fo 1 218 058"
-      min_conf: 489
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '8'
-  illustration: '39'
-  cross_edition: not_available
-- id: ill39-8-47-17
-  edition: vw-tpl-1963-08
-  printed_page: 8-47
-  pdf_page: 460
-  row_order: 17
-  key: 71
-  key_prefix:
-  marker:
-  part_no: 271 829 350 A
-  part_no_norm: 271829350A
-  description: Spring - Support, right
-  quantity: '1'
-  applicability: from Chassis No. 1 218 059
-  applicability_inline: false
-  chassis_from:
-    printed: 1 218 059
-    seq: 1218059
-    format: 7-digit
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: 271-274
-  position: ill39-k71
-  position_status: suggested
-  bbox_px:
-  - 434
-  - 2679
-  - 2430
-  - 2812
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 71
-      key_prefix:
-      marker:
-      part_no: 271829350 A
-      description: Spring - Support, right
-      quantity: '1'
-      applicability: from Chassis No. 1 218 059
-      applicability_inline: false
-      type_and_model: 271-274
-      text: 71 271829350 A Spring - Support, right ....................... 1 271-274
-      continuation: from Chassis No. 1 218 059
-      min_conf: 352
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 271 829350 A
-      description: Spring — Support, right
-      quantity:
-      applicability: from Chassis No. 1 218 059
-      applicability_inline: false
-      type_and_model: 271-274
-      text: 271 829350 A Spring — Support, right 271-274
-      continuation: from Chassis No. 1 218 059
-      min_conf: 489
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '8'
-  illustration: '39'
-  cross_edition: not_available
-- id: ill39-8-47-18
-  edition: vw-tpl-1963-08
-  printed_page: 8-47
-  pdf_page: 460
-  row_order: 18
-  key: 72
-  key_prefix:
-  marker:
-  part_no: 261 829 361
-  part_no_norm: '261829361'
-  description: Hinge - Drop sides and tailboard
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: 261-264
-  position: ill39-k72
-  position_status: suggested
-  bbox_px:
-  - 434
-  - 2834
-  - 2430
-  - 2922
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 72
-      key_prefix:
-      marker:
-      part_no: 261 829 361
-      description: Hinge - Drop sides and tailboard
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model: 261-264
-      text: 72 261 829 361 Hinge - Drop sides and tailboard ............... 8· 261-264
-      continuation:
-      min_conf: 355
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 261 829 361
-      description: Hinge — Drop sides and tailboard
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 261 829 361 Hinge — Drop sides and tailboard 261-264
-      continuation:
-      min_conf: 489
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '8'
-  illustration: '39'
-  cross_edition: not_available
-- id: ill39-8-47-19
-  edition: vw-tpl-1963-08
-  printed_page: 8-47
-  pdf_page: 460
-  row_order: 19
-  key: 73
-  key_prefix:
-  marker:
-  part_no: N 14 289 2
-  part_no_norm: N142892
-  description: Screw, countersunk raised head AM BX 18 DIN 7988
-  quantity: '16'
-  applicability: ga·lvanized
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: 261-264
-  position: ill39-k73
-  position_status: suggested
-  bbox_px:
-  - 476
-  - 2958
-  - 2430
-  - 3099
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 73
-      key_prefix:
-      marker:
-      part_no: N 142892
-      description: Screw, countersunk raised head AM BX 18 DIN 7988
-      quantity: '16'
-      applicability: ga·lvanized
-      applicability_inline: false
-      type_and_model: 261-264
-      text: 73 N 142892 Screw, countersunk raised head AM BX 18 DIN 7988 16 261-264
-      continuation: ga·lvanized
-      min_conf: 353
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: N 142892
-      description: Screw, countersunk raised head AM8X18DIN7988
-      quantity: '16'
-      applicability: galvanized
-      applicability_inline: false
-      type_and_model: |-
-        261-264
-        °
-      text: N 142892 Screw, countersunk raised head AM8X18DIN7988 16 261-264
-      continuation: galvanized °
-      min_conf: 519
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '8'
-  illustration: '39'
-  cross_edition: not_available
-- id: ill39-8-48-01
-  edition: vw-tpl-1963-08
-  printed_page: 8-48
-  pdf_page: 461
-  row_order: 1
-  key:
-  key_prefix:
-  marker:
-  part_no: 271 829 375 A
-  part_no_norm: 271829375A
-  description: Spring for stay on rear panel lid with extension
-  quantity: '1'
-  applicability: from Chassis No. 1 218 059
-  applicability_inline: false
-  chassis_from:
-    printed: 1 218 059
-    seq: 1218059
-    format: 7-digit
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: 152, 271-274
-  position: ill39-k73
-  position_status: suggested
-  bbox_px:
-  - 246
-  - 450
-  - 2430
-  - 580
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 271829375 A
-      description: Spring for stay on rear panel lid with extension
-      quantity:
-      applicability: from Chassis No. 1 218 059
-      applicability_inline: false
-      type_and_model: 152, 271-274
-      text: 271829375 A Spring for stay on rear panel lid with extension M 152, 271-274
-      continuation: from Chassis No. 1 218 059
-      min_conf: 492
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 271 829 375A
-      description: "= Spring for stay on rear panel lid with extension .."
-      quantity: '1'
-      applicability: "; from Chassis No. 1 218 059"
-      applicability_inline: false
-      type_and_model: 152, 271-274
-      text: "- 271 829 375A = Spring for stay on rear panel lid with extension .. 1 M 152, 271-274"
-      continuation: "; from Chassis No. 1 218 059"
-      min_conf: 298
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '8'
-  illustration: '39'
-  cross_edition: not_available
-- id: ill39-8-48-02
-  edition: vw-tpl-1963-08
-  printed_page: 8-48
-  pdf_page: 461
-  row_order: 2
-  key:
-  key_prefix:
-  marker:
-  part_no: 271 829 381 A
-  part_no_norm: 271829381A
-  description: Stay for rear panel lid with extension
-  quantity: '1'
-  applicability: from Chassis No. 1 218 059
-  applicability_inline: false
-  chassis_from:
-    printed: 1 218 059
-    seq: 1218059
-    format: 7-digit
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: 152, 271-274
-  position: ill39-k73
-  position_status: suggested
-  bbox_px:
-  - 257
-  - 600
-  - 2430
-  - 729
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 271 829 381 A
-      description: Stay for rear panel lid with extension
-      quantity:
-      applicability: from Chassis No. 1 218 059
-      applicability_inline: false
-      type_and_model: 152, 271-274
-      text: 271 829 381 A Stay for rear panel lid with extension ........... . M 152, 271-274
-      continuation: from Chassis No. 1 218 059
-      min_conf: 421
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 271 829 381 A
-      description: "—s Stay for rear panel lid with extension"
-      quantity: '1'
-      applicability: from Chassis No. 1 218 059
-      applicability_inline: false
-      type_and_model: 152, 271-274
-      text: "- 271 829 381 A —s Stay for rear panel lid with extension ............ 1 M 152, 271-274"
-      continuation: from Chassis No. 1 218 059
-      min_conf: 296
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '8'
-  illustration: '39'
-  cross_edition: not_available
-- id: ill39-8-48-03
-  edition: vw-tpl-1963-08
-  printed_page: 8-48
-  pdf_page: 461
-  row_order: 3
-  key:
-  key_prefix:
-  marker:
-  part_no: 271 829 399
-  part_no_norm: '271829399'
-  description: Rivet - Stay
-  quantity: '1'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: 152, 271-274
-  position: ill39-k73
-  position_status: suggested
-  bbox_px:
-  - 259
-  - 750
-  - 2430
-  - 844
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 271 829 399
-      description: Rivet - Stay
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model: 152, 271-274
-      text: 271 829 399 Rivet - Stay ................................. . M 152, 271-274
-      continuation:
-      min_conf: 424
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 271 829 399
-      description: Rivet — Stay
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model: 152, 271-274
-      text: "- 271 829 399 Rivet — Stay...... 0.0.0... cece eee eee 1 M 152, 271-274"
-      continuation:
-      min_conf: 299
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '8'
-  illustration: '39'
-  cross_edition: not_available
-- id: ill39-8-48-04
-  edition: vw-tpl-1963-08
-  printed_page: 8-48
-  pdf_page: 461
-  row_order: 4
-  key: 74
-  key_prefix:
-  marker:
-  part_no: 261 829 445
-  part_no_norm: '261829445'
-  description: Eye - Hook (rear)
-  quantity: '2'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: 261-264
-  position: ill39-k74
-  position_status: suggested
-  bbox_px:
-  - 239
-  - 881
-  - 2430
-  - 970
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 74
-      key_prefix:
-      marker:
-      part_no: 261 829 445
-      description: Eye - Hook (rear)
-      quantity: '2'
-      applicability:
-      applicability_inline: false
-      type_and_model: 261-264
-      text: 74 261 829 445 Eye - Hook (rear) ................•........... 2 261-264
-      continuation:
-      min_conf: 288
-    tesseract:
-      key: 74
-      key_prefix:
-      marker:
-      part_no: 261 829 445
-      description: Eye — Hook (rear)
-      quantity: '2'
-      applicability:
-      applicability_inline: false
-      type_and_model: 261-264
-      text: 74 261 829 445 Eye — Hook (rear) ..............205- se neeaes .- 2 261-264
-      continuation:
-      min_conf: 288
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '8'
-  illustration: '39'
-  cross_edition: not_available
-- id: ill39-8-48-05
-  edition: vw-tpl-1963-08
-  printed_page: 8-48
-  pdf_page: 461
-  row_order: 5
-  key: 75
-  key_prefix:
-  marker:
-  part_no: N 14 289 2
-  part_no_norm: N142892
-  description: Screw, countersunk raised headAM8X18DIN79B8
-  quantity: '4'
-  applicability: galvanized
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: 261-264
-  position: ill39-k75
-  position_status: suggested
-  bbox_px:
-  - 240
-  - 1009
-  - 2430
-  - 1142
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 75
-      key_prefix:
-      marker:
-      part_no: N 14 289 2
-      description: Screw, countersunk raised headAM8X18DIN79B8
-      quantity: '4'
-      applicability: galvanized
-      applicability_inline: false
-      type_and_model: 261-264
-      text: 75 N 14 289 2 Screw, countersunk raised headAM8X18DIN79B8 4 261-264
-      continuation: galvanized
-      min_conf: 288
-    tesseract:
-      key: 75
-      key_prefix:
-      marker:
-      part_no: N 14 289 2
-      description: Screw, countersunk raised head AM8X 18 DIN 7988
-      quantity: '4'
-      applicability: galvanized
-      applicability_inline: false
-      type_and_model: 261-264
-      text: 75 N 14 289 2 Screw, countersunk raised head AM8X 18 DIN 7988 4 261-264
-      continuation: galvanized
-      min_conf: 288
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '8'
-  illustration: '39'
-  cross_edition: not_available
-- id: ill39-8-48-06
-  edition: vw-tpl-1963-08
-  printed_page: 8-48
-  pdf_page: 461
-  row_order: 6
-  key: 76
-  key_prefix:
-  marker:
-  part_no: 261 829 447
-  part_no_norm: '261829447'
-  description: Eye - Hook (side)
-  quantity: '2'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: 261-264
-  position: ill39-k76
-  position_status: suggested
-  bbox_px:
-  - 239
-  - 1165
-  - 2430
-  - 1254
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 76
-      key_prefix:
-      marker:
-      part_no: 261 829 447
-      description: Eye - Hook (side)
-      quantity: '2'
-      applicability:
-      applicability_inline: false
-      type_and_model: 261-264
-      text: 76 261 829 447 Eye - Hook (side) ........................... . 2 261-264
-      continuation:
-      min_conf: 288
-    tesseract:
-      key: 76
-      key_prefix:
-      marker:
-      part_no: 261 829 447
-      description: Eye — Hook (side)
-      quantity: '2'
-      applicability:
-      applicability_inline: false
-      type_and_model: 261-264
-      text: 76 261 829 447 Eye — Hook (side) ..............0000- cee eeeeas 2 261-264
-      continuation:
-      min_conf: 288
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '8'
-  illustration: '39'
-  cross_edition: not_available
-- id: ill39-8-48-07
-  edition: vw-tpl-1963-08
-  printed_page: 8-48
-  pdf_page: 461
-  row_order: 7
-  key: 77
-  key_prefix:
-  marker:
-  part_no: N 12 241 2
-  part_no_norm: N122412
-  description: Spring washer B 8 X 15 DIN 137 galvanized
-  quantity: '4'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: 261-264
-  position: ill39-k77
-  position_status: suggested
-  bbox_px:
-  - 241
-  - 1277
-  - 2430
-  - 1390
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: N 12 241 2
-      description: Spring washer B 8 X 15 DIN 137 galvanized
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model: 261-264
-      text: n N 12 241 2 Spring washer B 8 X 15 DIN 137 galvanized ..... . 4 261-264
-      continuation:
-      min_conf: 285
-    tesseract:
-      key: 77
-      key_prefix:
-      marker:
-      part_no: N 122412
-      description: Spring washer B 8X15 DIN 137 galvanized
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model: 261-264 ~~
-      text: 77 N 122412 Spring washer B 8X15 DIN 137 galvanized ...... 4 261-264 ~~
-      continuation:
-      min_conf: 291
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '8'
-  illustration: '39'
-  cross_edition: not_available
-- id: ill39-8-48-08
-  edition: vw-tpl-1963-08
-  printed_page: 8-48
-  pdf_page: 461
-  row_order: 8
-  key: 78
-  key_prefix:
-  marker:
-  part_no: N 10 237 1
-  part_no_norm: N102371
-  description: Bolt, hex. head M ax 12 DIN 933
-  quantity: '4'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: 261-264
-  position: ill39-k78
-  position_status: suggested
-  bbox_px:
-  - 240
-  - 1413
-  - 2430
-  - 1507
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 78
-      key_prefix:
-      marker:
-      part_no: N 10 2371
-      description: Bolt, hex. head M ax 12 DIN 933
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model: 261-264
-      text: 78 N 10 2371 Bolt, hex. head M ax 12 DIN 933 4 261-264
-      continuation:
-      min_conf: 288
-    tesseract:
-      key: 78
-      key_prefix:
-      marker:
-      part_no: N 102371
-      description: Bolt, hex. head M 8X12 DIN 933
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model: 261-264
-      text: 78 N 102371 Bolt, hex. head M 8X12 DIN 933 ...... veseeeee 4 261-264
-      continuation:
-      min_conf: 288
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '8'
-  illustration: '39'
-  cross_edition: not_available
-- id: ill39-8-48-09
-  edition: vw-tpl-1963-08
-  printed_page: 8-48
-  pdf_page: 461
-  row_order: 9
-  key:
-  key_prefix:
-  marker:
-  part_no: 261 829 453
-  part_no_norm: '261829453'
-  description: Hook front - Drop side, left
-  quantity: '1'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: 261-264
-  position: ill39-k78
-  position_status: suggested
-  bbox_px:
-  - 260
-  - 1545
-  - 2430
-  - 1643
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 261 829 453
-      description: Hook front - Drop side, left
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model: 261-264
-      text: 261 829 453 Hook front - Drop side, left .•...•............. 261-264
-      continuation:
-      min_conf: 423
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 261 829 453
-      description: Hook front — Drop side, left
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model: 261-264
-      text: "- 261 829 453 Hook front — Drop side, left ................... 1 261-264"
-      continuation:
-      min_conf: 300
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '8'
-  illustration: '39'
-  cross_edition: not_available
-- id: ill39-8-48-10
-  edition: vw-tpl-1963-08
-  printed_page: 8-48
-  pdf_page: 461
-  row_order: 10
-  key: 79
-  key_prefix:
-  marker:
-  part_no: 261 829 454
-  part_no_norm: '261829454'
-  description: Hook front - Drop side, right
-  quantity: '1'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: 261-264
-  position: ill39-k79
-  position_status: suggested
-  bbox_px:
-  - 240
-  - 1673
-  - 2430
-  - 1771
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 79
-      key_prefix:
-      marker:
-      part_no: 261 829 454
-      description: Hook front - Drop side, right
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model: 261-264
-      text: 79 261 829 454 Hook front - Drop side, right .............•.... 1 261-264
-      continuation:
-      min_conf: 289
-    tesseract:
-      key: 79
-      key_prefix:
-      marker:
-      part_no: 261 829 454
-      description: Hook front — Drop side, right
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model: 261-264
-      text: 79 261 829 454 Hook front — Drop side, right ................6. 1 261-264
-      continuation:
-      min_conf: 289
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '8'
-  illustration: '39'
-  cross_edition: not_available
-- id: ill39-8-48-11
-  edition: vw-tpl-1963-08
-  printed_page: 8-48
-  pdf_page: 461
-  row_order: 11
-  key: 80
-  key_prefix:
-  marker:
-  part_no: N 11 654 2
-  part_no_norm: N116542
-  description: Washer 9.5 galvanized
-  quantity: '4'
-  applicability: "{"
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: 261-264
-  position: ill39-k80
-  position_status: suggested
-  bbox_px:
-  - 241
-  - 1800
-  - 2430
-  - 1907
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 80
-      key_prefix:
-      marker:
-      part_no: N116542
-      description: Washer 9.5 galvanized
-      quantity: '4'
-      applicability: "{"
-      applicability_inline: false
-      type_and_model: 261-264
-      text: 80 N116542 Washer 9.5 galvanized ...................... . 4 261-264
-      continuation: "{"
-      min_conf: 289
-    tesseract:
-      key: 80
-      key_prefix:
-      marker:
-      part_no: N 116542
-      description: "— Washer 9.5 galvanized"
-      quantity: '4'
-      applicability: os
-      applicability_inline: false
-      type_and_model: 261-264
-      text: 80 N 116542 — Washer 9.5 galvanized ..... fete e eee e eee eeee 4 261-264
-      continuation: os
-      min_conf: 289
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '8'
-  illustration: '39'
-  cross_edition: not_available
-- id: ill39-8-48-12
-  edition: vw-tpl-1963-08
-  printed_page: 8-48
-  pdf_page: 461
-  row_order: 12
-  key: 81
-  key_prefix:
-  marker:
-  part_no: N 12 008 2
-  part_no_norm: N120082
-  description: Lock washer B 8 DIN 127 galvanized
-  quantity: '4'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: 261-264
-  position: ill39-k81
-  position_status: suggested
-  bbox_px:
-  - 241
-  - 1927
-  - 2430
-  - 2021
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 81
-      key_prefix:
-      marker:
-      part_no: N120082
-      description: Lock washer B 8 DIN 127 galvanized
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model: 261-264
-      text: 81 N120082 Lock washer B 8 DIN 127 galvanized 4 261-264
-      continuation:
-      min_conf: 287
-    tesseract:
-      key: 81
-      key_prefix:
-      marker:
-      part_no: N 1290082
-      description: Lock washer B 8 DIN 127 galvanized
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model: 261-264
-      text: 81 N 1290082 Lock washer B 8 DIN 127 galvanized ........... 4 261-264
-      continuation:
-      min_conf: 287
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '8'
-  illustration: '39'
-  cross_edition: not_available
-- id: ill39-8-48-13
-  edition: vw-tpl-1963-08
-  printed_page: 8-48
-  pdf_page: 461
-  row_order: 13
-  key: 82
-  key_prefix:
-  marker:
-  part_no: N 10 237 1
-  part_no_norm: N102371
-  description: Bolt, hex. head Max 12 DIN 933
-  quantity: '4'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: 261-264
-  position: ill39-k82
-  position_status: suggested
-  bbox_px:
-  - 241
-  - 2057
-  - 2430
-  - 2154
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 82
-      key_prefix:
-      marker:
-      part_no: N 10 2371
-      description: Bolt, hex. head Max 12 DIN 933
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model: 261-264
-      text: 82 N 10 2371 Bolt, hex. head Max 12 DIN 933 ............. . 4 261-264
-      continuation:
-      min_conf: 289
-    tesseract:
-      key: 82
-      key_prefix:
-      marker:
-      part_no: N 10 2371
-      description: "= Bolt, hex. head M 8X12 DIN 933"
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model: 261-264
-      text: 82 N 10 2371- = Bolt, hex. head M 8X12 DIN 933 .............. 4 261-264
-      continuation:
-      min_conf: 289
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '8'
-  illustration: '39'
-  cross_edition: not_available
-- id: ill39-8-48-14
-  edition: vw-tpl-1963-08
-  printed_page: 8-48
-  pdf_page: 461
-  row_order: 14
-  key: 83
-  key_prefix:
-  marker:
-  part_no: 261 829 469
-  part_no_norm: '261829469'
-  description: Wear plate - Hook (reer)
-  quantity: '2'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: 261-264
-  position: ill39-k83
-  position_status: suggested
-  bbox_px:
-  - 241
-  - 2178
-  - 2430
-  - 2295
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 83
-      key_prefix:
-      marker:
-      part_no: 261 829 469
-      description: Wear plate - Hook (reer)
-      quantity: '2'
-      applicability:
-      applicability_inline: false
-      type_and_model: 261-264
-      text: 83 261 829 469 Wear plate - Hook (reer) ..................... . 2 261-264
-      continuation:
-      min_conf: 289
-    tesseract:
-      key: 83
-      key_prefix:
-      marker:
-      part_no: 261 829 469
-      description: Wear plate — Hook (rear)
+      part_no: 261 829573
+      description: Weatherstrip — Hinge
       quantity: '2'
       applicability:
       applicability_inline: false
       type_and_model: |-
-        261-264
-        NS
-      text: 83 261 829 469° Wear plate — Hook (rear) ............... ceeeeee 2 261-264
-      continuation: NS
-      min_conf: 289
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '8'
-  illustration: '39'
-  cross_edition: not_available
-- id: ill39-8-48-15
-  edition: vw-tpl-1963-08
-  printed_page: 8-48
-  pdf_page: 461
-  row_order: 15
-  key: 84
-  key_prefix:
-  marker:
-  part_no: N 10 988 1
-  part_no_norm: N109881
-  description: Screw, countersunk head AM 6X20 DIN
-  quantity: '2'
-  applicability: galvanized
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: 261-264
-  position: ill39-k84
-  position_status: suggested
-  bbox_px:
-  - 241
-  - 2311
-  - 2430
-  - 2449
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 84
-      key_prefix:
-      marker:
-      part_no: N 10 9881
-      description: Screw, countersunk head AM 6X20 DIN
-      quantity: '2'
-      applicability: galvanized
-      applicability_inline: false
-      type_and_model: 261-264
-      text: 84 N 10 9881 Screw, countersunk head AM 6X20 DIN 63 ..... . 2 261-264
-      continuation: galvanized
-      min_conf: 290
-    tesseract:
-      key: 84
-      key_prefix:
-      marker:
-      part_no: N 10 988 1
-      description: Screw, countersunk head AM 6X20 DIN
-      quantity: '2'
-      applicability: galvanized
-      applicability_inline: false
-      type_and_model: 261-264
-      text: 84 N 10 988 1 Screw, countersunk head AM 6X20 DIN 63 ...... 2 261-264
-      continuation: galvanized
-      min_conf: 290
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '8'
-  illustration: '39'
-  cross_edition: not_available
-- id: ill39-8-48-16
-  edition: vw-tpl-1963-08
-  printed_page: 8-48
-  pdf_page: 461
-  row_order: 16
-  key:
-  key_prefix:
-  marker:
-  part_no: 261 829 473
-  part_no_norm: '261829473'
-  description: Hook, rear - Drop side, left
-  quantity: '1'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: 261-264
-  position: ill39-k84
-  position_status: suggested
-  bbox_px:
-  - 260
-  - 2473
-  - 2430
-  - 2561
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: '261829473'
-      description: Hook, rear - Drop side, left
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model: 261-264
-      text: 261829473 Hook, rear - Drop side, left ................... . 1 261-264
-      continuation:
-      min_conf: 494
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 261 829 473
-      description: Hook, rear — Drop side, left
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model: 261-264
-      text: "- 261 829 473 Hook, rear — Drop side, left ...............0000. 1 261-264"
-      continuation:
-      min_conf: 300
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '8'
-  illustration: '39'
-  cross_edition: not_available
-- id: ill39-8-48-17
-  edition: vw-tpl-1963-08
-  printed_page: 8-48
-  pdf_page: 461
-  row_order: 17
-  key: 85
-  key_prefix:
-  marker:
-  part_no: 261 829 474
-  part_no_norm: '261829474'
-  description: Hook, rear - Drop side, right
-  quantity: '1'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: 261-264
-  position: ill39-k85
-  position_status: suggested
-  bbox_px:
-  - 241
-  - 2600
-  - 2430
-  - 2689
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 85
-      key_prefix:
-      marker:
-      part_no: '261829474'
-      description: Hook, rear - Drop side, right
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model: 261-264
-      text: 85 261829474 Hook, rear - Drop side, right ................. . 1 261-264
-      continuation:
-      min_conf: 289
-    tesseract:
-      key: 85
-      key_prefix:
-      marker:
-      part_no: 261 829 474
-      description: Hook, rear — Drop side, right
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model: 261-264
-      text: 85 261 829 474 Hook, rear — Drop side, right ...............06. 1 261-264
-      continuation:
-      min_conf: 289
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '8'
-  illustration: '39'
-  cross_edition: not_available
-- id: ill39-8-48-18
-  edition: vw-tpl-1963-08
-  printed_page: 8-48
-  pdf_page: 461
-  row_order: 18
-  key: 86
-  key_prefix:
-  marker:
-  part_no: N 14 289 2
-  part_no_norm: N142892
-  description: Screw, countersunk raised head
-  quantity: '4'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: 261-264
-  position: ill39-k86
-  position_status: suggested
-  bbox_px:
-  - 212
-  - 2729
-  - 2430
-  - 2815
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 86
-      key_prefix:
-      marker:
-      part_no: N 14 289 2
-      description: Screw, countersunk raised head
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model: 261-264
-      text: 86 N 14 289 2 Screw, countersunk raised head ............... . 4 261-264
-      continuation:
-      min_conf: 291
-    tesseract:
-      key: 86
-      key_prefix:
-      marker:
-      part_no: N 14 289 2
-      description: Screw, countersunk raised head
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model: 261-264
-      text: "- 86 N 14 289 2 Screw, countersunk raised head ................ 4 261-264"
-      continuation:
-      min_conf: 243
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '8'
-  illustration: '39'
-  cross_edition: not_available
-- id: ill39-8-48-19
-  edition: vw-tpl-1963-08
-  printed_page: 8-48
-  pdf_page: 461
-  row_order: 19
-  key:
-  key_prefix:
-  marker:
-  part_no: '7988'
-  part_no_norm: '7988'
-  description: galvanized
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill39-k86
-  position_status: suggested
-  bbox_px:
-  - 708
-  - 2774
-  - 2430
-  - 2862
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: '7988'
-      description: galvanized
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: AM 8X18 DIN 7988 galvanized
-      continuation:
-      min_conf: 770
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: '7988'
-      description: galvanized
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: AM 8X18 DIN 7988 galvanized
-      continuation:
-      min_conf: 770
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '8'
-  illustration: '39'
-  cross_edition: not_available
-- id: ill39-8-48-20
-  edition: vw-tpl-1963-08
-  printed_page: 8-48
-  pdf_page: 461
-  row_order: 20
-  key: 87
-  key_prefix:
-  marker:
-  part_no: 261 829 551
-  part_no_norm: '261829551'
-  description: Hinge - Side panel lid
-  quantity: '2'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: 261-264
-  position: ill39-k87
-  position_status: suggested
-  bbox_px:
-  - 242
-  - 2886
-  - 2430
-  - 2974
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 87
-      key_prefix:
-      marker:
-      part_no: '261829551'
-      description: Hinge - Side panel lid
-      quantity: '2'
-      applicability:
-      applicability_inline: false
-      type_and_model: 261-264
-      text: 87 261829551 Hinge - Side panel lid ...................... . 2 261-264
-      continuation:
-      min_conf: 290
-    tesseract:
-      key: 87
-      key_prefix:
-      marker:
-      part_no: 261 829 551
-      description: Hinge — Side panel lid
-      quantity: '2'
-      applicability:
-      applicability_inline: false
-      type_and_model: 261-264
-      text: 87 261 829 551 Hinge — Side panel lid ............. Cece eee 2 261-264
-      continuation:
-      min_conf: 290
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '8'
-  illustration: '39'
-  cross_edition: not_available
-- id: ill39-8-48-21
-  edition: vw-tpl-1963-08
-  printed_page: 8-48
-  pdf_page: 461
-  row_order: 21
-  key: 88
-  key_prefix:
-  marker:
-  part_no: N 14 228 1
-  part_no_norm: N142281
-  description: Screw, countersunk head AM 6 X 12 DIN 7987
-  quantity: '8'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: 261-264
-  position: ill39-k88
-  position_status: suggested
-  bbox_px:
-  - 210
-  - 3009
-  - 2430
-  - 3103
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 88
-      key_prefix:
-      marker:
-      part_no: N 14 2281
-      description: Screw, countersunk head AM 6 X 12 DIN 7987
-      quantity: '8'
-      applicability:
-      applicability_inline: false
-      type_and_model: 261-264
-      text: 88 N 14 2281 Screw, countersunk head AM 6 X 12 DIN 7987 .... 8 261-264
-      continuation:
-      min_conf: 289
-    tesseract:
-      key: 88
-      key_prefix:
-      marker:
-      part_no: N 14 228 1
-      description: Screw, countersunk head AM 6X12 DIN 7987
-      quantity: '8'
-      applicability:
-      applicability_inline: false
-      type_and_model: 261-264
-      text: ". 88 N 14 228 1 Screw, countersunk head AM 6X12 DIN 7987 .... 8 261-264"
-      continuation:
-      min_conf: 245
+        . 7
+        |
+      text: 44 261 829573 Weatherstrip — Hinge ........... 0c cece eee eens 2 . 7
+      continuation: "|"
+      min_conf: 354
   disagreements: []
   confidence: readings agree
   confidence_reasons: []

@@ -4,14 +4,16 @@
 edition:
   id: vw-tpl-1963-08
   title: VW Transporter Parts List 1960-1967 (August 1963)
-  source_file: August 1963 VW Transporter Parts List 1960-1967.pdf
+  source_file: August_1963_VW_Transporter_Parts_List_1960-1967.pdf
   source_sha256: 9ca023e3b7704c381f4f8f21fe8c02e9d993d4c519952de89595786fa95611a9
 illustration:
   number: '61'
   slug: ill61
-  title:
+  title: Sliding door
   main_group: S
   drawing:
+    pdf_pages:
+    - 721
   lists:
     pdf_pages:
     - 722
@@ -25,9 +27,9 @@ illustration:
     - 730
     - 731
 conventions:
-  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4). No AI or person reading.'
+  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4; third = tesseract 5 on the page enlarged 1.5 times, used only to break ties). No AI or person reading.'
   part_no: the chosen reading's part number with the book's usual spacing ("211 609 237 C") when its shape is recognised, otherwise as read; each reading's raw text is in readings
-  confidence: '"readings agree" or "needs checking"; computed only from the two machine readings and the part-number shape rules'
+  confidence: '"readings agree" or "needs checking"; computed only from the machine readings and the part-number shape rules. Where the two main readings differ and the third reads a field as one of them, two of three agree and that value is used (reason third_reading_decided)'
   cross_edition: 'Main Group 6 only: whether the part number also appears in tesseract''s reading of the site''s 1958-67 scans. Not found does not mean wrong.'
   position: 'suggested: a keyed row starts a position; following rows without a key join it'
   status: unverified until a person confirms or corrects the row
@@ -174,17 +176,9 @@ positions:
   label: Key 38
   key: 38
   status: suggested
-- id: ill61-k39
-  label: Key 39
-  key: 39
-  status: suggested
 - id: ill61-k40
   label: Key 40
   key: 40
-  status: suggested
-- id: ill61-k41
-  label: Key 41
-  key: 41
   status: suggested
 - id: ill61-k42
   label: Key 42
@@ -345,11 +339,23 @@ rows:
       text: M 161/M 162/M 163/M 164/M 169
       continuation: from Chassis No. 1 096 222
       min_conf: 945
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 161M 162M 163M
+      description: 164/M 169
+      quantity:
+      applicability: _. from Chassis No. 1 096 222
+      applicability_inline: false
+      type_and_model:
+      text: M 161/M 162/M 163/M 164/M 169
+      continuation: _. from Chassis No. 1 096 222
+      min_conf: 945
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -411,11 +417,23 @@ rows:
       text: "- 211 800 402 ~=Body bare, prime coated Lobe eeeeeeeeuneereecs 1 M 161/211"
       continuation:
       min_conf: 383
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211800402D
+      description: Body bare, prime coated
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: M161/211
+      text: "~ 211800402D Body bare, prime coated ..............--..02. 1 M161/211"
+      continuation:
+      min_conf: 384
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -478,6 +496,19 @@ rows:
       text: "- 221 800 401 L Body bare, prime coated ’................6004: 1 M 163/221, M 169/231"
       continuation:
       min_conf: 383
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221800401L
+      description: Body bare, prime coated 9.0
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: M 163/221, M 169/231
+      text: "- 221800401L Body bare, prime coated 9.0... ee eeeee esse ees 1. M 163/221, M 169/231"
+      continuation:
+      min_conf: 384
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -498,7 +529,7 @@ rows:
   marker:
   part_no: 241 800 401 L
   part_no_norm: 241800401L
-  description: Bod.y bare, prime coated
+  description: Body bare, prime coated
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -542,6 +573,19 @@ rows:
       text: "~ _ 241 800 401 L Body bare, prime coated ............... 000.08. 1 M 164/241"
       continuation:
       min_conf: 384
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 241800401L
+      description: "= Body bare, prime coated"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 164/261
+      text: "-~ 241.800401L = Body bare, prime coated .............0..0000. 1M 164/261"
+      continuation:
+      min_conf: 384
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -560,8 +604,8 @@ rows:
   key:
   key_prefix:
   marker:
-  part_no: 214 801 391
-  part_no_norm: '214801391'
+  part_no: 244 801 391
+  part_no_norm: '244801391'
   description: Side member, left, for floor plate, center
   quantity: '1'
   applicability:
@@ -612,11 +656,25 @@ rows:
       text: "-~ 244.801 391 Side memtber, left, for floor plate, center ........ 1 213-216, 223, 224, 228,"
       continuation: 233, 234, 237, 238, 244
       min_conf: 383
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 244801 391
+      description: Side mentber, left, for floor plate, center i
+      quantity: '14'
+      applicability:
+      applicability_inline: false
+      type_and_model: |-
+        243-246, 223, 224, 228,
+        233, 234, 237, 238, 244
+      text: "-~ 244.801 391 Side mentber, left, for floor plate, center i .. 14 243-246, 223, 224, 228,"
+      continuation: 233, 234, 237, 238, 244
+      min_conf: 384
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -683,6 +741,19 @@ rows:
         231, 235, 241 ,
       text: 1 211 801 392 Side member, right, for floor plate, center ........ 1 211, 215, 216, 221,225,
       continuation: 231, 235, 241 ,
+      min_conf: 381
+    third:
+      key: 1
+      key_prefix:
+      marker:
+      part_no: 211 801 392
+      description: Side member, right, for floor plate, center
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 211, 215, 216, 221, 225,
+      text: 1 211 801 392 Side member, right, for floor plate, center ........ 1 211, 215, 216, 221, 225,
+      continuation:
       min_conf: 381
   disagreements: []
   confidence: readings agree
@@ -753,6 +824,19 @@ rows:
         233, 234, 237, 238, 244
       text: "~ 214801 395 Reinforcement — Floor plate, left .............. 1 213-216, 223, 224,228, 5;"
       continuation: 233, 234, 237, 238, 244
+      min_conf: 383
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214 801 395
+      description: Reinforcement — Floor plate, left
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: '293-216, 223, 224,.228, Le :'
+      text: "~ 214 801 395 Reinforcement — Floor plate, left ........ veceee o 4) 293-216, 223, 224,.228, Le :"
+      continuation:
       min_conf: 383
   disagreements:
   - quantity
@@ -826,12 +910,23 @@ rows:
       text: 2 211 B01 396 Reinforcement — Floor plate, right .............. 1 211, 215, 216, 221, 225,
       continuation: ": 231, 235, 241"
       min_conf: 383
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 2
+      key_prefix:
+      marker:
+      part_no: 211 801 396
+      description: Reinforcement — Floor plate, right
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 211, 215, 216, 221, 225,
+      text: 2 211 801 396 Reinforcement — Floor plate, right ............0. 1 211, 215, 216, 221, 225,
+      continuation:
+      min_conf: 383
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -901,6 +996,21 @@ rows:
         233, 234, 237, 238, 244 -
       text: "- 214 801 403 J Floor plate, left (load compartment) ............ 1 213-216, 223, 224, 228,"
       continuation: up to Chassis No. 216 190 000 233, 234, 237, 238, 244 -
+      min_conf: 383
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214 801 403 J
+      description: Floor plate, left (load compartment)
+      quantity:
+      applicability: up to Chassis No. 216 190 000
+      applicability_inline: false
+      type_and_model: |-
+        213-216, 223, 224,228,
+        233, 234, 237, 238,244
+      text: "- 214 801 403 J Floor plate, left (load compartment) .......... | . M1 213-216, 223, 224,228,"
+      continuation: up to Chassis No. 216 190 000 233, 234, 237, 238,244
       min_conf: 383
   disagreements: []
   confidence: readings agree
@@ -976,6 +1086,21 @@ rows:
       text: "- 214 801403L —_ Floor plate, left (load compartment) ............ 1 213-216, 223, 224, 228,"
       continuation: from Chassis No. 217000001 233, 234, 237, 238, 244
       min_conf: 381
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214801403L
+      description: Floor plate, left (load compartment)
+      quantity: '1'
+      applicability: "| from Chassis No. 217000001 ="
+      applicability_inline: false
+      type_and_model: |-
+        213-216, 223,224,228,
+        233, 234, 237, 238,246
+      text: "- 214801403L Floor plate, left (load compartment) ............ 1. 213-216, 223,224,228,"
+      continuation: "| from Chassis No. 217000001 = a 233, 234, 237, 238,246"
+      min_conf: 382
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -996,7 +1121,7 @@ rows:
   marker:
   part_no: 211 801 404 A
   part_no_norm: 211801404A
-  description: Floor plate, right (loc1d compartment)
+  description: Floor plate, right {load compartment)
   quantity: '1'
   applicability: up to Chassis No. 215 036 650
   applicability_inline: false
@@ -1049,6 +1174,21 @@ rows:
         231, 235, 241
       text: "- 211801 404A ‘Floor plate, right {load compartment) .......... 1 211, 215, 216, 221, 225,"
       continuation: up to Chassis No. 215 036 650 231, 235, 241
+      min_conf: 383
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211801 404A
+      description: Floor plate, right (load compartment)
+      quantity: '1'
+      applicability: up to Chassis No. 215 036 650
+      applicability_inline: false
+      type_and_model: |-
+        «211, 215, 216, 221, . 225, me
+        231, 235, 241 .
+      text: "- 211801 404A Floor plate, right (load compartment) .......... 1 «211, 215, 216, 221, . 225, me"
+      continuation: up to Chassis No. 215 036 650 231, 235, 241 .
       min_conf: 383
   disagreements: []
   confidence: readings agree
@@ -1128,6 +1268,21 @@ rows:
       text: "- 211801 404F Floor plate, right (load compartment) .......... 1 211, 215, 216, 221, 225,"
       continuation: from Chassis No. 215 036 651 up to 215 190 000 231, 235, 241 ;
       min_conf: 382
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 801 404F
+      description: Floor plate, right (load compartment)
+      quantity:
+      applicability: from Chassis No. 215 036 651 up to 215190000
+      applicability_inline: false
+      type_and_model: |-
+        1-211, 215, 216, 221, 225,
+        231, 235, 241
+      text: "- 211 801 404F Floor plate, right (load compartment) .......... 1-211, 215, 216, 221, 225,"
+      continuation: from Chassis No. 215 036 651 up to 215190000 231, 235, 241
+      min_conf: 383
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1202,6 +1357,21 @@ rows:
       text: "- 211 801 404 L Floor plate, right (load compartment) ........... 1 211, 215, 216, 221, 225"
       continuation: from Chassis No. 216 000 001 — . 231, 235, 241
       min_conf: 381
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 801 404 L
+      description: Floor plate, right (load compartment)
+      quantity: '1'
+      applicability: from Chassis No. 216 000 001 — |
+      applicability_inline: false
+      type_and_model: |-
+        211, 215, 216, 221, 225 |
+        231,235,210 _
+      text: "- 211 801 404 L Floor plate, right (load compartment) ........... 1 211, 215, 216, 221, 225 |"
+      continuation: from Chassis No. 216 000 001 — | 231,235,210 _
+      min_conf: 382
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1270,6 +1440,21 @@ rows:
         213-216, 223, 224, 228,
         233, 234, 237, 238, 244
       text: "~ 214 801 671 Runner, lower 2.0.0.0... cnc aes cc cence eanae 1 213-216, 223, 224, 228,"
+      continuation: 233, 234, 237, 238, 244
+      min_conf: 382
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214 801 671
+      description: Runner, lower 20.0.0
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: |-
+        213-216, 223, 224, 228,
+        233, 234, 237, 238, 244
+      text: "~ 214 801 671 Runner, lower 20.0.0... cc nee rnc ee ence ecenene 1 213-216, 223, 224, 228,"
       continuation: 233, 234, 237, 238, 244
       min_conf: 382
   disagreements: []
@@ -1342,6 +1527,21 @@ rows:
       text: 3211801672 Runner, lower... 62... eee e cece cece eee e ee ees 4-244, 215, 216, 224, 225,
       continuation: 231, 235, 241
       min_conf: 522
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '3211801672'
+      description: Runner, lower 0.2.0.0
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: |-
+        -244,215,216, 224, 225, ts
+        231,235,244
+      text: '3211801672 Runner, lower 0.2.0.0... : ecccceeceeceeceeeees 1) -244,215,216, 224, 225, ts'
+      continuation: '231,235,244'
+      min_conf: 522
   disagreements:
   - part_no
   confidence: needs checking
@@ -1409,6 +1609,19 @@ rows:
       text: "~ 211809032L Side panel, right, with hinge and lock pillars ..... 1 211"
       continuation:
       min_conf: 381
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211809032L
+      description: Side panel, right, with hinge and lock pillars
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: '211'
+      text: _ 211809032L Side panel, right, with hinge and lock pillars ..... 1 211
+      continuation:
+      min_conf: 381
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1471,6 +1684,19 @@ rows:
       applicability_inline: false
       type_and_model: 221, 231
       text: "- 221.809032L = Side panel, right, with hinge and lock pillars ..... 1 = 221, 231"
+      continuation:
+      min_conf: 382
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 809032L
+      description: Side panel, right, with hinge and lock pillars
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 221, 231
+      text: "- 221 809032L Side panel, right, with hinge and lock pillars ..... 1 221, 231"
       continuation:
       min_conf: 382
   disagreements: []
@@ -1711,7 +1937,7 @@ rows:
   marker:
   part_no: 221 809 092 A
   part_no_norm: 221809092A
-  description: _. Side panel, right with reinforcements
+  description: Side panel, right with reinforcements
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -1764,7 +1990,7 @@ rows:
   marker:
   part_no: '241'
   part_no_norm: '241'
-  description: cece eee ees
+  description: ececeeeeee
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -1796,6 +2022,19 @@ rows:
       text: cece eee ees 1 241
       continuation:
       min_conf: 1424
+    third:
+      key: 1
+      key_prefix:
+      marker:
+      part_no: '244'
+      description: ececeeeeee
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ececeeeeee 1 244
+      continuation:
+      min_conf: 1496
   disagreements:
   - part_no
   confidence: needs checking
@@ -1889,7 +2128,7 @@ rows:
   marker:
   part_no: 233 234 237
   part_no_norm: '233234237'
-  description: vo .
+  description: vo
   quantity:
   applicability:
   applicability_inline: false
@@ -2115,11 +2354,23 @@ rows:
       text: "- 244809.321D = Lock pillar, rear left ...........ccececeeeeesees 1 213-216, 223, 224, 228,"
       continuation:
       min_conf: 392
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214809 321D
+      description: Lock pillar, rear left
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 293-216, 223, 224, 228,
+      text: 214809 321D Lock pillar, rear left ......0...cccccecceeseeeee 1 293-216, 223, 224, 228,
+      continuation:
+      min_conf: 497
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2137,7 +2388,7 @@ rows:
   marker:
   part_no: 233 234 237
   part_no_norm: '233234237'
-  description: 'acre ‘ :'
+  description: acre
   quantity:
   applicability:
   applicability_inline: false
@@ -2169,10 +2420,25 @@ rows:
       text: 'acre ‘ : 233, 234, 237, 238, 244'
       continuation:
       min_conf: 472
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 233 234 237
+      description: 'er ert :'
+      quantity: '1'
+      applicability: 9 . Lock pillar, rear right ........... eee eee - ee eee
+      applicability_inline: false
+      type_and_model: |-
+        234, 237, 238, 244
+        215, 216, 221, 225,
+      text: 'er ert : 233, 234, 237, 238, 244'
+      continuation: 9 . Lock pillar, rear right ........... eee eee - ee eee 1 211, 215, 216, 221, 225,
+      min_conf: 525
   disagreements: []
-  confidence: needs checking
+  confidence: readings agree
   confidence_reasons:
-  - only_tesseract
+  - two_of_three_readings
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2259,7 +2525,7 @@ rows:
   marker:
   part_no: 231 235 241
   part_no_norm: '231235241'
-  description: ": |"
+  description: ''
   quantity:
   applicability:
   applicability_inline: false
@@ -2291,10 +2557,25 @@ rows:
       text: ": | 231, 235, 241"
       continuation:
       min_conf: 409
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 231 235 241
+      description: re |
+      quantity: "×"
+      applicability: 'ne ME ~ Cap 581 —Side . cloud panel white: ........0.cccccceceeeeseceues'
+      applicability_inline: false
+      type_and_model: |-
+        235, 241
+        224-228, 264, 264 WE .
+      text: re | 231, 235, 241
+      continuation: 'ne ME ~ Cap 581 —Side . cloud panel white: ........0.cccccceceeeeseceues X 224-228, 264, 264 WE .'
+      min_conf: 456
   disagreements: []
-  confidence: needs checking
+  confidence: readings agree
   confidence_reasons:
-  - only_tesseract
+  - two_of_three_readings
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2427,6 +2708,19 @@ rows:
       text: 211 809585A = Sill — Sliding door ...........ccccceeeeeueeseae 1
       continuation:
       min_conf: 438
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 809 585 A
+      description: Sill — Sliding door
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211 809 585 A Sill — Sliding door ...........cceeceeeeeceeueee 1
+      continuation:
+      min_conf: 433
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2497,6 +2791,21 @@ rows:
       text: "~ = 214809873 - Runner, center - Side panel, left ............... 1 213-216, 223, 224, 228,"
       continuation: 233, 234, 237, 244
       min_conf: 314
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214 809 873
+      description: "- Runner, center — Side panel, leff"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: |-
+        213-216, 223, 224, 228,
+        234, 237, 244
+      text: "- 214 809 873 - Runner, center — Side panel, leff ............... 1 213-216, 223, 224, 228,"
+      continuation: 233, 234, 237, 244
+      min_conf: 394
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2567,6 +2876,19 @@ rows:
       text: "- 211 809 874 Runner, center — Side panel, right .............. 1 211, 215, 216, 221, 225,"
       continuation: 231, 235, 241
       min_conf: 313
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211809874'
+      description: Runner, center — Side panel, right
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 245, 216, 221, 225,
+      text: 211809874 Runner, center — Side panel, right .............. 1 244, 245, 216, 221, 225,
+      continuation:
+      min_conf: 509
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2637,12 +2959,25 @@ rows:
       text: 214 809 901 Sliding door guide ~ Roof frame ............... 1 213-216, 223, 224, 228,
       continuation: 233, 234, 237, 238, 244
       min_conf: 440
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214 809 901
+      description: Sliding door guide — Roof frame
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: |-
+        --213-216, 223, 224, 228,
+        234, 237, 238, 244
+      text: 214 809 901 Sliding door guide — Roof frame .............+. 1 --213-216, 223, 224, 228,
+      continuation: 233, 234, 237, 238, 244
+      min_conf: 439
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2708,6 +3043,19 @@ rows:
       text: 211 809 902 Sliding door guide — Roof frame ............... 1 211, 215, 216, 221, 225,
       continuation:
       min_conf: 437
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211809902'
+      description: Sliding door guide — Roof frame
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 245, 216, 224, 225,
+      text: 211809902 Sliding door guide — Roof frame ............... 1. 244, 245, 216, 224, 225,
+      continuation:
+      min_conf: 508
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2728,7 +3076,7 @@ rows:
   marker:
   part_no: 231 235 241
   part_no_norm: '231235241'
-  description: ","
+  description: ''
   quantity:
   applicability:
   applicability_inline: false
@@ -2760,10 +3108,25 @@ rows:
       text: ", 231, 235, 241"
       continuation:
       min_conf: 1202
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 231 235 241
+      description: a
+      quantity: '1'
+      applicability: "(= 294843105 — Sliding door, left .........ccc0ceeccececeeenees"
+      applicability_inline: false
+      type_and_model: |-
+        235, 241
+        213-216
+      text: a 231, 235, 241
+      continuation: "(= 294843105 — Sliding door, left .........ccc0ceeccececeeenees 1 213-216"
+      min_conf: 1203
   disagreements: []
-  confidence: needs checking
+  confidence: readings agree
   confidence_reasons:
-  - only_tesseract
+  - two_of_three_readings
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3003,6 +3366,19 @@ rows:
       text: 6 211.843 106 9g 294, 245, 216"
       continuation: '7'
       min_conf: 363
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211843106'
+      description: Sliding door, right
+      quantity:
+      applicability: a f.
+      applicability_inline: false
+      type_and_model:
+      text: "€ 211843106 Sliding door, right"
+      continuation: a f.
+      min_conf: 361
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3067,6 +3443,19 @@ rows:
       text: "- 221843106 » Sliding door, right .........0.cecseeeeveeeeeey We"
       continuation:
       min_conf: 364
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '224843106'
+      description: "© Sliding door, right"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "= 224843106 © Sliding door, right’......0. 0.4055"
+      continuation:
+      min_conf: 357
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3131,6 +3520,19 @@ rows:
       text: "- 224843191 Protective strip — Roof frame 6... ...0cecheevie eS"
       continuation: 4/63 - 581 cloud white oe oo wets 7
       min_conf: 363
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 224 843 191
+      description: Protective strip — - Roof. frame
+      quantity:
+      applicability: 'Bo : i 581 cloud white |'
+      applicability_inline: false
+      type_and_model:
+      text: 'a - -_ 224 843 191: Protective strip — - Roof. frame'
+      continuation: 'Bo : i 581 cloud white |'
+      min_conf: 276
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -3198,6 +3600,19 @@ rows:
         we
         4/63-- 581 cloud white
       min_conf: 364
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '843191'
+      description: Protective strip ~ Roof frame
+      quantity:
+      applicability: "|"
+      applicability_inline: false
+      type_and_model:
+      text: "= 26h 843191 Protective strip ~ Roof frame ..........6. os J"
+      continuation: "|"
+      min_conf: 340
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -3251,6 +3666,19 @@ rows:
       text: A 7 221 843 192 Protective strip — Roof frame Lcluvesveeeaeeuiegs 4
       continuation: 4/63 - . 581 cloud white . -
       min_conf: 102
+    third:
+      key: 7
+      key_prefix:
+      marker:
+      part_no: 221 843 192
+      description: Protective strip — Roof frame debaeeeeeeeneees .
+      quantity:
+      applicability: a a ‘581 cloud white er
+      applicability_inline: false
+      type_and_model:
+      text: 'Ke 7 221 843 192 Protective strip — Roof frame debaeeeeeeeneees . : ~'
+      continuation: a a ‘581 cloud white er
+      min_conf: 142
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -3371,6 +3799,25 @@ rows:
       text: "- 241 843 192 Protective strip — Roof frame’ .......... ve ceunels a"
       continuation: 4/63 - 581 cloud white _
       min_conf: 364
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '241843192'
+      description: Protective strip — Roof frame
+      quantity:
+      - '1'
+      - '1'
+      applicability: |-
+        ABB 581 cloud white eee
+        (= 214843195 Protective strip — Roof frame ....-2..se0eeeeeee
+      applicability_inline: false
+      type_and_model:
+      text: "- 241843192 Protective strip — Roof frame’ ............ ee. 1"
+      continuation: |-
+        ABB 581 cloud white eee
+        (= 214843195 Protective strip — Roof frame ....-2..se0eeeeeee 1
+      min_conf: 364
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -3424,6 +3871,19 @@ rows:
       continuation:
       min_conf: 530
     tesseract:
+    third:
+      key: 43
+      key_prefix:
+      marker:
+      part_no: '584'
+      description: cloud white
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: a . 43-584. cloud white
+      continuation:
+      min_conf: 122
   disagreements:
   - part_no
   confidence: needs checking
@@ -3447,7 +3907,7 @@ rows:
   marker:
   part_no: 214 843 195
   part_no_norm: '214843195'
-  description: Protedive strip - Roof frame
+  description: Protective strip - Roof frame
   quantity:
   applicability:
   applicability_inline: false
@@ -3491,6 +3951,25 @@ rows:
       text: "- 214 843 195 Protective strip — Roof frame oo... 02 eee e ee eee eee A"
       continuation:
       min_conf: 366
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '241843192'
+      description: Protective strip — Roof frame
+      quantity:
+      - '1'
+      - '1'
+      applicability: |-
+        ABB 581 cloud white eee
+        (= 214843195 Protective strip — Roof frame ....-2..se0eeeeeee
+      applicability_inline: false
+      type_and_model:
+      text: "- 241843192 Protective strip — Roof frame’ ............ ee. 1"
+      continuation: |-
+        ABB 581 cloud white eee
+        (= 214843195 Protective strip — Roof frame ....-2..se0eeeeeee 1
+      min_conf: 364
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3511,7 +3990,7 @@ rows:
   marker:
   part_no: 211 843 196
   part_no_norm: '211843196'
-  description: Protective strip - Ro~f frame
+  description: Protective strip - Roof frame
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -3555,6 +4034,19 @@ rows:
       text: "- 211843196 Protective strip - Roof frame .......ssseeeeeeee 1"
       continuation:
       min_conf: 365
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211843196'
+      description: Protective strip - Roof frame
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 211843196 Protective strip - Roof frame .......seseeeeeees 1"
+      continuation:
+      min_conf: 366
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3619,6 +4111,19 @@ rows:
       text: 8 221 843 199 Spring — Protective strip ............00e eee cees 5 221-228
       continuation:
       min_conf: 366
+    third:
+      key: 8
+      key_prefix:
+      marker:
+      part_no: '221843199'
+      description: Spring — Protective strip
+      quantity: '5'
+      applicability:
+      applicability_inline: false
+      type_and_model: 22228 |
+      text: 8 221843199 Spring — Protective strip ...........0c.00ecceee 5 22228 |
+      continuation:
+      min_conf: 366
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3641,9 +4146,7 @@ rows:
   part_no_norm: '241843203'
   description: Beading - Protective strip
   quantity: '1'
-  applicability: |-
-    4/63 - 7/64 466 silver beige
-    8/64 - 581 cloud white
+  applicability: 4/63 - 7/64 466 silver beige
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -3693,11 +4196,23 @@ rows:
       text: ". - 241843203 ~— Beading — Protective strip .......0.cccecceeeeee 1 264, 2b"
       continuation: ", 4/63 - 7/64 466 silver beige — oe"
       min_conf: 13
-  disagreements:
-  - applicability
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '241843203'
+      description: "= Beading — Protective Strip coo. cceecceeeeeeeeee"
+      quantity: '1'
+      applicability: 4/63 - 7/64 466 silver beige
+      applicability_inline: false
+      type_and_model:
+      text: "- 241843203 = Beading — Protective Strip coo. cceecceeeeeeeeee 1"
+      continuation: 4/63 - 7/64 466 silver beige .
+      min_conf: 368
+  disagreements: []
   confidence: needs checking
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   - colour_date_lines
   status: unverified
   reviewed_by:
@@ -3821,6 +4336,19 @@ rows:
       text: A — 214.843 335 Hinge — Sliding door ...........cccceeeeecuese. 4, 243+216,'223, 224, 228
       continuation: 233, 234, 237, 238, 264°
       min_conf: 95
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214 843 335
+      description: Hinge — Sliding door
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Nee - 214 843 335 Hinge — Sliding door ...0....... 02 eeu ee ees vee oo “
+      continuation:
+      min_conf: 133
   disagreements:
   - quantity
   confidence: needs checking
@@ -3893,6 +4421,19 @@ rows:
       text: 9 214843336 = Hinge — Sliding door ..........0eeeececeseseee 1-244, 295, 216, 221, 225,
       continuation: "~ 931,235,241"
       min_conf: 366
+    third:
+      key: 9
+      key_prefix:
+      marker:
+      part_no: 2114 843 336
+      description: Hinge — Sliding door
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 9 2114 843 336 Hinge — Sliding door .........c0cceseeeeeeeeee 1
+      continuation:
+      min_conf: 367
   disagreements:
   - part_no
   confidence: needs checking
@@ -3957,6 +4498,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 10 211 843359 A ~~ Roller with mounting in hinge .......
+      continuation:
+      min_conf: 356
+    third:
+      key: 10
+      key_prefix:
+      marker:
+      part_no: 211843359 A
+      description: Roller with mounting . in hinge é
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 10 211843359 A Roller with mounting . in hinge é ...........5...4. 4
       continuation:
       min_conf: 356
   disagreements: []
@@ -4029,6 +4583,19 @@ rows:
       applicability_inline: false
       type_and_model: 21 3-216, 223,.224, 228,
       text: "- 214.843 367 Guide | piece — Sliding door hinge ...:....4...55 1 21 3-216, 223,.224, 228,"
+      continuation:
+      min_conf: 367
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214843 367
+      description: Guide piece — Sliding door hinge
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 214.843 367 Guide piece — Sliding door hinge ...:.. es _ : | 4 | ."
       continuation:
       min_conf: 367
   disagreements: []
@@ -4105,7 +4672,7 @@ rows:
   part_no: 211 843 368
   part_no_norm: '211843368'
   description: Guide piece - Sliding door hinge
-  quantity: '1'
+  quantity: '4'
   applicability:
   applicability_inline: false
   chassis_from:
@@ -4154,11 +4721,23 @@ rows:
       text: 11-211 843 368 | Guide piece — Sliding door hinge ..:....5...6..05 4 211, 215, 216, 221; 225,
       continuation: 231, 235, 241 ae
       min_conf: 428
-  disagreements:
-  - quantity
-  confidence: needs checking
+    third:
+      key: 11
+      key_prefix:
+      marker:
+      part_no: 211 843 368
+      description: Guide piece ~ Sliding door hinge
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 11-211 843 368 Guide piece ~ Sliding door hinge... oi ce.0.-se:. . 4
+      continuation:
+      min_conf: 428
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - qty_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4176,7 +4755,7 @@ rows:
   marker:
   part_no: 214 843 371 A
   part_no_norm: 214843371A
-  description: Operating.cam - Hinge
+  description: Operating cam — Hinge
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -4226,11 +4805,23 @@ rows:
       text: "- 214843371A — Operating.cam — Hinge ...... cevececeernvecses 4 243-216, 223, 224, 2h, 228; 228"
       continuation: 233, 234, 237, 238, 244
       min_conf: 368
-  disagreements:
-  - quantity
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 244843371A
+      description: Operating cam — Hinge
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- -244.843371A Operating cam — Hinge ......0...0eeeeeeeeeeee 1"
+      continuation:
+      min_conf: 363
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - qty_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4298,6 +4889,19 @@ rows:
       text: 12 211843372A Operating cam—Hinge ........0:0e0e0eeeeeeee 1-244, 215, 216, 224, 225,
       continuation: 231, 235, 241 -
       min_conf: 360
+    third:
+      key: 42
+      key_prefix:
+      marker:
+      part_no: 241843372A
+      description: Operating cam Hinge
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 7. 42 241843372A Operating cam Hinge ........60.eceeeeeeeees 1
+      continuation:
+      min_conf: 135
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4318,7 +4922,7 @@ rows:
   marker:
   part_no: ''
   part_no_norm: ''
-  description: "~assis:Noi:·2ti·1*J001. >"
+  description: "~assis:Noi:·2ti·1*J001."
   quantity: '4'
   applicability: |-
     . ·\~~~~;·.:.{lti'o;·.?12•····~alvanized
@@ -4623,6 +5227,19 @@ rows:
       text: vileveielavese 4 211, 215, 216, 221, 225,
       continuation:
       min_conf: 1461
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 6020 2622 c
+      description: cece cee eee
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 215, 216, 221, 225,
+      text: 'Roller guide, upper ©6020: 26.2.2 c cece cee eee 1 211, 215, 216, 221, 225,'
+      continuation:
+      min_conf: 740
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -4718,6 +5335,25 @@ rows:
         upper ...:...... a | 213-216, 223, 224, 228,.
         233, 234, 237, 238, 244
       min_conf: 1399
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 231235 241
+      description: ps y a
+      quantity: '92'
+      applicability: |-
+        _ 7 Screw; 7 fillister 7 : head AM wk 6X15 , DIN7985 so. - galvanized
+        ye
+      applicability_inline: false
+      type_and_model: |-
+        231,235, 241°
+        oe
+      text: ps y a 231,235, 241°
+      continuation: |-
+        _ 7 Screw; 7 fillister 7 : head AM wk 6X15 , DIN7985 so. - galvanized 92 oe
+        ye
+      min_conf: 1008
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -4828,6 +5464,19 @@ rows:
       continuation: ". Spring . wesfier . . A 6.4 . . DIN 6798 . . . . . . . . . . . . • . . . 2"
       min_conf: 753
     tesseract:
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '6798'
+      description: veveceeens
+      quantity:
+      applicability: ". ee a oo rot 7 a"
+      applicability_inline: false
+      type_and_model:
+      text: Spring washer A 6.4 DIN 6798 veveceeens
+      continuation: ". ee a oo rot 7 a"
+      min_conf: 711
   disagreements:
   - part_no
   confidence: needs checking
@@ -4870,18 +5519,6 @@ rows:
   bbox_source: tesseract
   readings:
     pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 214 843 451
-      description:
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: "- 214 843 451."
-      continuation:
-      min_conf: 363
     tesseract:
       key:
       key_prefix:
@@ -4896,8 +5533,9 @@ rows:
       continuation:
       min_conf: 477
   disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
+  confidence: needs checking
+  confidence_reasons:
+  - only_tesseract
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4915,7 +5553,7 @@ rows:
   marker:
   part_no: 211 843 452 A
   part_no_norm: 211843452A
-  description: locki.tJg pin
+  description: Locking pin
   quantity:
   applicability:
   applicability_inline: false
@@ -4959,6 +5597,19 @@ rows:
       text: 211843452 A © Locking pin
       continuation:
       min_conf: 570
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 843 475
+      description:
+      quantity:
+      applicability: 211 843 479
+      applicability_inline: false
+      type_and_model:
+      text: aR 211 843 475
+      continuation: 211 843 479
+      min_conf: 348
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5064,6 +5715,19 @@ rows:
       continuation:
       min_conf: 349
     tesseract:
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 115241
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 11:5241
+      continuation:
+      min_conf: 507
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -5140,7 +5804,7 @@ rows:
   part_no_norm: N122262
   description:
   quantity:
-  applicability:
+  applicability: 39 211 843 461
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -5153,7 +5817,7 @@ rows:
   - 298
   - 1101
   - 2422
-  - 1188
+  - 1315
   bbox_source: pdf_text
   readings:
     pdf_text:
@@ -5163,13 +5827,26 @@ rows:
       part_no: N 122262
       description:
       quantity:
-      applicability:
+      applicability: 39 211 843 461
       applicability_inline: false
       type_and_model:
       text: 38 N 122262
-      continuation:
+      continuation: 39 211 843 461
       min_conf: 348
     tesseract:
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 142792
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 142792
+      continuation:
+      min_conf: 511
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -5241,59 +5918,6 @@ rows:
   printed_page: S-19
   pdf_page: 726
   row_order: 8
-  key: 39
-  key_prefix:
-  marker:
-  part_no: 211 843 461
-  part_no_norm: '211843461'
-  description:
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill61-k39
-  position_status: suggested
-  bbox_px:
-  - 298
-  - 1231
-  - 2422
-  - 1315
-  bbox_source: pdf_text
-  readings:
-    pdf_text:
-      key: 39
-      key_prefix:
-      marker:
-      part_no: 211 843 461
-      description:
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 39 211 843 461
-      continuation:
-      min_conf: 348
-    tesseract:
-  disagreements: []
-  confidence: needs checking
-  confidence_reasons:
-  - only_text_layer
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: S
-  illustration: '61'
-  cross_edition: not_available
-- id: ill61-S-19-09
-  edition: vw-tpl-1963-08
-  printed_page: S-19
-  pdf_page: 726
-  row_order: 9
   key: 40
   key_prefix:
   marker:
@@ -5301,7 +5925,7 @@ rows:
   part_no_norm: '211843467'
   description: Cage - Rubber buffer
   quantity:
-  applicability: ro . 4
+  applicability: 41 211 843 471 .
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -5324,11 +5948,11 @@ rows:
       part_no: '211843467'
       description: Cage - Rubber buffer
       quantity:
-      applicability:
+      applicability: 41 211 843 471 .
       applicability_inline: false
       type_and_model:
       text: 40 211843467 Cage - Rubber buffer
-      continuation:
+      continuation: 41 211 843 471 .
       min_conf: 346
     tesseract:
       key:
@@ -5343,9 +5967,11 @@ rows:
       text: 211 843 467 . Cage. ~ “Rubber buffer . oh
       continuation: ro . 4
       min_conf: 482
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
+  disagreements:
+  - applicability
+  confidence: needs checking
+  confidence_reasons:
+  - applicability_differs
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5353,17 +5979,17 @@ rows:
   main_group: S
   illustration: '61'
   cross_edition: not_available
-- id: ill61-S-19-10
+- id: ill61-S-19-09
   edition: vw-tpl-1963-08
   printed_page: S-19
   pdf_page: 726
-  row_order: 10
-  key: 41
+  row_order: 9
+  key:
   key_prefix:
   marker:
   part_no: 211 843 471
   part_no_norm: '211843471'
-  description: "."
+  description: Buffer — Sliding door
   quantity:
   applicability:
   applicability_inline: false
@@ -5372,7 +5998,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill61-k41
+  position: ill61-k40
   position_status: suggested
   bbox_px:
   - 412
@@ -5382,18 +6008,6 @@ rows:
   bbox_source: tesseract
   readings:
     pdf_text:
-      key: 41
-      key_prefix:
-      marker:
-      part_no: 211 843 471
-      description: "."
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 41 211 843 471 .
-      continuation:
-      min_conf: 343
     tesseract:
       key:
       key_prefix:
@@ -5407,9 +6021,23 @@ rows:
       text: 211843471 Buffer — Sliding door . «..
       continuation:
       min_conf: 541
+    third:
+      key: 1
+      key_prefix:
+      marker:
+      part_no: '211883471'
+      description: Buller — Sliding door «+
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 1 211883471" Buller — Sliding door «+
+      continuation:
+      min_conf: 347
   disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
+  confidence: needs checking
+  confidence_reasons:
+  - only_tesseract
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5417,17 +6045,17 @@ rows:
   main_group: S
   illustration: '61'
   cross_edition: not_available
-- id: ill61-S-19-11
+- id: ill61-S-19-10
   edition: vw-tpl-1963-08
   printed_page: S-19
   pdf_page: 726
-  row_order: 11
+  row_order: 10
   key: 42
   key_prefix:
   marker:
   part_no: 211 843 475
   part_no_norm: '211843475'
-  description: Bush - Rubber buffer ,
+  description: Bush - Rubber buffer
   quantity:
   applicability:
   applicability_inline: false
@@ -5471,6 +6099,19 @@ rows:
       text: 211 843475 Bush — Rubber butter"
       continuation:
       min_conf: 481
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 843 475
+      description:
+      quantity:
+      applicability: 211 843 479
+      applicability_inline: false
+      type_and_model:
+      text: aR 211 843 475
+      continuation: 211 843 479
+      min_conf: 348
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5481,17 +6122,17 @@ rows:
   main_group: S
   illustration: '61'
   cross_edition: not_available
-- id: ill61-S-19-12
+- id: ill61-S-19-11
   edition: vw-tpl-1963-08
   printed_page: S-19
   pdf_page: 726
-  row_order: 12
+  row_order: 11
   key:
   key_prefix:
   marker:
   part_no: 211 843 479
   part_no_norm: '211843479'
-  description: Shim - ~ubber b11ff
+  description: Shim - ~rubber b11ff
   quantity:
   applicability: "(N115241. © Washer A 6.4 DIN 125 ."
   applicability_inline: false
@@ -5545,17 +6186,17 @@ rows:
   main_group: S
   illustration: '61'
   cross_edition: not_available
-- id: ill61-S-19-13
+- id: ill61-S-19-12
   edition: vw-tpl-1963-08
   printed_page: S-19
   pdf_page: 726
-  row_order: 13
+  row_order: 12
   key: 43
   key_prefix:
   marker:
   part_no: N 11 524 1
   part_no_norm: N115241
-  description: ". Washer A 6.4 DIN 125"
+  description: Washer A 6.4 DIN 125
   quantity:
   applicability:
   applicability_inline: false
@@ -5598,11 +6239,11 @@ rows:
   main_group: S
   illustration: '61'
   cross_edition: not_available
-- id: ill61-S-19-14
+- id: ill61-S-19-13
   edition: vw-tpl-1963-08
   printed_page: S-19
   pdf_page: 726
-  row_order: 14
+  row_order: 13
   key: 44
   key_prefix:
   marker:
@@ -5665,17 +6306,17 @@ rows:
   main_group: S
   illustration: '61'
   cross_edition: not_available
-- id: ill61-S-19-15
+- id: ill61-S-19-14
   edition: vw-tpl-1963-08
   printed_page: S-19
   pdf_page: 726
-  row_order: 15
+  row_order: 14
   key:
   key_prefix:
   marker:
   part_no: '7988'
   part_no_norm: '7988'
-  description: chromium plated ·
+  description: chromium plated
   quantity:
   applicability:
   applicability_inline: false
@@ -5720,11 +6361,11 @@ rows:
   main_group: S
   illustration: '61'
   cross_edition: not_available
-- id: ill61-S-19-16
+- id: ill61-S-19-15
   edition: vw-tpl-1963-08
   printed_page: S-19
   pdf_page: 726
-  row_order: 16
+  row_order: 15
   key:
   key_prefix:
   marker:
@@ -5774,6 +6415,19 @@ rows:
         . .
       min_conf: 481
     tesseract:
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214 843 495
+      description: Cover GG - Roller guide, upper 7 a _ sae aig a oe ey
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 214 843 495 Cover GG - Roller guide, upper 7 a _ sae aig a oe ey
+      continuation:
+      min_conf: 482
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -5786,17 +6440,17 @@ rows:
   main_group: S
   illustration: '61'
   cross_edition: not_available
-- id: ill61-S-19-17
+- id: ill61-S-19-16
   edition: vw-tpl-1963-08
   printed_page: S-19
   pdf_page: 726
-  row_order: 17
+  row_order: 16
   key:
   key_prefix:
   marker:
   part_no: 214 463 843
   part_no_norm: '214463843'
-  description: "~ 485 7/64 466 silver beige. 75,"
+  description: 485 7/64 466 silver beige. 75,
   quantity:
   applicability:
   applicability_inline: false
@@ -5828,6 +6482,19 @@ rows:
       text: 214 4/63 843 ~ 485 7/64 466 silver beige. 75, 80
       continuation:
       min_conf: 482
+    third:
+      key: 3
+      key_prefix:
+      marker:
+      part_no: 7164 s4
+      description: Silver beige ~ 75,
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: we3- 7164 =—s«4 Silver beige ~ 75, 80.
+      continuation:
+      min_conf: 520
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -5839,11 +6506,11 @@ rows:
   main_group: S
   illustration: '61'
   cross_edition: not_available
-- id: ill61-S-19-18
+- id: ill61-S-19-17
   edition: vw-tpl-1963-08
   printed_page: S-19
   pdf_page: 726
-  row_order: 18
+  row_order: 17
   key:
   key_prefix:
   marker: "°"
@@ -5881,6 +6548,19 @@ rows:
       text: "“Af6a ~ 7/64 _ °395. ice blue -81"
       continuation: 8/84 ~ 581 cloud white - " 70, n 72, a3
       min_conf: 511
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '71643895'
+      description: ice blue~w. ce
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "“46a 71643895. ice blue~w. ce"
+      continuation:
+      min_conf: 512
   disagreements:
   - part_no
   confidence: needs checking
@@ -5895,17 +6575,17 @@ rows:
   main_group: S
   illustration: '61'
   cross_edition: not_available
-- id: ill61-S-19-19
+- id: ill61-S-19-18
   edition: vw-tpl-1963-08
   printed_page: S-19
   pdf_page: 726
-  row_order: 19
+  row_order: 18
   key: 45
   key_prefix:
   marker:
   part_no: 211 843 486
   part_no_norm: '211843486'
-  description: 'Cover — Roller guide, upper .:'
+  description: Cover — Roller guide, upper
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -5949,12 +6629,23 @@ rows:
       text: '45 ; 211 843 486 Cover — Roller guide, upper .:'
       continuation:
       min_conf: 334
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 45
+      key_prefix:
+      marker:
+      part_no: 211 843 486
+      description: Cover — Roller guide, v
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 45 211 843 486 Cover — Roller guide, v
+      continuation:
+      min_conf: 343
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5962,17 +6653,17 @@ rows:
   main_group: S
   illustration: '61'
   cross_edition: not_available
-- id: ill61-S-19-20
+- id: ill61-S-19-19
   edition: vw-tpl-1963-08
   printed_page: S-19
   pdf_page: 726
-  row_order: 20
+  row_order: 19
   key:
   key_prefix:
   marker:
   part_no: 4163  714 466
   part_no_norm: '4163714466'
-  description: "· silver beige - 75, so"
+  description: silver beige - 75, so
   quantity:
   applicability:
   applicability_inline: false
@@ -6016,6 +6707,19 @@ rows:
       text: 'M63 = 7/64 466 | silver beige - 73,20 =: -'
       continuation:
       min_conf: 519
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 4163  7164 466
+      description: "| silver beige: 75,"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: '4163 - 7164 466 | silver beige: 75, 80.'
+      continuation:
+      min_conf: 519
   disagreements:
   - part_no
   confidence: needs checking
@@ -6029,17 +6733,17 @@ rows:
   main_group: S
   illustration: '61'
   cross_edition: not_available
-- id: ill61-S-19-21
+- id: ill61-S-19-20
   edition: vw-tpl-1963-08
   printed_page: S-19
   pdf_page: 726
-  row_order: 21
+  row_order: 20
   key:
   key_prefix:
   marker:
   part_no: 4163  7114 395
   part_no_norm: '41637114395'
-  description: ice blue - Bl ·
+  description: 'ice blue - a:'
   quantity:
   applicability: oe ‘581 cloud white.
   applicability_inline: false
@@ -6083,6 +6787,19 @@ rows:
       text: '4163 - 7/64 395 ice blue - a:'
       continuation: oe ‘581 cloud white.
       min_conf: 517
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 764  89S
+      description: ice blue - ~
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 4iea- 764 = (89S ice blue - ~ 81
+      continuation:
+      min_conf: 530
   disagreements:
   - part_no
   confidence: needs checking
@@ -6096,11 +6813,11 @@ rows:
   main_group: S
   illustration: '61'
   cross_edition: not_available
-- id: ill61-S-19-22
+- id: ill61-S-19-21
   edition: vw-tpl-1963-08
   printed_page: S-19
   pdf_page: 726
-  row_order: 22
+  row_order: 21
   key:
   key_prefix:
   marker:
@@ -6151,11 +6868,11 @@ rows:
   main_group: S
   illustration: '61'
   cross_edition: not_available
-- id: ill61-S-19-23
+- id: ill61-S-19-22
   edition: vw-tpl-1963-08
   printed_page: S-19
   pdf_page: 726
-  row_order: 23
+  row_order: 22
   key: 46
   key_prefix:
   marker:
@@ -6205,6 +6922,19 @@ rows:
       text: 46-241. 843 495° Cover .......
       continuation:
       min_conf: 410
+    third:
+      key: 46
+      key_prefix:
+      marker:
+      part_no: 2111 843 495
+      description: Cover
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 46-2111 843 495° Cover ......; on se . i”
+      continuation:
+      min_conf: 410
   disagreements:
   - part_no
   confidence: needs checking
@@ -6217,11 +6947,11 @@ rows:
   main_group: S
   illustration: '61'
   cross_edition: not_available
-- id: ill61-S-19-24
+- id: ill61-S-19-23
   edition: vw-tpl-1963-08
   printed_page: S-19
   pdf_page: 726
-  row_order: 24
+  row_order: 23
   key:
   key_prefix:
   marker:
@@ -6271,6 +7001,19 @@ rows:
       text: 214 843 603 A Central lock ..
       continuation:
       min_conf: 479
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214 843 603A
+      description: Central lock
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 214 843 603A Central lock ....
+      continuation:
+      min_conf: 478
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6281,11 +7024,11 @@ rows:
   main_group: S
   illustration: '61'
   cross_edition: not_available
-- id: ill61-S-19-25
+- id: ill61-S-19-24
   edition: vw-tpl-1963-08
   printed_page: S-19
   pdf_page: 726
-  row_order: 25
+  row_order: 24
   key: 47
   key_prefix:
   marker:
@@ -6335,11 +7078,23 @@ rows:
       text: 7-211 843 604A Central lock |.
       continuation:
       min_conf: 398
-  disagreements:
-  - key
-  confidence: needs checking
+    third:
+      key: 47
+      key_prefix:
+      marker:
+      part_no: 211 843 604A
+      description: Central lock
+      quantity:
+      applicability: "‘"
+      applicability_inline: false
+      type_and_model:
+      text: 47-211 843 604A Central lock ......4.000s0005
+      continuation: "‘"
+      min_conf: 410
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - key_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6347,17 +7102,17 @@ rows:
   main_group: S
   illustration: '61'
   cross_edition: not_available
-- id: ill61-S-19-26
+- id: ill61-S-19-25
   edition: vw-tpl-1963-08
   printed_page: S-19
   pdf_page: 726
-  row_order: 26
+  row_order: 25
   key: 21
   key_prefix:
   marker:
   part_no: 211 805 243
   part_no_norm: '211805243'
-  description: . Spring washer "
+  description: Spring washer
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -6401,12 +7156,10 @@ rows:
       text: '48 : . 21 805 U3 : Spring washer'
       continuation:
       min_conf: 331
-  disagreements:
-  - part_no
-  confidence: needs checking
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - part_no_confirmed_elsewhere
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6424,7 +7177,7 @@ rows:
   marker:
   part_no: 293 246 223
   part_no_norm: '293246223'
-  description: Soecevececsccees |
+  description: Soecevececsccees
   quantity: '4'
   applicability: "“Striker platé’— Central lock v.i......ccceeeeeeue"
   applicability_inline: false
@@ -6464,6 +7217,19 @@ rows:
         233, 234, 237, 238, 244
         “Striker platé’— Central lock v.i......ccceeeeeeue ot 244, 245, 246, 224, 225,
       min_conf: 1443
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 213216 223
+      description: "; a ., cee aee wae"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 213-216, 223, 224, 228,
+      text: "; a ., cee aee wae 213-216, 223, 224, 228,"
+      continuation:
+      min_conf: 1340
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -6529,6 +7295,33 @@ rows:
       text: Ss a 231, 235, 241
       continuation:
       min_conf: 970
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 231 235 241
+      description: ne
+      quantity:
+      - '2'
+      - '2'
+      applicability: |-
+        re
+        "” Serew, cheese head M 8X22 DIN 912 galvanized.
+        —Door lock .......000eceeeeees
+        —Doot lock .......c0.ececeeee. |
+      applicability_inline: false
+      type_and_model: |-
+        231, 235, 241
+        Nee
+        226, 228, 233, 234, |
+      text: ne 231, 235, 241
+      continuation: |-
+        Nee
+        re 2
+        "” Serew, cheese head M 8X22 DIN 912 galvanized. 2
+        —Door lock .......000eceeeeees 1293-216
+        —Doot lock .......c0.ececeeee. | 1-223, 226, 228, 233, 234, |
+      min_conf: 1360
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6549,7 +7342,7 @@ rows:
   marker:
   part_no: 433 2
   part_no_norm: '4332'
-  description: ":wesh~r 8.4 DIN .433"
+  description: mesh~r 8.4 DIN .433
   quantity: '2'
   applicability: |-
     | “Leck washer B @ DIN 127 gelvenized bee _ ee
@@ -6738,7 +7531,7 @@ rows:
   marker:
   part_no: 211 842 654
   part_no_norm: '211842654'
-  description: c _ Remote contral - Door lock vecvceecneecceeneee
+  description: C _ Remote control - Door lock vecvceecneecceeneee
   quantity:
   - '4'
   - '2'
@@ -6792,6 +7585,23 @@ rows:
         . Naat - ‘Serow filiste head AM 6x18 DIN 7985 ........ 2
         “Nt one 2 ; Lock washer 8 é DIN 127 galvanized . - ey | S—
       min_conf: 392
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 843 654
+      description: C
+      quantity: '2'
+      applicability: a
+      applicability_inline: false
+      type_and_model: |-
+        204,295, 231, 235, 241
+        N.
+      text: "“211 843 654 C._. Remote control - Door lock vevevece 1) 204,295, 231, 235, 241"
+      continuation: |-
+        a 2
+        N.
+      min_conf: 394
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -6919,7 +7729,7 @@ rows:
   marker:
   part_no: N 14 228 1
   part_no_norm: N142281
-  description: ". Screw, countersunk head AM 6 X 12 DIN 7987"
+  description: Screw, countersunk head AM 6 X 12 DIN 7987
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -7031,6 +7841,19 @@ rows:
       text: 214 843 671B Retaining hook — Door ......... ceceecseeneceee 4 213-216, 223, 224, 228,
       continuation:
       min_conf: 436
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 843 654A
+      description: "* Remote control — Door lock"
+      quantity: '1'
+      applicability: "¢"
+      applicability_inline: false
+      type_and_model: 211, 215, 216 |
+      text: "“rt 843 654'A * Remote control — Door lock ......0...00.0ee eee 1 211, 215, 216 |"
+      continuation: "¢"
+      min_conf: 433
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7051,7 +7874,7 @@ rows:
   marker:
   part_no: 233 234 237
   part_no_norm: '233234237'
-  description: 'Pa :'
+  description: Pa
   quantity:
   applicability:
   applicability_inline: false
@@ -7152,6 +7975,23 @@ rows:
       text: _.211843,.672.B. Retaining hook —Door .........cce00ceeceeeees 1 244,245, 216, 224, 225,
       continuation:
       min_conf: 512
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211843672'
+      description: Retaining hook ~ Door
+      quantity:
+      - '1'
+      - '1'
+      applicability: see ee Ree ER HERE HHO
+      applicability_inline: false
+      type_and_model: |-
+        244,215, 216, 224, 225, |
+        , .
+      text: 211843672. Retaining hook ~ Door ......cceccecececeeeeees 1 244,215, 216, 224, 225, |
+      continuation: see ee Ree ER HERE HHO 1 , .
+      min_conf: 518
   disagreements:
   - part_no
   confidence: needs checking
@@ -7271,11 +8111,10 @@ rows:
       text: "= N 124354 Spring washer 5 DIN 6799 .........0.0c0c00e0e 1"
       continuation:
       min_conf: 394
-  disagreements:
-  - part_no
-  confidence: needs checking
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - part_no_confirmed_elsewhere
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -7472,6 +8311,19 @@ rows:
       text: 214843 681B © Return spring ......ee.s eden ceeds
       continuation:
       min_conf: 547
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214 843 681B
+      description: Return spring
+      quantity:
+      applicability: a pe i ges gem Return sp ring on , caveat .
+      applicability_inline: false
+      type_and_model:
+      text: 214 843 681'B Return spring 6... eee eee
+      continuation: a pe i ges gem Return sp ring on , caveat .
+      min_conf: 513
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7559,7 +8411,7 @@ rows:
   marker:
   part_no: 211 843 685 B
   part_no_norm: 211843685B
-  description: Moun!lng. screw - R~taining ho,rik
+  description: Mounting screw - Retaining hook
   quantity:
   applicability:
   applicability_inline: false
@@ -7603,11 +8455,23 @@ rows:
       text: ". 66 211 843 685 B- . Mounting ‘screw — Ret ning. hook... wes beves . es :"
       continuation:
       min_conf: 345
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 66
+      key_prefix:
+      marker:
+      part_no: 211843685B
+      description: Mounting screw ~ Retaining hook
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 66 — 211.843685B Mounting screw ~ Retaining hook... a an a x Ex oe oS Sow
+      continuation:
+      min_conf: 369
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -7669,6 +8533,19 @@ rows:
       text: "= 341711227 Washer 10X16 — Mounting scfew v.20..."
       continuation:
       min_conf: 375
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '31711207'
+      description: Wesher 10X16 ~ Mounting scfew v2
+      quantity: '7'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 31711207 Wesher 10X16 ~ Mounting scfew v2... eel. 7"
+      continuation:
+      min_conf: 394
   disagreements:
   - part_no
   confidence: needs checking
@@ -7691,7 +8568,7 @@ rows:
   marker:
   part_no: 224 843 697
   part_no_norm: '224843697'
-  description: Protective sh'ip front .,- Sliding door
+  description: Protective strip front .,- Sliding door
   quantity:
   applicability:
   applicability_inline: false
@@ -7735,6 +8612,19 @@ rows:
       text: "- 224843697 —_—Profective strip front - Sliding door .......:.."
       continuation:
       min_conf: 386
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 224 843697
+      description: 7184 Protective 46 strip beige front o - Sliding 00 door . Ve ke wie
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: fe a | aa 224 843697 7184 Protective 46 strip beige front o - Sliding 00 door . Ve ke wie
+      continuation:
+      min_conf: 96
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7755,7 +8645,7 @@ rows:
   marker:
   part_no: 4163  7164 466
   part_no_norm: '41637164466'
-  description: silver beige- 75, so · ·
+  description: silver beige- 75, so
   quantity:
   applicability:
   applicability_inline: false
@@ -7799,6 +8689,19 @@ rows:
       text: M63 - 7/44 466 silver beige ~ 75, 0
       continuation:
       min_conf: 550
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: ''
+      description: silver - 75,80
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: silver - 75,80 2
+      continuation:
+      min_conf: 962
   disagreements:
   - part_no
   confidence: needs checking
@@ -7822,7 +8725,7 @@ rows:
   marker:
   part_no: '395'
   part_no_norm: '395'
-  description: ice blue .. e1 .·
+  description: ice blue .. e1
   quantity:
   applicability: 8/64 ~ 581° cloud white ~ 70,71, 83 © °
   applicability_inline: false
@@ -7865,6 +8768,19 @@ rows:
       type_and_model:
       text: 4/63 7/64 395 iceblue~o
       continuation: 8/64 ~ 581° cloud white ~ 70,71, 83 © °
+      min_conf: 550
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 4163  764 395
+      description: icebluews1 os -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 4163 — 7/64 395 icebluews1 os -
+      continuation:
       min_conf: 550
   disagreements:
   - part_no
@@ -7944,7 +8860,7 @@ rows:
   marker:
   part_no: '680'
   part_no_norm: '680'
-  description: cumulus white -
+  description: cumulus white
   quantity:
   applicability:
   applicability_inline: false
@@ -7988,6 +8904,19 @@ rows:
       text: B/65 ~ 680 cumulus whife-72 |
       continuation:
       min_conf: 548
+    third:
+      key: 64
+      key_prefix:
+      marker:
+      part_no: 680 581
+      description: cumulus cloud white white ~ ~ 70,71, ~ 72° 6a ” Be, | _
+      quantity: '7'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: B/65 B/64 - 680 581° cumulus cloud white white ~ ~ 70,71, ~ 72° 6a ” Be, | _ 7
+      continuation:
+      min_conf: 550
   disagreements:
   - part_no
   confidence: needs checking
@@ -8010,7 +8939,7 @@ rows:
   marker:
   part_no: 221 843 698
   part_no_norm: '221843698'
-  description: Protedive strip front Sliding door
+  description: Protective strip front Sliding door
   quantity:
   applicability: 4/63 - 7/64 395 ice blue - al ·
   applicability_inline: false
@@ -8054,6 +8983,19 @@ rows:
       text: 67-221 843 698 Protective strip front — Sliding door «2.24.60.
       continuation:
       min_conf: 433
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 229 46a 843698
+      description: 7164 Protective 395 iceblue-ai strip front - _ . “Sildtig door , . nebes see
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: os vo OFT _ 229 46a- 843-698 7164 Protective 395 iceblue-ai strip front - _ . “Sildtig door , . nebes see be
+      continuation:
+      min_conf: 68
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -8075,7 +9017,7 @@ rows:
   marker:
   part_no: 1164 395
   part_no_norm: '1164395'
-  description: iceblue-a .
+  description: iceblue-a
   quantity:
   applicability:
   applicability_inline: false
@@ -8217,6 +9159,19 @@ rows:
       text: "— i 463 - 581 cloud white ~ 70, 71, 75, 80, 83"
       continuation:
       min_conf: 111
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 463  581
+      description: cloud white = 70, 71, 75, 80,
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: oo _ 463 - 581. cloud white = 70, 71, 75, 80, 83 | .
+      continuation:
+      min_conf: 67
   disagreements:
   - part_no
   confidence: needs checking
@@ -8240,7 +9195,7 @@ rows:
   marker:
   part_no: '680'
   part_no_norm: '680'
-  description: cumulus white -
+  description: cumulus white
   quantity:
   applicability:
   applicability_inline: false
@@ -8284,6 +9239,19 @@ rows:
       text: 65 - _ 680 cumulus white - 72
       continuation:
       min_conf: 549
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '680'
+      description: cumulus white - 720 a ae
+      quantity:
+      applicability: "-"
+      applicability_inline: false
+      type_and_model:
+      text: 8/65 680° cumulus white - 720 a ae
+      continuation: "-"
+      min_conf: 539
   disagreements:
   - part_no
   confidence: needs checking
@@ -8306,7 +9274,7 @@ rows:
   marker:
   part_no: 224 843 699
   part_no_norm: '224843699'
-  description: "·Protecti.Ve strip rear - Sliding door"
+  description: "‘Protective. strip rear - Sliding door"
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -8350,6 +9318,19 @@ rows:
       text: "- 224 843 699 ‘Protective. _ strip rear ~ Sliding door :.... vee ees"
       continuation:
       min_conf: 386
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 224 843 699
+      description: "‘Protective. strip, rear — Sliding door . Dena e"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 224 843 699 ‘Protective. strip, rear — Sliding door . Dena e eae |"
+      continuation:
+      min_conf: 386
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8370,7 +9351,7 @@ rows:
   marker:
   part_no: 4163  764 466
   part_no_norm: '4163764466'
-  description: silver beisie - 75, eo
+  description: silver beige - 75, eo
   quantity:
   applicability:
   applicability_inline: false
@@ -8414,6 +9395,19 @@ rows:
       text: "\" Af63 = 7164 466 silver beige - 75,20"
       continuation:
       min_conf: 445
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '466'
+      description: silver beige - 75,
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: A163 = 7/64 466 silver beige - 75, 80”
+      continuation:
+      min_conf: 508
   disagreements:
   - part_no
   confidence: needs checking
@@ -8437,7 +9431,7 @@ rows:
   marker:
   part_no: '395'
   part_no_norm: '395'
-  description: ice blue -
+  description: ice blue
   quantity:
   applicability:
   applicability_inline: false
@@ -8481,6 +9475,19 @@ rows:
       text: AI6a - 7/64 395 ice blue - 81
       continuation:
       min_conf: 548
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 7164 395
+      description: ice blue ~
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: AGA - 7164 395 ice blue ~ 81
+      continuation:
+      min_conf: 548
   disagreements:
   - part_no
   confidence: needs checking
@@ -8503,7 +9510,7 @@ rows:
   marker:
   part_no: '581'
   part_no_norm: '581'
-  description: cloud white - 70, 71, ea
+  description: cloud white - 70, 71,
   quantity:
   applicability: 8/65 ~ 680 cumulus whife-72 —
   applicability_inline: false
@@ -8547,6 +9554,19 @@ rows:
       text: abs ~ . 581 cloud white - 70, 71, 83
       continuation: 8/65 ~ 680 cumulus whife-72 —
       min_conf: 550
+    third:
+      key: 6
+      key_prefix:
+      marker:
+      part_no: '581'
+      description: cloud white + 70, 71,
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Bo | a6 - _ 581 cloud white + 70, 71, 83
+      continuation:
+      min_conf: 44
   disagreements:
   - part_no
   confidence: needs checking
@@ -8570,7 +9590,7 @@ rows:
   marker:
   part_no: '680'
   part_no_norm: '680'
-  description: cumulus white -
+  description: cumulus white
   quantity:
   applicability:
   applicability_inline: false
@@ -8602,6 +9622,19 @@ rows:
       continuation:
       min_conf: 549
     tesseract:
+    third:
+      key: 65
+      key_prefix:
+      marker:
+      part_no: '680'
+      description: cumulus white - 20 a
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ce B65 ~ 680 cumulus white - 20 a
+      continuation:
+      min_conf: 27
   disagreements:
   - part_no
   confidence: needs checking
@@ -8625,7 +9658,7 @@ rows:
   marker:
   part_no: 221 843 700
   part_no_norm: '221843700'
-  description: Protective strip rear -' Slidirig door
+  description: Protective strip rear -' Sliding door
   quantity:
   applicability:
   applicability_inline: false
@@ -8669,6 +9702,19 @@ rows:
       text: 68 221 843 700 Protective strip rear ~ Sliding door a anaes bee
       continuation:
       min_conf: 372
+    third:
+      key: 68
+      key_prefix:
+      marker:
+      part_no: '221843700'
+      description: 'Protective strip rear ~ Sliding: door» becenweeevied'
+      quantity: '7'
+      applicability:
+      applicability_inline: false
+      type_and_model: 224,225, 244°
+      text: '68 221843700 Protective strip rear ~ Sliding: door» becenweeevied 7 4) 224,225, 244°'
+      continuation:
+      min_conf: 375
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8731,6 +9777,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: A163 ~ 7/64 466 silver beige ~ 75, 90
+      continuation:
+      min_conf: 548
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '466'
+      description: silverbeige-75,:0
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: ee
+      text: A163 = 7/64 466 silverbeige-75,:0 ee
       continuation:
       min_conf: 548
   disagreements:
@@ -8805,6 +9864,19 @@ rows:
       text: A163 ~ 7164 395 ice blue ~ a1 ; oe
       continuation:
       min_conf: 548
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 463  764 395
+      description: ice blue ~ a1 i
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 463 ~ 7/64 395 ice blue ~ a1 i re
+      continuation:
+      min_conf: 561
   disagreements:
   - part_no
   confidence: needs checking
@@ -8829,7 +9901,7 @@ rows:
   marker:
   part_no: '581'
   part_no_norm: '581'
-  description: cloud white ~ 70, 71,93. °
+  description: cloud white ~ 70, 71,93.
   quantity:
   applicability:
   applicability_inline: false
@@ -8861,6 +9933,21 @@ rows:
       text: a'64 ~ 581 cloud white ~ 70, 71,93. ° ce
       continuation:
       min_conf: 548
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 864 81
+      description: cloud white ~ 70, 71,23. >. a
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: |-
+        ree
+        ne
+      text: 8/64 $81 cloud white ~ 70, 71,23. >. a ree
+      continuation: "| ne"
+      min_conf: 545
   disagreements:
   - part_no
   confidence: needs checking
@@ -8884,7 +9971,7 @@ rows:
   marker:
   part_no: '680'
   part_no_norm: '680'
-  description: cumulus white -
+  description: cumulus white
   quantity:
   applicability:
   applicability_inline: false
@@ -8914,6 +10001,19 @@ rows:
       applicability_inline: false
       type_and_model: ee
       text: 'g6S~- 680 cumulus white - 72 : ee'
+      continuation:
+      min_conf: 560
+    third:
+      key: 65
+      key_prefix:
+      marker:
+      part_no: '680'
+      description: cumulus white -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: B/65~- 680 cumulus white - 72
       continuation:
       min_conf: 560
   disagreements:
@@ -8983,6 +10083,19 @@ rows:
       text: "- 211 843 703 E Door handle ~ Sliding door Le ce vedeeeceeceneue 4"
       continuation: ". up to Chassis No. 216190000. -"
       min_conf: 383
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211843703E
+      description: Door handle ~ “Sliding door cause deepens ee
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: _ OE be
+      text: _ ~ 211843703E Door handle ~ “Sliding door cause deepens ee oO qo _ OE be
+      continuation:
+      min_conf: 129
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9051,6 +10164,19 @@ rows:
       text: 69 , 2118437033 ~~ Door handle — Sliding door .s.....ecseesseeeee 01 ;
       continuation: from Chassis No. 217 000 004
       min_conf: 355
+    third:
+      key: 69
+      key_prefix:
+      marker:
+      part_no: '2118437031'
+      description: Door handle — Sliding door lun tiavsscsieceee’
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: ee
+      text: oo 69 . 2118437031 Door handle — Sliding door lun tiavsscsieceee’ ee
+      continuation:
+      min_conf: 57
   disagreements:
   - part_no
   - quantity
@@ -9126,11 +10252,23 @@ rows:
       text: "~ 211 843703 Door handle ~ Sliding door .......+.-..000e088 0 1 | M145: 211"
       continuation:
       min_conf: 381
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 843 703L
+      description: Door handle ~ Sliding door
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model: 'M148: 10.'
+      text: "- 211 843. 703L Door handle ~ Sliding door ....,... .. beceabeed 4 M148: 10."
+      continuation:
+      min_conf: 382
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9148,7 +10286,7 @@ rows:
   marker:
   part_no: 211 843 707
   part_no_norm: '211843707'
-  description: Washer - Escufcheon 211 843 711 E
+  description: Washer - Escutcheon 211 843 711 E
   quantity:
   applicability:
   applicability_inline: false
@@ -9191,6 +10329,19 @@ rows:
       applicability_inline: false
       type_and_model: M1452 214
       text: "- 211.843 707 Washer — Escutcheon 211 843 711E.........0086 0100) M1452 214"
+      continuation:
+      min_conf: 382
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211843707'
+      description: "= Washer — Escutcheon 211 843 711E"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: M1452 214
+      text: "- 211843707 = Washer — Escutcheon 211 843 711E .........0e8. 1 M1452 214"
       continuation:
       min_conf: 382
   disagreements: []
@@ -9261,6 +10412,19 @@ rows:
       text: "~ 211843709B Lock cylinder with keys ........0ccseeeeeseeee Te"
       continuation: up to Chassis No. 216 190 000
       min_conf: 381
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211843709B
+      description: Lock cylinder with keys
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "~ 211843709B Lock cylinder with keys ......00s0seseeesenee Te"
+      continuation:
+      min_conf: 382
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9283,7 +10447,7 @@ rows:
   part_no_norm: 211843709D
   description: Lock cylinder with keys
   quantity: '1'
-  applicability: from Chassis No. 217 000 001
+  applicability: "| from Chassis No. 217 000 001"
   applicability_inline: false
   chassis_from:
     printed: 217 000 001
@@ -9329,13 +10493,25 @@ rows:
       text: 70 244.843709D — Lock cylinder with keys .......ceeceeceeeeeenee 1
       continuation: from Chassis No. 217 000 00T
       min_conf: 371
+    third:
+      key: 70
+      key_prefix:
+      marker:
+      part_no: 241843709D
+      description: "—_ Lock cylinder with keys"
+      quantity: '1'
+      applicability: "| from Chassis No. 217 000 001"
+      applicability_inline: false
+      type_and_model:
+      text: 70 :241.843709D —_ Lock cylinder with keys .......:0ccseceeeeeeeee 1
+      continuation: "| from Chassis No. 217 000 001 oo"
+      min_conf: 371
   disagreements:
   - part_no
-  - applicability
   confidence: needs checking
   confidence_reasons:
   - part_no_differs
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9399,11 +10575,23 @@ rows:
       text: "- ‘ 111837219A Key — Door handle profile ‘ Tand — L............. 2"
       continuation: "(quote indented number) X 7"
       min_conf: 380
-  disagreements:
-  - quantity
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111837219'
+      description: "| Key (quote — Door indented handle number). profile T “ and Lececeseseseee ee"
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: "|"
+      text: ". | = —_ 111837219 | Key (quote — Door indented handle number). profile T “ and Lececeseseseee ee 2 |"
+      continuation:
+      min_conf: 21
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - qty_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9421,7 +10609,7 @@ rows:
   marker:
   part_no: 211 843 711 H
   part_no_norm: 211843711H
-  description: Escutcheon - Door handle 211 843 703 E/J
+  description: Escutcheon ~ Door handle 211 843 703 E/]
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -9465,6 +10653,19 @@ rows:
       text: 71 211 843 711H ~~ Escutcheon ~ Door handle 211 843 703 E/] ....... 1
       continuation:
       min_conf: 367
+    third:
+      key: 71
+      key_prefix:
+      marker:
+      part_no: '211843711'
+      description: Escutcheon — Door handle 24 1243 7O3E/)
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: "|"
+      text: 71 211843711 Escutcheon — Door handle 24 1243 7O3E/)....... | 1 |
+      continuation:
+      min_conf: 367
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9483,9 +10684,9 @@ rows:
   key:
   key_prefix:
   marker:
-  part_no: 211 843 711 K
-  part_no_norm: 211843711K
-  description: "· Escutcheon Door handle 211 843 703 G/L"
+  part_no: 211 843 711
+  part_no_norm: '211843711'
+  description: Escutcheon Door handle 211 843 703 G/L
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -9530,11 +10731,23 @@ rows:
       text: "~ 211 843 711 K- Escutcheon ~ Door handle 211 843 703 G/L ...... 1 M 1455211."
       continuation:
       min_conf: 381
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 843 711
+      description: K- Escutcheon ~ Door handle 211 843 703 G/L .
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: "*,| 1452214"
+      text: "—~ 211 843 711 K- Escutcheon ~ Door handle 211 843 703 G/L . ees ee *,| 1452214"
+      continuation:
+      min_conf: 381
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9552,7 +10765,7 @@ rows:
   marker:
   part_no: 211 843 713 A
   part_no_norm: 211843713A
-  description: Washer Escufcheon
+  description: Washer Escutcheon
   quantity:
   applicability: '715'
   applicability_inline: false
@@ -9596,6 +10809,19 @@ rows:
       text: 72 211843713A. Washer—Escutcheon .........0.--eceseeeseees 1)
       continuation: '715'
       min_conf: 369
+    third:
+      key: 72
+      key_prefix:
+      marker:
+      part_no: 211843 713A
+      description: Washer — Escutcheon
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: rn 72 211.843 713A Washer — Escutcheon ........... ec ceeeeeeeeee 1
+      continuation:
+      min_conf: 57
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9660,6 +10886,19 @@ rows:
       text: 241 843 Grommet ~ Escutcheon bee e eee eeeeee eee enas 1
       continuation:
       min_conf: 504
+    third:
+      key: 73
+      key_prefix:
+      marker:
+      part_no: '241843715'
+      description: "~~ Grommet ~ Escutcheon Lice e eee eeeeneeeneenes"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: oo 73° «241843715 ~~ Grommet ~ Escutcheon Lice e eee eeeeneeeneenes 1
+      continuation:
+      min_conf: 266
   disagreements:
   - part_no
   confidence: needs checking
@@ -9683,7 +10922,7 @@ rows:
   marker:
   part_no: 244 215 216
   part_no_norm: '244215216'
-  description: veseveevee .
+  description: veseveevee
   quantity: '4'
   applicability:
   applicability_inline: false
@@ -9715,10 +10954,23 @@ rows:
       text: veseveevee . 4 244,215,216, 221, 225,
       continuation:
       min_conf: 1471
+    third:
+      key: 4
+      key_prefix:
+      marker:
+      part_no: '244215216'
+      description: eveseeee .
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model: 244,215,216, 221, 225, 7
+      text: eveseeee . 4 244,215,216, 221, 225, 7
+      continuation:
+      min_conf: 1483
   disagreements: []
-  confidence: needs checking
+  confidence: readings agree
   confidence_reasons:
-  - only_tesseract
+  - two_of_three_readings
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9768,10 +11020,23 @@ rows:
       text: Do, 231, 235.241
       continuation:
       min_conf: 1440
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 231 235241
+      description: _
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: '235.241'
+      text: _ 231, 235.241
+      continuation:
+      min_conf: 1468
   disagreements: []
-  confidence: needs checking
+  confidence: readings agree
   confidence_reasons:
-  - only_tesseract
+  - two_of_three_readings
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9789,7 +11054,7 @@ rows:
   marker:
   part_no: 214 215 216
   part_no_norm: '214215216'
-  description: Toveceseeee oe
+  description: nieveaee
   quantity:
   - '1'
   - '1'
@@ -9862,6 +11127,19 @@ rows:
         NL
         1
       min_conf: 1431
+    third:
+      key: 4
+      key_prefix:
+      marker:
+      part_no: 244245 216
+      description: nieveaee
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model: 244,245, 216, 221, 225,
+      text: nieveaee 4 244,245, 216, 221, 225,
+      continuation:
+      min_conf: 1488
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -9947,7 +11225,7 @@ rows:
   marker:
   part_no: ''
   part_no_norm: ''
-  description: "<~~\\"
+  description: ''
   quantity:
   - '1'
   - '1'
@@ -10083,7 +11361,7 @@ rows:
   marker:
   part_no: 224 228 241
   part_no_norm: '224228241'
-  description: Dee be ces eeaee
+  description: Ceectececcesee
   quantity:
   - '1'
   - '1'
@@ -10119,6 +11397,19 @@ rows:
       text: Dee be ces eeaee 1 224-228, 241, 244
       continuation: ya omaha ee 1
       min_conf: 1315
+    third:
+      key: 1
+      key_prefix:
+      marker:
+      part_no: 224228 241
+      description: Ceectececcesee
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 241, 244 .
+      text: Ceectececcesee 1 224-228, 241, 244 .
+      continuation:
+      min_conf: 1422
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -10140,7 +11431,7 @@ rows:
   marker:
   part_no: 243 246 223
   part_no_norm: '243246223'
-  description: co eSoeccbecevecsecs
+  description: eg
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -10172,6 +11463,19 @@ rows:
       text: co eSoeccbecevecsecs 1 243-246, 223, 224, 228, md 7
       continuation:
       min_conf: 1205
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 293246 223
+      description: eg
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 223, 224, 228,
+      text: eg 293-246, 223, 224, 228,
+      continuation:
+      min_conf: 1371
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -10193,7 +11497,7 @@ rows:
   marker:
   part_no: 233 234 237
   part_no_norm: '233234237'
-  description: aot .
+  description: aot
   quantity: '1'
   applicability: "- Cover ~ Centerrunner .........ccceecceeeeeee"
   applicability_inline: false
@@ -10229,10 +11533,23 @@ rows:
       text: aot . 233, 234, 237, 238, 244
       continuation: "- Cover ~ Centerrunner .........ccceecceeeeeee 1 244, 215,216,224 225,"
       min_conf: 720
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 233 234 237
+      description: oe
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 234, 237, 238, 244 8
+      text: oe 233, 234, 237, 238, 244 8
+      continuation:
+      min_conf: 1290
   disagreements: []
-  confidence: needs checking
+  confidence: readings agree
   confidence_reasons:
-  - only_tesseract
+  - two_of_three_readings
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -10367,6 +11684,19 @@ rows:
       text: 94 N 12 104 2 Lock washer A 5.3 DIN 6798 galvanized ........ 1
       continuation:
       min_conf: 364
+    third:
+      key: 94
+      key_prefix:
+      marker:
+      part_no: N 12 104 2
+      description: Lock washer A 5.3 DIN 6798 galvanized
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 94 N 12 104 2 Lock washer A 5.3 DIN 6798 galvanized ........ 1
+      continuation:
+      min_conf: 364
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10419,6 +11749,19 @@ rows:
       continuation:
       min_conf: 362
     tesseract:
+      key: 95
+      key_prefix:
+      marker:
+      part_no: N 11 005 2
+      description: Nut, hex. M 5 DIN 934 galvanized
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 95 N 11 005 2 Nut, hex. M 5 DIN 934 galvanized ............. 1
+      continuation:
+      min_conf: 362
+    third:
       key: 95
       key_prefix:
       marker:
@@ -10495,11 +11838,23 @@ rows:
       text: 96 221 843 815 Screw (shouldered) ~ Cover .......5.-. eee eeee 3 221-228, 241, 244
       continuation:
       min_conf: 362
-  disagreements:
-  - quantity
-  confidence: needs checking
+    third:
+      key: 96
+      key_prefix:
+      marker:
+      part_no: 221 843 815
+      description: Screw (shouldered) ~ Cover
+      quantity: '5'
+      applicability:
+      applicability_inline: false
+      type_and_model: 221-228, 241 or
+      text: 96 221 843 815 Screw (shouldered) ~ Cover ............4.4. eens 5 221-228, 241 or
+      continuation:
+      min_conf: 362
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - qty_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -10561,6 +11916,19 @@ rows:
       text: "~ 221 809 441 Cap — Side panel ........ 06. cee cece x 221-228, 241, 244"
       continuation: 4/63 - 501 cloud white
       min_conf: 371
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '221809461'
+      description: "| Cap - Side panel"
+      quantity: "×"
+      applicability: 4/63 - 501 cloud white
+      applicability_inline: false
+      type_and_model: 221-228, 241, 244
+      text: "- | 221809461 | Cap - Side panel ........ cece cece ence eee e ees x | 221-228, 241, 244"
+      continuation: 4/63 - 501 cloud white
+      min_conf: 372
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -10626,11 +11994,23 @@ rows:
       text: "- 211 853611 A} Rubber — Cover... 2.0.0... ccc cee eee ee 6"
       continuation:
       min_conf: 371
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 853611 A
+      description: "| Rubber — Cover"
+      quantity: '6'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "~ 211 853611 A | Rubber — Cover ......... 0.502 e cece ene eee eee 6"
+      continuation:
+      min_conf: 371
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -10680,6 +12060,19 @@ rows:
       continuation:
       min_conf: 528
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 115233
+      description: "| Washer A 5.3 DIN 125 galvanized"
+      quantity: '6'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- N 115233 | Washer A 5.3 DIN 125 galvanized .............. 6"
+      continuation:
+      min_conf: 371
+    third:
       key:
       key_prefix:
       marker:
@@ -10756,6 +12149,19 @@ rows:
       text: "- 221 845 305C | Glass — Window in sliding door ............... 1 221-244"
       continuation:
       min_conf: 372
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 845 305C
+      description: "| Glass — Window in sliding door"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 221-244
+      text: "~ 221 845 305C | Glass — Window in sliding door ............... 1 221-244"
+      continuation:
+      min_conf: 372
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10818,6 +12224,19 @@ rows:
       applicability_inline: false
       type_and_model: 221-244
       text: "- 221 847105B ] Frame for hinged window in sliding door ...... 1 221-244"
+      continuation:
+      min_conf: 371
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 847105B
+      description: "| Frame for hinged window in sliding door"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 221-264
+      text: "~ 221 847105B | Frame for hinged window in sliding door ...... 1 221-264"
       continuation:
       min_conf: 371
   disagreements: []
@@ -10890,6 +12309,21 @@ rows:
       text: "~ 224 847 085 Fastener - Sliding door window .............. 1 223, 224, 228, 233, 234,"
       continuation: 237, 238, 244
       min_conf: 371
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 224 847 085
+      description: Fastener — Sliding door window Ce
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: |-
+        223, 224, 228, 233, 234,
+        237, 238, 244
+      text: "~ 224 847 085 Fastener — Sliding door window Ce 1 223, 224, 228, 233, 234,"
+      continuation: 237, 238, 244
+      min_conf: 372
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10952,6 +12386,19 @@ rows:
       applicability_inline: false
       type_and_model: 221, 225, 231, 235, 241
       text: "- 221 847 086 B | Fastener — Sliding door window .............. 1 221, 225, 231, 235, 241"
+      continuation:
+      min_conf: 371
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 847 086 B
+      description: "| Fastener — Sliding door window"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 221, 225, 231, 235, 241
+      text: "- 221 847 086 B | Fastener — Sliding door window 1 221, 225, 231, 235, 241"
       continuation:
       min_conf: 371
   disagreements: []
@@ -11018,6 +12465,19 @@ rows:
       text: "~ 221 847 277 Rubber packing — Sliding door window fastener 2 221-244"
       continuation:
       min_conf: 370
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 847 277
+      description: Rubber packing — Sliding door window fastener
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: 221-244
+      text: "- 221 847 277 Rubber packing — Sliding door window fastener 2 221-244"
+      continuation:
+      min_conf: 370
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -11082,6 +12542,19 @@ rows:
       text: "- 221 853073 A | Molding, upper ~ Sliding door trim panel ...... 1 221-228, 241, 244"
       continuation:
       min_conf: 372
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 853073 A
+      description: "| Molding, upper — Sliding door trim panel te &# we"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 221-228, 241, 244
+      text: "~ 221 853073 A | Molding, upper — Sliding door trim panel te &# we we & 1 | 221-228, 241, 244"
+      continuation:
+      min_conf: 372
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -11134,6 +12607,19 @@ rows:
       continuation:
       min_conf: 368
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 853077 A
+      description: "| Molding, tower — Sliding door trim pane!"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 221-228, 241, 244
+      text: "- 221 853077 A | Molding, tower — Sliding door trim pane! ....... 1 221-228, 241, 244"
+      continuation:
+      min_conf: 370
+    third:
       key:
       key_prefix:
       marker:
@@ -11210,6 +12696,19 @@ rows:
       text: "~ 244 853 531 Molding — Sliding door .............-.40 eee 1 244"
       continuation:
       min_conf: 370
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 244 853 531
+      description: Molding — Sliding door
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: '244'
+      text: "~ 244 853 531 Molding — Sliding door .............-..00055- 1 244"
+      continuation:
+      min_conf: 370
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -11274,6 +12773,19 @@ rows:
       text: "~ 241 853 532 Molding — Sliding door .............-..-..-.5. 1 241"
       continuation:
       min_conf: 369
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 241 853 532
+      description: Molding -- Sliding door
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: '241'
+      text: "~ 241 853 532 Molding -- Sliding door .............-..-.4.-. 1 241"
+      continuation:
+      min_conf: 370
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -11294,7 +12806,7 @@ rows:
   marker:
   part_no: 244 853 535
   part_no_norm: '244853535'
-  description: Molding - Side panel part, lefl
+  description: Molding - Side panel part, left
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -11336,6 +12848,19 @@ rows:
       applicability_inline: false
       type_and_model: '244'
       text: "~ 244 853 535 Molding ~ Side panel part, leff ..............-. 1 244"
+      continuation:
+      min_conf: 370
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 244 853 535
+      description: Molding — Side panel part, lefi
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: '244'
+      text: _ 244 853 535 Molding — Side panel part, lefi ...........-.... 1 244
       continuation:
       min_conf: 370
   disagreements: []
@@ -11402,6 +12927,19 @@ rows:
       text: "~ 241 853 536 Molding - Side panel part, right .............-- 1 241"
       continuation:
       min_conf: 369
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 241 853 536
+      description: Molding — Side panel part, right
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: '241'
+      text: "~ 241 853 536 Molding — Side panel part, right .............-. 1 241"
+      continuation:
+      min_conf: 369
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -11466,12 +13004,23 @@ rows:
       text: "- 241 853 S45 Molding — Corner panel (sliding door side) ..... 1 241, 244"
       continuation:
       min_conf: 369
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 241 853 545
+      description: Molding — Corner panel (sliding door side)
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 241, 244
+      text: "~ 241 853 545 Molding — Corner panel (sliding door side) ..... 1 241, 244"
+      continuation:
+      min_conf: 369
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -11531,6 +13080,19 @@ rows:
       applicability_inline: false
       type_and_model: 241, 244
       text: "~ N 13 792 3 Tubular rivet 4X0.4%7 DIN 7339 ............... x 241, 244"
+      continuation:
+      min_conf: 368
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 13 792 3
+      description: Tubular rivet 4X0.4*7 DIN 7339
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model: 241, 244
+      text: "~ N 13 792 3 Tubular rivet 4X0.4*7 DIN 7339 ............... x 241, 244"
       continuation:
       min_conf: 368
   disagreements: []
@@ -11597,6 +13159,19 @@ rows:
       text: "~ = |*111 837 637 Washer ..... 2.0... ec eee eens x 241, 244"
       continuation:
       min_conf: 367
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 111 837 637
+      description: Washer 1.0.0
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model: 241, 244
+      text: "- *111 837 637 Washer 1.0.0... 0... ce ccc eee eee x 241, 244"
+      continuation:
+      min_conf: 367
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -11659,6 +13234,19 @@ rows:
       applicability_inline: false
       type_and_model: 241, 244
       text: "~ 241 853 579 End piece for molding .................00000- x 241, 244"
+      continuation:
+      min_conf: 368
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 241 853 579
+      description: End piece for molding
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model: 241, 244
+      text: "~ 241 853 579 End piece for molding ..............-0ee00-8- x 241, 244"
       continuation:
       min_conf: 368
   disagreements: []
@@ -11725,9 +13313,27 @@ rows:
       text: "~ 224 867 027 Trim panel, lower — Sliding door .............. 1 223, 224, 228, 244"
       continuation:
       min_conf: 367
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 224 867 027
+      description: Trim panel, lower — Sliding door
+      quantity: '1'
+      applicability: |-
+        4/63 — Ti6d 291 phosphor/como green - 81
+        4/63 ~ 7/64 292 silver beige/basalt grey ~ 75, 80
+      applicability_inline: false
+      type_and_model: 223, 224, 228, 244
+      text: _ 224 867 027 Trim panel, lower — Sliding door .............. 1 223, 224, 228, 244
+      continuation: |-
+        4/63 — Ti6d 291 phosphor/como green - 81
+        4/63 ~ 7/64 292 silver beige/basalt grey ~ 75, 80
+      min_conf: 367
   disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
+  confidence: needs checking
+  confidence_reasons:
+  - colour_date_lines
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -11868,7 +13474,7 @@ rows:
   marker:
   part_no: '307'
   part_no_norm: '307'
-  description: mesh grey/grey - B3
+  description: mesh grey/grey
   quantity:
   applicability:
   applicability_inline: false
@@ -11912,11 +13518,25 @@ rows:
       text: 8/64 307 mesh grey/grey - 83
       continuation:
       min_conf: 532
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '307'
+      description: mesh grey/grey -
+      quantity:
+      applicability: 8/65 ~ 492 aero papyrus white/steel - 72
+      applicability_inline: false
+      type_and_model:
+      text: 8/64 307. mesh grey/grey - 83
+      continuation: 8/65 ~ 492 aero papyrus white/steel - 72
+      min_conf: 525
   disagreements:
   - part_no
   confidence: needs checking
   confidence_reasons:
   - bad_shape
+  - colour_date_lines
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -11934,7 +13554,7 @@ rows:
   marker:
   part_no: '492'
   part_no_norm: '492'
-  description: aero papyrus white/steel -
+  description: aero papyrus white/steel
   quantity:
   applicability: 8/65 - 493 aero balearic/sienna beige - 71
   applicability_inline: false
@@ -11978,6 +13598,19 @@ rows:
       text: 8/45 492 aero papyrus white/steel - 72
       continuation: 8/65 - 493 aero balearic/sienna beige - 71
       min_conf: 531
+    third:
+      key: 65
+      key_prefix:
+      marker:
+      part_no: '493'
+      description: aero balearic/sienna beige ~
+      quantity:
+      applicability: 8/65 - 494 mesh platinum/platinum silver - 70
+      applicability_inline: false
+      type_and_model:
+      text: B/65 - 493 aero balearic/sienna beige ~ 71
+      continuation: 8/65 - 494 mesh platinum/platinum silver - 70
+      min_conf: 531
   disagreements:
   - part_no
   confidence: needs checking
@@ -12001,7 +13634,7 @@ rows:
   marker:
   part_no: '493'
   part_no_norm: '493'
-  description: aero balearic/sienna beige -
+  description: aero balearic/sienna beige
   quantity:
   applicability:
   applicability_inline: false
@@ -12033,12 +13666,26 @@ rows:
       continuation:
       min_conf: 531
     tesseract:
+    third:
+      key: 65
+      key_prefix:
+      marker:
+      part_no: '493'
+      description: aero balearic/sienna beige ~
+      quantity:
+      applicability: 8/65 - 494 mesh platinum/platinum silver - 70
+      applicability_inline: false
+      type_and_model:
+      text: B/65 - 493 aero balearic/sienna beige ~ 71
+      continuation: 8/65 - 494 mesh platinum/platinum silver - 70
+      min_conf: 531
   disagreements:
   - part_no
   confidence: needs checking
   confidence_reasons:
   - only_text_layer
   - bad_shape
+  - colour_date_lines
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -12056,7 +13703,7 @@ rows:
   marker:
   part_no: '494'
   part_no_norm: '494'
-  description: mesh platinum/platinum silver -
+  description: mesh platinum/platinum silver
   quantity:
   applicability:
   applicability_inline: false
@@ -12180,6 +13827,25 @@ rows:
         8/64 - 307 mesh grey/grey ~ «a
         8/65 - 492 aero papyrus white/steel ~ 72
       min_conf: 263
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 867 028
+      description: Trim panel, lower — Sliding door
+      quantity: '1'
+      applicability: |-
+        4/63 - 7/6A 291 phosphor/como green - 81
+        4/63 - TI6A 292 silver beige/basalt grey - 75, 80
+        8/64 - 307 mesh grey/grey ~ «a
+      applicability_inline: false
+      type_and_model: 225, 241
+      text: "~ 221 867 028 Trim panel, lower — Sliding door .............. 1 221, 225, 241"
+      continuation: |-
+        4/63 - 7/6A 291 phosphor/como green - 81
+        4/63 - TI6A 292 silver beige/basalt grey - 75, 80
+        8/64 - 307 mesh grey/grey ~ «a
+      min_conf: 263
   disagreements:
   - applicability
   confidence: needs checking
@@ -12268,7 +13934,7 @@ rows:
   marker:
   part_no: '493'
   part_no_norm: '493'
-  description: aera balearic/sienna beige -
+  description: aero balearic/sienna beige
   quantity:
   applicability: 8/65 — 494 mesh platinum/platinum silver - 70
   applicability_inline: false
@@ -12299,6 +13965,23 @@ rows:
       type_and_model:
       text: B/65 ~ 493 aera balearic/sienna beige - 71
       continuation: 8/65 — 494 mesh platinum/platinum silver - 70
+      min_conf: 428
+    third:
+      key: 65
+      key_prefix:
+      marker:
+      part_no: '492'
+      description: aero papyrus white/steel ~
+      quantity:
+      applicability: |-
+        8/65 ~ 493 aero balearic/sienna beige - 71
+        8/65 - 494 mesh platinum/platinum silver - 70
+      applicability_inline: false
+      type_and_model:
+      text: a/65 - 492 aero papyrus white/steel ~ 72
+      continuation: |-
+        8/65 ~ 493 aero balearic/sienna beige - 71
+        8/65 - 494 mesh platinum/platinum silver - 70
       min_conf: 428
   disagreements:
   - part_no
@@ -12368,6 +14051,19 @@ rows:
       text: 97 211 867 201 Trim panel, upper ~ Sliding door .............. 2 211-216
       continuation:
       min_conf: 253
+    third:
+      key: 97
+      key_prefix:
+      marker:
+      part_no: 211 867 201
+      description: Trim panel, upper ~ Sliding door
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 97 211 867 201 Trim panel, upper ~ Sliding door .............. 2 211-216
+      continuation:
+      min_conf: 242
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -12436,6 +14132,19 @@ rows:
       text: "- 214 867 203 Trim panel, lower ~ Sliding door ..............++ 1 213-216, 233, 234, 237,"
       continuation: '238'
       min_conf: 265
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214 867 203
+      description: Trim panel, lower — Sliding door
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 233, 234, 237,
+      text: "~ 214 867 203 Trim panel, lower — Sliding door ...........+... 1 213-216, 233, 234, 237,"
+      continuation: '238'
+      min_conf: 266
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -12500,6 +14209,19 @@ rows:
       text: 98 211 867 204 Trim panel, lower — Sliding door ...........-455 1 211, 215, 216, 231, 235
       continuation:
       min_conf: 254
+    third:
+      key: 98
+      key_prefix:
+      marker:
+      part_no: 211 867 204
+      description: Trim panel, lower — Sliding door
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 215, 216, 231, 235
+      text: 98 211 867 204 Trim panel, lower — Sliding door .............4. 1 211, 215, 216, 231, 235
+      continuation:
+      min_conf: 255
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -12522,9 +14244,7 @@ rows:
   part_no_norm: 221867499C
   description: Lining - Roof, side panel and sliding door
   quantity: '1'
-  applicability: |-
-    from Chassis No. 1 144 282 up to 225 035 227
-    8/63 - 9/64 581 cloud white
+  applicability: from Chassis No. 1 144 282 up to 225 035 227
   applicability_inline: false
   chassis_from:
     printed: 1 144 282
@@ -12577,11 +14297,23 @@ rows:
       text: "- 221 867 499 C | Lining — Roof, side panel and sliding door ...... 1 221"
       continuation: from Chassis No. 1 144 282 up to 225 035 227
       min_conf: 265
-  disagreements:
-  - applicability
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 867 499 C
+      description: "| Lining — Roof, side panel and sliding door"
+      quantity: '1'
+      applicability: from Chassis No. 1 144 282 up to 225 035 227
+      applicability_inline: false
+      type_and_model:
+      text: "- 221 867 499 C | Lining — Roof, side panel and sliding door ...... 1 221"
+      continuation: from Chassis No. 1 144 282 up to 225 035 227
+      min_conf: 258
+  disagreements: []
   confidence: needs checking
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   - colour_date_lines
   status: unverified
   reviewed_by:
@@ -12632,6 +14364,19 @@ rows:
       text: a/6a - 9/64 581. cloud white
       continuation:
       min_conf: 430
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '581'
+      description: cloud white
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: g/63 - 9/64 581 cloud white
+      continuation:
+      min_conf: 431
   disagreements:
   - part_no
   confidence: needs checking
@@ -12657,9 +14402,7 @@ rows:
   part_no_norm: 223867499C
   description: Lining Roof, side panel and sliding door
   quantity: '1'
-  applicability: |-
-    from Chassis No. 1 144 282 up to 225 035 227
-    8/63 - 9/64 581 cloud white
+  applicability: from Chassis No. 1 144 282 up to 225 035 227
   applicability_inline: false
   chassis_from:
     printed: 1 144 282
@@ -12712,11 +14455,23 @@ rows:
       text: "- 223 867 499 C | Lining ~ Roof, side panel and sliding door ....... 1 223, 224 ."
       continuation: from Chassis No. 1 144 282 up to 225 035 227
       min_conf: 266
-  disagreements:
-  - applicability
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 223 867 499 C
+      description: "| Lining — Roof, side panel and sliding door"
+      quantity: '1'
+      applicability: from Chassis No. 1 144 282 up to 225 035 227
+      applicability_inline: false
+      type_and_model: 224 .
+      text: "- 223 867 499 C | Lining — Roof, side panel and sliding door ....... 1 223, 224 ."
+      continuation: from Chassis No. 1 144 282 up to 225 035 227
+      min_conf: 266
+  disagreements: []
   confidence: needs checking
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   - colour_date_lines
   status: unverified
   reviewed_by:
@@ -12767,6 +14522,19 @@ rows:
       text: B/63 - 9/64 581 cloud white
       continuation:
       min_conf: 428
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '581'
+      description: cloud white
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: B/63 - 9/64 581 cloud white
+      continuation:
+      min_conf: 429
   disagreements:
   - part_no
   confidence: needs checking
@@ -12847,9 +14615,29 @@ rows:
         sliding roof
         from Chassis No. 1 144 282
       min_conf: 266
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 225 867 499 B
+      description: "| Lining — Roof, side panel, sliding door and"
+      quantity: '1'
+      applicability: |-
+        sliding roof
+        from Chassis No. 1 144 282
+        8/63 - 9/64 581 cloud white
+      applicability_inline: false
+      type_and_model:
+      text: "~ 225 867 499 B | Lining — Roof, side panel, sliding door and ...... 1 225"
+      continuation: |-
+        sliding roof
+        from Chassis No. 1 144 282
+        8/63 - 9/64 581 cloud white
+      min_conf: 266
   disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
+  confidence: needs checking
+  confidence_reasons:
+  - colour_date_lines
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -13024,6 +14812,19 @@ rows:
       text: "- 221 867 501 E Lining ~ Roof (Head lining) ............--.00065 1 221"
       continuation: up to Chassis No. 1 328 871
       min_conf: 264
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 867 501 E
+      description: "} Lining — Roof (Head lining)"
+      quantity: '1'
+      applicability: up to Chassis No. 1 328 871
+      applicability_inline: false
+      type_and_model:
+      text: "- 221 867 501 E } Lining — Roof (Head lining) .........-..--+--+-5 1 221"
+      continuation: up to Chassis No. 1 328 871
+      min_conf: 264
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -13088,6 +14889,19 @@ rows:
       text: 4/63. 7/68 395 ice blue
       continuation: 4/63 — 7164 466 silver beige
       min_conf: 441
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '395'
+      description: ice blue
+      quantity:
+      applicability: 4/63 - 7/64 466 silver beige
+      applicability_inline: false
+      type_and_model:
+      text: 4/63. 7/64 395 ice blue
+      continuation: 4/63 - 7/64 466 silver beige
+      min_conf: 442
   disagreements:
   - part_no
   confidence: needs checking
@@ -13155,9 +14969,23 @@ rows:
       text: "- 221 867 501 F Lining — Roof (leatherette) ............ 0.220065 1 221"
       continuation:
       min_conf: 265
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 867 501 F
+      description: Lining — Roof (leatherette)
+      quantity: '1'
+      applicability: 4/63 - 581 cloud white
+      applicability_inline: false
+      type_and_model:
+      text: "- 221 867 501 F Lining — Roof (leatherette) .......... 02.02.0065 1 221"
+      continuation: 4/63 - 581 cloud white
+      min_conf: 265
   disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
+  confidence: needs checking
+  confidence_reasons:
+  - colour_date_lines
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -13175,7 +15003,7 @@ rows:
   marker:
   part_no: '581'
   part_no_norm: '581'
-  description: cloud while
+  description: cloud white
   quantity:
   applicability:
   applicability_inline: false
@@ -13286,6 +15114,19 @@ rows:
       text: "- 223 867 501 F Lining — Roof (leatherette) ................006- 1 223, 224"
       continuation:
       min_conf: 264
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 223 867 501 F
+      description: Lining — Roof (leatherette)
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: '224'
+      text: "- 223 867 501 F Lining — Roof (leatherette) ..............-.00- 1 223, 224"
+      continuation:
+      min_conf: 264
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -13350,6 +15191,19 @@ rows:
       text: 4/63 ; 581 cloud white
       continuation:
       min_conf: 430
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '581'
+      description: cloud white
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 4/63 581 cloud white
+      continuation:
+      min_conf: 430
   disagreements:
   - part_no
   confidence: needs checking
@@ -13372,7 +15226,7 @@ rows:
   marker:
   part_no: 225 867 505 D
   part_no_norm: 225867505D
-  description: "| Lining — Roof (front and sides) (leatherefte)"
+  description: Lining — Roof (front and sides) (leatherette)
   quantity: '1'
   applicability: 4/63 - 581 cloud white
   applicability_inline: false
@@ -13416,12 +15270,23 @@ rows:
       text: "- 225 867 505D | Lining — Roof (front and sides) (leatherefte) ...... 1 225"
       continuation: 4/63 - 581 cloud white
       min_conf: 263
-  disagreements:
-  - part_no
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 225 867 505D
+      description: "| Lining — Roof (front and sides) (leatherefte)"
+      quantity: '1'
+      applicability: 4/63 - 581 cloud white
+      applicability_inline: false
+      type_and_model:
+      text: "- 225 867 505D | Lining — Roof (front and sides) (leatherefte) ...... 1 225"
+      continuation: 4/63 - 581 cloud white
+      min_conf: 263
+  disagreements: []
   confidence: needs checking
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   - colour_date_lines
   status: unverified
   reviewed_by:
@@ -13440,7 +15305,7 @@ rows:
   marker:
   part_no: 228 867 505 D
   part_no_norm: 228867505D
-  description: "| Lining — Roof (front and sides) (leatheretfe)"
+  description: Lining — Roof (front and sides) (leatherette)
   quantity: '1'
   applicability: 4/63 ~ 581 cloud white
   applicability_inline: false
@@ -13484,12 +15349,23 @@ rows:
       text: "- 228 867 505D | Lining — Roof (front and sides) (leatheretfe) ..... 1 228"
       continuation: 4/63 ~ 581 cloud white
       min_conf: 265
-  disagreements:
-  - part_no
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 228 867 505D
+      description: "| Lining — Roof (front and sides) (leatheretfe)"
+      quantity: '1'
+      applicability: 4/63 - 581 cloud white
+      applicability_inline: false
+      type_and_model:
+      text: "- 228 867 505D | Lining — Roof (front and sides) (leatheretfe) ..... 1 228"
+      continuation: 4/63 - 581 cloud white
+      min_conf: 265
+  disagreements: []
   confidence: needs checking
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   - colour_date_lines
   status: unverified
   reviewed_by:
@@ -13510,7 +15386,9 @@ rows:
   part_no_norm: 241867505D
   description: Lining Roof (front and sides) (leatherette)
   quantity: '1'
-  applicability: 4/63 - 581 cloud while
+  applicability: |-
+    4/63 - 581 cloud white
+    8/65 ~ 680 cumulus whife
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -13556,11 +15434,27 @@ rows:
         4/63 - 581 cloud white
         8/65 - 680 cumulus white
       min_conf: 266
-  disagreements:
-  - applicability
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 241 867505D
+      description: "| Lining — Roof (front and sides) (leatherette)"
+      quantity: '1'
+      applicability: |-
+        4/63 - 581 cloud white
+        8/65 ~ 680 cumulus whife
+      applicability_inline: false
+      type_and_model:
+      text: "~ 241 867505D | Lining — Roof (front and sides) (leatherette) ..... 1 241"
+      continuation: |-
+        4/63 - 581 cloud white
+        8/65 ~ 680 cumulus whife
+      min_conf: 266
+  disagreements: []
   confidence: needs checking
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   - colour_date_lines
   status: unverified
   reviewed_by:
@@ -13680,6 +15574,23 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "- 244 867 505D | Lining — Roof (front and sides) (leatherette) ..... 1 244"
+      continuation: |-
+        4/63 - 581 cloud white
+        8/65 - 680 cumulus white
+      min_conf: 267
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 244 867 505D
+      description: "} Lining — Roof (front and sides) (leatherette)"
+      quantity: '1'
+      applicability: |-
+        4/63 - 581 cloud white
+        8/65 - 680 cumulus white
+      applicability_inline: false
+      type_and_model:
+      text: "- 244 867 505D } Lining — Roof (front and sides) (leatherette) ..... 1 244"
       continuation: |-
         4/63 - 581 cloud white
         8/65 - 680 cumulus white
@@ -13859,12 +15770,23 @@ rows:
       text: 99 211 867 615A Clip — Trim panel ..... 0.02.02. 0c eee eee eee 40 211-216, 231-238
       continuation:
       min_conf: 258
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 99
+      key_prefix:
+      marker:
+      part_no: 211 867 615A
+      description: Clip — Trim panel
+      quantity: '40'
+      applicability:
+      applicability_inline: false
+      type_and_model: 231-238
+      text: 99 211 867 615A Clip — Trim panel ........-- 0... ee cee eee eens 40 211-216, 231-238
+      continuation:
+      min_conf: 259
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -13924,6 +15846,19 @@ rows:
       applicability_inline: false
       type_and_model: 241, 244
       text: "- 221 867 615B | Clip — Trim panel on sliding door ............., 4 221-228, 241, 244"
+      continuation:
+      min_conf: 268
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 867 615B
+      description: "| Clip — Trim panel on sliding door"
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model: 241, 244
+      text: "- 221 867 615B | Clip — Trim panel on sliding door .............. 4 221-228, 241, 244"
       continuation:
       min_conf: 268
   disagreements: []

@@ -4,7 +4,7 @@
 edition:
   id: vw-tpl-1963-08
   title: VW Transporter Parts List 1960-1967 (August 1963)
-  source_file: August 1963 VW Transporter Parts List 1960-1967.pdf
+  source_file: August_1963_VW_Transporter_Parts_List_1960-1967.pdf
   source_sha256: 9ca023e3b7704c381f4f8f21fe8c02e9d993d4c519952de89595786fa95611a9
 illustration:
   number: '30'
@@ -12,6 +12,8 @@ illustration:
   title: Rear suspension; Shock absorbers, rear
   main_group: '5'
   drawing:
+    pdf_pages:
+    - 315
   lists:
     pdf_pages:
     - 317
@@ -22,9 +24,9 @@ illustration:
     - 322
     - 323
 conventions:
-  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4). No AI or person reading.'
+  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4; third = tesseract 5 on the page enlarged 1.5 times, used only to break ties). No AI or person reading.'
   part_no: the chosen reading's part number with the book's usual spacing ("211 609 237 C") when its shape is recognised, otherwise as read; each reading's raw text is in readings
-  confidence: '"readings agree" or "needs checking"; computed only from the two machine readings and the part-number shape rules'
+  confidence: '"readings agree" or "needs checking"; computed only from the machine readings and the part-number shape rules. Where the two main readings differ and the third reads a field as one of them, two of three agree and that value is used (reason third_reading_decided)'
   cross_edition: 'Main Group 6 only: whether the part number also appears in tesseract''s reading of the site''s 1958-67 scans. Not found does not mean wrong.'
   position: 'suggested: a keyed row starts a position; following rows without a key join it'
   status: unverified until a person confirms or corrects the row
@@ -486,7 +488,7 @@ rows:
   marker:
   part_no: N 11 010 2
   part_no_norm: N110102
-  description: "— Nut, hex, M 10 DIN 934 galvanized wees"
+  description: Nut, hex, M 10 DIN 934 galvanized wees
   quantity:
   - '4'
   - '8'
@@ -548,12 +550,10 @@ rows:
       text: N110102 — Nut, hex, M 10 DIN 934 galvanized wees
       continuation:
       min_conf: 521
-  disagreements:
-  - part_no
-  confidence: needs checking
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - part_no_confirmed_elsewhere
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -696,7 +696,7 @@ rows:
   marker:
   part_no: 211 81
   part_no_norm: '21181'
-  description: ". Solt -. Spring plate mounting"
+  description: Solt -. Spring plate mounting
   quantity: '8'
   applicability: "· up to Chass Is No. 20 - 117 901"
   applicability_inline: false
@@ -1268,7 +1268,7 @@ rows:
   marker:
   part_no: 214 501 236
   part_no_norm: '214501236'
-  description: oo Housing — Reduction gear,. right wae
+  description: Housing - Reduction gear, right
   quantity:
   - '1'
   - '1'
@@ -1375,7 +1375,7 @@ rows:
   marker:
   part_no: 949 501 237 A
   part_no_norm: 949501237A
-  description: "°, Housing - Reduction gear, Teh. eine eves ."
+  description: Housing - Reduction gear, Teh. eine eves
   quantity:
   applicability:
   applicability_inline: false
@@ -1649,6 +1649,19 @@ rows:
       text: 13 N 132201 Dowel pin 10X20 DIN 7 ......... ccc cee eee nee 4
       continuation:
       min_conf: 381
+    third:
+      key: 13
+      key_prefix:
+      marker:
+      part_no: N 132201
+      description: Dowel pin 10X20 DIN
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 13 N 132201 Dowel pin 10X20 DIN 7 ....... 2... seer eens 4
+      continuation:
+      min_conf: 381
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1715,6 +1728,19 @@ rows:
       type_and_model:
       text: 14 N 128031 Dowel pin — Self-locking 10X50 DIN 1472 ...... 2
       continuation: from Chassis No. 20 ~ 117 902
+      min_conf: 382
+    third:
+      key: 14
+      key_prefix:
+      marker:
+      part_no: N 128031
+      description: Dowel pin — Self-locking 10X50 DIN 1472
+      quantity: '2'
+      applicability: from Chassis No. 20 -- 117 902
+      applicability_inline: false
+      type_and_model:
+      text: 14 N 128031 Dowel pin — Self-locking 10X50 DIN 1472 ...... 2
+      continuation: from Chassis No. 20 -- 117 902
       min_conf: 382
   disagreements: []
   confidence: readings agree
@@ -1783,6 +1809,19 @@ rows:
       text: "- N 104551 Bolt, hex. head BM 10X55 DIN 931 ............ 2"
       continuation: up to Chassis No. 20 - 117 901
       min_conf: 393
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 104551
+      description: Bolt, hex. head BM 10X55 DIN 931
+      quantity:
+      applicability: up to Chassis No. 20 - 117 901
+      applicability_inline: false
+      type_and_model: "|"
+      text: "- N 104551 Bolt, hex. head BM 10X55 DIN 931 ...... rr | |"
+      continuation: up to Chassis No. 20 - 117 901 |
+      min_conf: 394
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1845,6 +1884,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "~ N120102 Lock washer B10 DIN 127 galvanized .......... 2"
+      continuation:
+      min_conf: 392
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 120102
+      description: Lock washer B10 DIN 127 galvanized
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "~ N 120102 Lock washer B10 DIN 127 galvanized .......... 2"
       continuation:
       min_conf: 392
   disagreements: []
@@ -1911,6 +1963,19 @@ rows:
       text: "~ N 110102 Nut, hex. M10 DIN 934 galvanized ............ 2"
       continuation:
       min_conf: 391
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N110102
+      description: Nut, hex. M10 DIN 934 galvanized
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "~ —N110102 Nut, hex. M10 DIN 934 galvanized ............ 2"
+      continuation:
+      min_conf: 391
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1931,15 +1996,14 @@ rows:
   marker:
   part_no: 211 501 241 A
   part_no_norm: 211501241A
-  description: Cover - Redudion gear housing
+  description: Cover - Reduction gear housing
   quantity: '2'
-  applicability: from Chassis No. 20 117 902 up to 1 144 281
+  applicability: "| from Chassis No. 20 — 117 902 up to 1 144 281"
   applicability_inline: false
   chassis_from:
-    printed: 20 117 902
-    seq:
-    format: 8-digit
-    note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
+    printed: 20 — 117 902
+    seq: 117902
+    format: 20-NNN NNN
   chassis_to:
     printed: 1 144 281
     seq: 1144281
@@ -1984,11 +2048,25 @@ rows:
         from Chassis No. 20 — 117 902 up to 1 144 261
         v
       min_conf: 393
-  disagreements:
-  - applicability
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211501241A
+      description: Cover — Reduction gear housing
+      quantity: '2'
+      applicability: "| from Chassis No. 20 — 117 902 up to 1 144 281"
+      applicability_inline: false
+      type_and_model: "‘"
+      text: "- 211501241A Cover — Reduction gear housing ............- 2"
+      continuation: |-
+        | from Chassis No. 20 — 117 902 up to 1 144 281
+        ‘
+      min_conf: 394
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2006,7 +2084,7 @@ rows:
   marker:
   part_no: 211 501 241 E
   part_no_norm: 211501241E
-  description: Cover - Reduction gea'r housing
+  description: Cover - Reduction gear housing
   quantity: '2'
   applicability: M 216 and from Chassis No. 1 144 282
   applicability_inline: false
@@ -2054,6 +2132,19 @@ rows:
       text: KQ 15 211501 241E Cover — Reduction . ; gear housing . .............- 2
       continuation: M 216 and from Chassis No. 1 144 282
       min_conf: 108
+    third:
+      key: 15
+      key_prefix:
+      marker:
+      part_no: 211 501 241E
+      description: Cover , - Reduction - gear housing
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: NN. | 15 211 501 241E Cover , - Reduction - gear housing ,; .............. 2
+      continuation:
+      min_conf: 84
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2122,14 +2213,26 @@ rows:
       text: 16211501245 Stud M 216 M 10X32 and from ........ Chassis 0... No. 1144 cecececeen 282 eee enes 4
       continuation: '7'
       min_conf: 521
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '16211501245'
+      description: "= Stud M 10X32 0.0"
+      quantity:
+      applicability: M 216 and from Chassis No. 1 144 282
+      applicability_inline: false
+      type_and_model:
+      text: 16211501245 = Stud M 10X32 0.0... ee eee cececceeaeeeeenenee
+      continuation: M 216 and from Chassis No. 1 144 282
+      min_conf: 521
   disagreements:
   - part_no
-  - applicability
   confidence: needs checking
   confidence_reasons:
   - part_no_differs
   - bad_shape
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2189,6 +2292,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 17 N 13 2141 Dowel pin 8 m 6X18 DIN 1434 ............... 2
+      continuation:
+      min_conf: 383
+    third:
+      key: 17
+      key_prefix:
+      marker:
+      part_no: N 132141
+      description: Dowel pin 8 m 6X18 DIN 1434
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 17 N 132141 Dowel pin 8 m 6X18 DIN 1434 ............. ve 2.
       continuation:
       min_conf: 383
   disagreements: []
@@ -2259,6 +2375,19 @@ rows:
       text: 18 211 501 249 Sealing cover - Reduction gear housing ........ 2
       continuation: M 216 and from Chassis No. 1 144 282
       min_conf: 380
+    third:
+      key: 18
+      key_prefix:
+      marker:
+      part_no: 211 501 249
+      description: Sealing cover - Reduction gear housing
+      quantity: '2'
+      applicability: M216 and from Chassis No. 1 144 282
+      applicability_inline: false
+      type_and_model:
+      text: 18 211 501 249 Sealing cover - Reduction gear housing ........ 2
+      continuation: M216 and from Chassis No. 1 144 282
+      min_conf: 380
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2323,11 +2452,27 @@ rows:
       text: "- 214 501 251 Cover — Reduction gear housing .............. 2"
       continuation: "- up to Chassis No. 20 — 117 901 . ."
       min_conf: 389
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 501 251
+      description: Cover — Reduction gear housing
+      quantity: '2'
+      applicability: |-
+        ~ up to Chassis No, 20— 117 901 |
+        |
+      applicability_inline: false
+      type_and_model: "."
+      text: "- 211 501 251 Cover — Reduction gear housing ...... stn eeee 2"
+      continuation: |-
+        ~ up to Chassis No, 20— 117 901 | .
+        |
+      min_conf: 389
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2345,7 +2490,7 @@ rows:
   marker:
   part_no: N 14 463 2
   part_no_norm: N144632
-  description: "· Stud BM 8 8X31"
+  description: Stud BM 8 8X31
   quantity: '6'
   applicability:
   applicability_inline: false
@@ -2387,6 +2532,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "- N144632 Stud BM BBX31 oo. cece cece cece eee 6"
+      continuation:
+      min_conf: 390
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 144632
+      description: Stud BM 8BX31
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- N 144632 Stud BM 8BX31 ...... beeen eee Leeeeeceeee OF"
       continuation:
       min_conf: 390
   disagreements: []
@@ -2453,6 +2611,19 @@ rows:
       text: 19 N 120102 Lock washer B 10 DIN 127 galvanized .......... 4
       continuation:
       min_conf: 380
+    third:
+      key: 19
+      key_prefix:
+      marker:
+      part_no: N120102
+      description: Lock washer B 10 DIN 127 galvanized
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 19° N120102 Lock washer B 10 DIN 127 galvanized .......... 4
+      continuation:
+      min_conf: 391
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2517,6 +2688,19 @@ rows:
       text: QO 20 N 110104 Nut, hex. M 10 DIN 934 galvanized ...... Leeees bb
       continuation:
       min_conf: 101
+    third:
+      key: 20
+      key_prefix:
+      marker:
+      part_no: N 110104
+      description: Nut, hex. M 10 DIN 934 galvanized
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: QL 20 N 11.0104 Nut, hex. M 10 DIN 934 galvanized ..... ceeeeee 4
+      continuation:
+      min_conf: 102
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2537,7 +2721,7 @@ rows:
   marker:
   part_no: 211 501 261 A
   part_no_norm: 211501261A
-  description: Gear - Rear axle sha,lt (18 teet.h)
+  description: Gear - Rear axle shalt (18 teeth)
   quantity: '2'
   applicability: |-
     up to Chassis No. 215 036 650
@@ -2595,6 +2779,25 @@ rows:
         up fo Chassis No, 215 036 650
         (up to Chassis No. 469 505 use 211 501 267 B)
       min_conf: 389
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211501 261A
+      description: Gear —Rear axle shaft (18 teeth)
+      quantity:
+      - '50'
+      - '2'
+      applicability: |-
+        up to Chassis No, 215 036 650
+        (up to Chassis No. 469 505 use 211 501 267 B)
+      applicability_inline: false
+      type_and_model:
+      text: "- 211501 261A Gear —Rear axle shaft (18 teeth) .............. 50 2."
+      continuation: |-
+        up to Chassis No, 215 036 650
+        (up to Chassis No. 469 505 use 211 501 267 B)
+      min_conf: 389
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2615,7 +2818,7 @@ rows:
   marker:
   part_no: 211 501 261 A
   part_no_norm: 211501261A
-  description: Gear - Rear axle shalt (18 teetih)
+  description: Gear - Rear axle shalt (18 teeth)
   quantity:
   - '2'
   - '2'
@@ -2696,6 +2899,31 @@ rows:
         up to Chassis No. 215 036 650 2 M 92/M 215, M 216
         from Chassis No. 215 036 651 2 M92 |
       min_conf: 388
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 501 261 A
+      description: Gear — Rear axle shaft (18 teeth) a tence eeeceeas
+      quantity:
+      - '2'
+      - '2'
+      applicability: |-
+        | (modified ratio for mountainous districts)
+        up fo Chassis No. 215 036 650
+        from Chassis No. 215 036 651
+      applicability_inline: false
+      type_and_model: |-
+        |
+        an
+        M92/M 215,M 216 7
+        M92. 2
+      text: "= 211 501 261 A Gear — Rear axle shaft (18 teeth) a tence eeeceeas |"
+      continuation: |-
+        | (modified ratio for mountainous districts) . an
+        up fo Chassis No. 215 036 650 2 M92/M 215,M 216 7
+        from Chassis No. 215 036 651 2 M92. 2
+      min_conf: 373
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2719,17 +2947,14 @@ rows:
   description: Gear-Rear axle shaft (16 teeth)
   quantity: '2'
   applicability: |-
-    (modified ratio for mountainous districts)
-    from Chassis No. 20-117 902 up to 1 222 025
+    ' (modified ratio for mountainous districts)
+    from Chassis No. 20-117 902 up to 1222 025
   applicability_inline: false
   chassis_from:
     printed: 20-117 902
     seq: 117902
     format: 20-NNN NNN
   chassis_to:
-    printed: 1 222 025
-    seq: 1222025
-    format: 7-digit
   chassis_ranges:
   option_codes:
   - M92
@@ -2778,11 +3003,30 @@ rows:
         from Chassis No. 20 —-117 902 up to 4 222 025
         .
       min_conf: 388
-  disagreements:
-  - applicability
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211501261B
+      description: Gear—Rear axle shaft (16 teeth)
+      quantity: '2'
+      applicability: |-
+        ' (modified ratio for mountainous districts)
+        from Chassis No. 20-117 902 up to 1222 025
+      applicability_inline: false
+      type_and_model: |-
+        M92 Ca
+        ~
+      text: "- 211501261B Gear—Rear axle shaft (16 teeth) .............. 2 M92 Ca"
+      continuation: |-
+        :
+        ' (modified ratio for mountainous districts) ~
+        from Chassis No. 20-117 902 up to 1222 025
+      min_conf: 388
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2800,7 +3044,7 @@ rows:
   marker:
   part_no: 211 501 261 C
   part_no_norm: 211501261C
-  description: Gea-r - Re&r axle shalt (19 teeth)
+  description: Gear - Rear axle shalt (19 teeth)
   quantity:
   - '2'
   - '2'
@@ -2863,6 +3107,21 @@ rows:
       text: 21 211 501261C Gear—Rear axle shaft (19 teeth) ...... tee neees
       continuation:
       min_conf: 374
+    third:
+      key: 24
+      key_prefix:
+      marker:
+      part_no: 211501261C
+      description: "= Gear _up to Rear Chassis axle No, shalt 215 (19 036 650 teeth)"
+      quantity: '2'
+      applicability: from Chassis No. 215 036 651
+      applicability_inline: false
+      type_and_model: |-
+        M215,M216 |
+        ;
+      text: ": 24 . -211501261C = Gear _up to Rear Chassis axle No, shalt 215 (19 036 650 teeth) ............0. | 2 M215,M216 |"
+      continuation: from Chassis No. 215 036 651 ;
+      min_conf: 347
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2994,6 +3253,19 @@ rows:
       text: 2 N 124251 Lock ring 25X1.2 DIN 471.00... .eleeeeeeeeees 2
       continuation:
       min_conf: 266
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 124251
+      description: "= Lock ring 251.2 DIN 471"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 124251 = Lock ring 251.2 DIN 471 ......00 Lecce eee ees
+      continuation:
+      min_conf: 429
   disagreements:
   - key
   confidence: needs checking
@@ -3060,6 +3332,19 @@ rows:
       text: "- 111101193 Ol drain plug ............c0cccceececeeeees 4"
       continuation:
       min_conf: 275
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111101193'
+      description: Ol drain plug
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 111101193 Ol drain plug .............ccccccedeeeseneee 4"
+      continuation:
+      min_conf: 275
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3124,6 +3409,19 @@ rows:
       text: 23 111 301 127B Oil filler plug M 24X15 0.0... cc cece eee eee 4
       continuation:
       min_conf: 266
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 230111 301127B
+      description: "= Oil filler plug M 24X15 0.0.0"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 230-111 301127B = Oil filler plug M 24X15 0.0.0... cece eee eee eee &
+      continuation:
+      min_conf: 338
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3144,7 +3442,7 @@ rows:
   marker:
   part_no: 211 501 267 B
   part_no_norm: 211501267B
-  description: Driven gea,r and shaft (25 teeth)
+  description: Driven gear and shaft (25 teeth)
   quantity: '2'
   applicability: |-
     from Chassis No. 20 -117 902 up to 1 144 281
@@ -3204,6 +3502,23 @@ rows:
         from Chassis No, 20~117 902 up to 1144281.
         (up to Chassis No. 469 505 use 211 501 261 A) ©
       min_conf: 275
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211501267B
+      description: Driven gear and shatt (25 teeth)
+      quantity: '2'
+      applicability: |-
+        | from Chassis No, 20—117 902 up to 1144281.
+        (up to Chassis No. 469 505 use 211 501 261 A)
+      applicability_inline: false
+      type_and_model:
+      text: "- + 211501267B Driven gear and shatt (25 teeth) ... veveeeenese 2"
+      continuation: |-
+        | from Chassis No, 20—117 902 up to 1144281.
+        (up to Chassis No. 469 505 use 211 501 261 A)
+      min_conf: 275
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3224,16 +3539,13 @@ rows:
   marker:
   part_no: 211 501 267 C
   part_no_norm: 211501267C
-  description: Driven ge&r and shaft (IT teeth)
+  description: Driven gear and shaft (27 teeth)
   quantity: '2'
   applicability: |-
-    (modified r,?1tio for mountainous districts)
-    from Chassis No. 20 -117 902 up to 1 144 281
+    (modified ratio for mountainous districts)
+    from Chassis No, 20-117 902 up to 1 144 281
   applicability_inline: false
   chassis_from:
-    printed: 20 -117 902
-    seq: 117902
-    format: 20-NNN NNN
   chassis_to:
     printed: 1 144 281
     seq: 1144281
@@ -3285,13 +3597,27 @@ rows:
         (modified ratio for mountainous districts)
         from Chassis No. 20-117 902 up fo 1 144 281
       min_conf: 274
-  disagreements:
-  - part_no
-  - applicability
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211501 267C
+      description: Driven gear and shaft (27 teeth)
+      quantity: '2'
+      applicability: |-
+        (modified ratio for mountainous districts)
+        from Chassis No, 20-117 902 up to 1 144 281
+      applicability_inline: false
+      type_and_model:
+      text: "- 211501 267C Driven gear and shaft (27 teeth) ..............: 2 M92"
+      continuation: |-
+        (modified ratio for mountainous districts)
+        from Chassis No, 20-117 902 up to 1 144 281
+      min_conf: 274
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3368,6 +3694,26 @@ rows:
         up to Chassis No. 1 144 281 . ™
         _
       min_conf: 271
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 501 2673
+      description: Driven gear and shaft (25 teeth)
+      quantity:
+      - '2'
+      - '7'
+      applicability: 'up (modified to Chassis ratio No. for 1 144 mountainous 281 districts) :'
+      applicability_inline: false
+      type_and_model: |-
+        M92/M216
+        | . _ .
+        |
+      text: "- 211 501 2673 Driven gear and shaft (25 teeth)’............... 2 M92/M216"
+      continuation: |-
+        up (modified to Chassis ratio No. for 1 144 mountainous 281 districts) : 7 | . _ .
+        |
+      min_conf: 272
   disagreements:
   - part_no
   confidence: needs checking
@@ -3391,7 +3737,7 @@ rows:
   marker:
   part_no: 211 501 267 D
   part_no_norm: 211501267D
-  description: Driven gear and sh&ft (25 teeth)
+  description: Driven gear and shalt (25 teeth)
   quantity: '2'
   applicability: up to Chassis No. 20 - 117 901
   applicability_inline: false
@@ -3438,6 +3784,19 @@ rows:
       text: "; - 211501 267D = Driven gear and shalt (25 teeth) .......1....... 2°"
       continuation: up to Chassis No. 20 ~— 117 901
       min_conf: 240
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211501 267D
+      description: Driven gear and shaft (25 teeth)
+      quantity:
+      applicability: 7 | up to Chassis No. 20 — "7 501
+      applicability_inline: false
+      type_and_model: _
+      text: "= 211.501 267D Driven gear and shaft (25 teeth) ........0..006.000-2- _"
+      continuation: 7 | up to Chassis No. 20 — "7 501
+      min_conf: 245
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3505,6 +3864,19 @@ rows:
       text: "- 211 501 267H Driven gear and shaft (24 teath) ............... 2 M216"
       continuation:
       min_conf: 273
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211501 267H
+      description: "| Driven gear and shaft (24 feath) beceeteeeceseee"
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "= 211.501 267H | Driven gear and shaft (24 feath) beceeteeeceseee 2 | M216"
+      continuation:
+      min_conf: 246
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3557,6 +3929,19 @@ rows:
       text: aa up to Chassis No. 1 144 281
       continuation:
       min_conf: 261
+    third:
+      key: 1
+      key_prefix:
+      marker:
+      part_no: 144 281
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: aa up to Chassis _ 1 144 281
+      continuation:
+      min_conf: 258
   disagreements:
   - part_no
   confidence: needs checking
@@ -3580,7 +3965,7 @@ rows:
   marker:
   part_no: 211 501 267 K
   part_no_norm: 211501267K
-  description: Driven ge11r and shaft (24 teeth) •
+  description: Driven gear and shaft (24 teeth)
   quantity:
   - '2'
   - '2'
@@ -3661,13 +4046,23 @@ rows:
         ; from Chassis No. 1 144 282 up to 215 036650. - 2 M 215, M216
         from Chassis No. 215 036 651 2
       min_conf: 274
-  disagreements:
-  - part_no
-  - key
-  confidence: needs checking
+    third:
+      key: 24
+      key_prefix:
+      marker:
+      part_no: 211501 267K
+      description: Driven gear and shaft (24 teeth)
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ".24 211501 267K Driven gear and shaft (24 teeth) .............-."
+      continuation:
+      min_conf: 273
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - key_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3736,6 +4131,19 @@ rows:
       text: "~ 211.501 267L. Driven gear and shaff (25 teeth) ................ 2"
       continuation: from Chassis No. 1 144 282 up to 215 036 650
       min_conf: 271
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 501 267L
+      description: Driven gear and. shaft (25 teeth)
+      quantity: '2'
+      applicability: "| from Chassis No. 1 144 282 up to 215 036"
+      applicability_inline: false
+      type_and_model:
+      text: "= 211 501 267L. Driven gear and. shaft (25 teeth) ................ 650 2"
+      continuation: "| from Chassis No. 1 144 282 up to 215 036"
+      min_conf: 248
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3756,7 +4164,7 @@ rows:
   marker:
   part_no: 211 501 267 L
   part_no_norm: 211501267L
-  description: Driven gear an~ shaft (25 teeth)
+  description: Driven gear and shaft (25 teeth)
   quantity:
   - '2'
   - '2'
@@ -3839,6 +4247,32 @@ rows:
         from Chassis No. 215 036 651 2 M92
         .
       min_conf: 273
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211501267L
+      description: Driven gear and shaft (25 teeth)
+      quantity:
+      - '2'
+      - '2'
+      - '92'
+      applicability: |-
+        oo (modified ratio for mountainous districts) |
+        from Chassis No. 1 144 282 up to 215036650
+        from Chassis No. 215 036 651 |
+      applicability_inline: false
+      type_and_model: |-
+        92/M 215, M 216
+        ;
+        -
+      text: "= 211501267L Driven gear and shaft (25 teeth) :............006"
+      continuation: |-
+        oo (modified ratio for mountainous districts) | :
+        from Chassis No. 1 144 282 up to 215036650 2 M 92/M 215, M 216
+        from Chassis No. 215 036 651 | 2 M 92 ;
+        -
+      min_conf: 269
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3923,6 +4357,29 @@ rows:
         (modified ratio for mountainous districts}
         from Chassis No. 1 144 282 up fo 1 222025 © ; ~
       min_conf: 280
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211501 267M
+      description: Driven gear and shaft (27 feeth)
+      quantity:
+      - '2'
+      - '92'
+      applicability: |-
+        _ (modified ratio for mountainous districts) |
+        from Chassis No. 1 144 282 up to 1 222025 |
+        .
+      applicability_inline: false
+      type_and_model: |-
+        _ ~
+        a ~
+      text: "- 211.501 267M Driven gear and shaft (27 feeth) ............0065 2 M 92 _ ~"
+      continuation: |-
+        _ (modified ratio for mountainous districts) |
+        from Chassis No. 1 144 282 up to 1 222025 | a ~
+        .
+      min_conf: 273
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3990,6 +4447,19 @@ rows:
       text: "~ 211 501 273 Gasket — Reduction gear housing . beeen enes 2"
       continuation: ": up to Chassis No. 1 144 281"
       min_conf: 273
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 501  273
+      description: up Gasket to — Chassis Reduction No. 1 gear 144 281 housing beanies . ones
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: "| 7"
+      text: _. - 211 501 > 273 up Gasket to — Chassis Reduction No. 1 gear 144 281 housing beanies . ones 2. | 7
+      continuation:
+      min_conf: 256
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4059,6 +4529,19 @@ rows:
       text: 25° -211501273A — Gasket—Reduction gear housing ............. 2
       continuation: M 216 and trom Chassis No. 1 144 282
       min_conf: 248
+    third:
+      key: 25
+      key_prefix:
+      marker:
+      part_no: 211501273A
+      description: Gasket — Reduction gear housing. wteaseeeeeeee
+      quantity: '2'
+      applicability: ": | M 216 and from Chassis No. 1 144 282"
+      applicability_inline: false
+      type_and_model:
+      text: "“25 -211501273A Gasket — Reduction gear housing. wteaseeeeeeee 2"
+      continuation: ": | M 216 and from Chassis No. 1 144 282"
+      min_conf: 246
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4123,6 +4606,19 @@ rows:
       text: "” 26 N122282 Spring washer 8 8 DIN 137 galvanized ......... 14"
       continuation:
       min_conf: 224
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 122282
+      description: Spring washer B 8 DIN 137 galvanized
+      quantity: '14'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 122282 Spring washer B 8 DIN 137 galvanized ......... 14
+      continuation:
+      min_conf: 425
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4143,7 +4639,7 @@ rows:
   marker:
   part_no: N 10 350 3
   part_no_norm: N103503
-  description: Bolt, hex. head M BXSO DIN 931 galvanized
+  description: Bolt, hex. head M 8X50 DIN 931 galvanized
   quantity: '14'
   applicability:
   applicability_inline: false
@@ -4187,6 +4683,19 @@ rows:
       text: 27 'N 103503 - Bolt, hex. head M 8X50 DIN 931 galvanized .... 14
       continuation:
       min_conf: 261
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 10 3503
+      description: "; Boit, hex. head M 8X50 DIN 931 galvanized"
+      quantity: '14'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: a N 10-3503 ; Boit, hex. head M 8X50 DIN 931 galvanized .... 14
+      continuation:
+      min_conf: 257
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4207,7 +4716,7 @@ rows:
   marker:
   part_no: N 10 387 2
   part_no_norm: N103872
-  description: 8off, hex. hNd M ax~ DlN 931
+  description: Bolt, hex. head M 8X88 DIN 931
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -4251,12 +4760,23 @@ rows:
       text: 28 NN 103872 Bolt, hex. head M 8X88 DIN 931.........00.. 0 2
       continuation:
       min_conf: 278
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 103872
+      description: Bolt, hex. head M 8X88 DIN 931 viteceeeeeeees
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 103872 Bolt, hex. head M 8X88 DIN 931 viteceeeeeeees 2
+      continuation:
+      min_conf: 427
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4318,6 +4838,19 @@ rows:
       text: 29 N 121082 = Spring washer A 8.4 DIN 6798 galvanized ........ 2
       continuation:
       min_conf: 249
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 121082
+      description: Spring washer A 8.4 DIN 6798 galvanized eens
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: os N 121082 Spring washer A 8.4 DIN 6798 galvanized eens 2
+      continuation:
+      min_conf: 248
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4383,11 +4916,23 @@ rows:
       text: "- 244.501 279 Shim — Cover .....cc.cceceececcccucuceccecee X M216"
       continuation:
       min_conf: 274
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 501 279
+      description: Shim — Cover 2.0.00
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: me 211 501 279 Shim — Cover 2.0.00... csceeeeeeeee ee eeneeees x M 216
+      continuation:
+      min_conf: 271
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4402,7 +4947,7 @@ rows:
   row_order: 1
   key:
   key_prefix:
-  marker: "•"
+  marker:
   part_no: 111 501 281
   part_no_norm: '111501281'
   description: Spacer - Rear wheel bearing (inner)
@@ -4449,11 +4994,23 @@ rows:
       text: "- 111 501 281 Spacer — Rear wheel bearing (inner) ............ 2"
       continuation: up fo Chassis No. 1 144 281
       min_conf: 349
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111501 281
+      description: Spacer — Rear wheel bearing (inner)
+      quantity: '2'
+      applicability: up to Chassis No. 1 144 281
+      applicability_inline: false
+      type_and_model:
+      text: "- 111501 281 Spacer — Rear wheel bearing (inner) ..........-. 2"
+      continuation: up to Chassis No. 1 144 281
+      min_conf: 350
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4471,7 +5028,7 @@ rows:
   marker:
   part_no: 211 501 281 B
   part_no_norm: 211501281B
-  description: Spacer - Rear wheel be~ring (inner)
+  description: Spacer - Rear wheel bearing (inner)
   quantity: '2'
   applicability: from Chassis No. 1 144 282
   applicability_inline: false
@@ -4518,6 +5075,19 @@ rows:
       text: 30 211501 281B = Spacer — Rear wheel bearing (inner) ............ 2
       continuation: from Chassis No. 1 144 282
       min_conf: 340
+    third:
+      key: 30
+      key_prefix:
+      marker:
+      part_no: 211 501281B
+      description: Spacer — Rear wheel bearing (inner) ec en ee edees
+      quantity: '2'
+      applicability: from Chassis No. 1 144 282
+      applicability_inline: false
+      type_and_model:
+      text: 30 211 501281B Spacer — Rear wheel bearing (inner) ec en ee edees 2
+      continuation: from Chassis No. 1 144 282
+      min_conf: 340
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4538,7 +5108,7 @@ rows:
   marker:
   part_no: 211 501 281 C
   part_no_norm: 211501281C
-  description: Spacer - Rea, wheel be•ing (inner)
+  description: Spacer - Rear wheel bearing (inner)
   quantity: '2'
   applicability: up to Chassis No. 1 144 281
   applicability_inline: false
@@ -4585,6 +5155,19 @@ rows:
       text: "- 211 501281 C = Spacer —- Rear wheel bearing (inner) ......... Me 2 M216"
       continuation: up to Chassis No. 1 144 281
       min_conf: 347
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 501281 C
+      description: "= Spacer - Rear wheel bearing (inner)"
+      quantity: '2'
+      applicability: up to Chassis No. 1 144 261
+      applicability_inline: false
+      type_and_model: M216
+      text: "- 211 501281 C = Spacer - Rear wheel bearing (inner) ........... 2 M216"
+      continuation: up to Chassis No. 1 144 261
+      min_conf: 347
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4610,16 +5193,19 @@ rows:
   - '6'
   - '4'
   applicability: |-
-    up lo Chassis No. 1 144 281
+    up to Chassis No. 1 144 281
     from Chassis No. 1 144 282
   applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
-  - text: up lo Chassis No. 1 144 281
+  - text: up to Chassis No. 1 144 281
     quantity: '6'
     chassis_from:
     chassis_to:
+      printed: 1 144 281
+      seq: 1144281
+      format: 7-digit
   - text: from Chassis No. 1 144 282
     quantity: '4'
     chassis_from:
@@ -4676,11 +5262,29 @@ rows:
         up to Chassis No. 1 144 281 6
         from Chassis No. 1 144 262 4
       min_conf: 335
-  disagreements:
-  - applicability
-  confidence: needs checking
+    third:
+      key: 31
+      key_prefix:
+      marker:
+      part_no: 311 501283
+      description: "~—S Ball bearing — Rear wheel"
+      quantity:
+      - '6'
+      - '4'
+      applicability: |-
+        up to Chassis No. 1 144 281
+        from Chassis No. 1 144 282
+      applicability_inline: false
+      type_and_model:
+      text: 31-311 501283 ~—S Ball bearing — Rear wheel ...............-.05-
+      continuation: |-
+        up to Chassis No. 1 144 281 6
+        from Chassis No. 1 144 282 4
+      min_conf: 407
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4698,7 +5302,7 @@ rows:
   marker:
   part_no: N 12 295 1
   part_no_norm: N122951
-  description: Lad.ring 72 X 2.5 DIN 472
+  description: Lockring 72 X 2.5 DIN 472
   quantity: '2'
   applicability: from Chassis No. 1 144 282
   applicability_inline: false
@@ -4745,6 +5349,19 @@ rows:
       text: 32 N 122951 Lockring 722.5 DIN 472 ....... 0. cence eee aee 2
       continuation: from Chassis No. 1 144 282
       min_conf: 338
+    third:
+      key: 32
+      key_prefix:
+      marker:
+      part_no: 12295 1
+      description: Lockring 722.5 DIN 472
+      quantity: '2'
+      applicability: from Chassis No. 1 144 282
+      applicability_inline: false
+      type_and_model:
+      text: 32 MN 12295 1 Lockring 722.5 DIN 472 ..... 0... ccs e ace ee enee 2
+      continuation: from Chassis No. 1 144 282
+      min_conf: 338
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4765,7 +5382,7 @@ rows:
   marker:
   part_no: 211 501 283
   part_no_norm: '211501283'
-  description: Rolle·r bearing - Rear wheel
+  description: Roller bearing - Rear wheel
   quantity: '2'
   applicability: from Chassis No. 1 1.44 282
   applicability_inline: false
@@ -4809,6 +5426,19 @@ rows:
       text: 33 211 501 283 Roller bearing ~ Rear wheel ................-55 2
       continuation:
       min_conf: 336
+    third:
+      key: 33
+      key_prefix:
+      marker:
+      part_no: 211 501 283
+      description: Roller bearing — Rear wheel
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 33 211 501 283 Roller bearing — Rear wheel ................065 2
+      continuation:
+      min_conf: 337
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4859,6 +5489,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: NL from Chassis No. 1 144 282
+      continuation:
+      min_conf: 108
+    third:
+      key: 1
+      key_prefix:
+      marker:
+      part_no: 144 282
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Na from Chassis No. 1 144 282
       continuation:
       min_conf: 108
   disagreements:
@@ -4928,6 +5571,19 @@ rows:
       text: 34 211 501 285 Bail bearing — Rear axle shaft ............-.... 2
       continuation:
       min_conf: 337
+    third:
+      key: 34
+      key_prefix:
+      marker:
+      part_no: 211 501 285
+      description: Ball bearing — Rear axle shaft
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 34 211 501 285 Ball bearing — Rear axle shaft ................- 2
+      continuation:
+      min_conf: 337
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4945,7 +5601,7 @@ rows:
   row_order: 9
   key:
   key_prefix:
-  marker: "•"
+  marker:
   part_no: 111 501 286
   part_no_norm: '111501286'
   description: Washer between ball bearing and spacer
@@ -4995,11 +5651,23 @@ rows:
       text: "- 111 501 286 Washer between ball bearing and spacer ....... 2"
       continuation: up to Chassis No. 1 144 281
       min_conf: 345
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 501 286
+      description: Washer between ball bearing and spacer
+      quantity: '2'
+      applicability: ". up to Chassis No. 1 144 281"
+      applicability_inline: false
+      type_and_model:
+      text: "~ 111 501 286 Washer between ball bearing and spacer ....... 2"
+      continuation: ". up to Chassis No. 1 144 281"
+      min_conf: 345
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5064,6 +5732,23 @@ rows:
       text: 35 211.501 293A Nut, hex. M 301.5 — Driven gear and shaft ..... 2
       continuation: from Chassis No. 1 144 282
       min_conf: 336
+    third:
+      key: 35
+      key_prefix:
+      marker:
+      part_no: 211 501 293 A
+      description: Nut, hex. M 30X1.5 — Driven gear and shaft
+      quantity: '2'
+      applicability: |-
+        | from Chassis No. 1 144 282 |
+        +
+      applicability_inline: false
+      type_and_model:
+      text: 35 211 501 293 A Nut, hex. M 30X1.5 — Driven gear and shaft ..... 2
+      continuation: |-
+        | from Chassis No. 1 144 282 |
+        +
+      min_conf: 337
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5084,7 +5769,7 @@ rows:
   marker: "•"
   part_no: 111 501 296
   part_no_norm: '111501296'
-  description: Gasket between spacer and rear wheel bearing ..
+  description: Gasket between spacer and rear wheel bearing
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -5126,6 +5811,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 36 *111 501 296 Gasket between spacer and rear wheel bearing .. 2
+      continuation:
+      min_conf: 335
+    third:
+      key: 36
+      key_prefix:
+      marker:
+      part_no: 111 501 296
+      description: Gasket between spacer and rear wheel bearing..
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 36 = "111 501 296 Gasket between spacer and rear wheel bearing.. 2
       continuation:
       min_conf: 335
   disagreements: []
@@ -5195,6 +5893,19 @@ rows:
       text: "- %*111501303A Spacer — Rear wheal bearing, outer ............ 2"
       continuation: up to Chassis No, 1 144 281
       min_conf: 344
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111501303 A
+      description: Spacer - Rear wheel bearing, outer
+      quantity: '2'
+      applicability: "| | up to Chassis No. 1 144 281"
+      applicability_inline: false
+      type_and_model:
+      text: "- 111501303 A Spacer - Rear wheel bearing, outer ............ 2"
+      continuation: "| | up to Chassis No. 1 144 281"
+      min_conf: 344
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5262,6 +5973,19 @@ rows:
       text: 37 211 501. 303 Spacer ~ Rear wheel bearing, outer ............ 2
       continuation: from Chassis No. 1 144 282
       min_conf: 332
+    third:
+      key: 37
+      key_prefix:
+      marker:
+      part_no: 211 501 303
+      description: Spacer ~ Rear wheel bearing, oufer
+      quantity: '2'
+      applicability: from Chassis No. 1 144 282
+      applicability_inline: false
+      type_and_model: "-"
+      text: 37 211 501. 303 Spacer ~ Rear wheel bearing, oufer ............ 2 -
+      continuation: from Chassis No. 1 144 282
+      min_conf: 333
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5282,7 +6006,7 @@ rows:
   marker:
   part_no: 211 501 303 A
   part_no_norm: 211501303A
-  description: Sp11eer - Ree.r wheel beating, outer
+  description: Spacer - —Rear wheel bearing, outer
   quantity: '2'
   applicability: up to Chassis No. 1 144 281
   applicability_inline: false
@@ -5332,6 +6056,23 @@ rows:
       continuation: |-
         up to Chassis No. 1 144 281
         NL -
+      min_conf: 341
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211501303 A
+      description: Spacer—Rear wheel bearing, outer
+      quantity: '2'
+      applicability: |-
+        up to Chassis No. 1 144 281
+        A |
+      applicability_inline: false
+      type_and_model: M216
+      text: "~ 211501303 A Spacer—Rear wheel bearing, outer ............ 2 M216"
+      continuation: |-
+        up to Chassis No. 1 144 281
+        A | .
       min_conf: 341
   disagreements: []
   confidence: readings agree
@@ -5399,6 +6140,19 @@ rows:
       type_and_model:
       text: "~ *111 501311 Cover —- Rear wheel bearing ............--.46+ : 2"
       continuation:
+      min_conf: 343
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 111 501 311
+      description: Cover - Rear wheel bearing
+      quantity: '2'
+      applicability: g | up to Chassis No. 20 — 117 901 ;
+      applicability_inline: false
+      type_and_model: "—"
+      text: "- *111 501 311 Cover - Rear wheel bearing ...........6.-.005 2"
+      continuation: g | up to Chassis No. 20 — 117 901 ; —
       min_conf: 343
   disagreements: []
   confidence: readings agree
@@ -5475,7 +6229,7 @@ rows:
   marker:
   part_no: 111 501 291
   part_no_norm: '111501291'
-  description: "-Gasket—Bearing cover"
+  description: ".Gasket- Bearing cover"
   quantity: '2'
   applicability: up to Chassis No. 20-117 901
   applicability_inline: false
@@ -5522,14 +6276,23 @@ rows:
       text: 3 - 111.501 291 -Gasket—Bearing cover ...........0c000eeenen 2
       continuation: up to Chassis No. 20-117 901
       min_conf: 90
-  disagreements:
-  - part_no
-  - key
-  confidence: needs checking
+    third:
+      key: 3
+      key_prefix:
+      marker:
+      part_no: 11501 291
+      description: "-Gasket- Bearing cover"
+      quantity: '2'
+      applicability: up to Chassis No, 20 — 117 901
+      applicability_inline: false
+      type_and_model:
+      text: 3 . - 11501 291 -Gasket- Bearing cover .............cc0eeeees 2
+      continuation: up to Chassis No, 20 — 117 901
+      min_conf: 91
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  - key_differs
+  - part_no_confirmed_elsewhere
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5603,6 +6366,29 @@ rows:
         g
         a
       min_conf: 94
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211501311'
+      description: Cover — Rear wheel bearing
+      quantity: '2'
+      applicability: |-
+        E from Chassis No, 20—117 902 up fo 1 144 281
+        go.
+        |
+        |
+        4 a |
+      applicability_inline: false
+      type_and_model:
+      text: a - 211501311 Cover — Rear wheel bearing ............2.065- 2
+      continuation: |-
+        E from Chassis No, 20—117 902 up fo 1 144 281
+        go.
+        |
+        |
+        4 a |
+      min_conf: 92
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5674,6 +6460,23 @@ rows:
         = up to Chassis No. 1 144 281
         o
       min_conf: 89
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 501 311 A
+      description: Cover — Rear wheel bearing eee cee aereccvcees
+      quantity: '2'
+      applicability: |-
+        = up to Chassis No. 1 144 281
+        3 |
+      applicability_inline: false
+      type_and_model: '216'
+      text: "? -— 211 501 311 A Cover — Rear wheel bearing eee cee aereccvcees 2 M 216"
+      continuation: |-
+        = up to Chassis No. 1 144 281
+        3 |
+      min_conf: 89
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5739,6 +6542,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: '38 211 501311B Cover ~ Rear wheel bearing ...............4+: 2'
+      continuation: from Chassis No. 1 144 282
+      min_conf: 332
+    third:
+      key: 38
+      key_prefix:
+      marker:
+      part_no: 211 501311B
+      description: Cover ~ Rear wheel bearing
+      quantity: '2'
+      applicability: from Chassis No. 1 144 282
+      applicability_inline: false
+      type_and_model:
+      text: 38 211 501311B Cover ~ Rear wheel bearing ................4. 2
       continuation: from Chassis No. 1 144 282
       min_conf: 332
   disagreements: []
@@ -5812,6 +6628,19 @@ rows:
         from Chassis No. 20 ~ 117 902
         ~~ ‘
       min_conf: 331
+    third:
+      key: 39
+      key_prefix:
+      marker:
+      part_no: 241 501 315
+      description: Gasket — Bearing. cover
+      quantity: '4'
+      applicability: from Chassis No. 20 ~ 117 902
+      applicability_inline: false
+      type_and_model:
+      text: 39-241 501 315 Gasket — Bearing. cover ...........-....0.ceee 4
+      continuation: from Chassis No. 20 ~ 117 902
+      min_conf: 401
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5829,7 +6658,7 @@ rows:
   row_order: 1
   key: 40
   key_prefix:
-  marker: "•"
+  marker:
   part_no: 111 501 315
   part_no_norm: '111501315'
   description: Oil seal - Rear wheel bearing (outer)
@@ -5876,11 +6705,23 @@ rows:
       text: "#111 501 315 Oil seal — Rear wheel bearing (outer) .......... 2"
       continuation:
       min_conf: 411
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key: 40
+      key_prefix:
+      marker:
+      part_no: 111 501 315
+      description: Oil seal — Rear wheel bearing (outer)
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: ": &"
+      text: '40 “111 501 315 Oil seal — Rear wheel bearing (outer) .......... 2 : &'
+      continuation:
+      min_conf: 285
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5900,10 +6741,15 @@ rows:
   part_no_norm: '211501321'
   description: Oil thrower
   quantity: '2'
-  applicability: up to Ch1mis No. 1 144 281
+  applicability: |-
+    - up to Chassis No.1144281 =
+    |
   applicability_inline: false
   chassis_from:
   chassis_to:
+    printed: '1144281'
+    seq: 1144281
+    format: 7-digit
   chassis_ranges:
   option_codes: []
   type_and_model: ","
@@ -5942,11 +6788,30 @@ rows:
       text: "- 211 501 321 Oil thrower 2.2.0... ccc cece eee cere ese 2"
       continuation: ": up to Chassis No. 1 144 281 _ . ,"
       min_conf: 295
-  disagreements:
-  - applicability
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 501 321
+      description: Oil thrower
+      quantity: '2'
+      applicability: |-
+        - up to Chassis No.1144281 =
+        |
+      applicability_inline: false
+      type_and_model: |-
+        -
+        ,
+      text: "- . 211 501 321 Oil thrower ........ 0... cece ce eee eee e teens 2"
+      continuation: |-
+        - up to Chassis No.1144281 = -
+        |
+        ,
+      min_conf: 295
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6010,6 +6875,23 @@ rows:
       type_and_model: M216
       text: "~ 211501321 A Ol thrower ....... cc cece eee eee reece eecees 2 M216"
       continuation: up to Chassis No. 1 144 281
+      min_conf: 292
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 501 321 A
+      description: Ol thrower . 0.0
+      quantity: '2'
+      applicability: |-
+        up to Chassis No. 1 144 281
+        |
+      applicability_inline: false
+      type_and_model: 216 ,
+      text: "~ 211 501 321 A Ol thrower . 0.0... cece ce cere cece enesctes 2 M 216 ,"
+      continuation: |-
+        up to Chassis No. 1 144 281
+        |
       min_conf: 292
   disagreements: []
   confidence: readings agree
@@ -6075,6 +6957,19 @@ rows:
       text: a N 122311 | Spring washer A 10 DIN 137................... 8
       continuation:
       min_conf: 254
+    third:
+      key: 41
+      key_prefix:
+      marker:
+      part_no: N122311
+      description: Spring washer A 10 DIN 137
+      quantity: '8'
+      applicability: "="
+      applicability_inline: false
+      type_and_model:
+      text: 41 -N122311 Spring washer A 10 DIN 137 .................. 8
+      continuation: "="
+      min_conf: 282
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6092,7 +6987,7 @@ rows:
   row_order: 5
   key: 42
   key_prefix:
-  marker: "•"
+  marker: "*"
   part_no: 111 501 325
   part_no_norm: '111501325'
   description: Screw - Bearing cover
@@ -6139,11 +7034,23 @@ rows:
       text: '42 #111 501 325 Screw — Bearing cover ...........-.-..0eceeee 8'
       continuation:
       min_conf: 285
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key: 2
+      key_prefix:
+      marker: "*"
+      part_no: 111 501 325
+      description: Screw — Bearing Cover
+      quantity: '8'
+      applicability:
+      applicability_inline: false
+      type_and_model: "."
+      text: A2 = =*111 501 325 Screw — Bearing Cover... eee eeeeeceeeeseeee 8 .
+      continuation:
+      min_conf: 285
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6161,7 +7068,7 @@ rows:
   marker:
   part_no: 211 501 505
   part_no_norm: '211501505'
-  description: ". Buffer support on rear axle tube"
+  description: Buffer support on rear axle tube
   quantity: '2'
   applicability: |-
     M 215 and from Chassis No. 215 036 651
@@ -6216,14 +7123,25 @@ rows:
         M 215 and from Chassis No. 215 036 651
         |
       min_conf: 284
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211501505'
+      description: Buffer support on rear axle tube
+      quantity: '2'
+      applicability: oo M 215 and from Chassis No. 215 036 651
+      applicability_inline: false
+      type_and_model: ". ‘"
+      text: BB 211501505 Buffer support on rear axle tube .........0..005 2 . ‘
+      continuation: oo M 215 and from Chassis No. 215 036 651
+      min_conf: 262
   disagreements:
-  - part_no
   - key
   confidence: needs checking
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
   - key_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6290,6 +7208,19 @@ rows:
       text: bh N 10 1051 Bolt, hex. head M 8X18 DIN 961 ............. 4.
       continuation: M 215 and from Chassis No. 215 036 651
       min_conf: 286
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 101051
+      description: Bolt, hex. head M8X1X8DIN 961
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model: ":"
+      text: 'th N 101051 Bolt, hex. head M8X1X8DIN 961 .............0 4 :'
+      continuation:
+      min_conf: 285
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6363,11 +7294,27 @@ rows:
         M 215 and from Chassis No. 215 036 651
         -
       min_conf: 297
-  disagreements:
-  - key
-  confidence: needs checking
+    third:
+      key: 45
+      key_prefix:
+      marker:
+      part_no: 2211501 517T
+      description: "— Lockplate - Buffer support"
+      quantity: '2'
+      applicability: M 215 and from Chassis No. 215 036 651
+      applicability_inline: false
+      type_and_model: |-
+        : ~.
+        ae
+      text: "\"45 «2211501 517T — Lockplate - Buffer support ........00.e.000000200 2 : ~."
+      continuation: |-
+        M 215 and from Chassis No. 215 036 651
+        ae
+      min_conf: 263
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - key_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6431,6 +7378,21 @@ rows:
       type_and_model:
       text: "~ 211 501 615 Brake drum, reat .............0.cccccceeeeees 2"
       continuation: up fo Chassis No. 20 — 117 901
+      min_conf: 295
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 244 501 645
+      description: Brake drum, rear
+      quantity: '2'
+      applicability: up fo Chassis No. 20 — 117 901 |
+      applicability_inline: false
+      type_and_model: |-
+        |
+        |
+      text: "~ —-:244. 501 645 Brake drum, rear ...........cceccccecccceeecee 2 |"
+      continuation: up fo Chassis No. 20 — 117 901 | |
       min_conf: 295
   disagreements: []
   confidence: readings agree
@@ -6499,6 +7461,19 @@ rows:
       text: "~. 241501615A Brake drum, rear ........2......:eeeeeeeeeeeee 2"
       continuation: from Chassis No. 20 ~ 117 902 up to 1 144 281
       min_conf: 294
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 241 501615
+      description: Brake drum, rear
+      quantity: '2'
+      applicability: from Chassis No. 20— 117 902 up to 1 144 281
+      applicability_inline: false
+      type_and_model:
+      text: "~ 241 501615 Brake drum, rear .............cceceee seen nees 2"
+      continuation: from Chassis No. 20— 117 902 up to 1 144 281
+      min_conf: 303
   disagreements:
   - part_no
   confidence: needs checking
@@ -6568,6 +7543,19 @@ rows:
       text: "- 211501615D Brake drum, TOAD occ cece cence ee ateeeneaees 2 M216"
       continuation: up to Chassis No. 1 144 281
       min_conf: 294
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211501615D
+      description: "= Brake drum,"
+      quantity: '2'
+      applicability: up to Chassis No. 1 144 281
+      applicability_inline: false
+      type_and_model: '216'
+      text: "- 211501615D = Brake drum, 1 | 2 M 216"
+      continuation: up to Chassis No. 1 144 281
+      min_conf: 294
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6635,12 +7623,27 @@ rows:
       text: 46 211 501 G15E Brake drum, rear ............ 0... c eee cee eee 2
       continuation: ": ; from Chassis No. 1 144 282"
       min_conf: 282
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 46
+      key_prefix:
+      marker:
+      part_no: 211501615E
+      description: Brake drum, rear
+      quantity: '2'
+      applicability: |-
+        from Chassis No. 1 144 282
+        Oil
+      applicability_inline: false
+      type_and_model: "-"
+      text: 46 211501615E Brake drum, rear ................eeeeeee cree es 2 -
+      continuation: |-
+        from Chassis No. 1 144 282
+        Oil
+      min_conf: 284
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6709,6 +7712,19 @@ rows:
         up fo Chassis No. 20 - 137 737
         |
       min_conf: 294
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211501631'
+      description: deflector — Brake drum
+      quantity: '2'
+      applicability: up fo Chassis No. 20 - 137 737
+      applicability_inline: false
+      type_and_model: "| | ns"
+      text: "- 211501631 deflector — Brake drum .........s.eccceeeee 2 | | ns"
+      continuation: up fo Chassis No. 20 - 137 737
+      min_conf: 294
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6729,7 +7745,7 @@ rows:
   marker:
   part_no: 211 511 111
   part_no_norm: '211511111'
-  description: Torsion bar, rear, lenghi SS3 mm
+  description: Torsion bar, rear, lenght 553 mm
   quantity: '2'
   applicability: up to Chassis No. 20 - 117 901
   applicability_inline: false
@@ -6782,6 +7798,25 @@ rows:
       text: "- 211511111 Torsion bar, rear, lenght 553 mm ........ Le ceees 2"
       continuation: up to Chassis No. 20 ~ 117 901
       min_conf: 292
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '249500111'
+      description: Torsion bar, rear, lenght 553mm
+      quantity: '2'
+      applicability: |-
+        a up to Chassis No. 20 — 117 901
+        co , - ,
+      applicability_inline: false
+      type_and_model: |-
+        .
+        Nw
+      text: "- 249500111 Torsion bar, rear, lenght 553mm..............- 2 ."
+      continuation: |-
+        a up to Chassis No. 20 — 117 901
+        co , - , Nw
+      min_conf: 293
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6804,9 +7839,12 @@ rows:
   part_no_norm: '211511113'
   description: Torsion bar, rear, length 590 mm
   quantity: '2'
-  applicability: from Chassis No. 20- 1f7902
+  applicability: Oo , _ from Chassis No. 20 — 117 902
   applicability_inline: false
   chassis_from:
+    printed: 20 — 117 902
+    seq: 117902
+    format: 20-NNN NNN
   chassis_to:
   chassis_ranges:
   option_codes: []
@@ -6848,14 +7886,28 @@ rows:
       text: "“47 2119.511113 Torsion bar, rear, fength 590 mm .........-2.265 2 = 211-268"
       continuation: from Chassis No. 20 — 117 902 .
       min_conf: 270
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '47241511113'
+      description: Torsion bar, rear, length 590mm
+      quantity: '2'
+      applicability: Oo , _ from Chassis No. 20 — 117 902
+      applicability_inline: false
+      type_and_model: |-
+        241-268
+        .
+      text: 47241511113 Torsion bar, rear, length 590mm ........0e00.6. 2 241-268
+      continuation: Oo , _ from Chassis No. 20 — 117 902 .
+      min_conf: 413
   disagreements:
   - part_no
-  - applicability
   confidence: needs checking
   confidence_reasons:
   - part_no_differs
   - bad_shape
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6918,6 +7970,19 @@ rows:
       text: _ 211511 113 A Torsion bar, rear cote eee eeaeeeeevecaeueeeneeas 2 M 140
       continuation:
       min_conf: 287
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 294511143 A
+      description: Torsion bar, rear
+      quantity: '92'
+      applicability:
+      applicability_inline: false
+      type_and_model: M440 |
+      text: "“= 294511143 A Torsion bar, rear .........eccccccccccceeaceees 92 M440 |"
+      continuation:
+      min_conf: 296
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6983,6 +8048,21 @@ rows:
         - RE
       text: "~ 271 511 113 Torsion bar, rear, 26mm dia. .....:....2220006- 2 271-276"
       continuation: "- RE"
+      min_conf: 293
+    third:
+      key: 7
+      key_prefix:
+      marker:
+      part_no: 271 511 113
+      description: Torsion bar, rear, 26mm dia
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: |-
+        271-274 | :
+        |
+      text: '7 271 511 113 Torsion bar, rear, 26mm dia. .....:.....6.0% . . 2 271-274 | :'
+      continuation: "|"
       min_conf: 293
   disagreements: []
   confidence: readings agree
@@ -7051,6 +8131,19 @@ rows:
       text: "- 211 511 205 Spring plate, rear up to Chassis No. 20~117 901 .. 2"
       continuation:
       min_conf: 294
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '241511205'
+      description: Spring plate, rear
+      quantity: '2'
+      applicability: up to Chassis No. 20—117901..
+      applicability_inline: true
+      type_and_model: "“"
+      text: "- 241511205 Spring plate, rear up to Chassis No. 20—117901.. 2 “"
+      continuation:
+      min_conf: 300
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7115,6 +8208,19 @@ rows:
       text: 48 211511 205A Spring plate, rear ......... ccc ec eee crc eeuneee 2
       continuation: ": from Chassis No. 20 ~ 117 902"
       min_conf: 283
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211511 205A
+      description: Spring plate, rear
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: "."
+      text: iB 211511 205A Spring plate, rear ..... 6... cece cece reece eens 2 .
+      continuation:
+      min_conf: 287
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7133,8 +8239,8 @@ rows:
   key: 49
   key_prefix:
   marker:
-  part_no: 211 511 225
-  part_no_norm: '211511225'
+  part_no: 241 511 225
+  part_no_norm: '241511225'
   description: Cover - Spring plate hub
   quantity: '2'
   applicability:
@@ -7179,13 +8285,23 @@ rows:
       text: "#9 241.511 225 Cover — Spring plate hub ..............0.0000: 2"
       continuation:
       min_conf: 265
-  disagreements:
-  - part_no
-  - key
-  confidence: needs checking
+    third:
+      key: 49
+      key_prefix:
+      marker:
+      part_no: 241511 225
+      description: Cover — Spring plate hub
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: a
+      text: 49 241-511 225 Cover — Spring plate hub ....... cece cece eee 2 a
+      continuation:
+      min_conf: 271
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - key_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -7247,6 +8363,19 @@ rows:
       text: 50 N 102524 Bolt, hex. head M 10X20 K DIN 933 ........... 8 , 7
       continuation:
       min_conf: 291
+    third:
+      key: 50
+      key_prefix:
+      marker:
+      part_no: N 102524
+      description: Bolt, hex. head M 10X20 K DIN 933
+      quantity: '8'
+      applicability:
+      applicability_inline: false
+      type_and_model: "| oe"
+      text: 50, N 102524 Bolt, hex. head M 10X20 K DIN 933............ 8 | oe
+      continuation:
+      min_conf: 272
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7267,7 +8396,7 @@ rows:
   marker:
   part_no: N 11 527 1
   part_no_norm: N115271
-  description: "= Washer A 10.5 DIN 125 galvanized"
+  description: Washer A 10.5 DIN 125 galvanized
   quantity: '8'
   applicability:
   applicability_inline: false
@@ -7299,10 +8428,23 @@ rows:
       text: St N 115271 = Washer A 10.5 DIN 125 galvanized ............ 8
       continuation:
       min_conf: 261
+    third:
+      key: 51
+      key_prefix:
+      marker:
+      part_no: N 115271
+      description: Washer A 10.5 DIN 125 galvanized
+      quantity: '8'
+      applicability:
+      applicability_inline: false
+      type_and_model: Oe - -
+      text: 51 -N 115271 Washer A 10.5 DIN 125 galvanized ............ 8 Oe - -
+      continuation:
+      min_conf: 280
   disagreements: []
-  confidence: needs checking
+  confidence: readings agree
   confidence_reasons:
-  - only_tesseract
+  - two_of_three_readings
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -7417,6 +8559,19 @@ rows:
       text: 52 211.511 245 Rubber bush — Spring plate hub ................ 4
       continuation:
       min_conf: 284
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 52211511 245
+      description: Rubber bush — Spring plete hub
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 52211511 245 Rubber bush — Spring plete hub ................ 4
+      continuation:
+      min_conf: 387
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7498,6 +8653,23 @@ rows:
         from Chassis No. 20 — 117 902 up to 215 190 000
         (211 513 031 A/B are supplied)
       min_conf: 363
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211513031B
+      description: Shock absorber, rear
+      quantity: '2'
+      applicability: |-
+        from Chassis No. 20 — 117 902 up to 215 190 000
+        (211 513 031 A/B are supplied)
+      applicability_inline: false
+      type_and_model: 211-268
+      text: "- 211513031B Shock absorber, rear ..............- cece cece 2 211-268"
+      continuation: |-
+        from Chassis No. 20 — 117 902 up to 215 190 000
+        (211 513 031 A/B are supplied)
+      min_conf: 363
   disagreements:
   - part_no
   confidence: needs checking
@@ -7568,6 +8740,19 @@ rows:
       text: "= 211513031 C Shock absorber, rear (adjustable) .............. 2"
       continuation: trom Chassis No. 20 — 117 902
       min_conf: 354
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211513031'
+      description: "= Shock absorber, rear (adjustable)"
+      quantity: '2'
+      applicability: from Chassis No. 20-117 902
+      applicability_inline: false
+      type_and_model:
+      text: "= 211513031 = Shock absorber, rear (adjustable) .............. 2"
+      continuation: from Chassis No. 20-117 902
+      min_conf: 355
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7632,6 +8817,19 @@ rows:
       text: "- 111 498 121 1 set of grommets with bushes ............00000% x"
       continuation: for adjustable shock absorbers
       min_conf: 361
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111498121'
+      description: 1 set of grommets with bushes
+      quantity:
+      applicability: tor adjustable shock absorbers
+      applicability_inline: false
+      type_and_model:
+      text: "- 111498121 1 set of grommets with bushes ..............0065 &"
+      continuation: tor adjustable shock absorbers
+      min_conf: 361
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7652,7 +8850,7 @@ rows:
   marker:
   part_no: 211 513 031 D
   part_no_norm: 211513031D
-  description: Shock absorber, rear (heavy duty) "
+  description: Shock absorber, rear (heavy duty)
   quantity: '2'
   applicability: from Chassis No. 20 117902 up to 217029667
   applicability_inline: false
@@ -7708,6 +8906,25 @@ rows:
       continuation: |-
         from Chassis No. 20 ~ 117 902 up to 217 029 667
         NL
+      min_conf: 368
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '2115130311'
+      description: Shock absorber, rear (heavy dufy)
+      quantity: '2'
+      applicability: |-
+        from Chassis No. 20-117 902 up to 217 029 667
+        4
+        “
+      applicability_inline: false
+      type_and_model: M 106
+      text: "- 2115130311 Shock absorber, rear (heavy dufy) .............. 2 M 106"
+      continuation: |-
+        from Chassis No. 20-117 902 up to 217 029 667
+        4
+        “
       min_conf: 368
   disagreements:
   - part_no
@@ -7779,6 +8996,19 @@ rows:
       applicability_inline: false
       type_and_model: M 106
       text: "- 211 513031H Shock absorber, rear (heavy duty) .............. 2. M 106"
+      continuation: _ from Chassis No. 217 029 668
+      min_conf: 361
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211513031 H
+      description: Shock absorber, rear (heavy duty)
+      quantity: '2'
+      applicability: _ from Chassis No. 217 029 668
+      applicability_inline: false
+      type_and_model: M 106
+      text: _ 211513031 H Shock absorber, rear (heavy duty) .............. 2. M 106
       continuation: _ from Chassis No. 217 029 668
       min_conf: 361
   disagreements: []
@@ -7855,6 +9085,27 @@ rows:
         from Chassis No. 2116 000 001
         (211 513 031 E/F are supplied)
       min_conf: 353
+    third:
+      key: 53
+      key_prefix:
+      marker:
+      part_no: 211 513 031 F
+      description: Shock absorber, rear
+      quantity: '2'
+      applicability: |-
+        |
+        from Chassis No. 216000001.
+        | (211 513 031 E/F are supplied)
+      applicability_inline: false
+      type_and_model: |-
+        211-268
+        |
+      text: 53 211 513 031 F Shock absorber, rear .... 2.0... cece cece eee eee 2 211-268
+      continuation: |-
+        |
+        from Chassis No. 216000001. | |
+        | (211 513 031 E/F are supplied)
+      min_conf: 353
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7877,10 +9128,10 @@ rows:
   part_no_norm: '271513031'
   description: Shock absorber, rear
   quantity: '2'
-  applicability: from Chassis No. 20 - 117 902 up to Z76 190 000
+  applicability: from Chassis No. 20-117 902 up fo 276 190 000
   applicability_inline: false
   chassis_from:
-    printed: 20 - 117 902
+    printed: 20-117 902
     seq: 117902
     format: 20-NNN NNN
   chassis_to:
@@ -7922,11 +9173,23 @@ rows:
       text: "- 271 513 031 Shock absorber, rear ....... 00. e cee cee e eee anee 2 271, 274"
       continuation: from Chassis No. 20-117 902 up fo 276 190 000
       min_conf: 365
-  disagreements:
-  - applicability
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 271 513031
+      description: Shock absorber, rear
+      quantity: '2'
+      applicability: from Chassis No. 20-117 902 up fo 276 190 000
+      applicability_inline: false
+      type_and_model: 271, 274.
+      text: "- 271 513031 Shock absorber, rear .......... cece cence aenee 2 271, 274."
+      continuation: from Chassis No. 20-117 902 up fo 276 190 000
+      min_conf: 365
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -7992,6 +9255,21 @@ rows:
       text: "- 271513031 A Shock absorber, rear ..........--..2+-2222 eee 2 271, 274"
       continuation: trom Chassis No. 277 000 001
       min_conf: 362
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 271 513031 A
+      description: Shock absorber, rear
+      quantity: '2'
+      applicability: trom Chassis No. 277 000 001 .
+      applicability_inline: false
+      type_and_model: |-
+        271, 274 .
+        ke
+      text: "- 271 513031 A Shock absorber, rear ...............---- weeeue 2 271, 274 ."
+      continuation: trom Chassis No. 277 000 001 . ke
+      min_conf: 363
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8054,6 +9332,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 54 *111 413 381A Grommet .. 0... 0. cece cece erect eee enene 4
+      continuation:
+      min_conf: 354
+    third:
+      key: 54
+      key_prefix:
+      marker: "*"
+      part_no: 111 413 381 A
+      description: Grommet
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 54 *111 413 381 A Grommet ...... 00. cc cece ene een eee eee eeennee 4
       continuation:
       min_conf: 354
   disagreements: []
@@ -8120,6 +9411,19 @@ rows:
       text: for shock absorber 211 513 031 A/D/E/F/H;
       continuation:
       min_conf: 824
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 513 031
+      description: A/D/E/F/H;
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: for shock absorber 211 513 031 A/D/E/F/H; .
+      continuation:
+      min_conf: 824
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8184,12 +9488,23 @@ rows:
       text: 271 513 O31/A
       continuation:
       min_conf: 825
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 271 513 O31A
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 271 513 O31/A
+      continuation:
+      min_conf: 825
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - part_no_confirmed_elsewhere
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -8204,12 +9519,12 @@ rows:
   row_order: 12
   key: 55
   key_prefix:
-  marker: "*"
+  marker:
   part_no: 111 413 371 A
   part_no_norm: 111413371A
   description: Bush for grommet 111413381 A
   quantity: '4'
-  applicability: "N"
+  applicability: N
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -8245,19 +9560,29 @@ rows:
       part_no: 111 413371
       description: As Bush for grommet 111413 381A
       quantity: '4'
-      applicability: "N"
+      applicability: N
       applicability_inline: false
       type_and_model:
       text: 55 "111 413371 As Bush for grommet 111413 381A ......... cc cee 4
-      continuation: "N"
+      continuation: N
       min_conf: 353
-  disagreements:
-  - part_no
-  - marker
-  confidence: needs checking
+    third:
+      key: 55
+      key_prefix:
+      marker:
+      part_no: 111413371 A
+      description: Bush for grommet 111413381A
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 55 "111413371 A Bush for grommet 111413381A ............... 4
+      continuation:
+      min_conf: 353
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -8319,11 +9644,23 @@ rows:
       text: 56 "111513 475 A Screw for shock absorber mounting, lower ....... 2
       continuation:
       min_conf: 353
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key: 56
+      key_prefix:
+      marker: "*"
+      part_no: 111513475A
+      description: Screw for shock absorber mounting, lower
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "— 56 *111513475A Screw for shock absorber mounting, lower ....... 2"
+      continuation:
+      min_conf: 107
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -8338,7 +9675,7 @@ rows:
   row_order: 14
   key: 57
   key_prefix:
-  marker: "•"
+  marker:
   part_no: 111 513 479
   part_no_norm: '111513479'
   description: Washer
@@ -8391,14 +9728,23 @@ rows:
         5
         2 .
       min_conf: 109
-  disagreements:
-  - part_no
-  - marker
-  confidence: needs checking
+    third:
+      key: 57
+      key_prefix:
+      marker:
+      part_no: '111513479'
+      description: "= Washer oo"
+      quantity: '2'
+      applicability: "‘ a"
+      applicability_inline: false
+      type_and_model:
+      text: a 57 "111513479 = Washer oo... . cece eee eeeeeceeeeeereteneeees 2
+      continuation: "‘ a"
+      min_conf: 109
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -8413,7 +9759,7 @@ rows:
   row_order: 15
   key: 58
   key_prefix:
-  marker: "•"
+  marker:
   part_no: 211 513 411
   part_no_norm: '211513411'
   description: Screw for shock absorber mounting, upper
@@ -8460,11 +9806,23 @@ rows:
       text: '58 #211 513 411 Screw for shock absorber mounting, upper ....... 2'
       continuation: "="
       min_conf: 354
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key: 58
+      key_prefix:
+      marker:
+      part_no: 214513 411
+      description: Screw for shock absorber mounting, upper
+      quantity: '2'
+      applicability: e _ a
+      applicability_inline: false
+      type_and_model:
+      text: 58 ¥214.513 411 Screw for shock absorber mounting, upper ....... 2
+      continuation: e _ a
+      min_conf: 354
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -8526,6 +9884,23 @@ rows:
       text: "£ 59 N 120121 Lock washer B 12 DIN 127 ........... 000s eee ee 4"
       continuation: 8 |
       min_conf: 111
+    third:
+      key: 59
+      key_prefix:
+      marker:
+      part_no: N 120121
+      description: Lock washer B12 DIN 127
+      quantity: '4'
+      applicability: |-
+        &
+        Cc
+      applicability_inline: false
+      type_and_model:
+      text: E 59 N 120121 Lock washer B12 DIN 127 ........ 0c cscs eee euee 4
+      continuation: |-
+        &
+        Cc
+      min_conf: 112
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8596,12 +9971,27 @@ rows:
         E
         o
       min_conf: 109
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 60
+      key_prefix:
+      marker:
+      part_no: N 11135 1
+      description: Nut, hex. M12X1.5
+      quantity: '4'
+      applicability: |-
+        E
+        = |
+      applicability_inline: false
+      type_and_model:
+      text: "- 60 N 11135 1 Nut, hex. M12X1.5 ........ settee eee eee wees 4"
+      continuation: |-
+        E
+        = |
+      min_conf: 109
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -8665,6 +10055,23 @@ rows:
       type_and_model:
       text: 61 211 513 037 Shock absorber, left (lever type) ............... 1
       continuation: up to Chassis No. 20-117 901
+      min_conf: 353
+    third:
+      key: 61
+      key_prefix:
+      marker:
+      part_no: 211 513 037
+      description: Shock absorber, lett (lever type)
+      quantity: '1'
+      applicability: |-
+        |
+        up to Chassis No. 20-117 901
+      applicability_inline: false
+      type_and_model:
+      text: 61 211 513 037 Shock absorber, lett (lever type) ......-.-...... 1
+      continuation: |-
+        |
+        up to Chassis No. 20-117 901
       min_conf: 353
   disagreements: []
   confidence: readings agree
@@ -8737,6 +10144,23 @@ rows:
         up to Chassis No, 20-117 901
         ™~,
       min_conf: 364
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 217 513 038
+      description: Shock absorber, right (lever type)
+      quantity: '1'
+      applicability: |-
+        up to Chassis No, 20-117 901
+        ™,
+      applicability_inline: false
+      type_and_model:
+      text: "—- 217 513 038 Shock absorber, right (lever type) ............66. 1"
+      continuation: |-
+        up to Chassis No, 20-117 901
+        ™,
+      min_conf: 364
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8801,12 +10225,23 @@ rows:
       text: 62 N1003414 Bolt, hex. haad M 121.545 Preteeerenst 2
       continuation: "— ence"
       min_conf: 278
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 62
+      key_prefix:
+      marker:
+      part_no: N 10 034 1
+      description: Bolt, hex. haad M 12X1.5X45 20.0.6
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 62 N 10 034 1 Bolt, hex. haad M 12X1.5X45 20.0.6... eee ee
+      continuation:
+      min_conf: 278
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -8868,11 +10303,23 @@ rows:
       text: '83 N 101371 Bolt, hex. head M 12X1.5X35 DIN 960 ......... 2 : | :'
       continuation:
       min_conf: 276
-  disagreements:
-  - key
-  confidence: needs checking
+    third:
+      key: 63
+      key_prefix:
+      marker:
+      part_no: N 10 137 1
+      description: Bolt, hex. head M 121.535 DIN 960
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 63 N 10 137 1 Bolt, hex. head M 121.535 DIN 960 ......... 2
+      continuation:
+      min_conf: 276
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - key_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -8887,7 +10334,7 @@ rows:
   row_order: 3
   key: 64
   key_prefix:
-  marker: "•"
+  marker:
   part_no: 111 413 381
   part_no_norm: '111413381'
   description: Grommet- Lever type shock absorber and eye link
@@ -8934,13 +10381,25 @@ rows:
       text: "“64 #119413 381 Grommet — Lever type shock absorber and eye link ‘"
       continuation: ","
       min_conf: 250
+    third:
+      key: 64
+      key_prefix:
+      marker:
+      part_no: 444 413 381
+      description: Grommet — Lever type shock absorber and eye link
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "— 64 #444 413 381 Grommet — Lever type shock absorber and eye link 4"
+      continuation:
+      min_conf: 222
   disagreements:
   - part_no
-  - marker
   confidence: needs checking
   confidence_reasons:
   - part_no_differs
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -8955,10 +10414,10 @@ rows:
   row_order: 4
   key: 65
   key_prefix:
-  marker: "•"
+  marker:
   part_no: 111 513 401
   part_no_norm: '111513401'
-  description: "!3ush - Shock absorber grommet"
+  description: Bush - Shock absorber grommet
   quantity: '4'
   applicability:
   applicability_inline: false
@@ -9002,11 +10461,23 @@ rows:
       text: '65 #111 513 401 Bush ~ Shock absorber grommet ............... 4'
       continuation:
       min_conf: 276
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key: 65
+      key_prefix:
+      marker:
+      part_no: 111513 401
+      description: Bush ~ Shock absorber grommet
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model: "|"
+      text: '65 © #111513 401 Bush ~ Shock absorber grommet ...............0 4 | |'
+      continuation:
+      min_conf: 270
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9024,7 +10495,7 @@ rows:
   marker:
   part_no: 311 513 471
   part_no_norm: '311513471'
-  description: Bolt, hex. head M 12X1.5X50 2.0.0
+  description: Bolt, hex. head M 12X1.5X50
   quantity: '4'
   applicability:
   applicability_inline: false
@@ -9068,12 +10539,23 @@ rows:
       text: "“ 311 513 471 Bolt, hex. head M 12X1.5X50 2.0.0... cece ee 4"
       continuation:
       min_conf: 276
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 66
+      key_prefix:
+      marker:
+      part_no: 311513 471
+      description: Bolt, hex. head M 12X1.5X50
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 66 = 311.513 471 Bolt, hex. head M 12X1.5X50 ................ 4
+      continuation:
+      min_conf: 276
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9088,9 +10570,9 @@ rows:
   row_order: 6
   key: 67
   key_prefix:
-  marker: "•"
-  part_no: 111 513 491
-  part_no_norm: '111513491'
+  marker:
+  part_no: 141 513 491
+  part_no_norm: '141513491'
   description: Link - Lever type shock absorber, left
   quantity: '2'
   applicability: "|"
@@ -9137,13 +10619,23 @@ rows:
         |
         |
       min_conf: 277
-  disagreements:
-  - part_no
-  - marker
-  confidence: needs checking
+    third:
+      key: 67
+      key_prefix:
+      marker:
+      part_no: 141 513 491
+      description: Link -- Lever type shock absorber, leff
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: '67) #141 513 491 Link -- Lever type shock absorber, leff........... 2'
+      continuation:
+      min_conf: 277
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9158,7 +10650,7 @@ rows:
   row_order: 7
   key:
   key_prefix:
-  marker: "•"
+  marker:
   part_no: 111 513 492
   part_no_norm: '111513492'
   description: Link - Lever type shock absorber, right
@@ -9205,14 +10697,26 @@ rows:
       text: "- “mit 513 492 Link — Lever type shock absorber, right ......... 2 Ne"
       continuation:
       min_conf: 285
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 513 492
+      description: "— Link — Lever type shock absorber, right"
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: "| | . 7"
+      text: "~ mat 513 492 — Link — Lever type shock absorber, right ......... 2 | | . 7"
+      continuation:
+      min_conf: 285
   disagreements:
   - part_no
-  - marker
   confidence: needs checking
   confidence_reasons:
   - part_no_differs
   - bad_shape
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9272,6 +10776,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 68 N 10 247 3 Bolt, hex. head M 8X35 DIN 933 galvanized ..... 4
+      continuation:
+      min_conf: 274
+    third:
+      key: 68
+      key_prefix:
+      marker:
+      part_no: N102473
+      description: Bolt, hex. head M 8X35 DIN 933 galvanized
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 68 N102473 Bolt, hex. head M 8X35 DIN 933 galvanized ..... 4
       continuation:
       min_conf: 274
   disagreements: []
@@ -9338,6 +10855,19 @@ rows:
       text: 69 N 12 228 2 Spring washer B 8 DIN 137 galvanized .......... 4
       continuation:
       min_conf: 276
+    third:
+      key: 69
+      key_prefix:
+      marker:
+      part_no: N 12 2282
+      description: Spring washer B 8 DIN 137 galvanized
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 69 N 12 2282 Spring washer B 8 DIN 137 galvanized ........ . 4
+      continuation:
+      min_conf: 276
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9402,6 +10932,19 @@ rows:
       text: "- 70 N 11 008 3 Nut, hex. M 8 DIN 934 galvanized .............. 4"
       continuation:
       min_conf: 232
+    third:
+      key: 70
+      key_prefix:
+      marker:
+      part_no: N 110083
+      description: Nut, hex. M8 DIN 934 galvanized
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 70 N 110083 Nut, hex. M8 DIN 934 galvanized .............. 4
+      continuation:
+      min_conf: 274
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9464,6 +11007,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: nN 211 513 495 Eye bolt ~ Lever type shock absorber ........... 2
+      continuation:
+      min_conf: 261
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 241513 495
+      description: Eye bolt — Lever type shock absorber . essecveree
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: nm (241.513 495 Eye bolt — Lever type shock absorber . essecveree 2
       continuation:
       min_conf: 261
   disagreements: []
@@ -9530,6 +11086,19 @@ rows:
       text: "“72. N 120121 Lock washer B 12 DIN-127 ........-.-eeeeeeeees 2"
       continuation:
       min_conf: 267
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '120121'
+      description: Lock washer B12 DIN-127
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "“72——N 120121 Lock washer B12 DIN-127 ........0.ceeceeeeeee 2"
+      continuation:
+      min_conf: 340
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9550,7 +11119,7 @@ rows:
   marker:
   part_no: N 11 020 2
   part_no_norm: N110202
-  description: Nut, hex. M 12X1.S DIN 934
+  description: Nut, hex. M 121.5 DIN 934
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -9594,6 +11163,19 @@ rows:
       text: 73 N 11 0202 Nut, hex. M 121.5 DIN 934 «0... 0. cee eee ee 2
       continuation:
       min_conf: 272
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 110202
+      description: Nut, hex. M12X1.5 DIN 934
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: a N 110202 Nut, hex. M12X1.5 DIN 934........ceeeeeeeeee 2
+      continuation:
+      min_conf: 269
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9614,7 +11196,7 @@ rows:
   marker:
   part_no: N 10 119 1
   part_no_norm: N101191
-  description: Bolt, hex. head M 12X1.SX25 DIN 961 - Spring
+  description: Bolt, hex. head M 12X1.5X25 DIN 961 - Spring
   quantity: '8'
   applicability: |-
     · plate mounting
@@ -9674,6 +11256,25 @@ rows:
         ‘ plate mounting
         from Chassis No. 20 117 902 '
       min_conf: 260
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N101191
+      description: Bolt, hex. head M 12X1.5X25 DIN 961 — Spring
+      quantity: '8'
+      applicability: |-
+        ' plate mounting
+        from Chassis No. 20117 902
+        — |
+      applicability_inline: false
+      type_and_model: "~"
+      text: Th N101191 Bolt, hex. head M 12X1.5X25 DIN 961 — Spring 8 ~
+      continuation: |-
+        ' plate mounting
+        from Chassis No. 20117 902 | ,
+        — |
+      min_conf: 265
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9738,6 +11339,19 @@ rows:
       text: 75 211 513 537 Spring washer 12X24 .........0.ceeeceeeeenes 8
       continuation:
       min_conf: 271
+    third:
+      key: 75
+      key_prefix:
+      marker:
+      part_no: 211 513 537
+      description: Spring washer 12X24
+      quantity: '8'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 75 211 513 537 Spring washer 12X24 .......cceceerescccceees 8
+      continuation:
+      min_conf: 269
   disagreements: []
   confidence: readings agree
   confidence_reasons: []

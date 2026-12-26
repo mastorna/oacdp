@@ -142,5 +142,17 @@ eq "vote: lone reading", Book.vote({ "a" => nil, "b" => 2, "c" => nil }, show)[0
 eq "vote: all differ, no keep", Book.vote({ "a" => 1, "b" => 2 }, show)[0], nil
 eq "vote: all differ, keep first", Book.vote({ "a" => 1, "b" => 2 }, show, keep_first: true)[0], 1
 
+# ---- third reading and descriptions -----------------------------------------------------
+t3 = Rows.confidence3(r1, r1.merge("part_no" => "211 601 189"), r1)
+eq "third reading breaks a part-number tie", [t3[0], t3[1], t3[2]["part_no"]], ["readings agree", ["third_reading_decided"], "211 601 139"]
+eq "third reading that matches neither", Rows.confidence3(r1, r1.merge("part_no" => "211 601 189"), r1.merge("part_no" => "211 601 777"))[0], "needs checking"
+eq "one main reading and the third alike", Rows.confidence3(nil, r1, r1)[0, 2], ["readings agree", ["two_of_three_readings"]]
+v = Desc.vocab(["Brake line from master cylinder to T-piece"] * 6, ["Brake line from master cylinder to T-piece"] * 6)
+eq "description: misreading repaired from the book's words",
+   Desc.best(["Brake fine from master cylinde'r to :r .. piece", "Braké line from master cylinder to T=piecé"], v),
+   "Brake line from master cylinder to T-piece"
+eq "description: a word every reading has stays", Desc.best(["Mirror glass (plane)", "Mirror glass (plane)"], Desc.vocab(["plate"] * 30, ["plate"] * 30)), "Mirror glass (plane)"
+eq "description: capital suffix letters are words", Desc.known?("E", Hash.new(0), 4), true
+
 puts "#{$count - $fails}/#{$count} passed"
 exit($fails.zero? ? 0 : 1)

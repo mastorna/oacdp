@@ -4,7 +4,7 @@
 edition:
   id: vw-tpl-1963-08
   title: VW Transporter Parts List 1960-1967 (August 1963)
-  source_file: August 1963 VW Transporter Parts List 1960-1967.pdf
+  source_file: August_1963_VW_Transporter_Parts_List_1960-1967.pdf
   source_sha256: 9ca023e3b7704c381f4f8f21fe8c02e9d993d4c519952de89595786fa95611a9
 illustration:
   number: 47+A47
@@ -31,9 +31,9 @@ illustration:
     - 549
     - 550
 conventions:
-  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4). No AI or person reading.'
+  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4; third = tesseract 5 on the page enlarged 1.5 times, used only to break ties). No AI or person reading.'
   part_no: the chosen reading's part number with the book's usual spacing ("211 609 237 C") when its shape is recognised, otherwise as read; each reading's raw text is in readings
-  confidence: '"readings agree" or "needs checking"; computed only from the two machine readings and the part-number shape rules'
+  confidence: '"readings agree" or "needs checking"; computed only from the machine readings and the part-number shape rules. Where the two main readings differ and the third reads a field as one of them, two of three agree and that value is used (reason third_reading_decided)'
   cross_edition: 'Main Group 6 only: whether the part number also appears in tesseract''s reading of the site''s 1958-67 scans. Not found does not mean wrong.'
   position: 'suggested: a keyed row starts a position; following rows without a key join it'
   status: unverified until a person confirms or corrects the row
@@ -485,6 +485,27 @@ rows:
       text: "- 211 881 022 Passenger's seat with backrest .. 1 211-216, 231-238"
       continuation: trom Chassis No. 971 550 261-274
       min_conf: 393
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '241881022'
+      description: "—_- Passenger's seat with backrest"
+      quantity: '1'
+      applicability: |-
+        from Chassis No. 971 550
+        8/62 - 009 grey 58 -~ £0, 94
+        8/64 ~ 307 mesh grey/grey - 23
+      applicability_inline: false
+      type_and_model: |-
+        214-216, 231-238
+        261-274
+      text: "- 241881022 —_- Passenger's seat with backrest.................. 1 214-216, 231-238"
+      continuation: |-
+        from Chassis No. 971 550 261-274
+        8/62 - 009 grey 58 -~ £0, 94
+        8/64 ~ 307 mesh grey/grey - 23
+      min_conf: 393
   disagreements:
   - applicability
   confidence: needs checking
@@ -624,6 +645,19 @@ rows:
         from Chassis No. 971 550 up to 1 160 000
         8/62 ~ 8/63 292 silver baige/basalt grey - 75
       min_conf: 392
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 881022
+      description: "== Passenger’s seat with backrest"
+      quantity: '1'
+      applicability: from Chassis No. 971 550 up to 1 160 000
+      applicability_inline: false
+      type_and_model: 221-228, 241, 244
+      text: w 221 881022 == Passenger’s seat with backrest ................. 1 221-228, 241, 244
+      continuation: from Chassis No. 971 550 up to 1 160 000
+      min_conf: 392
   disagreements:
   - applicability
   confidence: needs checking
@@ -694,11 +728,29 @@ rows:
       text: A 221 881022 A = Passenger’s seat with backrest 1 221-228, 241, 244
       continuation: "— 7 from Chassis No. 971 550"
       min_conf: 371
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 881022 A
+      description: Passenger’s seat with backrest
+      quantity: '1'
+      applicability: |-
+        a from Chassis No. 971 550
+        7/62 - 7/64 388 como green - 81
+      applicability_inline: false
+      type_and_model: 221-228, 241, 244
+      text: Al 221 881022 A Passenger’s seat with backrest ................. 1 221-228, 241, 244
+      continuation: |-
+        a from Chassis No. 971 550
+        7/62 - 7/64 388 como green - 81
+      min_conf: 376
   disagreements:
   - applicability
   confidence: needs checking
   confidence_reasons:
   - applicability_differs
+  - colour_date_lines
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -716,7 +768,7 @@ rows:
   marker:
   part_no: 7162  7164 388
   part_no_norm: '71627164388'
-  description: como green - e1
+  description: como green
   quantity:
   applicability: |-
     7/62 - 7164 467 basalt grey - eo
@@ -772,6 +824,19 @@ rows:
       text: 7162 - 7/64 388 como green ~ 81
       continuation:
       min_conf: 557
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 7162  764 467
+      description: basalt grey ~ a0
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 7162 = 7/64 467 basalt grey ~ a0
+      continuation:
+      min_conf: 557
   disagreements:
   - part_no
   confidence: needs checking
@@ -796,7 +861,7 @@ rows:
   marker:
   part_no: 7162  716A 467
   part_no_norm: 7162716A467
-  description: basalt grey ~ a0
+  description: silver beige/basalt grey
   quantity:
   applicability: 9/63 - 7/64 292 silver beige/basalt gray - 75
   applicability_inline: false
@@ -827,6 +892,19 @@ rows:
       type_and_model:
       text: 7162 - 716A 467 basalt grey ~ a0
       continuation: 9/63 - 7/64 292 silver beige/basalt gray - 75
+      min_conf: 557
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 9163  764 292
+      description: silver beige/basalt grey -
+      quantity:
+      applicability: 8/64 - 307 mesh grey/grey - 83 .
+      applicability_inline: false
+      type_and_model:
+      text: 9163 - 7/64 292 silver beige/basalt grey - 75
+      continuation: 8/64 - 307 mesh grey/grey - 83 .
       min_conf: 557
   disagreements:
   - part_no
@@ -908,7 +986,7 @@ rows:
   marker:
   part_no: 8165  493
   part_no_norm: '8165493'
-  description: aero balearic/sienna beige -
+  description: aero balearic/sienna beige
   quantity:
   applicability: 8/65 ~ 494 mesh platinum/platinum silver - 70
   applicability_inline: false
@@ -952,6 +1030,19 @@ rows:
       text: 65 ~ 493 aero balearic/sienna beige - 71
       continuation: 8/65 ~ 494 mesh platinum/platinum silver - 70
       min_conf: 557
+    third:
+      key: 65
+      key_prefix:
+      marker:
+      part_no: '493'
+      description: aero balearic/sienna beige -
+      quantity:
+      applicability: 8/65 ~ 494 mesh platinum/platinum silver - 70
+      applicability_inline: false
+      type_and_model:
+      text: a/65 - 493 aero balearic/sienna beige - 71
+      continuation: 8/65 ~ 494 mesh platinum/platinum silver - 70
+      min_conf: 557
   disagreements:
   - part_no
   confidence: needs checking
@@ -976,7 +1067,7 @@ rows:
   marker:
   part_no: '494'
   part_no_norm: '494'
-  description: mesh platinum/platinum silver -
+  description: mesh platinum/platinum silver
   quantity:
   applicability:
   applicability_inline: false
@@ -1094,6 +1185,29 @@ rows:
         up to Chassis No. 20-117 901 261-274
         3/50 ~ 2/55 041 black
       min_conf: 393
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 881 031
+      description: Seat bench, front
+      quantity: '1'
+      applicability: |-
+        _
+        up to Chassis No. 20-117 901 |
+        3/50 - 2/55 041 black
+      applicability_inline: false
+      type_and_model: |-
+        211-216, 231-238,
+        261-274 |
+        .
+      text: "- 211 881 031 Seat bench, front ....... 0... ccc ee eee ee ee eee 1 211-216, 231-238,"
+      continuation: |-
+        _
+        up to Chassis No. 20-117 901 | | 261-274 |
+        .
+        3/50 - 2/55 041 black |
+      min_conf: 393
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -1118,14 +1232,17 @@ rows:
   description: Seat bench, front
   quantity: '1'
   applicability: |-
-    from Chassis No. 20 - 117 902 up to 673 61 S
+    - from Chassis No. 20-117 902 up to 673 615
     3/55 - 7/58 041 black
   applicability_inline: false
   chassis_from:
-    printed: 20 - 117 902
+    printed: 20-117 902
     seq: 117902
     format: 20-NNN NNN
   chassis_to:
+    printed: 673 615
+    seq: 673615
+    format: 6-digit
   chassis_ranges:
   option_codes: []
   type_and_model: |-
@@ -1178,11 +1295,29 @@ rows:
         . from Chassis No. 20-117 902 up to 673 615 261-274
         3/55 - 7/58 041 black
       min_conf: 393
-  disagreements:
-  - applicability
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 881031 A
+      description: Seat bench, front
+      quantity: '1'
+      applicability: |-
+        - from Chassis No. 20-117 902 up to 673 615
+        3/55 - 7/58 041 black
+      applicability_inline: false
+      type_and_model: |-
+        211-216, 231-2386, .
+        261-274
+      text: "— 211 881031 A Seat bench, front ...... cucu nee caer ee eeeees - 1 211-216, 231-2386, ."
+      continuation: |-
+        - from Chassis No. 20-117 902 up to 673 615 261-274
+        3/55 - 7/58 041 black |
+      min_conf: 398
+  disagreements: []
   confidence: needs checking
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   - colour_date_lines
   status: unverified
   reviewed_by:
@@ -1245,6 +1380,19 @@ rows:
       text: 58 - 960 009 grey 58 - en, 94
       continuation: QO
       min_conf: 556
+    third:
+      key: 9/60
+      key_prefix:
+      marker:
+      part_no: '009'
+      description: grey 58 - a0,
+      quantity:
+      applicability: QL |
+      applicability_inline: false
+      type_and_model: "|"
+      text: B/5B~ 9/60 009 grey 58 - a0, 94
+      continuation: QL | |
+      min_conf: 570
   disagreements:
   - part_no
   confidence: needs checking
@@ -1328,6 +1476,25 @@ rows:
         from Chassis No. 673 616 up to 971 549 261-274
         - 10/60 - 7/62 009 grey 58 - co
       min_conf: 391
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 881031B
+      description: Seat bench, front
+      quantity: '1'
+      applicability: |-
+        . . from Chassis No. 673 616 up to 971 549
+        - 10/60 - 7/82 009 grey 58 - co
+      applicability_inline: false
+      type_and_model: |-
+        211-216, 231-238,
+        261-274
+      text: "- 211 881031B Seat bench, front ...... 0... cece cece cence 1: 211-216, 231-238,"
+      continuation: |-
+        . . from Chassis No. 673 616 up to 971 549 261-274
+        - 10/60 - 7/82 009 grey 58 - co
+      min_conf: 392
   disagreements:
   - applicability
   confidence: needs checking
@@ -1463,6 +1630,25 @@ rows:
         from Chassis No. 971 550 261-274
         8/62 - 009 grey 58 = go, 94
       min_conf: 390
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 881031 C
+      description: "= Driver’s seat 2.0"
+      quantity: '1'
+      applicability: |-
+        from Chassis No. 971 550
+        8/62 - 009 grey 58 - a0, 94
+      applicability_inline: false
+      type_and_model: |-
+        211-216, 231-238,
+        261-274
+      text: "~ 211 881031 C = Driver’s seat 2.0... cece ccc teen eee ennee 1 211-216, 231-238,"
+      continuation: |-
+        from Chassis No. 971 550 261-274
+        8/62 - 009 grey 58 - a0, 94
+      min_conf: 390
   disagreements:
   - applicability
   confidence: needs checking
@@ -1542,7 +1728,7 @@ rows:
   marker:
   part_no: '307'
   part_no_norm: '307'
-  description: mesh grey/grey ~
+  description: mesh grey/grey
   quantity:
   applicability:
   applicability_inline: false
@@ -1572,6 +1758,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: afb4 - 307 mesh grey/grey ~ 93
+      continuation:
+      min_conf: 556
+    third:
+      key: 4
+      key_prefix:
+      marker:
+      part_no: '307'
+      description: mesh grey/grey ~
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: B/b4 - 307 mesh grey/grey ~ 83
       continuation:
       min_conf: 556
   disagreements:
@@ -1659,6 +1858,21 @@ rows:
         3/55 ~ 7/58 260 light brown - 76
         3/55 - 7/58 314 soft green ~ 77
       min_conf: 390
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 881031 A
+      description: "= Seat bench, front"
+      quantity: '1'
+      applicability: _ from Chassis No. 20-117 902 up to 673 615
+      applicability_inline: false
+      type_and_model: |-
+        221-228, 241, 244 .
+        _ 2
+      text: "~ 221 881031 A = Seat bench, front ....... ee eee ne eee 1 221-228, 241, 244 ."
+      continuation: _ from Chassis No. 20-117 902 up to 673 615 _ 2
+      min_conf: 390
   disagreements:
   - applicability
   confidence: needs checking
@@ -1682,7 +1896,7 @@ rows:
   marker:
   part_no: '314'
   part_no_norm: '314'
-  description: soft green -
+  description: soft green
   quantity:
   applicability:
   applicability_inline: false
@@ -1714,6 +1928,19 @@ rows:
       continuation:
       min_conf: 555
     tesseract:
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '314'
+      description: soft green ~
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: _ 3/55 - 7/58 314 soft green ~ 77
+      continuation:
+      min_conf: 28
   disagreements:
   - part_no
   confidence: needs checking
@@ -1737,7 +1964,7 @@ rows:
   marker:
   part_no: '303'
   part_no_norm: '303'
-  description: blue-grey/dark grey -
+  description: blue-grey/dark grey
   quantity:
   applicability: 8/58 ~ 9/60 476 caramel brown -~ 7«
   applicability_inline: false
@@ -1781,6 +2008,19 @@ rows:
       text: w5B. 9/60 303 blue-grey/dark grey - 77
       continuation: 8/58 ~ 9/60 476 caramel brown -~ 7«
       min_conf: 567
+    third:
+      key: 9/60
+      key_prefix:
+      marker:
+      part_no: '303'
+      description: blue-grey/dark grey -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: a/5B ~ 9/60 303 blue-grey/dark grey - 77
+      continuation:
+      min_conf: 554
   disagreements:
   - part_no
   confidence: needs checking
@@ -1804,7 +2044,7 @@ rows:
   marker:
   part_no: 9160 476
   part_no_norm: '9160476'
-  description: caramel brown - 7A
+  description: caramel brown
   quantity:
   applicability:
   applicability_inline: false
@@ -1836,6 +2076,19 @@ rows:
       continuation:
       min_conf: 554
     tesseract:
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '476'
+      description: caramel brown -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 8/58 9/60 476 caramel brown - 7«
+      continuation:
+      min_conf: 554
   disagreements:
   - part_no
   confidence: needs checking
@@ -1906,9 +2159,28 @@ rows:
       text: 221 881031B Seat bench, front ..........- sce ce eee n eee eeeee 1 221-228, 241, 244
       continuation: from Chassis No. 673 616 up to 971 549
       min_conf: 390
+    third:
+      key: 4
+      key_prefix:
+      marker:
+      part_no: 221881031B
+      description: Seat bench, fromt
+      quantity: '1'
+      applicability: |-
+        | . from Chassis No. 673 616 up to 971 549
+        14/40 - 2/61 303 blue-grey/dark grey - 77
+      applicability_inline: false
+      type_and_model: 221-228, 241, 244
+      text: 4 221881031B Seat bench, fromt .........:e cece eee eee eeenene 1 221-228, 241, 244
+      continuation: |-
+        |
+        | . from Chassis No. 673 616 up to 971 549 :
+        14/40 - 2/61 303 blue-grey/dark grey - 77
+      min_conf: 262
   disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
+  confidence: needs checking
+  confidence_reasons:
+  - colour_date_lines
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1926,7 +2198,7 @@ rows:
   marker:
   part_no: '303'
   part_no_norm: '303'
-  description: blue-grey/dark grey -
+  description: blue-grey/dark grey
   quantity:
   applicability:
   applicability_inline: false
@@ -1992,7 +2264,7 @@ rows:
   marker:
   part_no: 2161 476
   part_no_norm: '2161476'
-  description: caramel brown -
+  description: caramel brown
   quantity:
   applicability:
   applicability_inline: false
@@ -2036,12 +2308,30 @@ rows:
       text: viyeo . 2/61 476 caramel brown - 76
       continuation:
       min_conf: 427
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '476'
+      description: caramel! brown -
+      quantity:
+      applicability: |-
+        3/61 ~ 7/62 388 como green -38
+        3/61 ~ 7/62 467 basalt grey - a0
+      applicability_inline: false
+      type_and_model: a
+      text: yoyen 2/61 476 caramel! brown - 74
+      continuation: |-
+        3/61 ~ 7/62 388 como green -38
+        3/61 ~ 7/62 467 basalt grey - a0 a
+      min_conf: 427
   disagreements:
   - part_no
   confidence: needs checking
   confidence_reasons:
   - part_no_differs
   - bad_shape
+  - colour_date_lines
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2193,7 +2483,7 @@ rows:
   marker:
   part_no: 3161  762 292
   part_no_norm: '3161762292'
-  description: silver beige/basalt grey - 1s
+  description: silver beige/basalt grey
   quantity:
   applicability:
   applicability_inline: false
@@ -2237,6 +2527,19 @@ rows:
       text: 'Vel. 7/82 292 silver beige/basalt gray ~ 75 : _'
       continuation:
       min_conf: 445
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '292'
+      description: silver beige/basalt grey ~ 75 BO
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: oe
+      text: asl - 7/62 292 silver beige/basalt grey ~ 75 BO oe
+      continuation:
+      min_conf: 431
   disagreements:
   - part_no
   confidence: needs checking
@@ -2262,9 +2565,7 @@ rows:
   part_no_norm: 221881031E
   description: Driver's seat
   quantity: '1'
-  applicability: |-
-    from Chassis No. 971 550
-    8/62 - 7/64 388 como green - s1
+  applicability: from Chassis No. 971 550
   applicability_inline: false
   chassis_from:
     printed: 971 550
@@ -2313,11 +2614,23 @@ rows:
       text: A2 221 881031E Driver's seat ... 00... cece cece ees tbeeeeaes 1 221-228, 241, 244
       continuation: from Chassis No. 971 550
       min_conf: 240
-  disagreements:
-  - applicability
+    third:
+      key: A 2
+      key_prefix: A
+      marker:
+      part_no: 221881031E
+      description: Driver's seat
+      quantity: '1'
+      applicability: from Chassis No. 971 550
+      applicability_inline: false
+      type_and_model: 221-228, 241, 244 7
+      text: "“A2 = ~—-221881031E Driver's seat... 6... cece cee eee een aneeeeees 9 1 221-228, 241, 244 7"
+      continuation: from Chassis No. 971 550
+      min_conf: 244
+  disagreements: []
   confidence: needs checking
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   - colour_date_lines
   status: unverified
   reviewed_by:
@@ -2368,6 +2681,19 @@ rows:
       text: S 62 - 7/64 388 como green -s1 -
       continuation:
       min_conf: 214
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '388'
+      description: 'como green ~-81 :'
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: oS
+      text: 'B62 - 7/84 388 como green ~-81 : , oS'
+      continuation:
+      min_conf: 431
   disagreements:
   - part_no
   confidence: needs checking
@@ -2435,6 +2761,19 @@ rows:
       text: a0 a2 - 7/84 467 basalt grey - 80
       continuation:
       min_conf: 241
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '467'
+      description: basalt grey -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "° B62 ~ 7/64 467 basalt grey - 0"
+      continuation:
+      min_conf: 260
   disagreements:
   - part_no
   confidence: needs checking
@@ -2458,7 +2797,7 @@ rows:
   marker:
   part_no: 8162  164 292
   part_no_norm: '8162164292'
-  description: silver beige/basalt grey -
+  description: silver beige/basalt grey
   quantity:
   applicability:
   applicability_inline: false
@@ -2502,6 +2841,23 @@ rows:
       text: Bez. 784 292 silver beige/basalt grey - 75
       continuation:
       min_conf: 445
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '292'
+      description: silver beige/basalt grey -
+      quantity:
+      applicability: |-
+        Béa ~ 307 mesh grey/grey - as
+        Biss ~ 492 aero papyrus white/steel - 72
+      applicability_inline: false
+      type_and_model:
+      text: B62 7/84 292 silver beige/basalt grey - 75
+      continuation: |-
+        Béa ~ 307 mesh grey/grey - as
+        Biss ~ 492 aero papyrus white/steel - 72
+      min_conf: 445
   disagreements:
   - part_no
   confidence: needs checking
@@ -2525,7 +2881,7 @@ rows:
   marker:
   part_no: 8164  307
   part_no_norm: '8164307'
-  description: mesh grey/grey -
+  description: mesh grey/grey
   quantity:
   applicability: Biss - 492 aero papyrus white/steel ~ 72
   applicability_inline: false
@@ -2592,7 +2948,7 @@ rows:
   marker:
   part_no: 8165  492
   part_no_norm: '8165492'
-  description: aero papyrus white/steel -
+  description: aero papyrus white/steel
   quantity:
   applicability: 8/65 - 493 aero balearic/slenna beige - 11
   applicability_inline: false
@@ -2636,6 +2992,19 @@ rows:
       text: w6s — 493 aero balearie/sienna beige - 71 _
       continuation:
       min_conf: 431
+    third:
+      key: 65
+      key_prefix:
+      marker:
+      part_no: '493'
+      description: aero balearie/sienna beige -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: _
+      text: 65 — 493 aero balearie/sienna beige - 71 _
+      continuation:
+      min_conf: 431
   disagreements:
   - part_no
   confidence: needs checking
@@ -2660,7 +3029,7 @@ rows:
   marker:
   part_no: 8165  494
   part_no_norm: '8165494'
-  description: mesh platinum/platinum silver •
+  description: mesh platinum/platinum silver
   quantity:
   applicability:
   applicability_inline: false
@@ -2703,6 +3072,19 @@ rows:
       type_and_model:
       text: a/6s - - 494° mesh platinum/platinum silver - 70
       continuation:
+      min_conf: 431
+    third:
+      key: 65
+      key_prefix:
+      marker:
+      part_no: '494'
+      description: mesh platinum/platinum silver -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: Sete
+      text: B65 - 494 mesh platinum/platinum silver - 70
+      continuation: Sete
       min_conf: 431
   disagreements:
   - part_no
@@ -2795,6 +3177,27 @@ rows:
         from Chassis No. 673 616 up to 971 549 235, 237, 261, 263, 271,
         19/60 - 7/62 009 grey 56 ~ s0, 94 273
       min_conf: 264
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 241881041A
+      description: Back — Front seat bench (LHD)
+      quantity:
+      applicability: |-
+        from Chassis No, 673 616 up fo 971 549
+        19/60 - 7/62 009 grey 58 ~ #0, 94
+        5
+      applicability_inline: false
+      type_and_model: |-
+        243, 215, 231, 233,
+        237, 261, 263, 271,
+      text: "“= 241.881041A Back — Front seat bench (LHD) ............-.--. 1-244, 243, 215, 231, 233,"
+      continuation: |-
+        from Chassis No, 673 616 up fo 971 549 235, 237, 261, 263, 271,
+        19/60 - 7/62 009 grey 58 ~ #0, 94 273
+        5
+      min_conf: 269
   disagreements:
   - applicability
   confidence: needs checking
@@ -2875,13 +3278,25 @@ rows:
       text: "= -241081041B Back — Driver's seat ...........cccceecreecees 1 244-216, 231-238,"
       continuation: "; from Chassis No. 971 550 261-274"
       min_conf: 250
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211881041B
+      description: Back — Driver's Seat occ cccccccccceeucssceee
+      quantity: '4'
+      applicability: from Chassis No. 974 550 |
+      applicability_inline: false
+      type_and_model: 231-238,
+      text: "-= -211881041B Back — Driver's Seat occ cccccccccceeucssceee 4 244-216, 231-238,"
+      continuation: from Chassis No. 974 550 | 261-274
+      min_conf: 253
   disagreements:
-  - part_no
   - applicability
   confidence: needs checking
   confidence_reasons:
-  - part_no_differs
   - applicability_differs
+  - third_reading_decided
   - colour_date_lines
   status: unverified
   reviewed_by:
@@ -2932,6 +3347,19 @@ rows:
       text: a/é2 - 009 gray 58 ~ a0, 94
       continuation:
       min_conf: 431
+    third:
+      key: 2
+      key_prefix:
+      marker:
+      part_no: '009'
+      description: "= gray 58 ~ a0,"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: aé2- 009 = gray 58 ~ a0, 94 .
+      continuation:
+      min_conf: 444
   disagreements:
   - part_no
   confidence: needs checking
@@ -2955,7 +3383,7 @@ rows:
   marker:
   part_no: '307'
   part_no_norm: '307'
-  description: mesh grey/grey - a3
+  description: mesh grey/grey
   quantity:
   applicability: "—"
   applicability_inline: false
@@ -2987,6 +3415,19 @@ rows:
       text: ": B64 ’ 307 mesh grey/grey - a3"
       continuation: "—"
       min_conf: 265
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '307'
+      description: mesh grey/grey -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "“Bd ' 307 mesh grey/grey - 63"
+      continuation:
+      min_conf: 358
   disagreements:
   - part_no
   confidence: needs checking
@@ -3012,14 +3453,9 @@ rows:
   part_no_norm: '214881041'
   description: Back - Front seat bench (RHD)
   quantity: '1'
-  applicability: |-
-    from Chassis No. 673 616 up to 971 549
-    10/60 - 7/62 009 grey 58 - BO, 94
+  applicability: ". | trom Chassis No, 673 616 up to 971 549"
   applicability_inline: false
   chassis_from:
-    printed: 673 616
-    seq: 673616
-    format: 6-digit
   chassis_to:
     printed: 971 549
     seq: 971549
@@ -3070,11 +3506,23 @@ rows:
       text: "- 214881041 Back — Front seat bench (RHD) ................. 1-214, 216, 234, 238, 264,"
       continuation: from Chassis No, 673 616 up fo 971 549 274°
       min_conf: 266
-  disagreements:
-  - applicability
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '244881041'
+      description: Back — Front seat bench (RHD)
+      quantity:
+      applicability: ". | trom Chassis No, 673 616 up to 971 549"
+      applicability_inline: false
+      type_and_model: 216, 234, 238, 264,
+      text: "- = 244881041 Back — Front seat bench (RHD)................. 1-214, 216, 234, 238, 264,"
+      continuation: ". | trom Chassis No, 673 616 up to 971 549 274"
+      min_conf: 221
+  disagreements: []
   confidence: needs checking
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   - colour_date_lines
   status: unverified
   reviewed_by:
@@ -3125,6 +3573,19 @@ rows:
       text: 19760 ~ 7/62 009 grey 58 = s0, 74
       continuation:
       min_conf: 424
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: ''
+      description: so. 7/62 + OOF grey 5B = a0,
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: so. 7/62 + OOF grey 5B = a0, 74
+      continuation:
+      min_conf: 437
   disagreements:
   - part_no
   confidence: needs checking
@@ -3205,6 +3666,19 @@ rows:
         10/80 ~ 28) 476 caramel brown -76
         —
       min_conf: 259
+    third:
+      key: 2
+      key_prefix:
+      marker:
+      part_no: 224881041A
+      description: Back — Front seat bench (LHD)
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 223, 225, 241
+      text: 2 224.881041A Back — Front seat bench (LHD) .............00.. 4-224, 223, 225, 241
+      continuation:
+      min_conf: 261
   disagreements:
   - part_no
   - applicability
@@ -3230,7 +3704,7 @@ rows:
   marker:
   part_no: 161 303
   part_no_norm: '161303'
-  description: blue-grey/dark grey -
+  description: blue-grey/dark grey
   quantity:
   applicability: |-
     10/60 - '161 476 caramel brown - 76
@@ -3324,12 +3798,26 @@ rows:
       text: 'wel - 7/62 388 como green ~ #1'
       continuation:
       min_conf: 428
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '388'
+      description: como green-s
+      quantity:
+      applicability: 3/61 ~ 7/62 467 basalt grey ~ 40
+      applicability_inline: false
+      type_and_model:
+      text: Wél - 7/62 388 como green-s
+      continuation: 3/61 ~ 7/62 467 basalt grey ~ 40
+      min_conf: 428
   disagreements:
   - part_no
   confidence: needs checking
   confidence_reasons:
   - only_tesseract
   - bad_shape
+  - colour_date_lines
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3347,7 +3835,7 @@ rows:
   marker:
   part_no: '467'
   part_no_norm: '467'
-  description: basalt grey -
+  description: basalt grey
   quantity:
   applicability:
   applicability_inline: false
@@ -3413,7 +3901,7 @@ rows:
   marker:
   part_no: '292'
   part_no_norm: '292'
-  description: silver beige/basalt grey -
+  description: silver beige/basalt grey
   quantity:
   applicability:
   applicability_inline: false
@@ -3457,6 +3945,19 @@ rows:
       text: gel - 7/62 292 silver beige/basall grey - 75 .
       continuation:
       min_conf: 428
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '292'
+      description: silver beige/basalf grey -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 3/61 7/62 — «292 silver beige/basalf grey - 75.
+      continuation:
+      min_conf: 428
   disagreements:
   - part_no
   confidence: needs checking
@@ -3481,14 +3982,9 @@ rows:
   part_no_norm: 221881041B
   description: Back - Driver's seat
   quantity: '1'
-  applicability: |-
-    from Chassis No. 971 550 up fo 1 160 000
-    8/62 - 8163 467 basalt grey - eo
+  applicability: "| | from Chassis No. 97f 550 up fo 1 160 000"
   applicability_inline: false
   chassis_from:
-    printed: 971 550
-    seq: 971550
-    format: 6-digit
   chassis_to:
   chassis_ranges:
   option_codes: []
@@ -3532,11 +4028,23 @@ rows:
       text: "- 221 881041B Back — Driver's seat ......... 0... e eee 1 221-228, 241, 244"
       continuation: from Chassis No. 97f 550 up fo 1 160 000
       min_conf: 266
-  disagreements:
-  - applicability
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221881041B
+      description: Back — Driver's seat
+      quantity:
+      applicability: "| | from Chassis No. 97f 550 up fo 1 160 000"
+      applicability_inline: false
+      type_and_model: 224-228, 261, 244
+      text: "= -221881041B Back — Driver's seat ......00......0c0eeccceeee 1) 224-228, 261, 244"
+      continuation: "| | from Chassis No. 97f 550 up fo 1 160 000"
+      min_conf: 249
+  disagreements: []
   confidence: needs checking
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   - colour_date_lines
   status: unverified
   reviewed_by:
@@ -3555,7 +4063,7 @@ rows:
   marker:
   part_no: '467'
   part_no_norm: '467'
-  description: basalt grey ~
+  description: basalt grey
   quantity:
   applicability:
   applicability_inline: false
@@ -3587,6 +4095,19 @@ rows:
       text: 'ae? ~ B63 467 basalt grey ~ 50 :'
       continuation:
       min_conf: 431
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 4762  B63 467
+      description: basalt grey -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "“4762 ~ B/63 467 basalt grey - 50"
+      continuation:
+      min_conf: 439
   disagreements:
   - part_no
   confidence: needs checking
@@ -3657,11 +4178,23 @@ rows:
       text: 'Aj 221681041 = Back — Driver''s seat 0.0.0.0... 0: 000eeeeeeees © 1 224-228, 241, 244'
       continuation: from Chassis No. 971 550
       min_conf: 240
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221881041C
+      description: Back — Driver's seat 0.0
+      quantity: '1'
+      applicability: from Chassis No. 971 550
+      applicability_inline: false
+      type_and_model: 2246228, 241, 244
+      text: "‘AZ = 221881041C Back — Driver's seat 0.0... 0.0... eeeeeeeeeees 1 2246228, 241, 244"
+      continuation: from Chassis No. 971 550
+      min_conf: 235
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3723,6 +4256,19 @@ rows:
       text: B62 - 7/64 388 como green ~ 5)
       continuation:
       min_conf: 429
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '388'
+      description: como green ~
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: B62 - 7/64 388 como green ~ 6
+      continuation:
+      min_conf: 429
   disagreements:
   - part_no
   confidence: needs checking
@@ -3746,7 +4292,7 @@ rows:
   marker:
   part_no: 8162 1164 467
   part_no_norm: '81621164467'
-  description: basalt grey - ao
+  description: basalt grey
   quantity:
   applicability:
   applicability_inline: false
@@ -3790,6 +4336,19 @@ rows:
       text: as? ~ 7/64 _ 467 basalt grey ~ 40
       continuation:
       min_conf: 429
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '467'
+      description: basalt grey ~
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: a/é2 ~ 7/64 . 467 basalt grey ~ 0
+      continuation:
+      min_conf: 429
   disagreements:
   - part_no
   confidence: needs checking
@@ -3813,7 +4372,7 @@ rows:
   marker:
   part_no: '292'
   part_no_norm: '292'
-  description: silver beige/basalt grey -
+  description: silver beige/basalt grey
   quantity:
   applicability: |-
     8/64 - 307 mesh grey/grey - 83
@@ -3861,6 +4420,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: B62 ~ 784 292 silver beige/basalt grey ~ 75
+      continuation:
+      min_conf: 429
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '292'
+      description: silver beige/basall grey ~
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: B62 ~ 7/64 292 silver beige/basall grey ~ 75
       continuation:
       min_conf: 429
   disagreements:
@@ -3919,6 +4491,19 @@ rows:
       text: 8/64» 307 mesh grey/grey =a
       continuation:
       min_conf: 441
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '307'
+      description: mesh grey/grey = a3
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 8/84» 307 mesh grey/grey = a3
+      continuation:
+      min_conf: 441
   disagreements:
   - part_no
   confidence: needs checking
@@ -3942,7 +4527,7 @@ rows:
   marker:
   part_no: '492'
   part_no_norm: '492'
-  description: aero papyrus while/steel -
+  description: aero papyrus white/steel
   quantity:
   applicability:
   applicability_inline: false
@@ -3974,6 +4559,19 @@ rows:
       text: w/68 ~ 492 aero papyrus while/steel - 72
       continuation:
       min_conf: 428
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '492'
+      description: aero papyrus white/steel -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: B/6s ~ 492 aero papyrus white/steel - 72
+      continuation:
+      min_conf: 428
   disagreements:
   - part_no
   confidence: needs checking
@@ -3997,7 +4595,7 @@ rows:
   marker:
   part_no: '493'
   part_no_norm: '493'
-  description: aero balearic/sienna beige -
+  description: aero balearic/sienna beige
   quantity:
   applicability: |-
     aes ~ 494 mesh platinum/platinum silver - 70
@@ -4047,11 +4645,25 @@ rows:
         aes ~ 494 mesh platinum/platinum silver - 70
         4
       min_conf: 429
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '493'
+      description: aero balearic/sienna beige ~
+      quantity:
+      applicability: 8/65 ~ 494 mesh platinum/platinum silver - 70
+      applicability_inline: false
+      type_and_model:
+      text: W6S 493 aero balearic/sienna beige ~ 71
+      continuation: 8/65 ~ 494 mesh platinum/platinum silver - 70
+      min_conf: 429
   disagreements:
   - part_no
   confidence: needs checking
   confidence_reasons:
   - bad_shape
+  - colour_date_lines
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4069,7 +4681,7 @@ rows:
   marker:
   part_no: 8165  494
   part_no_norm: '8165494'
-  description: mesh platinum/platinum silver -
+  description: mesh platinum/platinum silver
   quantity:
   applicability:
   applicability_inline: false
@@ -4124,7 +4736,7 @@ rows:
   marker:
   part_no: 224 881 041
   part_no_norm: '224881041'
-  description: Back - Front seat bench (RHO)
+  description: Back - Front seat bench (RHD)
   quantity: '1'
   applicability: |-
     from Chassis No. 673 616 up to 971 549
@@ -4183,6 +4795,25 @@ rows:
       text: "- 224881041 | Back — Front seat banch (RHD) ...-............. 1 224, 228, 244"
       continuation: from Chassis No. 673 616 up te 971 549
       min_conf: 390
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '224881041'
+      description: Back — Front seat bench (RHD)
+      quantity:
+      applicability: |-
+        from Chassis No. 673 616 up te 971 549 ©
+        . 3/61- 7162 | 467° basalt grey ~s0
+        y
+      applicability_inline: false
+      type_and_model: 1-224, 228, 244
+      text: "- 224881041. Back — Front seat bench (RHD) ................. 1-224, 228, 244"
+      continuation: |-
+        from Chassis No. 673 616 up te 971 549 ©
+        . 3/61- 7162 | 467° basalt grey ~s0
+        y
+      min_conf: 390
   disagreements:
   - applicability
   confidence: needs checking
@@ -4206,7 +4837,7 @@ rows:
   marker:
   part_no: 762  467
   part_no_norm: '762467'
-  description: basalt grey ~
+  description: basalt grey
   quantity:
   applicability:
   applicability_inline: false
@@ -4261,7 +4892,7 @@ rows:
   marker:
   part_no: 762 292
   part_no_norm: '762292'
-  description: silver beige/basalt grey -
+  description: silver beige/basalt grey
   quantity:
   applicability:
   applicability_inline: false
@@ -4293,6 +4924,19 @@ rows:
       text: vél- 762 +292 silver beige/basalt grey - 75
       continuation:
       min_conf: 567
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '292'
+      description: silver beige/basalt grey -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: él - 7/62 -- 292 silver beige/basalt grey - 75
+      continuation:
+      min_conf: 553
   disagreements:
   - part_no
   confidence: needs checking
@@ -4316,7 +4960,7 @@ rows:
   marker:
   part_no: 211 881 043
   part_no_norm: '211881043'
-  description: Back.- Front se11t bench
+  description: Back.- Front seat bench
   quantity: '1'
   applicability: |-
     up fo Chassis No. 673 615
@@ -4378,6 +5022,25 @@ rows:
         3/50 - 7/58 041 black
         8/58 - 9/60 ' 009 grey 58
       min_conf: 389
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 881 043
+      description: Back — Front seat bench
+      quantity: '1'
+      applicability: |-
+        a up to Chassis No. 673 615
+        |
+      applicability_inline: false
+      type_and_model: |-
+        211-216, 231-238,
+        261-274
+      text: "~ 211 881 043 Back — Front seat bench .............ccneeeceee 1 211-216, 231-238,"
+      continuation: |-
+        a up to Chassis No. 673 615 261-274
+        |
+      min_conf: 390
   disagreements:
   - applicability
   confidence: needs checking
@@ -4433,6 +5096,19 @@ rows:
       continuation:
       min_conf: 554
     tesseract:
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '009'
+      description: grey
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: oo
+      text: a . a/58- 9/60 009 grey 58. oo
+      continuation:
+      min_conf: 48
   disagreements:
   - part_no
   confidence: needs checking
@@ -4456,7 +5132,7 @@ rows:
   marker:
   part_no: 221 881 043
   part_no_norm: '221881043'
-  description: B11ck - Front se11f bench
+  description: Back — Front seat bench
   quantity: '1'
   applicability: up fo Chassis No. 673 615
   applicability_inline: false
@@ -4500,6 +5176,19 @@ rows:
       text: "- = 221 881 043 Back — Front seat bench ...............0+0-00+. 1 -221-228, 241, 244"
       continuation: up to Chassis No. 673 615
       min_conf: 388
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 2214 881 043
+      description: Back — Front seat bench
+      quantity: '1'
+      applicability: up to Chassis No. 673 615
+      applicability_inline: false
+      type_and_model: 221-228, 241, 244
+      text: "—~ - 2214 881 043 Back — Front seat bench .............c.ceeeeeee 1 221-228, 241, 244"
+      continuation: up to Chassis No. 673 615
+      min_conf: 388
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4520,7 +5209,7 @@ rows:
   marker:
   part_no: 3155  758 314
   part_no_norm: '3155758314'
-  description: soft green -
+  description: soft green
   quantity:
   applicability: 8/58 - 9/60 303 blue-grey/dark grey - 77
   applicability_inline: false
@@ -4564,6 +5253,19 @@ rows:
       text: V55 ~ 7/58 314 soft green - 77
       continuation:
       min_conf: 553
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '314'
+      description: soft green -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: _
+      text: V55 ~ 7/58 314 soft green - 77 . . _
+      continuation:
+      min_conf: 554
   disagreements:
   - part_no
   confidence: needs checking
@@ -4588,7 +5290,7 @@ rows:
   marker:
   part_no: '303'
   part_no_norm: '303'
-  description: blue-grey/dark grey -
+  description: blue-grey/dark grey
   quantity:
   applicability:
   applicability_inline: false
@@ -4620,6 +5322,19 @@ rows:
       text: a/58 - 9/60 303 blue-grey/dark grey - 77
       continuation:
       min_conf: 554
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '303'
+      description: blue-grey/dark grey -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: '7'
+      text: B/58 - 9/60 303 blue-grey/dark grey - 77 | | 7
+      continuation:
+      min_conf: 554
   disagreements:
   - part_no
   confidence: needs checking
@@ -4643,7 +5358,7 @@ rows:
   marker:
   part_no: 8158  960 476
   part_no_norm: '8158960476'
-  description: c11ramel brown -
+  description: caramel brown
   quantity:
   applicability:
   applicability_inline: false
@@ -4687,6 +5402,19 @@ rows:
       text: Ne 8/58 - 9/60 476 caramel brown - 76
       continuation:
       min_conf: 116
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '476'
+      description: caramel brown =
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: ". ."
+      text: a 8/58 - 9/60 476 caramel brown = 76 . .
+      continuation:
+      min_conf: 116
   disagreements:
   - part_no
   confidence: needs checking
@@ -4710,7 +5438,7 @@ rows:
   marker:
   part_no: 211 881 111 B
   part_no_norm: 211881111B
-  description: Frame - Front seaf bench
+  description: Frame - Front seat bench
   quantity: '1'
   applicability: from Chassis No. 20-117 902 up to 673 615
   applicability_inline: false
@@ -4760,6 +5488,19 @@ rows:
       text: "- 211 881111B. Frame — Front seat bench .............---.005- 1"
       continuation:
       min_conf: 388
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 881111B
+      description: Frame — Front seat bench
+      quantity: '1'
+      applicability: from Chassis No. 20-117 902 up to 673 615
+      applicability_inline: false
+      type_and_model:
+      text: wo» 211 881111B. Frame — Front seat bench .................005- 1
+      continuation: from Chassis No. 20-117 902 up to 673 615
+      min_conf: 387
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4885,11 +5626,30 @@ rows:
       text: 3 211 681111C Frame — Fronf seat bench ........... 0... ce eee 1
       continuation: from Chassis No. 673 616 up to 971 549
       min_conf: 386
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 3
+      key_prefix:
+      marker:
+      part_no: 211 881111C
+      description: Frame — Fronf seat bench
+      quantity: '1'
+      applicability: |-
+        o . from Chassis No. 673 616 up to 971 549
+        ‘
+      applicability_inline: false
+      type_and_model: |-
+        . .
+        .
+      text: 3 211 881111C Frame — Fronf seat bench ...........-..-000 ae 1
+      continuation: |-
+        o . from Chassis No. 673 616 up to 971 549 . .
+        .
+        ‘
+      min_conf: 387
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4907,7 +5667,7 @@ rows:
   marker:
   part_no: 211 881 111 D
   part_no_norm: 211881111D
-  description: Frame, - Driver's seat from Ch11ssis No. 971 550 ..
+  description: Frame, - Driver's seat from Ch11ssis No. 971 550
   quantity:
   applicability: from Chassis No. 971 550
   applicability_inline: false
@@ -4952,6 +5712,19 @@ rows:
       applicability_inline: true
       type_and_model:
       text: A4 211 881111D Frame.— Driver's seat from Chassis No. 971 550 ..
+      continuation:
+      min_conf: 379
+    third:
+      key: A 4
+      key_prefix: A
+      marker:
+      part_no: 211 881111D
+      description: Frame. Driver's seat
+      quantity:
+      applicability: from Chassis No. 971 550
+      applicability_inline: true
+      type_and_model:
+      text: A4 211 881111D Frame. Driver's seat from Chassis No. 971 550 .. "
       continuation:
       min_conf: 379
   disagreements: []
@@ -5018,6 +5791,19 @@ rows:
       text: A5 113881251C Knob - Locking device ..............0e eee eee 1
       continuation:
       min_conf: 378
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113881 251C
+      description: "= Knob — Locking device"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: AS = 113881 251C = Knob — Locking device ............00eeseeeee 1
+      continuation:
+      min_conf: 378
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5082,6 +5868,19 @@ rows:
       text: "— A6 113 881 247 Retainer — Knob ............ceececeveeceeenee 1"
       continuation:
       min_conf: 110
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '113881247'
+      description: Retainer — Knob
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "— AG 113881247 Retainer — Knob .........c0cceeeeceseeeeeeeee 1"
+      continuation:
+      min_conf: 110
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5102,7 +5901,7 @@ rows:
   marker:
   part_no: 211 881 112
   part_no_norm: '211881112'
-  description: Fr11me - Passenger's seat
+  description: Frame - Passenger's seat
   quantity: '1'
   applicability: ". from Chassis No. 971 550"
   applicability_inline: false
@@ -5149,6 +5948,19 @@ rows:
       text: A7 211981112 Frame — Passenger's seat .......-....e0eeeeeuee 1
       continuation: from Chassis No. 971 550
       min_conf: 377
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '241881112'
+      description: Frame — Passenger’s seat
+      quantity: '1'
+      applicability: "."
+      applicability_inline: false
+      type_and_model:
+      text: "| AT ~~—-241881112 Frame — Passenger’s seat ............00--00000. 1"
+      continuation: "."
+      min_conf: 72
   disagreements:
   - part_no
   confidence: needs checking
@@ -5169,9 +5981,9 @@ rows:
   key: A 8
   key_prefix: A
   marker:
-  part_no: 211 881 281
-  part_no_norm: '211881281'
-  description: Adjusting sorew - Dr,iver's seat b11ckrest
+  part_no: 211 881 261
+  part_no_norm: '211881261'
+  description: Adjusting screw - Driver's seat backrest
   quantity: '2'
   applicability: from Chassis No. 971 550
   applicability_inline: false
@@ -5218,11 +6030,25 @@ rows:
       text: A8 211 881 261 Adjusting screw -- Driver's seat backrest ......... 2
       continuation: from Chassis No. 971 550
       min_conf: 376
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: A 8
+      key_prefix: A
+      marker:
+      part_no: '211881261'
+      description: Adjusting screw — Driver's seat backrest
+      quantity: '2'
+      applicability: from Chassis No. 971 550
+      applicability_inline: false
+      type_and_model: |-
+        ee oe
+        .
+      text: A8 211881261 Adjusting screw — Driver's seat backrest ......... 2 ee oe
+      continuation: from Chassis No. 971 550 .
+      min_conf: 376
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5240,7 +6066,7 @@ rows:
   marker:
   part_no: 211 881 183
   part_no_norm: '211881183'
-  description: Pivot scr- - Driver's se11t backrest
+  description: Pivot screw - Driver's seat backrest
   quantity: '2'
   applicability: from Ch11ssis No. 971 550
   applicability_inline: false
@@ -5282,6 +6108,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: A9 211 861 283 Pivot screw — Driver's seat backrest ............. 2
+      continuation:
+      min_conf: 375
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 861 2863
+      description: Pivot screw — Driver's seat backrest
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: AQ . 211 861 2863 Pivot screw — Driver's seat backrest ............. 2
       continuation:
       min_conf: 375
   disagreements:
@@ -5341,6 +6180,19 @@ rows:
         ‘
       text: 'tram Chassis No. 971 550 :'
       continuation: "‘"
+      min_conf: 861
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 971 550
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: tram Chassis No. 971 550
+      continuation:
       min_conf: 861
   disagreements:
   - part_no
@@ -5408,6 +6260,19 @@ rows:
       type_and_model:
       text: "- 211 881 305 Spring core — Front seat bench ............00005 1"
       continuation: 'up fa: Chassis No. 20~ 117 901'
+      min_conf: 384
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211881 305
+      description: Spring core — Front seat bench
+      quantity: '1'
+      applicability: 'up fa: Chassis No. 20 ~ 117 901'
+      applicability_inline: false
+      type_and_model: oe
+      text: "- — 211881 305 Spring core — Front seat bench .........2..00005 1 oe"
+      continuation: 'up fa: Chassis No. 20 ~ 117 901'
       min_conf: 384
   disagreements: []
   confidence: readings agree
@@ -5483,11 +6348,23 @@ rows:
         from Chassis No. 20~ 117 902 up to 673 615
         a
       min_conf: 269
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211881305B
+      description: Spring core — Front seat bench
+      quantity: '1'
+      applicability: from Chassis No. 20 ~ 117 902 up to 673 615
+      applicability_inline: false
+      type_and_model:
+      text: "~ 211881305B Spring core — Front seat bench .............566. 1"
+      continuation: from Chassis No. 20 ~ 117 902 up to 673 615
+      min_conf: 270
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5555,11 +6432,23 @@ rows:
       text: 4 211881 305C Spring core — Front seat bench ..............44. 4
       continuation: from Chassis No. 673 616 up to 971 549 '
       min_conf: 269
-  disagreements:
-  - quantity
-  confidence: needs checking
+    third:
+      key: 4
+      key_prefix:
+      marker:
+      part_no: 211881 305C
+      description: Spring core — Front seat bench
+      quantity: '1'
+      applicability: from Chassis No. 673 616 up to 971 549 .
+      applicability_inline: false
+      type_and_model: ","
+      text: 4 211881 305C Spring core — Front seat bench ...............-6 1
+      continuation: from Chassis No. 673 616 up to 971 549 . ,
+      min_conf: 269
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - qty_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5579,9 +6468,12 @@ rows:
   part_no_norm: 211881305D
   description: Spring core - Driver's seat
   quantity: '1'
-  applicability: from Cht1SSis No. 971 550
+  applicability: from Chassis No. 971 550
   applicability_inline: false
   chassis_from:
+    printed: 971 550
+    seq: 971550
+    format: 6-digit
   chassis_to:
   chassis_ranges:
   option_codes: []
@@ -5621,11 +6513,23 @@ rows:
       text: A10 211881305D Spring core ~ Driver's seat ......... beceeeeeeee 1
       continuation: from Chassis No. 971 550
       min_conf: 261
-  disagreements:
-  - applicability
-  confidence: needs checking
+    third:
+      key: A 10
+      key_prefix: A
+      marker:
+      part_no: 211881305D
+      description: Spring core ~ Driver's seat
+      quantity: '1'
+      applicability: from Chassis No. 971 550
+      applicability_inline: false
+      type_and_model:
+      text: A10 211881305D Spring core ~ Driver's seat .........00000.0.005 0 1
+      continuation: from Chassis No. 971 550
+      min_conf: 262
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5690,6 +6594,19 @@ rows:
       text: Alt 211 881 306 Spring core — Passenger’s seat ................. 1
       continuation: from Chassis No. 971 550
       min_conf: 258
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 881 306
+      description: Spring core — Passenger’s seat
+      quantity: '1'
+      applicability: from Chassis No. 971 550
+      applicability_inline: false
+      type_and_model:
+      text: Att 211 881 306 Spring core — Passenger’s seat ................. 1
+      continuation: from Chassis No. 971 550
+      min_conf: 249
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5757,6 +6674,19 @@ rows:
       text: "~-A12 211881369B ~—— Packing -- Front seat from Chassis No. 971 550 .... 1"
       continuation:
       min_conf: 241
+    third:
+      key: A 12
+      key_prefix: A
+      marker:
+      part_no: 211881369B
+      description: Packing — Front seat
+      quantity: '1'
+      applicability: from Chassis No.971550
+      applicability_inline: true
+      type_and_model:
+      text: "‘A12~— -211881369B Packing — Front seat from Chassis No.971550.... 1"
+      continuation:
+      min_conf: 256
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5824,13 +6754,23 @@ rows:
       text: A113 211681373 A Packing — Passenger’s seat ........ sheen eee eee ee 1
       continuation: from Chassis No. 971 550
       min_conf: 260
-  disagreements:
-  - part_no
-  - key
-  confidence: needs checking
+    third:
+      key: A 13
+      key_prefix: A
+      marker:
+      part_no: 211881373A
+      description: Packing — Passenger’s seat
+      quantity: '1'
+      applicability: "/ from Chassis No. 971 550"
+      applicability_inline: false
+      type_and_model:
+      text: A13 211881373A Packing — Passenger’s seat ...........00ceceeeee 1
+      continuation: "/ from Chassis No. 971 550"
+      min_conf: 260
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - key_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5913,6 +6853,27 @@ rows:
         261-274
       text: "- 211 881 405A Cover ~ Seat bench ........... cc cece eee eeeeees 1 211-216, 231-238,"
       continuation: from Chassis No. 20 ~ 117 902 up to 673 615 261-274
+      min_conf: 268
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211881 405A
+      description: Cover — Seat bench
+      quantity: '1'
+      applicability: |-
+        |
+        | from Chassis No. 20 ~ 117 902 up to 673 615
+        3/55 - 7/58 041 black
+        8/58 - 9/80 009 grey 58
+      applicability_inline: false
+      type_and_model: 231-238,
+      text: "—- 211881 405A Cover — Seat bench ......... 0... c cece eee eee es 1 211-216, 231-238,"
+      continuation: |-
+        |
+        | from Chassis No. 20 ~ 117 902 up to 673 615 261-274
+        3/55 - 7/58 041 black
+        8/58 - 9/80 009 grey 58
       min_conf: 268
   disagreements:
   - applicability
@@ -6049,9 +7010,7 @@ rows:
   part_no_norm: 211881405B
   description: Cover Seat bench, front
   quantity: '1'
-  applicability: |-
-    from Chassis No. 673 616 up to 971 549
-    10/60 - 7/62 009 grey 58
+  applicability: from Chassis No. 673 616 up to 971 549
   applicability_inline: false
   chassis_from:
     printed: 673 616
@@ -6109,11 +7068,23 @@ rows:
       text: "~ 211 881 405 B Cover -- Seat bench, front ........-.....2-20005 1 211-216, 231-238,"
       continuation: 'from Chassis No. 673 616 up to 971 549 : 261-274'
       min_conf: 267
-  disagreements:
-  - applicability
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 881 405 B
+      description: Cover ~ Seat bench, front
+      quantity: '1'
+      applicability: from Chassis No. 673 616 up to 971 549
+      applicability_inline: false
+      type_and_model: 231-238,
+      text: "~ 211 881 405 B Cover ~ Seat bench, front ...........0005ceeeee 1 211-216, 231-238,"
+      continuation: from Chassis No. 673 616 up to 971 549 261-274
+      min_conf: 268
+  disagreements: []
   confidence: needs checking
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   - colour_date_lines
   status: unverified
   reviewed_by:
@@ -6162,6 +7133,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 1é0 - 7/62 009 grey 58
+      continuation:
+      min_conf: 427
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 160  762 009
+      description: grey
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 160 ~ 7/62 009 grey 58
       continuation:
       min_conf: 427
   disagreements:
@@ -6240,9 +7224,29 @@ rows:
       text: "- 211 881405C = =Cover -— Driver's seat ....... cece eee eee 1 211-216, 231-238,"
       continuation: from Chassis No. 971 550 261-274
       min_conf: 267
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 881405C
+      description: Cover - Driver's seat ..
+      quantity: '1'
+      applicability: |-
+        from Chassis No. 971 550
+        8/62 - 009 grey 58 --80, 94
+        8/64 ~ 307 mesh grey/grey - 83
+      applicability_inline: false
+      type_and_model: 231-238,
+      text: "- 211 881405C Cover - Driver's seat .. 1... .. cc cece eee eee 1 211-216, 231-238,"
+      continuation: |-
+        from Chassis No. 971 550 261-274
+        8/62 - 009 grey 58 --80, 94
+        8/64 ~ 307 mesh grey/grey - 83
+      min_conf: 267
   disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
+  confidence: needs checking
+  confidence_reasons:
+  - colour_date_lines
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6327,7 +7331,7 @@ rows:
   marker:
   part_no: '307'
   part_no_norm: '307'
-  description: mesh grey/grey -
+  description: mesh grey/grey
   quantity:
   applicability:
   applicability_inline: false
@@ -6385,12 +7389,17 @@ rows:
   description: Cover Seat bench, front
   quantity: '1'
   applicability: |-
-    from Chassis No. 20.:. 117 902 up to 37 4 810
+    from Chassis No. 20 — 117 902 up to 374 810
     3/55 - 7/58 260 light brown - 76
-    3/55 - 7/58 314 soft green - 77
   applicability_inline: false
   chassis_from:
+    printed: 20 — 117 902
+    seq: 117902
+    format: 20-NNN NNN
   chassis_to:
+    printed: 374 810
+    seq: 374810
+    format: 6-digit
   chassis_ranges:
   option_codes: []
   type_and_model: 221-228, 241,244
@@ -6439,11 +7448,27 @@ rows:
         from Chassis No. 20— 117 902 up to 374 810
         3/55 ~ 7/58 260 light brown - 76
       min_conf: 267
-  disagreements:
-  - applicability
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 881 405A
+      description: Cover -- Seat bench, 0) | a
+      quantity:
+      applicability: |-
+        from Chassis No. 20 — 117 902 up to 374 810
+        3/55 - 7/58 260 light brown - 76
+      applicability_inline: false
+      type_and_model: 221-228, 241, 244 |
+      text: "~ 221 881 405A Cover -- Seat bench, 0) | a | 221-228, 241, 244 |"
+      continuation: |-
+        from Chassis No. 20 — 117 902 up to 374 810
+        3/55 - 7/58 260 light brown - 76
+      min_conf: 268
+  disagreements: []
   confidence: needs checking
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   - colour_date_lines
   status: unverified
   reviewed_by:
@@ -6462,7 +7487,7 @@ rows:
   marker:
   part_no: '314'
   part_no_norm: '314'
-  description: soft green ~
+  description: soft green
   quantity:
   applicability:
   applicability_inline: false
@@ -6492,6 +7517,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: W55 - 7/58 314 soft green ~ 77
+      continuation:
+      min_conf: 433
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '314'
+      description: soft green ~77
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: W/55 ~ 7/58 314 soft green ~77
       continuation:
       min_conf: 433
   disagreements:
@@ -6570,6 +7608,27 @@ rows:
         10/60 - 2/61 303 blue-grey/dark grey - 77
         10/60 ~ 2/61 476 caramel brown -~ 75
       min_conf: 268
+    third:
+      key: 5
+      key_prefix:
+      marker:
+      part_no: 221 881 405B
+      description: Cover — Seat bench, front
+      quantity: '1'
+      applicability: |-
+        from Chassis No. 673 616 up to 971 549
+        10/60 - 2/61 303 blue-grey/dark grey - 77
+        10/60 - 2/61 476 caramel brown - 76
+        ’ 3/61 ~ 7/82 388 como green - 81
+      applicability_inline: false
+      type_and_model: 224-228, 241, 244
+      text: 5 221 881 405B Cover — Seat bench, front ............0...-05+6 1 224-228, 241, 244
+      continuation: |-
+        from Chassis No. 673 616 up to 971 549
+        10/60 - 2/61 303 blue-grey/dark grey - 77
+        10/60 - 2/61 476 caramel brown - 76
+        ’ 3/61 ~ 7/82 388 como green - 81
+      min_conf: 268
   disagreements:
   - applicability
   confidence: needs checking
@@ -6593,7 +7652,7 @@ rows:
   marker:
   part_no: '303'
   part_no_norm: '303'
-  description: blue-grey/dark grey -
+  description: blue-grey/dark grey
   quantity:
   applicability:
   applicability_inline: false
@@ -6648,7 +7707,7 @@ rows:
   marker:
   part_no: '476'
   part_no_norm: '476'
-  description: caramel brown -
+  description: caramel brown
   quantity:
   applicability: |-
     3/61 - 7/62 388 como green - 81
@@ -6713,7 +7772,7 @@ rows:
   marker:
   part_no: '388'
   part_no_norm: '388'
-  description: como green ~
+  description: como green
   quantity:
   applicability:
   applicability_inline: false
@@ -6768,7 +7827,7 @@ rows:
   marker:
   part_no: 7162 467
   part_no_norm: '7162467'
-  description: basalt grey ~
+  description: basalt grey
   quantity:
   applicability:
   applicability_inline: false
@@ -6800,6 +7859,19 @@ rows:
       text: B81 - 7162 467 basalt grey ~ 80
       continuation:
       min_conf: 430
+    third:
+      key: 1
+      key_prefix:
+      marker:
+      part_no: 762  467
+      description: basalt grey - a0
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ve1- 762 || 467 basalt grey - a0
+      continuation:
+      min_conf: 445
   disagreements:
   - part_no
   confidence: needs checking
@@ -6823,7 +7895,7 @@ rows:
   marker:
   part_no: '292'
   part_no_norm: '292'
-  description: silver beige/basalt grey ~
+  description: silver beige/basalt grey
   quantity:
   applicability:
   applicability_inline: false
@@ -6855,6 +7927,19 @@ rows:
       text: él — 7/82 292 silver beige/basalt grey ~ 75
       continuation:
       min_conf: 431
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 762  292
+      description: silver beige/basalt grey ~75
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: wsl- 762 | 292 silver beige/basalt grey ~75
+      continuation:
+      min_conf: 445
   disagreements:
   - part_no
   confidence: needs checking
@@ -6936,11 +8021,23 @@ rows:
         8/62 - 8/63 467 basalt grey ~ a0
         8/62 ~ 8/63 292 silver beige/basalt grey - 75
       min_conf: 398
-  disagreements:
-  - applicability
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221081405C
+      description: "| Cover — Driver's seal"
+      quantity: '1'
+      applicability: from Chassis No. 971 550 up to 1 160 000
+      applicability_inline: false
+      type_and_model: 221-228, 241, 244
+      text: "~ | 221081405C | Cover — Driver's seal .......... 0 cece eee ee eee 1 221-228, 241, 244"
+      continuation: from Chassis No. 971 550 up to 1 160 000
+      min_conf: 398
+  disagreements: []
   confidence: needs checking
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   - colour_date_lines
   status: unverified
   reviewed_by:
@@ -6959,7 +8056,7 @@ rows:
   marker:
   part_no: '388'
   part_no_norm: '388'
-  description: como green - BJ
+  description: como green
   quantity:
   applicability:
   applicability_inline: false
@@ -7003,12 +8100,30 @@ rows:
       text: 9163 - 7/64 388 como green - 21
       continuation:
       min_conf: 543
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '388'
+      description: como green -
+      quantity:
+      applicability: |-
+        9/63 ~ 7/64 467 basalt grey - 80
+        9/63 - 7/h4 292 silver beige/basalt grey - 75
+      applicability_inline: false
+      type_and_model:
+      text: H63 - 7/64 388 como green - 31
+      continuation: |-
+        9/63 ~ 7/64 467 basalt grey - 80
+        9/63 - 7/h4 292 silver beige/basalt grey - 75
+      min_conf: 543
   disagreements:
   - part_no
   confidence: needs checking
   confidence_reasons:
   - part_no_differs
   - bad_shape
+  - colour_date_lines
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -7070,6 +8185,19 @@ rows:
       text: 9163 ~ 7/64 467 basalt grey ~ 80
       continuation:
       min_conf: 543
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '467'
+      description: basalt grey - so
+      quantity:
+      applicability: 8/62 ~ 8/63 292 silver beige/basalt grey - 75
+      applicability_inline: false
+      type_and_model:
+      text: B/62 - 8/63 467 basalt grey - so
+      continuation: 8/62 ~ 8/63 292 silver beige/basalt grey - 75
+      min_conf: 544
   disagreements:
   - part_no
   confidence: needs checking
@@ -7094,7 +8222,7 @@ rows:
   marker:
   part_no: 221 881 405 D
   part_no_norm: 221881405D
-  description: "| Cover — Driver's seat"
+  description: Cover — Driver's seat
   quantity: '1'
   applicability: trom Chassis No. 1 160001
   applicability_inline: false
@@ -7126,10 +8254,23 @@ rows:
       text: A14 | 221881 405D | Cover — Driver's seat ,..............000 0000 eee 1 221-228, 241, 244
       continuation: trom Chassis No. 1 160001
       min_conf: 370
+    third:
+      key: A 14
+      key_prefix: A
+      marker:
+      part_no: 221 881 405D
+      description: "| Cover — Driver's seat"
+      quantity: '1'
+      applicability: from Chassis No. 1 160 001
+      applicability_inline: false
+      type_and_model: 221-228, 241, 244
+      text: A 14 221 881 405D | Cover — Driver's seat .... 0.0.00... 0. cee ee cee 1 221-228, 241, 244
+      continuation: from Chassis No. 1 160 001
+      min_conf: 345
   disagreements: []
-  confidence: needs checking
+  confidence: readings agree
   confidence_reasons:
-  - only_tesseract
+  - two_of_three_readings
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -7191,6 +8332,19 @@ rows:
         9/63 - 7/64 467 basalt grey - 00
       min_conf: 346
     tesseract:
+    third:
+      key: A 14
+      key_prefix: A
+      marker:
+      part_no: 221 881 405D
+      description: "| Cover — Driver's seat"
+      quantity: '1'
+      applicability: from Chassis No. 1 160 001
+      applicability_inline: false
+      type_and_model: 221-228, 241, 244
+      text: A 14 221 881 405D | Cover — Driver's seat .... 0.0.00... 0. cee ee cee 1 221-228, 241, 244
+      continuation: from Chassis No. 1 160 001
+      min_conf: 345
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -7213,7 +8367,7 @@ rows:
   marker:
   part_no: 9163 764 292
   part_no_norm: '9163764292'
-  description: silver beige/basalt grey -
+  description: silver beige/basalt grey
   quantity:
   applicability:
   applicability_inline: false
@@ -7280,7 +8434,7 @@ rows:
   marker:
   part_no: '307'
   part_no_norm: '307'
-  description: mesh grey/grey -
+  description: mesh grey/grey
   quantity:
   applicability:
   applicability_inline: false
@@ -7324,6 +8478,19 @@ rows:
       text: al64 307. mesh grey/grey - 83 afak
       continuation:
       min_conf: 543
+    third:
+      key: 64
+      key_prefix:
+      marker:
+      part_no: '307'
+      description: mesh grey/grey -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: a
+      text: 64 ~ 307 mesh grey/grey - 83 a
+      continuation:
+      min_conf: 543
   disagreements:
   - part_no
   confidence: needs checking
@@ -7346,7 +8513,7 @@ rows:
   marker:
   part_no: '492'
   part_no_norm: '492'
-  description: aero papyrus white/steel -
+  description: aero papyrus white/steel
   quantity:
   applicability:
   applicability_inline: false
@@ -7390,6 +8557,19 @@ rows:
       text: a/65 ~ 492 aero papyrus white/steel = 72
       continuation:
       min_conf: 543
+    third:
+      key: 5
+      key_prefix:
+      marker:
+      part_no: '492'
+      description: aero papyrus white/steel -
+      quantity:
+      applicability: a/és - 493 aero balearic/sienna beige - 71
+      applicability_inline: false
+      type_and_model:
+      text: a/é5 - 492 aero papyrus white/steel - 72
+      continuation: a/és - 493 aero balearic/sienna beige - 71
+      min_conf: 543
   disagreements:
   - part_no
   confidence: needs checking
@@ -7412,7 +8592,7 @@ rows:
   marker:
   part_no: '493'
   part_no_norm: '493'
-  description: aero balearic/sienna beige -
+  description: aero balearic/sienna beige
   quantity:
   applicability:
   applicability_inline: false
@@ -7478,7 +8658,7 @@ rows:
   marker:
   part_no: '494'
   part_no_norm: '494'
-  description: mesh platinum/platinum silver -
+  description: mesh platinum/platinum silver
   quantity:
   applicability:
   applicability_inline: false
@@ -7520,6 +8700,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: a/65 - 494 mesh platinum/platinum silver = 70
+      continuation:
+      min_conf: 543
+    third:
+      key: 65
+      key_prefix:
+      marker:
+      part_no: '494'
+      description: mesh platinum/platinum silver -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: a/65 - 494 mesh platinum/platinum silver - 70
       continuation:
       min_conf: 543
   disagreements:
@@ -7609,6 +8802,27 @@ rows:
         8/62 - 7/64 009 grey 58 - 31, 94
         8/64 — 307 mesh grey/grey - 80
       min_conf: 379
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 881 409A
+      description: "| Cover — Passenger’s seal"
+      quantity: '1'
+      applicability: |-
+        from Chassis No. 971 550
+        8/62 - 7/64 009 grey 58-21, 9%
+        9/64 - 307. mesh grey/grey - 80
+      applicability_inline: false
+      type_and_model: |-
+        211-216, 231-238,
+        261-274
+      text: "- 211 881 409A | Cover — Passenger’s seal .......... cece ences 1 211-216, 231-238,"
+      continuation: |-
+        from Chassis No. 971 550 261-274
+        8/62 - 7/64 009 grey 58-21, 9%
+        9/64 - 307. mesh grey/grey - 80
+      min_conf: 379
   disagreements:
   - applicability
   confidence: needs checking
@@ -7676,6 +8890,19 @@ rows:
       text: B/62 ~ B/63 467 basalt grey ~ eo
       continuation: 8/62 ~ 8/43 292 silver beige/basalt grey - 75
       min_conf: 544
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '292'
+      description: silver beige/basalt grey -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: B/62 ~ 8/63 292 silver beige/basalt grey - 75
+      continuation:
+      min_conf: 545
   disagreements:
   - part_no
   confidence: needs checking
@@ -7700,7 +8927,7 @@ rows:
   marker:
   part_no: 221 881 409 A
   part_no_norm: 221881409A
-  description: "| Cover — Passenger’s seat"
+  description: Cover — Passenger’s seat
   quantity: '1'
   applicability: |-
     trom Chassis No. 971 550 up to 1 160 000
@@ -7741,6 +8968,19 @@ rows:
         trom Chassis No. 971 550 up to 1 160 000
         9/62 - 8/63 388 como green - 2a
       min_conf: 379
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 881 409A
+      description: "| Cover —- Passenger’s seat"
+      quantity: '1'
+      applicability: from Chassis No. 971 550 up to 1 160 000
+      applicability_inline: false
+      type_and_model: 221-228, 241, 244
+      text: "~ 221 881 409A | Cover —- Passenger’s seat .............000 ee eee 1 221-228, 241, 244"
+      continuation: from Chassis No. 971 550 up to 1 160 000
+      min_conf: 379
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -7761,8 +9001,8 @@ rows:
   key: A 15
   key_prefix: A
   marker:
-  part_no: 221 881 409 A
-  part_no_norm: 221881409A
+  part_no: 221 881 409 C
+  part_no_norm: 221881409C
   description: Cover Passenger's seat
   quantity: '1'
   applicability: |-
@@ -7819,13 +9059,33 @@ rows:
       text: A15 | 221881 409C | Cover — Passenger's seat ........--...0-0-005- 1 221-228, 241, 244
       continuation: from Chassis No. 1 160 001
       min_conf: 370
+    third:
+      key: A 15
+      key_prefix: A
+      marker:
+      part_no: 221 881 409C
+      description: "| Cover — Passenger’s seat"
+      quantity: '1'
+      applicability: |-
+        from Chassis No. 1 160 001
+        9/63 -~ 7/64 388 como green - 381
+        9/63 - 7/64 467 basalt grey ~ 80
+        9/63 - 7/64 292 silver beige/basalt grey - 75
+      applicability_inline: false
+      type_and_model: 221-228, 241, 244
+      text: A 15 221 881 409C | Cover — Passenger’s seat ..............-.-005. 1 221-228, 241, 244
+      continuation: |-
+        from Chassis No. 1 160 001
+        9/63 -~ 7/64 388 como green - 381
+        9/63 - 7/64 467 basalt grey ~ 80
+        9/63 - 7/64 292 silver beige/basalt grey - 75
+      min_conf: 345
   disagreements:
-  - part_no
   - applicability
   confidence: needs checking
   confidence_reasons:
-  - part_no_differs
   - applicability_differs
+  - third_reading_decided
   - colour_date_lines
   status: unverified
   reviewed_by:
@@ -7911,7 +9171,7 @@ rows:
   marker:
   part_no: '292'
   part_no_norm: '292'
-  description: silver beige/basalt grey -
+  description: silver beige/basalt grey
   quantity:
   applicability: 8/64 - 307 mesh grey/qrey - 43
   applicability_inline: false
@@ -7955,6 +9215,19 @@ rows:
       text: 9163 - 7/64 292 silver beige/basalt grey - 75
       continuation: 8/64 - 307 mesh grey/qrey - 43
       min_conf: 544
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '292'
+      description: silver beige/basalt grey -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: B/62 ~ 8/63 292 silver beige/basalt grey - 75
+      continuation:
+      min_conf: 545
   disagreements:
   - part_no
   confidence: needs checking
@@ -8026,6 +9299,27 @@ rows:
         9/63 - 7164 292 silver beige/basalt grey - 75
       min_conf: 347
     tesseract:
+    third:
+      key: A 15
+      key_prefix: A
+      marker:
+      part_no: 221 881 409C
+      description: "| Cover — Passenger’s seat"
+      quantity: '1'
+      applicability: |-
+        from Chassis No. 1 160 001
+        9/63 -~ 7/64 388 como green - 381
+        9/63 - 7/64 467 basalt grey ~ 80
+        9/63 - 7/64 292 silver beige/basalt grey - 75
+      applicability_inline: false
+      type_and_model: 221-228, 241, 244
+      text: A 15 221 881 409C | Cover — Passenger’s seat ..............-.-005. 1 221-228, 241, 244
+      continuation: |-
+        from Chassis No. 1 160 001
+        9/63 -~ 7/64 388 como green - 381
+        9/63 - 7/64 467 basalt grey ~ 80
+        9/63 - 7/64 292 silver beige/basalt grey - 75
+      min_conf: 345
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -8048,7 +9342,7 @@ rows:
   marker:
   part_no: 9163  764 388
   part_no_norm: '9163764388'
-  description: como green ~
+  description: como green
   quantity:
   applicability:
   applicability_inline: false
@@ -8103,7 +9397,7 @@ rows:
   marker:
   part_no: 8164  307
   part_no_norm: '8164307'
-  description: mesh grey/grey - BJ
+  description: mesh grey/grey
   quantity:
   applicability: |-
     8/65 - 492 aero papyrus white/steel - 72
@@ -8144,6 +9438,19 @@ rows:
         8/65 -. 494 mesh platinum/platinum silver - 70
       min_conf: 544
     tesseract:
+    third:
+      key: 64
+      key_prefix:
+      marker:
+      part_no: '307'
+      description: mesh grey/grey -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: a/64 307. mesh grey/grey - 83
+      continuation:
+      min_conf: 545
   disagreements:
   - part_no
   confidence: needs checking
@@ -8168,7 +9475,7 @@ rows:
   marker:
   part_no: '492'
   part_no_norm: '492'
-  description: aero papyrus whife/steel ~
+  description: aero papyrus white/steel
   quantity:
   applicability: B/ES ~ 493 aero balearic/sienna beige - 71
   applicability_inline: false
@@ -8200,6 +9507,19 @@ rows:
       text: B65 — 492 aero papyrus whife/steel ~ 72
       continuation: B/ES ~ 493 aero balearic/sienna beige - 71
       min_conf: 544
+    third:
+      key: 65
+      key_prefix:
+      marker:
+      part_no: '492'
+      description: aero papyrus white/steel -~
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: a/65 — 492 aero papyrus white/steel -~ 72
+      continuation:
+      min_conf: 545
   disagreements:
   - part_no
   confidence: needs checking
@@ -8223,7 +9543,7 @@ rows:
   marker:
   part_no: '494'
   part_no_norm: '494'
-  description: mesh platinum/platinum silver ~
+  description: mesh platinum/platinum silver
   quantity:
   applicability:
   applicability_inline: false
@@ -8255,6 +9575,19 @@ rows:
       text: B65 494. mesh platinum/platinum silver ~ 70
       continuation:
       min_conf: 544
+    third:
+      key: 65
+      key_prefix:
+      marker:
+      part_no: '494'
+      description: mesh platinum/platinum silver ~
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: B/65 494. mesh platinum/platinum silver ~ 70
+      continuation:
+      min_conf: 545
   disagreements:
   - part_no
   confidence: needs checking
@@ -8323,6 +9656,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "~ 211 881 511A | Frame — Front seat bench back backrest ......... 1"
+      continuation: up to Chassis No. 673 615
+      min_conf: 380
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 881 511 A
+      description: "| Frame — Front seat bench back backrest"
+      quantity: '1'
+      applicability: up to Chassis No. 673 615
+      applicability_inline: false
+      type_and_model:
+      text: "- 211 881 511 A | Frame — Front seat bench back backrest ......... 1"
       continuation: up to Chassis No. 673 615
       min_conf: 380
   disagreements: []
@@ -8404,6 +9750,19 @@ rows:
       text: 6 211 881 511B | Frame — Front seat bench back backrest ......... 1
       continuation: from Chassis No. 673 616 up to 971 549
       min_conf: 379
+    third:
+      key: 6
+      key_prefix:
+      marker:
+      part_no: 211 881511 B
+      description: "| Frame — Front seat bench back backrest"
+      quantity: '1'
+      applicability: "| from Chassis No. 673 616 up to 97f 549"
+      applicability_inline: false
+      type_and_model:
+      text: 6 211 881511 B | Frame — Front seat bench back backrest ......... 1
+      continuation: "| from Chassis No. 673 616 up to 97f 549"
+      min_conf: 380
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8426,10 +9785,7 @@ rows:
   part_no_norm: 211881705B
   description: Spring cushion - Back, front
   quantity: '1'
-  applicability: |-
-    .5 up to Chassis No. 673 615
-    ll C
-    ;f
+  applicability: up to Chassis No. 673 615
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -8480,11 +9836,23 @@ rows:
       text: 7 211 881 705B | Spring cushion ~ Back, front .................. 1
       continuation: up to Chassis No. 673 615
       min_conf: 379
-  disagreements:
-  - applicability
-  confidence: needs checking
+    third:
+      key: 7
+      key_prefix:
+      marker:
+      part_no: 211 8817058
+      description: "| Spring cushion — Back, front"
+      quantity: '1'
+      applicability: up to Chassis No. 673 615
+      applicability_inline: false
+      type_and_model:
+      text: 7 211 8817058 | Spring cushion — Back, front .................. 1
+      continuation: up to Chassis No. 673 615
+      min_conf: 379
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -8548,6 +9916,19 @@ rows:
       type_and_model:
       text: A16 | 211881 705D | Frame with spring cushion — Driver's seat backrest 1
       continuation: trom Chassis No. 971 550
+      min_conf: 372
+    third:
+      key: A 16
+      key_prefix: A
+      marker:
+      part_no: 211881705D
+      description: "| Frame with spring cushion — Driver's seat backrest"
+      quantity: '1'
+      applicability: from Chassis No. 971 550
+      applicability_inline: false
+      type_and_model:
+      text: A16 | 211881705D | Frame with spring cushion — Driver's seat backrest 1
+      continuation: from Chassis No. 971 550
       min_conf: 372
   disagreements: []
   confidence: readings agree
@@ -8618,6 +9999,19 @@ rows:
         from Chassis No. 971 550
         %
       min_conf: 373
+    third:
+      key: A 17
+      key_prefix: A
+      marker:
+      part_no: 211 881 706
+      description: Spring core — Passenger seat backrest eave neounor
+      quantity: '1'
+      applicability: from Chassis No. 971 550
+      applicability_inline: false
+      type_and_model:
+      text: A17 | 211 881 706 Spring core — Passenger seat backrest eave neounor 1
+      continuation: from Chassis No. 971 550
+      min_conf: 374
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8638,7 +10032,7 @@ rows:
   marker:
   part_no: 211 881 755 D
   part_no_norm: 211881755D
-  description: Padding Passenger se11t b11ckrest . "
+  description: Padding Passenger seat backrest
   quantity: '1'
   applicability: from Chassis No. 971 550
   applicability_inline: false
@@ -8685,6 +10079,19 @@ rows:
       text: A18 | 211881755D | Padding — Passenger seat backrest ...... beenee 1
       continuation: from Chassis No. 971 550
       min_conf: 267
+    third:
+      key: A 18
+      key_prefix: A
+      marker:
+      part_no: 211881755D
+      description: "| Padding — Passenger seat backrest"
+      quantity: '1'
+      applicability: from Chassis No. 971 550
+      applicability_inline: false
+      type_and_model:
+      text: A18 | 211881755D | Padding — Passenger seat backrest ...... neeaee 1
+      continuation: from Chassis No. 971 550
+      min_conf: 268
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8760,7 +10167,7 @@ rows:
   marker:
   part_no: 211 881 775 B
   part_no_norm: 211881775B
-  description: "| Padding ~ Driver's seat backrest"
+  description: Padding ~ Driver's seat backrest
   quantity: '1'
   applicability: from Chassis No. 971 550
   applicability_inline: false
@@ -8807,12 +10214,23 @@ rows:
       text: A19 | 211 881775B | Padding ~ Driver's seat backrest ............. 1
       continuation: from Chassis No. 971 550
       min_conf: 267
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: A 19
+      key_prefix: A
+      marker:
+      part_no: 211 881775B
+      description: "| Padding ~ Driver's seat backrest"
+      quantity: '1'
+      applicability: from Chassis No. 971 550
+      applicability_inline: false
+      type_and_model:
+      text: A19 | 211 881775B | Padding ~ Driver's seat backrest ............. 1
+      continuation: from Chassis No. 971 550
+      min_conf: 268
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -8886,9 +10304,29 @@ rows:
       text: "~ 211 881 805A | Cover ~ Seat back (LHD) .................---- 1 211-215, 231-237,"
       continuation: from Chassis No. 673 616 up to 971 549 261-273
       min_conf: 274
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 881 805A
+      description: "| Cover -- Seat back (LHD)"
+      quantity: '1'
+      applicability: |-
+        from Chassis No. 673 616 up to 971 549
+        10/60 — 7/62 009 grey 58
+      applicability_inline: false
+      type_and_model: |-
+        211-215, 231-237,
+        261-273
+      text: "- 211 881 805A | Cover -- Seat back (LHD) .................--.. 1 211-215, 231-237,"
+      continuation: |-
+        from Chassis No. 673 616 up to 971 549 261-273
+        10/60 — 7/62 009 grey 58
+      min_conf: 274
   disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
+  confidence: needs checking
+  confidence_reasons:
+  - colour_date_lines
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -8974,7 +10412,10 @@ rows:
   part_no_norm: 211881805B
   description: Cover - Driver's seat backrest
   quantity: '1'
-  applicability: from Chassis No. 971 550
+  applicability: |-
+    from Chassis No. 971 550
+    8/62 ~ 009 grey 58 - 80, 94
+    8/64 -. 307 mesh grey/grey - 83
   applicability_inline: false
   chassis_from:
     printed: 971 550
@@ -9031,11 +10472,31 @@ rows:
         8/62 - 009 grey 58 - 80, 94
         8/64 ~ 307 mesh grey/grey - 83
       min_conf: 275
-  disagreements:
-  - applicability
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 881 805B
+      description: "| Cover — Driver's seat backrest"
+      quantity: '1'
+      applicability: |-
+        from Chassis No. 971 550
+        8/62 ~ 009 grey 58 - 80, 94
+        8/64 -. 307 mesh grey/grey - 83
+      applicability_inline: false
+      type_and_model: |-
+        241-216, 231-238,
+        261-274
+      text: "- 211 881 805B | Cover — Driver's seat backrest .........+....4. 1 =| 241-216, 231-238,"
+      continuation: |-
+        from Chassis No. 971 550 261-274
+        8/62 ~ 009 grey 58 - 80, 94
+        8/64 -. 307 mesh grey/grey - 83
+      min_conf: 275
+  disagreements: []
   confidence: needs checking
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   - colour_date_lines
   status: unverified
   reviewed_by:
@@ -9112,11 +10573,7 @@ rows:
   part_no_norm: 221881805A
   description: Cover Backrest (LHD)
   quantity: '1'
-  applicability: |-
-    from Chassis No. 751 616 up to 971 549
-    3/61 - 7/62 388 como green - 01
-    3/61 - 7/62 467 basalt grey - 80
-    3/61 - 7/62 292 silver beige/basalt grey - 75
+  applicability: from Chassis No. 751 616 up to 971 549
   applicability_inline: false
   chassis_from:
     printed: 751 616
@@ -9172,11 +10629,23 @@ rows:
       text: 8 221 881 805A i Cover ~ Backrest (LHD) ........... 0... e eee eee 1 221-225, 241
       continuation: from Chassis No. 751 616 up to 971 549
       min_conf: 275
-  disagreements:
-  - applicability
+    third:
+      key: 8
+      key_prefix:
+      marker:
+      part_no: 221 881 805A
+      description: Cover - Backrest (LHD)
+      quantity: '1'
+      applicability: from Chassis No. 751 616 up to 971 549
+      applicability_inline: false
+      type_and_model: 221-225, 241
+      text: 8 | 221 881 805A; Cover - Backrest (LHD) .............. 000 eee. 1 221-225, 241
+      continuation: from Chassis No. 751 616 up to 971 549
+      min_conf: 275
+  disagreements: []
   confidence: needs checking
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   - colour_date_lines
   status: unverified
   reviewed_by:
@@ -9195,7 +10664,7 @@ rows:
   marker:
   part_no: '388'
   part_no_norm: '388'
-  description: como green -
+  description: como green
   quantity:
   applicability:
   applicability_inline: false
@@ -9227,6 +10696,19 @@ rows:
       text: W6l - 7/62 388 como green - 31 —
       continuation:
       min_conf: 439
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '388'
+      description: como green -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: "—"
+      text: W/61 - 7/62 388 como green - 31 —
+      continuation:
+      min_conf: 440
   disagreements:
   - part_no
   confidence: needs checking
@@ -9250,7 +10732,7 @@ rows:
   marker:
   part_no: '467'
   part_no_norm: '467'
-  description: basalt grey -
+  description: basalt grey
   quantity:
   applicability: 3/61 - 7/62 292 silver beige/basalt grey ~ 75
   applicability_inline: false
@@ -9282,6 +10764,19 @@ rows:
       text: a/el - 7/62 467 basalt grey - 80
       continuation: 3/61 - 7/62 292 silver beige/basalt grey ~ 75
       min_conf: 439
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '467'
+      description: basalt grey -
+      quantity:
+      applicability: 3/61 - 7/62 292 silver beige/basalt grey ~ 75
+      applicability_inline: false
+      type_and_model:
+      text: g/61 - 7/62 467 basalt grey - 80
+      continuation: 3/61 - 7/62 292 silver beige/basalt grey ~ 75
+      min_conf: 440
   disagreements:
   - part_no
   confidence: needs checking
@@ -9356,11 +10851,29 @@ rows:
       text: "- 221 881 805B | Cover - Driver's seat backrest ...............6. 1 221-228, 241, 244"
       continuation: from Chassis No. 971 550 up to 1 160 G00
       min_conf: 275
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 881 805B
+      description: "| Cover ~ Driver's seat backrest"
+      quantity: '1'
+      applicability: |-
+        from Chassis No. 971 550 up to 1 160 000
+        8/62 - 8/63 388 como green - 8)
+      applicability_inline: false
+      type_and_model: 221-228, 241, 244
+      text: "- 221 881 805B | Cover ~ Driver's seat backrest ...............4. 1 221-228, 241, 244"
+      continuation: |-
+        from Chassis No. 971 550 up to 1 160 000
+        8/62 - 8/63 388 como green - 8)
+      min_conf: 275
   disagreements:
   - applicability
   confidence: needs checking
   confidence_reasons:
   - applicability_differs
+  - colour_date_lines
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9378,7 +10891,7 @@ rows:
   marker:
   part_no: '388'
   part_no_norm: '388'
-  description: coma green -
+  description: como green
   quantity:
   applicability: |-
     8/62 ~ 8/63 467 basalt grey ~ 80
@@ -9428,6 +10941,19 @@ rows:
         8/62 ~ 8/63 467 basalt grey ~ 80
         8/62 - 8/63 292 silver beige/basalt grey - 75
       min_conf: 454
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '388'
+      description: como green -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: "—"
+      text: W/61 - 7/62 388 como green - 31 —
+      continuation:
+      min_conf: 440
   disagreements:
   - part_no
   confidence: needs checking
@@ -9451,7 +10977,7 @@ rows:
   marker:
   part_no: '467'
   part_no_norm: '467'
-  description: basalt grey -
+  description: basalt grey
   quantity:
   applicability:
   applicability_inline: false
@@ -9483,12 +11009,26 @@ rows:
       continuation:
       min_conf: 440
     tesseract:
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '467'
+      description: basalt grey -
+      quantity:
+      applicability: 3/61 - 7/62 292 silver beige/basalt grey ~ 75
+      applicability_inline: false
+      type_and_model:
+      text: g/61 - 7/62 467 basalt grey - 80
+      continuation: 3/61 - 7/62 292 silver beige/basalt grey ~ 75
+      min_conf: 440
   disagreements:
   - part_no
   confidence: needs checking
   confidence_reasons:
   - only_text_layer
   - bad_shape
+  - colour_date_lines
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9506,7 +11046,7 @@ rows:
   marker:
   part_no: '292'
   part_no_norm: '292'
-  description: silver beige/basalt grey -
+  description: silver beige/basalt grey
   quantity:
   applicability:
   applicability_inline: false
@@ -9538,12 +11078,26 @@ rows:
       continuation:
       min_conf: 440
     tesseract:
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '467'
+      description: basalt grey ~
+      quantity:
+      applicability: 8/62 - 8/63 292 silver beige/basalt grey - 75
+      applicability_inline: false
+      type_and_model:
+      text: B/62 - 8/63 467 basalt grey ~ 80
+      continuation: 8/62 - 8/63 292 silver beige/basalt grey - 75
+      min_conf: 441
   disagreements:
   - part_no
   confidence: needs checking
   confidence_reasons:
   - only_text_layer
   - bad_shape
+  - colour_date_lines
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9564,17 +11118,16 @@ rows:
   description: Cover Driver's seat backrest
   quantity: '1'
   applicability: |-
-    from Chassis No. 1 160 001
-    9/63 - 7164 388 como green - 01
+    from Chassis No. 1 160001
+    9/63 - 7/64 388 como green - 41
     9/63 - 7164 467 basalt grey - 80
-    9/63 - 7164 292 silver beige/basalt grey - 75
-    8/64 - 307 mesh grey/grey - 83
-    8/65 - 492 aero papyrus white/steel - 72
+    9/63 - 7/64 292 silver beige/basalt grey - 75
   applicability_inline: false
   chassis_from:
-    printed: 1 160 001
-    seq: 1160001
-    format: 7-digit
+    printed: 1 160
+    seq:
+    format: 4-digit
+    note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
   chassis_to:
   chassis_ranges:
   option_codes: []
@@ -9634,11 +11187,31 @@ rows:
         9/63 - 7164 467 basalt grey ~ 80
         9/63 - 7/64 292 silver beige/basalt grey ~ 75
       min_conf: 266
-  disagreements:
-  - applicability
+    third:
+      key: A 20
+      key_prefix: A
+      marker:
+      part_no: 221881 805C
+      description: "{ Cover -- Driver’s seat backrest"
+      quantity: '1'
+      applicability: |-
+        from Chassis No. 1 160001
+        9/63 - 7/64 388 como green - 41
+        9/63 - 7164 467 basalt grey - 80
+        9/63 - 7/64 292 silver beige/basalt grey - 75
+      applicability_inline: false
+      type_and_model: 221-228, 241, 244
+      text: A20 | 221881 805C { Cover -- Driver’s seat backrest ..............00. 1 221-228, 241, 244
+      continuation: |-
+        from Chassis No. 1 160001
+        9/63 - 7/64 388 como green - 41
+        9/63 - 7164 467 basalt grey - 80
+        9/63 - 7/64 292 silver beige/basalt grey - 75
+      min_conf: 266
+  disagreements: []
   confidence: needs checking
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   - colour_date_lines
   status: unverified
   reviewed_by:
@@ -9689,6 +11262,19 @@ rows:
       text: B64 - 307 mesh grey/grey «83
       continuation:
       min_conf: 441
+    third:
+      key: 64
+      key_prefix:
+      marker:
+      part_no: '307'
+      description: mesh grey/grey =
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: B/64 - 307 mesh grey/grey = 83
+      continuation:
+      min_conf: 441
   disagreements:
   - part_no
   confidence: needs checking
@@ -9712,7 +11298,7 @@ rows:
   marker:
   part_no: 8165  493
   part_no_norm: '8165493'
-  description: aero balearic/sienna beige -
+  description: aero balearic/sienna beige
   quantity:
   applicability: |-
     8/65 — 493 aero balearic/sienna beige - 71
@@ -9762,6 +11348,23 @@ rows:
         8/65 — 493 aero balearic/sienna beige - 71
         8/65 ~ 494 mesh platinum/platinum silver ~ 70
       min_conf: 441
+    third:
+      key: 65
+      key_prefix:
+      marker:
+      part_no: '492'
+      description: aero papyrus white/steel -
+      quantity:
+      applicability: |-
+        8/65 - 493 aero balearic/sienna beige ~ 71
+        8/65 - 494 mesh platinum/platinum silver - 70
+      applicability_inline: false
+      type_and_model:
+      text: B/65 - 492 aero papyrus white/steel - 72
+      continuation: |-
+        8/65 - 493 aero balearic/sienna beige ~ 71
+        8/65 - 494 mesh platinum/platinum silver - 70
+      min_conf: 441
   disagreements:
   - part_no
   confidence: needs checking
@@ -9786,7 +11389,7 @@ rows:
   marker:
   part_no: 8165  494
   part_no_norm: '8165494'
-  description: mesh platinum/platinum silver -
+  description: mesh platinum/platinum silver
   quantity:
   applicability:
   applicability_inline: false
@@ -9898,6 +11501,25 @@ rows:
         from Chassis No, 971 550 261-274 —
         8/82 - 009 grey 58 - so, 94
       min_conf: 275
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 881 809 A
+      description: "| Cover — Passenger seat backrest"
+      quantity: '1'
+      applicability: |-
+        from Chassis No, 971 550
+        8/62 ~ 009 grey 58 - bo, 94
+      applicability_inline: false
+      type_and_model: |-
+        211-216, 231-238,
+        261-274 —
+      text: o 211 881 809 A | Cover — Passenger seat backrest ................ 1 211-216, 231-238,
+      continuation: |-
+        from Chassis No, 971 550 261-274 —
+        8/62 ~ 009 grey 58 - bo, 94
+      min_conf: 276
   disagreements:
   - applicability
   confidence: needs checking
@@ -9976,7 +11598,7 @@ rows:
   marker:
   part_no: '307'
   part_no_norm: '307'
-  description: mesh grey/grey -
+  description: mesh grey/grey
   quantity:
   applicability:
   applicability_inline: false
@@ -10020,6 +11642,19 @@ rows:
       text: a/64 307 mesh grey/grey - a3
       continuation:
       min_conf: 442
+    third:
+      key: 64
+      key_prefix:
+      marker:
+      part_no: '307'
+      description: mesh grey/grey - a3
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: a/64 ~ 307 mesh grey/grey - a3
+      continuation:
+      min_conf: 442
   disagreements:
   - part_no
   confidence: needs checking
@@ -10044,11 +11679,7 @@ rows:
   part_no_norm: 221881809A
   description: Cover - Passenger seat backrest
   quantity: '1'
-  applicability: |-
-    from Chassis No. 971 550 up to 1 160 000
-    8/62 - 8/63 38B como green - 01
-    8/62 - 8163 467 basalt grey - 80
-    8/62 - 8/63 292 silver beige/basalt grey - 75
+  applicability: from Chassis No. 971 550 up to 1 160 000
   applicability_inline: false
   chassis_from:
     printed: 971 550
@@ -10104,11 +11735,23 @@ rows:
       text: "~ 221 881 809 A | Cover — Passenger seat backres{ .............. 1 221-228, 241, 244"
       continuation: from Chassis No. 971 550 up fo 1 160 000
       min_conf: 276
-  disagreements:
-  - applicability
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 881 809 A
+      description: "| Cover - Passenger seat backrest"
+      quantity: '1'
+      applicability: from Chassis No. 971 550 up to 1 160 000
+      applicability_inline: false
+      type_and_model: 221-228, 241, 244
+      text: "~ 221 881 809 A | Cover - Passenger seat backrest .............. 1 221-228, 241, 244"
+      continuation: from Chassis No. 971 550 up to 1 160 000
+      min_conf: 277
+  disagreements: []
   confidence: needs checking
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   - colour_date_lines
   status: unverified
   reviewed_by:
@@ -10127,7 +11770,7 @@ rows:
   marker:
   part_no: '388'
   part_no_norm: '388'
-  description: como green -
+  description: como green
   quantity:
   applicability:
   applicability_inline: false
@@ -10159,12 +11802,30 @@ rows:
       text: B/62 - 8/63 388 como green - 81
       continuation:
       min_conf: 442
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '388'
+      description: como green -
+      quantity:
+      applicability: |-
+        3/62 - 8/62 467 basalt grey - 80
+        8/62 - 8/63 292 silver beige/basalt grey - 75
+      applicability_inline: false
+      type_and_model:
+      text: B/62- 8/63 | 388 como green - 81
+      continuation: |-
+        3/62 - 8/62 467 basalt grey - 80
+        8/62 - 8/63 292 silver beige/basalt grey - 75
+      min_conf: 454
   disagreements:
   - part_no
   confidence: needs checking
   confidence_reasons:
   - only_tesseract
   - bad_shape
+  - colour_date_lines
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -10299,6 +11960,19 @@ rows:
         9/63 ~ 7i6A 467 basalt grey - s0
         9/63 ~ 7/64 292 silver beige/basalt grey ~ 75
       min_conf: 264
+    third:
+      key: A 21
+      key_prefix: A
+      marker:
+      part_no: 221881 809C
+      description: "| Cover — Passenger seat backrest"
+      quantity: '1'
+      applicability: from Chassis No. 1 160001
+      applicability_inline: false
+      type_and_model: 221-228, 241, 244
+      text: A21 | 221881 809C | Cover — Passenger seat backrest ............... 1 221-228, 241, 244
+      continuation: from Chassis No. 1 160001
+      min_conf: 264
   disagreements:
   - applicability
   confidence: needs checking
@@ -10377,7 +12051,7 @@ rows:
   marker:
   part_no: '292'
   part_no_norm: '292'
-  description: silver beige/basalt grey -
+  description: silver beige/basalt grey
   quantity:
   applicability:
   applicability_inline: false
@@ -10432,7 +12106,7 @@ rows:
   marker:
   part_no: '307'
   part_no_norm: '307'
-  description: mesh grey/grey -
+  description: mesh grey/grey
   quantity:
   applicability: |-
     8/65 - 492 aero papyrus whife/steel - 72
@@ -10485,6 +12159,31 @@ rows:
         8/65 — 493 aero balearic/sienna beige - 71
         8/65 ~ 494 mesh platinum/platinum silver - 70
       min_conf: 440
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 963  764 388
+      description: como green - a!
+      quantity:
+      applicability: |-
+        9/63 - 7164 467 basalt grey - 50
+        9/63 - 7/64 292 silver beige/basalt grey - 75
+        8/64 - 307 mesh grey/grey - a3
+        8/65 - 492 aero papyrus white/steel - 72
+        8/65 - 493 aero balearic/sienna beige - 71
+        8/65 ~ 494 mesh platinum/platinum silver - 70
+      applicability_inline: false
+      type_and_model:
+      text: 963 - 7/64 388 como green - a!
+      continuation: |-
+        9/63 - 7164 467 basalt grey - 50
+        9/63 - 7/64 292 silver beige/basalt grey - 75
+        8/64 - 307 mesh grey/grey - a3
+        8/65 - 492 aero papyrus white/steel - 72
+        8/65 - 493 aero balearic/sienna beige - 71
+        8/65 ~ 494 mesh platinum/platinum silver - 70
+      min_conf: 442
   disagreements:
   - part_no
   confidence: needs checking
@@ -10563,7 +12262,7 @@ rows:
   marker:
   part_no: 8165  493
   part_no_norm: '8165493'
-  description: aero balearic/sienna beige -
+  description: aero balearic/sienna beige
   quantity:
   applicability: 8/65 - 494 mesh platinum/platinum silver - 70
   applicability_inline: false
@@ -10619,7 +12318,7 @@ rows:
   marker:
   part_no: 211 881 865 A
   part_no_norm: 211881865A
-  description: "= Stop ~ Backrest, front"
+  description: Stop ~ Backrest, front
   quantity: '1'
   applicability: ": trom Chassis No. 971 550"
   applicability_inline: false
@@ -10663,12 +12362,23 @@ rows:
       text: A22 211881865A = Stop ~ Backrest, front ........-.. 0c seer reece 221-228, 241, 244
       continuation: ": trom Chassis No. 971 550"
       min_conf: 351
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: A 22
+      key_prefix: A
+      marker:
+      part_no: 211881865A
+      description: Stop ~ Backrest, front
+      quantity:
+      applicability: from Chassis No. 971 550
+      applicability_inline: false
+      type_and_model:
+      text: A22 211881865A Stop ~ Backrest, front ........ 6 cece ee eee cece
+      continuation: from Chassis No. 971 550
+      min_conf: 351
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -10684,8 +12394,8 @@ rows:
   key: A 23
   key_prefix: A
   marker:
-  part_no: N 11 SSS 1
-  part_no_norm: N11SSS1
+  part_no: N 11 555 1
+  part_no_norm: N115551
   description: Washer 4.3 DIN 433
   quantity: '4'
   applicability:
@@ -10730,12 +12440,23 @@ rows:
       text: A23 N 1155541 Washer 4.3 DIN 433 ....... cece cee eee tenant
       continuation:
       min_conf: 350
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: A 23
+      key_prefix: A
+      marker:
+      part_no: N115551
+      description: Washer 4.3 DIN 433
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: A23 N115551 Washer 4.3 DIN 433 ...........c cece eee caaees
+      continuation:
+      min_conf: 350
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - part_no_confirmed_elsewhere
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -10797,6 +12518,19 @@ rows:
       text: Az N 13 967 1 Tapping screw, fillister head B 4.219 DIN 7981
       continuation: galvanized
       min_conf: 351
+    third:
+      key: A 24
+      key_prefix: A
+      marker:
+      part_no: N 13 967 1
+      description: Tapping screw, fillister head B 4.2*19 DIN 7981
+      quantity:
+      applicability: galvanized
+      applicability_inline: false
+      type_and_model:
+      text: A 24 N 13 967 1 Tapping screw, fillister head B 4.2*19 DIN 7981 ..
+      continuation: galvanized
+      min_conf: 325
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10864,12 +12598,23 @@ rows:
       text: '9/A25 211881895A Rubber buffer — Front seat ............00 000:'
       continuation: up to Chassis No. 971 549
       min_conf: 347
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: A 25
+      key_prefix: A
+      marker:
+      part_no: 211881895A
+      description: Rubber buffer — Front seat
+      quantity: "×"
+      applicability: up to Chassis No. 971 549
+      applicability_inline: false
+      type_and_model:
+      text: 9/A25 211881895A Rubber buffer — Front seat ......0..0.cseeeeeee . X
+      continuation: up to Chassis No. 971 549
+      min_conf: 347
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -10929,6 +12674,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 211 881 9897 Rubber buffer — Front seat ......
+      continuation: from Chassis No. 971 550
+      min_conf: 468
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 881 9897
+      description: Rubber buffer — Front seat
+      quantity: '4'
+      applicability: from Chassis No. 971 550
+      applicability_inline: false
+      type_and_model:
+      text: 211 881 9897 Rubber buffer — Front seat ...........-2--0-0--5 4
       continuation: from Chassis No. 971 550
       min_conf: 468
   disagreements:
@@ -11008,12 +12766,23 @@ rows:
         with folding backrest
         3/55 - 7/58 314 soft green ~ 77
       min_conf: 295
-  disagreements:
-  - part_no
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '221883021'
+      description: Seat. bench, front fin passenger comparfmeni]
+      quantity: '1'
+      applicability: with folding backrest
+      applicability_inline: false
+      type_and_model:
+      text: "-~ 221883021 Seat. bench, front fin passenger comparfmeni] .... 1 221"
+      continuation: with folding backrest
+      min_conf: 295
+  disagreements: []
   confidence: needs checking
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   - colour_date_lines
   status: unverified
   reviewed_by:
@@ -11091,11 +12860,27 @@ rows:
         up to Chassis No. 1 328 871
         3/55 - 7/58 260 light brown ~ 76
       min_conf: 295
-  disagreements:
-  - applicability
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221883021A
+      description: Seat bench, front (in passenger compartment)
+      quantity: '4'
+      applicability: |-
+        with folding backrest
+        up to Chassis No. 1 328 871
+      applicability_inline: false
+      type_and_model: 225, 241
+      text: "- 221.883021A Seat bench, front (in passenger compartment) .... 4 = 221, 225, 241"
+      continuation: |-
+        with folding backrest
+        up to Chassis No. 1 328 871
+      min_conf: 295
+  disagreements: []
   confidence: needs checking
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   - colour_date_lines
   status: unverified
   reviewed_by:
@@ -11114,7 +12899,7 @@ rows:
   marker:
   part_no: 3155 7158 260
   part_no_norm: '31557158260'
-  description: light brown -
+  description: light brown
   quantity:
   applicability: 8/58 - 2/61 303 blue-grey/dark grey - n
   applicability_inline: false
@@ -11146,6 +12931,19 @@ rows:
       continuation: 8/58 - 2/61 303 blue-grey/dark grey - n
       min_conf: 460
     tesseract:
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '260'
+      description: light brown ~
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 55 - 7/58 260 light brown ~ 76
+      continuation:
+      min_conf: 460
   disagreements:
   - part_no
   confidence: needs checking
@@ -11170,7 +12968,7 @@ rows:
   marker:
   part_no: '303'
   part_no_norm: '303'
-  description: blue-grey/dark grey -
+  description: blue-grey/dark grey
   quantity:
   applicability:
   applicability_inline: false
@@ -11202,6 +13000,19 @@ rows:
       text: ase 2/61 303 blue-grey/dark grey - 77
       continuation:
       min_conf: 460
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '303'
+      description: blue-grey/dark grey ~
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: W5E~ 2/61 303 blue-grey/dark grey ~ 77
+      continuation:
+      min_conf: 473
   disagreements:
   - part_no
   confidence: needs checking
@@ -11225,7 +13036,7 @@ rows:
   marker:
   part_no: '476'
   part_no_norm: '476'
-  description: caramel brown -
+  description: caramel brown
   quantity:
   applicability: |-
     3/61 - 7164 388 come green - 81
@@ -11273,6 +13084,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: B/SB = 2/61 476 caramel brown - 76
+      continuation:
+      min_conf: 460
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '476'
+      description: caramel brown-76 ©
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: B/SB 2/61 476 caramel brown-76 ©
       continuation:
       min_conf: 460
   disagreements:
@@ -11348,6 +13172,29 @@ rows:
         from Chassis No. 225 000 001
       min_conf: 285
     tesseract:
+    third:
+      key: 10
+      key_prefix:
+      marker:
+      part_no: 221883021B
+      description: "~ Seat bench, front {in passenger compartment)"
+      quantity: '1'
+      applicability: |-
+        with folding backrest
+        from Chassis No. 749 00f up to 1 328 871
+        |
+        3/61 ~_ 7/64 467 basalt grey - 80
+        from Chassis No. 225 000 001
+      applicability_inline: false
+      type_and_model: 225, 241
+      text: "-10 — 221883021B ~ Seat bench, front {in passenger compartment) .... 1 221, 225, 241"
+      continuation: |-
+        with folding backrest
+        from Chassis No. 749 00f up to 1 328 871
+        |
+        3/61 ~_ 7/64 467 basalt grey - 80
+        from Chassis No. 225 000 001
+      min_conf: 268
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -11411,10 +13258,34 @@ rows:
         ~ with folding backrest
         from Chassis No. 749 00f up to 1 328 871
       min_conf: 214
+    third:
+      key: 10
+      key_prefix:
+      marker:
+      part_no: 221883021B
+      description: "~ Seat bench, front {in passenger compartment)"
+      quantity: '1'
+      applicability: |-
+        with folding backrest
+        from Chassis No. 749 00f up to 1 328 871
+        |
+        3/61 ~_ 7/64 467 basalt grey - 80
+        from Chassis No. 225 000 001
+      applicability_inline: false
+      type_and_model: 225, 241
+      text: "-10 — 221883021B ~ Seat bench, front {in passenger compartment) .... 1 221, 225, 241"
+      continuation: |-
+        with folding backrest
+        from Chassis No. 749 00f up to 1 328 871
+        |
+        3/61 ~_ 7/64 467 basalt grey - 80
+        from Chassis No. 225 000 001
+      min_conf: 268
   disagreements: []
   confidence: needs checking
   confidence_reasons:
   - only_tesseract
+  - colour_date_lines
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -11432,7 +13303,7 @@ rows:
   marker:
   part_no: '467'
   part_no_norm: '467'
-  description: basalt grey -
+  description: basalt grey
   quantity:
   applicability: |-
     from Chassis No. 225 000 001
@@ -11504,7 +13375,7 @@ rows:
   marker:
   part_no: 8164  307
   part_no_norm: '8164307'
-  description: mesh-grey/grey -
+  description: mesh-grey/grey
   quantity:
   applicability:
   applicability_inline: false
@@ -11546,6 +13417,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: B61 ~ 7/64 388 como green - 281
+      continuation:
+      min_conf: 458
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 361  764 388
+      description: como green - 281
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 361 - 7/64 388 como green - 281
       continuation:
       min_conf: 458
   disagreements:
@@ -11615,6 +13499,21 @@ rows:
       text: 'Y61- 7/64 292 silver beige/basalt grey ~ 75 :'
       continuation:
       min_conf: 472
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '292'
+      description: silver beige/basalt grey -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: |-
+        ~
+        .
+      text: 61 - 7/44 292 silver beige/basalt grey - 75 ~
+      continuation: "."
+      min_conf: 458
   disagreements:
   - part_no
   confidence: needs checking
@@ -11638,7 +13537,7 @@ rows:
   marker:
   part_no: '492'
   part_no_norm: '492'
-  description: aeropapyrus while/steel -
+  description: aeropapyrus while/steel
   quantity:
   applicability:
   applicability_inline: false
@@ -11693,7 +13592,7 @@ rows:
   marker:
   part_no: 8165  494
   part_no_norm: '8165494'
-  description: ", mesh platinum/platinum silver -"
+  description: mesh platinum/platinum silver
   quantity:
   applicability: |-
     8/66 - 388 come green - e1
@@ -11799,6 +13698,19 @@ rows:
       text: a/66 - 388 como green -81
       continuation: 8/68 ~ - 467 basalt grey - 80
       min_conf: 457
+    third:
+      key: 66
+      key_prefix:
+      marker:
+      part_no: '388'
+      description: como green - 381
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 66 388 como green - 381
+      continuation:
+      min_conf: 464
   disagreements:
   - part_no
   confidence: needs checking
@@ -11823,7 +13735,7 @@ rows:
   marker:
   part_no: '292'
   part_no_norm: '292'
-  description: silver beige/basalt grey -
+  description: silver beige/basalt grey
   quantity:
   applicability:
   applicability_inline: false
@@ -11867,6 +13779,19 @@ rows:
       text: BI66 292 silver beige/basalt grey ~ 75
       continuation:
       min_conf: 458
+    third:
+      key: 66
+      key_prefix:
+      marker:
+      part_no: '467'
+      description: basalt grey -
+      quantity:
+      applicability: BISS - 292 silver beige/basalt grey - 75
+      applicability_inline: false
+      type_and_model:
+      text: B66 - 467 basalt grey - 0
+      continuation: BISS - 292 silver beige/basalt grey - 75
+      min_conf: 451
   disagreements:
   - part_no
   confidence: needs checking
@@ -11946,6 +13871,23 @@ rows:
         with folding backrest
         up to Chassis No. 1 328 871
       min_conf: 294
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 223 883 021
+      description: Seat bench, front (in passenger compartment) Lees
+      quantity: '1'
+      applicability: |-
+        _ with folding backrest
+        . up to Chassis No. 1 328 871
+      applicability_inline: false
+      type_and_model: 224, 228, 244
+      text: "- 223 883 021 Seat bench, front (in passenger compartment) Lees 1 | 223, 224, 228, 244"
+      continuation: |-
+        _ with folding backrest
+        . up to Chassis No. 1 328 871
+      min_conf: 285
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -11966,7 +13908,7 @@ rows:
   marker:
   part_no: 3161  764 388
   part_no_norm: '3161764388'
-  description: come green - a1
+  description: como green - a1
   quantity:
   applicability:
   applicability_inline: false
@@ -12010,6 +13952,19 @@ rows:
       text: abl — 7764 388 como green -s1
       continuation:
       min_conf: 456
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '388'
+      description: como green -3!
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Wb — 7/64 388 como green -3!
+      continuation:
+      min_conf: 456
   disagreements:
   - part_no
   confidence: needs checking
@@ -12033,7 +13988,7 @@ rows:
   marker:
   part_no: 3161  7164 467
   part_no_norm: '31617164467'
-  description: basalt grey -
+  description: basalt grey
   quantity:
   applicability:
   applicability_inline: false
@@ -12077,6 +14032,19 @@ rows:
       text: Wél = 7/64 . 467 basalt grey - 80
       continuation:
       min_conf: 456
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '467'
+      description: basalt grey -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Vel = 7/64 . 467 basalt grey - 50
+      continuation:
+      min_conf: 456
   disagreements:
   - part_no
   confidence: needs checking
@@ -12103,7 +14071,7 @@ rows:
   description: Seat bench, front (in passenger compartment)
   quantity: '1'
   applicability: |-
-    with folding backrest
+    _with folding backrest
     from Chassis No. 749 001 up to 1 328 871
     3/61 - 7/64 292 silver beige/basalt grey - 75
     from Chassis No. 225 000 001
@@ -12166,11 +14134,31 @@ rows:
         _with folding backrest
         from Chassis No. 749 001 up to 1 328 871
       min_conf: 293
-  disagreements:
-  - applicability
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 223 883021A
+      description: Seat bench, front (in passenger comparfment)
+      quantity: '1'
+      applicability: |-
+        _with folding backrest
+        from Chassis No. 749 001 up to 1 328 871
+        3/61 - 7/64 292 silver beige/basalt grey - 75
+        from Chassis No. 225 000 001
+      applicability_inline: false
+      type_and_model: 224, 228, 244 ~—
+      text: oo 223 883021A Seat bench, front (in passenger comparfment) .... 1 223, 224, 228, 244 ~—
+      continuation: |-
+        _with folding backrest
+        from Chassis No. 749 001 up to 1 328 871
+        3/61 - 7/64 292 silver beige/basalt grey - 75
+        from Chassis No. 225 000 001
+      min_conf: 271
+  disagreements: []
   confidence: needs checking
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   - colour_date_lines
   status: unverified
   reviewed_by:
@@ -12189,7 +14177,7 @@ rows:
   marker:
   part_no: 3461  774 292
   part_no_norm: '3461774292'
-  description: silver beige/basalt grey -
+  description: silver beige/basalt grey
   quantity:
   applicability: from Chassis No. 225 000 001
   applicability_inline: false
@@ -12248,7 +14236,7 @@ rows:
   marker:
   part_no: 8164 307
   part_no_norm: '8164307'
-  description: mesh-grey/grey - e3
+  description: mesh-grey/grey
   quantity:
   applicability: as ~ 492 aeropapyrus white/steel - 72
   applicability_inline: false
@@ -12292,6 +14280,19 @@ rows:
       text: B64 ~ 307 mesh-grey/grey - 53
       continuation: as ~ 492 aeropapyrus white/steel - 72
       min_conf: 456
+    third:
+      key: 64
+      key_prefix:
+      marker:
+      part_no: '307'
+      description: mesh-grey/grey -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: B64 ~ 307 mesh-grey/grey - 53
+      continuation:
+      min_conf: 456
   disagreements:
   - part_no
   confidence: needs checking
@@ -12315,7 +14316,7 @@ rows:
   marker:
   part_no: 8165  492
   part_no_norm: '8165492'
-  description: aeropapyrus white/steel -
+  description: aeropapyrus white/steel
   quantity:
   applicability:
   applicability_inline: false
@@ -12347,6 +14348,19 @@ rows:
       continuation:
       min_conf: 456
     tesseract:
+    third:
+      key: 65
+      key_prefix:
+      marker:
+      part_no: '492'
+      description: aeropapyrus white/steel -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: B65 - _ 492 aeropapyrus white/steel - 72
+      continuation:
+      min_conf: 457
   disagreements:
   - part_no
   confidence: needs checking
@@ -12370,7 +14384,7 @@ rows:
   marker:
   part_no: 8165  493
   part_no_norm: '8165493'
-  description: aerobalearic/sienna beige -
+  description: aerobalearic/sienna beige
   quantity:
   applicability:
   applicability_inline: false
@@ -12414,12 +14428,32 @@ rows:
       text: a/65 - 493 aerobalearic/sienna beige ~ 71
       continuation:
       min_conf: 456
+    third:
+      key: 5
+      key_prefix:
+      marker:
+      part_no: '493'
+      description: aerobalearic/sienna beige ~71_
+      quantity:
+      applicability: |-
+        8/65 ~ 494 mesh platinum/platinum silver ~ 70
+        8/86 - 388 comogreen-381 |
+        8/66 - 467 basalt grey - so
+      applicability_inline: false
+      type_and_model:
+      text: a/é5 - 493 aerobalearic/sienna beige ~71_
+      continuation: |-
+        8/65 ~ 494 mesh platinum/platinum silver ~ 70
+        8/86 - 388 comogreen-381 |
+        8/66 - 467 basalt grey - so
+      min_conf: 457
   disagreements:
   - part_no
   confidence: needs checking
   confidence_reasons:
   - part_no_differs
   - bad_shape
+  - colour_date_lines
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -12437,7 +14471,7 @@ rows:
   marker:
   part_no: '494'
   part_no_norm: '494'
-  description: mesh platinum/platinum silver -
+  description: mesh platinum/platinum silver
   quantity:
   applicability:
   applicability_inline: false
@@ -12571,7 +14605,7 @@ rows:
   marker:
   part_no: '292'
   part_no_norm: '292'
-  description: silver beige/basalt grey -
+  description: silver beige/basalt grey
   quantity:
   applicability:
   applicability_inline: false
@@ -12613,6 +14647,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: B65 = 292 silver beige/basalt grey - 75
+      continuation:
+      min_conf: 456
+    third:
+      key: A 665
+      key_prefix: A
+      marker:
+      part_no: '292'
+      description: silver beige/basalt grey -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: A665 ~ 292 silver beige/basalt grey - 75
       continuation:
       min_conf: 456
   disagreements:
@@ -12701,6 +14748,25 @@ rows:
         3/50 - 7/58 041 black
         6/58 ~ 7/64 00? grey 58 ~ 20
       min_conf: 291
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 231 883021B
+      description: Seat-bench, front in toad compartment
+      quantity: '1'
+      applicability: |-
+        with folding backrest
+        up to Chassis No. 236 190 000
+        3/50 - 7/58 041 black
+      applicability_inline: false
+      type_and_model: '235'
+      text: "- 231 883021B Seat-bench, front in toad compartment .... es ew He 1 231, 235"
+      continuation: |-
+        with folding backrest
+        up to Chassis No. 236 190 000
+        3/50 - 7/58 041 black
+      min_conf: 288
   disagreements:
   - applicability
   confidence: needs checking
@@ -12811,6 +14877,19 @@ rows:
       continuation:
       min_conf: 456
     tesseract:
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '009'
+      description: grey 58 ~ a0
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: G/58 = 7/84 009 grey 58 ~ a0
+      continuation:
+      min_conf: 457
   disagreements:
   - part_no
   confidence: needs checking
@@ -12903,6 +14982,29 @@ rows:
         8/64 - 307 mesh grey/grey - 83
         8/66 - 041 . black
         : 8/66 - 009 grey 58 - 80
+      min_conf: 361
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 231 883021 C
+      description: Seat bench, front in load compartment
+      quantity: '1'
+      applicability: |-
+        with folding backrest :
+        "from Chassis No. 235 000 001
+        8/64 - 307. mesh grey/grey - 83
+        8/66 - ~ 041-— black »
+        8/66 - | ~ 009 grey 58-80
+      applicability_inline: false
+      type_and_model: 231, 235
+      text: "- 231 883021 C Seat bench, front in load compartment ......... 1 231, 235"
+      continuation: |-
+        with folding backrest :
+        "from Chassis No. 235 000 001
+        8/64 - 307. mesh grey/grey - 83
+        8/66 - ~ 041-— black »
+        8/66 - | ~ 009 grey 58-80
       min_conf: 361
   disagreements:
   - applicability
@@ -13050,6 +15152,27 @@ rows:
         8/58 - 7/64 009 grey 58-20
         8/64 - 7/66 307 mesh grey/grey - 83
       min_conf: 31
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 233 883021 A
+      description: "= Seat bench, front (in load compartment) . Leeee"
+      quantity: '1'
+      applicability: |-
+        with folding backrest
+        up to Chassis No. 236 190 000
+        8/58 - 7/64 009 grey 58-80
+        8/64 - 7/66 307. —~mesh grey/grey - 83
+      applicability_inline: false
+      type_and_model: 233, 234, 237, 238
+      text: "-_ - 233 883021 A = Seat bench, front (in load compartment) . Leeee 1 - 233, 234, 237, 238"
+      continuation: |-
+        with folding backrest
+        up to Chassis No. 236 190 000
+        8/58 - 7/64 009 grey 58-80
+        8/64 - 7/66 307. —~mesh grey/grey - 83
+      min_conf: 23
   disagreements:
   - applicability
   confidence: needs checking
@@ -13073,21 +15196,13 @@ rows:
   marker:
   part_no: 233 883 021 B
   part_no_norm: 233883021B
-  description: Seat bench, front in load con:ipartment
+  description: Seat bench, front in load compartment
   quantity: '1'
   applicability: |-
-    with folding backrest
-    up to Chassis No. 347 810
-    3/50 - 7/58 041 black
-    from Chassis No. 237 000 001
-    8/66 - 009 grey 58- 80
-    8/66 - 307 mesh grey/grey - 83
+    : with folding backrest | |
+    | up to Chassis No. 347 810
   applicability_inline: false
   chassis_from:
-    printed: 237 000 001
-    seq:
-    format: 9-digit
-    note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
   chassis_to:
     printed: 347 810
     seq: 347810
@@ -13148,11 +15263,30 @@ rows:
         with folding backrest ’
         up to Chassis No. 347 810
       min_conf: 359
-  disagreements:
-  - applicability
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 233 883021B
+      description: "= Seat bench, front in load compartment"
+      quantity: '1'
+      applicability: |-
+        : with folding backrest | |
+        | up to Chassis No. 347 810
+      applicability_inline: false
+      type_and_model: |-
+        233, 234, 237, 238 7
+        _ OO
+        |
+      text: "—- 233 883021B = Seat bench, front in load compartment ......... 1 233, 234, 237, 238 7"
+      continuation: |-
+        : with folding backrest | | oo _ OO
+        | up to Chassis No. 347 810 |
+      min_conf: 360
+  disagreements: []
   confidence: needs checking
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   - colour_date_lines
   status: unverified
   reviewed_by:
@@ -13215,6 +15349,19 @@ rows:
         from Chassis No. 237 000 001
         8/66 - 009 grey 58 - 80
         8/66 ~ 307 mesh grey/grey - 83
+      min_conf: 100
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '041'
+      description: black
+      quantity:
+      applicability: _ from Chassis No. 237 000 001
+      applicability_inline: false
+      type_and_model:
+      text: Ne 3/50 . 7/58 041 black
+      continuation: _ from Chassis No. 237 000 001
       min_conf: 100
   disagreements:
   - part_no
@@ -13305,6 +15452,25 @@ rows:
         from Chassis No. 374 811 up to 1 144 281
         8/58 - 2/61 303 blue-grey/dark grey ~ 77
       min_conf: 360
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 241 883 021
+      description: Seat bench, front (in passenger compartment)
+      quantity: '1'
+      applicability: |-
+        with folding backrest
+        from Chassis No. 374 811 up to 1 444 281
+        8/58 - 2/61 303 blue-grey/dark grey - 77
+      applicability_inline: false
+      type_and_model: '241'
+      text: "- 241 883 021 Seat bench, front (in passenger compartment) bees 1 241"
+      continuation: |-
+        with folding backrest
+        from Chassis No. 374 811 up to 1 444 281
+        8/58 - 2/61 303 blue-grey/dark grey - 77
+      min_conf: 360
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -13326,16 +15492,12 @@ rows:
   marker:
   part_no: 281 883 021
   part_no_norm: '281883021'
-  description: Seat bench, front (for t~o persons)
+  description: Seat bench, front (for two persons)
   quantity: '1'
   applicability: |-
-    in passenger· compartment
-    up lo Chassis No. 226 190 000
-    3/61 - 7/64 388 como green - 81
-    3/61 - 7/64 467 basalt grey - 80
-    8/64 - 7/66 307 mesh grey/grey - 83
-    8/65 - 7/66 492 aeropapyrus white/steel - 72
-    8/65 - 7/66 493 aerobalearic/sienna beige - 71
+    _
+    in passenger compartment
+    . up fo Chassis No. 226 190 000
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -13395,11 +15557,29 @@ rows:
         in passenger compartment
         up fo Chassis No. 226 190 000
       min_conf: 359
-  disagreements:
-  - applicability
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 281 883 021
+      description: Seat bench, front (for two persons)
+      quantity: '1'
+      applicability: |-
+        _
+        in passenger compartment
+        . up fo Chassis No. 226 190 000
+      applicability_inline: false
+      type_and_model: 251, 281, 285
+      text: "- — 281 883 021 Seat bench, front (for two persons) ...........-. 1 =~: 251, 281, 285"
+      continuation: |-
+        _
+        in passenger compartment oe
+        . up fo Chassis No. 226 190 000
+      min_conf: 359
+  disagreements: []
   confidence: needs checking
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   - colour_date_lines
   status: unverified
   reviewed_by:
@@ -13418,7 +15598,7 @@ rows:
   marker:
   part_no: '388'
   part_no_norm: '388'
-  description: como green -
+  description: como green
   quantity:
   applicability: |-
     3/61 - 7/64 467 basalt grey - 80
@@ -13462,6 +15642,23 @@ rows:
         / 8/65 ~ 7/66 492 aeropapyrus white/steel - 72
         | 8/65 ~ 7/66 493 aerobalearic/sienna beige - 71
       min_conf: 522
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 3461  764  388
+      description: como green =
+      quantity:
+      applicability: |-
+        3/61 - 7/64 467 basalt grey - 80
+        ; 8/64 - 7/66 307 mesh grey/grey - 83
+      applicability_inline: false
+      type_and_model:
+      text: 3461 - 7/64 _ 388 como green = 81
+      continuation: |-
+        3/61 - 7/64 467 basalt grey - 80
+        ; 8/64 - 7/66 307 mesh grey/grey - 83
+      min_conf: 513
   disagreements:
   - part_no
   confidence: needs checking
@@ -13579,6 +15776,51 @@ rows:
         8/66 ~ 492 aeropapyrus white/steel - 72 oo
         8/66 - 493 aerobalearic/sienna beige - 71
       min_conf: 110
+    third:
+      key: 7
+      key_prefix:
+      marker:
+      part_no: 281 883 021 A
+      description: Seat bench, front (in passenger. compartment), Lee
+      quantity: '4'
+      applicability: |-
+        (for two persons)
+        up to Chassis No. 749 000
+        8/58 - 2/61 476 caramel-brown - 76
+        |
+        from Chassis No. 226 000 001
+        8/65 - 494 mesh platinum/platinum silver - 70
+        .
+        8/66 - 476 caramel brown - 76
+        8/66 - 3388 ~=como green - 81
+        8/66 - 467 basalt grey - 80
+        8/66 - 307 mesh-grey/grey ~ 83
+        8/66 - - 492 aeropapyrus white/steel - 72 .
+        8/66 - 493 aerobalearic/sienna beige - 71
+      applicability_inline: false
+      type_and_model: |-
+        251, 281, 285
+        a
+        | a
+        ;
+        ee
+        | :
+      text: mo NO . 7 ——- 281 883 021 A Seat bench, front (in passenger. compartment), Lee 4 251, 281, 285
+      continuation: |-
+        (for two persons)
+        up to Chassis No. 749 000
+        8/58 - 2/61 476 caramel-brown - 76
+        |
+        from Chassis No. 226 000 001 a
+        8/65 - 494 mesh platinum/platinum silver - 70 | a
+        .
+        8/66 - 476 caramel brown - 76 ;
+        8/66 - 3388 ~=como green - 81
+        8/66 - 467 basalt grey - 80
+        8/66 - 307 mesh-grey/grey ~ 83
+        8/66 - - 492 aeropapyrus white/steel - 72 . ee
+        8/66 - 493 aerobalearic/sienna beige - 71 | :
+      min_conf: 24
   disagreements:
   - applicability
   confidence: needs checking
@@ -13602,7 +15844,7 @@ rows:
   marker:
   part_no: 8166  388
   part_no_norm: '8166388'
-  description: como green -
+  description: como green
   quantity:
   applicability: |-
     8/66 - 467 basalt grey - 80
@@ -13643,6 +15885,23 @@ rows:
         8/66 - 492 aeropapyrus white/steel - 72
       min_conf: 522
     tesseract:
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 3461  764  388
+      description: como green =
+      quantity:
+      applicability: |-
+        3/61 - 7/64 467 basalt grey - 80
+        ; 8/64 - 7/66 307 mesh grey/grey - 83
+      applicability_inline: false
+      type_and_model:
+      text: 3461 - 7/64 _ 388 como green = 81
+      continuation: |-
+        3/61 - 7/64 467 basalt grey - 80
+        ; 8/64 - 7/66 307 mesh grey/grey - 83
+      min_conf: 513
   disagreements:
   - part_no
   confidence: needs checking
@@ -13667,7 +15926,7 @@ rows:
   marker:
   part_no: 8166  493
   part_no_norm: '8166493'
-  description: aerobalearic/sienna beige -
+  description: aerobalearic/sienna beige
   quantity:
   applicability:
   applicability_inline: false
@@ -13699,6 +15958,19 @@ rows:
       continuation:
       min_conf: 521
     tesseract:
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '493'
+      description: aerobalearic/sienna beige -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 7 8/65 - 7/66 493 aerobalearic/sienna beige - 71
+      continuation:
+      min_conf: 11
   disagreements:
   - part_no
   confidence: needs checking
@@ -13789,6 +16061,25 @@ rows:
         8/58 - 2/61 303 blue-grey/dark grey - 77
         3/61 - 7/63 292 silver beige/basalt grey ~ 75
       min_conf: 357
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 251 883021
+      description: "== Seat bench, front (for two persons)"
+      quantity: '1'
+      applicability: |-
+        . in passenger compartment
+        | from Chassis No. 374 811 up to 1 144 281
+        8/58 - 2/61 303. blue-grey/dark grey - 77
+      applicability_inline: false
+      type_and_model: '251'
+      text: "- 251 883021 == Seat bench, front (for two persons) ......... wee 1 251"
+      continuation: |-
+        . in passenger compartment
+        | from Chassis No. 374 811 up to 1 144 281
+        8/58 - 2/61 303. blue-grey/dark grey - 77
+      min_conf: 357
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -13858,6 +16149,19 @@ rows:
         ,
         Folding backrest mounting
       min_conf: 296
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N108401
+      description: Screw, fillister head AMBX18 DIN@S—
+      quantity: '2'
+      applicability: Folding backrest mounting
+      applicability_inline: false
+      type_and_model: 224-244.
+      text: N108401 Screw, fillister head AMBX18 DIN@S—........ 2 224-244.
+      continuation: Folding backrest mounting
+      min_conf: 534
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -13882,10 +16186,7 @@ rows:
   quantity: '1'
   applicability: |-
     up to Chassis No. 226 190 000
-    8/58 - 7/6" 009 grey 58-80
-    3/61 - 7/64 388 como green - s1
-    3/61 - 7/6" 467 basalt grey - 80
-    8/64 - 7/6d 008 grey 64 -'83
+    _
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -13945,11 +16246,27 @@ rows:
         up to Chassis No. 226 190 000
         -_
       min_conf: 309
-  disagreements:
-  - applicability
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 281 883 081
+      description: Arm rest —Front seat bench
+      quantity:
+      applicability: |-
+        up to Chassis No. 226 190 000
+        _
+      applicability_inline: false
+      type_and_model: 235, 251, 281, 285
+      text: 281 883 081 Arm rest —Front seat bench .........ccececeeeee 1-234, 235, 251, 281, 285
+      continuation: |-
+        up to Chassis No. 226 190 000
+        _
+      min_conf: 362
+  disagreements: []
   confidence: needs checking
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   - colour_date_lines
   status: unverified
   reviewed_by:
@@ -13968,7 +16285,7 @@ rows:
   marker:
   part_no: '009'
   part_no_norm: '009'
-  description: grey 58 -
+  description: grey 58
   quantity: '7'
   applicability:
   applicability_inline: false
@@ -14000,6 +16317,19 @@ rows:
       text: a8 - 7/64 009 grey 58 - 6 7
       continuation:
       min_conf: 473
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '009'
+      description: grey 58 - a0
+      quantity:
+      applicability: "-"
+      applicability_inline: false
+      type_and_model:
+      text: a/S8 - 7/64 — 009 grey 58 - a0 ,
+      continuation: "-"
+      min_conf: 474
   disagreements:
   - part_no
   confidence: needs checking
@@ -14057,6 +16387,19 @@ rows:
         3/61 - 7/64 467 basalt grey - eo
         ;
       min_conf: 471
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '388'
+      description: como green -s1
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: V6) - 7/64 388 como green -s1
+      continuation:
+      min_conf: 472
   disagreements:
   - part_no
   confidence: needs checking
@@ -14113,6 +16456,19 @@ rows:
       text: 'B64 - 7/66 008. grey 64-3 a :'
       continuation:
       min_conf: 473
+    third:
+      key: 64
+      key_prefix:
+      marker:
+      part_no: 7166 Q08
+      description: grey 64-43
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: ", :"
+      text: 'M64 ~ 7166 Q08. grey 64-43 7 | | , :'
+      continuation:
+      min_conf: 470
   disagreements:
   - part_no
   confidence: needs checking
@@ -14136,7 +16492,7 @@ rows:
   marker:
   part_no: 281 883 081 A
   part_no_norm: 281883081A
-  description: Arm rest - Front seat bend
+  description: Arm rest - Front seat end
   quantity: '1'
   applicability: |-
     from Chassis No. 226 190 000
@@ -14194,6 +16550,19 @@ rows:
         from Chassis No, 226 190 000
         8/85 ~ 691 platinum silver - 70
       min_conf: 307
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 281 883 081 A
+      description: Arm rest — Front seat bench . eee car eencerasees
+      quantity: '1'
+      applicability: "| from Chassis No, 226 190000"
+      applicability_inline: false
+      type_and_model: 251, 281, 285
+      text: ". 281 883 081 A Arm rest — Front seat bench . eee car eencerasees 1 251, 281, 285"
+      continuation: "| from Chassis No, 226 190000"
+      min_conf: 288
   disagreements:
   - applicability
   confidence: needs checking
@@ -14217,7 +16586,7 @@ rows:
   marker:
   part_no: 8165  642
   part_no_norm: '8165642'
-  description: steel - n
+  description: steel
   quantity:
   applicability: 8/65 - 661 sienna beige - 11
   applicability_inline: false
@@ -14261,6 +16630,19 @@ rows:
       text: aes ~ 642 steel - 72
       continuation:
       min_conf: 471
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '642'
+      description: steel -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: co 642 steel - 7
+      continuation:
+      min_conf: 510
   disagreements:
   - part_no
   confidence: needs checking
@@ -14317,6 +16699,19 @@ rows:
       text: a/65 - 661 sienna beige -71-
       continuation:
       min_conf: 472
+    third:
+      key: 65
+      key_prefix:
+      marker:
+      part_no: '661'
+      description: sienna beige -
+      quantity:
+      applicability: ".. ‘ ;"
+      applicability_inline: false
+      type_and_model: a ; wo
+      text: "| O65 ~ 661 sienna beige - 71"
+      continuation: ".. ‘ ; a ; wo"
+      min_conf: 426
   disagreements:
   - part_no
   confidence: needs checking
@@ -14384,6 +16779,19 @@ rows:
       text: oo. N 11 963 2 Screw, countersunk raised head BM 5X28 DIN 91 2 251, 261, 285
       continuation: "="
       min_conf: 286
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N119632
+      description: Screw, countersunk raised head BM 5X28 DIN
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 251, 281. 285
+      text: "= N119632- Screw, countersunk raised head BM 5X28 DIN 91° 2) 251, 281. 285"
+      continuation:
+      min_conf: 311
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -14453,6 +16861,23 @@ rows:
       text: "+ 221 883 305 A Spring core — Front seat bench .............46. 1 221-244"
       continuation: up to Chassis No. 1 144 281 .
       min_conf: 299
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 224883305A
+      description: Spring core — Front seat bench
+      quantity:
+      - '0'
+      - '1'
+      applicability: up to Chassis No. 1 144 281
+      applicability_inline: false
+      type_and_model: |-
+        224-266 | | :
+        | ,
+      text: '224.883305A Spring core — Front seat bench ...........00008 0 1 224-266 | | :'
+      continuation: up to Chassis No. 1 144 281 | ,
+      min_conf: 514
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -14528,6 +16953,19 @@ rows:
         ,
         from Chassis No. 1 144 282 up to 226 190 000
       min_conf: 285
+    third:
+      key: 24
+      key_prefix:
+      marker:
+      part_no: 883 305B
+      description: Spring core ~ Front seat bench
+      quantity: '1'
+      applicability: "| from Chassis No. 1 144 282 up to 226 190 000."
+      applicability_inline: false
+      type_and_model: 221, 225, 241
+      text: '24 . 883 305B Spring core ~ Front seat bench ............e00: 1 221, 225, 241'
+      continuation: "| from Chassis No. 1 144 282 up to 226 190 000."
+      min_conf: 301
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -14600,6 +17038,23 @@ rows:
         . from Chassis No. 227 000 001
         ;
       min_conf: 257
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 883305D
+      description: Spring core — Front seat bench
+      quantity:
+      applicability: "‘ from Chassis No. 227 000 001"
+      applicability_inline: false
+      type_and_model: |-
+        225, 244
+        :
+      text: 221 883305D Spring core — Front seat bench ........-.eecee. 1-224, 225, 244
+      continuation: |-
+        ‘ from Chassis No. 227 000 001
+        :
+      min_conf: 432
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -14673,6 +17128,19 @@ rows:
       text: "= 221 883 341A = Spring core — Front seat bench backrest ......... 1 221-244"
       continuation: ", up to Chassis No. 1 144 281"
       min_conf: 298
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221  883 341A
+      description: Spring core — Front seat bench backrest
+      quantity: '1'
+      applicability: up to Chassis No. 1 144 281
+      applicability_inline: false
+      type_and_model: 221-244
+      text: ": ™ 221 . 883 341A Spring core — Front seat bench backrest ......... 1 221-244"
+      continuation: up to Chassis No. 1 144 281
+      min_conf: 267
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -14750,12 +17218,23 @@ rows:
       text: ": - 221 883 341.B Spring core — Front seat bench backrest ......... 1 221, 225, 241 a"
       continuation: ". “from Chassis No. 1 144 282 up to 225 190 000 NL"
       min_conf: 261
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 883 341B
+      description: Spring core — Front seat bench backrest
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 221, 225, 241 ia
+      text: "- 221 883 341.B Spring core — Front seat bench backrest ......... 1 221, 225, 241 ia"
+      continuation:
+      min_conf: 306
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -14825,6 +17304,21 @@ rows:
         a
         from Chassis No. 226 000 001
       min_conf: 430
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221883341 C
+      description: "= Spring core ~ Front seat bench backrest"
+      quantity: '1'
+      applicability: "."
+      applicability_inline: false
+      type_and_model: 221, 225, 241
+      text: ". 221883341 C = Spring core ~ Front seat bench backrest ......... 1 221, 225, 241"
+      continuation: |-
+        .
+        |
+      min_conf: 385
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -14889,11 +17383,23 @@ rows:
       text: 1h ~ 221883345 Spring core -- Front seat bench backrest ......... 1 221-244
       continuation:
       min_conf: 282
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 883 345A
+      description: "= Spring core ~ Front seat bench backrest"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 221-244
+      text: 1h 221 883 345A = Spring core ~ Front seat bench backrest ......... 1. =. - 221-244
+      continuation:
+      min_conf: 286
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -14911,7 +17417,7 @@ rows:
   marker:
   part_no: 221 883 807
   part_no_norm: '221883807'
-  description: Grab handle - Front se11t bench
+  description: Grab handle - Front seat bench
   quantity: '1'
   applicability: from Chassis No. 784 001 up to 1 144 281
   applicability_inline: false
@@ -14961,6 +17467,21 @@ rows:
       text: "- 221 883 807 Grab handle — Front seat bench ............04.- 1 221-244"
       continuation: from Chassis No. 784 001 up to 1 144 281
       min_conf: 308
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '224883807'
+      description: Grab handle — Front seat bench
+      quantity:
+      - '0'
+      - '1'
+      applicability: "| from Chassis No. 784 001 up to 1 144 281"
+      applicability_inline: false
+      type_and_model: 229-244
+      text: "“= 224883807 Grab handle — Front seat bench ............002. 0 1 229-244"
+      continuation: "| from Chassis No. 784 001 up to 1 144 281"
+      min_conf: 291
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -15034,14 +17555,26 @@ rows:
         8/63 - 466 silver beige - 75, 60, 81, 83
         8/65 ~ 691 platinum silver - 70 ,
       min_conf: 289
+    third:
+      key: 15
+      key_prefix:
+      marker:
+      part_no: 221883 B07 A
+      description: Grab handle ~ Front seat bench
+      quantity: '1'
+      applicability: from Chassis No. 1 144 282
+      applicability_inline: false
+      type_and_model: 221-244
+      text: 15 221883 B07 A Grab handle ~ Front seat bench ............... 1 221-244
+      continuation: from Chassis No. 1 144 282
+      min_conf: 286
   disagreements:
   - part_no
-  - applicability
   confidence: needs checking
   confidence_reasons:
   - part_no_differs
   - bad_shape
-  - applicability_differs
+  - third_reading_decided
   - colour_date_lines
   status: unverified
   reviewed_by:
@@ -15060,7 +17593,7 @@ rows:
   marker:
   part_no: '466'
   part_no_norm: '466'
-  description: silver beige - 75, 80, 81, a3
+  description: silver beige - 75, 80, 81,
   quantity:
   applicability: 8/65 - 691 platinum silver - 10
   applicability_inline: false
@@ -15092,6 +17625,19 @@ rows:
       continuation: 8/65 - 691 platinum silver - 10
       min_conf: 472
     tesseract:
+    third:
+      key: 683
+      key_prefix:
+      marker:
+      part_no: '466'
+      description: silver beige - 75, 80, 81,
+      quantity:
+      applicability: 8/65 ~. 691 platinum silver - 70. .
+      applicability_inline: false
+      type_and_model:
+      text: W683 - . 466 silver beige - 75, 80, 81, 83 -
+      continuation: 8/65 ~. 691 platinum silver - 70. .
+      min_conf: 473
   disagreements:
   - part_no
   confidence: needs checking
@@ -15116,7 +17662,7 @@ rows:
   marker:
   part_no: '642'
   part_no_norm: '642'
-  description: steel - n
+  description: steel
   quantity:
   applicability: '8/65 ~ 661 sienna beige -7:'
   applicability_inline: false
@@ -15160,6 +17706,19 @@ rows:
       text: 65. ~ 642 | steel - 72
       continuation: '8/65 ~ 661 sienna beige -7:'
       min_conf: 472
+    third:
+      key: 65
+      key_prefix:
+      marker:
+      part_no: '642'
+      description: steel -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: a/65. ~ 642 steel - 72
+      continuation:
+      min_conf: 472
   disagreements:
   - part_no
   confidence: needs checking
@@ -15183,7 +17742,7 @@ rows:
   marker:
   part_no: 8165  661
   part_no_norm: '8165661'
-  description: sienna beige -
+  description: sienna beige
   quantity:
   applicability:
   applicability_inline: false
@@ -15215,6 +17774,19 @@ rows:
       continuation:
       min_conf: 470
     tesseract:
+    third:
+      key: 65
+      key_prefix:
+      marker:
+      part_no: '661'
+      description: 'sienna beige -7:'
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 'B65 - 661 sienna beige -7:'
+      continuation:
+      min_conf: 470
   disagreements:
   - part_no
   confidence: needs checking
@@ -15276,6 +17848,19 @@ rows:
       continuation: from Chassis No. 784 001 up to 1 144 281
       min_conf: 472
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 281 883 807
+      description: Grab handle — Front seat bench (for two persons)
+      quantity: '1'
+      applicability: from Chassis No. 784 001 up to 1 144 281
+      applicability_inline: false
+      type_and_model: 251, 281, 285
+      text: "- ~ 281 883 807 Grab handle — Front seat bench (for two persons) 1 251, 281, 285"
+      continuation: from Chassis No. 784 001 up to 1 144 281
+      min_conf: 392
+    third:
       key:
       key_prefix:
       marker:
@@ -15380,6 +17965,32 @@ rows:
         8/65 - 642 steel - 72
         8/65 - 661 sienna beige - 71
       min_conf: 391
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 281 883 807 A
+      description: Grab handle — Front seat bench (for two persons)
+      quantity: '1'
+      applicability: |-
+        from Chassis No. 1 144 282
+        8/63 - 466 silver beige - 75, 80, 81, 83
+        8/65 - 691 platinum silver - 70
+        8/65 - 642 steel - 72
+        8/65 - 661 sienna beige - 71
+      applicability_inline: false
+      type_and_model: |-
+        251,281,285
+        7 be :
+        |
+      text: "- 281 883 807 A Grab handle — Front seat bench (for two persons) 1 251,281,285"
+      continuation: |-
+        from Chassis No. 1 144 282
+        8/63 - 466 silver beige - 75, 80, 81, 83 7 be :
+        8/65 - 691 platinum silver - 70 |
+        8/65 - 642 steel - 72
+        8/65 - 661 sienna beige - 71
+      min_conf: 391
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -15450,6 +18061,23 @@ rows:
       type_and_model: 221-244
       text: "- 221 883 809 Grab handle — Folding backrest ................ 1 221-244"
       continuation: from Chassis No. 784 001 up to 1 144 281
+      min_conf: 390
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 883 809
+      description: Grab handle — Folding backrest
+      quantity: '1'
+      applicability: |-
+        |
+        from Chassis No. 784 001 up to 1 144 281
+      applicability_inline: false
+      type_and_model: 221-244
+      text: "- 221 883 809 Grab handle — Folding backrest ................ 1 221-244"
+      continuation: |-
+        |
+        from Chassis No. 784 001 up to 1 144 281
       min_conf: 390
   disagreements: []
   confidence: readings agree
@@ -15550,6 +18178,23 @@ rows:
         from Chassis No. 1 144 282 a
         8/63 - 466 silver beige - 75, 80, a1, 83 nS
       min_conf: 382
+    third:
+      key: 16
+      key_prefix:
+      marker:
+      part_no: 221 883 809A
+      description: "= Grab handle — Folding backrest"
+      quantity: '1'
+      applicability: |-
+        from Chassis No. 1 144 282
+        8/63 - 466 silver beige ~ 75, 80, 81, 83 ©
+      applicability_inline: false
+      type_and_model: 221-244
+      text: 16 221 883 809A = Grab handle — Folding backrest ................ 1 221-244
+      continuation: |-
+        from Chassis No. 1 144 282
+        8/63 - 466 silver beige ~ 75, 80, 81, 83 ©
+      min_conf: 382
   disagreements:
   - applicability
   confidence: needs checking
@@ -15573,7 +18218,7 @@ rows:
   marker:
   part_no: '691'
   part_no_norm: '691'
-  description: platinum silver -
+  description: platinum silver
   quantity:
   applicability:
   applicability_inline: false
@@ -15605,6 +18250,19 @@ rows:
       text: Ne 8/65 - 691 platinum silver - 70
       continuation:
       min_conf: 105
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '691'
+      description: platinum silver -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Nee 8/65 - 691 platinum silver - 70
+      continuation:
+      min_conf: 107
   disagreements:
   - part_no
   confidence: needs checking
@@ -15628,7 +18286,7 @@ rows:
   marker:
   part_no: '642'
   part_no_norm: '642'
-  description: steel -
+  description: steel
   quantity:
   applicability: 8/65 - 661 sienna beige - 71
   applicability_inline: false
@@ -15663,6 +18321,19 @@ rows:
         a
       text: a/65 ~ 642 steel - 72 a
       continuation: 8/65 - 661 sienna beige - 71 a
+      min_conf: 555
+    third:
+      key: 65
+      key_prefix:
+      marker:
+      part_no: '642'
+      description: steel -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: w65 — 642 steel - 72
+      continuation:
       min_conf: 555
   disagreements:
   - part_no
@@ -15732,6 +18403,19 @@ rows:
       text: 17 N 115781 Cone washer 3.7 0.0.0.0... cece cece eee een eens 4 .
       continuation:
       min_conf: 381
+    third:
+      key: 17
+      key_prefix:
+      marker:
+      part_no: N 11 578 1
+      description: Cone washer 3.7
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 17 N 11 578 1 Cone washer 3.7 ....... 0... cee eee cece eens 4
+      continuation:
+      min_conf: 382
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -15794,6 +18478,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 18 N 140873 = Tapping screw, countersunk raised head ........ 4
+      continuation:
+      min_conf: 378
+    third:
+      key: 18
+      key_prefix:
+      marker:
+      part_no: N 140873
+      description: Tapping screw, countersunk raised head
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 18 N 140873 Tapping screw, countersunk raised head ........ 4
       continuation:
       min_conf: 378
   disagreements: []
@@ -15860,6 +18557,19 @@ rows:
       text: 3,5 X16 DIN 7983 chromium plated
       continuation:
       min_conf: 852
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '7983'
+      description: chromium plated
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 3,516 DIN 7983 chromium plated
+      continuation:
+      min_conf: 893
   disagreements:
   - part_no
   confidence: needs checking
@@ -15926,6 +18636,19 @@ rows:
       text: "- 221 883 823 Trim cap, center - Grab handle 221 883 807A .... 1 221-244"
       continuation:
       min_conf: 389
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 883 823
+      description: Trim cap, center —- Grab handle 221 883 807A
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 221-244
+      text: "- 221 883 823 Trim cap, center —- Grab handle 221 883 807A ..... 1 221-244"
+      continuation:
+      min_conf: 390
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -15990,6 +18713,19 @@ rows:
       text: 19 N 11 4841 Tapping screw, counfersunk raised head B 4.8X38 2
       continuation:
       min_conf: 379
+    third:
+      key: 19
+      key_prefix:
+      marker:
+      part_no: N 114841
+      description: Tapping screw, countersunk raised head B 4.8X38
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 19 N 114841 Tapping screw, countersunk raised head B 4.8X38 2
+      continuation:
+      min_conf: 379
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -16042,6 +18778,19 @@ rows:
       continuation:
       min_conf: 863
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: '7973'
+      description: high-polish galvanized
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: DIN 7973 high-polish galvanized
+      continuation:
+      min_conf: 863
+    third:
       key:
       key_prefix:
       marker:
@@ -16120,6 +18869,19 @@ rows:
       text: 20 221 883 861A = Mounting support — Front seat ................ 4 221-244
       continuation:
       min_conf: 369
+    third:
+      key: 20
+      key_prefix:
+      marker:
+      part_no: 221 883 861A
+      description: Mounting support — Front seat
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model: 221-244
+      text: 20 221 883 861A Mounting support — Front seat ................ 4 221-244
+      continuation:
+      min_conf: 369
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -16184,6 +18946,19 @@ rows:
       text: 21 221 883 865 Clamp ....-. cece eee eee eee eee ees 4 221-244 -
       continuation:
       min_conf: 375
+    third:
+      key: 21
+      key_prefix:
+      marker:
+      part_no: 221 883 865
+      description: Clamp
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model: 221-244
+      text: 21 221 883 865 Clamp .....- eect eee ee eee eee eee 4 221-244
+      continuation:
+      min_conf: 376
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -16256,6 +19031,19 @@ rows:
         — | i
         |
       min_conf: 377
+    third:
+      key: 22
+      key_prefix:
+      marker:
+      part_no: N 161371
+      description: T-head screw AM 10X50 DIN 186 galvanized
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model: "~=—-221-244"
+      text: 22 N 161371 T-head screw AM 10X50 DIN 186 galvanized... 4 ~=—-221-244
+      continuation:
+      min_conf: 377
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -16318,6 +19106,19 @@ rows:
       applicability_inline: false
       type_and_model: 221-244
       text: 23 N 11 0102 Nut, hex. M 10 DIN 934 galvanized ............ 4 221-244
+      continuation:
+      min_conf: 377
+    third:
+      key: 23
+      key_prefix:
+      marker:
+      part_no: N110102
+      description: Nut, hex. M 10 DIN 934 galvanized
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model: 221-244
+      text: 23 =N110102 Nut, hex. M 10 DIN 934 galvanized ............ 4 221-244
       continuation:
       min_conf: 377
   disagreements: []
@@ -16384,6 +19185,19 @@ rows:
       text: "- 111 881 281 Wing nut — Seat mounting ..................05- x 221-244"
       continuation:
       min_conf: 388
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 881 281
+      description: Wing nut — Seat mounting
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model: 221-244
+      text: "- — 111 881 281 Wing nut — Seat mounting ..................... x 221-244"
+      continuation:
+      min_conf: 389
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -16407,9 +19221,8 @@ rows:
   description: Trimming - Front seat frame
   quantity: '1'
   applicability: |-
-    up to Chassis No. 1 144 281
-    3/61 - 7/63 388 como green - 81
-    3/61 - 7/63 467 basalt grey - 75, 80
+    . up to Chassis No. 1 144 281
+    .
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -16460,11 +19273,27 @@ rows:
       text: "- «221 883 891 Trimming ~ Front seat frame .... .............. 1 221, 225, 241"
       continuation: up to Chassis No. 1 144 281
       min_conf: 388
-  disagreements:
-  - applicability
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 883 891
+      description: Trimming — Front seat frame
+      quantity: '1'
+      applicability: |-
+        . up to Chassis No. 1 144 281
+        .
+      applicability_inline: false
+      type_and_model: 221, 225, 241
+      text: "- «° 221 883 891 Trimming — Front seat frame .... .............-. 1 | 221, 225, 241"
+      continuation: |-
+        . up to Chassis No. 1 144 281
+        .
+      min_conf: 388
+  disagreements: []
   confidence: needs checking
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   - colour_date_lines
   status: unverified
   reviewed_by:
@@ -16483,7 +19312,7 @@ rows:
   marker:
   part_no: '388'
   part_no_norm: '388'
-  description: como green -
+  description: como green
   quantity:
   applicability: 4/61 - 7/63 467 basalt grey ~ 75, 80
   applicability_inline: false
@@ -16514,6 +19343,19 @@ rows:
       type_and_model:
       text: W61 - 7/63 388 como green - 41
       continuation: 4/61 - 7/63 467 basalt grey ~ 75, 80
+      min_conf: 551
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 361  763 388
+      description: como green -
+      quantity:
+      applicability: 9/61 - 7/63 467 basalt grey ~ 75, 80
+      applicability_inline: false
+      type_and_model:
+      text: 361 - 7/63 388 como green - 81
+      continuation: 9/61 - 7/63 467 basalt grey ~ 75, 80
       min_conf: 551
   disagreements:
   - part_no
@@ -16617,6 +19459,33 @@ rows:
         - 8/64 - 528 grey ~ 83
         8/65 - 691 platinum silver - 70
       min_conf: 376
+    third:
+      key: 24
+      key_prefix:
+      marker:
+      part_no: 221 883 891 A
+      description: "= Trimming — Front seat frame"
+      quantity: '1'
+      applicability: |-
+        from Chassis No. 1 144 282
+        8/63 - 7/64 388 como green - 281
+        8/63 - 7/64 467 basalt grey - 75, 80
+        - 8/64 - 528 grey ~ 83
+        8/65 - 691 platinum silver - 70
+        8/65 - 642 sfeel - 72
+        8/65 - 661 sienna beige - 71
+      applicability_inline: false
+      type_and_model: 221, 225, 241
+      text: 24 221 883 891 A = Trimming — Front seat frame ......0.. eee eee ees 1 221, 225, 241
+      continuation: |-
+        from Chassis No. 1 144 282
+        8/63 - 7/64 388 como green - 281
+        8/63 - 7/64 467 basalt grey - 75, 80
+        - 8/64 - 528 grey ~ 83
+        8/65 - 691 platinum silver - 70
+        8/65 - 642 sfeel - 72
+        8/65 - 661 sienna beige - 71
+      min_conf: 376
   disagreements:
   - applicability
   confidence: needs checking
@@ -16640,7 +19509,7 @@ rows:
   marker:
   part_no: '642'
   part_no_norm: '642'
-  description: steel -
+  description: steel
   quantity:
   applicability: 8/65 - 661 sienna beige - 71
   applicability_inline: false
@@ -16694,9 +19563,9 @@ rows:
   key: 1
   key_prefix:
   marker:
-  part_no: 221 228 241
-  part_no_norm: '221228241'
-  description: 25 ll1885031 Seat bench rear
+  part_no: 221 885 031
+  part_no_norm: '221885031'
+  description: Seat bench rear
   quantity: '1'
   applicability: |-
     6/51 - 2/55 071 beige
@@ -16755,13 +19624,35 @@ rows:
       text: 5 221 885 031 Seat bench rear ......... cee ee neers eee 1 221-228, 241, 244
       continuation:
       min_conf: 257
+    third:
+      key: 25
+      key_prefix:
+      marker:
+      part_no: 221 885 031
+      description: Seat bench rear .. ee Lee eee newer ee neee
+      quantity: '1'
+      applicability: |-
+        6/51 - 2/55 071 beige
+        3/55 - 7/58 260 light brown - 74
+        3/55 — 7/58 314 soft green-- 77
+        8/58 - 2/61 303 blue-grey/dark grey - 77
+        8/58 - 2/61 476 caramel brown - 7
+      applicability_inline: false
+      type_and_model: 221-228, 241, 244
+      text: 25 221 885 031 Seat bench rear .. ee Lee eee newer ee neee 1 221-228, 241, 244
+      continuation: |-
+        6/51 - 2/55 071 beige
+        3/55 - 7/58 260 light brown - 74
+        3/55 — 7/58 314 soft green-- 77
+        8/58 - 2/61 303 blue-grey/dark grey - 77
+        8/58 - 2/61 476 caramel brown - 7
+      min_conf: 234
   disagreements:
-  - part_no
   - key
   confidence: needs checking
   confidence_reasons:
-  - part_no_differs
   - key_differs
+  - third_reading_decided
   - colour_date_lines
   status: unverified
   reviewed_by:
@@ -16845,7 +19736,7 @@ rows:
   marker:
   part_no: '476'
   part_no_norm: '476'
-  description: caramel brown ~
+  description: caramel brown
   quantity:
   applicability:
   applicability_inline: false
@@ -16900,7 +19791,7 @@ rows:
   marker:
   part_no: '388'
   part_no_norm: '388'
-  description: como green -
+  description: como green
   quantity:
   applicability: 3/61 - 7/64 467 basalt grey - 00
   applicability_inline: false
@@ -16944,6 +19835,19 @@ rows:
       text: 61 - 7/64 388 como green - 81
       continuation:
       min_conf: 430
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '388'
+      description: como green -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "¥61 - 7/64 388 como green - 81"
+      continuation:
+      min_conf: 430
   disagreements:
   - part_no
   confidence: needs checking
@@ -16967,7 +19871,7 @@ rows:
   marker:
   part_no: 7164 467
   part_no_norm: '7164467'
-  description: basalt grey ~ a0
+  description: basalt grey
   quantity:
   applicability:
   applicability_inline: false
@@ -16999,6 +19903,19 @@ rows:
       text: Y61- 7164 467 basalt grey ~ a0
       continuation:
       min_conf: 444
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '467'
+      description: basalt grey -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: a/61 - 7/64 467 basalt grey - 0
+      continuation:
+      min_conf: 430
   disagreements:
   - part_no
   confidence: needs checking
@@ -17022,7 +19939,7 @@ rows:
   marker:
   part_no: 7164 292
   part_no_norm: '7164292'
-  description: silver beige/basalt grey -
+  description: silver beige/basalt grey
   quantity:
   applicability: |-
     8/64 - 307 mesh grey/grey - 93
@@ -17072,6 +19989,19 @@ rows:
       text: Ol - 7/64 292 silver beige/basalt grey ~ 75
       continuation:
       min_conf: 430
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '292'
+      description: silver beige/basalt grey ~
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: V61 - 7/64 292 silver beige/basalt grey ~ 75
+      continuation:
+      min_conf: 430
   disagreements:
   - part_no
   confidence: needs checking
@@ -17096,7 +20026,7 @@ rows:
   marker:
   part_no: '307'
   part_no_norm: '307'
-  description: mesh grey/grey ~
+  description: mesh grey/grey
   quantity:
   applicability:
   applicability_inline: false
@@ -17128,6 +20058,19 @@ rows:
       text: 8/64 » 307 mesh grey/grey ~ 83
       continuation:
       min_conf: 431
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '307'
+      description: mesh grey/grey -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Bb 307 mesh grey/grey - 83
+      continuation:
+      min_conf: 335
   disagreements:
   - part_no
   confidence: needs checking
@@ -17151,7 +20094,7 @@ rows:
   marker:
   part_no: '492'
   part_no_norm: '492'
-  description: aero papyrus white/steel ~
+  description: aero papyrus white/steel
   quantity:
   applicability:
   applicability_inline: false
@@ -17183,6 +20126,19 @@ rows:
       text: "* a/65 ~ 492 aero papyrus white/steel ~ 72 os"
       continuation:
       min_conf: 239
+    third:
+      key: 65
+      key_prefix:
+      marker:
+      part_no: '492'
+      description: aero papyrus white/steel - 72 OO
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: a
+      text: 7 a/65 ~ 492 aero papyrus white/steel - 72 OO a
+      continuation:
+      min_conf: 233
   disagreements:
   - part_no
   confidence: needs checking
@@ -17206,7 +20162,7 @@ rows:
   marker:
   part_no: '493'
   part_no_norm: '493'
-  description: aero balearic/sienna beige - n
+  description: aero balearic/sienna beige
   quantity:
   applicability: 8/65 - 494 mesh platinum/platinum silver - 10
   applicability_inline: false
@@ -17250,6 +20206,19 @@ rows:
       text: ", 8165 ~ 493 aero balearic/sienna beige - 71"
       continuation:
       min_conf: 289
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '493'
+      description: aero balearic/sienna beige -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: a, 8/65 ~ 493 aero balearic/sienna beige - 71
+      continuation:
+      min_conf: 262
   disagreements:
   - part_no
   confidence: needs checking
@@ -17274,7 +20243,7 @@ rows:
   marker:
   part_no: '494'
   part_no_norm: '494'
-  description: mesh platinum/platinum silver ~
+  description: mesh platinum/platinum silver
   quantity:
   applicability:
   applicability_inline: false
@@ -17304,6 +20273,19 @@ rows:
       applicability_inline: false
       type_and_model: a
       text: B65 - 494 mesh platinum/platinum silver ~ 70 a
+      continuation:
+      min_conf: 431
+    third:
+      key: 65
+      key_prefix:
+      marker:
+      part_no: '494'
+      description: mash platinum/platinum silver ~
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: oe
+      text: B65 - 494 mash platinum/platinum silver ~ 70 oe
       continuation:
       min_conf: 431
   disagreements:
@@ -17382,6 +20364,19 @@ rows:
       text: "- 231.885 031 Seat bench rear .........0..ceeeeeeee eee eeeees 9 1 234-238"
       continuation:
       min_conf: 266
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 231 885 031
+      description: Seat bench rear
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "— 231 885 031 Seat bench rear 2... 6... eee eee ences 1 231-238"
+      continuation:
+      min_conf: 244
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -17435,6 +20430,19 @@ rows:
       text: 3/50. 7/58 041 black
       continuation: 8/58 - 7/64 009 grey 58 - «0
       min_conf: 445
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '041'
+      description: black
+      quantity:
+      applicability: 8/58 - 7/64 009 grey 58 -~ 50
+      applicability_inline: false
+      type_and_model:
+      text: i 3/50 . 7/58 — 041 black
+      continuation: 8/58 - 7/64 009 grey 58 -~ 50
+      min_conf: 225
   disagreements:
   - part_no
   confidence: needs checking
@@ -17459,7 +20467,7 @@ rows:
   marker:
   part_no: '307'
   part_no_norm: '307'
-  description: mesh grey/grey -
+  description: mesh grey/grey
   quantity:
   applicability:
   applicability_inline: false
@@ -17491,6 +20499,19 @@ rows:
       text: B54 307 mesh grey/grey - 43
       continuation:
       min_conf: 432
+    third:
+      key: 4
+      key_prefix:
+      marker:
+      part_no: '307'
+      description: mesh grey/grey ~
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: B/b4 - | 307 mesh grey/grey ~ 83
+      continuation:
+      min_conf: 433
   disagreements:
   - part_no
   confidence: needs checking
@@ -17558,12 +20579,23 @@ rows:
       text: "= N122282 Lock washer B & DIN 137 galvanized ...:....... 2-21-2464"
       continuation:
       min_conf: 257
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 122282
+      description: Lock washer B 8 DIN 137 galvanized
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: _ N 122282 Lock washer B 8 DIN 137 galvanized ........... 2 221-244
+      continuation:
+      min_conf: 255
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -17623,6 +20655,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "- N 16 058 1 Wing screw 8X15 DIN 316 .......... cece eens 2 221-244"
+      continuation:
+      min_conf: 266
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N160581
+      description: Wing screw 815 DIN 316
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- ~N160581 Wing screw 815 DIN 316 ...........-0.000055 2 = 221-246"
       continuation:
       min_conf: 266
   disagreements: []
@@ -17707,14 +20752,34 @@ rows:
       text: '26 221 885 041A Backrest — Rear seat bench ...............005: 1 221-228, 241, 244'
       continuation:
       min_conf: 257
+    third:
+      key: 26
+      key_prefix:
+      marker:
+      part_no: 201 885041 A
+      description: Backrest — Rear seat bench
+      quantity: '1'
+      applicability: |-
+        o from Chassis No. 20 ~117 902 up to 1 328 871
+        3/55 - 7/58 260 light brown - 74
+        3/55 ~ 7/58 314 soft green - 77
+        8/58 - 2/61 476 caramel brown - 76
+      applicability_inline: false
+      type_and_model: 221-228, 241, 244
+      text: 26 201 885041 A Backrest — Rear seat bench ..............00.2. 1 221-228, 241, 244
+      continuation: |-
+        o from Chassis No. 20 ~117 902 up to 1 328 871
+        3/55 - 7/58 260 light brown - 74
+        3/55 ~ 7/58 314 soft green - 77
+        8/58 - 2/61 476 caramel brown - 76
+      min_conf: 240
   disagreements:
   - part_no
-  - key
   confidence: needs checking
   confidence_reasons:
   - part_no_differs
   - bad_shape
-  - key_differs
+  - third_reading_decided
   - colour_date_lines
   status: unverified
   reviewed_by:
@@ -17798,7 +20863,7 @@ rows:
   marker:
   part_no: '388'
   part_no_norm: '388'
-  description: como green -
+  description: como green
   quantity:
   applicability: 3/61 - 7164 467 basalt grey - 80
   applicability_inline: false
@@ -17842,6 +20907,19 @@ rows:
       text: 61 - 7/84 388 como green ~ 81
       continuation:
       min_conf: 429
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 461  784 388
+      description: como green - 381
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: "."
+      text: 461 - 7/84 388 como green - 381 .
+      continuation:
+      min_conf: 430
   disagreements:
   - part_no
   confidence: needs checking
@@ -17865,7 +20943,7 @@ rows:
   marker:
   part_no: 7166 467
   part_no_norm: '7166467'
-  description: basalt grey -
+  description: basalt grey
   quantity:
   applicability:
   applicability_inline: false
@@ -17900,6 +20978,19 @@ rows:
         _
       text: Wel 7166 467 basalt grey - 80 ~
       continuation: _
+      min_conf: 428
+    third:
+      key: 61
+      key_prefix:
+      marker:
+      part_no: 7166 467
+      description: basalt grey -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: "~"
+      text: B61 ~ 7166 467 basalt grey - 80 ~
+      continuation:
       min_conf: 428
   disagreements:
   - part_no
@@ -17983,6 +21074,25 @@ rows:
       text: "- 231885041 A . Backrest ~ Rear seat bench ................45- 1 =231-238"
       continuation: from Chassis No, 20— 117 902
       min_conf: 266
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 231885041A
+      description: "— Backrest ~ Rear seat bench"
+      quantity: '1'
+      applicability: |-
+        _ from Chassis No. 20— 117 902
+        4/51 - 7/58 041 black
+        8/58 - 7/64 009 grey 58-20
+      applicability_inline: false
+      type_and_model: _
+      text: "- 231.885041A — Backrest ~ Rear seat bench ................... 1 234-238 _"
+      continuation: |-
+        _ from Chassis No. 20— 117 902
+        4/51 - 7/58 041 black
+        8/58 - 7/64 009 grey 58-20
+      min_conf: 266
   disagreements:
   - applicability
   confidence: needs checking
@@ -18061,7 +21171,7 @@ rows:
   marker:
   part_no: '009'
   part_no_norm: '009'
-  description: grey 58 -
+  description: grey 58
   quantity:
   applicability:
   applicability_inline: false
@@ -18116,7 +21226,7 @@ rows:
   marker:
   part_no: '307'
   part_no_norm: '307'
-  description: mesh grey/grey -
+  description: mesh grey/grey
   quantity:
   applicability:
   applicability_inline: false
@@ -18148,6 +21258,19 @@ rows:
       text: Cs 307 mesh grey/grey - 03
       continuation:
       min_conf: 430
+    third:
+      key: 64
+      key_prefix:
+      marker:
+      part_no: '307'
+      description: mesh grey/grey -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 64 - 307 mesh grey/grey - 83
+      continuation:
+      min_conf: 430
   disagreements:
   - part_no
   confidence: needs checking
@@ -18174,14 +21297,10 @@ rows:
   description: Backrest - Rear seat bench
   quantity: '1'
   applicability: |-
-    from Chassis No. 20- 117 902 up to 1 328 871
-    8/58 - 2/61 303 blue-grey/dark grey - 77
-    3/61 - 7/64 292 silver beige/basalt grey - 75
+    from Chassis No. 20 ~ 117 902 up to 1 328 871 |
+    |
   applicability_inline: false
   chassis_from:
-    printed: 20- 117 902
-    seq: 117902
-    format: 20-NNN NNN
   chassis_to:
     printed: 1 328 871
     seq: 1328871
@@ -18230,11 +21349,27 @@ rows:
       text: "- 241 885 041 Backrest — Rear seat bench ............-...5-- 1 241, 244"
       continuation: from Chassis No. 20 - 117 902 up to 1 328 871
       min_conf: 266
-  disagreements:
-  - applicability
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 241 885 041
+      description: Backrest — Rear seat bench
+      quantity: '1'
+      applicability: |-
+        from Chassis No. 20 ~ 117 902 up to 1 328 871 |
+        |
+      applicability_inline: false
+      type_and_model: '244'
+      text: "~ 241 885 041 Backrest — Rear seat bench ...........0cee eee 1 241, 244"
+      continuation: |-
+        from Chassis No. 20 ~ 117 902 up to 1 328 871 |
+        |
+      min_conf: 266
+  disagreements: []
   confidence: needs checking
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   - colour_date_lines
   status: unverified
   reviewed_by:
@@ -18253,7 +21388,7 @@ rows:
   marker:
   part_no: '303'
   part_no_norm: '303'
-  description: blue-grey/dark grey -
+  description: blue-grey/dark grey
   quantity:
   applicability:
   applicability_inline: false
@@ -18285,12 +21420,26 @@ rows:
       text: 4/58 2/61 303 blue-grey/dark grey - 77
       continuation:
       min_conf: 443
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '303'
+      description: blue-grey/dark grey -
+      quantity:
+      applicability: 9/61 - 7/64 292 silver beige/basalt grey - 75
+      applicability_inline: false
+      type_and_model:
+      text: a/58 - 2/61 303 blue-grey/dark grey - 77
+      continuation: 9/61 - 7/64 292 silver beige/basalt grey - 75
+      min_conf: 430
   disagreements:
   - part_no
   confidence: needs checking
   confidence_reasons:
   - only_tesseract
   - bad_shape
+  - colour_date_lines
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -18308,7 +21457,7 @@ rows:
   marker:
   part_no: 7164 292
   part_no_norm: '7164292'
-  description: silver beige/basalt grey -
+  description: silver beige/basalt grey
   quantity:
   applicability:
   applicability_inline: false
@@ -18365,12 +21514,7 @@ rows:
   part_no_norm: '241885041'
   description: Backrest - Rear seat bench
   quantity: '1'
-  applicability: |-
-    from Chassis No. 225 000 001
-    8/64 - . 307 mesh grey/grey - 83
-    8/65 - 492 aero papyrus white/steel - 72
-    8/65 - 493 aero balearic/sienna beige - 11
-    8/65 - 494 mesh platinum/platinum silver - 10
+  applicability: ". from Chassis No. 225 000 001"
   applicability_inline: false
   chassis_from:
     printed: 225 000 001
@@ -18435,11 +21579,25 @@ rows:
         from Chassis No. 225 000 001
         _
       min_conf: 264
-  disagreements:
-  - applicability
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 241 885 041
+      description: Backrest — Rear seat bench
+      quantity:
+      applicability: ". from Chassis No. 225 000 001"
+      applicability_inline: false
+      type_and_model: |-
+        241, 244
+        a
+      text: i 241 885 041 Backrest — Rear seat bench ................... 1° -:221-228, 241, 244
+      continuation: ". from Chassis No. 225 000 001 a"
+      min_conf: 228
+  disagreements: []
   confidence: needs checking
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   - colour_date_lines
   status: unverified
   reviewed_by:
@@ -18458,7 +21616,7 @@ rows:
   marker:
   part_no: '307'
   part_no_norm: '307'
-  description: mesh grey/grey - a3
+  description: mesh grey/grey
   quantity:
   applicability:
   applicability_inline: false
@@ -18490,6 +21648,19 @@ rows:
       text: 64 - - 307 mesh grey/grey - a3
       continuation:
       min_conf: 429
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '307'
+      description: mesh grey/grey -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 6d - 307 mesh grey/grey - 23
+      continuation:
+      min_conf: 429
   disagreements:
   - part_no
   confidence: needs checking
@@ -18513,7 +21684,7 @@ rows:
   marker:
   part_no: '492'
   part_no_norm: '492'
-  description: aero papyrus white/steel -
+  description: aero papyrus white/steel
   quantity:
   applicability: |-
     8/65 - 493 aero balearic/sienna beige ~ 71
@@ -18550,6 +21721,19 @@ rows:
       continuation: |-
         8/65 - 493 aero balearic/sienna beige ~ 71
         8/65 ~ 494 mesh platinum/platinum silver - 70
+      min_conf: 429
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 465  492
+      description: aero papyrus white/steel -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 465 - 492 aero papyrus white/steel - 72
+      continuation:
       min_conf: 429
   disagreements:
   - part_no
@@ -18607,6 +21791,19 @@ rows:
       continuation:
       min_conf: 332
     tesseract:
+      key: 27
+      key_prefix:
+      marker:
+      part_no: N 122262
+      description: "| Lock washer B 6 DIN 137 galvanized"
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: "[221-244"
+      text: 27 N 122262 | Lock washer B 6 DIN 137 galvanized ........... 2 = [221-244
+      continuation:
+      min_conf: 332
+    third:
       key: 27
       key_prefix:
       marker:
@@ -18683,6 +21880,19 @@ rows:
       text: 28 N 102154 Bolt, hex. head M 6X15 DIN 933 galvanized .... 2 221-244
       continuation:
       min_conf: 332
+    third:
+      key: 28
+      key_prefix:
+      marker:
+      part_no: N 102154
+      description: Bolt, hex. head M 6X15 DIN 933 galvanized
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: 221-244
+      text: 28 N 102154 Bolt, hex. head M 6X15 DIN 933 galvanized .... 2 221-244
+      continuation:
+      min_conf: 332
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -18745,6 +21955,19 @@ rows:
       applicability_inline: false
       type_and_model: 221-244
       text: 29 221 885 285 5 Ta) = 2 221-244
+      continuation:
+      min_conf: 332
+    third:
+      key: 29
+      key_prefix:
+      marker:
+      part_no: 221 885 285
+      description: 8 CE) = a
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: 221-244
+      text: 29 221 885 285 8 CE) = a 2 221-244
       continuation:
       min_conf: 332
   disagreements: []
@@ -18814,6 +22037,19 @@ rows:
       text: "- N 161101 T-head screw M 10X35 DIN 261 ............... 4 221-244"
       continuation: up to Chassis No. 20 ~ 117 901
       min_conf: 342
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 161101
+      description: T-head screw M 10X35 DIN 261
+      quantity: '4'
+      applicability: up to Chassis No. 20~ 117 901
+      applicability_inline: false
+      type_and_model: 221-244
+      text: _ N 161101 T-head screw M 10X35 DIN 261 ............... 4 221-244
+      continuation: up to Chassis No. 20~ 117 901
+      min_conf: 343
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -18869,6 +22105,19 @@ rows:
       continuation: from Chassis No. 20 - 117 902
       min_conf: 333
     tesseract:
+      key: 30
+      key_prefix:
+      marker:
+      part_no: N 16 134 1
+      description: T-head screw AM 10X35 DIN 186
+      quantity: '2'
+      applicability: from Chassis No. 20-117 902
+      applicability_inline: false
+      type_and_model: 221-244
+      text: 30 N 16 134 1 T-head screw AM 10X35 DIN 186 .............. 2 221-244
+      continuation: from Chassis No. 20-117 902
+      min_conf: 333
+    third:
       key: 30
       key_prefix:
       marker:
@@ -18945,6 +22194,19 @@ rows:
       text: rH N 11010 2 Nut, hex. M 10 DIN 934 galvanized ............ 2 221-244
       continuation:
       min_conf: 330
+    third:
+      key: 31
+      key_prefix:
+      marker:
+      part_no: N 110102
+      description: Nut, hex. M 10 DIN 934 galvanized
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: 221-244
+      text: 31 N 110102 Nut, hex. M 10 DIN 934 galvanized ............ 2 221-244
+      continuation:
+      min_conf: 330
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -19009,6 +22271,19 @@ rows:
       text: "- | *111 881 281 Wing nut — Seat mounting ...........0.-eee0e0- x (224-244"
       continuation:
       min_conf: 342
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 111 881 281
+      description: Wing nut — Seat mounting
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model: 2-244
+      text: "- *111 881 281 Wing nut — Seat mounting .............-...006. x 2-244"
+      continuation:
+      min_conf: 343
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -19061,6 +22336,19 @@ rows:
       continuation:
       min_conf: 333
     tesseract:
+      key: 32
+      key_prefix:
+      marker:
+      part_no: 221 885 305A
+      description: "| Spring cushion — Rear seat bench"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 221-244
+      text: 32 221 885 305A | Spring cushion — Rear seat bench .............. 1 221-244
+      continuation:
+      min_conf: 333
+    third:
       key: 32
       key_prefix:
       marker:
@@ -19137,6 +22425,19 @@ rows:
       text: 33 221 885 595 Fixing lug — Rear seat bench backresf ........... 2 221-244
       continuation:
       min_conf: 332
+    third:
+      key: 33
+      key_prefix:
+      marker:
+      part_no: 221 885 595
+      description: Fixing lug — Rear seat bench backrest
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: 221-244
+      text: 33 221 885 595 Fixing lug — Rear seat bench backrest ........... 2 221-244
+      continuation:
+      min_conf: 332
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -19201,6 +22502,19 @@ rows:
       text: 34 221 885705 A | Spring cushion ~ Backrest, rear .......... 0.0 eee 1 221-244
       continuation:
       min_conf: 333
+    third:
+      key: 34
+      key_prefix:
+      marker:
+      part_no: 221 885705 A
+      description: "| Spring cushion ~ Backrest, rear"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 221-244
+      text: 34 221 885705 A | Spring cushion ~ Backrest, rear .............04 1 221-244
+      continuation:
+      min_conf: 334
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -19275,6 +22589,19 @@ rows:
       text: 35 221 885 891 Covering strip — Rear seat bench backrest ....... 1 221-228
       continuation: from Chassis No. 20 ~ 117 902
       min_conf: 333
+    third:
+      key: 35
+      key_prefix:
+      marker:
+      part_no: 221 885 891
+      description: Covering strip - Rear seat bench backrest
+      quantity: '1'
+      applicability: from Chassis No. 20-117 902
+      applicability_inline: false
+      type_and_model: 221-228
+      text: 35 221 885 891 Covering strip - Rear seat bench backrest ....... 1 221-228
+      continuation: from Chassis No. 20-117 902
+      min_conf: 334
   disagreements: []
   confidence: readings agree
   confidence_reasons: []

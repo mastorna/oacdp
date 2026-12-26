@@ -4,7 +4,7 @@
 edition:
   id: vw-tpl-1963-08
   title: VW Transporter Parts List 1960-1967 (August 1963)
-  source_file: August 1963 VW Transporter Parts List 1960-1967.pdf
+  source_file: August_1963_VW_Transporter_Parts_List_1960-1967.pdf
   source_sha256: 9ca023e3b7704c381f4f8f21fe8c02e9d993d4c519952de89595786fa95611a9
 illustration:
   number: '46'
@@ -21,9 +21,9 @@ illustration:
     - 532
     - 533
 conventions:
-  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4). No AI or person reading.'
+  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4; third = tesseract 5 on the page enlarged 1.5 times, used only to break ties). No AI or person reading.'
   part_no: the chosen reading's part number with the book's usual spacing ("211 609 237 C") when its shape is recognised, otherwise as read; each reading's raw text is in readings
-  confidence: '"readings agree" or "needs checking"; computed only from the two machine readings and the part-number shape rules'
+  confidence: '"readings agree" or "needs checking"; computed only from the machine readings and the part-number shape rules. Where the two main readings differ and the third reads a field as one of them, two of three agree and that value is used (reason third_reading_decided)'
   cross_edition: 'Main Group 6 only: whether the part number also appears in tesseract''s reading of the site''s 1958-67 scans. Not found does not mean wrong.'
   position: 'suggested: a keyed row starts a position; following rows without a key join it'
   status: unverified until a person confirms or corrects the row
@@ -198,9 +198,9 @@ positions:
   label: Key 33
   key: 33
   status: suggested
-- id: ill46-k34
-  label: Key 34
-  key: 34
+- id: ill46-k115
+  label: Key 115
+  key: 115
   status: suggested
 - id: ill46-k35
   label: Key 35
@@ -307,8 +307,8 @@ rows:
   key:
   key_prefix:
   marker:
-  part_no: 225 875 025 A
-  part_no_norm: 225875025A
+  part_no: 225 875 025
+  part_no_norm: '225875025'
   description: Hoops with roof lining, leatherette
   quantity: '4'
   applicability: |-
@@ -362,11 +362,29 @@ rows:
         from Chassis No. 1 144 282
         8/63 - 7/64 395 ice blue - 1
       min_conf: 389
-  disagreements:
-  - part_no
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '225875025'
+      description: A| Hoops with roof lining, leatherette
+      quantity: '1'
+      applicability: |-
+        from Chassis No. 1 144 282
+        8/63 - 7/64 395 ice blue - a1.
+        8/63 - 7/64 466 silver beige ~ 75, 80
+      applicability_inline: false
+      type_and_model: 225, 228, 235-244
+      text: "- | 225875025 A| Hoops with roof lining, leatherette ............. 1 225, 228, 235-244"
+      continuation: |-
+        from Chassis No. 1 144 282
+        8/63 - 7/64 395 ice blue - a1.
+        8/63 - 7/64 466 silver beige ~ 75, 80
+      min_conf: 389
+  disagreements: []
   confidence: needs checking
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   - colour_date_lines
   status: unverified
   reviewed_by:
@@ -600,6 +618,19 @@ rows:
       text: a/64 - 581 cloud white - 70, 71, 63
       continuation: 8/65 - 680 cumulus whife ~ 72
       min_conf: 535
+    third:
+      key: 64
+      key_prefix:
+      marker:
+      part_no: '581'
+      description: cloud white - 70, 71,
+      quantity:
+      applicability: 8/65 - 680 cumulus white - 72
+      applicability_inline: false
+      type_and_model:
+      text: a/64 581 cloud white - 70, 71, 63
+      continuation: 8/65 - 680 cumulus white - 72
+      min_conf: 536
   disagreements:
   - part_no
   confidence: needs checking
@@ -671,9 +702,29 @@ rows:
       text: 1 225 875 025 B | Hoops with roof lining, under lining ............ 1 225, 228, 235-244
       continuation: up to Chassis No. 1 328 871
       min_conf: 368
+    third:
+      key: 1
+      key_prefix:
+      marker:
+      part_no: 225 875 025 B
+      description: "| Hoops with roof lining, under lining"
+      quantity: '1'
+      applicability: |-
+        up to Chassis No. 1 328 871
+        8/58 - 7/64 395 ice blue - 80s, 81
+        6/51 ~ F6A 466 silver beige - 75, 76, 77, 30, 93
+      applicability_inline: false
+      type_and_model: 225, 228, 235-244
+      text: 1 225 875 025 B | Hoops with roof lining, under lining ............ 1 225, 228, 235-244
+      continuation: |-
+        up to Chassis No. 1 328 871
+        8/58 - 7/64 395 ice blue - 80s, 81
+        6/51 ~ F6A 466 silver beige - 75, 76, 77, 30, 93
+      min_conf: 369
   disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
+  confidence: needs checking
+  confidence_reasons:
+  - colour_date_lines
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -691,7 +742,7 @@ rows:
   marker:
   part_no: 7164 395
   part_no_norm: '7164395'
-  description: ice blue - 80a,
+  description: ice blue - 80,
   quantity:
   applicability:
   applicability_inline: false
@@ -868,6 +919,19 @@ rows:
       text: 2 225 875105 A | Locking hoop with lock and longitudinal guide 1 225, 228, 235-244
       continuation:
       min_conf: 372
+    third:
+      key: 2
+      key_prefix:
+      marker:
+      part_no: 225 875105 A
+      description: "| Locking hoop with lock and longitudinal guide"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 225, 228, 235-244
+      text: 2 225 875105 A | Locking hoop with lock and longitudinal guide | 1 225, 228, 235-244
+      continuation:
+      min_conf: 372
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -934,6 +998,19 @@ rows:
       type_and_model: 225, 228, 235-244
       text: "- 225 875151 A | Lock —Sliding roof ............ 00 cece eee eee ee 1 225, 228, 235-244"
       continuation: up fo Chassis No. 1 260 106
+      min_conf: 371
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 225 875151 A
+      description: "| Lock — Sliding roof"
+      quantity: '1'
+      applicability: up to Chassis No. 1 260 106
+      applicability_inline: false
+      type_and_model: 225, 228, 235-244
+      text: "- 225 875151 A | Lock — Sliding roof .......... 0... cee eee eee 1 225, 228, 235-244"
+      continuation: up to Chassis No. 1 260 106
       min_conf: 371
   disagreements: []
   confidence: readings agree
@@ -1002,6 +1079,19 @@ rows:
       text: 3 225 875 151 B Lock ~ Sliding roof ..................0-000000- 1 225, 228, 235-244
       continuation: from Chassis No. 1 260 107
       min_conf: 372
+    third:
+      key: 3
+      key_prefix:
+      marker:
+      part_no: 225 875151 B
+      description: "| Lock ~ Sliding roof"
+      quantity: '1'
+      applicability: from Chassis No. 1 260 107
+      applicability_inline: false
+      type_and_model: 225, 228, 235-244
+      text: 3 225 875151 B | Lock ~ Sliding roof ..................0-2-0505. 1 225, 228, 235-244
+      continuation: from Chassis No. 1 260 107
+      min_conf: 373
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1052,6 +1142,19 @@ rows:
       applicability_inline: false
       type_and_model: 225, 228, 235-244
       text: 4 N 14 2641 SCrEW, occ ccc ce ccc eee c cee n eee ccanrecenees 2 225, 228, 235-244
+      continuation: countersunk raised head AM 5X10 DIN 7988
+      min_conf: 371
+    third:
+      key: 4
+      key_prefix:
+      marker:
+      part_no: N 14 264 1 Oo
+      description:
+      quantity: '2'
+      applicability: countersunk raised head AM 5X10 DIN 7988
+      applicability_inline: false
+      type_and_model: 225, 228, 235-244
+      text: 4 N 14 264 1 Oo 2 225, 228, 235-244
       continuation: countersunk raised head AM 5X10 DIN 7988
       min_conf: 371
   disagreements:
@@ -1174,6 +1277,19 @@ rows:
       text: 5 N 12225 1 Lock washer B 5 DIN 137 galvanized .......... 2 225, 228, 235-244
       continuation:
       min_conf: 371
+    third:
+      key: 5
+      key_prefix:
+      marker:
+      part_no: N 122251
+      description: "| Lock washer B 5 DIN 137 galvanized"
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: 225, 228, 235-244
+      text: 5 N 122251 | Lock washer B 5 DIN 137 galvanized .......... 2 | 225, 228, 235-244
+      continuation:
+      min_conf: 372
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1238,6 +1354,19 @@ rows:
       text: 6 N 10 704 2 Screw, cheese head AM 5X10 DIN 84.......... 2 225, 228, 235-244
       continuation:
       min_conf: 371
+    third:
+      key: 6
+      key_prefix:
+      marker:
+      part_no: N 10 704 2
+      description: Screw, cheese head AM 5X10 DIN
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: 225, 228, 235-244
+      text: 6 N 10 704 2 Screw, cheese head AM 5X10 DIN 84 .......... 2 225, 228, 235-244
+      continuation:
+      min_conf: 372
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1302,14 +1431,23 @@ rows:
       text: 7 1115875199 Spring — Roof lock 2.0... .. cece eee eee eens 4 225, 228, 235-244
       continuation:
       min_conf: 370
-  disagreements:
-  - part_no
-  - marker
-  confidence: needs checking
+    third:
+      key: 7
+      key_prefix:
+      marker: "*"
+      part_no: 115 875199
+      description: Spring — Roof lock
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 225, 228, 235-244
+      text: 7 | *115 875199 Spring — Roof lock .......... pee seeeee be eeeeee 1 225, 228, 235-244
+      continuation:
+      min_conf: 370
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1372,6 +1510,19 @@ rows:
       applicability_inline: false
       type_and_model: 225, 228, 235-244
       text: 8 *115 875 219 Locking handle ........ 0... ccc eens 1 225, 228, 235-244
+      continuation: from Chassis No. 1 260 107
+      min_conf: 372
+    third:
+      key: 8
+      key_prefix:
+      marker:
+      part_no: 115 875 219
+      description: Locking handle 2.1.0
+      quantity: '1'
+      applicability: from Chassis No. 1 260 107
+      applicability_inline: false
+      type_and_model: 225, 228, 235-244
+      text: '8 | #115 875 219 Locking handle 2.1.0... ccc eee eee 1 225, 228, 235-244'
       continuation: from Chassis No. 1 260 107
       min_conf: 372
   disagreements: []
@@ -1441,6 +1592,19 @@ rows:
       text: 9 | *115875 221A; Locking handle, chromium plated .............. 1 225, 228, 235-244
       continuation: up to Chassis No. 1 260 106
       min_conf: 371
+    third:
+      key: 9
+      key_prefix:
+      marker: "*"
+      part_no: 115875221A
+      description: "|} Locking handle, chromium plated"
+      quantity: '1'
+      applicability: up to Chassis No. 1 260 106
+      applicability_inline: false
+      type_and_model: 225, 228, 235-244
+      text: 9 | *115875221A |} Locking handle, chromium plated .............. 1 225, 228, 235-244
+      continuation: up to Chassis No. 1 260 106
+      min_conf: 371
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1503,6 +1667,19 @@ rows:
       applicability_inline: false
       type_and_model: 225, 228, 235-244
       text: 10 *115 875 223 Spring — Locking handle 115875 219 ........... 1 225, 228, 235-244
+      continuation:
+      min_conf: 362
+    third:
+      key: 10
+      key_prefix:
+      marker: "*"
+      part_no: 115 875 223
+      description: Spring — Locking handle 115 875 219
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 225, 228, 235-244
+      text: 10 *115 875 223 Spring — Locking handle 115 875 219 ........... 1 225, 228, 235-244
       continuation:
       min_conf: 362
   disagreements: []
@@ -1582,6 +1759,23 @@ rows:
         from Chassis No. 1 260 107
         {enlarge hole up to Chassis No. 1 260 106)
       min_conf: 358
+    third:
+      key: 11
+      key_prefix:
+      marker: "*"
+      part_no: 115 875225
+      description: Aj Escutcheon ~— Locking handle (lower)
+      quantity: '1'
+      applicability: |-
+        from Chassis No. 1 260 107
+        (enlarge hole up to Chassis No. 1 260 106)
+      applicability_inline: false
+      type_and_model: 225, 228, 235-244
+      text: 11 *115 875225 Aj Escutcheon ~— Locking handle (lower) .......... 1 225, 228, 235-244
+      continuation: |-
+        from Chassis No. 1 260 107
+        (enlarge hole up to Chassis No. 1 260 106)
+      min_conf: 358
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1646,12 +1840,23 @@ rows:
       text: 12 | *4115 875 227 Escutcheon — Locking handle (upper) .......... 1 225, 228, 235-244
       continuation: up to Chassis No. 1 260 106
       min_conf: 361
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 12
+      key_prefix:
+      marker: "*"
+      part_no: 115 875 227
+      description: Escutcheon — Locking handle (upper)
+      quantity: '1'
+      applicability: up to Chassis No. 1 260 106
+      applicability_inline: false
+      type_and_model: 225, 228, 235-244
+      text: 12 | *115 875 227 Escutcheon — Locking handle (upper) .......... 1 225, 228, 235-244
+      continuation: up to Chassis No. 1 260 106
+      min_conf: 362
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1716,6 +1921,19 @@ rows:
       text: 13} *115 875 227A | Escutcheon ~ Locking handle (upper) .......... 1 225, 228, 235-244
       continuation: from Chassis No. 1 260 107
       min_conf: 361
+    third:
+      key: 13
+      key_prefix:
+      marker: "*"
+      part_no: 115 875227 A
+      description: "| Escufcheon ~— Locking handle (upper)"
+      quantity: '1'
+      applicability: from Chassis No. 1 260 107
+      applicability_inline: false
+      type_and_model: 225, 228, 235-244
+      text: 13 | *115 875227 A | Escufcheon ~— Locking handle (upper) .......... 1 225, 228, 235-244
+      continuation: from Chassis No. 1 260 107
+      min_conf: 361
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1768,6 +1986,19 @@ rows:
       continuation:
       min_conf: 361
     tesseract:
+      key: 14
+      key_prefix:
+      marker: "*"
+      part_no: 115 875 231
+      description: Stud — Locking handle 115 875 219
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 225, 228, 235-244
+      text: 14 *115 875 231 Stud — Locking handle 115 875 219 ............. 1 225, 228, 235-244
+      continuation:
+      min_conf: 361
+    third:
       key: 14
       key_prefix:
       marker: "*"
@@ -1844,11 +2075,23 @@ rows:
       text: 45 | *115 875 235 Spring — Escutcheon .........cseceeeeeeeseeees 1 | 225, 228, 235-244
       continuation:
       min_conf: 359
-  disagreements:
-  - key
-  confidence: needs checking
+    third:
+      key: 15
+      key_prefix:
+      marker:
+      part_no: 4115 875 235
+      description: Spring — Escutcheon
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 225, 228, 235-244
+      text: '15 | #4115 875 235 Spring — Escutcheon .....-...cseeeeeeeeeseeees 1 | 225, 228, 235-244'
+      continuation:
+      min_conf: 359
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - key_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1908,6 +2151,19 @@ rows:
       applicability_inline: false
       type_and_model: 225, 228, 235-244
       text: 16 | *111 837 231 Rubber insert ~ Lacking handle ................ 1 225, 228, 235-244
+      continuation:
+      min_conf: 360
+    third:
+      key: 16
+      key_prefix:
+      marker: "*"
+      part_no: 111 837 231
+      description: Rubber insert ~ Locking handle
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 225, 228, 235-244
+      text: 16 | *111 837 231 Rubber insert ~ Locking handle ...............- 1 225, 228, 235-244
       continuation:
       min_conf: 360
   disagreements: []
@@ -1974,6 +2230,19 @@ rows:
       text: 17 N 128101 Dowel pin, grooved 3X10 DIN 1473 ........... 1 225, 228, 235-244
       continuation:
       min_conf: 261
+    third:
+      key: 17
+      key_prefix:
+      marker:
+      part_no: N 12 810 1
+      description: Dowel pin, grooved 3X10 DIN 1473
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 228, 235-244
+      text: 17 N 12 810 1 Dowel pin, grooved 3X10 DIN 1473 ........... 1 225, 228, 235-244
+      continuation:
+      min_conf: 261
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1991,7 +2260,7 @@ rows:
   row_order: 2
   key: 18
   key_prefix:
-  marker:
+  marker: "*"
   part_no: 225 875 255 A
   part_no_norm: 225875255A
   description: Tensioner - Sliding roof
@@ -2038,11 +2307,23 @@ rows:
       text: 18 = |*225875255A | Tensioner — Sliding raof ...... 0... eee eee eee 2 225, 228, 235-244
       continuation:
       min_conf: 260
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key: 18
+      key_prefix:
+      marker: "*"
+      part_no: 225875255A
+      description: "| Tensioner — Sliding roof"
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: 228, 235-244
+      text: 18 |*225875255A | Tensioner — Sliding roof ............00 cree noes 2 225, 228, 235-244
+      continuation:
+      min_conf: 261
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2168,6 +2449,19 @@ rows:
       text: 20 N 13 241 1 Bolt 6X 2217.5 DIN 1434 - Sliding roof tensioner | 2 225, 228, 235-244
       continuation:
       min_conf: 260
+    third:
+      key: 20
+      key_prefix:
+      marker:
+      part_no: N 13 241 1
+      description: Bolt 6X 2217.5 DIN 1434 — Sliding roof tensioner |
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: 228, 235-244
+      text: 20 N 13 241 1 Bolt 6X 2217.5 DIN 1434 — Sliding roof tensioner | 2 225, 228, 235-244
+      continuation:
+      min_conf: 260
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2188,7 +2482,7 @@ rows:
   marker:
   part_no: N 11 524 1
   part_no_norm: N115241
-  description: WaSJher A 6.4 DIN 125
+  description: Washer A 6.4 DIN 125
   quantity: '6'
   applicability:
   applicability_inline: false
@@ -2232,12 +2526,23 @@ rows:
       text: 21 N 11 52414 Washer A 6.4 DIN 125 2.0.0.0... cee cee eee ee 6 225, 228, 235-244
       continuation:
       min_conf: 257
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 21
+      key_prefix:
+      marker:
+      part_no: N 11 5241
+      description: Washer A 6.4 DIN 125
+      quantity: '6'
+      applicability:
+      applicability_inline: false
+      type_and_model: 228, 235-244
+      text: 21 N 11 5241 Washer A 6.4 DIN 125 ....... 0.0... cee eee 6 225, 228, 235-244
+      continuation:
+      min_conf: 257
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2299,6 +2604,19 @@ rows:
       text: 22 N 12 226 2 Lock washer B 6 DIN 137 galvanized ........... 2 225, 228, 235-244
       continuation:
       min_conf: 259
+    third:
+      key: 22
+      key_prefix:
+      marker:
+      part_no: N 122262
+      description: "| Lock washer B 6 DIN 137 galvanized"
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: 228, 235-244
+      text: 22 N 122262 | Lock washer B 6 DIN 137 galvanized ........... 2 {225, 228, 235-244
+      continuation:
+      min_conf: 259
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2319,7 +2637,7 @@ rows:
   marker:
   part_no: N 12 507 1
   part_no_norm: N125071
-  description: Colter pin 1.SX 15 DIN
+  description: Cotter pin 1.5X15 15 DIN
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -2363,6 +2681,19 @@ rows:
       text: 23 N 12 507 1 Cotter pin 1.5X15 DIN 94 ......... 0 cece ee eee 2 = }225, 228, 235-244
       continuation:
       min_conf: 259
+    third:
+      key: 23
+      key_prefix:
+      marker:
+      part_no: N 12 507 1
+      description: Coffer pin 1.5X15 DIN
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: 228, 235-244
+      text: '23 N 12 507 1 Coffer pin 1.5X15 DIN 4 ............ ce eee ee 2 =: |225, 228, 235-244'
+      continuation:
+      min_conf: 259
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2383,7 +2714,7 @@ rows:
   marker:
   part_no: 225 875 305
   part_no_norm: '225875305'
-  description: P.Jate - longitudiniwl guide, left
+  description: Plate - longitudiniwl guide, left
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -2427,6 +2758,19 @@ rows:
       text: 24 225 875 305 Plate - Longitudinal guide, leff ..............-. 1 225, 228, 235-244
       continuation:
       min_conf: 259
+    third:
+      key: 24
+      key_prefix:
+      marker:
+      part_no: 225 875 305
+      description: Plate —- Longitudinal guide, left
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 228, 235-244
+      text: 24 225 875 305 Plate —- Longitudinal guide, left ................ 1 225, 228, 235-244
+      continuation:
+      min_conf: 259
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2447,7 +2791,7 @@ rows:
   marker:
   part_no: 225 875 306
   part_no_norm: '225875306'
-  description: Plate - longitudinal guiide, right
+  description: Plate - longitudinal guide, right
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -2489,6 +2833,19 @@ rows:
       applicability_inline: false
       type_and_model: 225, 228, 235-244
       text: "- 225 875 306 Plate ~ Longitudinal guide, right ............... 1 225, 228, 235-244"
+      continuation:
+      min_conf: 269
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 225875 306
+      description: Plate — Longitudinal guide, right
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 228, 235-244
+      text: "- | 225875 306 Plate — Longitudinal guide, right ..............- 1 |225, 228, 235-244"
       continuation:
       min_conf: 269
   disagreements: []
@@ -2555,6 +2912,19 @@ rows:
       text: 25 N 11 6521 Washer 7 galvanized ...........--0ceeee ones 4 225, 228, 235-244
       continuation:
       min_conf: 259
+    third:
+      key: 25
+      key_prefix:
+      marker:
+      part_no: N 11 6521
+      description: Washer 7 galvanized
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model: 228, 235-244
+      text: 25 N 11 6521 Washer 7 galvanized .............0-e0000. bene 4 225, 228, 235-244
+      continuation:
+      min_conf: 259
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2619,6 +2989,19 @@ rows:
       text: 26 N 12 2262 | Lock washer B 6 DIN 137 galvanized ........... 4 225, 228, 235-244
       continuation:
       min_conf: 259
+    third:
+      key: 26
+      key_prefix:
+      marker:
+      part_no: N 122262
+      description: "| Lock washer B 6 DIN 137 galvanized"
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model: 228, 235-244
+      text: 26 N 122262 | Lock washer B 6 DIN 137 galvanized ........... 4 225, 228, 235-244
+      continuation:
+      min_conf: 260
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2680,6 +3063,19 @@ rows:
       applicability:
       applicability_inline: false
       type_and_model: 225, 228, 235-244
+      text: 27 N 102154 | Bolt, hex. head M 6X15 DIN 933 galvanized .... 4 225, 228, 235-244
+      continuation:
+      min_conf: 259
+    third:
+      key: 27
+      key_prefix:
+      marker:
+      part_no: N 102154
+      description: "| Bolt, hex. head M 6X15 DIN 933 galvanized"
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model: 228, 235-244
       text: 27 N 102154 | Bolt, hex. head M 6X15 DIN 933 galvanized .... 4 225, 228, 235-244
       continuation:
       min_conf: 259
@@ -2747,6 +3143,19 @@ rows:
       text: 28 225 875 321 Guide piece, front ...... 0... ccc ce eee rene seeee 2 225, 228, 235-244
       continuation:
       min_conf: 259
+    third:
+      key: 28
+      key_prefix:
+      marker:
+      part_no: 225875 321
+      description: Guide piece, front 2.0.6.6
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: 228, 235-244
+      text: 28 | 225875 321 Guide piece, front 2.0.6.6... ec cee eee eee - . 2 225, 228, 235-244
+      continuation:
+      min_conf: 260
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2811,6 +3220,19 @@ rows:
       text: 29 N 142701 Screw, countersunk raised head ............-. é 225, 228, 235-244
       continuation:
       min_conf: 260
+    third:
+      key: 29
+      key_prefix:
+      marker:
+      part_no: N 14 2701
+      description: Screw, countersunk raised head
+      quantity: '6'
+      applicability:
+      applicability_inline: false
+      type_and_model: 228, 235-244
+      text: 29 N 14 2701 Screw, countersunk raised head .............. . 6 225, 228, 235-244
+      continuation:
+      min_conf: 261
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2873,6 +3295,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: AM 5%13 DIN 7988 galvanized
+      continuation:
+      min_conf: 737
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 513 DIN 7988
+      description: galvanized
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: AM 513 DIN 7988 galvanized
       continuation:
       min_conf: 737
   disagreements:
@@ -2941,6 +3376,19 @@ rows:
       text: 30 *115 875 335 B Locking plunger .......... 2.0 c eee econ baeae 2 225, 228, 235-244
       continuation:
       min_conf: 260
+    third:
+      key: 39
+      key_prefix:
+      marker: "*"
+      part_no: 115 875 335B
+      description: Locking plunger
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: 228, 235-244
+      text: 39 *115 875 335B Locking plunger ............. ca eeee seseaeeeue 2 225, 228, 235-244
+      continuation:
+      min_conf: 261
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2961,7 +3409,7 @@ rows:
   marker:
   part_no: N 13 680 1
   part_no_norm: N136801
-  description: Rivel B 4X 15 DIN 7338 galvanized
+  description: Rivet B 4X 15 DIN 7338 galvanized
   quantity: '4'
   applicability:
   applicability_inline: false
@@ -3005,6 +3453,19 @@ rows:
       text: 31 N 13 6801 Rivet B 4X15 DIN 7338 galvanized ............ 4 225, 228, 235-244
       continuation:
       min_conf: 257
+    third:
+      key: 31
+      key_prefix:
+      marker:
+      part_no: N 13 680 1
+      description: Rivet B 4X15 DIN 7338 galvanized
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model: 228, 235-244
+      text: 31 N 13 680 1 Rivet B 4X15 DIN 7338 galvanized ............ 4 225, 228, 235-244
+      continuation:
+      min_conf: 258
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3067,6 +3528,19 @@ rows:
       applicability_inline: false
       type_and_model: 225, 228, 235-244
       text: 32 225 875 357 Guide hoop ......... cee eee eens en nes seeenes 3 225, 228, 235-244
+      continuation:
+      min_conf: 261
+    third:
+      key: 32
+      key_prefix:
+      marker:
+      part_no: 225 875 357
+      description: Guide hoop
+      quantity: '3'
+      applicability:
+      applicability_inline: false
+      type_and_model: 228, 235-244
+      text: 32 225 875 357 Guide hoop ........ cc eee eee cee ees eeeeues 3 225, 228, 235-244
       continuation:
       min_conf: 261
   disagreements: []
@@ -3133,11 +3607,23 @@ rows:
       text: '33) #115 875 361A | Guide plate 2.0.0. cc. eee cee ee eee e ene 6 225, 228, 235-244'
       continuation:
       min_conf: 260
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key: 33
+      key_prefix:
+      marker: "*"
+      part_no: 115 875 361A
+      description: Guide plate
+      quantity: '6'
+      applicability:
+      applicability_inline: false
+      type_and_model: 228, 235-244
+      text: 33 *115 875 361A Guide plate 02... ccc cee ce eneee 6 225, 228, 235-244
+      continuation:
+      min_conf: 261
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3150,9 +3636,9 @@ rows:
   printed_page: 8-110
   pdf_page: 531
   row_order: 20
-  key: 34
+  key: 115
   key_prefix:
-  marker: "*"
+  marker:
   part_no: 115 875 365
   part_no_norm: '115875365'
   description: Anti-rattle packing - Guide plate
@@ -3164,7 +3650,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 225, 228, 235-244
-  position: ill46-k34
+  position: ill46-k115
   position_status: suggested
   bbox_px:
   - 214
@@ -3199,16 +3685,26 @@ rows:
       text: 34 1*115 875 365 Anti-ratile packing — Guide plate .............. 6 225, 228, 235-244
       continuation:
       min_conf: 262
+    third:
+      key: 115
+      key_prefix:
+      marker:
+      part_no: 875 365
+      description: Anti-rattle packing —~ Guide plate
+      quantity: '6'
+      applicability:
+      applicability_inline: false
+      type_and_model: 228, 235-244
+      text: 34 1*115 875 365 Anti-rattle packing —~ Guide plate .............. 6 |225, 228, 235-244
+      continuation:
+      min_conf: 262
   disagreements:
   - part_no
-  - marker
-  - key
   confidence: needs checking
   confidence_reasons:
   - part_no_differs
   - bad_shape
-  - marker_differs
-  - key_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3268,6 +3764,19 @@ rows:
       applicability_inline: false
       type_and_model: 225, 228, 235-244
       text: 35 225 875 381 Spring bar, left ....... 0.20 cc cca eens bec eeee eee 3 225, 228, 235-244
+      continuation:
+      min_conf: 261
+    third:
+      key: 35
+      key_prefix:
+      marker:
+      part_no: 225 875 381
+      description: Spring bar, left
+      quantity: '3'
+      applicability:
+      applicability_inline: false
+      type_and_model: 228, 235-244
+      text: 35 225 875 381 Spring bar, left ........ 020 c cc eee bene ce eens 3 225, 228, 235-244
       continuation:
       min_conf: 261
   disagreements: []
@@ -3334,6 +3843,19 @@ rows:
       text: "~ 225 875 382 Spring bar, right .......... 020 cece ern ceeeeeeee 3 225, 228, 235-244"
       continuation:
       min_conf: 271
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 225 875 382
+      description: Spring bar, right
+      quantity: '3'
+      applicability:
+      applicability_inline: false
+      type_and_model: 228, 235-244
+      text: "~ 225 875 382 Spring bar, right ....... 0.002 e cece cence ee neees 3 225, 228, 235-244"
+      continuation:
+      min_conf: 272
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3396,6 +3918,19 @@ rows:
       applicability_inline: false
       type_and_model: 225, 228, 235-244
       text: 36 *115 875 395 Threaded sleeve 2.0... 2... ccc ccc t eee eens 12 225, 228, 235-244
+      continuation:
+      min_conf: 263
+    third:
+      key: 36
+      key_prefix:
+      marker: "*"
+      part_no: 115 875 395
+      description: Threaded sleeve 2.0
+      quantity: '12'
+      applicability:
+      applicability_inline: false
+      type_and_model: 228, 235-244
+      text: 36 *115 875 395 Threaded sleeve 2.0... ccc cece eee teens 12 225, 228, 235-244
       continuation:
       min_conf: 263
   disagreements: []
@@ -3462,11 +3997,23 @@ rows:
       text: "~ N 10 820 4 Screw, fillister head BM 5X20 DIN 85 ........... 12 | 225, 228, 235-244"
       continuation:
       min_conf: 362
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 10 820 1
+      description: Screw, fillister head BM 5X20 DIN
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 225, 228, 235-244
+      text: "~ N 10 820 1 Screw, fillister head BM 5X20 DIN 85 ........... 12} 225, 228, 235-244"
+      continuation:
+      min_conf: 362
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3528,6 +4075,19 @@ rows:
       text: 37 N 14 218 1 Screw, countersunk head, AM 5X20 DIN 7987 ... 12 225, 228, 235-244
       continuation: galvanized
       min_conf: 353
+    third:
+      key: 37
+      key_prefix:
+      marker:
+      part_no: N 14 218 1
+      description: Screw, countersunk head, AM 5X20 DIN 7987
+      quantity: '12'
+      applicability: galvanized
+      applicability_inline: false
+      type_and_model: 225, 228, 235-244
+      text: 37 N 14 218 1 Screw, countersunk head, AM 5X20 DIN 7987 ... 12 225, 228, 235-244
+      continuation: galvanized
+      min_conf: 354
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3595,12 +4155,30 @@ rows:
       text: "- 225 875 505 Lining — Roof, center, under lining ............. 1 225, 228, 235-244"
       continuation: up to Chassis No. 1 328 871
       min_conf: 362
-  disagreements:
-  - part_no
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 225 875 505
+      description: Lining ~ Roof, center, under lining
+      quantity: '1'
+      applicability: |-
+        up to Chassis No. 1 328 871
+        8/58 ~ 7/64 395 ice blue - 80, 33
+        6/51 ~ 7/64 466 silver beige ~ 75, 76, 77, 80, 81, 83
+      applicability_inline: false
+      type_and_model: 225, 228, 235-244
+      text: "- 225 875 505 Lining ~ Roof, center, under lining ............. 1 225, 228, 235-244"
+      continuation: |-
+        up to Chassis No. 1 328 871
+        8/58 ~ 7/64 395 ice blue - 80, 33
+        6/51 ~ 7/64 466 silver beige ~ 75, 76, 77, 80, 81, 83
+      min_conf: 362
+  disagreements: []
   confidence: needs checking
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
+  - colour_date_lines
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3618,7 +4196,7 @@ rows:
   marker:
   part_no: '395'
   part_no_norm: '395'
-  description: ice blue - aoa, Bl
+  description: ice blue ~ 90a, a1
   quantity:
   applicability:
   applicability_inline: false
@@ -3751,7 +4329,7 @@ rows:
   marker:
   part_no: 225 875 505 A
   part_no_norm: 225875505A
-  description: "| Lining ~ Roof, canter, leatherette"
+  description: Lining ~ Roof, center, leatherette
   quantity: '1'
   applicability: |-
     from Chassis No. 1 144 282
@@ -3813,14 +4391,35 @@ rows:
         8/64 - 581 cloud white ~ 70, 71, a3
         8/65 - 680 cumulus white ~ 72
       min_conf: 356
+    third:
+      key: 38
+      key_prefix:
+      marker:
+      part_no: 225 875 505 A
+      description: "| Lining ~ Roof, center, leatherette"
+      quantity: '1'
+      applicability: |-
+        from Chassis No. 1 144 282
+        8/63 - 7/64 395 ice blue - 81
+        8/63 - 7/64 466 silver beige - 75, 80
+        8/64 - 581 cloud white ~ 70, 71, 33
+        8/65 - 680 cumulus white ~ 72
+      applicability_inline: false
+      type_and_model: 225, 228, 235-244
+      text: 38 225 875 505 A | Lining ~ Roof, center, leatherette .............. 1 225, 228, 235-244
+      continuation: |-
+        from Chassis No. 1 144 282
+        8/63 - 7/64 395 ice blue - 81
+        8/63 - 7/64 466 silver beige - 75, 80
+        8/64 - 581 cloud white ~ 70, 71, 33
+        8/65 - 680 cumulus white ~ 72
+      min_conf: 356
   disagreements:
-  - part_no
   - applicability
   confidence: needs checking
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
   - applicability_differs
+  - third_reading_decided
   - colour_date_lines
   status: unverified
   reviewed_by:
@@ -3839,7 +4438,7 @@ rows:
   marker:
   part_no: '395'
   part_no_norm: '395'
-  description: ice blue -
+  description: ice blue
   quantity:
   applicability:
   applicability_inline: false
@@ -4000,6 +4599,19 @@ rows:
       text: 39 225 875 513 Tensioning hoop, front .......... ccc eee e ee eee 1 225, 228, 235-244
       continuation:
       min_conf: 350
+    third:
+      key: 39
+      key_prefix:
+      marker:
+      part_no: 225 875 513
+      description: Tensioning hoop, front
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 225, 228, 235-244
+      text: 39 225 875 513 Tensioning hoop, front ........ 0... eee cece ees 1 225, 228, 235-244
+      continuation:
+      min_conf: 350
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4052,6 +4664,19 @@ rows:
       continuation:
       min_conf: 354
     tesseract:
+      key: 40
+      key_prefix:
+      marker:
+      part_no: 225 875 515
+      description: Tensioning hoop, center and rear
+      quantity: '3'
+      applicability:
+      applicability_inline: false
+      type_and_model: 225, 228, 235-244
+      text: 40 225 875 515 Tensioning hoop, center and rear .............. 3 225, 228, 235-244
+      continuation:
+      min_conf: 354
+    third:
       key: 40
       key_prefix:
       marker:
@@ -4128,6 +4753,19 @@ rows:
       text: Al N 136672 | Rivet B 5X6 DIN 7338 galvanized ............. 8 | 225, 228, 235-244
       continuation:
       min_conf: 351
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 136672
+      description: "| Rivet B 5X6 DIN 7338 galvanized"
+      quantity: '8'
+      applicability:
+      applicability_inline: false
+      type_and_model: 225, 228, 235-244
+      text: Af N 136672 | Rivet B 5X6 DIN 7338 galvanized ............. 8 225, 228, 235-244
+      continuation:
+      min_conf: 351
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4148,7 +4786,7 @@ rows:
   marker: "•"
   part_no: 115 875 519
   part_no_norm: '115875519'
-  description: Rubber s,leeve
+  description: Rubber sleeve
   quantity: '8'
   applicability:
   applicability_inline: false
@@ -4190,6 +4828,19 @@ rows:
       applicability_inline: false
       type_and_model: 225, 228, 235-244
       text: 42 | *115 875 519 Rubber sleeve ....... 6... cece eee e eee ewes 8 225, 228, 235-244
+      continuation:
+      min_conf: 355
+    third:
+      key: 42
+      key_prefix:
+      marker: "*"
+      part_no: 115 875 519
+      description: Rubber sleeve
+      quantity: '8'
+      applicability:
+      applicability_inline: false
+      type_and_model: 225, 228, 235-244
+      text: 42 | *115 875 519 Rubber sleeve 1... 0... cee eee ee eee ete eee eees 8 225, 228, 235-244
       continuation:
       min_conf: 355
   disagreements: []
@@ -4256,6 +4907,19 @@ rows:
       text: 43 225 875 531 A | Lacking channel — Roof cover ................- 1 225, 228, 235-244
       continuation:
       min_conf: 354
+    third:
+      key: 43
+      key_prefix:
+      marker:
+      part_no: 225 875531 A
+      description: "| Locking channel ~ Roof cover"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 225, 228, 235-244
+      text: 43 225 875531 A | Locking channel ~ Roof cover ..............+.- 1 225, 228, 235-244
+      continuation:
+      min_conf: 354
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4320,6 +4984,19 @@ rows:
       text: "~ | *225 875 549 Weatherstrip 2.0... cece cece eee e etree eens 1 225, 228, 235-244"
       continuation:
       min_conf: 365
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 225 875 549
+      description: Weatherstrip
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 225, 228, 235-244
+      text: "- | *225 875 549 Weatherstrip... 0... cee cee eee cee eee nee eeee 1 225, 228, 235-244"
+      continuation:
+      min_conf: 365
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4340,7 +5017,7 @@ rows:
   marker:
   part_no: N 13 506 1
   part_no_norm: N135061
-  description: Tubular rivet, lower part AN 4X8X6 DIN 7331 . .
+  description: Tubular rivet, lower part AN 4X8X6 DIN 7331
   quantity: '14'
   applicability:
   applicability_inline: false
@@ -4384,6 +5061,19 @@ rows:
       text: 44 N 13 5061 Tubular rivet, lower part AN 4X8X6 DIN 7331 .. | 14 = | 225, 228, 235-244
       continuation:
       min_conf: 356
+    third:
+      key: 44
+      key_prefix:
+      marker:
+      part_no: N 135061
+      description: "| Tubular rivet, lower part AN 4X8X6 DIN 7331"
+      quantity: '14'
+      applicability:
+      applicability_inline: false
+      type_and_model: 225, 228, 235-244
+      text: 44 N 135061 | Tubular rivet, lower part AN 4X8X6 DIN 7331... | 14 | 225, 228, 235-244
+      continuation:
+      min_conf: 356
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4404,7 +5094,7 @@ rows:
   marker:
   part_no: N 13 516 1
   part_no_norm: N135161
-  description: Tubular rivet, upper part 4XB DIN 7331
+  description: Tubular rivet, upper part 4X8 DIN 7331
   quantity: '14'
   applicability:
   applicability_inline: false
@@ -4448,6 +5138,19 @@ rows:
       text: "- N 13 5161 Tubular rivet, upper part 4X8 DIN 7331 ........ 14 4225, 228, 235-244"
       continuation:
       min_conf: 365
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 1351614
+      description: "| Tubular rivet, upper part 4X8 DIN 7331"
+      quantity: '14'
+      applicability:
+      applicability_inline: false
+      type_and_model: 225, 228, 235-244
+      text: _ N 1351614 | Tubular rivet, upper part 4X8 DIN 7331 ........ 14 . } 225, 228, 235-244
+      continuation:
+      min_conf: 365
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4468,7 +5171,7 @@ rows:
   marker:
   part_no: 225 875 555
   part_no_norm: '225875555'
-  description: Tensioning itri·p
+  description: Tensioning strip
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -4512,6 +5215,19 @@ rows:
       text: 45 225 875 555 Tensioning strip ..... 2.0... cece eee eeeeee 1 225, 228, 235-244
       continuation:
       min_conf: 355
+    third:
+      key: 45
+      key_prefix:
+      marker:
+      part_no: 225 875 555
+      description: Tensioning strip
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 225, 228, 235-244
+      text: 45 225 875 555 Tensioning strip ........ cece eee reece ee eens 1 225, 228, 235-244
+      continuation:
+      min_conf: 355
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4532,7 +5248,7 @@ rows:
   marker: "•"
   part_no: 115 875 561
   part_no_norm: '115875561'
-  description: Screw, counteriunk head
+  description: Screw, countersunk head
   quantity: '13'
   applicability: Iii
   applicability_inline: false
@@ -4576,11 +5292,23 @@ rows:
       text: 46 1 *115 875 561 Screw, countersunk head ............see2000e% 13° | 225, 228, 235-244
       continuation:
       min_conf: 355
-  disagreements:
-  - key
-  confidence: needs checking
+    third:
+      key: 46
+      key_prefix:
+      marker: "*"
+      part_no: 115 875 561
+      description: Screw, countersunk head
+      quantity: '13'
+      applicability:
+      applicability_inline: false
+      type_and_model: 225, 228, 235-244
+      text: '46 | *115 875 561 Screw, countersunk head .............0200000: 13 | 225, 228, 235-244'
+      continuation:
+      min_conf: 356
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - key_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4685,6 +5413,19 @@ rows:
       text: '47 4 #115 875 565 Mounting pin — Locking channel to locking hoop 2 225, 228, 235-244'
       continuation:
       min_conf: 354
+    third:
+      key: 714
+      key_prefix:
+      marker: "*"
+      part_no: 115 875 565
+      description: Mounting pin — Locking channel to locking hoop
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: 225, 228, 235-244
+      text: A714 *115 875 565 Mounting pin — Locking channel to locking hoop 2 | 225, 228, 235-244
+      continuation:
+      min_conf: 354
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -4777,10 +5518,49 @@ rows:
         282 lotos white
         680 cumulus white
       min_conf: 355
+    third:
+      key: 48
+      key_prefix:
+      marker:
+      part_no: 225 875 575
+      description: Cover — Sliding roof 2.0
+      quantity: '1'
+      applicability: |-
+        073 chestnut brown
+        036 azure
+        225 Jupiter grey
+        213 Iceland green
+        573 light grey
+        002 green
+        456 ruby red
+        380 turquoise
+        087 pearl white
+        289 white blue
+        512 velvet green
+        282 lotos whife
+        680 cumulus white
+      applicability_inline: false
+      type_and_model: 225, 228, 235~244
+      text: 48 225 875 575 Cover — Sliding roof 2.0... .... cece eee eens 1 225, 228, 235~244
+      continuation: |-
+        073 chestnut brown
+        036 azure
+        225 Jupiter grey
+        213 Iceland green
+        573 light grey
+        002 green
+        456 ruby red
+        380 turquoise
+        087 pearl white
+        289 white blue
+        512 velvet green
+        282 lotos whife
+        680 cumulus white
+      min_conf: 355
   disagreements: []
   confidence: needs checking
   confidence_reasons:
-  - only_tesseract
+  - two_of_three_readings
   - colour_date_lines
   status: unverified
   reviewed_by:
@@ -5046,6 +5826,19 @@ rows:
       text: 49 225 875 581 a) = 2 = | 225, 228, 235-244
       continuation:
       min_conf: 278
+    third:
+      key: 49
+      key_prefix:
+      marker:
+      part_no: 225875 581 OT
+      description: ") © a"
+      quantity: '2'
+      applicability: "|"
+      applicability_inline: false
+      type_and_model: 228, 235-244
+      text: 49 | 225875 581 OT ) © a 2 = | 225, 228, 235-244
+      continuation: "|"
+      min_conf: 278
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5108,6 +5901,19 @@ rows:
       applicability_inline: false
       type_and_model: 228, 235-244
       text: 50 N 117011 |. Cone washer A 4.4 0.0... 0c ccc cece essa ree ee eee 14 | 225, 228, 235-244
+      continuation:
+      min_conf: 279
+    third:
+      key: 50
+      key_prefix:
+      marker:
+      part_no: N 11 7011
+      description: _ Cone washer A 4.4 200
+      quantity: '14'
+      applicability:
+      applicability_inline: false
+      type_and_model: 228, 235-244
+      text: 50 N 11 7011 _ Cone washer A 4.4 200... cece eee eee ee 14 | 225, 228, 235-244
       continuation:
       min_conf: 279
   disagreements: []
@@ -5174,11 +5980,23 @@ rows:
       text: a1 N 10 907 1 Screw, countersunk head AM 4X5 DIN 63 ...... 14 | 225, 228, 235-244
       continuation:
       min_conf: 277
-  disagreements:
-  - key
-  confidence: needs checking
+    third:
+      key: 51
+      key_prefix:
+      marker:
+      part_no: N 10 907 1
+      description: Screw, countersunk head AM 4X5 DIN
+      quantity: '14'
+      applicability:
+      applicability_inline: false
+      type_and_model: 228, 235-244
+      text: 51 N 10 907 1 Screw, countersunk head AM 4X5 DIN 63 ...... 14 | 225, 228, 235-244
+      continuation:
+      min_conf: 277
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - key_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5240,11 +6058,23 @@ rows:
       text: 52 | 115875571 | Cover plate — Spring guide .......-...ceeecees 6 | 225, 228, 235-244
       continuation:
       min_conf: 281
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key: 52
+      key_prefix:
+      marker: "*"
+      part_no: 115 875 571
+      description: Cover plate — Spring guide 2.2
+      quantity: '6'
+      applicability: ":"
+      applicability_inline: false
+      type_and_model: 228, 235-244
+      text: 52 | *115 875 571 Cover plate — Spring guide 2.2... . eee eee eee 6 | 225, 228, 235-244
+      continuation: ":"
+      min_conf: 281
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5316,6 +6146,23 @@ rows:
         high-polish galvanized — Sliding roof cover
         mounting
       min_conf: 290
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 11 960 1
+      description: Screw, countersunk head AM 5X15 DIN
+      quantity: '2'
+      applicability: |-
+        high-polish galvanized — Sliding roof cover
+        mounting
+      applicability_inline: false
+      type_and_model: 228, 235-244
+      text: "- N 11 960 1 Screw, countersunk head AM 5X15 DIN 91 .. 2 225, 228, 235-244"
+      continuation: |-
+        high-polish galvanized — Sliding roof cover
+        mounting
+      min_conf: 291
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5336,7 +6183,7 @@ rows:
   marker:
   part_no: 225 875 589
   part_no_norm: '225875589'
-  description: Wa,sher
+  description: Washer
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -5379,6 +6226,19 @@ rows:
       type_and_model: 228, 235-244
       text: "~ 225 875 589 Washer ......- 00. cece eee reece renee cer en eee 2 | 225, 228, 235-244"
       continuation:
+      min_conf: 291
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 225 875 589
+      description: Washer
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: 228, 235-244
+      text: "~ 225 875 589 Washer .......... 0. cece eee cece nee een eens 2 | 225, 228, 235-244"
+      continuation: "|"
       min_conf: 291
   disagreements: []
   confidence: readings agree
@@ -5444,6 +6304,19 @@ rows:
       text: '53 N 11 9511 Screw, countersunk raised head ............008: 6 225, 228, 235-244'
       continuation:
       min_conf: 281
+    third:
+      key: 53
+      key_prefix:
+      marker:
+      part_no: N 11 951 1
+      description: Screw, countersunk raised head
+      quantity: '6'
+      applicability:
+      applicability_inline: false
+      type_and_model: 228, 235~244
+      text: 53 N 11 951 1 Screw, countersunk raised head ...........e000% 6 225, 228, 235~244
+      continuation:
+      min_conf: 281
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5506,6 +6379,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: AM 47 DIN 91 high-polish galvanized
+      continuation:
+      min_conf: 754
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: AM 4X7 DIN 91
+      description: high-polish galvanized
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: AM 4X7 DIN 91 high-polish galvanized
       continuation:
       min_conf: 754
   disagreements:
@@ -5575,6 +6461,19 @@ rows:
       text: 54 N 11 7011 Cone washer A 4.4 0.0... cece cece ee eee eee eeee 6 225, 228, 235-244
       continuation:
       min_conf: 282
+    third:
+      key: 54
+      key_prefix:
+      marker:
+      part_no: N 11 701 1
+      description: Cone washer A 4.4
+      quantity: '6'
+      applicability:
+      applicability_inline: false
+      type_and_model: 228, 235-244
+      text: 54 N 11 701 1 Cone washer A 4.4 20... eee eee eee 6 225, 228, 235-244
+      continuation:
+      min_conf: 282
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5595,7 +6494,7 @@ rows:
   marker:
   part_no: 225 875 709 B
   part_no_norm: 225875709B
-  description: Guide bar, fron,t, left
+  description: Guide bar, front, left
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -5639,6 +6538,19 @@ rows:
       text: 55 225 875709B{ Guide bar, front, left ..... 0... cece ee eee 1 225, 228, 235-244
       continuation:
       min_conf: 282
+    third:
+      key: 55
+      key_prefix:
+      marker:
+      part_no: 225 875709B
+      description: Guide bar, front, left
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 228, 235-244
+      text: 55 225 875709B{ Guide bar, front, left ....... 0... cece ee eee 1 225, 228, 235-244
+      continuation:
+      min_conf: 283
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5701,6 +6613,19 @@ rows:
       applicability_inline: false
       type_and_model: 228, 235-244
       text: "- 225 875710B| Guide bar, front, right .........0.ec cee eeeeeees 1 225, 228, 235-244"
+      continuation:
+      min_conf: 292
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 225875710B
+      description: Guide bar, front, right
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 228, 235-244
+      text: "- 225875710B| Guide bar, front, right ....... 0... ccc ee eee eee 1 225, 228, 235-244"
       continuation:
       min_conf: 292
   disagreements: []
@@ -5767,6 +6692,19 @@ rows:
       text: _ N 60 3102 Beading 1690 mm-— Guide bar ..............-. * 225, 228, 235-244
       continuation:
       min_conf: 280
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 60 3102
+      description: Beading 1690 mm-— Guide bar
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 228, 235-244
+      text: _ N 60 3102 Beading 1690 mm-— Guide bar ..............-. * 225, 228, 235-244
+      continuation:
+      min_conf: 281
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5829,6 +6767,19 @@ rows:
       applicability_inline: false
       type_and_model: 228, 235-244
       text: 56 225 875725 B Guide bar, rear, left .........0 0.022 cece eee eee 1 225, 228, 235-244
+      continuation:
+      min_conf: 283
+    third:
+      key: 56
+      key_prefix:
+      marker:
+      part_no: 225 875 725 B
+      description: Guide bar, rear, leff 2.0.00
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 228, 235-244
+      text: 56 225 875 725 B Guide bar, rear, leff 2.0.00... 0.0. c cc eee eee eee 1 225, 228, 235-244
       continuation:
       min_conf: 283
   disagreements: []
@@ -5895,6 +6846,19 @@ rows:
       text: "“ 225 875 726 B Guide bar, rear, righl 0... 0.0... c cee eee eee ee 1 225, 228, 235-244"
       continuation:
       min_conf: 293
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 225 875726 B
+      description: Guide bar, rear, righl
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 228, 235-244
+      text: _ 225 875726 B Guide bar, rear, righl ........ 0... cece nee eee 1 225, 228, 235-244
+      continuation:
+      min_conf: 293
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5913,8 +6877,8 @@ rows:
   key: 57
   key_prefix:
   marker:
-  part_no: N 10 980 1
-  part_no_norm: N109801
+  part_no: N 10 980 4
+  part_no_norm: N109804
   description: Screw, countersunk head AM 5 X 10 DIN
   quantity: '36'
   applicability: high-polish galvanized
@@ -5959,11 +6923,23 @@ rows:
       text: 57 N 10 9804 Screw, countersunk head AM 5X10 DIN 63 ..... 36 225, 228, 235-244
       continuation: high-polish galvanized
       min_conf: 283
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 37
+      key_prefix:
+      marker:
+      part_no: N 10 980 4
+      description: Screw, countersunk head AM 5X10 DIN
+      quantity: '36'
+      applicability: high-polish galvanized
+      applicability_inline: false
+      type_and_model: 228, 235-244
+      text: 37 N 10 980 4 Screw, countersunk head AM 5X10 DIN 63 ..... 36 | 225, 228, 235-244
+      continuation: high-polish galvanized
+      min_conf: 283
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6025,6 +7001,19 @@ rows:
       text: 58 N 110511] Nut, square M5 DIN 557 ............. 0 cece eee 36 | 225, 228, 235-244
       continuation: in sliding roof guide bar
       min_conf: 284
+    third:
+      key: 58
+      key_prefix:
+      marker:
+      part_no: N 110511
+      description: Nut, square M 5 DIN 557 Cr
+      quantity: '36'
+      applicability: in sliding roof guide bar
+      applicability_inline: false
+      type_and_model: 228, 235-264
+      text: 58 N 110511] Nut, square M 5 DIN 557 Cr 2 | 36 | 225, 228, 235-264
+      continuation: in sliding roof guide bar
+      min_conf: 285
   disagreements: []
   confidence: readings agree
   confidence_reasons: []

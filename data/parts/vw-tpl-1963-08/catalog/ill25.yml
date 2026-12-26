@@ -4,7 +4,7 @@
 edition:
   id: vw-tpl-1963-08
   title: VW Transporter Parts List 1960-1967 (August 1963)
-  source_file: August 1963 VW Transporter Parts List 1960-1967.pdf
+  source_file: August_1963_VW_Transporter_Parts_List_1960-1967.pdf
   source_sha256: 9ca023e3b7704c381f4f8f21fe8c02e9d993d4c519952de89595786fa95611a9
 illustration:
   number: '25'
@@ -20,9 +20,9 @@ illustration:
     - 227
     - 228
 conventions:
-  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4). No AI or person reading.'
+  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4; third = tesseract 5 on the page enlarged 1.5 times, used only to break ties). No AI or person reading.'
   part_no: the chosen reading's part number with the book's usual spacing ("211 609 237 C") when its shape is recognised, otherwise as read; each reading's raw text is in readings
-  confidence: '"readings agree" or "needs checking"; computed only from the two machine readings and the part-number shape rules'
+  confidence: '"readings agree" or "needs checking"; computed only from the machine readings and the part-number shape rules. Where the two main readings differ and the third reads a field as one of them, two of three agree and that value is used (reason third_reading_decided)'
   cross_edition: 'Main Group 6 only: whether the part number also appears in tesseract''s reading of the site''s 1958-67 scans. Not found does not mean wrong.'
   position: 'suggested: a keyed row starts a position; following rows without a key join it'
   status: unverified until a person confirms or corrects the row
@@ -268,6 +268,19 @@ rows:
       text: 1 | *411 307 101 Main drive shaft ......... 0.0. cee eae cee ee 1
       continuation:
       min_conf: 362
+    third:
+      key: 1
+      key_prefix:
+      marker: "*"
+      part_no: 4111 307 101
+      description: Main drive shaft
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 1 | *4111 307 101 Main drive shaft .......... 0.0.00... cece eee 1
+      continuation:
+      min_conf: 363
   disagreements:
   - part_no
   confidence: needs checking
@@ -290,7 +303,7 @@ rows:
   marker:
   part_no: N 12 707 1
   part_no_norm: N127071
-  description: Woodruff key SX7.5 DIN 6888
+  description: Woodruff key 5X7.5 DIN 6888
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -332,6 +345,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 2 N 12 707 1 Woodruff key 5X7.5 DIN 6888 .............0.. 2
+      continuation:
+      min_conf: 365
+    third:
+      key: 2
+      key_prefix:
+      marker:
+      part_no: N 127071
+      description: Woodruff key 5X7.5 DIN 6888
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 2 N 127071] Woodruff key 5X7.5 DIN 6888 ................ 2
       continuation:
       min_conf: 365
   disagreements: []
@@ -398,6 +424,19 @@ rows:
       text: 3 N 12 420 1 Lockring 20X1.2 DIN 471 20.0... cece cece eee 1
       continuation:
       min_conf: 364
+    third:
+      key: 3
+      key_prefix:
+      marker:
+      part_no: N 124201
+      description: Lockring 20X1.2 DIN 471
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 3 N 124201] Lockring 20X1.2 DIN 471 ..........ceeceeceees 1
+      continuation:
+      min_conf: 364
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -460,6 +499,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 4/64 4 | *111307113B} Oil seal ~ Main drive shaft ...............000 1
+      continuation:
+      min_conf: 223
+    third:
+      key: 4
+      key_prefix:
+      marker:
+      part_no: '111307113'
+      description: Bi} Oil seal — Main drive shaft
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 4/64 4 | 111307113 Bi} Oil seal — Main drive shaft ...........-..0000- 1
       continuation:
       min_conf: 223
   disagreements: []
@@ -526,6 +578,19 @@ rows:
       text: 5 | *111 307121 Lockring ~ Ball bearing ...........20cee cece 1
       continuation:
       min_conf: 364
+    third:
+      key: 5
+      key_prefix:
+      marker: "*"
+      part_no: 111 307121
+      description: Lockring ~ Ball bearing
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 5 | *111 307121 Lockring ~ Ball bearing ............c cece eens 1
+      continuation:
+      min_conf: 364
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -544,8 +609,8 @@ rows:
   key: 6
   key_prefix:
   marker: "*"
-  part_no: 113 309 123 A
-  part_no_norm: 113309123A
+  part_no: 113 309 123
+  part_no_norm: '113309123'
   description: Ball bearing front - Main drive shaft
   quantity: '1'
   applicability:
@@ -590,11 +655,23 @@ rows:
       text: 6 | *113309123 Aj} Ball bearing front — Main drive shaft ........... 1
       continuation:
       min_conf: 364
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 6
+      key_prefix:
+      marker: "*"
+      part_no: '113309123'
+      description: Aj} Ball bearing front — Main drive shaft
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 6 | *113309123 Aj} Ball bearing front — Main drive shaft ........... 1
+      continuation:
+      min_conf: 365
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -612,7 +689,7 @@ rows:
   marker: "*"
   part_no: 111 307 125
   part_no_norm: '111307125'
-  description: Ball bearing r~r - Main drive shaft
+  description: Ball bearing rear — Main drive shaft
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -656,6 +733,19 @@ rows:
       text: 7 | *111 307 125 Ball bearing rear — Main drive shaft ............ 1
       continuation:
       min_conf: 362
+    third:
+      key: 7
+      key_prefix:
+      marker: "*"
+      part_no: 111 307 125
+      description: Ball bearing rear — Main drive shaft
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 7 *111 307 125 Ball bearing rear — Main drive shaft ............ 1
+      continuation:
+      min_conf: 363
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -718,6 +808,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 8 | *111 307155 Retaining ring 2.2 mm - Balf bearing, front ..... 1
+      continuation:
+      min_conf: 363
+    third:
+      key: 8
+      key_prefix:
+      marker: "*"
+      part_no: 111 307155
+      description: Retaining ring 2.2 mm - Ball bearing, front
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 8 | *111 307155 Retaining ring 2.2 mm - Ball bearing, front ..... 1
       continuation:
       min_conf: 363
   disagreements: []
@@ -784,6 +887,19 @@ rows:
       text: "~ *111 307 157 Retaining ring 2.1 mm ~ Ball bearing, front ..... 1"
       continuation:
       min_conf: 362
+    third:
+      key: 4
+      key_prefix:
+      marker: "*"
+      part_no: 111 307 157
+      description: Retaining ring 2.1 mm — Ball bearing, front
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "— 4} *111 307 157 Retaining ring 2.1 mm — Ball bearing, front ..... 1"
+      continuation:
+      min_conf: 362
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -801,7 +917,7 @@ rows:
   row_order: 10
   key:
   key_prefix:
-  marker: "*"
+  marker:
   part_no: 111 307 159
   part_no_norm: '111307159'
   description: Retaining ring 2.0 mm Ball bearing, front
@@ -848,11 +964,23 @@ rows:
       text: "— | ¥111 307159 Retaining ring 2.0 mm -- Ball bearing, front ..... 1"
       continuation:
       min_conf: 362
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 307159
+      description: Retaining ring 2.0 mm -- Ball bearing, front
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "— | ¥111 307159 Retaining ring 2.0 mm -- Ball bearing, front ..... 1"
+      continuation:
+      min_conf: 362
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -912,6 +1040,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 9 N 27 3411 Circlip SP 30A 1.0... cece ccc ete ee eens 1
+      continuation:
+      min_conf: 362
+    third:
+      key: 9
+      key_prefix:
+      marker:
+      part_no: N 273411
+      description: Circlip SP 30A
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 9 N 273411] Circlip SP 30A ......... cece cece cece eee eeeees 1
       continuation:
       min_conf: 362
   disagreements: []
@@ -978,6 +1119,19 @@ rows:
       text: 10 | *111 307 219 Roller bearing ~ Drive pinion .............005. 1
       continuation:
       min_conf: 352
+    third:
+      key: 10
+      key_prefix:
+      marker: "*"
+      part_no: 111 307 219
+      description: Roller bearing ~ Drive pinion
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 10 | *111 307 219 Roller bearing ~ Drive pinion ..............06- 1
+      continuation:
+      min_conf: 353
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -998,7 +1152,7 @@ rows:
   marker: "*"
   part_no: 111 307 255
   part_no_norm: '111307255'
-  description: Sliding gear (1' 1 and 2nd speed)
+  description: Sliding gear (1% and 2°¢ speed)
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -1042,13 +1196,23 @@ rows:
       text: '11 | #114 307 255 Sliding gear (1% and 2°¢ speed) ...........000% 1'
       continuation:
       min_conf: 349
-  disagreements:
-  - part_no
-  - marker
-  confidence: needs checking
+    third:
+      key: 11
+      key_prefix:
+      marker: "*"
+      part_no: 111 307 255
+      description: Sliding gear (1st and 2 speed)
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 11 *111 307 255 Sliding gear (1st and 2 speed) ...........400- 1
+      continuation:
+      min_conf: 349
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1066,7 +1230,7 @@ rows:
   marker: "*"
   part_no: 111 307 275
   part_no_norm: '111307275'
-  description: Gear train (3'd speed)
+  description: Gear train (3° speed)
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -1110,6 +1274,19 @@ rows:
       text: 12 | *111 307275 Gear train (3° speed) ... 0.0... 2c ccc cece eeu 1
       continuation:
       min_conf: 351
+    third:
+      key: 12
+      key_prefix:
+      marker: "*"
+      part_no: 111 307 275
+      description: Gear train (3 speed)
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 12 | *111 307 275 Gear train (3 speed) .......... ccc cece ences 1
+      continuation:
+      min_conf: 352
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1160,6 +1337,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: '13, | #111307 291 Lockring 2.0 mm — Guide sleeve .............. 1'
+      continuation:
+      min_conf: 351
+    third:
+      key: 13
+      key_prefix:
+      marker: "*"
+      part_no: 111 307 291
+      description: Lockring 2.0 mm — Guide sleeve
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 13. | *111 307 291 Lockring 2.0 mm — Guide sleeve .............. 1
       continuation:
       min_conf: 351
   disagreements: []
@@ -1286,6 +1476,19 @@ rows:
       text: "— | *111 307 293 Lockring 2.4 mm — Guide sleeve ...........055 1"
       continuation:
       min_conf: 361
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 111 307 293
+      description: Lockring 2.4 mm — Guide sleeve
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "— | *111 307 293 Lockring 2.4 mm — Guide sleeve ............4, 1"
+      continuation:
+      min_conf: 362
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1348,6 +1551,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 14 *111 307 295 Guide sleeve ~ Drive pinion (length 75 mm) .... 1
+      continuation:
+      min_conf: 350
+    third:
+      key: 14
+      key_prefix:
+      marker: "*"
+      part_no: 111 307 295
+      description: Guide sleeve — Drive pinion (length 75 mm)
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 14 | *111 307 295 Guide sleeve — Drive pinion (length 75 mm) .... 1
       continuation:
       min_conf: 350
   disagreements: []
@@ -1414,6 +1630,19 @@ rows:
       text: 15 | *111 307 301 Shiffing pin 2.2... cece eee eee cab eeewes
       continuation:
       min_conf: 351
+    third:
+      key: 15
+      key_prefix:
+      marker: "*"
+      part_no: 111 307 301
+      description: Shifting pin 2.0.2
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 15 | *111 307 301 Shifting pin 2.0.2... cee cece aes sa veseene
+      continuation:
+      min_conf: 352
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1434,7 +1663,7 @@ rows:
   marker: "*"
   part_no: 111 307 303
   part_no_norm: '111307303'
-  description: Seleclor ring (3•d and 4th speed)
+  description: Selector ring (3 and 4! speed)
   quantity:
   applicability:
   applicability_inline: false
@@ -1476,6 +1705,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 16 | *111 307 303 Selector ring (3 and 4! speed) ..............
+      continuation:
+      min_conf: 351
+    third:
+      key: 16
+      key_prefix:
+      marker: "*"
+      part_no: 111 307 303
+      description: Selector ring (3'¢ and 4!) speed)
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 16 | *111 307 303 Selector ring (3'¢ and 4!) speed) ..............
       continuation:
       min_conf: 351
   disagreements: []
@@ -1542,6 +1784,19 @@ rows:
       text: 17 *111 307 309 Spacer — Guide sleeve . ee ee a Y
       continuation:
       min_conf: 283
+    third:
+      key: 17
+      key_prefix:
+      marker: "*"
+      part_no: 111 307 309
+      description: Spacer — Guide sleeve . a oe ee eve
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 17 *111 307 309 Spacer — Guide sleeve . a oe ee eve
+      continuation:
+      min_conf: 283
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1606,6 +1861,19 @@ rows:
       text: 18 *111 307 325 Bush — 4!" speed sliding gear en
       continuation:
       min_conf: 283
+    third:
+      key: 18
+      key_prefix:
+      marker: "*"
+      part_no: 111 307 325
+      description: Bush — 4! speed sliding gear
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 18 | *111 307 325 Bush — 4! speed sliding gear ..........-.e00-
+      continuation:
+      min_conf: 284
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1626,7 +1894,7 @@ rows:
   marker: "*"
   part_no: 111 307 341
   part_no_norm: '111307341'
-  description: Gears (41h speed), matched
+  description: Gears (4! speed), matched
   quantity:
   applicability:
   applicability_inline: false
@@ -1668,6 +1936,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 19 *111 307 341 Gears (4! speed), matched ee ee
+      continuation:
+      min_conf: 283
+    third:
+      key: 19
+      key_prefix:
+      marker: "*"
+      part_no: 111 307 341
+      description: Gears (4!h speed), matched
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 19 *111 307 341 Gears (4!h speed), matched ..... Dede ee rene eeae
       continuation:
       min_conf: 283
   disagreements: []
@@ -1734,6 +2015,19 @@ rows:
       text: 20 *111 307 365 Shim 0.2 mm — Drive pinion Ld e eee tee eeraee
       continuation:
       min_conf: 282
+    third:
+      key: 20
+      key_prefix:
+      marker: "*"
+      part_no: 111 307 365
+      description: Shim 0.2 mm ~ Drive pinion
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 20 *111 307 365 Shim 0.2 mm ~ Drive pinion .........e.02e8 0c
+      continuation:
+      min_conf: 282
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1796,6 +2090,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "- *111 307 367 Shim 0.3 mm - Drive pinion cence reece eens"
+      continuation:
+      min_conf: 293
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 111 307 367
+      description: Shim 0.3 mm — Drive pinion a a ee re ee
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "~ *111 307 367 Shim 0.3 mm — Drive pinion a a ee re ee"
       continuation:
       min_conf: 293
   disagreements: []
@@ -1862,6 +2169,19 @@ rows:
       text: "~ *111 307 369 Shim 0.15 — Drive pinion eS"
       continuation:
       min_conf: 291
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 111 307 369
+      description: Shim 0.15 — Drive pinion ee
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- *111 307 369 Shim 0.15 — Drive pinion ee"
+      continuation:
+      min_conf: 291
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1926,6 +2246,19 @@ rows:
       text: 21 *111 307 375 Ball bearing double row ~ Dri Drive pinion es ........
       continuation:
       min_conf: 278
+    third:
+      key: 21
+      key_prefix:
+      marker: "*"
+      part_no: 111 307 375
+      description: Ball bearing double row ~~ D LFIVe s PINION e
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: ened
+      text: 21 *111 307 375 Ball bearing double row ~~ D LFIVe s PINION e . .....n6%
+      continuation: ened
+      min_conf: 279
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1990,6 +2323,19 @@ rows:
       text: 22 *111 307 377 Lockring - Ball bearing eng ence ee aes scenes
       continuation:
       min_conf: 281
+    third:
+      key: 22
+      key_prefix:
+      marker: "*"
+      part_no: 111 307 377
+      description: Lockring — Ball bearing eee a oe
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 22 *111 307 377 Lockring — Ball bearing eee a oe
+      continuation:
+      min_conf: 281
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2010,7 +2356,7 @@ rows:
   marker: "*"
   part_no: 111 307 385
   part_no_norm: '111307385'
-  description: Nut, slolled - Drive pinion
+  description: Nut, slotted - Drive pinion
   quantity:
   applicability:
   applicability_inline: false
@@ -2054,6 +2400,19 @@ rows:
       text: 23 *111 307 385 Nut, slotted — Drive pinion ae eS
       continuation:
       min_conf: 279
+    third:
+      key: 23
+      key_prefix:
+      marker: "*"
+      part_no: 111 307 385
+      description: Nut, slotted — Drive pinion a
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 23 *111 307 385 Nut, slotted — Drive pinion a 2 2 2
+      continuation:
+      min_conf: 279
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2074,7 +2433,7 @@ rows:
   marker:
   part_no: N 12 536 1
   part_no_norm: N125361
-  description: Coller pin 4 X 30 DIN
+  description: Roller pin 4 X 30 DIN
   quantity:
   applicability:
   applicability_inline: false
@@ -2116,6 +2475,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 24 N 12 5361 Cotter pin 4X30 DIN 94 cee beeen ete eee neees
+      continuation:
+      min_conf: 281
+    third:
+      key: 24
+      key_prefix:
+      marker:
+      part_no: N 12 536 1
+      description: Cotter pin 4X30 DIN 94 a ee Se a ar a a
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 24 N 12 536 1 Cotter pin 4X30 DIN 94 a ee Se a ar a a
       continuation:
       min_conf: 281
   disagreements: []
@@ -2182,6 +2554,19 @@ rows:
       text: 25 *111 307 501 Sliding gear ~ Reverse . cote e beeen eneenevees
       continuation:
       min_conf: 280
+    third:
+      key: 25
+      key_prefix:
+      marker: "*"
+      part_no: 111 307 501
+      description: Sliding gear — Reverse . eo nev ree ee eH HH REE eee @ et @
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 25 *111 307 501 Sliding gear — Reverse . eo nev ree ee eH HH REE eee @ et @
+      continuation:
+      min_conf: 280
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2246,6 +2631,19 @@ rows:
       text: 26 *111 307 511 Bush — Reverse sliding gear Se eee eee eee eens
       continuation:
       min_conf: 280
+    third:
+      key: 26
+      key_prefix:
+      marker: "*"
+      part_no: 111 307 511
+      description: Bush ~ Reverse sliding gear a a er er ara
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 26 *111 307 511 Bush ~ Reverse sliding gear a a er er ara
+      continuation:
+      min_conf: 280
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2266,7 +2664,7 @@ rows:
   marker: "*"
   part_no: 111 307 515
   part_no_norm: '111307515'
-  description: Shafi - Reverse sliding gear
+  description: Shaft - Reverse sliding gear
   quantity:
   applicability:
   applicability_inline: false
@@ -2308,6 +2706,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 27 *111 307 515 Shaft — Reverse sliding gear ee ee
+      continuation:
+      min_conf: 279
+    third:
+      key: 27
+      key_prefix:
+      marker: "*"
+      part_no: 111 307 515
+      description: Shaft — Reverse sliding gear A a er ee a ee
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 27 *111 307 515 Shaft — Reverse sliding gear A a er ee a ee
       continuation:
       min_conf: 279
   disagreements: []
@@ -2374,6 +2785,19 @@ rows:
       text: "~ *111 307 519 Lock plate — Reverse sliding gear shaft"
       continuation:
       min_conf: 289
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 111 307 519
+      description: Lock plate — Reverse sliding gear shaft Cee ee eens
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "~ | *111 307 519 Lock plate — Reverse sliding gear shaft Cee ee eens"
+      continuation:
+      min_conf: 289
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2436,6 +2860,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 28 N 12 4501 C-Washer 15 DIN 6799 . Lene eee eee eee eens
+      continuation:
+      min_conf: 280
+    third:
+      key: 28
+      key_prefix:
+      marker:
+      part_no: N 12 450 1
+      description: C-Washer 15 DIN 6799 . Cr
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 28 N 12 450 1 C-Washer 15 DIN 6799 . Cr
       continuation:
       min_conf: 280
   disagreements: []
@@ -2506,6 +2943,19 @@ rows:
       text: "- *111 307 541 Gear change lever, inner a ee ee os"
       continuation: up to Chassis No. 20 --041 711
       min_conf: 289
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 111 307 541
+      description: Gear change lever, inner je Booman ee wee eH Re ROE
+      quantity:
+      applicability: up to Chassis No. 20 --041 711
+      applicability_inline: false
+      type_and_model:
+      text: "— | *111 307 541 Gear change lever, inner je Booman ee wee eH Re ROE"
+      continuation: up to Chassis No. 20 --041 711
+      min_conf: 290
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2573,12 +3023,23 @@ rows:
       text: 29 *111 307 S41 A Gear change lever, inner ence eee rane teeeees
       continuation: from Chassis No. 20 ~041 712
       min_conf: 279
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 29
+      key_prefix:
+      marker: "*"
+      part_no: 111 307 541 A
+      description: Gear change lever, inner sown weeauvn et hreev eee enn e ane
+      quantity:
+      applicability: from Chassis No. 20 —041 712
+      applicability_inline: false
+      type_and_model:
+      text: 29 *111 307 541 A Gear change lever, inner sown weeauvn et hreev eee enn e ane
+      continuation: from Chassis No. 20 —041 712
+      min_conf: 279
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2638,6 +3099,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 30 *111 307 551 Selector fork (1 and 2"¢ speed) re a ee ae
+      continuation:
+      min_conf: 279
+    third:
+      key: 30
+      key_prefix:
+      marker: "*"
+      part_no: 111 307 551
+      description: Selector fork (1% and 2°4 speed) eo £4 FO Hw HORM EHO BE
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 30 *111 307 551 Selector fork (1% and 2°4 speed) eo £4 FO Hw HORM EHO BE
       continuation:
       min_conf: 279
   disagreements: []
@@ -2704,6 +3178,19 @@ rows:
       text: 31 *111 307 557 Selector shaft (1! and 2°¢ speed) cece eee nee
       continuation:
       min_conf: 277
+    third:
+      key: 31
+      key_prefix:
+      marker: "*"
+      part_no: 111 307 557
+      description: Selector shaft (1%! and 2°94 speed) ee © oe &@ ee ee HH eH
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 31 *111 307 557 Selector shaft (1%! and 2°94 speed) ee © oe &@ ee ee HH eH
+      continuation:
+      min_conf: 278
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2768,6 +3255,19 @@ rows:
       text: 32 *111 307 561 Selector fork (3'¢ and 4!h speed) es
       continuation:
       min_conf: 281
+    third:
+      key: 32
+      key_prefix:
+      marker: "*"
+      part_no: 111 307 561
+      description: Selector fork (3' and 4th speed) >* eae evo avr awe eee
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 32 *111 307 561 Selector fork (3' and 4th speed) >* eae evo avr awe eee
+      continuation:
+      min_conf: 281
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2788,7 +3288,7 @@ rows:
   marker: "*"
   part_no: 111 307 567
   part_no_norm: '111307567'
-  description: Selector shaft (3'd and 4th speed)
+  description: Selector shaft (3 and 4'* speed)
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -2832,11 +3332,23 @@ rows:
       text: 33 | ¥111 307 567 Selector shaft (3"4 and 4'* speed) .............. 1
       continuation:
       min_conf: 351
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key: 33
+      key_prefix:
+      marker: "*"
+      part_no: 111 307 567
+      description: Selector shaft (3 and 4'* speed)
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 33. | *111 307 567 Selector shaft (3 and 4'* speed) .............. 1
+      continuation:
+      min_conf: 351
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2896,6 +3408,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 34 ; *111 307 571 Selector fork (reverse) ...... cc cess eeeeee veces 1
+      continuation:
+      min_conf: 352
+    third:
+      key: 34
+      key_prefix:
+      marker: "*"
+      part_no: 111 307 571
+      description: Selector fork (reverse) ©
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 34 | *111 307 571 Selector fork (reverse) ©... ccc cee cece eee eee 1
       continuation:
       min_conf: 352
   disagreements: []
@@ -2962,11 +3487,23 @@ rows:
       text: '35 | #111 307 577 Selector shaft (reverse) ....... 00.2 ce cee eee eee 1'
       continuation:
       min_conf: 352
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key: 35
+      key_prefix:
+      marker: "*"
+      part_no: 111 307577
+      description: Selector shaft (reverse)
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 35 | *111 307577 Selector shaft (reverse) ....... 0. 0c eee ee eee ees 1
+      continuation:
+      min_conf: 352
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3028,6 +3565,19 @@ rows:
       text: 36 | *111711 189 Screw — Selector fork (square head) ........... 3
       continuation:
       min_conf: 353
+    third:
+      key: 36
+      key_prefix:
+      marker: "*"
+      part_no: 111 711 189
+      description: Screw — Selector fork (square head)
+      quantity: '3'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 36 | *111 711 189 Screw — Selector fork (square head) ........... 3
+      continuation:
+      min_conf: 354
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3046,8 +3596,8 @@ rows:
   key: 37
   key_prefix:
   marker: "*"
-  part_no: 111 307 611
-  part_no_norm: '111307611'
+  part_no: 111 307 621
+  part_no_norm: '111307621'
   description: Sleeve - Locking ball
   quantity: '3'
   applicability:
@@ -3092,11 +3642,23 @@ rows:
       text: 37 *111 307 621 Sleeve — Locking ball .......... 02... ccc eevee 3
       continuation:
       min_conf: 353
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 37
+      key_prefix:
+      marker:
+      part_no: 111 307 621
+      description: Sleeve — Locking ball
+      quantity: '3'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: '37 #111 307 621 Sleeve — Locking ball .......... 20... 0.0000 eee 3'
+      continuation:
+      min_conf: 353
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3156,6 +3718,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 38 | *111 307 625 Spring — Locking ball .....2 0.0... cee ees 3
+      continuation:
+      min_conf: 354
+    third:
+      key: 38
+      key_prefix:
+      marker: "*"
+      part_no: 111 307 625
+      description: Spring — Locking ball
+      quantity: '3'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 38 =| *111 307 625 Spring — Locking ball ... 0.2.0.0... ce eee eee 3
       continuation:
       min_conf: 354
   disagreements: []
@@ -3221,6 +3796,19 @@ rows:
       type_and_model:
       text: 39 | *111 307 627 Locking ball — Selector shaft ................-- 3
       continuation:
+      min_conf: 354
+    third:
+      key: 39
+      key_prefix:
+      marker: "*"
+      part_no: 111 307 627
+      description: Locking ball — Selector shaft
+      quantity: '3'
+      applicability: me
+      applicability_inline: false
+      type_and_model:
+      text: 39° | *111 307 627 Locking ball — Selector shaft ...............--. 3
+      continuation: me
       min_conf: 354
   disagreements: []
   confidence: readings agree
@@ -3310,6 +3898,19 @@ rows:
       text: AQ | *111 307 629 Plunger ~ Gear lock ...........00 cc cere eee eee 2
       continuation:
       min_conf: 354
+    third:
+      key: 40
+      key_prefix:
+      marker: "*"
+      part_no: 111 307 629
+      description: Plunger — Gear lock 1.0.0.0
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 40 | *111 307 629 Plunger — Gear lock 1.0.0.0... cece cee eee eee 2
+      continuation:
+      min_conf: 355
   disagreements: []
   confidence: readings agree
   confidence_reasons: []

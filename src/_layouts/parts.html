@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="assets/parts.css">
 </head>
 <body class="pp pp-kind-{{ page.parts_kind }}">
-{%- capture nav %}{% if page.parts_kind == "home" or page.parts_kind == "illustration" or page.parts_kind == "search" %}parts{% endif %}{% endcapture %}
+{%- capture nav %}{% if page.parts_kind == "home" or page.parts_kind == "illustration" or page.parts_kind == "search" or page.parts_kind == "chooser" %}parts{% endif %}{% endcapture %}
 {% include site-header.html root="../" nav=nav main="pp-main" %}
 
 <div class="pp-preview-note" role="note">
@@ -52,6 +52,7 @@
 {%- when "home" -%}{% include parts-home.html %}
 {%- when "illustration" -%}{% include parts-illustration.html %}
 {%- when "search" -%}{% include parts-search.html %}
+{%- when "chooser" -%}{% include parts-chooser.html %}
 {%- endcase %}
 </main>
 

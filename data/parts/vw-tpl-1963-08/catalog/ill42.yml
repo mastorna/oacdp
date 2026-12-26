@@ -4,7 +4,7 @@
 edition:
   id: vw-tpl-1963-08
   title: VW Transporter Parts List 1960-1967 (August 1963)
-  source_file: August 1963 VW Transporter Parts List 1960-1967.pdf
+  source_file: August_1963_VW_Transporter_Parts_List_1960-1967.pdf
   source_sha256: 9ca023e3b7704c381f4f8f21fe8c02e9d993d4c519952de89595786fa95611a9
 illustration:
   number: '42'
@@ -24,9 +24,9 @@ illustration:
     - 500
     - 501
 conventions:
-  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4). No AI or person reading.'
+  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4; third = tesseract 5 on the page enlarged 1.5 times, used only to break ties). No AI or person reading.'
   part_no: the chosen reading's part number with the book's usual spacing ("211 609 237 C") when its shape is recognised, otherwise as read; each reading's raw text is in readings
-  confidence: '"readings agree" or "needs checking"; computed only from the two machine readings and the part-number shape rules'
+  confidence: '"readings agree" or "needs checking"; computed only from the machine readings and the part-number shape rules. Where the two main readings differ and the third reads a field as one of them, two of three agree and that value is used (reason third_reading_decided)'
   cross_edition: 'Main Group 6 only: whether the part number also appears in tesseract''s reading of the site''s 1958-67 scans. Not found does not mean wrong.'
   position: 'suggested: a keyed row starts a position; following rows without a key join it'
   status: unverified until a person confirms or corrects the row
@@ -336,12 +336,23 @@ rows:
       text: 221 a53 087 Molding, lower ~ Side panel lining .........0:. 1 221-228, 241, 244
       continuation:
       min_conf: 422
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 13
+      key_prefix:
+      marker:
+      part_no: '221853087'
+      description: "= Molding, lower ~ Side panel lining"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 224-228, 241, 244
+      text: mar 13° 221853087 = Molding, lower ~ Side panel lining .........0:, 1 224-228, 241, 244
+      continuation:
+      min_conf: 272
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -359,7 +370,7 @@ rows:
   marker:
   part_no: 221 867 036
   part_no_norm: '221867036'
-  description: B/C/223 867 035 8/C.
+  description: B/C/223 867 035 B/C
   quantity:
   applicability:
   applicability_inline: false
@@ -403,6 +414,19 @@ rows:
       text: '221 867 036 B/C/223 867 035 B/C :'
       continuation:
       min_conf: 759
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 224 867 036
+      description: B/C/223 867 035 B/C |
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: "|"
+      text: 224 867 036 B/C/223 867 035 B/C | |
+      continuation:
+      min_conf: 639
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -467,11 +491,23 @@ rows:
       text: 1h 224853149 = Clamp—Molding | .......ccceseceecececeseeves 120 224-228, 241, 264,
       continuation:
       min_conf: 276
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 14
+      key_prefix:
+      marker:
+      part_no: 221 853 149
+      description: "| Clamp — Molding lbangeneectcecenetasetcenes"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 221-228, 241, 244,
+      text: 14, | 221 853 149 | Clamp — Molding lbangeneectcecenetasetcenes 120 221-228, 241, 244,
+      continuation:
+      min_conf: 298
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -489,7 +525,7 @@ rows:
   marker:
   part_no: '274274'
   part_no_norm: '274274'
-  description: _ |
+  description: ''
   quantity: '12'
   applicability:
   applicability_inline: false
@@ -521,6 +557,19 @@ rows:
       text: _ | 12 274.274
       continuation:
       min_conf: 280
+    third:
+      key: 12
+      key_prefix:
+      marker:
+      part_no: '271274'
+      description: ". a . :"
+      quantity: '12'
+      applicability:
+      applicability_inline: false
+      type_and_model: '271274'
+      text: ". a . : 12 271274"
+      continuation:
+      min_conf: 257
   disagreements:
   - part_no
   confidence: needs checking
@@ -544,7 +593,7 @@ rows:
   marker:
   part_no: 211 853 221
   part_no_norm: '211853221'
-  description: Retainer Cab grab handl.e
+  description: Retainer Cab grab handle
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -588,11 +637,23 @@ rows:
       text: "\"2 241853221 Retainer - Cab grab handle ........s..scecee. 2+ 244-238, 261-274"
       continuation:
       min_conf: 282
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211853221'
+      description: Retainer — Cab grab handle
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 244-238, 261-274
+      text: 211853221 Retainer — Cab grab handle .................. 2+ 244-238, 261-274
+      continuation:
+      min_conf: 488
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -654,6 +715,19 @@ rows:
       text: "- 211853223. Grab handle — Cab ...........0ccceveccsceees 0 1) 244-238, 261-274"
       continuation:
       min_conf: 297
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '214853223'
+      description: Grab handle ~ Cab cect eeeeceteeecetecssesess
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 244-238, 261-274
+      text: "= 214853223 Grab handle ~ Cab cect eeeeceteeecetecssesess 1 244-238, 261-274"
+      continuation:
+      min_conf: 292
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -726,11 +800,25 @@ rows:
       text: "= : 214-853 221 Retainer — Grab handle .............cceeeeee. 2 224-228, 241, 244,"
       continuation: A from Chassis No. 20-117 902 up to 374810 — 271-274
       min_conf: 272
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 7
+      key_prefix:
+      marker:
+      part_no: 211 853
+      description: ae 224 oe Retainer ~ Grab handle
+      quantity: '2'
+      applicability: from Chassis No. 20 — 117 902 up to 374 B810—«.
+      applicability_inline: false
+      type_and_model: |-
+        221-228, 241, 244,
+        271-274
+      text: 7 ce - 211 853 ae 224 oe Retainer ~ Grab handle ......... ccc ce eeie eee 2 221-228, 241, 244,
+      continuation: from Chassis No. 20 — 117 902 up to 374 B810—«. 271-274
+      min_conf: 257
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - part_no_confirmed_elsewhere
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -795,11 +883,23 @@ rows:
       text: 221853259 Grab handle on partition ............ee.ee008. 9 1-224-228, 241, 244,
       continuation:
       min_conf: 496
-  disagreements:
-  - quantity
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221853 259
+      description: "‘Grab — handle on partition . “ceeteteetegeee"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 221-228, 241, 244,
+      text: _ 221.853 259. ‘Grab — handle on partition . “ceeteteetegeee 1 221-228, 241, 244,
+      continuation:
+      min_conf: 333
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - qty_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -849,6 +949,19 @@ rows:
       text: 'an from Chassis No. 20-117 902 up to 374 810 W274 :'
       continuation:
       min_conf: 392
+    third:
+      key: 20
+      key_prefix:
+      marker:
+      part_no: 117 902
+      description: up to 374 810
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: re from Chassis No. 20— 117 902 up to 374 810 274-274
+      continuation:
+      min_conf: 457
   disagreements:
   - part_no
   confidence: needs checking
@@ -919,6 +1032,19 @@ rows:
       text: "~ 211853221 —- Retainer — Grab handle .........ceccceseseeee 6 274-274 OS —"
       continuation: up to Chassis No. 20-117 901 —
       min_conf: 304
+    third:
+      key: 11
+      key_prefix:
+      marker:
+      part_no: 953 274
+      description: oe Retainer —~ Grab handle
+      quantity: '6'
+      applicability:
+      applicability_inline: false
+      type_and_model: 271-274
+      text: "-_ 11 953 274 oe Retainer —~ Grab handle ............ cece eee 6 271-274"
+      continuation:
+      min_conf: 293
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -989,6 +1115,19 @@ rows:
       text: om 241 853 409 Window guard, side lower ..........0.eeseee0. 2 261,244
       continuation:
       min_conf: 304
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 241 853 409
+      description: Window guard, side lower
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: '244'
+      text: 'os : 241 853 409 Window guard, side lower ..........ccceeseeee | 2 241, 244'
+      continuation:
+      min_conf: 279
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1041,6 +1180,19 @@ rows:
       text: ", fom Chassis No. 20~117 902 up to 1 144 284"
       continuation:
       min_conf: 270
+    third:
+      key: 20
+      key_prefix:
+      marker:
+      part_no: 117 902
+      description: up to 1 144 281
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: no _ from Chassis No. 20-117 902 up to 1 144 281
+      continuation:
+      min_conf: 320
   disagreements:
   - part_no
   confidence: needs checking
@@ -1064,7 +1216,7 @@ rows:
   marker:
   part_no: 241 853 427
   part_no_norm: '241853427'
-  description: Window guard, side lower {shorten to 527 mm) ..
+  description: Window guard, side lower {shorten to 527 mm)
   quantity: '4'
   applicability: from Chassis No. 1 144 282
   applicability_inline: false
@@ -1111,6 +1263,19 @@ rows:
       text: "-15 - 241 853 427 Window guard, side lower (shorten to 527 mm) . 4-241, 244, 271, 274"
       continuation: from Chassis No. 1 144 282
       min_conf: 277
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 241 853 427
+      description: Window guard, side lower (shorten to 527 mm) ..
+      quantity: '4'
+      applicability: "- from Chassis No. 1 144 282."
+      applicability_inline: false
+      type_and_model: 244, 271, 274
+      text: 241 853 427 Window guard, side lower (shorten to 527 mm) .. 4 241, 244, 271, 274
+      continuation: "- from Chassis No. 1 144 282."
+      min_conf: 416
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1175,6 +1340,19 @@ rows:
       text: 271853415 Window guard (length 1735 mm) ...ccceeeceese 224A, 264, 271-274
       continuation:
       min_conf: 486
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '271853415'
+      description: Window guard (length 1735 mm)
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 246, 271-274
+      text: 271853415 Window guard (length 1735 mm) ......sse0ce5. 2-21, 246, 271-274
+      continuation:
+      min_conf: 491
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1242,6 +1420,19 @@ rows:
       text: 241853 417 Window guard — Rear panel lid ............... 2 241, 244
       continuation: ": from Chassis No. 1 144 282"
       min_conf: 453
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '241853417'
+      description: Window quard — Rear panel lid
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: '241,244'
+      text: 241853417 Window quard — Rear panel lid ............... 2 241,244
+      continuation:
+      min_conf: 487
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1326,7 +1517,7 @@ rows:
   marker:
   part_no: 241 853 443
   part_no_norm: '241853443'
-  description: lniermediate bracket - Window guard
+  description: Intermediate bracket - Window guard
   quantity: "×"
   applicability:
   applicability_inline: false
@@ -1370,6 +1561,19 @@ rows:
       text: "-241 853443. Intermediate bracket - Window guard........... x 241, 244, 271-274."
       continuation:
       min_conf: 409
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 241 853443
+      description: "‘Thteriiediate bracket - Window guard"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 244, 271-274.
+      text: "“241 853443 ‘Thteriiediate bracket - Window guard .......... 244, 244, 271-274."
+      continuation:
+      min_conf: 407
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1390,7 +1594,7 @@ rows:
   marker:
   part_no: 241 853 445
   part_no_norm: '241853445'
-  description: "· Intermediate bracket - Window guard"
+  description: Intermediate bracket - Window guard
   quantity: '1'
   applicability: |-
     on rear panel lid
@@ -1449,6 +1653,25 @@ rows:
         oe on rear panel lid . . -
         from Chassis No. 1 144 282
       min_conf: 417
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 241 853 445
+      description: Intermediate bracket - —~ Window guerd eee eeeuas
+      quantity: '1'
+      applicability: |-
+        er _. on rear panel lid a ae
+        from Chassis No. 1 144 282
+      applicability_inline: false
+      type_and_model: |-
+        244 . —_—_
+        oN
+      text: 241 853 445° Intermediate bracket - —~ Window guerd eee eeeuas 1 241, 244 . —_—_
+      continuation: |-
+        er _. on rear panel lid a ae : oN
+        from Chassis No. 1 144 282
+      min_conf: 418
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1469,7 +1692,7 @@ rows:
   marker:
   part_no: N 11 460 1
   part_no_norm: N114601
-  description: "· Tapping screw, ~ountersunk raised head"
+  description: Tapping screw, ~countersunk raised head
   quantity: '32'
   applicability:
   applicability_inline: false
@@ -1513,6 +1736,19 @@ rows:
       text: N 114601 Tapping screw, countersunk raised head ........ 32 241, 244, 271-274
       continuation:
       min_conf: 447
+    third:
+      key: 11
+      key_prefix:
+      marker:
+      part_no: '4601'
+      description: ": Tapping B 3. 5x13 + screw, DIN countersunk 7973 high-polish raised. head galvanized se naoaee"
+      quantity: '32'
+      applicability:
+      applicability_inline: false
+      type_and_model: 244, 271-274 _
+      text: 'N11 _ 4601 : Tapping B 3. 5x13 + screw, DIN countersunk 7973 high-polish raised. head galvanized se naoaee 32 | 241, 244, 271-274 _'
+      continuation:
+      min_conf: 467
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1643,12 +1879,23 @@ rows:
       text: 20.241 a53 455 Guard without brackets »- Luggage shelf ........ 1 241, 244
       continuation:
       min_conf: 352
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '241853455'
+      description: Guard without brackets — Luggage shelf
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: '241,244'
+      text: 241853455 Guard without brackets — Luggage shelf......... 1 241,244
+      continuation:
+      min_conf: 477
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1710,6 +1957,19 @@ rows:
       text: "- 241853 459A = Plug ~ Guard «0.0.0... . cc cece eter eee eeee ees 2 241,244"
       continuation:
       min_conf: 292
+    third:
+      key: 2
+      key_prefix:
+      marker:
+      part_no: '241266'
+      description: "= UABEZ4S9A = Plug — Guard «00.2.0"
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: '241,266'
+      text: "= UABEZ4S9A = Plug — Guard «00.2.0... eee eceeeeeeeeeeeeees = 2 241,266"
+      continuation:
+      min_conf: 279
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1777,6 +2037,19 @@ rows:
       text: '241853461 : Support — Guard 241853453 ..........0...00. 3 2A, 24h'
       continuation: from Chassis No. 20 — 117 902
       min_conf: 413
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 241  853461
+      description: "- = Support — Guard 241 - 853453"
+      quantity: '3'
+      applicability: ".. from Chassis No. 20 117 902"
+      applicability_inline: false
+      type_and_model: 2 |
+      text: 241 ~ 853.461 - = Support — Guard 241 - 853453 ..........cc.e00. 3 UMA, 2 |
+      continuation: ".. from Chassis No. 20 117 902"
+      min_conf: 406
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1841,6 +2114,19 @@ rows:
       text: N 13 1061 Pointed grub screw M 4X6 DIN 553 ....
       continuation:
       min_conf: 446
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 13 106 1
+      description: "‘Pointed grub screw M 4X6 DIN 553"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: '264'
+      text: N 13 106 1 ‘Pointed grub screw M 4X6 DIN 553............ 1-264, 264
+      continuation:
+      min_conf: 447
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1905,6 +2191,19 @@ rows:
       text: oN 11 9761 ‘Screw; countersunk raised head AM 6X25 DIN 9t
       continuation: high-polish galvanized
       min_conf: 435
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '119764'
+      description: "‘Screw, countersunk. raised head AM 6x25 DIN"
+      quantity:
+      applicability: _Righ-polish galvanized
+      applicability_inline: false
+      type_and_model: '244.'
+      text: oN eT 119764 ‘Screw, countersunk. raised head AM 6x25 DIN 1. 241, 244.
+      continuation: _Righ-polish galvanized
+      min_conf: 432
   disagreements:
   - part_no
   confidence: needs checking
@@ -2036,6 +2335,19 @@ rows:
       text: 25. = 241 853 502 Molding right — Front panel ............ 45.605 1 241, 244
       continuation:
       min_conf: 384
+    third:
+      key: 25
+      key_prefix:
+      marker:
+      part_no: 241853 502
+      description: Molding right — Front panel
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 241, 244
+      text: 25. 241-853 502 Molding right — Front panel ............ Leaeeee 1 241, 244
+      continuation:
+      min_conf: 384
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2056,7 +2368,7 @@ rows:
   marker:
   part_no: '1135'
   part_no_norm: '1135'
-  description: mm -
+  description: mm
   quantity:
   applicability: Molding on front panel
   applicability_inline: false
@@ -2099,6 +2411,23 @@ rows:
       type_and_model: 241, 284
       text: 26 Plastic filler length 1135 mm — ............. vee 241, 284
       continuation: Molding on front panel -
+      min_conf: 373
+    third:
+      key: 26
+      key_prefix:
+      marker:
+      part_no: '1135'
+      description: mm —
+      quantity:
+      applicability: "| oo Molding on front panel |"
+      applicability_inline: false
+      type_and_model: |-
+        241, 244
+        |
+      text: 26 Plastic filler length 1135 mm — ............ Lees * 241, 244
+      continuation: |-
+        |
+        | oo Molding on front panel |
       min_conf: 373
   disagreements:
   - part_no
@@ -2166,6 +2495,19 @@ rows:
       text: N603101 red
       continuation:
       min_conf: 905
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 603101
+      description: red
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 603101 red
+      continuation:
+      min_conf: 832
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2230,6 +2572,19 @@ rows:
       text: ms N603102 black
       continuation:
       min_conf: 36
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 603102
+      description: black
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: a N 603102 black
+      continuation:
+      min_conf: 34
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2294,6 +2649,19 @@ rows:
       text: N 603103 turquoise
       continuation:
       min_conf: 832
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 603103
+      description: turquoise
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "| N 603103 turquoise"
+      continuation:
+      min_conf: 57
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2358,6 +2726,19 @@ rows:
       text: ". N 603104 mouse grey"
       continuation:
       min_conf: 31
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 603104
+      description: mouse grey
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "+ N 603104 mouse grey"
+      continuation:
+      min_conf: 33
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2420,6 +2801,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "‘ N603106 velvet green"
+      continuation:
+      min_conf: 37
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 603106
+      description: velvet green
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: ne
+      text: ": N 603106 velvet green ne"
       continuation:
       min_conf: 37
   disagreements: []
@@ -2486,6 +2880,19 @@ rows:
       text: _ N 603107 cumulus white
       continuation:
       min_conf: 35
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 603107
+      description: cumulus white
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: Os
+      text: _ N 603107 cumulus white Os
+      continuation:
+      min_conf: 36
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2550,6 +2957,19 @@ rows:
       text: N 603108 Titian
       continuation:
       min_conf: 833
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 603108
+      description: Tifian . .
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: oe
+      text: N 603108 Tifian . . = oe
+      continuation:
+      min_conf: 832
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2614,6 +3034,21 @@ rows:
       text: "- 241 853 511 - Molding — Front door, left .............--.006- 1 241, 244"
       continuation:
       min_conf: 383
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 241 853 511
+      description: "- Molding ~ Front door, left"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: |-
+        241, 244
+        :
+      text: "- 241 853 511 - Molding ~ Front door, left ...............0.06- 1 241, 244"
+      continuation: ":"
+      min_conf: 384
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2678,6 +3113,19 @@ rows:
       text: 27 241 853 512 Molding — Front door, right ......-.... cece ee 1 241, 244
       continuation:
       min_conf: 373
+    third:
+      key: 27
+      key_prefix:
+      marker:
+      part_no: 241 853 512
+      description: Molding — Front door, right
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: '241,244'
+      text: 27 241 853 512 Molding — Front door, right ...............2005 1 241,244
+      continuation:
+      min_conf: 373
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2698,7 +3146,7 @@ rows:
   marker:
   part_no: '1045'
   part_no_norm: '1045'
-  description: mm . . "
+  description: mm
   quantity:
   applicability: Molding on f'ront door
   applicability_inline: false
@@ -2740,6 +3188,19 @@ rows:
       applicability_inline: false
       type_and_model: 241, 244
       text: "- Plastic filler length 1045 mm — ...............45 * 241, 244"
+      continuation: Molding on front door
+      min_conf: 383
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '1045'
+      description: mm —
+      quantity:
+      applicability: Molding on front door
+      applicability_inline: false
+      type_and_model: 241, 244
+      text: "- Plastic filler length 1045 mm —...............5. * 241, 244"
       continuation: Molding on front door
       min_conf: 383
   disagreements:
@@ -2808,6 +3269,19 @@ rows:
       text: N 603101 red
       continuation:
       min_conf: 832
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N603101
+      description: red |
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N603101 red |
+      continuation:
+      min_conf: 905
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2872,6 +3346,19 @@ rows:
       text: N 603102 black
       continuation:
       min_conf: 833
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 60 3102
+      description: black
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 60 3102 black
+      continuation:
+      min_conf: 833
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2924,6 +3411,19 @@ rows:
       continuation:
       min_conf: 834
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 60 3103
+      description: turquoise
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 60 3103 turquoise
+      continuation:
+      min_conf: 832
+    third:
       key:
       key_prefix:
       marker:
@@ -3000,6 +3500,19 @@ rows:
       text: N 603104 mouse grey
       continuation:
       min_conf: 833
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 603104
+      description: mouse grey
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: '7'
+      text: N 603104 mouse grey 7
+      continuation:
+      min_conf: 833
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3064,6 +3577,21 @@ rows:
       text: N 603106 velvet green
       continuation:
       min_conf: 832
+    third:
+      key: 60
+      key_prefix:
+      marker:
+      part_no: '3106'
+      description: velvet green oe
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: |-
+        woe
+        |
+      text: N60 3106 velvet green oe woe
+      continuation: "|"
+      min_conf: 857
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3126,6 +3654,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: N 603107 cumulus white
+      continuation:
+      min_conf: 834
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 603107
+      description: cumulus white
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: "| 7"
+      text: N 603107 cumulus white | 7
       continuation:
       min_conf: 834
   disagreements: []
@@ -3192,6 +3733,19 @@ rows:
       text: N 603108 Titian
       continuation:
       min_conf: 834
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 603108
+      description: Titian
+      quantity:
+      applicability: "="
+      applicability_inline: false
+      type_and_model:
+      text: N 603108 Titian
+      continuation: "="
+      min_conf: 834
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3254,6 +3808,19 @@ rows:
       applicability_inline: false
       type_and_model: "—2A1"
       text: 28 241 853 521 Molding — Lock pillar, right ..........--..-500 1 —2A1
+      continuation:
+      min_conf: 373
+    third:
+      key: 28
+      key_prefix:
+      marker:
+      part_no: '241853521'
+      description: "= Molding — Lock pillar, right"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: '241'
+      text: 28 241853521 = Molding — Lock pillar, right ................... 1 241
       continuation:
       min_conf: 373
   disagreements: []
@@ -3336,14 +3903,31 @@ rows:
         - Plastic filler length 40 mm ~— .......-....-.0005 . 2A1, 244
         Molding on lock pillar
       min_conf: 384
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 244853 521
+      description: Molding — Lock pillar, left
+      quantity: '1'
+      applicability: |-
+        - Plastic filler length 40 mm — .......---.0 ee eeeee
+        _ Molding on lock pillar
+      applicability_inline: false
+      type_and_model: |-
+        244
+        241, 244
+      text: "-~ 244853 521 Molding — Lock pillar, left .............2..005. 1 244"
+      continuation: |-
+        - Plastic filler length 40 mm — .......---.0 ee eeeee . 241, 244
+        _ Molding on lock pillar
+      min_conf: 384
   disagreements:
-  - part_no
   - applicability
   confidence: needs checking
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
   - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3405,6 +3989,19 @@ rows:
       text: N603101 red
       continuation:
       min_conf: 906
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 603101
+      description: red
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 603101 red
+      continuation:
+      min_conf: 833
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3468,6 +4065,19 @@ rows:
       type_and_model:
       text: N 603102 black
       continuation:
+      min_conf: 834
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 603102
+      description: black
+      quantity:
+      applicability: ","
+      applicability_inline: false
+      type_and_model:
+      text: N 603102 black
+      continuation: ","
       min_conf: 834
   disagreements: []
   confidence: readings agree
@@ -3533,6 +4143,19 @@ rows:
       text: ". N 603103 turquoise Lod"
       continuation:
       min_conf: 595
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 603103
+      description: turquoise
+      quantity:
+      applicability: "|"
+      applicability_inline: false
+      type_and_model: oF
+      text: oe N 603103 turquoise oF
+      continuation: "|"
+      min_conf: 192
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3553,7 +4176,7 @@ rows:
   marker:
   part_no: N 60 310 4
   part_no_norm: N603104
-  description: mouse g·rey
+  description: mouse grey
   quantity:
   applicability:
   applicability_inline: false
@@ -3597,6 +4220,19 @@ rows:
       text: 'ON N 603104 mouse grey : :'
       continuation:
       min_conf: 101
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N603104
+      description: mouse grey . a
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: ":"
+      text: 'eo N603104 mouse grey . a :'
+      continuation:
+      min_conf: 21
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3661,6 +4297,19 @@ rows:
       text: _ N603106 velvet green
       continuation:
       min_conf: 31
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 603106
+      description: velvet green
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: oe | N 603106 velvet green
+      continuation:
+      min_conf: 31
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3713,6 +4362,19 @@ rows:
       continuation:
       min_conf: 836
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 603107
+      description: cumulus white
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 603107 cumulus white
+      continuation:
+      min_conf: 834
+    third:
       key:
       key_prefix:
       marker:
@@ -3789,6 +4451,19 @@ rows:
       text: "‘ N 603108 Titian"
       continuation:
       min_conf: 140
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 603108
+      description: Titian
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: "'"
+      text: "/ N 603108 Titian '"
+      continuation:
+      min_conf: 141
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3869,6 +4544,28 @@ rows:
         - Plastic filler length 610 mm ~ ..............0085 * 241, 244
         Molding on door wing
       min_conf: 373
+    third:
+      key: 29
+      key_prefix:
+      marker:
+      part_no: 244 853 531
+      description: Molding — Side door wing
+      quantity:
+      - '2'
+      - '0'
+      applicability: |-
+        - Plastic filler length 610 mm—........0cc0cee002
+        Molding on door wing
+      applicability_inline: false
+      type_and_model: |-
+        241, 244
+        MAN DR
+        oo
+      text: 29-244 853 531 Molding — Side door wing .......ssececeeeeees 2 241, 244
+      continuation: |-
+        - Plastic filler length 610 mm—........0cc0cee002 0 MAN DR
+        Molding on door wing oo
+      min_conf: 444
   disagreements:
   - part_no
   - applicability
@@ -3925,6 +4622,19 @@ rows:
       continuation:
       min_conf: 907
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 603101
+      description: red
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ". N 603101 red"
+      continuation:
+      min_conf: 567
+    third:
       key:
       key_prefix:
       marker:
@@ -4001,6 +4711,19 @@ rows:
       text: N 603102 black
       continuation:
       min_conf: 834
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N603102
+      description: black
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "~N603102 black"
+      continuation:
+      min_conf: 892
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4065,6 +4788,19 @@ rows:
       text: N 603103 turquoise
       continuation:
       min_conf: 833
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 603103
+      description: turquoise
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 603103 turquoise
+      continuation:
+      min_conf: 834
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4085,7 +4821,7 @@ rows:
   marker:
   part_no: N 60 310 4
   part_no_norm: N603104
-  description: mouse g'rey
+  description: mouse grey
   quantity:
   applicability:
   applicability_inline: false
@@ -4129,12 +4865,23 @@ rows:
       text: N60 3104 mouse grey
       continuation:
       min_conf: 858
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 60
+      key_prefix:
+      marker:
+      part_no: '3104'
+      description: mouse grey
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N60 3104 mouse grey
+      continuation:
+      min_conf: 858
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - part_no_confirmed_elsewhere
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4196,6 +4943,19 @@ rows:
       text: N603106 velvet green
       continuation:
       min_conf: 908
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 603106
+      description: velvet green
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 603106 velvet green
+      continuation:
+      min_conf: 832
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4260,6 +5020,19 @@ rows:
       text: N 603107 cumulus white
       continuation:
       min_conf: 833
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 60 3107
+      description: cumulus white
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 60 3107 cumulus white
+      continuation:
+      min_conf: 834
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4324,6 +5097,19 @@ rows:
       text: N 603108 Titian
       continuation:
       min_conf: 834
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 603108
+      description: Titian
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 603108 Titian
+      continuation:
+      min_conf: 834
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4345,7 +5131,7 @@ rows:
   part_no: 241 853 541 A
   part_no_norm: 241853541A
   description: Molding - Side panel and rear panel corner,
-  quantity: '1'
+  quantity: '4'
   applicability:
   applicability_inline: false
   chassis_from:
@@ -4388,11 +5174,23 @@ rows:
       text: "- 241853 541A =Molding — Side panel and rear panel corner, ..... 4 241, 244"
       continuation:
       min_conf: 383
-  disagreements:
-  - quantity
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 241853541A
+      description: "= Molding — Side panel and rear panel corner,"
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model: 241, 244
+      text: "- 241853541A = Molding — Side panel and rear panel corner, ...... 4 241, 244"
+      continuation:
+      min_conf: 386
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - qty_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4454,11 +5252,23 @@ rows:
       text: left, up to Chassis No. 1 144 281
       continuation:
       min_conf: 852
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 1
+      key_prefix:
+      marker:
+      part_no: 144 281
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: "."
+      text: left, up to Chassis No. 1 144 281 .
+      continuation:
+      min_conf: 853
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4476,7 +5286,7 @@ rows:
   marker:
   part_no: '3050'
   part_no_norm: '3050'
-  description: mm -
+  description: mm
   quantity:
   applicability: Side panel and rear panel corner, left
   applicability_inline: false
@@ -4519,6 +5329,23 @@ rows:
       type_and_model:
       text: Plastic filler, length 3050 mm—................
       continuation: Side panel and rear panel corner, left
+      min_conf: 723
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '3050'
+      description: mm —
+      quantity:
+      applicability: |-
+        Side panel and rear panel corner, left
+        |
+      applicability_inline: false
+      type_and_model:
+      text: Plastic filler, length 3050 mm —.............0..
+      continuation: |-
+        Side panel and rear panel corner, left
+        |
       min_conf: 723
   disagreements:
   - part_no
@@ -4586,6 +5413,19 @@ rows:
       text: N 603101 red
       continuation:
       min_conf: 723
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 603101
+      description: red |
+      quantity:
+      applicability: "—"
+      applicability_inline: false
+      type_and_model: "| oo"
+      text: N 603101 red | | oo
+      continuation: "—"
+      min_conf: 724
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4649,6 +5489,21 @@ rows:
       type_and_model:
       text: N 60 3102 black
       continuation:
+      min_conf: 724
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 60 3102
+      description: black
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: |-
+        os
+        -
+      text: N 60 3102 black os
+      continuation: "-"
       min_conf: 724
   disagreements: []
   confidence: readings agree
@@ -4714,6 +5569,19 @@ rows:
       text: N 603103 turquoise
       continuation:
       min_conf: 721
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N603103
+      description: turquoise
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: "."
+      text: N603103 turquoise .
+      continuation:
+      min_conf: 789
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4778,6 +5646,19 @@ rows:
       text: N603104 mouse grey
       continuation:
       min_conf: 798
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 603104
+      description: mouse grey
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 603104 mouse grey
+      continuation:
+      min_conf: 722
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4842,6 +5723,19 @@ rows:
       text: N 603106 velvet green
       continuation:
       min_conf: 721
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 603106
+      description: velvet green
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 603106 velvet green
+      continuation:
+      min_conf: 722
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4905,6 +5799,21 @@ rows:
       type_and_model:
       text: N 603107 cumulus white
       continuation:
+      min_conf: 722
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 603107
+      description: cumulus white
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: |-
+        a
+        |
+      text: N 603107 cumulus white a
+      continuation: "|"
       min_conf: 722
   disagreements: []
   confidence: readings agree
@@ -4970,6 +5879,19 @@ rows:
       text: 'N 603108 Titian :'
       continuation: '2'
       min_conf: 723
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 603108
+      description: Titian
+      quantity:
+      applicability: ","
+      applicability_inline: false
+      type_and_model: '7'
+      text: N 603108 Titian | 7
+      continuation: ","
+      min_conf: 722
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5034,11 +5956,23 @@ rows:
       text: "‘244.853 541B Molding - Side panel and rear panel corner, — 1 241, 244"
       continuation:
       min_conf: 373
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 241 853 541B
+      description: Molding ~ Side panel and rear panel corner, —
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: '244'
+      text: 241 853 541B Molding ~ Side panel and rear panel corner, — 1 241, 244
+      continuation:
+      min_conf: 397
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5100,11 +6034,23 @@ rows:
       text: left, from Chassis No. 1 144 282
       continuation: "- me Plastic Side filler, panel length and rear 2840 panel mm corner, ~ .....-.--.-..-+. lett * 241, 244"
       min_conf: 741
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 1
+      key_prefix:
+      marker:
+      part_no: 144 282
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: left, from Chassis No. 1 144 282
+      continuation:
+      min_conf: 741
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5122,7 +6068,7 @@ rows:
   marker:
   part_no: '2840'
   part_no_norm: '2840'
-  description: mm -
+  description: mm
   quantity:
   applicability: Side panel and rear panel comer, left
   applicability_inline: false
@@ -5154,6 +6100,24 @@ rows:
       continuation: Side panel and rear panel comer, left
       min_conf: 722
     tesseract:
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '2840'
+      description: mm —
+      quantity:
+      applicability: "- Side panel and rear panel corner, left"
+      applicability_inline: false
+      type_and_model: |-
+        244
+        | .
+        |
+      text: Plastic filler, length 2840 mm —.............05. * 241, 244
+      continuation: |-
+        - Side panel and rear panel corner, left | .
+        |
+      min_conf: 719
   disagreements:
   - part_no
   confidence: needs checking
@@ -5221,6 +6185,19 @@ rows:
       text: N 603101 red
       continuation:
       min_conf: 720
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 603101
+      description: red
+      quantity:
+      applicability: "|"
+      applicability_inline: false
+      type_and_model:
+      text: N 603101 red
+      continuation: "|"
+      min_conf: 720
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5283,6 +6260,19 @@ rows:
       applicability_inline: false
       type_and_model: "—_"
       text: N 603102 black , —_
+      continuation:
+      min_conf: 720
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 603102
+      description: black
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: "~~"
+      text: N 603102 black | ~~
       continuation:
       min_conf: 720
   disagreements: []
@@ -5349,6 +6339,19 @@ rows:
       text: N 603103 turquoise
       continuation:
       min_conf: 719
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 603103
+      description: turquoise
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: ". oo."
+      text: N 603103 turquoise . oo.
+      continuation:
+      min_conf: 720
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5413,6 +6416,19 @@ rows:
       text: N603104 mouse grey
       continuation:
       min_conf: 794
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 603104
+      description: mouse grey
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: a
+      text: N 603104 mouse grey a
+      continuation:
+      min_conf: 720
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5475,6 +6491,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: ". N603106 velvet green"
+      continuation:
+      min_conf: 553
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 603106
+      description: velvet green
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ". N 603106 velvet green"
       continuation:
       min_conf: 553
   disagreements: []
@@ -5541,6 +6570,21 @@ rows:
       text: N 603107 ‘cumulus white
       continuation:
       min_conf: 719
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 603107
+      description: "‘cumulus white"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: |-
+        a
+        .
+      text: ". ‘N 603107 ‘cumulus white a"
+      continuation: "."
+      min_conf: 567
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5605,6 +6649,19 @@ rows:
       text: N603108 Titian |
       continuation:
       min_conf: 795
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 603108
+      description: Titian — a
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: "| 7 |"
+      text: N 603108 Titian — a | 7 |
+      continuation:
+      min_conf: 719
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5669,6 +6726,29 @@ rows:
       text: "“= 241853 542A Molding ~— Side panel and rear panel corner, right 1 241, 244"
       continuation: up to Chassis No.1 144 281
       min_conf: 260
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 241 853 542 A
+      description: Molding — Side panel and rear panel corner, right
+      quantity: '1'
+      applicability: |-
+        up to Chassis No.1 144 281°
+        °°
+        — _ Plastic filler, length 1800 mm—.................
+        | Side panel and rear panel corner, right
+      applicability_inline: false
+      type_and_model: |-
+        244
+        244
+      text: 241 853 542 A Molding — Side panel and rear panel corner, right 1 241, 244
+      continuation: |-
+        up to Chassis No.1 144 281°
+        °°
+        — _ Plastic filler, length 1800 mm—................. * 241, 244
+        | Side panel and rear panel corner, right
+      min_conf: 395
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5689,7 +6769,7 @@ rows:
   marker:
   part_no: '1800'
   part_no_norm: '1800'
-  description: mm -
+  description: mm
   quantity:
   applicability: Side panel and rear panel corner, ,right
   applicability_inline: false
@@ -5799,6 +6879,23 @@ rows:
       text: N603101 red
       continuation:
       min_conf: 792
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 603101
+      description: red
+      quantity:
+      applicability: |-
+        .
+        |
+      applicability_inline: false
+      type_and_model:
+      text: N 603101 red
+      continuation: |-
+        .
+        |
+      min_conf: 720
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5863,6 +6960,19 @@ rows:
       text: N 603102 black
       continuation:
       min_conf: 719
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 603102
+      description: black So .
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ". | N 603102 black So ."
+      continuation:
+      min_conf: 274
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5927,6 +7037,19 @@ rows:
       text: N 603103 turquoise
       continuation:
       min_conf: 719
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 603103
+      description: turquoise ©
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 603103 turquoise ©
+      continuation:
+      min_conf: 720
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5991,6 +7114,19 @@ rows:
       text: N 603104 mouse grey
       continuation:
       min_conf: 715
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 603104
+      description: mouse grey
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 603104 mouse grey
+      continuation:
+      min_conf: 716
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6011,7 +7147,7 @@ rows:
   marker:
   part_no: N 60 310 6
   part_no_norm: N603106
-  description: yelvel green
+  description: velvet green
   quantity:
   applicability:
   applicability_inline: false
@@ -6053,6 +7189,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: N 603106 velvet green
+      continuation:
+      min_conf: 715
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 603106
+      description: velvel green
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 603106 velvel green
       continuation:
       min_conf: 715
   disagreements: []
@@ -6119,6 +7268,19 @@ rows:
       text: N 603107 cumulus white
       continuation:
       min_conf: 717
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 603107
+      description: cumulus white
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: "."
+      text: N 603107 cumulus white
+      continuation: "."
+      min_conf: 718
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6183,6 +7345,19 @@ rows:
       text: N 603108 Titian
       continuation:
       min_conf: 717
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 603108
+      description: Titian
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: "~"
+      text: N 603108 Titian ~
+      continuation:
+      min_conf: 718
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6203,7 +7378,7 @@ rows:
   marker:
   part_no: 241 853 542 B
   part_no_norm: 241853542B
-  description: Molding - Side pa"!el and rear panel corner, right
+  description: Molding - Side panel and rear panel corner, right
   quantity: '1'
   applicability: from Chassis No. 1 144 282
   applicability_inline: false
@@ -6250,6 +7425,19 @@ rows:
       text: 241 853 542B Molding ~ Side panel and rear panel corner, right 1 241, 244
       continuation: from Chassis No. 1 144 282
       min_conf: 392
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 241 853542B
+      description: Molding ~ Side panel and rear panel corner, right
+      quantity: '1'
+      applicability: "| from Chassis No. 1 144 282"
+      applicability_inline: false
+      type_and_model: '244'
+      text: 241 853542B Molding ~ Side panel and rear panel corner, right 1 241, 244
+      continuation: "| from Chassis No. 1 144 282"
+      min_conf: 392
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6270,7 +7458,7 @@ rows:
   marker:
   part_no: '1597'
   part_no_norm: '1597'
-  description: mm -
+  description: mm
   quantity:
   applicability: Side panel and rear panel corner, right
   applicability_inline: false
@@ -6314,6 +7502,21 @@ rows:
       text: Plastic filler, length 1597 mm—.........--.---- | * 241, 244
       continuation: Side panel and rear panel corner, right
       min_conf: 715
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '1597'
+      description: mm—
+      quantity:
+      applicability: az _ Side panel and rear panel corner, right
+      applicability_inline: false
+      type_and_model: |-
+        | . a
+        |
+      text: ": Plastic filler, length 1597 mm—................ 5 *® 241,244 | . a"
+      continuation: az _ Side panel and rear panel corner, right |
+      min_conf: 333
   disagreements:
   - part_no
   confidence: needs checking
@@ -6380,6 +7583,19 @@ rows:
       text: N603101 red
       continuation:
       min_conf: 788
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 603101
+      description: red
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "| N 603101. red"
+      continuation:
+      min_conf: 341
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6444,6 +7660,19 @@ rows:
       text: N 603102 black
       continuation:
       min_conf: 717
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 603102
+      description: black
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 603102 black
+      continuation:
+      min_conf: 718
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6508,6 +7737,19 @@ rows:
       text: N 603103 turquoise
       continuation:
       min_conf: 715
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 603103
+      description: turquoise
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 603103 turquoise
+      continuation:
+      min_conf: 716
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6572,6 +7814,19 @@ rows:
       text: N 603104 mouse grey
       continuation:
       min_conf: 714
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N603104
+      description: mouse grey.
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N603104 mouse grey.
+      continuation:
+      min_conf: 790
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6636,6 +7891,19 @@ rows:
       text: N 603106 velvet green
       continuation:
       min_conf: 713
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 603106
+      description: velvet green
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 603106 velvet green
+      continuation:
+      min_conf: 714
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6700,12 +7968,23 @@ rows:
       text: N 60 3107 cumulus white
       continuation:
       min_conf: 717
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 603107
+      description: cumulus white
+      quantity:
+      applicability: "|"
+      applicability_inline: false
+      type_and_model:
+      text: ee | . N 603107 cumulus white
+      continuation: "|"
+      min_conf: 290
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6755,6 +8034,19 @@ rows:
       continuation:
       min_conf: 718
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 603108
+      description: Titian
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 603108 Titian
+      continuation:
+      min_conf: 717
+    third:
       key:
       key_prefix:
       marker:
@@ -6834,6 +8126,19 @@ rows:
       text: "« 241 853551 A = Molding — Rear panel upper part ............... 1 241, 244"
       continuation: up to Chassis No. 1 144 281
       min_conf: 252
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 241 853 551 A
+      description: Molding — Rear panel upper part
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: '244'
+      text: "“= 241 853 551 A Molding — Rear panel upper part ............... 1. 241, 244"
+      continuation:
+      min_conf: 277
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6898,6 +8203,19 @@ rows:
       text: N 603101 red
       continuation:
       min_conf: 826
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N603101
+      description: red oe
+      quantity:
+      applicability: ";"
+      applicability_inline: false
+      type_and_model: e
+      text: N603101 red oe e
+      continuation: ";"
+      min_conf: 898
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6950,6 +8268,19 @@ rows:
       continuation:
       min_conf: 826
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 603102
+      description: black
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 603102 black
+      continuation:
+      min_conf: 825
+    third:
       key:
       key_prefix:
       marker:
@@ -7026,6 +8357,19 @@ rows:
       text: 'N 603103 turquoise :'
       continuation:
       min_conf: 823
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 603103
+      description: turquoise
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: "'"
+      text: N 603103 turquoise '
+      continuation:
+      min_conf: 823
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7090,6 +8434,19 @@ rows:
       text: N603104 mouse grey
       continuation:
       min_conf: 899
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N603104
+      description: mouse grey
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: ". ty"
+      text: ". N603104 mouse grey . ty"
+      continuation:
+      min_conf: 741
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7154,12 +8511,23 @@ rows:
       text: N60 3106 velvet green
       continuation:
       min_conf: 847
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N603106
+      description: velvet green
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ". © N603106 velvet green"
+      continuation:
+      min_conf: 698
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -7209,6 +8577,19 @@ rows:
       continuation:
       min_conf: 826
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 603107
+      description: cumulus white
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 603107 cumulus white
+      continuation:
+      min_conf: 825
+    third:
       key:
       key_prefix:
       marker:
@@ -7285,12 +8666,23 @@ rows:
       text: N60 3108 Titian
       continuation:
       min_conf: 850
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N603108
+      description: Titian
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N603108 Titian
+      continuation:
+      min_conf: 892
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -7355,6 +8747,19 @@ rows:
       text: 31 241 853551B Molding — Rear panel upper part .............. 1. 241,244
       continuation:
       min_conf: 362
+    third:
+      key: 31
+      key_prefix:
+      marker:
+      part_no: 241853551B
+      description: Molding —Rear panel upper part
+      quantity: '1'
+      applicability: oe . a | from Chassis No. 1 144 282 .
+      applicability_inline: false
+      type_and_model: '244,266'
+      text: eo | 31. 241853551B Molding —Rear panel upper part .............. 1 244,266
+      continuation: oe . a | from Chassis No. 1 144 282 .
+      min_conf: 53
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7375,7 +8780,7 @@ rows:
   marker:
   part_no: 144 282
   part_no_norm: '144282'
-  description: "."
+  description: ''
   quantity:
   applicability:
   applicability_inline: false
@@ -7430,7 +8835,7 @@ rows:
   marker:
   part_no: '1662'
   part_no_norm: '1662'
-  description: mm -
+  description: mm
   quantity:
   applicability: Molding on ,rem- panel upper part
   applicability_inline: false
@@ -7474,6 +8879,19 @@ rows:
       text: "~ Plastic filler length 1662 mm— ..........52-0055 , * 241, 244"
       continuation: Molding on reer panel upper part
       min_conf: 373
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: ''
+      description: "- | Plastic filler length 1662mm-—"
+      quantity:
+      applicability: ao Molding on rear panel upper part
+      applicability_inline: false
+      type_and_model: A, 2
+      text: "- | Plastic filler length 1662mm-—........0.0e0c00. A, 2"
+      continuation: ao Molding on rear panel upper part
+      min_conf: 379
   disagreements:
   - part_no
   confidence: needs checking
@@ -7540,6 +8958,19 @@ rows:
       text: N 603101 red
       continuation:
       min_conf: 821
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 603101
+      description: red
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 603101 red
+      continuation:
+      min_conf: 820
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7560,7 +8991,7 @@ rows:
   marker:
   part_no: N 60 310 2
   part_no_norm: N603102
-  description: "· black"
+  description: black
   quantity:
   applicability:
   applicability_inline: false
@@ -7604,6 +9035,19 @@ rows:
       text: N 60 3102 © black
       continuation:
       min_conf: 823
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 603102
+      description: black
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 603102 black
+      continuation:
+      min_conf: 824
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7656,6 +9100,19 @@ rows:
       continuation:
       min_conf: 898
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 603103
+      description: turquoise
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 603103 turquoise
+      continuation:
+      min_conf: 823
+    third:
       key:
       key_prefix:
       marker:
@@ -7732,6 +9189,19 @@ rows:
       text: "— N 603104 mouse grey"
       continuation:
       min_conf: 116
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 603104
+      description: mouse grey
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 603104 mouse grey
+      continuation:
+      min_conf: 820
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7784,6 +9254,19 @@ rows:
       continuation:
       min_conf: 896
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 603106
+      description: velvet green
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 603106 velvet green
+      continuation:
+      min_conf: 822
+    third:
       key:
       key_prefix:
       marker:
@@ -7860,6 +9343,19 @@ rows:
       text: N 603107 cumulus white
       continuation:
       min_conf: 822
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 603107
+      description: cumulus white
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 603107 cumulus white
+      continuation:
+      min_conf: 822
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7912,6 +9408,19 @@ rows:
       continuation:
       min_conf: 899
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 603108
+      description: Titian
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 603108 Titian
+      continuation:
+      min_conf: 822
+    third:
       key:
       key_prefix:
       marker:
@@ -7988,6 +9497,19 @@ rows:
       text: "- 241853 561 Molding lower — .......cecccecccecceaeeeeeees 2 241, 244"
       continuation: Rear corner panel, left and right
       min_conf: 370
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '261853561'
+      description: Molding lower —
+      quantity: '2'
+      applicability: Rear corner panel, left and right
+      applicability_inline: false
+      type_and_model: '21,266'
+      text: "- 261853561 Molding lower — ........cccececcceceucecceese 2 21,266"
+      continuation: Rear corner panel, left and right
+      min_conf: 391
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8008,7 +9530,7 @@ rows:
   marker:
   part_no: 241 853 571
   part_no_norm: '241853571'
-  description: Molding - Side panel lower part, left and right ..
+  description: Molding - Side panel lower part, left and right
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -8052,6 +9574,19 @@ rows:
       text: a 32 241 853 571 Molding — Side panel lower part, left and right .. 2 241, 244
       continuation:
       min_conf: 19
+    third:
+      key: 32
+      key_prefix:
+      marker:
+      part_no: 241 853 571
+      description: Molding — Side panel lower part, left and right
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: 241, 244 .
+      text: 32 241 853 571 Molding — Side panel lower part, left and right .. 2 241, 244 .
+      continuation:
+      min_conf: 362
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8072,7 +9607,7 @@ rows:
   marker:
   part_no: '1548'
   part_no_norm: '1548'
-  description: mm -
+  description: mm
   quantity:
   applicability: Molding on side panel
   applicability_inline: false
@@ -8115,6 +9650,21 @@ rows:
       type_and_model: 241, 244
       text: "- Plastic filler length 1548 mm — ...........62.05. . 241, 244"
       continuation: Molding on side panel
+      min_conf: 369
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '1548'
+      description: mm —
+      quantity:
+      applicability: Molding on side panel
+      applicability_inline: false
+      type_and_model: |-
+        241, 264 oe
+        | i
+      text: "- Plastic filler length 1548 mm — ..............45- * 241, 264 oe"
+      continuation: Molding on side panel | i
       min_conf: 369
   disagreements:
   - part_no
@@ -8182,6 +9732,19 @@ rows:
       text: N 603101 red
       continuation:
       min_conf: 819
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 603101
+      description: red
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 603101 red
+      continuation:
+      min_conf: 820
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8246,6 +9809,19 @@ rows:
       text: N 603102 black
       continuation:
       min_conf: 821
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N603102
+      description: black |
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: "."
+      text: "| N603102 black |"
+      continuation: "."
+      min_conf: 377
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8310,6 +9886,19 @@ rows:
       text: N 603103 turquoise
       continuation:
       min_conf: 819
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 603103
+      description: turquoise |
+      quantity:
+      applicability: "|"
+      applicability_inline: false
+      type_and_model:
+      text: N 603103 turquoise |
+      continuation: "|"
+      min_conf: 820
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8374,6 +9963,19 @@ rows:
       text: N603104 mouse grey
       continuation:
       min_conf: 895
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N603104
+      description: mouse grey |
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N603104 mouse grey |
+      continuation:
+      min_conf: 895
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8426,6 +10028,19 @@ rows:
       continuation:
       min_conf: 892
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 603106
+      description: velvet green
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 603106 velvet green
+      continuation:
+      min_conf: 816
+    third:
       key:
       key_prefix:
       marker:
@@ -8502,6 +10117,19 @@ rows:
       text: N 603107 cumulus white
       continuation:
       min_conf: 819
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N603107
+      description: cumulus white
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- N603107 cumulus white"
+      continuation:
+      min_conf: 747
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8554,6 +10182,19 @@ rows:
       continuation:
       min_conf: 897
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 603108
+      description: Titian
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 603108 Titian
+      continuation:
+      min_conf: 820
+    third:
       key:
       key_prefix:
       marker:
@@ -8630,6 +10271,19 @@ rows:
       text: 33° -:241 853 579 End piece ~ Molding .............ceeeeeeeeeee 10 © 241,244
       continuation: '2'
       min_conf: 357
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '33241853579'
+      description: "> End piece — Molding"
+      quantity: '10'
+      applicability: '2'
+      applicability_inline: false
+      type_and_model: 241, 264
+      text: 33241853579 > End piece — Molding .............cecceeeeeees 10 241, 264
+      continuation: '2'
+      min_conf: 498
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8694,6 +10348,19 @@ rows:
       text: 34 N 11 460 1 Tapping screw, countersunk raised head ........ 114 241, 244
       continuation:
       min_conf: 359
+    third:
+      key: 34
+      key_prefix:
+      marker:
+      part_no: N 11 4601
+      description: Tapping screw, countersunk raised head
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 241, 2h4
+      text: 34 N 11 4601 Tapping screw, countersunk raised head ........ 114 241, 2h4
+      continuation:
+      min_conf: 359
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8746,6 +10413,19 @@ rows:
       continuation:
       min_conf: 821
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: '7973'
+      description: high-polish galvanized
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: B 3.513 DIN 7973 high-polish galvanized
+      continuation:
+      min_conf: 818
+    third:
       key:
       key_prefix:
       marker:
@@ -8827,6 +10507,19 @@ rows:
       text: "- 241 853 597 Molding — Louvre ...........0 cece ewer ececeee 16 241, 244"
       continuation: up to Chassis No. 20~ 117 901
       min_conf: 356
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 241 853 597
+      description: Molding — Louvre
+      quantity: '16'
+      applicability: up to Chassis No. 20~— 117 901
+      applicability_inline: false
+      type_and_model: 241, 244
+      text: "‘- 241 853 597 Molding — Louvre ..........c¢ eee eee eee ceceee 16 241, 244"
+      continuation: up to Chassis No. 20~— 117 901
+      min_conf: 365
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8897,11 +10590,23 @@ rows:
       text: "- 241853597 A = Molding — Louvre ...........ccea eee eeeecceess 18 241, 246"
       continuation: from Chassis No. 20 — 117 902 up to 1 080 103
       min_conf: 367
-  disagreements:
-  - quantity
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 241853597 A
+      description: Molding — Louvre
+      quantity: '16'
+      applicability: from Chassis No. 20 — 117 902 up to 1 080 103
+      applicability_inline: false
+      type_and_model: 241, 244
+      text: "- 241853597 A Molding — Louvre ......... cece ese ceeeeeeeeees 16 241, 244"
+      continuation: from Chassis No. 20 — 117 902 up to 1 080 103
+      min_conf: 367
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - qty_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -8921,7 +10626,7 @@ rows:
   part_no_norm: '241853599'
   description: Clip - Molding on louvre
   quantity: '54'
-  applicability: up 1o Chassi5 No. 1 080 103
+  applicability: up to Chassis Na. 1 080 103
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -8963,11 +10668,23 @@ rows:
       text: "- 241853599 — Clip — Molding on louvre ...........00scc00002 5H 244, 2h"
       continuation: up to Chassis Na. 1 080 103 .
       min_conf: 366
-  disagreements:
-  - applicability
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '241853599'
+      description: "— Clip ~ Molding on louvre"
+      quantity:
+      applicability: up to Chassis Na. 1 080 103
+      applicability_inline: false
+      type_and_model: 241, 26M
+      text: "- 241853599 — Clip ~ Molding on louvre ............c0ceee00. 5h 241, 26M"
+      continuation: up to Chassis Na. 1 080 103
+      min_conf: 367
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -8986,7 +10703,7 @@ rows:
   part_no: 291 853 601 A
   part_no_norm: 291853601A
   description: 9 VW sign, front
-  quantity: '4'
+  quantity: '1'
   applicability:
   applicability_inline: false
   chassis_from:
@@ -9033,14 +10750,26 @@ rows:
       text: "- 291853601 A 9 VW sign, front ......c.cccccccceccccccececees 4 244-238, 261-274"
       continuation: "+"
       min_conf: 365
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 291853601 A VW
+      description: sign, front
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 294-238, 261-274
+      text: "~ 291853601 A VW sign, front ..........cccceceeceececceceee 1 294-238, 261-274"
+      continuation:
+      min_conf: 365
   disagreements:
   - part_no
-  - quantity
   confidence: needs checking
   confidence_reasons:
   - part_no_differs
   - bad_shape
-  - qty_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9058,8 +10787,8 @@ rows:
   marker:
   part_no: 241 853 601 A VW
   part_no_norm: 241853601AVW
-  description: sign, front, dvomium plated
-  quantity: '1'
+  description: sign, front, chromium plated
+  quantity: '0'
   applicability:
   applicability_inline: false
   chassis_from:
@@ -9102,13 +10831,25 @@ rows:
       text: 35 241853601. A VW sign, front, chromium plated ............... 0 1-241, 2hb
       continuation:
       min_conf: 355
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 241 853 601 A VW
+      description: sign, front, chromium plated
+      quantity: '0'
+      applicability:
+      applicability_inline: false
+      type_and_model: 2b
+      text: 241 853 601 A VW sign, front, chromium plated .....6....0.... 0 1-21, 2b
+      continuation:
+      min_conf: 482
   disagreements:
   - part_no
-  - quantity
   confidence: needs checking
   confidence_reasons:
   - bad_shape
-  - qty_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9170,6 +10911,19 @@ rows:
       text: 36 211853611 A Rubber packing ...............ceeeeesceeeees 4
       continuation:
       min_conf: 274
+    third:
+      key: 36
+      key_prefix:
+      marker:
+      part_no: 244 853611 A
+      description: Rubber packing
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 36-244 853.611 A Rubber packing ...........00.sseceeceeeeseee 4
+      continuation:
+      min_conf: 237
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9234,6 +10988,19 @@ rows:
       text: 37 N 12 080 1 Speednut 5 1.0... cc cece cca coerce nee eeees 4
       continuation:
       min_conf: 274
+    third:
+      key: 37
+      key_prefix:
+      marker:
+      part_no: N 12080 1
+      description: Speednut
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "= 37 N 12.080 1 Speednut 5 ....... ccc cece cere c eee eeeeeceee 4"
+      continuation:
+      min_conf: 191
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9298,6 +11065,19 @@ rows:
       text: 38 311 853 687 Name “Volkswagen” ...........0.cceeeeeeeees 1
       continuation:
       min_conf: 274
+    third:
+      key: 38
+      key_prefix:
+      marker:
+      part_no: 311 853 687
+      description: Name “Volkswagen” cc ccueeeesuuaeecenenaees
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 38 311 853 687 Name “Volkswagen” cc ccueeeesuuaeecenenaees 1
+      continuation:
+      min_conf: 237
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9362,6 +11142,23 @@ rows:
       text: "\"39 “131 853 695 Clamping plate 2 — Name ................5. 4"
       continuation:
       min_conf: 250
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 131 853 695
+      description: Clamping plate 2 — Name
+      quantity: '4'
+      applicability: INSTRUMENT PANEL FITTINGS
+      applicability_inline: false
+      type_and_model: |-
+        | _ ~
+        .
+      text: 131 853 695 Clamping plate 2 — Name ................... 4
+      continuation: |-
+        INSTRUMENT PANEL FITTINGS sts | _ ~
+        .
+      min_conf: 393
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9434,6 +11231,19 @@ rows:
         ,
         from Chassis No. 217 000 001 _
       min_conf: 284
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111857233A
+      description: Cover plate — Radio compartment
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "~ . 111857233A Cover plate — Radio compartment ............ . x"
+      continuation:
+      min_conf: 284
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9454,7 +11264,7 @@ rows:
   marker:
   part_no: 271 857 271 A
   part_no_norm: 271857271A
-  description: Spring ro~ler bHnd - C_ab
+  description: Spring roller bHnd - Cab
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -9496,6 +11306,19 @@ rows:
       applicability_inline: false
       type_and_model: 271-274
       text: "~ 271 857 271 A Spring rotler blind - Cab ...............000 05s 1 271-274"
+      continuation:
+      min_conf: 284
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 271857271A
+      description: "— Spring roller blind - Cab"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 271-274
+      text: "-~ 271857271A — Spring roller blind - Cab ...............000085 1 271-274"
       continuation:
       min_conf: 284
   disagreements: []
@@ -9562,6 +11385,19 @@ rows:
       text: _ N 14 087 3 Tapping screw, countersunk raised head B3.5X16 4 271-274
       continuation:
       min_conf: 293
+    third:
+      key: 14
+      key_prefix:
+      marker:
+      part_no: '087 3'
+      description: Tapping screw, countersunk raised head B3.5X16
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model: 271-274
+      text: oN 14 087 3 Tapping screw, countersunk raised head B3.5X16 4 271-274
+      continuation:
+      min_conf: 335
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9624,6 +11460,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: DIN 7983 chromium plated
+      continuation:
+      min_conf: 755
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '7983'
+      description: chromium plated _
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: DIN 7983 chromium plated _
       continuation:
       min_conf: 755
   disagreements:
@@ -9692,11 +11541,23 @@ rows:
       text: 40-224. 857 305 Ashtray — Instrument panel ................005. 1
       continuation:
       min_conf: 345
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 40
+      key_prefix:
+      marker:
+      part_no: 221 857 305
+      description: Ashtray — Instrument panel
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 40 221 857 305 Ashtray — Instrument panel ................0005 1
+      continuation:
+      min_conf: 276
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9760,6 +11621,19 @@ rows:
       text: "- 221 857 401A — Ashtray, chromium plated — Partition ........... x 221 -228, 241, 244"
       continuation: ":"
       min_conf: 286
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 857 401A
+      description: "— Ashtray, chromium plated — Partition"
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model: 221-228, 241, 244
+      text: "- 221 857 401A — Ashtray, chromium plated — Partition ........... x 221-228, 241, 244"
+      continuation:
+      min_conf: 283
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9780,7 +11654,7 @@ rows:
   marker:
   part_no: 241 857 501
   part_no_norm: '241857501'
-  description: ". Rear view mirror (inner)"
+  description: Rear view mirror (inner)
   quantity: '1'
   applicability: from Chassis No. 20 - 117 902 up to 215 099 005
   applicability_inline: false
@@ -9831,6 +11705,21 @@ rows:
       text: "- 241 857 501 . Rear view mirror (inner) ......... 0.0.00 ee ee eee 1"
       continuation: ", from Chassis No. 20 — 117 902 up to 215 099 005 VL"
       min_conf: 285
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '241857501'
+      description: Rear view mirror (inner)
+      quantity: '1'
+      applicability: ". from Chassis No. 20 — 117 902 up to 215 099 005"
+      applicability_inline: false
+      type_and_model: |-
+        : |
+        —
+      text: "- 241857501. Rear view mirror (inner) .........0.0cec0eeeeee 1 : |"
+      continuation: ". from Chassis No. 20 — 117 902 up to 215 099 005 » —"
+      min_conf: 278
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9899,6 +11788,21 @@ rows:
       text: "“Ai 211 857 501 Rear view mirror (inner) (LHD) ................. 1 211-271"
       continuation: from Chassis No. 215 099 006
       min_conf: 265
+    third:
+      key: 857
+      key_prefix:
+      marker:
+      part_no: '501'
+      description: Rear view mirror (inner) (LHD)
+      quantity:
+      - '0'
+      - '1'
+      applicability: from Chassis No. 215 099 006
+      applicability_inline: false
+      type_and_model: 294-271
+      text: "-4l—-211857 , 501 Rear view mirror (inner) (LHD) ................. 0 1 294-271"
+      continuation: from Chassis No. 215 099 006
+      min_conf: 339
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9967,6 +11871,19 @@ rows:
       text: "- 244 857 501 Rear view mirror (inner) (RHD) ................ 1 214-274"
       continuation: from Chassis No. 215 099 006
       min_conf: 285
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '244857501'
+      description: Rear view mirror (inner) (RHD)
+      quantity:
+      applicability: from Chassis No. 215 099 006
+      applicability_inline: false
+      type_and_model: 1244-274
+      text: "= _ 244857501 Rear view mirror (inner) (RHD) ................ 1244-274"
+      continuation: from Chassis No. 215 099 006
+      min_conf: 274
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9985,8 +11902,8 @@ rows:
   key: 42
   key_prefix:
   marker:
-  part_no: 241 851 503
-  part_no_norm: '241851503'
+  part_no: 241 857 503
+  part_no_norm: '241857503'
   description: Rubber buffer ~ Rear view mirror
   quantity: "×"
   applicability: from Chassis No. 215 099 006
@@ -10039,11 +11956,23 @@ rows:
         from Chassis No. 215 099 006
         -
       min_conf: 276
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 42
+      key_prefix:
+      marker:
+      part_no: 241 857503
+      description: Rubber buffer ~ Rear view mirror
+      quantity: "×"
+      applicability: from Chassis No. 215 099 006
+      applicability_inline: false
+      type_and_model: 211-274
+      text: 42-241 857503 Rubber buffer ~ Rear view mirror ............. x 211-274
+      continuation: from Chassis No. 215 099 006
+      min_conf: 347
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -10105,6 +12034,19 @@ rows:
       text: 43 N 11 466 3 Tapping screw, countersunk raised head B 3.9 13 2
       continuation:
       min_conf: 277
+    third:
+      key: 43
+      key_prefix:
+      marker:
+      part_no: N 114663
+      description: Tapping screw, countersunk raised head B3.9X13
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ": - 43 N 114663 Tapping screw, countersunk raised head B3.9X13 2"
+      continuation:
+      min_conf: 195
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10157,6 +12099,19 @@ rows:
       continuation:
       min_conf: 755
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: '7973'
+      description: chromium plated
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: DIN 7973 chromium plated
+      continuation:
+      min_conf: 755
+    third:
       key:
       key_prefix:
       marker:
@@ -10235,6 +12190,19 @@ rows:
       text: bh 211 857 509 Rear view mirror, outer (driver’s side) .......... 1
       continuation:
       min_conf: 254
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 857 509
+      description: Rear view mirror, outer (driver's side)
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: bh 211 857 509 Rear view mirror, outer (driver's side) .......... 1
+      continuation:
+      min_conf: 254
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10253,9 +12221,9 @@ rows:
   key:
   key_prefix:
   marker:
-  part_no: 111 857 511
-  part_no_norm: '111857511'
-  description: ",Rear view mirror, outer (passenger's side)"
+  part_no: 211 857 511
+  part_no_norm: '211857511'
+  description: Rear view mirror, outer (passenger's side)
   quantity: '1'
   applicability: "\""
   applicability_inline: false
@@ -10303,11 +12271,27 @@ rows:
         *
         _
       min_conf: 488
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211857511'
+      description: _ Rear view mirror, outer (passenger's side) _
+      quantity:
+      applicability: |-
+        ; .
+        _ Pe,
+      applicability_inline: false
+      type_and_model:
+      text: 211857511 _ Rear view mirror, outer (passenger's side) _
+      continuation: |-
+        ; .
+        _ Pe,
+      min_conf: 588
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -10323,8 +12307,8 @@ rows:
   key:
   key_prefix:
   marker:
-  part_no: 111 837 659
-  part_no_norm: '111837659'
+  part_no: 211 837 659
+  part_no_norm: '211837659'
   description: Fixing plate
   quantity: '4'
   applicability:
@@ -10369,11 +12353,23 @@ rows:
       text: 211837659 ~——s Fixing plate ......0........0 sees
       continuation:
       min_conf: 547
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211837659'
+      description: ss Fixing plate 2.0
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211837659 ss Fixing plate 2.0... 6... e eee eee e es
+      continuation:
+      min_conf: 548
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -10389,8 +12385,8 @@ rows:
   key: 46
   key_prefix:
   marker:
-  part_no: 111 837 677
-  part_no_norm: '111837677'
+  part_no: 211 837 677
+  part_no_norm: '211837677'
   description: Lock plate
   quantity: '2'
   applicability:
@@ -10435,11 +12431,23 @@ rows:
       text: 211837677 Lock plate 0.02. ..eeseeeeseen sees
       continuation:
       min_conf: 574
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211837677'
+      description: Lock plate
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211837677 Lock plate 0... 0.0. eeeeeeee eee es
+      continuation:
+      min_conf: 575
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -10501,6 +12509,19 @@ rows:
       text: N 110182 Nut, hex. M 8X1 DIN 934 galvanized
       continuation:
       min_conf: 518
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 110182
+      description: Nut, hex. M 8X1 DIN 934 galvanized
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 110182 Nut, hex. M 8X1 DIN 934 galvanized
+      continuation:
+      min_conf: 518
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10519,8 +12540,8 @@ rows:
   key: 48
   key_prefix:
   marker:
-  part_no: 111 857 513
-  part_no_norm: '111857513'
+  part_no: 211 857 513
+  part_no_norm: '211857513'
   description: Mirror glass and frame (plane)
   quantity: "×"
   applicability:
@@ -10565,11 +12586,23 @@ rows:
       text: 211.857 513 Mirror glass and frame (plane) ......
       continuation:
       min_conf: 522
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211857 513
+      description: Mirror glass and frame (plane)
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211.857 513 Mirror glass and frame (plane) ..... .
+      continuation:
+      min_conf: 522
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -10585,8 +12618,8 @@ rows:
   key:
   key_prefix:
   marker:
-  part_no: 141 857 521
-  part_no_norm: '141857521'
+  part_no: 241 857 521
+  part_no_norm: '241857521'
   description: Rear view mirror with sun vizor (LHD)
   quantity: '1'
   applicability: up to Chassis No. 374810
@@ -10634,11 +12667,23 @@ rows:
       text: 241 857 521 Rear view mirror with sun vizor (LHD) 221-241, 271, 273
       continuation: up to. Chassis No. 374810. |
       min_conf: 485
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 241 857 521
+      description: Rear view mirror with sun vizor — (LHD) . |
+      quantity:
+      applicability: up to. Chassis No. 374810.
+      applicability_inline: false
+      type_and_model: '221-241, | oe 271, 273, : 7 :'
+      text: '241 857 521 Rear view mirror with sun vizor — (LHD) . | 221-241, | oe 271, 273, : 7 :'
+      continuation: up to. Chassis No. 374810.
+      min_conf: 482
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -10706,6 +12751,25 @@ rows:
       text: N 119431 Screw, countersunk raised head AM 3.5XB DIN 91 221-244, 271-274 -
       continuation: chromium plated
       min_conf: 518
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 119431
+      description: Screw, countersunk raised head AM 3.58 DIN
+      quantity:
+      applicability: |-
+        .
+        chromium plated
+      applicability_inline: false
+      type_and_model: |-
+        (221-244, 271-274
+        .
+      text: N 119431 Screw, countersunk raised head AM 3.58 DIN 91 (221-244, 271-274
+      continuation: |-
+        .
+        chromium plated .
+      min_conf: 519
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10769,6 +12833,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 211 898 123, Installation kit for larger rear view mirror .
+      continuation: for service installation
+      min_conf: 486
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 898 123
+      description: "| Installation kit for larger rear view mirror"
+      quantity:
+      applicability: for service installation
+      applicability_inline: false
+      type_and_model:
+      text: 211 898 123 | Installation kit for larger rear view mirror
       continuation: for service installation
       min_conf: 486
   disagreements: []
@@ -10836,6 +12913,19 @@ rows:
       text: 211 857 523 Mirror glass and frame ...........
       continuation:
       min_conf: 486
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211857523'
+      description: Mirror glass and frame
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211857523 Mirror glass and frame ...........
+      continuation:
+      min_conf: 553
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10854,9 +12944,9 @@ rows:
   key:
   key_prefix:
   marker:
-  part_no: 211 857 517 A
-  part_no_norm: 211857517A
-  description: Arm - Rear view mirror, out!3r
+  part_no: 211 857 527 A
+  part_no_norm: 211857527A
+  description: Arm - Rear view mirror, outer
   quantity: '1'
   applicability: "(passenger's side)"
   applicability_inline: false
@@ -10900,11 +12990,23 @@ rows:
       text: 211857527 A = Arm-- Rear view mirror, outer ....
       continuation: "(passenger's side)"
       min_conf: 554
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 857 527 A
+      description: Arm ~ Rear view mirror, outer
+      quantity:
+      applicability: "(passenger's side)"
+      applicability_inline: false
+      type_and_model:
+      text: 211 857 527 A Arm ~ Rear view mirror, outer ....
+      continuation: "(passenger's side)"
+      min_conf: 484
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -10922,7 +13024,7 @@ rows:
   marker:
   part_no: 211 857 527 B
   part_no_norm: 211857527B
-  description: Breck.et - R~,u view mirror, outer
+  description: Bracket ~ Rear view mirror, outer
   quantity:
   applicability:
   applicability_inline: false
@@ -10965,6 +13067,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 211 857527B = Bracket ~ Rear view mirror, outer .
+      continuation:
+      min_conf: 488
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 857 527 B
+      description: Bracket ~ Rear view mirror, outer .
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211 857 527 B Bracket ~ Rear view mirror, outer .
       continuation:
       min_conf: 488
   disagreements: []
@@ -11032,6 +13147,19 @@ rows:
       text: 211 831 421 B Pin — Door hinge ........-00005
       continuation:
       min_conf: 491
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211831 421B
+      description: Pin — Door hinge
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211831 421B Pin — Door hinge ............-
+      continuation:
+      min_conf: 524
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -11096,6 +13224,23 @@ rows:
       text: 211857528 A 9 Arm — Rear View mirror, outside
       continuation: ". (driver's side)"
       min_conf: 554
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211857 528A
+      description: Arm — Rear view mirror, outside
+      quantity:
+      applicability: |-
+        |
+        | (driver's side)
+      applicability_inline: false
+      type_and_model:
+      text: 211857 528A Arm — Rear view mirror, outside
+      continuation: |-
+        |
+        | (driver's side)
+      min_conf: 522
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -11160,6 +13305,19 @@ rows:
       text: 211 857 545 Clamp — Rear view mirror ......
       continuation:
       min_conf: 485
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211857545'
+      description: Clamp ~ near view mirror
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211857545 Clamp ~ near view mirror ........
+      continuation:
+      min_conf: 553
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -11227,6 +13385,19 @@ rows:
       text: 211 857 551 A SUN VIZOF oo cs ccc eee e wee tenes
       continuation: from Chassis No. 374811
       min_conf: 485
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 857551 A
+      description: "= Sun Vizor"
+      quantity:
+      applicability: "| from Chassis No. 374 811"
+      applicability_inline: false
+      type_and_model:
+      text: 211 857551 A = Sun Vizor 6... 6c cece cece eee nee
+      continuation: "| from Chassis No. 374 811"
+      min_conf: 486
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -11346,6 +13517,19 @@ rows:
       text: a/58 ~ 7744 395 ice blue ~ a00, 81
       continuation:
       min_conf: 525
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '395'
+      description: ice blue ~ a0,
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 56 ~ 7/44 395 ice blue ~ a0, 81
+      continuation:
+      min_conf: 525
   disagreements:
   - part_no
   confidence: needs checking
@@ -11413,6 +13597,19 @@ rows:
       text: eSB 7/68 466 silver beige ~ 75, 7, 77, a0
       continuation:
       min_conf: 525
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 764  466
+      description: silver beige -75, 76, 77, a0
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: vsa- 764 || 466. silver beige -75, 76, 77, a0
+      continuation:
+      min_conf: 539
   disagreements:
   - part_no
   confidence: needs checking
@@ -11436,7 +13633,7 @@ rows:
   marker:
   part_no: '581'
   part_no_norm: '581'
-  description: cloud white -
+  description: cloud white
   quantity:
   applicability:
   applicability_inline: false
@@ -11478,6 +13675,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: wed - 581° cloud white ~ 72
+      continuation:
+      min_conf: 524
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '581'
+      description: cloud white ~
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Bed - 581 cloud white ~ 72
       continuation:
       min_conf: 524
   disagreements:
@@ -11538,6 +13748,19 @@ rows:
       continuation:
       min_conf: 349
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 114663
+      description: "— Tapping screw, countersunk raised head B 3.9X13"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 114663 — Tapping screw, countersunk raised head B 3.9X13
+      continuation:
+      min_conf: 517
+    third:
       key:
       key_prefix:
       marker:
@@ -11620,6 +13843,19 @@ rows:
         QM1BSTOIZA = Assist strap ..... 0.0. eee eee cere eet n tenes
         3/50 ~ 7/58 700 derby brown
       min_conf: 828
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '7973'
+      description: chromium plated
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: DIN 7973 chromium plated
+      continuation:
+      min_conf: 824
   disagreements:
   - part_no
   confidence: needs checking
@@ -11675,6 +13911,19 @@ rows:
       continuation:
       min_conf: 349
     tesseract:
+    third:
+      key: 56
+      key_prefix:
+      marker:
+      part_no: 241 50 857613
+      description: 7/58 A “Assist 700 CS) derby «a brown
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 56 241 50. 857613 7/58 A “Assist 700 CS) derby «a brown
+      continuation:
+      min_conf: 351
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -11795,6 +14044,19 @@ rows:
       text: ase ~ 2/61 573 light grey
       continuation:
       min_conf: 525
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 261  573
+      description: "‘light grey"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ass- 261 © 573 ‘light grey
+      continuation:
+      min_conf: 539
   disagreements:
   - part_no
   confidence: needs checking
@@ -11861,6 +14123,19 @@ rows:
       text: wal - 7/84 466 silver beige
       continuation:
       min_conf: 522
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '466'
+      description: silver beige
+      quantity:
+      applicability: aad 581 cloud white ©
+      applicability_inline: false
+      type_and_model:
+      text: Wel - 7/64 466 silver beige
+      continuation: aad 581 cloud white ©
+      min_conf: 522
   disagreements:
   - part_no
   confidence: needs checking
@@ -11883,7 +14158,7 @@ rows:
   marker:
   part_no: 84  S81
   part_no_norm: 84S81
-  description: cloud white ·
+  description: cloud white
   quantity:
   applicability: 8/65 - 680 cumulus white - n
   applicability_inline: false
@@ -11927,6 +14202,19 @@ rows:
       text: a4 ~ 581 cloud white ©
       continuation:
       min_conf: 524
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 65  80
+      description: curnulus white -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 65 —. $80 curnulus white - 72
+      continuation:
+      min_conf: 525
   disagreements:
   - part_no
   confidence: needs checking
@@ -11951,7 +14239,7 @@ rows:
   marker:
   part_no: '680'
   part_no_norm: '680'
-  description: cumulus white -
+  description: cumulus white
   quantity:
   applicability:
   applicability_inline: false
@@ -11981,6 +14269,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: a/65 ~ 680 cumulus white - 72
+      continuation:
+      min_conf: 525
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 65  80
+      description: curnulus white -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 65 —. $80 curnulus white - 72
       continuation:
       min_conf: 525
   disagreements:
@@ -12056,6 +14357,19 @@ rows:
       text: 221 857 629 Coat hook 2.0... ccc ete eee eee e eee
       continuation: from Chassis No. 1 144 282 up te 216 190 000
       min_conf: 485
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 857 629
+      description: Coat hook
+      quantity:
+      applicability: from Chassis No. 1 144 282 up to 216 190 000
+      applicability_inline: false
+      type_and_model:
+      text: 221 857 629 Coat hook ..... ccc cece eee tenet een ner nes
+      continuation: from Chassis No. 1 144 282 up to 216 190 000
+      min_conf: 485
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -12120,6 +14434,19 @@ rows:
       text: wa3- 7/66 . 581 cloud white
       continuation:
       min_conf: 538
+    third:
+      key: 65
+      key_prefix:
+      marker:
+      part_no: 7766 680
+      description: cumulus white -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: B/65 - 7766 680 cumulus white - 72
+      continuation:
+      min_conf: 524
   disagreements:
   - part_no
   confidence: needs checking
@@ -12144,7 +14471,7 @@ rows:
   marker:
   part_no: 7166 680
   part_no_norm: '7166680'
-  description: cumulus white -
+  description: cumulus white
   quantity:
   applicability:
   applicability_inline: false
@@ -12174,6 +14501,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: B63 - 7166 680 cumulus white - 72
+      continuation:
+      min_conf: 524
+    third:
+      key: 65
+      key_prefix:
+      marker:
+      part_no: 7766 680
+      description: cumulus white -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: B/65 - 7766 680 cumulus white - 72
       continuation:
       min_conf: 524
   disagreements:
@@ -12247,9 +14587,27 @@ rows:
       text: 221 857 629 A Coat hook .............-000-
       continuation: from Chassis No. 217 000 001
       min_conf: 420
+    third:
+      key: 57
+      key_prefix:
+      marker:
+      part_no: 224857629A
+      description: Coat hook
+      quantity: "×"
+      applicability: |-
+        from Chassis No. 217 000 001
+        8/66 - 581 cloud white -
+      applicability_inline: false
+      type_and_model:
+      text: "“57 -224857629A Coat hook ............cccceceeeceeessesesae X"
+      continuation: |-
+        from Chassis No. 217 000 001
+        8/66 - 581 cloud white -
+      min_conf: 275
   disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
+  confidence: needs checking
+  confidence_reasons:
+  - colour_date_lines
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -12267,7 +14625,7 @@ rows:
   marker:
   part_no: 8166  581
   part_no_norm: '8166581'
-  description: cl~ud white
+  description: cloud white
   quantity:
   applicability:
   applicability_inline: false
@@ -12378,6 +14736,19 @@ rows:
       text: "-~ —_—N139612 ‘Tapping screw, fillister head B 3,9X13 DIN7981... x"
       continuation: galvanized
       min_conf: 294
+    third:
+      key: 13
+      key_prefix:
+      marker:
+      part_no: '9612'
+      description: Tapping screw, fillister head B 3,9X13 DIN 7981 ..
+      quantity: "×"
+      applicability: galvanized
+      applicability_inline: false
+      type_and_model:
+      text: "- N13 9612 Tapping screw, fillister head B 3,9X13 DIN 7981 .. x"
+      continuation: galvanized
+      min_conf: 294
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -12400,7 +14771,11 @@ rows:
   part_no_norm: N139671
   description: Tapping screw, fillister head B 4,2X19 DIN 7981
   quantity: "×"
-  applicability: galvanized
+  applicability: |-
+    a
+    | galvanized |
+    . t
+    .
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -12446,11 +14821,31 @@ rows:
         galvanized
         5 c s
       min_conf: 284
-  disagreements:
-  - applicability
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 13 967 1
+      description: Tapping screw, fillister head B 4,2X19 DIN 7981 ..
+      quantity: "×"
+      applicability: |-
+        a
+        | galvanized |
+        . t
+        .
+      applicability_inline: false
+      type_and_model: 2S
+      text: 5s N 13 967 1 Tapping screw, fillister head B 4,2X19 DIN 7981 .. x
+      continuation: |-
+        a
+        | galvanized |
+        . t 2S
+        .
+      min_conf: 276
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -12512,6 +14907,19 @@ rows:
       text: 59 N 115222 Washer A 4,3 DIN 125 galvanized .............. 0 X
       continuation:
       min_conf: 271
+    third:
+      key: 59
+      key_prefix:
+      marker:
+      part_no: N 11 522 2
+      description: Washer A 4,3 DIN 125 galvanized
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "‘59 N 11 522 2 Washer A 4,3 DIN 125 galvanized .............. x"
+      continuation:
+      min_conf: 281
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -12591,6 +14999,19 @@ rows:
         up to Chassis No. 1 144 281
         ‘ aa es
       min_conf: 298
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '241857635'
+      description: Coat hook
+      quantity: '3'
+      applicability: up to Chassis No. 1 144 281 _
+      applicability_inline: false
+      type_and_model: '2Ab 4 :'
+      text: "“= 241857635 Coat hook ........cceeceeeeecceceeeeseseeses 3 UA, 2Ab 4 :"
+      continuation: up to Chassis No. 1 144 281 _
+      min_conf: 298
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -12657,12 +15078,23 @@ rows:
       text: "- N1419542 Screw, countersunk raised head AM 4X12 DIN 91 4s: 241, 244 — 3"
       continuation: high-polish galvanized ue
       min_conf: 293
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 119542
+      description: Screw, countersunk raised head AM 4X12 DIN
+      quantity: '4'
+      applicability: "| high-polish galvanized"
+      applicability_inline: false
+      type_and_model: 244 —
+      text: a - | N 119542 Screw, countersunk raised head AM 4X12 DIN 91 4 (241, 244 —
+      continuation: "| high-polish galvanized"
+      min_conf: 255
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -12724,6 +15156,19 @@ rows:
       text: _ 113 1Zs1 857 ~ 611 B Assist 567 sap .o.eicveeeeeeeee ; ese eeeraeeseanees 2 271-274
       continuation: ivory
       min_conf: 283
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 193857611B
+      description: Assist strap oo.
+      quantity: '2'
+      applicability: AST 567 ivory
+      applicability_inline: false
+      type_and_model: 294-276
+      text: "= -193.857611B Assist strap oo. 0... ccc ccccccaceescveceecesees . 2 294-276"
+      continuation: AST 567 ivory
+      min_conf: 293
   disagreements:
   - part_no
   - applicability
@@ -12750,7 +15195,7 @@ rows:
   marker:
   part_no: 211 857 641 A
   part_no_norm: 211857641A
-  description: Grab handle on instrument panel and parfition
+  description: Grab handle on instrument panel and partition
   quantity: "×"
   applicability: |-
     in p~ssenger compartment
@@ -12810,6 +15255,19 @@ rows:
         in passenger compartment
         . 3/55 - 466 silver beige - 75, 76, 77, 80, 81, 83, 94
       min_conf: 282
+    third:
+      key: 60
+      key_prefix:
+      marker:
+      part_no: 211 857 641
+      description: A. Grab handie on instrument panel and partition ..
+      quantity: "×"
+      applicability: ". in passanger compartment"
+      applicability_inline: false
+      type_and_model: "| ."
+      text: 60 211 857 641 A. Grab handie on instrument panel and partition .. x
+      continuation: ". in passanger compartment | ."
+      min_conf: 289
   disagreements:
   - applicability
   confidence: needs checking
@@ -12833,7 +15291,7 @@ rows:
   marker:
   part_no: '691'
   part_no_norm: '691'
-  description: platinum silver -
+  description: platinum silver
   quantity:
   applicability:
   applicability_inline: false
@@ -12865,6 +15323,19 @@ rows:
       text: BES 691 platinum silver - 70
       continuation:
       min_conf: 471
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '691'
+      description: platinum silver -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: oe 691 platinum silver - 70
+      continuation:
+      min_conf: 495
   disagreements:
   - part_no
   confidence: needs checking
@@ -12888,7 +15359,7 @@ rows:
   marker:
   part_no: '642'
   part_no_norm: '642'
-  description: steel ~
+  description: steel
   quantity:
   applicability:
   applicability_inline: false
@@ -12920,6 +15391,19 @@ rows:
       text: wes - 642 steel ~ 72
       continuation:
       min_conf: 458
+    third:
+      key: 65
+      key_prefix:
+      marker:
+      part_no: '642'
+      description: steel ~
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: B65 - 642 steel ~ 72
+      continuation:
+      min_conf: 458
   disagreements:
   - part_no
   confidence: needs checking
@@ -12943,7 +15427,7 @@ rows:
   marker:
   part_no: 8165  661
   part_no_norm: '8165661'
-  description: sienna beige -
+  description: sienna beige
   quantity:
   applicability:
   applicability_inline: false
@@ -12985,6 +15469,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: B65 ~ 661 sienna beige-71
+      continuation:
+      min_conf: 458
+    third:
+      key: 65
+      key_prefix:
+      marker:
+      part_no: '661'
+      description: sienna beige-71
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: B65 - | 661 sienna beige-71
       continuation:
       min_conf: 458
   disagreements:
@@ -13054,6 +15551,19 @@ rows:
       text: N115262 Washer B8.4 DIN 125 high-polish galvanized ,, x
       continuation:
       min_conf: 522
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N115262
+      description: Washer B8.4 DIN 125 high-polish galvanized
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N115262 Washer B8.4 DIN 125 high-polish galvanized ... x
+      continuation:
+      min_conf: 522
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -13117,6 +15627,19 @@ rows:
       type_and_model: o™
       text: N 120082 Lock washer B8 DIN 127 galvanized .......... x.
       continuation: o™
+      min_conf: 449
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 120082
+      description: Lock washer B8 DIN 127 galvanized
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 120082 Lock washer B8 DIN 127 galvanized ........... X)
+      continuation:
       min_conf: 449
   disagreements: []
   confidence: readings agree
@@ -13182,6 +15705,19 @@ rows:
       text: N 110083 = Nut, hex., M8 DIN 934 galvanized ............. & —
       continuation:
       min_conf: 449
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 11 008 3
+      description: Nut, hex., M8 DIN 934 galvanized
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model: MS
+      text: N 11 008 3 Nut, hex., M8 DIN 934 galvanized ............. x MS
+      continuation:
+      min_conf: 448
   disagreements: []
   confidence: readings agree
   confidence_reasons: []

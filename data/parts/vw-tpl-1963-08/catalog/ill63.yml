@@ -4,7 +4,7 @@
 edition:
   id: vw-tpl-1963-08
   title: VW Transporter Parts List 1960-1967 (August 1963)
-  source_file: August 1963 VW Transporter Parts List 1960-1967.pdf
+  source_file: August_1963_VW_Transporter_Parts_List_1960-1967.pdf
   source_sha256: 9ca023e3b7704c381f4f8f21fe8c02e9d993d4c519952de89595786fa95611a9
 illustration:
   number: '63'
@@ -13,26 +13,34 @@ illustration:
   main_group: S
   drawing:
     pdf_pages:
-    - 741
     - 743
     - 747
   lists:
     pdf_pages:
     - 740
+    - 741
     - 744
     - 745
     - 746
     - 748
     - 750
 conventions:
-  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4). No AI or person reading.'
+  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4; third = tesseract 5 on the page enlarged 1.5 times, used only to break ties). No AI or person reading.'
   part_no: the chosen reading's part number with the book's usual spacing ("211 609 237 C") when its shape is recognised, otherwise as read; each reading's raw text is in readings
-  confidence: '"readings agree" or "needs checking"; computed only from the two machine readings and the part-number shape rules'
+  confidence: '"readings agree" or "needs checking"; computed only from the machine readings and the part-number shape rules. Where the two main readings differ and the third reads a field as one of them, two of three agree and that value is used (reason third_reading_decided)'
   cross_edition: 'Main Group 6 only: whether the part number also appears in tesseract''s reading of the site''s 1958-67 scans. Not found does not mean wrong.'
   position: 'suggested: a keyed row starts a position; following rows without a key join it'
   status: unverified until a person confirms or corrects the row
 pages:
 - pdf_page: 740
+  printed_page:
+  revision_stamp:
+  stamp_readings:
+    pdf_text:
+    tesseract:
+    footer:
+  stamp_status: unverified
+- pdf_page: 741
   printed_page:
   revision_stamp:
   stamp_readings:
@@ -183,7 +191,7 @@ rows:
   part_no_norm: '211703661'
   description:
   quantity:
-  applicability:
+  applicability: 214 703 661
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -196,7 +204,7 @@ rows:
   - 358
   - 807
   - 2430
-  - 892
+  - 1009
   bbox_source: pdf_text
   readings:
     pdf_text:
@@ -206,11 +214,11 @@ rows:
       part_no: '211703661'
       description:
       quantity:
-      applicability:
+      applicability: 214 703 661
       applicability_inline: false
       type_and_model:
       text: 14 21170366_1
-      continuation:
+      continuation: 214 703 661
       min_conf: 407
     tesseract:
   disagreements: []
@@ -229,77 +237,11 @@ rows:
   printed_page:
   pdf_page: 740
   row_order: 2
-  key:
-  key_prefix:
-  marker:
-  part_no: 214 703 661
-  part_no_norm: '214703661'
-  description:
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill63-k14
-  position_status: suggested
-  bbox_px:
-  - 466
-  - 1015
-  - 2430
-  - 1120
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 214 703 661
-      description:
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 214 703 661
-      continuation:
-      min_conf: 544
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 214 703665
-      description:
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: "“214 703-665"
-      continuation:
-      min_conf: 533
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: S
-  illustration: '63'
-  cross_edition: not_available
-- id: ill63-p740-03
-  edition: vw-tpl-1963-08
-  printed_page:
-  pdf_page: 740
-  row_order: 3
   key: 15
   key_prefix:
   marker:
-  part_no: 211 703 665
-  part_no_norm: '211703665'
+  part_no: 214 703 665
+  part_no_norm: '214703665'
   description:
   quantity:
   applicability:
@@ -312,11 +254,11 @@ rows:
   position: ill63-k15
   position_status: suggested
   bbox_px:
-  - 357
-  - 1039
+  - 466
+  - 1015
   - 2430
-  - 1125
-  bbox_source: pdf_text
+  - 1120
+  bbox_source: tesseract
   readings:
     pdf_text:
       key: 15
@@ -332,10 +274,22 @@ rows:
       continuation:
       min_conf: 406
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214 703665
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "“214 703-665"
+      continuation:
+      min_conf: 533
   disagreements: []
-  confidence: needs checking
+  confidence: readings agree
   confidence_reasons:
-  - only_text_layer
+  - part_no_confirmed_elsewhere
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -343,11 +297,11 @@ rows:
   main_group: S
   illustration: '63'
   cross_edition: not_available
-- id: ill63-p740-04
+- id: ill63-p740-03
   edition: vw-tpl-1963-08
   printed_page:
   pdf_page: 740
-  row_order: 4
+  row_order: 3
   key:
   key_prefix:
   marker:
@@ -407,11 +361,11 @@ rows:
   main_group: S
   illustration: '63'
   cross_edition: not_available
-- id: ill63-p740-05
+- id: ill63-p740-04
   edition: vw-tpl-1963-08
   printed_page:
   pdf_page: 740
-  row_order: 5
+  row_order: 4
   key:
   key_prefix:
   marker:
@@ -471,11 +425,11 @@ rows:
   main_group: S
   illustration: '63'
   cross_edition: not_available
-- id: ill63-p740-06
+- id: ill63-p740-05
   edition: vw-tpl-1963-08
   printed_page:
   pdf_page: 740
-  row_order: 6
+  row_order: 5
   key:
   key_prefix:
   marker:
@@ -483,7 +437,9 @@ rows:
   part_no_norm: '261801096'
   description: A.
   quantity:
-  applicability:
+  applicability: |-
+    - 261 809 665
+    - 261 827 401
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -496,7 +452,7 @@ rows:
   - 364
   - 1909
   - 2430
-  - 1990
+  - 2224
   bbox_source: tesseract
   readings:
     pdf_text:
@@ -519,15 +475,72 @@ rows:
       part_no: 261 801 096
       description: A.
       quantity:
-      applicability:
+      applicability: |-
+        - 261 809 665
+        - 261 827 401
       applicability_inline: false
       type_and_model:
       text: "~ 261 801 096 A."
-      continuation:
+      continuation: |-
+        - 261 809 665
+        - 261 827 401
       min_conf: 404
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: S
+  illustration: '63'
+  cross_edition: not_available
+- id: ill63-p740-06
+  edition: vw-tpl-1963-08
+  printed_page:
+  pdf_page: 740
+  row_order: 6
+  key:
+  key_prefix:
+  marker:
+  part_no: 261 809 665
+  part_no_norm: '261809665'
+  description:
+  quantity:
+  applicability: 261 827 401
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill63-k15
+  position_status: suggested
+  bbox_px:
+  - 474
+  - 2026
+  - 2430
+  - 2220
+  bbox_source: pdf_text
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: '261809665'
+      description:
+      quantity:
+      applicability: 261 827 401
+      applicability_inline: false
+      type_and_model:
+      text: '261809665'
+      continuation: 261 827 401
+      min_conf: 600
+    tesseract:
+  disagreements: []
+  confidence: needs checking
+  confidence_reasons:
+  - only_text_layer
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -543,137 +556,9 @@ rows:
   key:
   key_prefix:
   marker:
-  part_no: 261 809 665
-  part_no_norm: '261809665'
-  description:
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill63-k15
-  position_status: suggested
-  bbox_px:
-  - 366
-  - 2026
-  - 2430
-  - 2104
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: '261809665'
-      description:
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: '261809665'
-      continuation:
-      min_conf: 600
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 261 809 665
-      description:
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: "- 261 809 665"
-      continuation:
-      min_conf: 406
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: S
-  illustration: '63'
-  cross_edition: not_available
-- id: ill63-p740-08
-  edition: vw-tpl-1963-08
-  printed_page:
-  pdf_page: 740
-  row_order: 8
-  key:
-  key_prefix:
-  marker:
-  part_no: 261 827 401
-  part_no_norm: '261827401'
-  description:
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill63-k15
-  position_status: suggested
-  bbox_px:
-  - 364
-  - 2135
-  - 2430
-  - 2224
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 261 827 401
-      description:
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 261 827 401
-      continuation:
-      min_conf: 529
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 261 827 401
-      description:
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: "- 261 827 401"
-      continuation:
-      min_conf: 404
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: S
-  illustration: '63'
-  cross_edition: not_available
-- id: ill63-p740-09
-  edition: vw-tpl-1963-08
-  printed_page:
-  pdf_page: 740
-  row_order: 9
-  key:
-  key_prefix:
-  marker:
   part_no: 113 853 615
   part_no_norm: '113853615'
-  description: ". - Rubber seal — toe ves"
+  description: Rubber seal - Cover~
   quantity:
   applicability:
   applicability_inline: false
@@ -717,12 +602,10 @@ rows:
       text: "- 113853615 . - Rubber seal — toe ves"
       continuation:
       min_conf: 403
-  disagreements:
-  - part_no
-  confidence: needs checking
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - part_no_confirmed_elsewhere
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -730,11 +613,11 @@ rows:
   main_group: S
   illustration: '63'
   cross_edition: not_available
-- id: ill63-p740-10
+- id: ill63-p740-08
   edition: vw-tpl-1963-08
   printed_page:
   pdf_page: 740
-  row_order: 10
+  row_order: 8
   key:
   key_prefix:
   marker:
@@ -784,6 +667,19 @@ rows:
       text: "- 261829055A = Tailboard"
       continuation:
       min_conf: 402
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 261829055A
+      description: Tailboard
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 261829055A Tailboard ...."
+      continuation:
+      min_conf: 402
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -794,11 +690,11 @@ rows:
   main_group: S
   illustration: '63'
   cross_edition: not_available
-- id: ill63-p740-11
+- id: ill63-p740-09
   edition: vw-tpl-1963-08
   printed_page:
   pdf_page: 740
-  row_order: 11
+  row_order: 9
   key:
   key_prefix:
   marker:
@@ -848,6 +744,19 @@ rows:
       text: go - 261 829 453A
       continuation:
       min_conf: 213
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 261 829453 A
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 261 829.453 A
+      continuation:
+      min_conf: 365
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -858,17 +767,17 @@ rows:
   main_group: S
   illustration: '63'
   cross_edition: not_available
-- id: ill63-p740-12
+- id: ill63-p740-10
   edition: vw-tpl-1963-08
   printed_page:
   pdf_page: 740
-  row_order: 12
+  row_order: 10
   key:
   key_prefix:
   marker:
   part_no: 261 829 454 A
   part_no_norm: 261829454A
-  description: Hook front :- . · Dropsig&, /
+  description: Hook front :- . · Dropsig&,
   quantity:
   applicability: ". ."
   applicability_inline: false
@@ -912,6 +821,19 @@ rows:
       text: "~ 261 829 454A"
       continuation:
       min_conf: 400
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 261 829 454A
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 261 829 454A
+      continuation:
+      min_conf: 514
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -922,17 +844,17 @@ rows:
   main_group: S
   illustration: '63'
   cross_edition: not_available
-- id: ill63-p740-13
+- id: ill63-p740-11
   edition: vw-tpl-1963-08
   printed_page:
   pdf_page: 740
-  row_order: 13
+  row_order: 11
   key:
   key_prefix:
   marker:
   part_no: 261 857 509
   part_no_norm: '261857509'
-  description: Rear view mirror, out~id.e '(drive{s ;ldEQ
+  description: Rear view mirror, out~id.e '(drive{s ldEQ
   quantity:
   applicability: "' : ·.· . .,, ' ' ~"
   applicability_inline: false
@@ -975,11 +897,11 @@ rows:
   main_group: S
   illustration: '63'
   cross_edition: not_available
-- id: ill63-p740-14
+- id: ill63-p740-12
   edition: vw-tpl-1963-08
   printed_page:
   pdf_page: 740
-  row_order: 14
+  row_order: 12
   key:
   key_prefix:
   marker:
@@ -987,7 +909,7 @@ rows:
   part_no_norm: '261857509'
   description:
   quantity:
-  applicability:
+  applicability: 261 857 541
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -1000,7 +922,7 @@ rows:
   - 285
   - 2741
   - 2430
-  - 2829
+  - 2944
   bbox_source: tesseract
   readings:
     pdf_text:
@@ -1011,11 +933,11 @@ rows:
       part_no: 261 857 509
       description:
       quantity:
-      applicability:
+      applicability: 261 857 541
       applicability_inline: false
       type_and_model:
       text: a 261 857 509
-      continuation:
+      continuation: 261 857 541
       min_conf: 362
   disagreements: []
   confidence: needs checking
@@ -1028,70 +950,17 @@ rows:
   main_group: S
   illustration: '63'
   cross_edition: not_available
-- id: ill63-p740-15
+- id: ill63-p740-13
   edition: vw-tpl-1963-08
   printed_page:
   pdf_page: 740
-  row_order: 15
-  key:
-  key_prefix:
-  marker:
-  part_no: 261 857 541
-  part_no_norm: '261857541'
-  description:
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill63-k15
-  position_status: suggested
-  bbox_px:
-  - 467
-  - 2855
-  - 2430
-  - 2944
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 261 857 541
-      description:
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 261 857 541
-      continuation:
-      min_conf: 522
-  disagreements: []
-  confidence: needs checking
-  confidence_reasons:
-  - only_tesseract
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: S
-  illustration: '63'
-  cross_edition: not_available
-- id: ill63-p740-16
-  edition: vw-tpl-1963-08
-  printed_page:
-  pdf_page: 740
-  row_order: 16
+  row_order: 13
   key:
   key_prefix:
   marker:
   part_no: 261 857 511
   part_no_norm: '261857511'
-  description: Re~r ;iew mirror, ot1tsid& Cpas,en~$t'.rs si~e)
+  description: Re~r iew mirror, ot1tsid& Cpas,en~$t'.rs si~e)
   quantity:
   applicability:
   applicability_inline: false
@@ -1134,11 +1003,11 @@ rows:
   main_group: S
   illustration: '63'
   cross_edition: not_available
-- id: ill63-p740-17
+- id: ill63-p740-14
   edition: vw-tpl-1963-08
   printed_page:
   pdf_page: 740
-  row_order: 17
+  row_order: 14
   key:
   key_prefix:
   marker:
@@ -1188,9 +1057,101 @@ rows:
       text: "“261 953.021."
       continuation:
       min_conf: 509
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 261 829 454A
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 261 829 454A
+      continuation:
+      min_conf: 514
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: S
+  illustration: '63'
+  cross_edition: not_available
+- id: ill63-p741-01
+  edition: vw-tpl-1963-08
+  printed_page:
+  pdf_page: 741
+  row_order: 1
+  key:
+  key_prefix:
+  marker:
+  part_no: 266 078 578
+  part_no_norm: '266078578'
+  description:
+  quantity:
+  - '1'
+  - '1'
+  - '6'
+  applicability: |-
+    · Floor f9r wooden plalform .......... · ...... : . • .
+    · from Chassis No. 266 078 579
+    M201
+    . Cover, flit c. ••••••••• ,: ••• , • • • • • • • • • • • • • • • • • • •
+    ,Rod, tilt hoop .connecfing ......•..••••••.• , ••.
+  applicability_inline: false
+  chassis_from:
+    printed: 266 078 579
+    seq:
+    format: 9-digit
+    note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
+  chassis_to:
+  chassis_ranges:
+  option_codes:
+  - M201
+  type_and_model: "·-._. .."
+  position: ill63-k15
+  position_status: suggested
+  bbox_px:
+  - 615
+  - 1496
+  - 2421
+  - 2294
+  bbox_source: pdf_text
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 266 078 578
+      description:
+      quantity:
+      - '1'
+      - '1'
+      - '6'
+      applicability: |-
+        · Floor f9r wooden plalform .......... · ...... : . • .
+        · from Chassis No. 266 078 579
+        M201
+        . Cover, flit c. ••••••••• ,: ••• , • • • • • • • • • • • • • • • • • • •
+        ,Rod, tilt hoop .connecfing ......•..••••••.• , ••.
+      applicability_inline: false
+      type_and_model: "·-._. .."
+      text: ". > ~? to Cfuis~is No. 266 078 578 · · · · · · :"
+      continuation: |-
+        · Floor f9r wooden plalform .......... · ...... : . • . 1
+        · from Chassis No. 266 078 579
+        M201
+        . Cover, flit c. ••••••••• ,: ••• , • • • • • • • • • • • • • • • • • • • 1
+        ,Rod, tilt hoop .connecfing ......•..••••••.• , ••. 6 ·-._. ..
+      min_conf: 675
+    tesseract:
+  disagreements: []
+  confidence: needs checking
+  confidence_reasons:
+  - only_text_layer
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1252,6 +1213,19 @@ rows:
       text: M 224/M 222
       continuation:
       min_conf: 1102
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221M 222
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: M 221/M 222
+      continuation:
+      min_conf: 1103
   disagreements:
   - part_no
   confidence: needs checking
@@ -1319,6 +1293,19 @@ rows:
       text: 1 211 805 043 Front panel extension ........ 0.0.0.0. c cece 1
       continuation:
       min_conf: 357
+    third:
+      key: 1
+      key_prefix:
+      marker:
+      part_no: 211 805 043
+      description: Front panel extension
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 1 211 805 043 Front panel extension .................. 00 cee 1
+      continuation:
+      min_conf: 357
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1382,6 +1369,19 @@ rows:
       applicability_inline: false
       type_and_model: 211 M 222
       text: 2 211 809173 E | Side panel upper part, left .......0.......00005 1 211 M 222
+      continuation:
+      min_conf: 356
+    third:
+      key: 2
+      key_prefix:
+      marker:
+      part_no: 211 809173 E
+      description: Side panel upper part, left
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 211M 222
+      text: 2 211 809173 E Side panel upper part, left ............0000000. 1 211M 222
       continuation:
       min_conf: 356
   disagreements: []
@@ -1450,6 +1450,19 @@ rows:
       text: "~ 214 809173 F | Side panel upper part, left ..........000..00... 1 213,214 M 221/M 222"
       continuation:
       min_conf: 356
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214 809173 F
+      description: "| Side pane! upper part, left"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 213, 214 M 221/M 222
+      text: "~ 214 809173 F | Side pane! upper part, left ...........000...00.. 1 213, 214 M 221/M 222"
+      continuation:
+      min_conf: 356
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1516,6 +1529,19 @@ rows:
       text: 3 211 809174E | Side panel upper part, right ................... 1 241 M222; 213, 214M 221
       continuation:
       min_conf: 354
+    third:
+      key: 3
+      key_prefix:
+      marker:
+      part_no: 211 809174E
+      description: "{| Side panel upper part, right"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 211 M 222; 213, 214M 221
+      text: 3 211 809174E {| Side panel upper part, right ................... 1 211 M 222; 213, 214M 221
+      continuation: "|"
+      min_conf: 354
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1581,6 +1607,19 @@ rows:
       text: es - 214809174E | Side panel upper part, right ...............00, 1 213, 214 M 222
       continuation:
       min_conf: 132
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214809174E
+      description: "| Side panel upper part, right"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 213, 214 M 222
+      text: "- - 214809174E | Side panel upper part, right ............0.0.,. 1 213, 214 M 222"
+      continuation:
+      min_conf: 133
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1646,6 +1685,19 @@ rows:
       text: 4 211 809 251 A | Lock pillar, lefi 2.0.20... 00.2 eee eee ee 1 211 M 222
       continuation:
       min_conf: 352
+    third:
+      key: 4
+      key_prefix:
+      marker:
+      part_no: 211809251 A
+      description: "| Lock pillar, leff"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 211 M 222
+      text: 4 | 211809251 A | Lock pillar, leff .....00.0 000000 e cee eee 1 211 M 222
+      continuation:
+      min_conf: 352
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1666,7 +1718,7 @@ rows:
   marker:
   part_no: 214 809 251 D
   part_no_norm: 214809251D
-  description: "| Lock pillar, left 0.00.0"
+  description: Lock pillar, left
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -1712,12 +1764,23 @@ rows:
       text: "- 214 809251 D | Lock pillar, left 0.00.0... cece eee ceeceeeuess 1 213, 214 M 221 /M 222"
       continuation:
       min_conf: 353
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214 809 251 D
+      description: Lock pillar, left 2.0.00. cc ee cence
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 213, 214 M 221/M 222
+      text: "- 214 809 251 D Lock pillar, left 2.0.00. cc ee cence 1 213, 214 M 221/M 222"
+      continuation:
+      min_conf: 354
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1779,6 +1842,19 @@ rows:
       text: 5 | 211809252 C | Lock pillar, right 0000.0... c cece ee cece ce eeees 1
       continuation:
       min_conf: 354
+    third:
+      key: 5
+      key_prefix:
+      marker:
+      part_no: 211809252C
+      description: "| Lock pillar, right"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 5 | 211809252C | Lock pillar, right ........ ccc ese c cece cee eeees 1
+      continuation:
+      min_conf: 354
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1831,6 +1907,19 @@ rows:
       continuation:
       min_conf: 352
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 809 311 C
+      description: "| Reinforcement pillar front — Side panel"
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "& 211 809 311 C | Reinforcement pillar front — Side panel ......... 2"
+      continuation:
+      min_conf: 353
+    third:
       key:
       key_prefix:
       marker:
@@ -1909,6 +1998,19 @@ rows:
       text: "- 214 809 321 B | Hinge pillar — Door wing ...............4...0.. 1 213, 214 M 221/M 222"
       continuation:
       min_conf: 354
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214809321B
+      description: "| Hinge pillar — Door wing"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 243, 214 M 221/M 222
+      text: "— | 214809321B | Hinge pillar — Door wing ......-..--- cece ec eee. 1 | 243, 214 M 221/M 222"
+      continuation:
+      min_conf: 354
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1971,6 +2073,19 @@ rows:
       applicability_inline: false
       type_and_model: 211.M 222
       text: 7 211 809 322 D | Hinge pillar — Door wing .................000. 1 211.M 222
+      continuation:
+      min_conf: 352
+    third:
+      key: 7
+      key_prefix:
+      marker:
+      part_no: 211 809 322 D
+      description: "| Hinge pillar — Door wing"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 211M 222
+      text: 7 211 809 322 D | Hinge pillar — Door wing ..................00. 1 211M 222
       continuation:
       min_conf: 352
   disagreements: []
@@ -2037,11 +2152,23 @@ rows:
       text: 8 211 809 341 C€ | Reinforcement pillar rear — Side panel, left ...... 1
       continuation:
       min_conf: 351
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 8
+      key_prefix:
+      marker:
+      part_no: 211 809 341 C
+      description: "] Reinforcement pillar rear — Side panel, left"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Ve 8 211 809 341 C ] Reinforcement pillar rear — Side panel, left ...... 1
+      continuation:
+      min_conf: 114
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2091,6 +2218,19 @@ rows:
       continuation:
       min_conf: 352
     tesseract:
+      key: 9
+      key_prefix:
+      marker:
+      part_no: 211 809 342 C
+      description: "| Reinforcement pillar rear — Side panel, right"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 9 211 809 342 C | Reinforcement pillar rear — Side panel, right .... 1
+      continuation:
+      min_conf: 352
+    third:
       key: 9
       key_prefix:
       marker:
@@ -2168,6 +2308,19 @@ rows:
       text: "~ 214 809 416 Frame channel, front ......... 0.00: 0cceeueuuae 1 213, 214 M 221"
       continuation:
       min_conf: 351
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214 809 416
+      description: Frame channel, front
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 213, 214 M 221
+      text: "~ 214 809 416 Frame channel, front ......... 0.0 ccc cave ee eoe 1 213, 214 M 221"
+      continuation:
+      min_conf: 351
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2231,6 +2384,19 @@ rows:
       applicability_inline: false
       type_and_model: 213, 214 M 221
       text: _ 214 809 424 Frame channel, rear ........... 0.0.00 cee ce eee 1 213, 214 M 221
+      continuation:
+      min_conf: 351
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214 809 424
+      description: Frame channel, rear
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 213, 214 M 221
+      text: "~ 214 809 424 Frame channel, rear ........... 2.0.0. cc cece eee 1 213, 214 M 221"
       continuation:
       min_conf: 351
   disagreements: []
@@ -2298,6 +2464,19 @@ rows:
       text: _ 214 809 430 Frame channel, lower .......... 0.00.00 ce eeeee 1 213, 214 M 221
       continuation:
       min_conf: 351
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214 809 430
+      description: Frame channel, lower
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 213, 214 M 221
+      text: "~ 214 809 430 Frame channel, lower .............. 000 0c eeeee 1 213, 214 M 221"
+      continuation:
+      min_conf: 351
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2362,11 +2541,23 @@ rows:
       text: 10 211 813 854 Rear panel corner part, upper left ............. 1
       continuation: "."
       min_conf: 342
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 10
+      key_prefix:
+      marker:
+      part_no: 211 813 851
+      description: Rear panel corner part, upper left
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 10 211 813 851 Rear panel corner part, upper left ............. 1
+      continuation: "|"
+      min_conf: 343
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2384,7 +2575,7 @@ rows:
   marker:
   part_no: 211 813 852
   part_no_norm: '211813852'
-  description: Rear panel corner part, upper righf
+  description: Rear panel corner part, upper right
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -2428,11 +2619,23 @@ rows:
       text: 1 211 813 852 Rear panel corner part, upper right ............ 1
       continuation:
       min_conf: 338
-  disagreements:
-  - key
-  confidence: needs checking
+    third:
+      key: 11
+      key_prefix:
+      marker:
+      part_no: 211 813 852
+      description: Rear panel corner part, upper right
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 11 211 813 852 Rear panel corner part, upper right ............ 1
+      continuation:
+      min_conf: 338
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - key_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2494,6 +2697,19 @@ rows:
       text: '12 211 813 859 Rear panel upper part .......... 00.00: cece eee 1'
       continuation:
       min_conf: 307
+    third:
+      key: 12
+      key_prefix:
+      marker:
+      part_no: 211 813 859
+      description: Rear panel upper part
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 12 211 813 859 Rear panel upper part ............. 0.0.0. e eee 1
+      continuation:
+      min_conf: 307
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2512,8 +2728,8 @@ rows:
   key: 13
   key_prefix:
   marker:
-  part_no: 211 817 021 B
-  part_no_norm: 211817021B
+  part_no: 211 817 021
+  part_no_norm: '211817021'
   description: Roof with air duct
   quantity: '1'
   applicability:
@@ -2558,11 +2774,23 @@ rows:
       text: 13 211 817021 B] Roof with air duct .......... cece eee eens 1
       continuation:
       min_conf: 306
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 13
+      key_prefix:
+      marker:
+      part_no: 211 817021
+      description: B}] Roof with air duct
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 13 211 817021 B}] Roof with air duct ....... 0.0 cece eee eee 1
+      continuation:
+      min_conf: 307
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2624,6 +2852,19 @@ rows:
       text: 14 211 817 519B Roof frame, lower front left ................... 1
       continuation:
       min_conf: 307
+    third:
+      key: 14
+      key_prefix:
+      marker:
+      part_no: 211817519B
+      description: Roof frame, lower front left
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 14 | 211817519B] Roof frame, lower front left ...........--..- 0 1
+      continuation:
+      min_conf: 308
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2686,6 +2927,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "- 211 817 520B] Roof frame, lower front right .................. 1"
+      continuation:
+      min_conf: 317
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 817520B
+      description: Roof frame, lower front right
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 211 817520B} Roof frame, lower front right ................ . 1"
       continuation:
       min_conf: 317
   disagreements: []
@@ -2759,6 +3013,21 @@ rows:
       text: "- 214 817 538 Roof frame, center with frame channel .......... 1 213, 214M 221"
       continuation: 15 Frame corner, rear ~ Roof ..............0000005 2
       min_conf: 316
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214 817 538
+      description: Roof frame, center with frame channel
+      quantity:
+      - '1'
+      - '2'
+      applicability: '15 Frame corner, rear — Roof ..............0-0 000:'
+      applicability_inline: false
+      type_and_model: 213, 214M 221
+      text: "- 214 817 538 Roof frame, center with frame channel .......... 1 213, 214M 221"
+      continuation: '15 Frame corner, rear — Roof ..............0-0 000: 2'
+      min_conf: 316
   disagreements:
   - applicability
   confidence: needs checking
@@ -2813,6 +3082,19 @@ rows:
       continuation:
       min_conf: 797
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 817 573
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: make from 211 817 573
+      continuation:
+      min_conf: 797
+    third:
       key:
       key_prefix:
       marker:
@@ -2890,6 +3172,19 @@ rows:
       text: "- 214 817 616 Drip rail .. 0... eee eee ees 1 213, 214 M 221"
       continuation:
       min_conf: 316
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214817 616
+      description: Drip = |
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 213, 214 M 221
+      text: "- 214.817 616 Drip = | 1 213, 214 M 221"
+      continuation:
+      min_conf: 317
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2953,6 +3248,19 @@ rows:
       applicability_inline: false
       type_and_model: 214 M 221
       text: "- 214 817 624 Seal for drip rail 2.02... 06. ees 1 213, 214 M 221"
+      continuation:
+      min_conf: 317
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214 817 624
+      description: Seal for drip rail
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 213, 214 M 221
+      text: "- 214 817 624 Seal for drip rail 2... 2... ce ee 1 213, 214 M 221"
       continuation:
       min_conf: 317
   disagreements: []
@@ -3019,6 +3327,19 @@ rows:
       text: 16 211 817 685 Retaining rail — Roof lining .................00. x
       continuation:
       min_conf: 307
+    third:
+      key: 16
+      key_prefix:
+      marker:
+      part_no: 211 817 685
+      description: Retaining rail — Roof lining
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 16 211 817 685 Retaining rail — Roof lining .................... x
+      continuation:
+      min_conf: 307
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3081,6 +3402,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 17 211 817 709 Extension — Air duct ......... 0.000 eee e eee eee 1
+      continuation:
+      min_conf: 308
+    third:
+      key: 17
+      key_prefix:
+      marker:
+      part_no: 211 817 709
+      description: Extension ~ Air duct
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 17 211 817 709 Extension ~ Air duct ........... 0 cece eee ee eee 1
       continuation:
       min_conf: 308
   disagreements: []
@@ -3147,6 +3481,19 @@ rows:
       text: "~ 214 829 042 Sales flap... 2... ee cee eee 1 213, 214 M 221"
       continuation:
       min_conf: 318
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214 829 042
+      description: Sales flap
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 213, 214 M 221
+      text: "~ 214 829 042 Sales flap 1 213, 214 M 221"
+      continuation:
+      min_conf: 318
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3211,11 +3558,23 @@ rows:
       text: 18 211 829105 D] = Rear panel lid ........... 0. cece eee eee eee eee 1
       continuation:
       min_conf: 309
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 18
+      key_prefix:
+      marker:
+      part_no: 211829105D
+      description: Rear panel lid
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 18 | 211829105D| Rear panel lid .........ccecccccccceceeeceeess 1
+      continuation:
+      min_conf: 309
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3276,6 +3635,19 @@ rows:
       applicability_inline: false
       type_and_model: 214 M 221
       text: "- 214 829 884 Hinge ......... cece eee tee tenes 2 213, 214 M 221"
+      continuation:
+      min_conf: 317
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214 829 884
+      description: "| Hinge"
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: 213, 214 M 221
+      text: "— |: 214 829 884 | Hinge... cee teens 2 213, 214 M 221"
       continuation:
       min_conf: 317
   disagreements: []
@@ -3340,6 +3712,19 @@ rows:
       applicability_inline: false
       type_and_model: 214 M 221 SL
       text: "- 214 829 906 Lever lower, front ..........0... 00.000 c eee eee 1 213, 214 M 221 SL"
+      continuation:
+      min_conf: 316
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214 829 906
+      description: Lever lower, front
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 213, 214 M 221
+      text: _ 214 829 906 Lever lower, front ........0.0.0 0000.02 1 213, 214 M 221
       continuation:
       min_conf: 316
   disagreements: []
@@ -3407,6 +3792,19 @@ rows:
       text: "- 214 829 908 Lever lower, rear 2... 0... ee ene 1 213, 214 M 221"
       continuation:
       min_conf: 316
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214 829 908
+      description: Lever lower, ey |
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 213, 214 M 221
+      text: "— 214 829 908 Lever lower, ey | 1 213, 214 M 221"
+      continuation:
+      min_conf: 302
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3472,6 +3870,19 @@ rows:
       text: "- 214 829 930 Lever upper, front ........ 0... cece cece eee 1 213, 214 M 221"
       continuation:
       min_conf: 316
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214 829 930
+      description: Lever upper, front
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 213, 214 M 221
+      text: "- 214 829 930 Lever upper, front ..... 0... 0... cece eee eee 1 213, 214 M 221"
+      continuation:
+      min_conf: 316
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3534,6 +3945,19 @@ rows:
       applicability_inline: false
       type_and_model: 214 M 221
       text: "= 214 829 932 Lever upper, rear ...... cece ee eee 1 213, 214 M 221"
+      continuation:
+      min_conf: 317
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214 829 932
+      description: Lever upper, rear Se eee eee ee ees
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 213, 214 M 221
+      text: "= 214 829 932 Lever upper, rear Se eee eee ee ees 1 213, 214 M 221"
       continuation:
       min_conf: 317
   disagreements: []
@@ -3601,6 +4025,19 @@ rows:
       text: "- 214 829 946 Special screw — Lever ............ 00 ce eee eee 2 213, 214 M 221"
       continuation:
       min_conf: 316
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214 829 946
+      description: Special screw — Lever
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: 213, 214 M 221
+      text: "- 214 829 946 Special screw — Lever ............. 0.0.20 000- 2 213, 214 M 221"
+      continuation:
+      min_conf: 316
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3663,6 +4100,19 @@ rows:
       applicability_inline: false
       type_and_model: 214 M 221
       text: "- 214 829 950 Spring — Sales flap ....... 0.0... ce cece eee 2 213, 214 M 221"
+      continuation:
+      min_conf: 315
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214 829 950
+      description: Spring — Sales flap
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: 213, 214 M 221
+      text: "- 214 829 950 Spring — Sales flap 2 2 213, 214 M 221"
       continuation:
       min_conf: 315
   disagreements: []
@@ -3730,6 +4180,19 @@ rows:
       text: "~ 214 829 952 Front catch ~ Sales flap 1 213, 214 M 221"
       continuation:
       min_conf: 315
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '214829952'
+      description: "| Front catch — Sales flap Cr"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 243,214 M221
+      text: "= | 214829952 | Front catch — Sales flap Cr 1 | 243,214 M221"
+      continuation:
+      min_conf: 307
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3795,6 +4258,19 @@ rows:
       text: "- 214829954 —- Rear catch ~ Sales flap .........0.cccceneeeee. 0 1). 203, 244M 221"
       continuation:
       min_conf: 397
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214 829 954
+      description: Rear catch ~ Sales flap bees - os -
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: "- 19,244Ma01"
+      text: a ~ | 214 829 954 Rear catch ~ Sales flap bees - os - . . . . | . 1 - 19,244Ma01
+      continuation:
+      min_conf: 307
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3858,6 +4334,19 @@ rows:
       applicability_inline: false
       type_and_model: 1-203, 216M 220 —
       text: "- 214829978 Seal - Sales flap .........ceeeceeeeeeeeeeeees 1-203, 216M 220 —"
+      continuation:
+      min_conf: 396
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '244829978'
+      description: Seal — Sales flap
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: "- v4 2246 M22 ; a 7"
+      text: "- 244829978 Seal — Sales flap .... . Lecce 7 beneee _ oe _ 1 - v4 2246 M22 ; a 7"
       continuation:
       min_conf: 396
   disagreements: []
@@ -3925,6 +4414,19 @@ rows:
       text: "- 214829986 = Knob - Lever ..-......64. welts eteseeeeeees cee 2. 213, 206M 220"
       continuation:
       min_conf: 396
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214 829 986
+      description: Knob = Lever . Pe neesees Leeceeeteeaes
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: "“203,2140M20"
+      text: '_ 214 829 986 Knob = Lever . Pe neesees Leeceeeteeaes Decade» 2 : “203,2140M20'
+      continuation:
+      min_conf: 396
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3945,7 +4447,7 @@ rows:
   marker:
   part_no: 211 841 081 G
   part_no_norm: 211841081G
-  description: Door wing, front. right ahd rear left resp
+  description: Door wing, front. right and rear left resp
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -3989,6 +4491,19 @@ rows:
       text: "- 211 841081G = Deor wing, front right and rear left resp. see e eee . 1 ‘"
       continuation:
       min_conf: 394
+    third:
+      key: 7
+      key_prefix:
+      marker:
+      part_no: 211 841 081G
+      description: Door wing, front right and rear left resp. . ve ees
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: "-_ oe : : | : | | Totty"
+      text: "; 7 211 841 081G Door wing, front right and rear left resp. . ve ees tv -_ oe : : | : | | Totty"
+      continuation:
+      min_conf: 166
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4053,6 +4568,26 @@ rows:
       text: "- 211841091 G = Door wing, rear right and front left LC ra 1"
       continuation:
       min_conf: 394
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 841 091 G
+      description: Door wing, rear right and front left resp. . Ls
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: |-
+        |
+        |
+        | .
+        |
+      text: "~ 211 841 091 G Door wing, rear right and front left resp. . Ls . me ; 1. |"
+      continuation: |-
+        |
+        | .
+        |
+      min_conf: 394
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4073,7 +4608,7 @@ rows:
   marker:
   part_no: 211 841 501 C
   part_no_norm: 211841501C
-  description: Hinge, upper Door wing, front right an,d rear left
+  description: Hinge, upper Door wing, front right and rear left
   quantity: '1'
   applicability: resp.
   applicability_inline: false
@@ -4120,6 +4655,21 @@ rows:
       continuation: |-
         :
         resp. ; : :
+      min_conf: 396
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 841501 C
+      description: Hinge, upper — Door wing, front right and rear
+      quantity: '1'
+      applicability: resp. . oe .
+      applicability_inline: false
+      type_and_model: |-
+        | . 7 oe
+        | oe :
+      text: "- 211 841501 C Hinge, upper — Door wing, front right and rear left 1 | . 7 oe"
+      continuation: 'resp. . oe . eo | oe :'
       min_conf: 396
   disagreements: []
   confidence: readings agree
@@ -4185,6 +4735,21 @@ rows:
       text: "~ — 211 841531 C ~~ Hinge, upper — Door wing, rear right and front left 1 ‘"
       continuation: resp.
       min_conf: 135
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211  841 531 C
+      description: 'Hinge, upper — : Door wing, rear right and front'
+      quantity: '1'
+      applicability: resp. . oO a
+      applicability_inline: false
+      type_and_model: |-
+        | re
+        eo hes
+      text: '_ 211 | 841 531 C Hinge, upper — : Door wing, rear right and front lett | 1 | re'
+      continuation: resp. . oO a eo hes
+      min_conf: 389
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4249,6 +4814,19 @@ rows:
       text: 19 211 863051B Partition between cab and loading compartment 1
       continuation:
       min_conf: 386
+    third:
+      key: 19
+      key_prefix:
+      marker:
+      part_no: 211 863 0518
+      description: Partition between cab and loading compartment
+      quantity: '10'
+      applicability:
+      applicability_inline: false
+      type_and_model: "© +.) _"
+      text: 19-211 863 0518 Partition between cab and loading compartment 10 © +.) _
+      continuation:
+      min_conf: 456
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4312,6 +4890,19 @@ rows:
       type_and_model: ":"
       text: 20 211867515A — Roof lining left and right for cab ............... °° 2
       continuation: ":"
+      min_conf: 384
+    third:
+      key: 20
+      key_prefix:
+      marker:
+      part_no: 211 867515A
+      description: "= Roof lining left and right for cab"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: "*"
+      text: 20 211 867515A = Roof lining left and right for cab .............. 9°20 *
+      continuation:
       min_conf: 384
   disagreements: []
   confidence: readings agree
@@ -4377,6 +4968,19 @@ rows:
       text: 21 211867519 Roof lining, front — Cab ....... ra |
       continuation:
       min_conf: 382
+    third:
+      key: 21
+      key_prefix:
+      marker:
+      part_no: '211867519'
+      description: "—— Roof lining, front - Cab"
+      quantity: '1'
+      applicability: "*"
+      applicability_inline: false
+      type_and_model:
+      text: a 21 211867519 —— Roof lining, front - Cab .........eccceeeeeeeee 1
+      continuation: "*"
+      min_conf: 170
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4441,11 +5045,23 @@ rows:
       text: 22 211 967 521 Roof lining, left side ~ Cab ............... . 1
       continuation:
       min_conf: 385
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 22
+      key_prefix:
+      marker:
+      part_no: 241 867 521
+      description: Roof lining, left side ~ Cab
+      quantity:
+      applicability: "*"
+      applicability_inline: false
+      type_and_model: ts
+      text: 22-241 867 521 Roof lining, left side ~ Cab ...........000000080 ts
+      continuation: "*"
+      min_conf: 455
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - part_no_confirmed_elsewhere
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4463,7 +5079,7 @@ rows:
   marker:
   part_no: 211 867 522
   part_no_norm: '211867522'
-  description: Roof linin~, right side - Cab
+  description: Roof lining~, right side - Cab
   quantity:
   applicability: |-
     . ... C
@@ -4559,6 +5175,19 @@ rows:
         =
         a
       min_conf: 394
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211867522'
+      description: "—Roof lining, right side - Cob"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 211867522 —Roof lining, right side - Cob ...........0..005.0 1"
+      continuation:
+      min_conf: 394
   disagreements:
   - applicability
   confidence: needs checking
@@ -4626,6 +5255,19 @@ rows:
       text: "- 214 829 954 Rear catch — Sales flap ......... cc cess eee ee ee 1 213, 214 M 221"
       continuation:
       min_conf: 370
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214 829 954
+      description: Rear catch — Sales flap
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 213, 214 M 221
+      text: "- 214 829 954 Rear catch — Sales flap ......... cc cee cee eee 1 213, 214 M 221"
+      continuation:
+      min_conf: 370
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4689,6 +5331,19 @@ rows:
       applicability_inline: false
       type_and_model: 213, 214 M 221
       text: "- 214 829 978 Seal — Sales flap ....... 02. ee cece ee eee 1 213, 214 M 221"
+      continuation:
+      min_conf: 370
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214 829 978
+      description: Seal — Sales flap
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 213, 214 M 221
+      text: "- 214 829 978 Seal — Sales flap ........ 0. cece eee eee 1 213, 214 M 221"
       continuation:
       min_conf: 370
   disagreements: []
@@ -4756,6 +5411,19 @@ rows:
       text: "- 214 829 986 Knob — Lever .... ccc ccc ccc ee eee ene ene 2 213, 214 M 221"
       continuation:
       min_conf: 371
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214 829 986
+      description: Knob — Lever
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: 213, 214 M 221
+      text: "- 214 829 986 Knob — Lever 0... cece eee eee cece e eee eens 2 213, 214 M 221"
+      continuation:
+      min_conf: 372
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4818,6 +5486,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "- 211 841 081 G | Door wing, front right and rear left resp. ........ 1"
+      continuation:
+      min_conf: 369
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 841 081 G
+      description: "| Door wing, front right and rear left resp"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "~ 211 841 081 G | Door wing, front right and rear left resp. ........ 1"
       continuation:
       min_conf: 369
   disagreements: []
@@ -4884,6 +5565,19 @@ rows:
       text: "- 211 841 091 G | Door wing, rear right and front left resp. ....... 1"
       continuation:
       min_conf: 370
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 841091 G
+      description: "| Door wing, rear right and front left resp"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 211 841091 G | Door wing, rear right and front left resp. ....... 1"
+      continuation:
+      min_conf: 370
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4948,6 +5642,19 @@ rows:
       text: "- 211 841 501 C | Hinge, upper — Door wing, front right and rear left 1"
       continuation: resp.
       min_conf: 373
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 841 501 C
+      description: "| Hinge, upper — Door wing, front right and rear"
+      quantity: '1'
+      applicability: resp.
+      applicability_inline: false
+      type_and_model:
+      text: "- 211 841 501 C | Hinge, upper — Door wing, front right and rear left 1"
+      continuation: resp.
+      min_conf: 374
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5012,6 +5719,19 @@ rows:
       text: "- 211 841 531 C | Hinge, upper — Door wing, rear right and front left 1"
       continuation: resp.
       min_conf: 374
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 841 531 C
+      description: "| Hinge, upper — Door wing, rear right and front"
+      quantity: '1'
+      applicability: resp,
+      applicability_inline: false
+      type_and_model:
+      text: "- 211 841 531 C | Hinge, upper — Door wing, rear right and front left 1"
+      continuation: resp,
+      min_conf: 375
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5074,6 +5794,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 19 211 863051 B | Partition between cab and loading compartment 1
+      continuation:
+      min_conf: 365
+    third:
+      key: 19
+      key_prefix:
+      marker:
+      part_no: 211 863 051 B
+      description: "| Partition between cab and loading compartment"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 19 211 863 051 B | Partition between cab and loading compartment 1
       continuation:
       min_conf: 365
   disagreements: []
@@ -5140,6 +5873,19 @@ rows:
       text: 20 211 867515A | Roof lining left and right for cab .............. 2
       continuation:
       min_conf: 364
+    third:
+      key: 20
+      key_prefix:
+      marker:
+      part_no: 211867515A
+      description: "| Roof lining left and right for cab"
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 20 | 211867515A | Roof lining left and right for cab ..........000. 2
+      continuation:
+      min_conf: 364
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5202,6 +5948,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 21 211 867 519 Roof lining, front — Cab ........... 0... 000 eee 1
+      continuation:
+      min_conf: 362
+    third:
+      key: 21
+      key_prefix:
+      marker:
+      part_no: 211 867 519
+      description: Roof lining, front - Cab
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 21 211 867 519 Roof lining, front - Cab .................0006- 1
       continuation:
       min_conf: 362
   disagreements: []
@@ -5268,6 +6027,19 @@ rows:
       text: 22 211 867 521 Roof lining, left side — Cab ................--- 1
       continuation:
       min_conf: 366
+    third:
+      key: 22
+      key_prefix:
+      marker:
+      part_no: 211 867 521
+      description: Roof lining, left side —Cab
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 22, 211 867 521 Roof lining, left side —Cab ............ 00.008. 1
+      continuation:
+      min_conf: 372
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5368,6 +6140,27 @@ rows:
         M 503
         - SP156B | Lining — Roof (Types 211-216, 231-234) ........ 1
       min_conf: 375
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 867 522
+      description: Roof lining, right side — Cab
+      quantity:
+      - '1'
+      - '1'
+      applicability: |-
+        |
+        M 503
+        - SP156B | Lining — Roof (Types 211-216, 231-234) ........
+      applicability_inline: false
+      type_and_model:
+      text: "- 211 867 522 Roof lining, right side — Cab ................, 1"
+      continuation: |-
+        |
+        M 503
+        - SP156B | Lining — Roof (Types 211-216, 231-234) ........ 1
+      min_conf: 375
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5388,7 +6181,7 @@ rows:
   marker:
   part_no: 211 898 161
   part_no_norm: '211898161'
-  description: Lining - !>of (Types 211-Ui1, 231-234)
+  description: Lining - !>of (Type 211-261, 231-234)
   quantity: '1'
   applicability: MS02
   applicability_inline: false
@@ -5436,6 +6229,19 @@ rows:
         23
         ‘M502
       min_conf: 499
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211898 163
+      description: Lining — ‘Je panel (Type 211) co ccuveeuuveaee
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "“ 211.898 163 Lining — ‘Je panel (Type 211) co ccuveeuuveaee 1"
+      continuation:
+      min_conf: 367
   disagreements:
   - applicability
   confidence: needs checking
@@ -5458,7 +6264,7 @@ rows:
   marker:
   part_no: 211 898 163
   part_no_norm: '211898163'
-  description: liriing - !fa panel (Type 211)
+  description: Lining - !fa panel (Type 211)
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -5502,6 +6308,19 @@ rows:
       text: 211.898 163 Lining from Ctssis ~ Se panel No, 20 (Type ~ 117 211) 902 .........0.......
       continuation:
       min_conf: 557
+    third:
+      key: 20
+      key_prefix:
+      marker:
+      part_no: '117902'
+      description:
+      quantity:
+      applicability: "| |"
+      applicability_inline: false
+      type_and_model:
+      text: _ eo trom Ctssis No. 20-117902 st
+      continuation: "| |"
+      min_conf: 86
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5554,6 +6373,19 @@ rows:
       continuation:
       min_conf: 827
     tesseract:
+    third:
+      key: 20
+      key_prefix:
+      marker:
+      part_no: '117902'
+      description:
+      quantity:
+      applicability: "| |"
+      applicability_inline: false
+      type_and_model:
+      text: _ eo trom Ctssis No. 20-117902 st
+      continuation: "| |"
+      min_conf: 86
   disagreements:
   - part_no
   confidence: needs checking
@@ -5621,6 +6453,19 @@ rows:
       text: 231 898 163 Lining — Sde panel (Types 231, 235) ...........
       continuation: fram Chssis No. 20-117 902
       min_conf: 487
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '231898163'
+      description: Lining — Sde panel (Types 231, 235)
+      quantity: '4'
+      applicability: from Chssis No. 20 -117902 .
+      applicability_inline: false
+      type_and_model: a
+      text: _ 231898163 Lining — Sde panel (Types 231, 235) .... eeeee . 4 a a
+      continuation: from Chssis No. 20 -117902 .
+      min_conf: 364
   disagreements: []
   confidence: readings agree
   confidence_reasons: []

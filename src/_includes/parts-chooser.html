@@ -1,0 +1,18 @@
+{%- comment -%}
+  A combined illustration ("1+A1"): the book prints one parts list for it and
+  one drawing per part. This page links to each part's own page.
+{%- endcomment -%}
+{%- assign ill = page.ill -%}
+<div class="pp-title">
+  <span class="pp-kicker">{% if ill.group %}Main group {{ ill.group }}, {{ ill.group_title }}{% endif %}. Illustration {{ ill.number }}</span>
+  <h1>{{ ill.title | default: "Untitled illustration" }}</h1>
+  <p class="pp-lede">The book prints one parts list for Illustration {{ ill.number }} and a separate drawing for each part of it. Keys on the {% for pt in page.parts_list %}{% unless forloop.first %}{{ pt.number }}{% unless forloop.last %}, {% endunless %}{% endunless %}{% endfor %} drawing{% if page.parts_list.size > 2 %}s{% endif %} carry a letter, as in the list (“A 5”).</p>
+</div>
+<ul class="pp-chooser">
+  {%- for pt in page.parts_list %}
+  <li><a class="pp-card pp-chooser-card" href="{{ pt.slug }}.html">
+    <span class="pp-chooser-num">Illustration {{ pt.number }}</span>
+    <span class="pp-muted">{{ pt.rows | default: 0 }} list rows{% if pt.living %} · interactive drawing{% endif %}</span>
+  </a></li>
+  {%- endfor %}
+</ul>

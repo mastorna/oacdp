@@ -4,7 +4,7 @@
 edition:
   id: vw-tpl-1963-08
   title: VW Transporter Parts List 1960-1967 (August 1963)
-  source_file: August 1963 VW Transporter Parts List 1960-1967.pdf
+  source_file: August_1963_VW_Transporter_Parts_List_1960-1967.pdf
   source_sha256: 9ca023e3b7704c381f4f8f21fe8c02e9d993d4c519952de89595786fa95611a9
 illustration:
   number: '3'
@@ -14,30 +14,22 @@ illustration:
   drawing:
     pdf_pages:
     - 59
+    - 60
   lists:
     pdf_pages:
-    - 60
     - 61
     - 62
     - 63
     - 64
     - 67
 conventions:
-  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4). No AI or person reading.'
+  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4; third = tesseract 5 on the page enlarged 1.5 times, used only to break ties). No AI or person reading.'
   part_no: the chosen reading's part number with the book's usual spacing ("211 609 237 C") when its shape is recognised, otherwise as read; each reading's raw text is in readings
-  confidence: '"readings agree" or "needs checking"; computed only from the two machine readings and the part-number shape rules'
+  confidence: '"readings agree" or "needs checking"; computed only from the machine readings and the part-number shape rules. Where the two main readings differ and the third reads a field as one of them, two of three agree and that value is used (reason third_reading_decided)'
   cross_edition: 'Main Group 6 only: whether the part number also appears in tesseract''s reading of the site''s 1958-67 scans. Not found does not mean wrong.'
   position: 'suggested: a keyed row starts a position; following rows without a key join it'
   status: unverified until a person confirms or corrects the row
 pages:
-- pdf_page: 60
-  printed_page: 1-46
-  revision_stamp:
-  stamp_readings:
-    pdf_text:
-    tesseract:
-    footer:
-  stamp_status: unverified
 - pdf_page: 61
   printed_page: 1-47
   revision_stamp: Typ 2 31/68
@@ -221,304 +213,6 @@ positions:
   key: 38
   status: suggested
 rows:
-- id: ill3-1-46-01
-  edition: vw-tpl-1963-08
-  printed_page: 1-46
-  pdf_page: 60
-  row_order: 1
-  key:
-  key_prefix:
-  marker:
-  part_no: 26 25
-  part_no_norm: '2625'
-  description:
-  quantity:
-  applicability: '8'
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position:
-  position_status: suggested
-  bbox_px:
-  - 513
-  - 1326
-  - 2413
-  - 1598
-  bbox_source: pdf_text
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 26 25
-      description:
-      quantity:
-      applicability: '8'
-      applicability_inline: false
-      type_and_model:
-      text: ". 26 25"
-      continuation: '8'
-      min_conf: 548
-    tesseract:
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - only_text_layer
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: '3'
-  cross_edition: not_available
-- id: ill3-1-46-02
-  edition: vw-tpl-1963-08
-  printed_page: 1-46
-  pdf_page: 60
-  row_order: 2
-  key:
-  key_prefix:
-  marker:
-  part_no: 16 24
-  part_no_norm: '1624'
-  description:
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position:
-  position_status: suggested
-  bbox_px:
-  - 1258
-  - 1553
-  - 2413
-  - 1636
-  bbox_source: pdf_text
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 16 24
-      description:
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 16 24
-      continuation:
-      min_conf: 1304
-    tesseract:
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - only_text_layer
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: '3'
-  cross_edition: not_available
-- id: ill3-1-46-03
-  edition: vw-tpl-1963-08
-  printed_page: 1-46
-  pdf_page: 60
-  row_order: 3
-  key:
-  key_prefix:
-  marker:
-  part_no: 20 19
-  part_no_norm: '2019'
-  description: '20'
-  quantity:
-  - '19'
-  - '21'
-  applicability: |-
-    · ~
-    29~
-    33~
-    35....._ . ~,..-
-    37........._(J "(I .
-    )Y
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position:
-  position_status: suggested
-  bbox_px:
-  - 862
-  - 1643
-  - 2413
-  - 2547
-  bbox_source: pdf_text
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 20 19
-      description: '20'
-      quantity:
-      - '19'
-      - '21'
-      applicability: |-
-        · ~
-        29~
-        33~
-        35....._ . ~,..-
-        37........._(J "(I .
-        )Y
-      applicability_inline: false
-      type_and_model:
-      text: 20 19
-      continuation: |-
-        21
-        · ~
-        29~
-        33~
-        35....._ . ~,..-
-        37........._(J "(I .
-        )Y
-      min_conf: 1569
-    tesseract:
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - only_text_layer
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: '3'
-  cross_edition: not_available
-- id: ill3-1-46-04
-  edition: vw-tpl-1963-08
-  printed_page: 1-46
-  pdf_page: 60
-  row_order: 4
-  key:
-  key_prefix:
-  marker:
-  part_no: 13 26 i 25 22 I
-  part_no_norm: 1326I2522I
-  description:
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position:
-  position_status: suggested
-  bbox_px:
-  - 568
-  - 2514
-  - 2413
-  - 2887
-  bbox_source: pdf_text
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 13 26 i 25 22 I
-      description:
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: '13 26 i--~ 25 22: I'
-      continuation:
-      min_conf: 614
-    tesseract:
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - only_text_layer
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: '3'
-  cross_edition: not_available
-- id: ill3-1-46-05
-  edition: vw-tpl-1963-08
-  printed_page: 1-46
-  pdf_page: 60
-  row_order: 5
-  key:
-  key_prefix:
-  marker:
-  part_no: 14 18
-  part_no_norm: '1418'
-  description:
-  quantity:
-  applicability: '15'
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position:
-  position_status: suggested
-  bbox_px:
-  - 1127
-  - 2895
-  - 2413
-  - 3029
-  bbox_source: pdf_text
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 14 18
-      description:
-      quantity:
-      applicability: '15'
-      applicability_inline: false
-      type_and_model:
-      text: 14 18
-      continuation: '15'
-      min_conf: 1174
-    tesseract:
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - only_text_layer
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: '3'
-  cross_edition: not_available
 - id: ill3-1-47-01
   edition: vw-tpl-1963-08
   printed_page: 1-47
@@ -529,7 +223,7 @@ rows:
   marker:
   part_no: 231238 261264
   part_no_norm: '231238261264'
-  description: ";"
+  description: ''
   quantity:
   applicability: |-
     .
@@ -586,6 +280,19 @@ rows:
         44 bhp engine |
         from Engine No. H 0 000 001 up to HO 761 325 211-274
       min_conf: 781
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 231238 261264
+      description: ","
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 231-238, 261-264
+      text: ", 231-238, 261-264"
+      continuation:
+      min_conf: 781
   disagreements:
   - part_no
   confidence: needs checking
@@ -609,7 +316,7 @@ rows:
   marker:
   part_no: 111 109 015
   part_no_norm: '111109015'
-  description: Cam~aff with timing gear -3
+  description: Camshaft with timing gear -3
   quantity: "×"
   applicability: up to Engine No. 3 399 999
   applicability_inline: false
@@ -653,6 +360,19 @@ rows:
       text: 111 109 015 Camshaft with timing gear -3 .......--6.0005. 25-, 30 bhp
       continuation: ". up to Engine No. 3 399 999 J"
       min_conf: 500
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 109 015
+      description: Camshatt with timing gear
+      quantity:
+      applicability: up to Engine No. 3 399 999 oo!
+      applicability_inline: false
+      type_and_model: 25-, 30 bhp
+      text: 111 109 015 Camshatt with timing gear 3. | | 25-, 30 bhp
+      continuation: up to Engine No. 3 399 999 oo!
+      min_conf: 500
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -673,7 +393,7 @@ rows:
   marker:
   part_no: 113 109 015 D
   part_no_norm: 113109015D
-  description: Camshaft with fi1T1ing gear -3
+  description: Camshaft with timing gear -3
   quantity: "×"
   applicability: from Engine No. 3 400 000
   applicability_inline: false
@@ -717,6 +437,21 @@ rows:
       text: 113109015D Camshaft with timing gear -3 .. 30-, 34-, 42-, 44 bhp
       continuation: from Engine No. 3 400 000 ©
       min_conf: 589
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113109015D
+      description: Camshaft with liming gear -3
+      quantity:
+      applicability: 7 from Engine No. 3 400 000 —
+      applicability_inline: false
+      type_and_model: |-
+        30-, 34-, 42-,44 bhp -
+        |
+      text: '113109015D Camshaft with liming gear -3 ........ : 30-, 34-, 42-,44 bhp -'
+      continuation: 7 from Engine No. 3 400 000 — |
+      min_conf: 590
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -781,6 +516,23 @@ rows:
       text: 111109017 Camshaft with fiming gear -2 ...........e000 25-, 30 bhp
       continuation: up to Engine No. 3 399 999
       min_conf: 568
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111109017'
+      description: Camshafi with timing gear ~2
+      quantity:
+      applicability: |-
+        :
+        | up to Engine No. 3399999
+      applicability_inline: false
+      type_and_model: 25+, — 30 bhp
+      text: 111109017 Camshafi with timing gear ~2 ... xX 25+, — 30 bhp
+      continuation: |-
+        :
+        | up to Engine No. 3399999
+      min_conf: 579
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -845,11 +597,23 @@ rows:
       text: 113109017 , D Camshaft with timing gear -2 | ..... ; —— X ~—B0+, 34, 42-, 44 bhp
       continuation: ": from Engine No. 3.400 000"
       min_conf: 541
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113109017 D
+      description: Camshaft with timing gear —2 Leeuees
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 30+, 34, 42+, 44 bhp
+      text: 113109017 D Camshaft with timing gear —2 Leeuees xX 30+, 34, 42+, 44 bhp
+      continuation:
+      min_conf: 568
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -867,7 +631,7 @@ rows:
   marker:
   part_no: 111 109 019
   part_no_norm: '111109019'
-  description: Camshaft wifh timing gear
+  description: Camshaft with timing gear
   quantity: "×"
   applicability: up to Engine No. 3 399 999
   applicability_inline: false
@@ -911,6 +675,19 @@ rows:
       text: 111109 019° Camshaft with timing gear—1 .... 62... 25-, 30 bhp
       continuation: ". up fo Engine No. 3 399 999"
       min_conf: 535
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111109019'
+      description: Camshaft with timing gear=1
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 30 bhp.
+      text: 111109019 Camshaft with timing gear=1.........-..0..055. X25, 30 bhp.
+      continuation:
+      min_conf: 578
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -981,6 +758,21 @@ rows:
         ;
         from Engine No. 3 400 000 . are
       min_conf: 588
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113109019D
+      description: "“from Camshaft Engine with timing No. 3400000 gear —f"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: |-
+        30+, 3be, 42+, 44 SS bhp.”
+        |
+      text: '113109019D “from Camshaft Engine with timing No. 3400000 gear —f .......0..2e000 — : 30+, 3be, 42+, 44 SS bhp.”'
+      continuation: "|"
+      min_conf: 591
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1045,6 +837,26 @@ rows:
       text: 111 109 021. Camshaft with timing gear +0 ........5....... 25-, 30 bhp
       continuation: up to Engine No, 3 399 999 ,
       min_conf: 498
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 109 021
+      description: Camshaft with timing gear +0 fe veee
+      quantity:
+      applicability: |-
+        .
+        up to Engine No. 3 399 999 . BO
+      applicability_inline: false
+      type_and_model: |-
+        25-, 30 bhp
+        .
+      text: 111 109 021. Camshaft with timing gear +0 fe veee 25-, 30 bhp
+      continuation: |-
+        |
+        .
+        up to Engine No. 3 399 999 . BO so .
+      min_conf: 498
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1065,7 +877,7 @@ rows:
   marker:
   part_no: 113 109 021 D
   part_no_norm: 113109021D
-  description: Camshaft with timing gear ±
+  description: Camshaft with timing gear
   quantity: "×"
   applicability: from Engine No. 3 400 000
   applicability_inline: false
@@ -1111,6 +923,19 @@ rows:
         ‘ from Engine No, 3 400 000
         “x
       min_conf: 586
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113109 021D
+      description: Camshaft with timing gear tO. on
+      quantity:
+      applicability: "; from Engine No. 3 400 000 | 7 |"
+      applicability_inline: false
+      type_and_model: 30-, 34, 42-, 44 bhp
+      text: 113109 021D Camshaft with timing gear tO. on 30-, 34, 42-, 44 bhp
+      continuation: "; from Engine No. 3 400 000 | 7 |"
+      min_conf: 533
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1131,7 +956,7 @@ rows:
   marker:
   part_no: 111 109 023
   part_no_norm: '111109023'
-  description: Camshaft with timing gear +
+  description: Camshaft with timing gear
   quantity: "×"
   applicability: up to Engine No. 3 399 999
   applicability_inline: false
@@ -1175,6 +1000,21 @@ rows:
       text: 111109023 Camshaft with timing gear +1 .. ; 25,30 bhp
       continuation: up to Engine No. 3 399 999
       min_conf: 566
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111109023'
+      description: Camshaft with timing gear +1
+      quantity:
+      applicability: _ . up to Engine No. 3 399 999
+      applicability_inline: false
+      type_and_model: |-
+        25s, 30 bhp.
+        oe
+      text: '111109023. Camshaft with timing gear +1 ......: veces . & . 25s, 30 bhp.'
+      continuation: _ . up to Engine No. 3 399 999 oe
+      min_conf: 566
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1195,7 +1035,7 @@ rows:
   marker:
   part_no: 113 109 023 D
   part_no_norm: 113109023D
-  description: Camshafl with timing gear +
+  description: Camshaft with timing gear
   quantity: "×"
   applicability: from Engine No. 3 400 000
   applicability_inline: false
@@ -1245,6 +1085,27 @@ rows:
         from Engine No. 3 400 000 ;
         >
       min_conf: 496
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113109023 D
+      description: Camshaft with timing gear +1
+      quantity:
+      applicability: |-
+        .
+        from Engine No. 3 400 000
+        >
+      applicability_inline: false
+      type_and_model: |-
+        30+, 34-, 42+, 44 bhp |
+        . -
+      text: 113109023 D Camshaft with timing gear +1 7 - 30+, 34-, 42+, 44 bhp |
+      continuation: |-
+        .
+        from Engine No. 3 400 000 . -
+        >
+      min_conf: 563
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1309,6 +1170,19 @@ rows:
       text: 111109025 Camshaft with timing gear +2°.......... 25+, 30 bhp
       continuation: "\"up to Engine No. 3 399 999 :"
       min_conf: 566
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111109025'
+      description: _ Camshaft with timing gear +2°
+      quantity: "×"
+      applicability: "‘up fo Engine No. 3 399 999 SO"
+      applicability_inline: false
+      type_and_model: 25, 30 bhp
+      text: 111109025 _ Camshaft with timing gear +2°.....0...65 x 25, 30 bhp
+      continuation: "‘up fo Engine No. 3 399 999 SO |"
+      min_conf: 548
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1329,7 +1203,7 @@ rows:
   marker:
   part_no: 113 109 025 D
   part_no_norm: 113109025D
-  description: Camshaft with timing gear +
+  description: Camshaft with timing gear
   quantity: "×"
   applicability: from Engine No. 3 400 000
   applicability_inline: false
@@ -1373,6 +1247,19 @@ rows:
       text: 113109025D Camshaft with timing gear +2 ...............45 x 30-, 34-, 42-, 44 bhp
       continuation: ": from Engine No. 3 400 000"
       min_conf: 478
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 413 109025 D
+      description: Camshatt with timing gear +2
+      quantity:
+      applicability: from Engine No. 3 400 000 —
+      applicability_inline: false
+      type_and_model: 30-, 34-, 42-, 44 bhp
+      text: 413 109-025 D Camshatt with timing gear +2 ... ee eee 30-, 34-, 42-, 44 bhp
+      continuation: from Engine No. 3 400 000 —
+      min_conf: 391
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1393,7 +1280,7 @@ rows:
   marker:
   part_no: 111 109 027
   part_no_norm: '111109027'
-  description: Camshaft with timing gear +
+  description: Camshaft with timing gear
   quantity: "×"
   applicability: up to Engine No. 3 399 999
   applicability_inline: false
@@ -1439,6 +1326,19 @@ rows:
       text: 111.109 027 Camshaft with timing gear +3 .............065 x 25-, 30 bhp»
       continuation: up to Engine No, 3 399-999 ‘ ;
       min_conf: 425
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111109 027
+      description: Camshaft with timing gear +3. ee see ee
+      quantity:
+      applicability: up to Engine No, 3 399-999
+      applicability_inline: false
+      type_and_model: 25-, 30 bhp |
+      text: 111.109 027 Camshaft with timing gear +3. ee see ee 25-, 30 bhp |
+      continuation: up to Engine No, 3 399-999
+      min_conf: 425
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1459,7 +1359,7 @@ rows:
   marker:
   part_no: 113 109 027 D
   part_no_norm: 113109027D
-  description: Camshaft with timing gear +
+  description: Camshaft with timing gear
   quantity: "×"
   applicability: from Engine No. 3 400 000
   applicability_inline: false
@@ -1503,6 +1403,19 @@ rows:
       text: 113109027 D Camshaft with timing gear +3 ................ x 30-, 34-, 42, 44 bhp
       continuation: from Engine No. 3 400 000
       min_conf: 458
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 109 027
+      description: D” Camshaft with timing gear +3. oe ee ee ce eevee eee ee
+      quantity:
+      applicability: from Engine No. 3 400 000
+      applicability_inline: false
+      type_and_model: 30-, 34+, 42-, 44 bhp
+      text: 113 109 027 D” Camshaft with timing gear +3. oe ee ee ce eevee eee ee 30-, 34+, 42-, 44 bhp
+      continuation: from Engine No. 3 400 000
+      min_conf: 392
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1567,6 +1480,19 @@ rows:
       text: 111 109 029 Camshaft with timing gear +4 seve bees enaraees x 25-, 30 bhp.
       continuation: "' up to Engine No. 3 399 999"
       min_conf: 387
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 109 029
+      description: Camshaft with timing gear 44, ov te oo $e Es y, RR Oo
+      quantity:
+      applicability: up to Engine No. 3 399 999
+      applicability_inline: false
+      type_and_model: 25-, 30 bhp.
+      text: 111 109 029- Camshaft with timing gear 44, ov te oo $e Es y, RR Oo 25-, 30 bhp.
+      continuation: up to Engine No. 3 399 999
+      min_conf: 374
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1631,6 +1557,19 @@ rows:
       text: 113 109029D° ~=Camshaft with timing gear +4 ....... 0... x 30-, 34-, 42-, 44 bhp
       continuation:
       min_conf: 390
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 109 029
+      description: Db Camshaft with timing gear +4 . enreaz
+      quantity:
+      applicability: from Engine No. 3 400000 .
+      applicability_inline: false
+      type_and_model: 30-, 34-, 42-, 44 bhp
+      text: 113 109 029 Db Camshaft with timing gear +4 . enreaz 30-, 34-, 42-, 44 bhp
+      continuation: from Engine No. 3 400000 .
+      min_conf: 392
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1706,7 +1645,7 @@ rows:
   marker:
   part_no: 113 109 031 D
   part_no_norm: 113109031D
-  description: Camshaft with timing gear +
+  description: Camshaft with timing gear
   quantity: "×"
   applicability: from Engine No. 3 400 000
   applicability_inline: false
@@ -1752,6 +1691,19 @@ rows:
       text: 113 109031 . Camshaft with timing gear £5 cecccleccececete 306, 3b 42+, 44 bhp
       continuation: from Engine No. 3 400 000 Lo oe
       min_conf: 390
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 143 109 031 D
+      description: Camshaft with timing gear +5 . er 2s we eenre «.@¢ tae
+      quantity:
+      applicability: from Engine No. 3 “oo
+      applicability_inline: false
+      type_and_model: 30-, 34+, 42-, 44 bhp
+      text: 143 109 031 D Camshaft with timing gear +5 . er 2s we eenre «.@¢ tae 30-, 34+, 42-, 44 bhp
+      continuation: from Engine No. 3 “oo
+      min_conf: 451
   disagreements:
   - part_no
   confidence: needs checking
@@ -1774,7 +1726,7 @@ rows:
   marker:
   part_no: 113 109 033 D
   part_no_norm: 113109033D
-  description: Camshaft with timing ge~r +6
+  description: Camshaft with timing gear +6
   quantity: "×"
   applicability: from Engine No. 3 400 000
   applicability_inline: false
@@ -1818,6 +1770,19 @@ rows:
       text: 113109033D Camshaft with timing gear +6 ......8...0..05. x 30-, 34-, 42-, 44 bhp
       continuation:
       min_conf: 476
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 109 033 D
+      description: Camshaft with timing gear +6 . eae eee a eane
+      quantity:
+      applicability: from Engine No, 3 400 000
+      applicability_inline: false
+      type_and_model: 30-, 34-, 42-, 44 bhp
+      text: "- 113 109 033 D Camshaft with timing gear +6 . eae eee a eane 30-, 34-, 42-, 44 bhp"
+      continuation: from Engine No, 3 400 000
+      min_conf: 340
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1937,6 +1902,19 @@ rows:
       text: 113 109035D- . Camshaft with timing gear +7 ...... cee. x 30-, 34-,42-, 44 bhp
       continuation: from Engine No. 3 400.000
       min_conf: 389
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 109 035
+      description: D- Camshaft
+      quantity:
+      applicability: from Engine with timing 3 400 gear 47 . eve @ to se eee
+      applicability_inline: true
+      type_and_model: 30-, 34-,,42-, 44 bhp
+      text: 113 109 035 D- Camshaft from Engine with timing 3 400 gear 47 . eve @ to se eee 30-, 34-,,42-, 44 bhp
+      continuation: _ No. 000
+      min_conf: 389
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2001,6 +1979,19 @@ rows:
       text: 111109301A = Push rod — Valve ............. 0b eee eee eee eee 8 _25-, 30 bhp
       continuation: up to Engine No. 3 399 999
       min_conf: 473
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 109 301 A
+      description: Push rod — Valve beau eoecaee ep ees weeoe ate oe
+      quantity:
+      applicability: up to Engine No. 3 399 999
+      applicability_inline: false
+      type_and_model: 25-, 30 bhp
+      text: 111 109 301 A Push rod — Valve beau eoecaee ep ees weeoe ate oe 25-, 30 bhp
+      continuation: up to Engine No. 3 399 999
+      min_conf: 386
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2065,6 +2056,19 @@ rows:
       text: 113109301.C Push rod — Valve beheevecvensupeceteeaes to 7.816 eae 8 «30+, 34 bhp
       continuation: from Engine Nea. 3 400 000 up 340
       min_conf: 475
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 109 301C
+      description: Push _ from rod Engine — Valve No
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 30-, 34 bhp
+      text: 113 109 301.C Push _ from rod Engine — Valve No. ............ 3 400 000 up to of eee 7 816 HH ee 340 ee eee we 30-, 34 bhp
+      continuation:
+      min_conf: 389
   disagreements:
   - applicability
   confidence: needs checking
@@ -2131,6 +2135,19 @@ rows:
       text: 113 109 301 D = Push rod with knurling ~ Valve ................ 8 34 bhp
       continuation: from Engine No. 7 816 341
       min_conf: 389
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 109 301 D
+      description: 'Push rod with knurling — Valve zee ee et tf wee ee + # baie'
+      quantity:
+      applicability: from Engine No. 7 816 341
+      applicability_inline: false
+      type_and_model: 34 bhp
+      text: '113 109 301 D Push rod with knurling — Valve zee ee et tf wee ee + # baie 34 bhp'
+      continuation: from Engine No. 7 816 341
+      min_conf: 390
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2197,6 +2214,19 @@ rows:
       text: 311109301. = Push rod — Valve .......... 00. 0c seen eee eens 8 42 bhp . .
       continuation: ": up to Engine No. .243 325 7 . ee"
       min_conf: 464
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 311 109301
+      description: "| Push up rod to Engine — Valve No"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 42 bhp
+      text: 311 109301 | Push up rod to Engine — Valve No. ............. 243 325 av eere 42 bhp
+      continuation:
+      min_conf: 387
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2261,6 +2291,19 @@ rows:
       text: 311109301 A Push rod with knurling — Valve ....0.......00-. 3 42-, bh bhp -
       continuation: from Engine No, 243 326
       min_conf: 454
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 311109 301 A
+      description: Push red with knurling — Valve .. ee eae ee awe
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 42-, 44 bhp -
+      text: 311109 301 A Push red with knurling — Valve .. ee eae ee awe 42-, 44 bhp -
+      continuation:
+      min_conf: 423
   disagreements:
   - quantity
   confidence: needs checking
@@ -2327,6 +2370,19 @@ rows:
       text: 111109 303B Push rod ~ Valve (oversize) ...........5....... x 25-, 30 bhp
       continuation: up to Engine No. 3 399 999
       min_conf: 422
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 109 303 B
+      description: Push rod — Valve (oversize)
+      quantity:
+      applicability: up to Engine No. 3 399 999
+      applicability_inline: false
+      type_and_model: 25-, 30 bhp
+      text: 111 109 303 B Push rod — Valve (oversize) ...... no 8 a 25-, 30 bhp
+      continuation: up to Engine No. 3 399 999
+      min_conf: 388
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2391,6 +2447,19 @@ rows:
       text: 113109309 = Cam follower ......... 0002. ccce cece eee eee en es 8 —-30-, 34-, 42-, 44 bhp
       continuation: from Engine No. 3 400 000
       min_conf: 474
+    third:
+      key: 43
+      key_prefix:
+      marker:
+      part_no: 108 309 C
+      description: Cam follower
+      quantity:
+      applicability: from Engine No. 3 400 000°
+      applicability_inline: false
+      type_and_model: '30-, 34-, 42-, 44 bhp:'
+      text: '43 108 309 C Cam follower ...............4- er 30-, 34-, 42-, 44 bhp:'
+      continuation: from Engine No. 3 400 000°
+      min_conf: 371
   disagreements:
   - part_no
   confidence: needs checking
@@ -2457,6 +2526,19 @@ rows:
       text: _ 111 109 325 Guide plate — Push rod .........-00c eee ec eee 4 25-, 30 bhp ~
       continuation: ", up to Engine No. 3 399 999 ;"
       min_conf: 334
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 109 325
+      description: Guide plate — Push rod 3 399999
+      quantity:
+      applicability: up to Engine No.
+      applicability_inline: false
+      type_and_model: 25-, 30 bhp
+      text: 111 109 325 Guide plate — Push rod 3 399999 ......... CD ek € e see ew 25-, 30 bhp
+      continuation: up to Engine No.
+      min_conf: 387
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2519,6 +2601,19 @@ rows:
       applicability_inline: false
       type_and_model: 25-, 30 bhp
       text: 111.109 329 Lock plate — Push rod guide plate .............. 4 25-, 30 bhp
+      continuation: up to Engine No. 3 399 999
+      min_conf: 407
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111109 329
+      description: Lock plate — Push rod guide plate
+      quantity:
+      applicability: up to Engine No. 3 399 999
+      applicability_inline: false
+      type_and_model: 25-, 30 bhp |
+      text: 111.109 329 Lock plate — Push rod guide plate ... oo eve eee 25-, 30 bhp |
       continuation: up to Engine No. 3 399 999
       min_conf: 407
   disagreements: []
@@ -2585,6 +2680,25 @@ rows:
       text: 7 + 111109335 Tube — Push rod ...........,-00- cheneee nesses @ 254, 30 bhp
       continuation: up to Engine No. 3 399 999
       min_conf: 342
+    third:
+      key: 7
+      key_prefix:
+      marker:
+      part_no: '111109335'
+      description: Tube — Push rod
+      quantity: '8'
+      applicability: |-
+        up to Engine No. 3 399 999 |
+        =
+      applicability_inline: false
+      type_and_model: |-
+        25+, 30 | bhp
+        |
+      text: 7. 111109335 Tube — Push rod ........cccseeeeececcseecese 8 25+, 30 | bhp
+      continuation: |-
+        up to Engine No. 3 399 999 | |
+        =
+      min_conf: 374
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2651,6 +2765,19 @@ rows:
       text: "~ 113 109 335 Tube — Push rod .. ccc ce eee c een cece rer neee ve 8 30-, 34 bhp"
       continuation: from Engine No. 3 400 000 a ;
       min_conf: 343
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '113109335'
+      description: Tube — Push rod
+      quantity: '8'
+      applicability: from Engine No. 3 400 000 SO
+      applicability_inline: false
+      type_and_model: '30-, 34 '' bhp. | :'
+      text: "| = 113109335 Tube — Push rod ......e.ccsseeseeeeeevesenre 8 30-, 34 ' bhp. | :"
+      continuation: from Engine No. 3 400 000 SO
+      min_conf: 5
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2715,6 +2842,19 @@ rows:
       text: 8 311 109 335 Tube — Push rod .......... cc ees e eee eee beves 8 42-, 44 bhp
       continuation:
       min_conf: 343
+    third:
+      key: 8
+      key_prefix:
+      marker:
+      part_no: '311109335'
+      description: Tube — Push rod
+      quantity: '8'
+      applicability:
+      applicability_inline: false
+      type_and_model: 42s, 44 bhp
+      text: 8 311109335 Tube — Push rod ..........c0eeeeeeeeeceesess 8 42s, 44 bhp
+      continuation:
+      min_conf: 343
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2735,7 +2875,7 @@ rows:
   marker:
   part_no: 111 109 345
   part_no_norm: '111109345'
-  description: Sealing washer - Pus.h rod tube
+  description: Sealing washer - Push rod tube
   quantity: '16'
   applicability: up to Engine No. 3 399 999
   applicability_inline: false
@@ -2779,6 +2919,23 @@ rows:
       text: 9 - 111109345 Sealing washer — Push rod tube ............... 16 25-, 30 bhp
       continuation: up to Engine No, 3 399 999
       min_conf: 345
+    third:
+      key: 9
+      key_prefix:
+      marker:
+      part_no: '111109345'
+      description: Sealing washer — Push rod tube
+      quantity: '16'
+      applicability: |-
+        |
+        up to Engine No. 3 399 999 |
+      applicability_inline: false
+      type_and_model: 25+, 30 bhp
+      text: 9 111109345 Sealing washer — Push rod tube ............... 16 25+, 30 bhp
+      continuation: |-
+        |
+        up to Engine No. 3 399 999 | |
+      min_conf: 337
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2799,7 +2956,7 @@ rows:
   marker:
   part_no: 113 109 345 A
   part_no_norm: 113109345A
-  description: Sealing was.her - Push rod tube
+  description: Sealing washer - Push rod tube
   quantity: '16'
   applicability: from Engine No. 3 400 000
   applicability_inline: false
@@ -2843,6 +3000,19 @@ rows:
       text: 10 113 109 345A Sealing washer — Push rod tube ........... cease 16 © 30+, 34+, 42, 44 bhp
       continuation: from Engine Ne. 3 400 000 ,
       min_conf: 339
+    third:
+      key: 10
+      key_prefix:
+      marker:
+      part_no: 113 109 345A
+      description: Sealing washer ~ Push rod tube rr
+      quantity:
+      applicability: from Engine No. 3 400 000 .
+      applicability_inline: false
+      type_and_model: 30-, Bh-, 42-, 4h bhp
+      text: 10. 113 109 345A Sealing washer ~ Push rod tube rr |e 30-, Bh-, 42-, 4h bhp
+      continuation: from Engine No. 3 400 000 .
+      min_conf: 352
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2907,6 +3077,19 @@ rows:
       text: 11 111 109 407 Rocker shaft ........ cess eee eeee ve euseeeenes 2 25-, 30 bhp
       continuation:
       min_conf: 332
+    third:
+      key: 11
+      key_prefix:
+      marker:
+      part_no: '111109407'
+      description: "—- Rocker shaft"
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: 25-, 30 bhp
+      text: 11. 111109407 —- Rocker shaft ........cccsecceeseceevestessees 2 25-, 30 bhp
+      continuation:
+      min_conf: 333
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2959,6 +3142,19 @@ rows:
       text: NL up to Engine No. 3 399 999
       continuation:
       min_conf: 102
+    third:
+      key: 3
+      key_prefix:
+      marker:
+      part_no: 399 999
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: "|"
+      text: NL. a up | to Engine No. 3 399 999 |
+      continuation:
+      min_conf: 113
   disagreements:
   - part_no
   confidence: needs checking
@@ -2984,7 +3180,9 @@ rows:
   part_no_norm: '113109407'
   description: Rocker shaft
   quantity: '2'
-  applicability: from Engine No. 3 400 000
+  applicability: |-
+    a from Engine No. 3 400000
+    :
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -3026,13 +3224,29 @@ rows:
       text: "; 12 113109407 - Rocker from shaft ...............4. No. 3 400 000 pve ceeraeee vee 20 30-, 34-, 42-, 44 bhp"
       continuation: Engine
       min_conf: 7
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '4493109407'
+      description: ". Rocker Shaft"
+      quantity:
+      applicability: |-
+        a from Engine No. 3 400000
+        :
+      applicability_inline: false
+      type_and_model: 305,34, 42,44 bhp -
+      text: 4493109407 . Rocker Shaft .... 0... ec ce cccceeeeeereceeeeees . 2° 305,34, 42,44 bhp -
+      continuation: |-
+        a from Engine No. 3 400000
+        :
+      min_conf: 338
   disagreements:
   - quantity
-  - applicability
   confidence: needs checking
   confidence_reasons:
   - qty_differs
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3094,6 +3308,21 @@ rows:
       text: 13° 111109415 — Spring — Rocker shaft ............005 veseeeese 2 25-, 30 bhp
       continuation: up to Engine No. 3 399 999
       min_conf: 368
+    third:
+      key: 13
+      key_prefix:
+      marker:
+      part_no: '111109415'
+      description: Spring — Rocker shaft
+      quantity: '2'
+      applicability: up to Engine No. 3399999 |
+      applicability_inline: false
+      type_and_model: |-
+        25,30bhp = tis
+        | —_
+      text: 13. 111109415 Spring — Rocker shaft ...........ccceeeeeeeese 2 25,30bhp = tis
+      continuation: up to Engine No. 3399999 | | —_
+      min_conf: 337
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3164,6 +3393,21 @@ rows:
         , up to Engine No. 3 399 999 co
         0
       min_conf: 337
+    third:
+      key: 14
+      key_prefix:
+      marker:
+      part_no: 111109 419
+      description: ". Spacer — Rocker arm bet eeeceeeeetneeenennaes"
+      quantity: '4'
+      applicability: "- up to Engine No. 3 399 999"
+      applicability_inline: false
+      type_and_model: |-
+        25-, 30 bhp
+        co
+      text: "; | 14 © 111109 419 . Spacer — Rocker arm bet eeeceeeeetneeenennaes 4 25-, 30 bhp"
+      continuation: "- up to Engine No. 3 399 999 co"
+      min_conf: 5
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3228,6 +3472,19 @@ rows:
       text: 15 111109425 — Spring to clip Engine — Rocker No. 3 shaft 999 ......2. 2-05 eceeeeae _ | 4 25-, 30 bhp
       continuation: up 399
       min_conf: 337
+    third:
+      key: 15
+      key_prefix:
+      marker:
+      part_no: '111109425'
+      description: Spring clip — Rocker shaft
+      quantity:
+      applicability: up to Engine No. 3 3979 999
+      applicability_inline: false
+      type_and_model: 254,30 Bhp |
+      text: "| 15 111109425 Spring clip — Rocker shaft ........0ccseeeeesee, co 254,30 Bhp |"
+      continuation: up to Engine No. 3 3979 999
+      min_conf: 303
   disagreements:
   - applicability
   confidence: needs checking
@@ -3250,7 +3507,7 @@ rows:
   marker:
   part_no: 113 109 427
   part_no_norm: '113109427'
-  description: Bearing support - Rocker s.haft
+  description: Bearing support - Rocker shaft
   quantity:
   - '4'
   - '4'
@@ -3324,6 +3581,25 @@ rows:
         up to Engine No. 7 816340 4 34 bhp
         up to Engine No. 243 325 . 4 42 bhp
       min_conf: 348
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 413 109 Co 427
+      description: Bearing
+      quantity: '4'
+      applicability: up to Engine support No. - Rocker 7816340 shaft
+      applicability_inline: true
+      type_and_model: |-
+        3bhpo |
+        -
+        j&42bhp
+      text: Dyes “ | - | 413 109 Co 427 Bearing up to Engine support No. - Rocker 7816340 shaft ...cceeceseen eee | h 3bhpo |
+      continuation: |-
+        . —
+        -
+        up to Engine No. 243325 OS 4 j&42bhp
+      min_conf: 28
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3349,9 +3625,10 @@ rows:
   - '4'
   - '4'
   applicability: |-
-    (stud holes 8/8 mm dia.)
-    from Engine No. 7 816 341
-    from Engine No. 243 326 up to 710 799
+    _
+    (stud holes 8/8 mm dia.) co
+    > from Engine No. 7816341 ; |
+    from Engine No. 243 326 up to 710 799 a
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -3418,11 +3695,33 @@ rows:
         from Engine No. 7 816 341 4 34 bhp
         from Engine No. 243 326 up to 710 7199 4 42 bhp
       min_conf: 349
-  disagreements:
-  - applicability
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 413109427 A
+      description: "| Bearing support ~ Rocker shaft"
+      quantity: '4'
+      applicability: |-
+        _
+        (stud holes 8/8 mm dia.) co
+        > from Engine No. 7816341 ; |
+        from Engine No. 243 326 up to 710 799 a
+      applicability_inline: false
+      type_and_model: |-
+        bhp
+        42 bhp
+      text: ". 413109427 A | Bearing support ~ Rocker shaft .....0...00. eee"
+      continuation: |-
+        _
+        (stud holes 8/8 mm dia.) co
+        > from Engine No. 7816341 ; | hOB bhp
+        from Engine No. 243 326 up to 710 799 a 4 42 bhp
+      min_conf: 343
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3494,6 +3793,23 @@ rows:
         (stud holes 8/9 mm dia.)
         from Engine No. 710 800
       min_conf: 341
+    third:
+      key: 16
+      key_prefix:
+      marker:
+      part_no: 113109427C
+      description: Bearing support — Rocker shaft outesesuuneee,
+      quantity: '4'
+      applicability: |-
+        (stud holes 8/9 mm dia.)
+        from Engine No. 710 B00
+      applicability_inline: false
+      type_and_model: 42-, 44 bhp
+      text: 16 | 113109427C Bearing support — Rocker shaft outesesuuneee, 4 42-, 44 bhp
+      continuation: |-
+        (stud holes 8/9 mm dia.)
+        from Engine No. 710 B00
+      min_conf: 336
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3557,6 +3873,19 @@ rows:
       type_and_model: 30 bhp
       text: "- 113 109 429 Bearing support ~ Rocker shaft ...... ete eeees 4 30 bhp"
       continuation:
+      min_conf: 351
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '113109429'
+      description: "| Oo Bearing support — Rocker shaft So"
+      quantity: '4'
+      applicability: from Engine No. 3 400.000
+      applicability_inline: false
+      type_and_model: 30 bhp
+      text: "- - 113109429 | Oo Bearing support — Rocker shaft So ............002. ae 4 30 bhp"
+      continuation: from Engine No. 3 400.000
       min_conf: 351
   disagreements: []
   confidence: readings agree
@@ -3677,6 +4006,19 @@ rows:
       text: 17. 111109431 — Collar — Rocker shaft .......... Levecceceeenacs 4 25-, 30 bhp
       continuation: up to Engine No. 3 399 999
       min_conf: 342
+    third:
+      key: 47
+      key_prefix:
+      marker:
+      part_no: '414109431'
+      description: Collar — Rocker shaft o
+      quantity: '4'
+      applicability: up to Engine No. 3 399999
+      applicability_inline: false
+      type_and_model: 25,30 bhp
+      text: 47) 414109431. Collar — Rocker shaft o......ceccecesceeeeeeeee ~ Oo 4 25,30 bhp
+      continuation: up to Engine No. 3 399999 .
+      min_conf: 328
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3741,11 +4083,23 @@ rows:
       text: 48 © 111105235A Washer 0.6 mm — Rocker arm ........ce0eee eee 8 25+, 30 bhp
       continuation: up to Engine No. 3 399 999
       min_conf: 340
-  disagreements:
-  - key
-  confidence: needs checking
+    third:
+      key: 18
+      key_prefix:
+      marker:
+      part_no: 111105235A
+      description: "| | Washer to 0.6 Engine mm No. — Rocker 3399999 arm .e.-"
+      quantity: '8'
+      applicability: up
+      applicability_inline: false
+      type_and_model: 25+, 30 bhp a
+      text: 18 | = 111105235A | | Washer to 0.6 Engine mm No. — Rocker 3399999 arm .e.-...eceeeeeeee 8 | 25+, 30 bhp a
+      continuation: up
+      min_conf: 351
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - key_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3763,7 +4117,7 @@ rows:
   marker:
   part_no: 113 109 435
   part_no_norm: '113109435'
-  description: Thrust w.asher
+  description: Thrust washer
   quantity: '16'
   applicability: from Engine No. 3 400 000
   applicability_inline: false
@@ -3813,6 +4167,21 @@ rows:
         from Engine No, 3 400 000 ;
         b
       min_conf: 486
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113109 435
+      description: "~ Thrust washer — Rocker arm ; . | -"
+      quantity:
+      applicability: from Engine No.3 400000
+      applicability_inline: false
+      type_and_model: |-
+        30-, 34-, 42-, 44 bhp
+        —_ .
+      text: 113109 435 ~ Thrust washer — Rocker arm ; . | - 30-, 34-, 42-, 44 bhp
+      continuation: from Engine No.3 400000 ; —_ .
+      min_conf: 452
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3879,6 +4248,27 @@ rows:
       text: 113 109 437 Spring washer ~ Rocker arm ......46--ceevewe 30-, 34-, 42-, 44 bhp
       continuation: from Engine No. 3400000 — ,
       min_conf: 418
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '113109437'
+      description: Spring washer — Rocker arm rere
+      quantity:
+      applicability: |-
+        from Engine No. 3400000 . |
+        |
+        |
+      applicability_inline: false
+      type_and_model: |-
+        30-, 34-, 42-, 44 bhp
+        ;
+      text: 113109437 Spring washer — Rocker arm rere 30-, 34-, 42-, 44 bhp
+      continuation: |-
+        from Engine No. 3400000 . | ;
+        |
+        |
+      min_conf: 486
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3942,6 +4332,21 @@ rows:
       type_and_model: 30-, 34-, 42-, 44 bhp
       text: 113 109 439 Spring clip — Rocker shaft .........00.seeeeeee 30-, 34-, 42-, 44 bhp
       continuation: from Engine No. 3 400 000
+      min_conf: 418
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 109 439
+      description: Spring clip — Rocker shaft
+      quantity:
+      applicability: from Engine No. 3 400 000
+      applicability_inline: false
+      type_and_model: |-
+        30-, 34-, 42-, 44 bhp
+        |
+      text: 113 109 439 Spring clip — Rocker shaft .... . 30-, 34-, 42-, 44 bhp
+      continuation: from Engine No. 3 400 000 |
       min_conf: 418
   disagreements: []
   confidence: readings agree
@@ -4007,6 +4412,19 @@ rows:
       text: 111109443 Rocker up to arm... Engine ..cecececeeceeeceesaeeeecente No. 3 399 999 . 25+, 30 bhp
       continuation:
       min_conf: 486
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111109443'
+      description: "= Rocker arm"
+      quantity:
+      applicability: up to Engine No. 3 399 999
+      applicability_inline: false
+      type_and_model: 25-, 30 bhp
+      text: 111109443 = Rocker arm ...... eee eee | — 25-, 30 bhp
+      continuation: up to Engine No. 3 399 999
+      min_conf: 480
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4071,6 +4489,23 @@ rows:
       text: 113109 443A Rocker arm .....-.seceee eens , 30-, 34 bhp
       continuation: a from Engine Na. 3 400.000 up to 8 339 390
       min_conf: 454
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 109 443 A
+      description: "-Rocker arm Lecce eee bene sear en eerees i ."
+      quantity:
+      applicability: |-
+        SO ..
+        from Engine Na. 3 400000 up to 8 339
+      applicability_inline: false
+      type_and_model: 30-, 34 bhp
+      text: 113 109 443 A -Rocker arm Lecce eee bene sear en eerees i . 30-, 34 bhp
+      continuation: |-
+        SO ..
+        from Engine Na. 3 400000 up to 8 339 |
+      min_conf: 418
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4135,6 +4570,19 @@ rows:
       text: 113109 443B Rocker arm ..........- . 34 bhp
       continuation: from Engine No. 8 339 391
       min_conf: 455
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113109443B
+      description: "= Rocker _ arm"
+      quantity:
+      applicability: from Engine No. 8 339 391 |
+      applicability_inline: false
+      type_and_model: 34 bhp |
+      text: 113109443B = Rocker _ arm 6... cee ee cece eee ee | | . 34 bhp |
+      continuation: from Engine No. 8 339 391 |
+      min_conf: 502
   disagreements:
   - quantity
   confidence: needs checking
@@ -4201,6 +4649,19 @@ rows:
       text: 311 109 443 Rocker arm (marked with a rib) ...........+-.. 42 bhp »
       continuation: up to Engine No. 243 325 °
       min_conf: 415
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 311 109 443
+      description: Rocker arm (marked with a rib) .. ween
+      quantity:
+      applicability: "‘up to Engine No. 243 325 |"
+      applicability_inline: false
+      type_and_model: 42 bhp »
+      text: 311 109 443 Rocker arm (marked with a rib) .. ween 42 bhp »
+      continuation: "‘up to Engine No. 243 325 |"
+      min_conf: 416
   disagreements:
   - quantity
   confidence: needs checking
@@ -4267,14 +4728,25 @@ rows:
       text: '7 311.109 443B Rocker arm (with two ribs) ......... ee: 42-, 44 bhp'
       continuation: from Engine No. 243 326.
       min_conf: 357
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 311109 443B
+      description: Rocker arm (with two ribs)
+      quantity:
+      applicability: "| from Engine No. 243 326."
+      applicability_inline: false
+      type_and_model: Als, Ab bhp
+      text: 311.109 443B Rocker arm (with two ribs) ......... . 8B Als, Ab bhp
+      continuation: "| from Engine No. 243 326."
+      min_conf: 453
   disagreements:
-  - part_no
   - key
   confidence: needs checking
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
   - key_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4336,6 +4808,19 @@ rows:
       text: 113109449 Sealing washer ~ Stud 113101397 ............. 34 bhp
       continuation: up to Engine No. 5 979 933
       min_conf: 485
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '113109449'
+      description: Sealing washer — Stud 113 101 397 . wees
+      quantity:
+      applicability: up to Engine No. 5 979 933
+      applicability_inline: false
+      type_and_model: 3 bhp
+      text: 113109449 Sealing washer — Stud 113 101 397 . wees -& 3 bhp
+      continuation: up to Engine No. 5 979 933
+      min_conf: 486
   disagreements:
   - quantity
   confidence: needs checking
@@ -4432,6 +4917,25 @@ rows:
         from Engine No. 5 979 934 34 bhp
         up te Engine No. 710 799 42 bhp
       min_conf: 418
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113109 449A
+      description: Sealing washer — Stud 113 101 397 A/B/399 A
+      quantity:
+      applicability: |-
+        from Engine No. 5 979 934 :
+        up to Engine No. 710 799
+      applicability_inline: false
+      type_and_model: |-
+        34 bhp
+        42 bhp
+      text: 113109 449A Sealing washer — Stud 113 101 397 A/B/399 A
+      continuation: |-
+        from Engine No. 5 979 934 : 34 bhp
+        up to Engine No. 710 799 42 bhp
+      min_conf: 453
   disagreements:
   - quantity
   confidence: needs checking
@@ -4454,7 +4958,7 @@ rows:
   marker:
   part_no: 113 109 449 B
   part_no_norm: 113109449B
-  description: Sealing washer - Stud 113 101 399 B f II II
+  description: Sealing washer - Stud 113 101 3998
   quantity: '4'
   applicability: from Engine No. 710 800
   applicability_inline: false
@@ -4498,6 +5002,19 @@ rows:
       text: 113 109 449 B sealing washer ~ Stud 113101 399B ..........5 42-, 44 bhp
       continuation: from Engine No. 710 800
       min_conf: 417
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '1131094498'
+      description: Sealing washer - Stud 113 101 3998 . |
+      quantity:
+      applicability: from Engine No. 710 800 . |
+      applicability_inline: false
+      type_and_model: 42-, 44 bhp
+      text: 1131094498 Sealing washer - Stud 113 101 3998 . | 42-, 44 bhp
+      continuation: from Engine No. 710 800 . |
+      min_conf: 501
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4560,6 +5077,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: '111 109 451 Adjusting screw — Valve ......: scence ee seneee'
+      continuation:
+      min_conf: 415
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 10 451
+      description: Adjusting screw — Valve
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 111 10% 451 Adjusting screw — Valve ......+...0.
       continuation:
       min_conf: 415
   disagreements: []
@@ -4626,6 +5156,19 @@ rows:
       text: N 111521 Nut, hex. M8X1 DIN 936 .....ccscceceeeeeeees
       continuation:
       min_conf: 445
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 111521
+      description: Nut, hex. M8X1 DIN 936
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 111521 Nut, hex. M8X1 DIN 936 .......5---
+      continuation:
+      min_conf: 447
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4646,7 +5189,7 @@ rows:
   marker:
   part_no: 111 109 601
   part_no_norm: '111109601'
-  description: Intake valve 28 mm dia, (marked •s•)
+  description: Intake valve 28 mm dia, (marked "S")
   quantity: '4'
   applicability:
   applicability_inline: false
@@ -4690,6 +5233,19 @@ rows:
       text: 111 109 601 Intake valve 28 mm dia. (marked "S") ........- 25 bhp
       continuation:
       min_conf: 413
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111109601'
+      description: Intake valve 28 mm dia. (marked "S")
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 25 bhp
+      text: 111109601 Intake valve 28 mm dia. (marked "S") 25 bhp
+      continuation:
+      min_conf: 490
   disagreements:
   - quantity
   confidence: needs checking
@@ -4756,6 +5312,19 @@ rows:
       text: 111109601A = Intake valve 30 mm dia. ........cceceeeeeeeees 30 bhp
       continuation: up toe Engine No. 3399 999
       min_conf: 495
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111109601A
+      description: Intake valve 30 mm dia
+      quantity:
+      applicability: up to Engine No. 3399 999
+      applicability_inline: false
+      type_and_model: 30 bhp
+      text: 111109601A Intake valve 30 mm dia. .........005 . 30 bhp
+      continuation: up to Engine No. 3399 999
+      min_conf: 496
   disagreements:
   - quantity
   confidence: needs checking
@@ -4779,7 +5348,7 @@ rows:
   part_no: 113 109 601 B
   part_no_norm: 113109601B
   description: Intake valve 31.5 mm dia
-  quantity: '4'
+  quantity: '30'
   applicability: from Engine No, 3 400 000
   applicability_inline: false
   chassis_from:
@@ -4822,11 +5391,23 @@ rows:
       text: 113 109 601 B Intake valve 31,5 mm dia. ........2.cceceeecees 30-, 34-, 42 bhp
       continuation: from Engine Ne. 3 400 000
       min_conf: 416
-  disagreements:
-  - quantity
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113109601B
+      description: Intake valve 31.5 mm dia
+      quantity: '30'
+      applicability: from Engine Ne. 3 400 000
+      applicability_inline: false
+      type_and_model: 34, 42 bhp
+      text: 113109601B Intake valve 31.5 mm dia. ....-...0..cc08. 30, 34, 42 bhp
+      continuation: from Engine Ne. 3 400 000
+      min_conf: 500
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - qty_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4844,7 +5425,7 @@ rows:
   marker:
   part_no: 311 109 601
   part_no_norm: '311109601'
-  description: Intake valve 35.6 mm die
+  description: Intake valve 35.6 mm dia
   quantity: '4'
   applicability:
   applicability_inline: false
@@ -4886,6 +5467,19 @@ rows:
       applicability_inline: false
       type_and_model: bhp
       text: 311 109 601 Intake valve 35.6 mm dia, ........seeeeeererees 44 bhp
+      continuation:
+      min_conf: 414
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 311 109 601
+      description: Intake valve 35.6 mm dia
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 44 bhp
+      text: 311 109 601 Intake valve 35.6 mm dia. ...... wees 44 bhp
       continuation:
       min_conf: 414
   disagreements:
@@ -4954,6 +5548,19 @@ rows:
       text: 111109611. A Exhaust valve 28.6 mm dia. . 25+, 30 bhp
       continuation: up to Engine No. 3 399 999
       min_conf: 537
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111109611A
+      description: Exhaust valve 28.6 mm dia
+      quantity:
+      applicability: up to Engine No. 3 399 999
+      applicability_inline: false
+      type_and_model: 25, 30 bhp
+      text: 111109611.A Exhaust valve 28.6 mm dia. ..........sesee0eee 25, 30 bhp
+      continuation: up to Engine No. 3 399 999
+      min_conf: 561
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4974,7 +5581,7 @@ rows:
   marker:
   part_no: 113 109 612
   part_no_norm: '113109612'
-  description: Exhaust vlllve 30 mm dill
+  description: Exhaust valve 30 mm dia.
   quantity: '4'
   applicability: from Engine No. 3 400 000
   applicability_inline: false
@@ -5016,6 +5623,19 @@ rows:
       applicability_inline: false
       type_and_model: 30-, 34-, 42 bhp
       text: 113109612 Exhaust valve 30 mm dia. .)..... 30-, 34-, 42 bhp
+      continuation: from Engine No. 3 400 000
+      min_conf: 540
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '113109612'
+      description: Exhaust valve 30 mm dia. .1..-ccccccceeee cece.
+      quantity:
+      applicability: from Engine No. 3 400 000
+      applicability_inline: false
+      type_and_model: 30+, 34-, 42 bhp
+      text: 113109612 Exhaust valve 30 mm dia. .1..-ccccccceeee cece. 30+, 34-, 42 bhp
       continuation: from Engine No. 3 400 000
       min_conf: 540
   disagreements: []
@@ -5081,6 +5701,19 @@ rows:
       type_and_model: 44 bhp
       text: 311109612 Exhaust valve 32 mm dia. ... , 44 bhp
       continuation:
+      min_conf: 540
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '311109612'
+      description: Exhaust valve 32mm dia
+      quantity: '4'
+      applicability: "."
+      applicability_inline: false
+      type_and_model: BA bhp
+      text: 311109612 Exhaust valve 32mm dia. ...........esecseeees 4 BA bhp
+      continuation: "."
       min_conf: 540
   disagreements: []
   confidence: readings agree
@@ -5148,6 +5781,21 @@ rows:
       text: 113109619 - Ring — Oil deflection ........ 34-, 42-, 44 isfip
       continuation: 'trom Engine No. 8 339 391 :'
       min_conf: 538
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '113109619'
+      description: "- Ring — Oil deflection"
+      quantity:
+      applicability: "| from Engine No, 8 339391 _ |"
+      applicability_inline: false
+      type_and_model: |-
+        34-, 42-, 44 Ifhip
+        ee
+      text: 113109619 - Ring — Oil deflection ..........ccecececseeeees 34-, 42-, 44 Ifhip
+      continuation: "| from Engine No, 8 339391 _ | | ee"
+      min_conf: 538
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5214,6 +5862,19 @@ rows:
         up fo Engine No. 3 399 999 .
         a
       min_conf: 468
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 109 621
+      description: Cap — Valve oo
+      quantity:
+      applicability: up to Engine No. 3 399 999
+      applicability_inline: false
+      type_and_model: 25-, 30 bhp
+      text: 111 109 621 Cap — Valve oo... 0. eccceccecese ese eeevaeees 25-, 30 bhp
+      continuation: up to Engine No. 3 399 999
+      min_conf: 468
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5278,11 +5939,23 @@ rows:
       text: 113 109 624 Cap ~ Valve ........00000 sas 30-, 34-, 42-, 44 bhp
       continuation: ", trom Engine No. 3 400 000"
       min_conf: 468
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 109 621
+      description: ". Cap — Valve Leen eeeueneeenes . secesenae"
+      quantity: "×"
+      applicability: from Engine No. 3 400 000
+      applicability_inline: false
+      type_and_model: "«30+, 34, 42-, 44 bhp a4"
+      text: 113 109 621. . Cap — Valve Leen eeeueneeenes . secesenae x «30+, 34, 42-, 44 bhp a4
+      continuation: from Engine No. 3 400 000
+      min_conf: 469
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5344,6 +6017,19 @@ rows:
       text: '111 109 623 Spring - Valva ...... 64... eee ” : 25-, 30 bhp'
       continuation: 7 “up to Engine No. 3 399 999 So
       min_conf: 467
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111109623'
+      description: "= ’ Spring ~ Valve"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 25+, 30 . bhp
+      text: 111109623 = ’ Spring ~ Valve ............5. _—- 25+, 30 . bhp
+      continuation:
+      min_conf: 542
   disagreements:
   - applicability
   confidence: needs checking
@@ -5410,6 +6096,25 @@ rows:
       text: 113 109623A Spring ~ Valve ............ ae 30-, 34 bhp
       continuation: from Eriginé No. 3 400 000 ’
       min_conf: 468
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 109623A
+      description: Spring - Valve
+      quantity:
+      applicability: |-
+        from Engine No. 3 400 000
+        »
+        ‘
+      applicability_inline: false
+      type_and_model: 30-, 34 bhp
+      text: "- 113 109623A Spring - Valve .........20.5. | _ 30-, 34 bhp"
+      continuation: |-
+        from Engine No. 3 400 000
+        »
+        ‘
+      min_conf: 410
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5474,11 +6179,23 @@ rows:
       text: 113109623 = Spring ~ Valve ............ | . 42-, 44 bhp
       continuation:
       min_conf: 555
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 34
+      key_prefix:
+      marker:
+      part_no: 113109623C
+      description: Spring ~— Valve cca cceeevetecuctsunercunnaees
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 42-, 44 bhp
+      text: 34 - 113109623C Spring ~— Valve cca cceeevetecuctsunercunnaees . 42-, 44 bhp
+      continuation:
+      min_conf: 333
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5496,7 +6213,7 @@ rows:
   marker:
   part_no: 111 109 641
   part_no_norm: '111109641'
-  description: Seat - Vlllve ~pring
+  description: Seat - Valve spring
   quantity: '8'
   applicability: up to Engine No. 3 399 999
   applicability_inline: false
@@ -5540,6 +6257,19 @@ rows:
       text: 111109641 — ‘Seat ~ Valve spring ........ 25-, 30 bhp
       continuation: up fo Engine No. 3 399 999 .
       min_conf: 532
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '35111109641'
+      description: ". Seat — Valve spring"
+      quantity:
+      applicability: up to Engine No. 3 399999
+      applicability_inline: false
+      type_and_model: 25-, 30 bhp
+      text: 35111109641 . Seat — Valve spring ..........cceeeeeesen ens 25-, 30 bhp
+      continuation: up to Engine No. 3 399999
+      min_conf: 477
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5560,7 +6290,7 @@ rows:
   marker:
   part_no: 113 109 641 B
   part_no_norm: 113109641B
-  description: Seat - Vlltve spring
+  description: Seat - Valve spring
   quantity: '8'
   applicability: from .Engine No. 3 400 000
   applicability_inline: false
@@ -5608,6 +6338,23 @@ rows:
         trom Engine No. 3 400 000
         s
       min_conf: 551
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 109641B
+      description: ". Seat — Valve spring Lec ccaeeceeeebeecesveneces"
+      quantity:
+      applicability: |-
+        from Engine No. 3 400 000
+        s
+      applicability_inline: false
+      type_and_model: 30-, 34-, 42-,44 bhp
+      text: 113 109641B . Seat — Valve spring Lec ccaeeceeeebeecesveneces 30-, 34-, 42-,44 bhp
+      continuation: |-
+        from Engine No. 3 400 000
+        s
+      min_conf: 467
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5672,6 +6419,19 @@ rows:
       text: 111 109 651 Cotter, split —~ Valve .......... 25-, 30 bhp
       continuation: up to Engine No, 3 399 999
       min_conf: 465
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111109651'
+      description: Cotter, split — Valve
+      quantity: '16'
+      applicability: up to Engine No, 3 399 999
+      applicability_inline: false
+      type_and_model: 25+, 30 bhp
+      text: 111109651 Cotter, split — Valve ..........escceeeceeeseees 16 25+, 30 bhp
+      continuation: up to Engine No, 3 399 999
+      min_conf: 521
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5692,7 +6452,7 @@ rows:
   marker:
   part_no: 113 109 651 A
   part_no_norm: 113109651A
-  description: Cotter, split -Va[ve
+  description: Cotter, split Valve
   quantity: '16'
   applicability: from Engine No. 3 400 000
   applicability_inline: false
@@ -5736,6 +6496,19 @@ rows:
       text: 113 109651A Colter, split — Valve .......... 16 © -30-, 34-, 42-, 44 bhp
       continuation: from Engine No. 3 400 000
       min_conf: 465
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113109651A
+      description: Cotter, split — Valve
+      quantity: '16'
+      applicability: from Engine No. 3 400 000
+      applicability_inline: false
+      type_and_model: 30,34, 42+, | 44 bhp
+      text: 113109651A Cotter, split — Valve ........0c0ceseeearseerees 16 | 30,34, 42+, | 44 bhp
+      continuation: from Engine No. 3 400 000
+      min_conf: 551
   disagreements: []
   confidence: readings agree
   confidence_reasons: []

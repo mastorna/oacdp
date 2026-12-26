@@ -4,7 +4,7 @@
 edition:
   id: vw-tpl-1963-08
   title: VW Transporter Parts List 1960-1967 (August 1963)
-  source_file: August 1963 VW Transporter Parts List 1960-1967.pdf
+  source_file: August_1963_VW_Transporter_Parts_List_1960-1967.pdf
   source_sha256: 9ca023e3b7704c381f4f8f21fe8c02e9d993d4c519952de89595786fa95611a9
 illustration:
   number: '27'
@@ -12,6 +12,8 @@ illustration:
   title:
   main_group: '3'
   drawing:
+    pdf_pages:
+    - 237
   lists:
     pdf_pages:
     - 238
@@ -24,9 +26,9 @@ illustration:
     - 245
     - 246
 conventions:
-  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4). No AI or person reading.'
+  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4; third = tesseract 5 on the page enlarged 1.5 times, used only to break ties). No AI or person reading.'
   part_no: the chosen reading's part number with the book's usual spacing ("211 609 237 C") when its shape is recognised, otherwise as read; each reading's raw text is in readings
-  confidence: '"readings agree" or "needs checking"; computed only from the two machine readings and the part-number shape rules'
+  confidence: '"readings agree" or "needs checking"; computed only from the machine readings and the part-number shape rules. Where the two main readings differ and the third reads a field as one of them, two of three agree and that value is used (reason third_reading_decided)'
   cross_edition: 'Main Group 6 only: whether the part number also appears in tesseract''s reading of the site''s 1958-67 scans. Not found does not mean wrong.'
   position: 'suggested: a keyed row starts a position; following rows without a key join it'
   status: unverified until a person confirms or corrects the row
@@ -205,6 +207,10 @@ positions:
   label: Key 25
   key: 25
   status: suggested
+- id: ill27-k26
+  label: Key 26
+  key: 26
+  status: suggested
 - id: ill27-k27
   label: Key 27
   key: 27
@@ -244,10 +250,6 @@ positions:
 - id: ill27-k40
   label: Key 40
   key: 40
-  status: suggested
-- id: ill27-k26
-  label: Key 26
-  key: 26
   status: suggested
 - id: ill27-k33
   label: Key 33
@@ -296,10 +298,6 @@ positions:
 - id: ill27-k48
   label: Key 48
   key: 48
-  status: suggested
-- id: ill27-k49
-  label: Key 49
-  key: 49
   status: suggested
 - id: ill27-k50
   label: Key 50
@@ -405,7 +403,7 @@ rows:
   row_order: 1
   key: 1
   key_prefix:
-  marker: "•"
+  marker:
   part_no: 113 311 101 A
   part_no_norm: 113311101A
   description: Main drive shaft, front
@@ -452,11 +450,23 @@ rows:
       text: 1 “113 311 101 A Main drive shaft, front 1.0.00... ccc eee cee ee 1
       continuation:
       min_conf: 367
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key: 1
+      key_prefix:
+      marker:
+      part_no: 113311 101 A
+      description: Main drive shett, WOM ccc ccecesseeseeee
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: '1 #113311 101 A Main drive shett, WOM ccc ccecesseeseeee'
+      continuation:
+      min_conf: 367
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -474,7 +484,7 @@ rows:
   marker:
   part_no: 131 311 105
   part_no_norm: '131311105'
-  description: Ma,in drive shaft, ·te&r
+  description: Main drive shaft, rear
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -518,6 +528,19 @@ rows:
       text: 2 431 311 105 Main drive shaft, rear .... 00... epee eee e reese 1
       continuation:
       min_conf: 368
+    third:
+      key: 2
+      key_prefix:
+      marker:
+      part_no: 131 3114 105
+      description: “Main dive shat r08" «cc cccsesessesseeveseee
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 2 131 3114 105 “Main dive shat r08" «cc cccsesessesseeveseee
+      continuation:
+      min_conf: 396
   disagreements:
   - part_no
   confidence: needs checking
@@ -537,7 +560,7 @@ rows:
   row_order: 3
   key: 3
   key_prefix:
-  marker: "•"
+  marker:
   part_no: 113 311 109
   part_no_norm: '113311109'
   description: Stud for main drive shaft junction
@@ -584,11 +607,23 @@ rows:
       text: 3 "113 311 109 Stud for main drive shaft junction .............. 1
       continuation:
       min_conf: 368
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key: 3
+      key_prefix:
+      marker:
+      part_no: 113 311 109
+      description: Stud for main drive shaft junction
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: '3 #113 311 109 Stud for main drive shaft junction ...........+.5'
+      continuation:
+      min_conf: 368
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -603,7 +638,7 @@ rows:
   row_order: 4
   key: 4
   key_prefix:
-  marker: "•"
+  marker:
   part_no: 111 307 113 B
   part_no_norm: 111307113B
   description: Oil seal - Main drive shaft
@@ -650,11 +685,23 @@ rows:
       text: 4 "111307113B Oil seal — Main drive shaft ...................- 1
       continuation:
       min_conf: 367
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '1113071138'
+      description: Oil seal — Main drive shaft
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "& 1113071138 Oil seal — Main drive shaft .............-0. eee"
+      continuation:
+      min_conf: 367
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -669,10 +716,10 @@ rows:
   row_order: 5
   key: 5
   key_prefix:
-  marker: "•"
+  marker:
   part_no: 113 311 115 B
   part_no_norm: 113311115B
-  description: Needle bearing (3rd speed} - Main drive shaft ••
+  description: Needle bearing (3% speed} — Main drive shaft
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -716,11 +763,23 @@ rows:
       text: NL 5 “113311 115B Needle bearing (3% speed} — Main drive shaft .. 1
       continuation:
       min_conf: 108
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key: 5
+      key_prefix:
+      marker:
+      part_no: 119 311 115B
+      description: Needle bearing (3% speed) ~ Main drive shaft
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: QL 5 119 311 115B Needle bearing (3% speed) ~ Main drive shaft ..
+      continuation:
+      min_conf: 108
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -735,10 +794,10 @@ rows:
   row_order: 6
   key: 6
   key_prefix:
-  marker: "•"
+  marker: "*"
   part_no: 113 311 123
   part_no_norm: '113311123'
-  description: Ball bearing - Mein drive shaft
+  description: Ball bearing - Main drive shaft
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -782,11 +841,23 @@ rows:
       text: '6 = #113311 123 Ball bearing — Main drive shaft ................ 1'
       continuation:
       min_conf: 368
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key: 6
+      key_prefix:
+      marker: "*"
+      part_no: 113 311 123
+      description: Ball bearing — Main drive shatt cocecuceeueueues
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 6 *113 311 123 Ball bearing — Main drive shatt cocecuceeueueues
+      continuation:
+      min_conf: 368
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -801,7 +872,7 @@ rows:
   row_order: 7
   key: 7
   key_prefix:
-  marker: "•"
+  marker:
   part_no: 113 311 125
   part_no_norm: '113311125'
   description: Needle bearing - Main drive shaft
@@ -848,13 +919,23 @@ rows:
       text: '7 #113 341125 Needle bearing ~ Main drive shaft ............. 1'
       continuation:
       min_conf: 369
-  disagreements:
-  - part_no
-  - marker
-  confidence: needs checking
+    third:
+      key: 7
+      key_prefix:
+      marker:
+      part_no: '113311125'
+      description: "== Needle bearing ~ Main drive shaft"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 7 113311125 == Needle bearing ~ Main drive shaft .............
+      continuation:
+      min_conf: 369
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -869,9 +950,9 @@ rows:
   row_order: 8
   key: 8
   key_prefix:
-  marker: "•"
-  part_no: 113 311 141
-  part_no_norm: '113311141'
+  marker:
+  part_no: 113 311 144
+  part_no_norm: '113311144'
   description: Lock bolt for needle bearing on main drive shaft
   quantity: '1'
   applicability:
@@ -916,13 +997,23 @@ rows:
       text: '8. #113 311 144 Lock bolt for neadle bearing on main drive shaft 1'
       continuation:
       min_conf: 373
-  disagreements:
-  - part_no
-  - marker
-  confidence: needs checking
+    third:
+      key: 8
+      key_prefix:
+      marker:
+      part_no: 113 311 144
+      description: Lock bolt for neadle bearing on main drive shaft
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: '8. #113 311 144 Lock bolt for neadle bearing on main drive shaft'
+      continuation:
+      min_conf: 373
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -937,10 +1028,10 @@ rows:
   row_order: 9
   key: 9
   key_prefix:
-  marker: "•"
+  marker:
   part_no: 113 311 151
   part_no_norm: '113311151'
-  description: Thrust washer for 4th gear on mein drive shaft
+  description: Thrust washer for 4th gear on main drive shaft
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -984,13 +1075,23 @@ rows:
       text: '9 #113311 154 Thrust washer for 4* gear on main drive shaft ... 1'
       continuation:
       min_conf: 368
-  disagreements:
-  - part_no
-  - marker
-  confidence: needs checking
+    third:
+      key: 9
+      key_prefix:
+      marker:
+      part_no: 113311 151
+      description: Thrust washer for 4t* gear on main drive shaft
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: '9 #113311 151 Thrust washer for 4t* gear on main drive shaft ...'
+      continuation:
+      min_conf: 368
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1005,7 +1106,7 @@ rows:
   row_order: 10
   key: 10
   key_prefix:
-  marker: "•"
+  marker:
   part_no: 113 309 381 A
   part_no_norm: 113309381A
   description: Lock plate - Main drive shaft
@@ -1052,11 +1153,23 @@ rows:
       text: 10 113309381A Lock plate — Main drive shaff ................. 1
       continuation:
       min_conf: 358
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key: 10
+      key_prefix:
+      marker:
+      part_no: 113309381 A
+      description: Lock plate — Main drive shaft
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 10 "113309381 A Lock plate — Main drive shaft ...............5,
+      continuation:
+      min_conf: 358
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1071,7 +1184,7 @@ rows:
   row_order: 11
   key: 11
   key_prefix:
-  marker: "•"
+  marker: "*"
   part_no: 113 309 385
   part_no_norm: '113309385'
   description: Nut - Main drive shaft
@@ -1118,11 +1231,23 @@ rows:
       text: '11 #113 309 385 Nut — Main drive shaft ............cccceeeeeees 1'
       continuation:
       min_conf: 355
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key: 11
+      key_prefix:
+      marker: "*"
+      part_no: 113 309 385
+      description: Nut — Main drive shaft
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 11 *113 309 385 Nut — Main drive shaft ......... 00. ce ccs eeeenes
+      continuation:
+      min_conf: 355
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1137,7 +1262,7 @@ rows:
   row_order: 12
   key: 12
   key_prefix:
-  marker: "•"
+  marker:
   part_no: 113 311 161
   part_no_norm: '113311161'
   description: Reverse gear on main drive shaft
@@ -1188,11 +1313,23 @@ rows:
         —
         .
       min_conf: 358
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key: 12
+      key_prefix:
+      marker:
+      part_no: 113 311 161
+      description: Reverse gear on main drive shaft
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: '12 #113 311 161 Reverse gear on main drive shaft ..............'
+      continuation:
+      min_conf: 358
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1256,6 +1393,19 @@ rows:
         a
         uo,
       min_conf: 357
+    third:
+      key: 13
+      key_prefix:
+      marker:
+      part_no: N 124191
+      description: "— Lockring 19X1.2 DIN 471"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 13 N 124191 — Lockring 19X1.2 DIN 471 .......cccccecceeeees
+      continuation:
+      min_conf: 357
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1273,10 +1423,10 @@ rows:
   row_order: 14
   key: 14
   key_prefix:
-  marker: "•"
+  marker: "*"
   part_no: 113 311 219 A
   part_no_norm: 113311219A
-  description: Double htper roller bearing - Drive pinion
+  description: Double taper roller bearing - Drive pinion
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -1320,11 +1470,23 @@ rows:
       text: ": 14 113311219 A = Double taper roller bearing ~— Drive pinion ...... 1 , ."
       continuation:
       min_conf: 112
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key: 14
+      key_prefix:
+      marker: "*"
+      part_no: 113311219A
+      description: Double taper roller bearing — Drive pinion
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: S 14 | *113.311219A Double taper roller bearing — Drive pinion ......
+      continuation:
+      min_conf: 113
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1342,7 +1504,7 @@ rows:
   marker: "•"
   part_no: 113 311 221 A
   part_no_norm: 113311221A
-  description: Thrust washer between 1st gear and beairing
+  description: Thrust washer between 1% gear and bearing
   quantity: '1'
   applicability: Cl E .
   applicability_inline: false
@@ -1389,6 +1551,19 @@ rows:
       continuation: |-
         E
         3 .
+      min_conf: 117
+    third:
+      key: 15
+      key_prefix:
+      marker: "*"
+      part_no: 113311221A
+      description: "— Thrust washer between 18t gear and bearing benee"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "> 15 *113311221A — Thrust washer between 18t gear and bearing benee"
+      continuation:
       min_conf: 117
   disagreements: []
   confidence: readings agree
@@ -1460,14 +1635,23 @@ rows:
         3
         &
       min_conf: 112
-  disagreements:
-  - part_no
-  - key
-  confidence: needs checking
+    third:
+      key: 16
+      key_prefix:
+      marker:
+      part_no: 113311223 A
+      description: Thrust ring — Bearing
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "& 16. 113311223 A Thrust ring — Bearing ....-....seseer eres eeees"
+      continuation:
+      min_conf: 111
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  - key_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1482,10 +1666,10 @@ rows:
   row_order: 17
   key: 17
   key_prefix:
-  marker: "•"
+  marker:
   part_no: 113 311 225
   part_no_norm: '113311225'
-  description: Lock plate for clrclip
+  description: Lock plate for circlip
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -1529,11 +1713,23 @@ rows:
       text: 'a 17) #113311 225 Lock plate for circlip ................eeeeeeee 2'
       continuation:
       min_conf: 111
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key: 17
+      key_prefix:
+      marker:
+      part_no: 113 311 225
+      description: "| Lock plate for circlilp"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: a 17 113 311 225 | Lock plate for circlilp ............. cece eee eeee
+      continuation:
+      min_conf: 111
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1548,7 +1744,7 @@ rows:
   row_order: 18
   key: 18
   key_prefix:
-  marker: "•"
+  marker:
   part_no: 113 311 215
   part_no_norm: '113311215'
   description: Bolt, hex. - Ball bearing thrust ring
@@ -1595,15 +1791,23 @@ rows:
       text: '18 9 #913. 311 215 Bolt, hex. — Ball bearing thrust ring ............. 4'
       continuation:
       min_conf: 355
-  disagreements:
-  - part_no
-  - marker
-  - key
-  confidence: needs checking
+    third:
+      key: 18
+      key_prefix:
+      marker:
+      part_no: 113311 215
+      description: Bolt, hex. — Ball bearing thrust ring bene e ee en eens
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 18 “113.311 215 Bolt, hex. — Ball bearing thrust ring bene e ee en eens
+      continuation:
+      min_conf: 356
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - marker_differs
-  - key_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1621,7 +1825,7 @@ rows:
   marker: "•"
   part_no: 113 311 227 B
   part_no_norm: 113311227B
-  description: Needle bearing (1st gear} - Drive pinion
+  description: Needle bearing (1° gear) — Drive pinion
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -1665,6 +1869,19 @@ rows:
       text: 19° *113.311227B =Needie bearing (1° gear) ~ Drive pinion ........ 1
       continuation:
       min_conf: 365
+    third:
+      key: 19
+      key_prefix:
+      marker:
+      part_no: 113311227B
+      description: Needle bearing (1° gear) — Drive pinion
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 19° 113311227B Needle bearing (1° gear) — Drive pinion ........
+      continuation:
+      min_conf: 365
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1685,7 +1902,7 @@ rows:
   marker:
   part_no: 413 311 229
   part_no_norm: '413311229'
-  description: Thrust washer between needle bearing |
+  description: Thrust washer between needle bearing
   quantity:
   applicability: |-
     and round nut
@@ -1735,6 +1952,23 @@ rows:
         and round nut
         ‘
       min_conf: 287
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 311 229
+      description: "- Thrust washer between needle bearing . veeeveenee"
+      quantity: '1'
+      applicability: |-
+        and round nut 2
+        %
+      applicability_inline: false
+      type_and_model:
+      text: "#113 311 229 - Thrust washer between needle bearing . veeeveenee 1"
+      continuation: |-
+        and round nut 2
+        %
+      min_conf: 415
   disagreements:
   - part_no
   - key
@@ -1760,7 +1994,7 @@ rows:
   marker:
   part_no: 113 311 230
   part_no_norm: '113311230'
-  description: Shim 0.45 mm - Clutch gear (1st speed)
+  description: Shim from 0.45 Chassis mm — No. Clutch 216023528 gear (1 speed)
   quantity: "×"
   applicability: from Chassis No. 216 023 528
   applicability_inline: false
@@ -1808,6 +2042,19 @@ rows:
       text: 113 311 230 Shim from 0.45 Chassis mm - No. Clutch 216 023 gear 528 (15 speed) teseseee &
       continuation:
       min_conf: 423
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '113311230'
+      description: "- Shim from 0.45 Chassis mm — No. Clutch 216023528 goar (1 speed)"
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model: ": ae | . oe Oy a"
+      text: 'om me 113311230 - Shim from 0.45 Chassis mm — No. Clutch 216023528 goar (1 speed) ......... | x : ae | . oe Oy a'
+      continuation:
+      min_conf: 291
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1872,11 +2119,23 @@ rows:
       text: am 493- 314 231 Shim 0.10 mm ~ Clutch gear (15t speed) .......... X>
       continuation: up to Chassis No. 216 023 527
       min_conf: 286
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '113311231'
+      description: ". Shim 0.10 mm — Clutch gear (1 speed)"
+      quantity:
+      applicability: up to Chassis No. 216 023 527 |
+      applicability_inline: false
+      type_and_model:
+      text: "= oe 113311231 . Shim 0.10 mm — Clutch gear (1 speed) .........."
+      continuation: up to Chassis No. 216 023 527 |
+      min_conf: 286
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1894,7 +2153,7 @@ rows:
   marker: "*"
   part_no: 113 311 231 A
   part_no_norm: 113311231A
-  description: Shim 0.50 mm - Cfotch gear (1 81 s.peed)
+  description: Shim 0.50 mm - Clutch gear (1 81 speed)
   quantity: "×"
   applicability: from Chassis No. 216 023 528
   applicability_inline: false
@@ -1946,6 +2205,21 @@ rows:
       text: 21 *113311231A — Shim 0.50 mm — Clutch gear (1 speed) .......... Xx -
       continuation: from Chassis. No. 216 023 528 ‘
       min_conf: 282
+    third:
+      key: 21
+      key_prefix:
+      marker:
+      part_no: 113 311231 A
+      description: Shim _ from 0.50 Chassis mm — No. Clutch 216 gear 023 528 (18 speed)
+      quantity:
+      - "×"
+      - '7'
+      applicability:
+      applicability_inline: false
+      type_and_model: "| : | oe a"
+      text: '21 . . #113 311231 A Shim _ from 0.50 Chassis mm — No. Clutch 216 gear 023 528 (18 speed) .......... - x 7 | : | oe a'
+      continuation:
+      min_conf: 274
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1966,7 +2240,7 @@ rows:
   marker:
   part_no: 113 311 232
   part_no_norm: '113311232'
-  description: Shim 0.15 mm - Clutch gear (1st speed)
+  description: Shim 0.15 mm — Clutch gear (1% speed)
   quantity: "×"
   applicability: up to Chassis No. 216 023 527
   applicability_inline: false
@@ -2018,11 +2292,25 @@ rows:
         ,
         up to Chassis No. 216 023 527 .
       min_conf: 480
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '113311232'
+      description: ". Shim 0.15 mm — Clutch gear (1 speed)"
+      quantity: "×"
+      applicability: up to Chassis No. 216 023 527 aan |
+      applicability_inline: false
+      type_and_model: |-
+        | _
+        a
+      text: “= "113311232 . Shim 0.15 mm — Clutch gear (1 speed)... x | _
+      continuation: up to Chassis No. 216 023 527 aan | a
+      min_conf: 284
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2040,7 +2328,7 @@ rows:
   marker:
   part_no: 113 311 232 A
   part_no_norm: 113311232A
-  description: Shim 0.55 mm - Oufch gear (1st speed)
+  description: Shim 0.55 mm — Clutch gear (18t speed)
   quantity: "×"
   applicability: from Chassis No. 216 023 528 ·
   applicability_inline: false
@@ -2088,6 +2376,19 @@ rows:
       text: "= 113311232A Shim 0.55 mm — Clutch gear (18t speed) ......... . x"
       continuation: from Chassis No. 216 023 528
       min_conf: 290
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113  311232 A
+      description: "\"from Shim 0.55 Chassis mm — No. Clutch 216 023 gear 528 (15t speed) seceseeee"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 'om | #113. . 311232 A "from Shim 0.55 Chassis mm — No. Clutch 216 023 gear 528 (15t speed) seceseeee &'
+      continuation:
+      min_conf: 279
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2108,7 +2409,7 @@ rows:
   marker: "*"
   part_no: 113 311 233
   part_no_norm: '113311233'
-  description: Shim 0.20 mm - Clutch gear (1 s:t speed)
+  description: Shim 0.20 mm -- Clutch gear (1% speed)
   quantity: "×"
   applicability: up to Chassis No. 216 023 527
   applicability_inline: false
@@ -2156,6 +2457,21 @@ rows:
       text: "= *413311 233 Shim 0.20 mm -- Clutch gear (1% speed) .... ceeeas x"
       continuation: up to Chassis No. 216 023 527
       min_conf: 301
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 443311 233
+      description: Shim 0.20 mm -- Clutch gear (1% speed)
+      quantity: "×"
+      applicability: ": up to Chassis No. 216 023 527 © : . ce"
+      applicability_inline: false
+      type_and_model: |-
+        a we
+        _ . ee
+      text: "“= ¥443311 233 Shim 0.20 mm -- Clutch gear (1% speed) .... ae x a we"
+      continuation: ": up to Chassis No. 216 023 527 © : . ce _ . ee"
+      min_conf: 296
   disagreements:
   - part_no
   confidence: needs checking
@@ -2178,7 +2494,7 @@ rows:
   marker: "*"
   part_no: 113 311 233 A
   part_no_norm: 113311233A
-  description: Shim 0.60 mm - Clutch gea,r (1 61 speed)
+  description: Shim 0.60 mm - Clutch gear (1 61 speed)
   quantity: "×"
   applicability: from Chassis No. 216 023 528
   applicability_inline: false
@@ -2226,6 +2542,23 @@ rows:
       text: "~ — *113311233A — Shim 0.60 mm — Clutch gear (18t speed) ........... X"
       continuation: 'from Chassis No. 216 023 528 :'
       min_conf: 291
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '113311233'
+      description: Shim 0.60 mm ~ Clutch gear (15t speed)
+      quantity: "×"
+      applicability: |-
+        | |
+        from Chassis No. 216 023 528
+      applicability_inline: false
+      type_and_model:
+      text: = "113311233 Shim 0.60 mm ~ Clutch gear (15t speed) ........... x
+      continuation: |-
+        | |
+        from Chassis No. 216 023 528
+      min_conf: 280
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2243,7 +2576,7 @@ rows:
   row_order: 9
   key:
   key_prefix:
-  marker: "*"
+  marker:
   part_no: 113 311 234
   part_no_norm: '113311234'
   description: Shim 0.25 mm - Clutch gear {1 81 speed)
@@ -2296,11 +2629,23 @@ rows:
       text: "- 113311234 Shim 0.25 mm — Clutch gear (1% speed) .......... x _"
       continuation: "° up to Chassis No. 216 023 527 a"
       min_conf: 293
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '113311234'
+      description: Shim 0.25 mm — Clutch gear (18 speed)
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model: ":"
+      text: "= 113311234 Shim 0.25 mm — Clutch gear (18 speed) ......... x :"
+      continuation:
+      min_conf: 277
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2315,10 +2660,10 @@ rows:
   row_order: 10
   key:
   key_prefix:
-  marker: "*"
+  marker:
   part_no: 113 311 234 A
   part_no_norm: 113311234A
-  description: Shim 0.65 mm - Clutch gear (1 sl :.peed)
+  description: Shim 0,65 mm — Clutch gear (18' speed)
   quantity: "×"
   applicability: from Chassis No, 216 023 528
   applicability_inline: false
@@ -2362,11 +2707,23 @@ rows:
       text: "#113 311234A = Shim 0,65 mm — Clutch gear (18' speed) ........."
       continuation: from Chassis No, 216 023 528
       min_conf: 411
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113311234A
+      description: Shim 0,65 mm — Clutch gear (1% speed)
+      quantity:
+      applicability: a | from Chassis No, 216 023 528 .
+      applicability_inline: false
+      type_and_model: "| | OO"
+      text: "= #113311.234A Shim 0,65 mm — Clutch gear (1% speed) .........0-X | | OO"
+      continuation: a | from Chassis No, 216 023 528 .
+      min_conf: 292
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2384,7 +2741,7 @@ rows:
   marker:
   part_no: 113 311 235
   part_no_norm: '113311235'
-  description: Shim 0.30 mm - Clutch gea,r (1st speed)
+  description: Shim 0.30 mm — Clutch gear (18 speed)
   quantity: "×"
   applicability: up to Chassis No. 216 023 527
   applicability_inline: false
@@ -2438,6 +2795,29 @@ rows:
       text: 413 311 235 Shim 0.30 mm — Clutch gear (18 speed) ......... x —
       continuation: up to Chassis No. 216 023 527
       min_conf: 410
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '9413311235'
+      description: Shim 0.30 mm — Clutch gear (18 speed)
+      quantity:
+      applicability: |-
+        | |
+        up to Chassis No. 216 023 527 |
+        >
+      applicability_inline: false
+      type_and_model: |-
+        _ _
+        |
+        NN
+      text: "~ 9413311235 Shim 0.30 mm — Clutch gear (18 speed) .......... _ _"
+      continuation: |-
+        | |
+        |
+        up to Chassis No. 216 023 527 |
+        > NN
+      min_conf: 292
   disagreements:
   - part_no
   confidence: needs checking
@@ -2460,7 +2840,7 @@ rows:
   marker:
   part_no: 113 311 235 A
   part_no_norm: 113311235A
-  description: Shim 0.70 mm - Clutch gea.r (1st speed)
+  description: Shim 0.70 mm - Clutch gear (1st speed)
   quantity: "×"
   applicability: from Chassis No. 216 023 528
   applicability_inline: false
@@ -2508,6 +2888,19 @@ rows:
       text: — "113311235A Shim 0.70 mm — Clutch gear (18t speed) ........ Lx
       continuation: from Chassis No. 216 023 528
       min_conf: 292
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 9413311 235A
+      description: Shim 0.70 mm — Clutch gear (15 speed) Liceeesee
+      quantity: "×"
+      applicability: from Chassis No. 216 023 528
+      applicability_inline: false
+      type_and_model: ","
+      text: 9413311 235-A Shim 0.70 mm — Clutch gear (15 speed) Liceeesee x ,
+      continuation: from Chassis No. 216 023 528
+      min_conf: 436
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2580,12 +2973,23 @@ rows:
       text: '9493-311 236 Shim 0.40 mm — Clutch gear (18 speed) ......... x : : —'
       continuation: up to Chassis No. 216 023 527 a
       min_conf: 388
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 311236
+      description: Shim 0.40 mm — Clutch gear (1 speed) |
+      quantity: "×"
+      applicability: up to Chassis No. 216 023 527
+      applicability_inline: false
+      type_and_model: a oe a
+      text: "“= - 113 311236 Shim 0.40 mm — Clutch gear (1 speed) | .......... DS x a oe a"
+      continuation: up to Chassis No. 216 023 527
+      min_conf: 289
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2603,7 +3007,7 @@ rows:
   marker:
   part_no: 113 311 236 A
   part_no_norm: 113311236A
-  description: Shim 0.80 mm - Clutch geair (1st speed)
+  description: Shim 0.80 mm - Clutch gear (1st speed)
   quantity: "×"
   applicability: from Chassis No. 216 023 528
   applicability_inline: false
@@ -2651,6 +3055,21 @@ rows:
       text: "\"#113 311 236A = Shim 0.80 mm — Clutch gear (18t speed) ........."
       continuation: from Chassis No. 216 023 528
       min_conf: 392
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 311 236 A
+      description: "= Shim 0.80 mm — Clutch gear {1%t speed)"
+      quantity: "×"
+      applicability: from Chassis No. 216023528
+      applicability_inline: false
+      type_and_model: |-
+        oo, . vee
+        | ae
+      text: "“113 311 236 A = Shim 0.80 mm — Clutch gear {1%t speed) ......... x oo, . vee"
+      continuation: from Chassis No. 216023528 | ae
+      min_conf: 404
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2671,13 +3090,14 @@ rows:
   marker:
   part_no: 113 311 238
   part_no_norm: '113311238'
-  description: Shim 0.75 mm - Clutch gear (1st speed)
+  description: Shim 0.75 mm — Clutch gear speed)
   quantity: "×"
-  applicability: |-
-    from Chassis No. 216 02,528
-    ~t
+  applicability: from Chassis No. 216 023,528
   applicability_inline: false
   chassis_from:
+    printed: 216 023
+    seq: 216023
+    format: 6-digit
   chassis_to:
   chassis_ranges:
   option_codes: []
@@ -2721,11 +3141,23 @@ rows:
       text: 113311238 = Shim 0.75 mm — Clutch gear(1* speed) .......... x
       continuation: "; from Chassis No. 216 023,528"
       min_conf: 487
-  disagreements:
-  - applicability
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '113311238'
+      description: a © Shim 0.75 mm — Clutch gear.(1® speed)
+      quantity: "×"
+      applicability: from Chassis No. 216 023,528
+      applicability_inline: false
+      type_and_model:
+      text: oe 113311238 a © Shim 0.75 mm — Clutch gear.(1® speed) .......... x
+      continuation: from Chassis No. 216 023,528
+      min_conf: 419
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2795,6 +3227,19 @@ rows:
         .
         ‘from Chassis No. 216 023 528
       min_conf: 291
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '113311239'
+      description: Shim 0.85 mm — Clutch gear (18 speed)
+      quantity: "×"
+      applicability: "‘from Chassis No. 216 023 528"
+      applicability_inline: false
+      type_and_model:
+      text: "= _ 113311239 Shim 0.85 mm — Clutch gear (18 speed) ......... x"
+      continuation: "‘from Chassis No. 216 023 528"
+      min_conf: 303
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2859,6 +3304,19 @@ rows:
       text: 22 113 311 237 Round nut — Drive pinion .............--....005 1
       continuation:
       min_conf: 379
+    third:
+      key: 22
+      key_prefix:
+      marker:
+      part_no: 113 311 237
+      description: Round nut — Drive pinion
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 22 113 311 237 Round nut — Drive pinion ...................4.. 1
+      continuation:
+      min_conf: 380
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2879,7 +3337,7 @@ rows:
   marker:
   part_no: 113 311 243
   part_no_norm: '113311243'
-  description: Clutch gear - 1st and 2nd speeds
+  description: Clutch gear — 18t and 24 speeds
   quantity: '1'
   applicability: up to Chassis No. 216 023 527
   applicability_inline: false
@@ -2927,6 +3385,19 @@ rows:
       text: "- 113 311 243 Clutch gear — 18t and 24 speeds .............-. 1"
       continuation: up to Chassis No. 216 023 527
       min_conf: 388
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 311 243
+      description: Clutch gear — 18t and 29 speeds
+      quantity: '12'
+      applicability: up to Chassis No. 216 023 527
+      applicability_inline: false
+      type_and_model:
+      text: "- 113 311 243 Clutch gear — 18t and 29 speeds ............... 12"
+      continuation: up to Chassis No. 216 023 527
+      min_conf: 388
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2947,7 +3418,7 @@ rows:
   marker:
   part_no: 113 311 243 A
   part_no_norm: 113311243A
-  description: Clutch gear - 1 st and 2nd speeds
+  description: Clutch gear — 1% and 2° speeds
   quantity: '1'
   applicability: from Chassis No. 216 023 528
   applicability_inline: false
@@ -2995,12 +3466,23 @@ rows:
       text: 230113311243 — Clutch gear — 18t and 2% speeds ............05. 1
       continuation: from Chassis No. 216 023 528
       min_conf: 537
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 23
+      key_prefix:
+      marker:
+      part_no: 113 311243 A
+      description: Clutch gear — 1% and 2° speeds
+      quantity: '1'
+      applicability: from Chassis No. 216 023 528
+      applicability_inline: false
+      type_and_model:
+      text: 23 113 311243 A Clutch gear — 1% and 2° speeds ........... eeae 1
+      continuation: from Chassis No. 216 023 528
+      min_conf: 379
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3066,6 +3548,19 @@ rows:
       text: "- 113 309 311 Snap ring — Shifting plate ..................... 2"
       continuation: up to Chassis No, 216 023 527
       min_conf: 388
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 309 311
+      description: Snap ring — Shifting plate
+      quantity: '2'
+      applicability: up to Chassis No, 216 023 527
+      applicability_inline: false
+      type_and_model:
+      text: "- 113 309 311 Snap ring — Shifting plate ........... been weees 2"
+      continuation: up to Chassis No, 216 023 527
+      min_conf: 388
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3086,7 +3581,7 @@ rows:
   marker:
   part_no: 113 309 313
   part_no_norm: '113309313'
-  description: Shifting plate - 1st and 2f1d gears
+  description: Shifting plate - 18 and 274 gears
   quantity: '3'
   applicability: up to Chassis No. 216 023 527
   applicability_inline: false
@@ -3132,6 +3627,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "~ 113 309 313 Shifting plate - 18 and 274 gears .............5. 3"
+      continuation: up to Chassis No. 216 023 527
+      min_conf: 387
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 309 313
+      description: Shifting plate — 18t and 2"4 gears Leceeeeeeeeeees
+      quantity: '3'
+      applicability: up to Chassis No. 216 023 527
+      applicability_inline: false
+      type_and_model:
+      text: '- 113 309 313 Shifting plate — 18t and 2"4 gears Leceeeeeeeeeees 3'
       continuation: up to Chassis No. 216 023 527
       min_conf: 387
   disagreements: []
@@ -3202,11 +3710,23 @@ rows:
       text: 24 =~ 143311245 Shifting plate — 18t and 2"4 gears .............00. 3
       continuation:
       min_conf: 363
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 311 245
+      description: Shifting plate — 18" and 2"d gears Leeuaeeeaeeees
+      quantity: '3'
+      applicability: "~~ from Chassis No. 216 023 528"
+      applicability_inline: false
+      type_and_model:
+      text: . 2h 113 311 245 Shifting plate — 18" and 2"d gears Leeuaeeeaeeees 3
+      continuation: "~~ from Chassis No. 216 023 528"
+      min_conf: 82
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3277,7 +3797,7 @@ rows:
   marker:
   part_no: 113 311 247
   part_no_norm: '113311247'
-  description: Synchronizer stop ring - 1st speed (3 mm shoulder)
+  description: Synchronizer stop ring — 1% speed (3 mm shoulder)
   quantity: '1'
   applicability: up to Chassis No. 867 436
   applicability_inline: false
@@ -3324,6 +3844,19 @@ rows:
       text: "- 113 311 247 Synchronizer stop ring — 1% speed (3 mm shoulder) 1"
       continuation: up to Chassis No. 867 436
       min_conf: 387
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 311 247
+      description: Synchronizer stop ring — 1®* speed (3 mm shoulder)
+      quantity: '1'
+      applicability: up fo Chassis No. 867 436
+      applicability_inline: false
+      type_and_model:
+      text: "- 113 311 247 Synchronizer stop ring — 1®* speed (3 mm shoulder) 1"
+      continuation: up fo Chassis No. 867 436
+      min_conf: 388
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3344,7 +3877,7 @@ rows:
   marker:
   part_no: 113 311 247 A
   part_no_norm: 113311247A
-  description: Synchronizer stop ring - t et speed
+  description: Synchronizer stop ring - 12 speed et
   quantity: '1'
   applicability: |-
     (5 mm shoulder)
@@ -3405,6 +3938,23 @@ rows:
         {5 mm shoulder)
         from Chassis No. 867 437 up to 216 023 527
       min_conf: 385
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 311 247A
+      description: Synchronizer stop ring — {2 speed eee eee e
+      quantity: '1'
+      applicability: |-
+        (5 mm shoulder) 437,
+        from Chassis No. 867 up to 216 023 527
+      applicability_inline: false
+      type_and_model:
+      text: "- 113 311 247A Synchronizer stop ring — {2 speed eee eee e anne 1"
+      continuation: |-
+        (5 mm shoulder) 437,
+        from Chassis No. 867 up to 216 023 527
+      min_conf: 385
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3425,7 +3975,7 @@ rows:
   marker:
   part_no: 113 311 247 B
   part_no_norm: 113311247B
-  description: Synchronizer stop ring - fet speed
+  description: Synchronizer stop ring - 1% speed
   quantity: '1'
   applicability: from Chassis No. 216 023 528
   applicability_inline: false
@@ -3473,6 +4023,19 @@ rows:
       text: 25 113311247B Synchronizer stop ring - 1% speed .............. 1
       continuation: from Chassis No. 216 023 528
       min_conf: 376
+    third:
+      key: 25
+      key_prefix:
+      marker:
+      part_no: 113311247B
+      description: Synchronizer stop ring — 18 speed
+      quantity: '1'
+      applicability: ". from Chassis No. 216 023 528"
+      applicability_inline: false
+      type_and_model:
+      text: 25 113311247B Synchronizer stop ring — 18 speed .............. 1
+      continuation: ". from Chassis No. 216 023 528"
+      min_conf: 376
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3488,7 +4051,7 @@ rows:
   printed_page:
   pdf_page: 240
   row_order: 11
-  key: 2
+  key: 26
   key_prefix:
   marker:
   part_no: 113 311 249
@@ -3506,7 +4069,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill27-k2
+  position: ill27-k26
   position_status: suggested
   bbox_px:
   - 327
@@ -3541,11 +4104,23 @@ rows:
       text: 26 113.311 249 Snap ring — Shifting plate ...............2..0.. 2
       continuation: from Chassis No. 216 023 528
       min_conf: 376
-  disagreements:
-  - key
-  confidence: needs checking
+    third:
+      key: 26
+      key_prefix:
+      marker:
+      part_no: 113311 249
+      description: Snap ring — Shifting plate
+      quantity: '2'
+      applicability: ". from Chassis No. 216 023 528"
+      applicability_inline: false
+      type_and_model:
+      text: 26 113.311 249 Snap ring — Shifting plate ................ eves 2
+      continuation: ". from Chassis No. 216 023 528"
+      min_conf: 377
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - key_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3572,7 +4147,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill27-k2
+  position: ill27-k26
   position_status: suggested
   bbox_px:
   - 344
@@ -3605,6 +4180,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "~ 113 311 251A Gear (1% speed) on drive pinion ..............-- 1"
+      continuation: up to Chassis No. 216 023 527
+      min_conf: 385
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 311251A
+      description: "— Gear (18 speed) on drive pinion"
+      quantity: '1'
+      applicability: up to Chassis No. 216 023 527
+      applicability_inline: false
+      type_and_model:
+      text: "- 113 311251A — Gear (18 speed) on drive pinion ................ 1"
       continuation: up to Chassis No. 216 023 527
       min_conf: 385
   disagreements: []
@@ -3675,6 +4263,19 @@ rows:
       text: NL 27 113311251B Gear (18t speed) on drive pinion .........-.+025 1
       continuation: from Chassis No. 216 023 528
       min_conf: 105
+    third:
+      key: 27
+      key_prefix:
+      marker:
+      part_no: 113 311251B
+      description: Gear (18t speed) on drive pinion scene eeeeenr
+      quantity: '1'
+      applicability: from Chassis No. 216 023 528
+      applicability_inline: false
+      type_and_model:
+      text: "\\ 27 113 311251B Gear (18t speed) on drive pinion scene eeeeenr eres 1"
+      continuation: from Chassis No. 216 023 528
+      min_conf: 105
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3739,6 +4340,19 @@ rows:
       text: 28 113311255A Operating sleeve — 18t and 294 speeds ......... 1
       continuation: "(for use with 113 311 531 B only)"
       min_conf: 377
+    third:
+      key: 28
+      key_prefix:
+      marker:
+      part_no: 113311255A
+      description: Operating sleeve — 18t and 2" speeds
+      quantity: '1'
+      applicability: "| (for use with 113 311531 B only)"
+      applicability_inline: false
+      type_and_model:
+      text: 28 113311255A Operating sleeve — 18t and 2" speeds ......... 1
+      continuation: "| (for use with 113 311531 B only)"
+      min_conf: 377
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3759,7 +4373,7 @@ rows:
   marker:
   part_no: 113 311 261
   part_no_norm: '113311261'
-  description: Gectr (2nd speed) on drive pinion
+  description: Gear (24 speed) on drive pinion
   quantity: '1'
   applicability: up to Chassis No. 216 023 527
   applicability_inline: false
@@ -3806,6 +4420,23 @@ rows:
       type_and_model:
       text: "- 113 311 261 Gear (24 speed) on drive pinion’ ............... 1"
       continuation: up to Chassis No, 216 023 527
+      min_conf: 384
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 311 261
+      description: Gear (2"4 speed) en drive pinion
+      quantity:
+      applicability: |-
+        up to Chassis No. 216 023 527
+        —
+      applicability_inline: false
+      type_and_model:
+      text: '- 113 311 261: Gear (2"4 speed) en drive pinion ..............'
+      continuation: |-
+        up to Chassis No. 216 023 527
+        —
       min_conf: 384
   disagreements: []
   confidence: readings agree
@@ -3875,6 +4506,19 @@ rows:
       text: 29 113311 261A Gear (2"4 speed) on drive pinion ............... 1
       continuation: from Chassis No. 216 023 528
       min_conf: 376
+    third:
+      key: 29
+      key_prefix:
+      marker:
+      part_no: 113311 261A
+      description: Gear (2"4 speed) on drive pinion
+      quantity: '1'
+      applicability: from Chassis No. 216 023 528
+      applicability_inline: false
+      type_and_model:
+      text: 29 113311 261A Gear (2"4 speed) on drive pinion ............... 1
+      continuation: from Chassis No. 216 023 528
+      min_conf: 376
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3895,7 +4539,7 @@ rows:
   marker:
   part_no: 113 311 265 B
   part_no_norm: 113311265B
-  description: Needle bearing (2nd gear) on drive pinion
+  description: Needle bearing (24 gear) on drive pinion
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -3937,6 +4581,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 30 113311265B Needle bearing (24 gear) on drive pinion ....... 1
+      continuation:
+      min_conf: 374
+    third:
+      key: 30
+      key_prefix:
+      marker:
+      part_no: 113311265B
+      description: Needle bearing (2° gear) on drive pinion
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 30 113311265B Needle bearing (2° gear) on drive pinion ....... 1
       continuation:
       min_conf: 374
   disagreements: []
@@ -4007,6 +4664,19 @@ rows:
       text: 31 113 311269 Synchronizer stop ring — 2d speed © eee . ween ene 1
       continuation: "° from Chassis No. 216023528"
       min_conf: 372
+    third:
+      key: 31
+      key_prefix:
+      marker:
+      part_no: 113 311269
+      description: = Synchronizer stop ring-2"4 speed
+      quantity: '1'
+      applicability: 7 from Chassis No. 216 023 528
+      applicability_inline: false
+      type_and_model:
+      text: 31-113 311269 = Synchronizer stop ring-2"4 speed .............. 1
+      continuation: 7 from Chassis No. 216 023 528
+      min_conf: 446
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4074,6 +4744,19 @@ rows:
       text: "- 113 311 271 Spacer sleeve 36.3 mm for drive pinion .."
       continuation: "; up to Chassis No. 626 909"
       min_conf: 247
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 311 271
+      description: "' Spacer sleeve 36.3 mm for drive pinion"
+      quantity:
+      applicability: up to Chassis No. 626 909
+      applicability_inline: false
+      type_and_model:
+      text: "- 113 311 271 ' Spacer sleeve 36.3 mm for drive pinion"
+      continuation: up to Chassis No. 626 909
+      min_conf: 259
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4092,9 +4775,9 @@ rows:
   key: 32
   key_prefix:
   marker:
-  part_no: 113 311 171 A
-  part_no_norm: 113311171A
-  description: Spacer sfeeve 35.9 mm for drive pinion
+  part_no: 113 311 271 A
+  part_no_norm: 113311271A
+  description: Spacer sleeve 35.9 mm for drive pinion
   quantity: '1'
   applicability: from Chassis No. 626 910
   applicability_inline: false
@@ -4141,11 +4824,23 @@ rows:
       text: 32 113311271A = Spacer sleeve 35.9 mm for drive pinion ......... 1
       continuation: "; from Chassis No. 626 910"
       min_conf: 246
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 311271A
+      description: Spacer sleeve 35.9 mm for drive pinion
+      quantity: '1'
+      applicability: from Chassis No. 626 910
+      applicability_inline: false
+      type_and_model: "| t"
+      text: 113 311271A Spacer sleeve 35.9 mm for drive pinion ......... 1
+      continuation: from Chassis No. 626 910 | t
+      min_conf: 391
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4163,7 +4858,7 @@ rows:
   marker:
   part_no: 113 311 273
   part_no_norm: '113311273'
-  description: Washer (3rd gear) in drive pinion
+  description: Washer (3 gear) in drive pinion
   quantity: '1'
   applicability: up to Ch11ssis No. 626 909
   applicability_inline: false
@@ -4207,6 +4902,19 @@ rows:
       text: ". 113 311 273 Washer (3 gear) in drive pinion ............. 1"
       continuation:
       min_conf: 244
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '113311273'
+      description: Washer (3 gear) in drive pinion
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model: "|"
+      text: "= 113311273 Washer (3 gear) in drive pinion .....e.......0 4 |"
+      continuation:
+      min_conf: 243
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4259,6 +4967,19 @@ rows:
       text: co up to Chassis No. 626 909
       continuation:
       min_conf: 254
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 626 909
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: "|"
+      text: to _ up to Chassis No. 626 909 |
+      continuation:
+      min_conf: 254
   disagreements:
   - part_no
   confidence: needs checking
@@ -4282,7 +5003,7 @@ rows:
   marker:
   part_no: 113 311 275 A
   part_no_norm: 113311275A
-  description: Gear train (3rd speed)
+  description: Gear train (3 speed)
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -4326,12 +5047,23 @@ rows:
       text: 3300 113311275A — Gear train (3 speed) ...........00ccereeceeee 1
       continuation:
       min_conf: 248
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 3300 112311275A
+      description: Gear train (3 speed)
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model: "|"
+      text: 3300 112311275A Gear train (3 speed) ..........ccesecsecencae 4 |
+      continuation:
+      min_conf: 244
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - part_no_confirmed_elsewhere
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4349,7 +5081,7 @@ rows:
   marker:
   part_no: 113 311 281
   part_no_norm: '113311281'
-  description: Conc11ve washer between )rd 11nd 41h gears on
+  description: Concave washer between 3 and 4" gears on
   quantity: '1'
   applicability: |-
     drive pinion
@@ -4406,6 +5138,28 @@ rows:
         _ / drive pinion
         from Chassis No. 602 615 .
       min_conf: 253
+    third:
+      key: 34
+      key_prefix:
+      marker:
+      part_no: 493311 281
+      description: Concave washer between 3" and 4th gears on ..
+      quantity: '1'
+      applicability: |-
+        drive pinion
+        trom Chassis No. 602 615 |
+      applicability_inline: false
+      type_and_model: |-
+        ;
+        | a
+        : |
+        .
+      text: ~ 34 493311 281“) Concave washer between 3" and 4th gears on .. 1 ;
+      continuation: |-
+        drive pinion | a
+        trom Chassis No. 602 615 | : |
+        .
+      min_conf: 202
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4426,7 +5180,7 @@ rows:
   marker:
   part_no: 113 311 295
   part_no_norm: '113311295'
-  description: Synchronizer stop ring - 2nd, 3rd and 4th speeds ..
+  description: Synchronizer stop ring — 24, 3rd and 4th speeds..
   quantity: '3'
   applicability: "(3 mm shoulder) up to Chassis No, 867 436"
   applicability_inline: false
@@ -4470,6 +5224,27 @@ rows:
       text: "- 113 311 295 Synchronizer stop ring ~ 24, 3°4 and 4th speeds.. 3 a"
       continuation: "(3mm shoulder) up fo Chassis No, 8&7 436"
       min_conf: 260
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 3114 295
+      description: Synchronizer slop ring — 24, 3rd and 4th speeds..
+      quantity: '3'
+      applicability: |-
+        a
+        |
+        (3mm shoulder) up fo Chassis No, 847 436
+      applicability_inline: false
+      type_and_model: |-
+        . ee 7
+        |
+      text: "= 113 3114 295 Synchronizer slop ring — 24, 3rd and 4th speeds.. 3 . ee 7"
+      continuation: |-
+        a
+        |
+        (3mm shoulder) up fo Chassis No, 847 436 |
+      min_conf: 263
   disagreements:
   - applicability
   confidence: needs checking
@@ -4492,7 +5267,7 @@ rows:
   marker:
   part_no: 113 311 295 A
   part_no_norm: 113311295A
-  description: Synchronizer stop ring - 2nd, 3-rd 11nd 4th gears
+  description: Synchronizer stop ring ~ 24, 3° and 4 gears
   quantity: '3'
   applicability: |-
     (5 ,rm shoulder)
@@ -4549,6 +5324,30 @@ rows:
         : ~ (5 mm shoulder) .
         from Chassis No. 867 437 up to 216 023 527
       min_conf: 245
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 311295
+      description: Synchronizer stop ring ~ 24, 3° and 4 gears
+      quantity: '3'
+      applicability: |-
+        | | ~ (5 mm shoulder)
+        |
+        from Chassis No. 867 437 up to 216023 527
+      applicability_inline: false
+      type_and_model: |-
+        | oO
+        .
+        |
+      text: 113 311295 Synchronizer stop ring ~ 24, 3° and 4 gears ... 3 | oO
+      continuation: |-
+        .
+        | | ~ (5 mm shoulder)
+        |
+        from Chassis No. 867 437 up to 216023 527
+        |
+      min_conf: 383
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4569,7 +5368,7 @@ rows:
   marker:
   part_no: 113 311 295 A
   part_no_norm: 113311295A
-  description: Synchronizer stop ring - 3rd and 4th gean
+  description: Synchronizer stop ring - 3" and 4!" gears
   quantity: '2'
   applicability: |-
     (5 mm shoulder)
@@ -4623,6 +5422,32 @@ rows:
         : (5 mm shoulder)
         from Chassis No, 216023 528
       min_conf: 246
+    third:
+      key: 35
+      key_prefix:
+      marker:
+      part_no: 113311295A
+      description: Synchronizer stop ring - 3 and 4!" gears
+      quantity: '2'
+      applicability: |-
+        — | (5 mm shoulder) | :
+        | fram Chassis No. 216 023 528
+      applicability_inline: false
+      type_and_model: |-
+        ,
+        |
+        of
+        .
+        .
+        |
+      text: 35 = 113311295A Synchronizer stop ring - 3 and 4!" gears....... 2 | ,
+      continuation: |-
+        — | (5 mm shoulder) | : |
+        | fram Chassis No. 216 023 528 of
+        .
+        .
+        |
+      min_conf: 250
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4643,7 +5468,7 @@ rows:
   marker:
   part_no: 311 311 307 A
   part_no_norm: 311311307A
-  description: Clutch gear with oper11Hng sleeve for 3n1 and 4th
+  description: Clutch gear with operating sleeve for 34% and
   quantity: '1'
   applicability: gears
   applicability_inline: false
@@ -4691,11 +5516,23 @@ rows:
         ,
         : gears
       min_conf: 246
-  disagreements:
-  - quantity
-  confidence: needs checking
+    third:
+      key: 36
+      key_prefix:
+      marker:
+      part_no: 311311307A
+      description: "= Clutch gear with operating sleeve for 3% and"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "\"36 311311307A = Clutch gear with operating sleeve for 3% and 4% = 1"
+      continuation:
+      min_conf: 239
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - qty_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4713,7 +5550,7 @@ rows:
   marker:
   part_no: 113 309 311
   part_no_norm: '113309311'
-  description: Snap ring - ShiHing plate
+  description: Snap ring - Shifting plate
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -4757,6 +5594,19 @@ rows:
       text: 113 309 311 Snap ring — Shifting plate .................--.. 2 ‘
       continuation:
       min_conf: 385
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '113309311'
+      description: Snap ring — Shilting plate
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: 'oo :'
+      text: '113309311 Snap ring — Shilting plate .................--.. 2 oo :'
+      continuation:
+      min_conf: 449
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4777,7 +5627,7 @@ rows:
   marker:
   part_no: 113 309 313
   part_no_norm: '113309313'
-  description: Shifting pl11te - )rd and 4th gear
+  description: Shifting plate — 3° and 4" gears
   quantity: '3'
   applicability:
   applicability_inline: false
@@ -4819,6 +5669,19 @@ rows:
       applicability_inline: false
       type_and_model: a .
       text: 113309313 © Shiffing plate — 3° and 4" gears ....ec..ceee a .
+      continuation:
+      min_conf: 445
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '113309313'
+      description: Shifting plate — 3° and 4" gears
+      quantity: '3'
+      applicability:
+      applicability_inline: false
+      type_and_model: "| Oo ,"
+      text: 113309313 Shifting plate — 3° and 4" gears ....ecceeeeeee 3 | Oo ,
       continuation:
       min_conf: 445
   disagreements: []
@@ -4885,6 +5748,19 @@ rows:
       text: 113 311 321 Woodruff key 5X7.5 0.0... cece erence e eee x a
       continuation:
       min_conf: 385
+    third:
+      key: 39
+      key_prefix:
+      marker:
+      part_no: '113311321'
+      description: "= =Waoodrutf key 5X7.5 1.0"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: ". 4"
+      text: 39 113311321 = =Waoodrutf key 5X7.5 1.0... cece e eee eee . 4
+      continuation:
+      min_conf: 248
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4905,7 +5781,7 @@ rows:
   marker:
   part_no: 113 311 323
   part_no_norm: '113311323'
-  description: "' Woodruff key 5.03X7.5"
+  description: Woodruff key 5.03X7.5
   quantity: "×"
   applicability:
   applicability_inline: false
@@ -4949,6 +5825,19 @@ rows:
       text: 113311323. = Woodruff key 5.03X7.5 ......0.cccccccereeee ‘
       continuation:
       min_conf: 453
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '113311323'
+      description: Woodruff key 5.03X7.5 .0
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "= 113311323 Woodruff key 5.03X7.5 .0...0..0..0cccceseeee"
+      continuation:
+      min_conf: 254
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5013,6 +5902,25 @@ rows:
       text: "“40 113311325B Needle bearing (4% gear) — Main shaft ......... 1"
       continuation:
       min_conf: 246
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113311325B
+      description: Needle bearing (4 gear) ~ Main shaft
+      quantity:
+      applicability: |-
+        (= 113311341 Gear train (4 speed) .........00000cceceeeeee
+        a up to Chassis No. 614 455
+      applicability_inline: false
+      type_and_model: |-
+        :
+        | 8
+      text: '113311325B Needle bearing (4 gear) ~ Main shaft ..,...... 1 :'
+      continuation: |-
+        (= 113311341 Gear train (4 speed) .........00000cceceeeeee FO | 8
+        a up to Chassis No. 614 455
+      min_conf: 471
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5077,6 +5985,23 @@ rows:
       text: "= 113 311 341 Gear train (4! spaed) ..... 0.6.2... ec eee eee ee 1 . 5"
       continuation: up to Chassis No. 614 455
       min_conf: 255
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 311 341
+      description: Geor train (4 speed)
+      quantity: '1'
+      applicability: |-
+        .
+        from Chassis No. 614 456 .
+      applicability_inline: false
+      type_and_model:
+      text: 211 311 341 Geor train (4 speed) ...........eccceeceeees 1
+      continuation: |-
+        .
+        from Chassis No. 614 456 .
+      min_conf: 386
   disagreements:
   - applicability
   confidence: needs checking
@@ -5099,7 +6024,7 @@ rows:
   marker:
   part_no: 211 311 341
   part_no_norm: '211311341'
-  description: Gear train ( 41b speed)
+  description: Gear train (4% speed)
   quantity: '1'
   applicability: from Chassis No. 614 456
   applicability_inline: false
@@ -5146,11 +6071,27 @@ rows:
       text: el 204.314 341 Gear train (4% speed) ............cecceceeeee 1
       continuation: "— from Chassis No. 614 456"
       min_conf: 243
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 311 341
+      description: Geor train (4 speed)
+      quantity: '1'
+      applicability: |-
+        .
+        from Chassis No. 614 456 .
+      applicability_inline: false
+      type_and_model:
+      text: 211 311 341 Geor train (4 speed) ...........eccceeceeees 1
+      continuation: |-
+        .
+        from Chassis No. 614 456 .
+      min_conf: 386
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5212,6 +6153,19 @@ rows:
       text: 'ay: 113 311 361 Shim O15 mm ....0... cca cece eee ence e eens x i'
       continuation: for concave washer
       min_conf: 236
+    third:
+      key: 42
+      key_prefix:
+      marker:
+      part_no: '143314361'
+      description: Shim OAS mm
+      quantity:
+      applicability: for concave washer
+      applicability_inline: false
+      type_and_model: ": 8."
+      text: '42 143.314361— Shim OAS mm ....cecceccccecceseeeeceecenes & : 8.'
+      continuation: for concave washer
+      min_conf: 262
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5276,6 +6230,19 @@ rows:
       text: 22 = | *113 311 237 Round nut -- Drive pinion ...............0. 000 1
       continuation:
       min_conf: 335
+    third:
+      key: 22
+      key_prefix:
+      marker: "*"
+      part_no: 113 311 237
+      description: Round nut — Drive pinion
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 22 =| *113 311 237 Round nut — Drive pinion ..................006- 1
+      continuation:
+      min_conf: 335
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5293,10 +6260,10 @@ rows:
   row_order: 2
   key:
   key_prefix:
-  marker: "•"
+  marker: "*"
   part_no: 113 311 243
   part_no_norm: '113311243'
-  description: Clutch gear - 1st and 2nd speeds
+  description: Clutch gear — 18t and 294 speeds
   quantity: '1'
   applicability: up to Chassis No. 216 023 527
   applicability_inline: false
@@ -5344,11 +6311,23 @@ rows:
       text: "- | #113 311 243 Clutch gear — 18t and 294 speeds ............... 1"
       continuation: up to Chassis No. 216 023 527
       min_conf: 344
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 113 311 243
+      description: Clutch gear — 18t and 24 speeds
+      quantity: '1'
+      applicability: up to Chassis No. 216 023 527
+      applicability_inline: false
+      type_and_model:
+      text: "- | *113 311 243 Clutch gear — 18t and 24 speeds ............... 1"
+      continuation: up to Chassis No. 216 023 527
+      min_conf: 345
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5363,10 +6342,10 @@ rows:
   row_order: 3
   key: 23
   key_prefix:
-  marker: "•"
+  marker:
   part_no: 113 311 243 A
   part_no_norm: 113311243A
-  description: Clutch gear - 1st and 2nd speeds
+  description: Clutch gear — 18t and 299 speeds
   quantity: '1'
   applicability: from Chassis No. 216 023 528
   applicability_inline: false
@@ -5414,11 +6393,23 @@ rows:
       text: '23 | #113 311243A | Clutch gear — 18t and 2°49 speeds ............04- 1'
       continuation: from Chassis No. 216 023 528
       min_conf: 337
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key: 23
+      key_prefix:
+      marker:
+      part_no: 113 311243A
+      description: "| Clutch gear — 18t and 299 speeds"
+      quantity: '1'
+      applicability: from Chassis No. 216 023 528
+      applicability_inline: false
+      type_and_model:
+      text: '23 | #113 311243A | Clutch gear — 18t and 299 speeds ............... 1'
+      continuation: from Chassis No. 216 023 528
+      min_conf: 337
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5484,6 +6475,19 @@ rows:
       text: "- | *113 309 311 Snap ring — Shifting plate ................ 00065 2"
       continuation: up to Chassis No. 216 023 527
       min_conf: 347
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 113 309 311
+      description: Snap ring — Shifting plate
+      quantity: '2'
+      applicability: up to Chassis No. 216 023 527
+      applicability_inline: false
+      type_and_model:
+      text: "- | *113 309 311 Snap ring — Shifting plate ................ 0006 2"
+      continuation: up to Chassis No. 216 023 527
+      min_conf: 347
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5504,7 +6508,7 @@ rows:
   marker: "•"
   part_no: 113 309 313
   part_no_norm: '113309313'
-  description: Shifting plate - 1st and 2nd gears
+  description: Shifting plate — 18t and 29 gears
   quantity: '3'
   applicability: up lo Chassis No. 216 023 527
   applicability_inline: false
@@ -5548,6 +6552,19 @@ rows:
       text: "— | *113 309 313 Shifting plate — 18t and 2°94 gears ............... 3"
       continuation: up to Chassis No. 216 023 527
       min_conf: 348
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 113 309 313
+      description: Shifting plate — 18t and 29 gears
+      quantity: '3'
+      applicability: up to Chassis No. 216 023 527
+      applicability_inline: false
+      type_and_model:
+      text: "— | *113 309 313 Shifting plate — 18t and 29 gears ............... 3"
+      continuation: up to Chassis No. 216 023 527
+      min_conf: 348
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5568,7 +6585,7 @@ rows:
   marker: "*"
   part_no: 113 311 245
   part_no_norm: '113311245'
-  description: Shifting plate - 1st and 2nd gears
+  description: Shifting plate — 18t and 2° gears
   quantity: '3'
   applicability: "''-- from Chassis No. 216 023 528"
   applicability_inline: false
@@ -5616,11 +6633,23 @@ rows:
       text: '24 | #113 311 245 Shifting plate — 18t and 2°4 gears ..............4-. 3'
       continuation: from Chassis No. 216 023 528
       min_conf: 340
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key: 24
+      key_prefix:
+      marker: "*"
+      part_no: 113 311 245
+      description: Shifting plate — 18t and 2° gears
+      quantity: '3'
+      applicability: from Chassis No. 216 023 528
+      applicability_inline: false
+      type_and_model:
+      text: 24 | *113 311 245 Shifting plate — 18t and 2° gears ................ 3
+      continuation: from Chassis No. 216 023 528
+      min_conf: 340
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5685,6 +6714,19 @@ rows:
       text: "- | *113 311 247 Synchronizer stop ring — 18t speed (3 mm shoulder) | 1"
       continuation: up to Chassis No. 867 436
       min_conf: 350
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 113 311 247
+      description: Synchronizer stop ring — 18t speed (3 mm shoulder)
+      quantity: '1'
+      applicability: up to Chassis No. 867 436
+      applicability_inline: false
+      type_and_model:
+      text: "— | *113 311 247 Synchronizer stop ring — 18t speed (3 mm shoulder) | 1"
+      continuation: up to Chassis No. 867 436
+      min_conf: 351
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5705,7 +6747,7 @@ rows:
   marker: "*"
   part_no: 113 311 247 A
   part_no_norm: 113311247A
-  description: Synchronizer stop ring - 1st speed
+  description: Synchronizer stop ring — 18' speed
   quantity: '1'
   applicability: |-
     (5 mm shoulder)
@@ -5766,11 +6808,27 @@ rows:
         (5 mm shoulder)
         from Chassis No. 867 437 up to 216 023 527
       min_conf: 349
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113311 247A
+      description: Synchronizer stop ring — 18' speed
+      quantity: '1'
+      applicability: |-
+        (5 mm shoulder)
+        from Chassis No. 867 437 up to 216 023 527
+      applicability_inline: false
+      type_and_model:
+      text: "- | 113311 247A] Synchronizer stop ring — 18' speed .............. 1"
+      continuation: |-
+        (5 mm shoulder)
+        from Chassis No. 867 437 up to 216 023 527
+      min_conf: 350
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5788,7 +6846,7 @@ rows:
   marker: "*"
   part_no: 113 311 247 B
   part_no_norm: 113311247B
-  description: Synchronizer stop ring - 1st speed
+  description: Synchronizer stop ring — 18 speed
   quantity: '1'
   applicability: from Chassis No. 216 023 528
   applicability_inline: false
@@ -5834,6 +6892,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 25 *113 311247 B | Synchronizer stop ring — 18 speed .............. 1
+      continuation: from Chassis No. 216 023 528
+      min_conf: 340
+    third:
+      key: 25
+      key_prefix:
+      marker: "*"
+      part_no: 113 311 247B
+      description: "| Synchronizer stop ring — 1% speed"
+      quantity: '1'
+      applicability: from Chassis No. 216 023 528
+      applicability_inline: false
+      type_and_model:
+      text: 25 *113 311 247B | Synchronizer stop ring — 1% speed .............. 1
       continuation: from Chassis No. 216 023 528
       min_conf: 340
   disagreements: []
@@ -5904,6 +6975,19 @@ rows:
       text: 26 | *113 311 249 Snap ring — Shifting plate ...............-.000- 2
       continuation: from Chassis No. 216 023 528
       min_conf: 341
+    third:
+      key: 26
+      key_prefix:
+      marker: "*"
+      part_no: 113 311 249
+      description: Snap ring — Shifting plate
+      quantity: '2'
+      applicability: from Chassis No. 216 023 528
+      applicability_inline: false
+      type_and_model:
+      text: 26 | *113 311 249 Snap ring — Shifting plate ............. 00 eee 2
+      continuation: from Chassis No. 216 023 528
+      min_conf: 341
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5922,9 +7006,9 @@ rows:
   key:
   key_prefix:
   marker:
-  part_no: 113 311 251 A
-  part_no_norm: 113311251A
-  description: Gea,r (1st speed) on drive pinion
+  part_no: 113 311 251
+  part_no_norm: '113311251'
+  description: A] Gear (18 speed) on drive pinion
   quantity: '1'
   applicability: up to Chassis No. 216 023 527
   applicability_inline: false
@@ -5972,11 +7056,23 @@ rows:
       text: "- 113 311 251 A] Gear (18t speed) on drive pinion ................ 1"
       continuation: up fo Chassis No. 216 023 527
       min_conf: 351
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 311 251
+      description: A} Gear (18 speed) on drive pinion
+      quantity: '1'
+      applicability: up to Chassis No. 216 023 527
+      applicability_inline: false
+      type_and_model:
+      text: "- 113 311 251 A} Gear (18 speed) on drive pinion ................ 1"
+      continuation: up to Chassis No. 216 023 527
+      min_conf: 352
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6042,6 +7138,19 @@ rows:
       text: 27 | *113 311 251B | Gear (18t speed) on drive pinion ................ 1
       continuation: from Chassis No. 216 023 528
       min_conf: 343
+    third:
+      key: 27
+      key_prefix:
+      marker: "*"
+      part_no: 113 311 251B
+      description: "| Gear (18t speed) on drive pinion"
+      quantity: '1'
+      applicability: from Chassis No. 216 023 528
+      applicability_inline: false
+      type_and_model:
+      text: 27 | *113 311 251B | Gear (18t speed) on drive pinion ................ 1
+      continuation: from Chassis No. 216 023 528
+      min_conf: 343
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6062,7 +7171,7 @@ rows:
   marker:
   part_no: 113 311 255 A
   part_no_norm: 113311255A
-  description: Operating sleeve - 1st and 2nd speeds
+  description: Operating sleeve — 18t and 294 speeds
   quantity: '1'
   applicability: |-
     (for use with 113 311 531 B only)
@@ -6112,6 +7221,19 @@ rows:
       text: 28 113 311255A| Operating sleeve — 18t and 294 speeds ......... 1
       continuation: "(for use with 113 311 531 B only)"
       min_conf: 343
+    third:
+      key: 28
+      key_prefix:
+      marker:
+      part_no: 113 311255A
+      description: Operating sleeve — 18t and 24 speeds
+      quantity: '1'
+      applicability: "(for use with 113 311 531 B only)"
+      applicability_inline: false
+      type_and_model:
+      text: 28 113 311255A| Operating sleeve — 18t and 24 speeds ......... 1
+      continuation: "(for use with 113 311 531 B only)"
+      min_conf: 344
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6132,15 +7254,16 @@ rows:
   marker: "*"
   part_no: 113 311 261
   part_no_norm: '113311261'
-  description: Gear (2nd speed) on drive pinion
+  description: Gear (294 speed) on drive pinion
   quantity: '1'
-  applicability: |-
-    ~ up lo Chassis No. 216 023 527
-    Cl
-    ... .5
+  applicability: up to Chassis No. 216 023 527
   applicability_inline: false
   chassis_from:
   chassis_to:
+    printed: 216 023 527
+    seq:
+    format: 9-digit
+    note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
   chassis_ranges:
   option_codes: []
   type_and_model:
@@ -6185,11 +7308,23 @@ rows:
       text: "— | *113 311 261 Gear (294 speed) on drive pinion ............... 1"
       continuation: up to Chassis No. 216 023 527
       min_conf: 353
-  disagreements:
-  - applicability
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 113 311 261
+      description: Gear (24 speed) on drive pinion
+      quantity: '1'
+      applicability: up to Chassis No. 216 023 527
+      applicability_inline: false
+      type_and_model:
+      text: "— | *113 311 261 Gear (24 speed) on drive pinion ............... 1"
+      continuation: up to Chassis No. 216 023 527
+      min_conf: 353
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6207,7 +7342,7 @@ rows:
   marker: "*"
   part_no: 113 311 261 A
   part_no_norm: 113311261A
-  description: Gear (2nd speed) on drive pinion
+  description: Gear (24 speed) on drive pinion
   quantity: '1'
   applicability: |-
     "E
@@ -6261,6 +7396,19 @@ rows:
       text: 29 | *113 311 261A! Gear (24 speed) on drive pinion ............... 1
       continuation: from Chassis No. 216 023 528
       min_conf: 346
+    third:
+      key: 29
+      key_prefix:
+      marker: "*"
+      part_no: 113 311 261A
+      description: Gear (24 speed) on drive pinion
+      quantity: '1'
+      applicability: from Chassis No. 216 023 528
+      applicability_inline: false
+      type_and_model:
+      text: 29 | *113 311 261A] Gear (24 speed) on drive pinion ............... 1
+      continuation: from Chassis No. 216 023 528
+      min_conf: 346
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6281,7 +7429,7 @@ rows:
   marker: "*"
   part_no: 113 311 265 B
   part_no_norm: 113311265B
-  description: Needle bearing (2nd gea.r) on drive pinion
+  description: Needle bearing (24 gear) on drive pinion
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -6325,6 +7473,19 @@ rows:
       text: 30 *113 311 265 B Needle bearing (2"4 gear) on drive pinion ....... 1
       continuation:
       min_conf: 345
+    third:
+      key: 30
+      key_prefix:
+      marker: "*"
+      part_no: 113 311265B
+      description: Needie bearing (24 gear) on drive pinion
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 30. | *113 311265B} Needie bearing (24 gear) on drive pinion ....... 1
+      continuation:
+      min_conf: 345
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6345,7 +7506,7 @@ rows:
   marker: "*"
   part_no: 113 311 269
   part_no_norm: '113311269'
-  description: Synchronizer slop ring - 2nd speed
+  description: Synchronizer stop ring — 2" speed
   quantity: '1'
   applicability: from Chassis No. 216 023 528
   applicability_inline: false
@@ -6393,11 +7554,23 @@ rows:
       text: '31 | #113 311 269 Synchronizer stop ring — 2" speed .............. 1'
       continuation: from Chassis No. 216 023 528
       min_conf: 343
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key: 31
+      key_prefix:
+      marker: "*"
+      part_no: 113 311 269
+      description: Synchronizer stop ring — 2"4 speed
+      quantity: '1'
+      applicability: from Chassis No. 216 023 528
+      applicability_inline: false
+      type_and_model:
+      text: 31 *113 311 269 Synchronizer stop ring — 2"4 speed .............. 1
+      continuation: from Chassis No. 216 023 528
+      min_conf: 343
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6450,6 +7623,19 @@ rows:
       continuation: up to Chassis No. 626 909
       min_conf: 418
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 311 271
+      description: Spacer sleeve 36.3 mm for drive pinion
+      quantity: '1'
+      applicability: up to Chassis No. 626 909
+      applicability_inline: false
+      type_and_model:
+      text: "- 113 311 271 Spacer sleeve 36.3 mm for drive pinion ......... 1"
+      continuation: up to Chassis No. 626 909
+      min_conf: 290
+    third:
       key:
       key_prefix:
       marker:
@@ -6529,6 +7715,19 @@ rows:
       text: 32 | *113.311 271A | Spacer sleeve 35.9 mm for drive pinion ......... 1
       continuation: from Chassis No. 626 910
       min_conf: 284
+    third:
+      key: 32
+      key_prefix:
+      marker: "*"
+      part_no: 113 311 271 A
+      description: "| Spacer sleeve 35.9 mm for drive pinion"
+      quantity: '1'
+      applicability: from Chassis No. 626 910
+      applicability_inline: false
+      type_and_model:
+      text: 32, | *113 311 271 A | Spacer sleeve 35.9 mm for drive pinion ......... 1
+      continuation: from Chassis No. 626 910
+      min_conf: 284
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6596,6 +7795,19 @@ rows:
       text: "- 113 311 273 Washer (3'4 gear) in drive pinion ............. 1"
       continuation: up to Chassis No. 626 909
       min_conf: 291
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 311 273
+      description: Washer (3'4 gear) in drive pinion
+      quantity: '1'
+      applicability: up to Chassis No. 626 909
+      applicability_inline: false
+      type_and_model:
+      text: "- 113 311 273 Washer (3'4 gear) in drive pinion ............. 1"
+      continuation: up to Chassis No. 626 909
+      min_conf: 291
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6616,7 +7828,7 @@ rows:
   marker: "*"
   part_no: 113 311 275 A
   part_no_norm: 113311275A
-  description: Gear train (3•d speed)
+  description: Gear train (3 speed)
   quantity: '1'
   applicability: up to Chassis No. 614 455
   applicability_inline: false
@@ -6663,6 +7875,19 @@ rows:
       text: "- {*113311275A | Gear train (3 speed) ............ ccc cece eens 1"
       continuation: up to Chassis No. 614 455
       min_conf: 290
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 113311 275A
+      description: "| Gear train (3° speed)"
+      quantity: '1'
+      applicability: up to Chassis No. 614 455
+      applicability_inline: false
+      type_and_model:
+      text: "— |*113311 275A | Gear train (3° speed) ............ 00. cece eee 1"
+      continuation: up to Chassis No. 614 455
+      min_conf: 290
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6683,7 +7908,7 @@ rows:
   marker:
   part_no: 211 311 275
   part_no_norm: '211311275'
-  description: Gear train (3•d speed)
+  description: Gear train (3'¢ speed)
   quantity: '1'
   applicability: from Chassis No. 614 456 up to 216 190 000
   applicability_inline: false
@@ -6734,6 +7959,19 @@ rows:
       text: "- 211 311 275 Gear train (3'¢ speed) .......... 0. ee eee eee ee 1"
       continuation: from Chassis No. 614 456 up to 216 190 000
       min_conf: 290
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 311 275
+      description: Gear train (34 speed)
+      quantity: '1'
+      applicability: from Chassis No. 614 456 up to 216 190 000
+      applicability_inline: false
+      type_and_model:
+      text: "-_ 211 311 275 Gear train (34 speed) ...........-.0 cece eee ee 1"
+      continuation: from Chassis No. 614 456 up to 216 190 000
+      min_conf: 288
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6754,7 +7992,7 @@ rows:
   marker:
   part_no: 113 311 275 A
   part_no_norm: 113311275A
-  description: Gear train (3rd speed)
+  description: Gear train (3 speed)
   quantity: '1'
   applicability: from Chassis No. 217 000 001
   applicability_inline: false
@@ -6802,6 +8040,19 @@ rows:
       text: 33 113 311 275A | Gear train (3 speed) .............. 0c eee ee eee 1
       continuation: from Chassis No. 217 000 001
       min_conf: 281
+    third:
+      key: 33
+      key_prefix:
+      marker:
+      part_no: 113311 275A
+      description: "| Gear train (3 speed)"
+      quantity: '1'
+      applicability: from Chassis No. 217 000 001
+      applicability_inline: false
+      type_and_model:
+      text: 33. | 113311 275A | Gear train (3 speed) ............... eee eee eee 1
+      continuation: from Chassis No. 217 000 001
+      min_conf: 281
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6822,7 +8073,7 @@ rows:
   marker: "*"
   part_no: 113 311 281
   part_no_norm: '113311281'
-  description: Concave washer between 3rd and 4th gears on ..
+  description: Concave washer between 3" and 4th gears on
   quantity: '1'
   applicability: drve pinion from Chassis No. 602 615
   applicability_inline: false
@@ -6869,6 +8120,19 @@ rows:
       text: 34 *113 311 281 Concave washer between 3" and 4th gears on .. 1
       continuation: drve pinion from Chassis No. 602 615
       min_conf: 282
+    third:
+      key: 34
+      key_prefix:
+      marker: "*"
+      part_no: 113 311 281
+      description: Concave washer between 3" and 4th gears on ..
+      quantity: '1'
+      applicability: drve pinion from Chassis No. 602 615
+      applicability_inline: false
+      type_and_model:
+      text: 34 =| *113 311 281 Concave washer between 3" and 4th gears on .. 1
+      continuation: drve pinion from Chassis No. 602 615
+      min_conf: 282
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6889,7 +8153,7 @@ rows:
   marker: "*"
   part_no: 113 311 295
   part_no_norm: '113311295'
-  description: Synchronizer stop ring - 2nd, 3rd and 4th speeds ..
+  description: Synchronizer stop ring — 24, 3'4 and 4th speeds
   quantity: '3'
   applicability: "(3 mm shoulder) up to Chassis No. 867 436"
   applicability_inline: false
@@ -6936,6 +8200,19 @@ rows:
       text: "— | *113 311 295 Synchronizer stop ring — 24, 3'4 and 4th speeds .. 3"
       continuation: "(3 mm shoulder) up to Chassis No. 867 436"
       min_conf: 291
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 113 311 295
+      description: Synchronizer stop ring — 2°4, 3'4 and 4th speeds ..
+      quantity: '3'
+      applicability: "(3mm shoulder) up to Chassis No. 867 436"
+      applicability_inline: false
+      type_and_model:
+      text: "— | *113 311 295 Synchronizer stop ring — 2°4, 3'4 and 4th speeds .. 3"
+      continuation: "(3mm shoulder) up to Chassis No. 867 436"
+      min_conf: 291
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6956,7 +8233,7 @@ rows:
   marker: "*"
   part_no: 113 311 295 A
   part_no_norm: 113311295A
-  description: Synchronizer stop ring - 2nd, 3rd and 4th gears
+  description: Synchronizer stop ring — 294, 3" and 4th gears
   quantity: '3'
   applicability: |-
     (5 mm shoulder)
@@ -7017,6 +8294,23 @@ rows:
         (5 mm shoulder)
         from Chassis No. 867 437 up to 216 023 527
       min_conf: 290
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 113311295A
+      description: "| Synchronizer stop ring — 29, 3°4 and 4th gears"
+      quantity: '3'
+      applicability: |-
+        (5 mm shoulder)
+        from Chassis No. 867 437 up to 216 023 527
+      applicability_inline: false
+      type_and_model:
+      text: "- |*113311295A | Synchronizer stop ring — 29, 3°4 and 4th gears ... 3"
+      continuation: |-
+        (5 mm shoulder)
+        from Chassis No. 867 437 up to 216 023 527
+      min_conf: 290
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7037,7 +8331,7 @@ rows:
   marker: "*"
   part_no: 113 311 295 A
   part_no_norm: 113311295A
-  description: Synchronizer stop ring - 3rd and 4th gea,rs
+  description: Synchronizer stop ring — 3" and 4% gears
   quantity: '2'
   applicability: |-
     (5 mm shoulder)
@@ -7095,6 +8389,23 @@ rows:
         (5 mm shoulder)
         from Chassis No. 216 023 528
       min_conf: 281
+    third:
+      key: 35
+      key_prefix:
+      marker: "*"
+      part_no: 113 311 295A
+      description: '| Synchronizer stop ring — 3" and 4% gears'
+      quantity: '2'
+      applicability: |-
+        (5 mm shoulder)
+        from Chassis No. 216 023 528
+      applicability_inline: false
+      type_and_model:
+      text: 35 | *113 311 295A | Synchronizer stop ring — 3" and 4% gears ....... 2
+      continuation: |-
+        (5 mm shoulder)
+        from Chassis No. 216 023 528
+      min_conf: 281
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7115,7 +8426,7 @@ rows:
   marker:
   part_no: 311 311 307 A
   part_no_norm: 311311307A
-  description: Clutch gear with operating sleeve for 3rd and 4th
+  description: Clutch gear with operating sleeve for 3™ and 4th
   quantity: '1'
   applicability: gears
   applicability_inline: false
@@ -7157,6 +8468,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 36 311 311 307A | Clutch gear with operating sleeve for 3™ and 4th | 1
+      continuation: gears
+      min_conf: 282
+    third:
+      key: 36
+      key_prefix:
+      marker:
+      part_no: 311 311 307 A
+      description: "| Clutch gear with operating sleeve for 3 and"
+      quantity: '1'
+      applicability: gears
+      applicability_inline: false
+      type_and_model:
+      text: 36 311 311 307 A | Clutch gear with operating sleeve for 3 and 4% | 1
       continuation: gears
       min_conf: 282
   disagreements: []
@@ -7223,11 +8547,23 @@ rows:
       text: '37 | #113 309 311 Snap ring — Shifting plate ..................4.. 2'
       continuation:
       min_conf: 281
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key: 37
+      key_prefix:
+      marker: "*"
+      part_no: 113 309 311
+      description: Snap ring — Shifting plafe
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 37 — | *113 309 311 Snap ring — Shifting plafe ..................... 2
+      continuation:
+      min_conf: 281
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -7245,7 +8581,7 @@ rows:
   marker: "*"
   part_no: 113 309 313
   part_no_norm: '113309313'
-  description: Shifting plate - 3,d and 4th gears
+  description: Shifting plate — 3'¢ and 44 gears
   quantity: '3'
   applicability:
   applicability_inline: false
@@ -7287,6 +8623,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 38 =| *113 309 313 Shifting plate — 3'¢ and 44 gears ............5. 3
+      continuation:
+      min_conf: 281
+    third:
+      key: 38
+      key_prefix:
+      marker: "*"
+      part_no: 113 309 313
+      description: Shifting plate — 3'¢ and 4'h gears
+      quantity: '3'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 38 = | *113 309 313 Shifting plate — 3'¢ and 4'h gears .............. 3
       continuation:
       min_conf: 281
   disagreements: []
@@ -7353,6 +8702,19 @@ rows:
       text: 39 *113 311 321 Woodruff key 5X7.5 20... ec eee ees x
       continuation:
       min_conf: 281
+    third:
+      key: 39
+      key_prefix:
+      marker: "*"
+      part_no: 113 311 321
+      description: Woodruff key 5X7.5
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 39 *113 311 321 Woodruff key 5X7.5 2... ce eee x
+      continuation:
+      min_conf: 281
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7417,6 +8779,19 @@ rows:
       text: "- = |¥*113 311 323 Woodruff key 5.03X7.5 0.0.0... 0. eee eee eee x"
       continuation:
       min_conf: 290
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 113 311 323
+      description: Woodruff key 5.03X7.5 2.0
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- | *113 311 323 Woodruff key 5.03X7.5 2.0... 0.0... cee eee eee x"
+      continuation:
+      min_conf: 290
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7437,7 +8812,7 @@ rows:
   marker: "*"
   part_no: 113 311 325 B
   part_no_norm: 113311325B
-  description: Needle bearing (41h gear) - Main shaft
+  description: Needle bearing (4th gear) - Main shaft
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -7479,6 +8854,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 40 |*113 311 325B Needle bearing (4'h gear) — Main shaft ......... 1
+      continuation:
+      min_conf: 281
+    third:
+      key: 40
+      key_prefix:
+      marker: "*"
+      part_no: 113 311325B
+      description: "| Needle bearing (4th gear) — Main shaft"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 40 | *113 311325B | Needle bearing (4th gear) — Main shaft ......... 1
       continuation:
       min_conf: 281
   disagreements: []
@@ -7545,13 +8933,23 @@ rows:
       text: "— | #113 314 341 Gear train (4h speed) ........... 00. cece eee eee 1"
       continuation: up to Chassis No. 614 455
       min_conf: 291
-  disagreements:
-  - part_no
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 113 311 341
+      description: Gear train (4° speed)
+      quantity: '1'
+      applicability: up fo Chassis No. 614 455
+      applicability_inline: false
+      type_and_model:
+      text: "~ | *113 311 341 Gear train (4° speed) .......... 0.0. c eee ee eee 1"
+      continuation: up fo Chassis No. 614 455
+      min_conf: 291
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -7614,6 +9012,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: Af 211 311 341 Gear train (4! speed) ........... 0.0 0c cece ees 1
+      continuation: from Chassis No. 614 456
+      min_conf: 277
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 311 341
+      description: Gear train (4! speed)
+      quantity: '1'
+      applicability: from Chassis No. 614 456
+      applicability_inline: false
+      type_and_model:
+      text: Al 211 311 341 Gear train (4! speed) ........... 0c cee eens 1
       continuation: from Chassis No. 614 456
       min_conf: 277
   disagreements: []
@@ -7680,6 +9091,19 @@ rows:
       text: 42 *113 311 361 Shim 0.15 mm i ee) x
       continuation: for concave washer
       min_conf: 279
+    third:
+      key: 42
+      key_prefix:
+      marker: "*"
+      part_no: 113 311 361
+      description: Shim 0.15 mm o#e om evevaeseeaeceseeveevnemeoeseoovosee eran ee
+      quantity: "×"
+      applicability: for concave washer
+      applicability_inline: false
+      type_and_model:
+      text: 42 | *113 311 361 Shim 0.15 mm o#e om evevaeseeaeceseeveevnemeoeseoovosee eran ee x
+      continuation: for concave washer
+      min_conf: 280
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7742,6 +9166,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "- *113 311 362 Shim 0.20 mm ...... 0.2.00 cece teen e eee eeee x"
+      continuation: for concave washer
+      min_conf: 340
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 113 311 362
+      description: Shim 0.20 mm
+      quantity: "×"
+      applicability: for concave washer
+      applicability_inline: false
+      type_and_model:
+      text: "- *113 311 362 Shim 0.20 mm ...... 0.0... cece eee eee eens x"
       continuation: for concave washer
       min_conf: 340
   disagreements: []
@@ -7808,6 +9245,19 @@ rows:
       text: "- *113 311 363 Shim 0.25 mm ...... 0... ccc eee eee eee eens x"
       continuation: for concave washer
       min_conf: 340
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 113 311 363
+      description: Shim 0.25 mm
+      quantity: "×"
+      applicability: for concave washer
+      applicability_inline: false
+      type_and_model:
+      text: "- *113 311 363 Shim 0.25 mm ........ 00. cee cece eee eens x"
+      continuation: for concave washer
+      min_conf: 340
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7872,6 +9322,19 @@ rows:
       text: "- *113 311 364 Shim 0.30 mm ......... 00 ccc eee eee ee eee eee x"
       continuation: for concave washer
       min_conf: 340
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 113 311 364
+      description: Shim 0.30 mm
+      quantity: "×"
+      applicability: for concave washer
+      applicability_inline: false
+      type_and_model:
+      text: "- *113 311 364 Shim 0.30 mm ........ 0... cece eee eee te ences x"
+      continuation: for concave washer
+      min_conf: 341
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7934,6 +9397,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "- *113 311 365 Shim 0.40 mm ........ 2.00 cee cee eee eee eens x"
+      continuation: for concave washer
+      min_conf: 341
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 113 311 365
+      description: Shim 0.40 mm
+      quantity: "×"
+      applicability: for concave washer
+      applicability_inline: false
+      type_and_model:
+      text: "— | *113 311 365 Shim 0.40 mm ........ 0.2 cece eee eee x"
       continuation: for concave washer
       min_conf: 341
   disagreements: []
@@ -8000,6 +9476,19 @@ rows:
       text: "- *113 311 366 Shim 0.60 mm ....... cece cee cee reece eee eeeee x"
       continuation: for concave washer
       min_conf: 340
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 113 311 366
+      description: Shim 0.60 mm
+      quantity: "×"
+      applicability: for concave washer
+      applicability_inline: false
+      type_and_model:
+      text: "- *113 311 366 Shim 0.60 mm ...... 0... cece ee eee teens x"
+      continuation: for concave washer
+      min_conf: 340
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8064,6 +9553,19 @@ rows:
       text: "~ *113 311 367 Shim 0.80 mm ........ cece eee e eee enc en ences x"
       continuation: for concave washer
       min_conf: 340
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 113 311 367
+      description: Shim 0.80 mm
+      quantity: "×"
+      applicability: for concave washer
+      applicability_inline: false
+      type_and_model:
+      text: "~ *113 311 367 Shim 0.80 mm ....... 0. cece cee cee eee eee eeee x"
+      continuation: for concave washer
+      min_conf: 341
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8128,6 +9630,19 @@ rows:
       text: "- *113 311 368 Shim 1.00 mm ....... 00... cee cee ee eee eee ences x"
       continuation: for concave washer
       min_conf: 340
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 113 311 368
+      description: Shim 1.00 mm
+      quantity: "×"
+      applicability: for concave washer
+      applicability_inline: false
+      type_and_model:
+      text: _ *113 311 368 Shim 1.00 mm ........... cece ee eee ee eens x
+      continuation: for concave washer
+      min_conf: 341
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8192,6 +9707,19 @@ rows:
       text: "- *113 311 369 Shim 1.20 mm ..... 0... eee eee eee eee x"
       continuation: for concave washer
       min_conf: 340
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 113 311 369
+      description: Shim 1.20 mm
+      quantity: "×"
+      applicability: for concave washer
+      applicability_inline: false
+      type_and_model:
+      text: "- *113 311 369 Shim 1.20 mm ....... eee eee eee x"
+      continuation: for concave washer
+      min_conf: 341
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8256,11 +9784,23 @@ rows:
       text: '43 | #113 311 375 Needle bearing — Drive pinion ............5... 1'
       continuation:
       min_conf: 329
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key: 43
+      key_prefix:
+      marker: "*"
+      part_no: 113 311 375
+      description: Needle bearing — Drive pinion
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 43 | *113 311 375 Needle bearing — Drive pinion ................ 1
+      continuation:
+      min_conf: 329
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -8320,6 +9860,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "- |*113 311 379 Lock bolt for needle bearing on drive pinion .... 1"
+      continuation:
+      min_conf: 338
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 113 311 379
+      description: Lock bolt for needle bearing on drive pinion
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- | *113 311 379 Lock bolt for needle bearing on drive pinion .... 1"
       continuation:
       min_conf: 338
   disagreements: []
@@ -8386,6 +9939,19 @@ rows:
       text: 44 | *113 311 141 Lock bolt for needle bearing on drive pinion .... 1
       continuation:
       min_conf: 332
+    third:
+      key: 44
+      key_prefix:
+      marker: "*"
+      part_no: 113 311 141
+      description: Lock bolt for needle bearing on drive pinion
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 44 =| *113 311 141 Lock bolt for needle bearing on drive pinion .... 1
+      continuation:
+      min_conf: 333
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8450,6 +10016,19 @@ rows:
       text: 45 *113 309 381 A | Lock plate — Drive pinion ..................... 1
       continuation:
       min_conf: 330
+    third:
+      key: 45
+      key_prefix:
+      marker: "*"
+      part_no: 113 309 381 A
+      description: "| Lock plate — Drive pinion"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 45 *113 309 381 A | Lock plate — Drive pinion .................0005 1
+      continuation:
+      min_conf: 331
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8512,6 +10091,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 46 *113 309 385 Nut — Drive pinion ............. cee ee eee ees 1
+      continuation:
+      min_conf: 331
+    third:
+      key: 46
+      key_prefix:
+      marker: "*"
+      part_no: 113 309 385
+      description: Nut — Drive pinion
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 46 | *113 309 385 Nut — Drive pinion ......... 0... cece ee eee tees 1
       continuation:
       min_conf: 331
   disagreements: []
@@ -8578,6 +10170,19 @@ rows:
       text: 47 *113 311 391 Shim 0.15 mm for drive pinion ..............06. x
       continuation:
       min_conf: 329
+    third:
+      key: 47
+      key_prefix:
+      marker: "*"
+      part_no: 113 311 391
+      description: Shim 0.15 mm for drive pinion
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 47 *113 311 391 Shim 0.15 mm for drive pinion ..............24. x
+      continuation:
+      min_conf: 329
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8630,6 +10235,19 @@ rows:
       continuation: ",, .5 ."
       min_conf: 84
     tesseract:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 113 311 392
+      description: Shim 0.20 mm for drive pinion
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- | *113 311 392 Shim 0.20 mm for drive pinion ................ x"
+      continuation:
+      min_conf: 339
+    third:
       key:
       key_prefix:
       marker: "*"
@@ -8706,11 +10324,23 @@ rows:
       text: "- | #113 311 393 Shim 0.30 mm for drive pinion ................. x"
       continuation:
       min_conf: 339
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 113 311 393
+      description: Shim 0.30 mm for drive pinion
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- ; *113 311 393 Shim 0.30 mm for drive pinion ................. x"
+      continuation:
+      min_conf: 339
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -8760,6 +10390,19 @@ rows:
       continuation:
       min_conf: 457
     tesseract:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 113 311 394
+      description: Shim 0.40 mm for drive pinion
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- | *113 311 394 Shim 0.40 mm for drive pinion ................. x"
+      continuation:
+      min_conf: 340
+    third:
       key:
       key_prefix:
       marker: "*"
@@ -8836,6 +10479,19 @@ rows:
       text: "- | *113 311 395 Shim 0.50 mm for drive pinion ..............-.. x"
       continuation:
       min_conf: 338
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 113 311 395
+      description: Shim 0.50 mm for drive pinion
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- | *113 311 395 Shim 0.50 mm for drive pinion ................. x"
+      continuation:
+      min_conf: 339
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8900,6 +10556,19 @@ rows:
       text: "- | *113 311 396 Shim 0.60 mm for drive pinion ........ 0.020000 x"
       continuation:
       min_conf: 302
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 113 311 396
+      description: Shim 0.60 mm for drive pinion
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "— | *113 311 396 Shim 0.60 mm for drive pinion ..............006 x"
+      continuation:
+      min_conf: 302
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8952,6 +10621,19 @@ rows:
       continuation:
       min_conf: 304
     tesseract:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 113 311 397
+      description: Shim 0.70 mm for drive pinion
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "— | *113 311 397 Shim 0.70 mm for drive pinion ................ x"
+      continuation:
+      min_conf: 302
+    third:
       key:
       key_prefix:
       marker: "*"
@@ -9028,6 +10710,19 @@ rows:
       text: "~ 1 *113 311398 Shim 0.80 mm for drive pinion ................ x"
       continuation:
       min_conf: 302
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 113311 398
+      description: Shim 0.80 mm for drive pinion
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- | *113311 398 Shim 0.80 mm for drive pinion .............56. x"
+      continuation:
+      min_conf: 302
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9092,6 +10787,19 @@ rows:
       text: "- | ¥*113 311 399 Shim 0.90 mm for drive pinion ................ x"
       continuation:
       min_conf: 302
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 113311 399
+      description: Shim 0.90 mm for drive pinion
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- | *113.311 399 Shim 0.90 mm for drive pinion .............4+. x"
+      continuation:
+      min_conf: 303
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9154,6 +10862,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "- *113 311 400 Shim 1.00 mm for drive pinion .............6005 x"
+      continuation:
+      min_conf: 303
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 113 311 400
+      description: Shim 1.00 mm for drive pinion
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- | *113 311 400 Shim 1.00 mm for drive pinion .............6.4.. x"
       continuation:
       min_conf: 303
   disagreements: []
@@ -9220,6 +10941,19 @@ rows:
       text: "- | *113:311 401 Shim 1.20 mm for drive pinion ...............- x"
       continuation:
       min_conf: 303
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 113311 401
+      description: Shim 1.20 mm for drive pinion
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "— | *113.311 401 Shim 1.20 mm for drive pinion ............-.4. x"
+      continuation:
+      min_conf: 303
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9284,6 +11018,19 @@ rows:
       text: 48 | *113.311 507 Reverse drive gear 2.6.0... . cc ceases e eee eee eee 1
       continuation:
       min_conf: 293
+    third:
+      key: 48
+      key_prefix:
+      marker: "*"
+      part_no: 113 311 507
+      description: Reverse drive gear
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: ened
+      text: 48 | *113 311 507 Reverse drive gear ......... cece ee eee eee eee 1
+      continuation: ened
+      min_conf: 293
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9299,7 +11046,7 @@ rows:
   printed_page: 3-34
   pdf_page: 245
   row_order: 8
-  key: 49
+  key: 43
   key_prefix:
   marker:
   part_no: N 12 419 1
@@ -9313,7 +11060,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill27-k49
+  position: ill27-k43
   position_status: suggested
   bbox_px:
   - 245
@@ -9348,11 +11095,23 @@ rows:
       text: 43 N 12 4191 Lockring 19*1.2 DIN 471 ........ 0.202 eee ee ee 1
       continuation:
       min_conf: 294
-  disagreements:
-  - key
-  confidence: needs checking
+    third:
+      key: 43
+      key_prefix:
+      marker:
+      part_no: N 12 419 1
+      description: Lockring 191.2 DIN 471 ©2000
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 43 N 12 419 1 Lockring 191.2 DIN 471 ©2000... .. 2. eee ee 1
+      continuation:
+      min_conf: 294
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - key_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9368,8 +11127,8 @@ rows:
   key: 50
   key_prefix:
   marker: "*"
-  part_no: 113 311 515
-  part_no_norm: '113311515'
+  part_no: 113 314 515
+  part_no_norm: '113314515'
   description: Reverse gear shaft
   quantity: '1'
   applicability:
@@ -9414,11 +11173,23 @@ rows:
       text: 50 | *113 314 515 Reverse gear shaft ........... 0... ceca eee enone 1
       continuation:
       min_conf: 294
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 50
+      key_prefix:
+      marker: "*"
+      part_no: 113 314 515
+      description: Reverse gear shaft
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 50 | *113 314 515 Reverse gear shaft ......... 0... cece eee eee 1
+      continuation:
+      min_conf: 295
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9480,13 +11251,25 @@ rows:
       text: 541 *413 311 517 Thrust washer for reverse gear shaft ........... 1
       continuation:
       min_conf: 291
+    third:
+      key: 51
+      key_prefix:
+      marker: "*"
+      part_no: 413 311 517
+      description: Thrust washer for reverse gear shaft
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 51 *413 311 517 Thrust washer for reverse gear shaft ........... 1
+      continuation:
+      min_conf: 291
   disagreements:
   - part_no
-  - marker
   confidence: needs checking
   confidence_reasons:
   - part_no_differs
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9546,6 +11329,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 52 | *113. 311 523 Needle bearing for reverse gear shaft ......... 2
+      continuation:
+      min_conf: 295
+    third:
+      key: 52
+      key_prefix:
+      marker: "*"
+      part_no: 113 311 523
+      description: Needle bearing for reverse gear shaft
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 52 *113 311 523 Needle bearing for reverse gear shaft ......... 2
       continuation:
       min_conf: 295
   disagreements: []
@@ -9612,6 +11408,19 @@ rows:
       text: 53. | 113 311 531B Reverse sliding gear ................00. 00s ee 1
       continuation: "(for use with 113 311 255 A only)"
       min_conf: 295
+    third:
+      key: 53
+      key_prefix:
+      marker:
+      part_no: 113 311 531B
+      description: Reverse sliding gear
+      quantity: '1'
+      applicability: "(for use with 113 311 255 A only)"
+      applicability_inline: false
+      type_and_model:
+      text: 53 | 113 311 531B Reverse sliding gear ............. 0.0 c cue e eee 1
+      continuation: "(for use with 113 311 255 A only)"
+      min_conf: 295
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9674,6 +11483,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 54 | *113.311 537 Spacer sleeve for reverse gear shaft ............ 1
+      continuation:
+      min_conf: 296
+    third:
+      key: 54
+      key_prefix:
+      marker: "*"
+      part_no: 113 311 537
+      description: Spacer sleeve for reverse gear shaft
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 54 | *113 311 537 Spacer sleeve for reverse gear shaft ............ 1
       continuation:
       min_conf: 296
   disagreements: []
@@ -9740,6 +11562,19 @@ rows:
       text: 55 *113 311141 Lock bolt ~ Spacer sleeve 2.2... cc esc e eee eee 1
       continuation:
       min_conf: 297
+    third:
+      key: 55
+      key_prefix:
+      marker: "*"
+      part_no: 113 311 141
+      description: Lock bolf — Spacer sleeve ..
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 55 *113 311 141 Lock bolf — Spacer sleeve .. 2... cece eee eee 1
+      continuation:
+      min_conf: 297
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9804,6 +11639,19 @@ rows:
       text: 56 113311 541 Transmission shift lever, inner ......e0csceen ees 1
       continuation:
       min_conf: 296
+    third:
+      key: 56
+      key_prefix:
+      marker:
+      part_no: 113 311 541
+      description: Transmission shift lever, inner
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 56 113 311 541° Transmission shift lever, inner .......eceecee ees 1
+      continuation:
+      min_conf: 296
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9824,7 +11672,7 @@ rows:
   marker: "*"
   part_no: 113 311 551
   part_no_norm: '113311551'
-  description: Selector fork (1 • 1 and 2nd speed)
+  description: Selector fork (1! and 2" speed)
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -9868,14 +11716,23 @@ rows:
       text: 57) | ¥4113.311 551 Selector fork (1 and 2"4 speed) .............-. 1
       continuation:
       min_conf: 297
-  disagreements:
-  - part_no
-  - marker
-  confidence: needs checking
+    third:
+      key: 57
+      key_prefix:
+      marker: "*"
+      part_no: 113 311 551
+      description: Selector fork (1! and 2" speed)
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 57 | *113 311 551 Selector fork (1! and 2" speed) ............... 1
+      continuation:
+      min_conf: 297
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9893,7 +11750,7 @@ rows:
   marker: "*"
   part_no: 113 311 557
   part_no_norm: '113311557'
-  description: Selector shaft (1 • 1 and 2nd speed)
+  description: Selector shaft (1 and 24 speed)
   quantity: '1'
   applicability: up to Chassis No. 216 023 527
   applicability_inline: false
@@ -9941,6 +11798,19 @@ rows:
       text: "- | *113 311 557 Selector shaft (1 and 24 speed) ..............- 1"
       continuation: up to Chassis No. 216 023 527
       min_conf: 307
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 113 311 557
+      description: Selector shaft (1%! and 2"4 speed)
+      quantity: '1'
+      applicability: up fo Chassis No. 216 023 527
+      applicability_inline: false
+      type_and_model:
+      text: — | *113 311 557 Selector shaft (1%! and 2"4 speed) .............. 1
+      continuation: up fo Chassis No. 216 023 527
+      min_conf: 308
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9961,7 +11831,7 @@ rows:
   marker: "*"
   part_no: 113 311 557 A
   part_no_norm: 113311557A
-  description: Selector shaft (1st and 2nd speed)
+  description: Selector shaft (18 and 2"4 speed)
   quantity: '1'
   applicability: |-
     from Chassis No. 216 023 528
@@ -10019,6 +11889,23 @@ rows:
         from Chassis No. 216 023 528
         up to September 1966
       min_conf: 308
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 4113311557A
+      description: Selector shaft (18t and 2"4 speed)
+      quantity: '1'
+      applicability: |-
+        from Chassis No. 216 023 528
+        up to September 1966
+      applicability_inline: false
+      type_and_model:
+      text: ~ | *4113311557A] Selector shaft (18t and 2"4 speed) ............... 1
+      continuation: |-
+        from Chassis No. 216 023 528
+        up to September 1966
+      min_conf: 308
   disagreements:
   - part_no
   confidence: needs checking
@@ -10042,7 +11929,7 @@ rows:
   marker:
   part_no: 113 311 557 B
   part_no_norm: 113311557B
-  description: Selector shaft (tst and 2nd speed)
+  description: Selector shaft (#8 and 294 speed)
   quantity: '1'
   applicability: from Chassis No. October 1966
   applicability_inline: false
@@ -10086,6 +11973,19 @@ rows:
       text: 58 113 311557B | Selector shaft (#8 and 294 speed) ..........0 00 1
       continuation: from Chassis No. October 1966
       min_conf: 299
+    third:
+      key: 58
+      key_prefix:
+      marker:
+      part_no: 113311557B
+      description: "| Selecfor shaft (#5* and 294 speed)"
+      quantity: '1'
+      applicability: from Chassis No. October 1966
+      applicability_inline: false
+      type_and_model:
+      text: 58 113311557B | Selecfor shaft (#5* and 294 speed) .............. 1
+      continuation: from Chassis No. October 1966
+      min_conf: 299
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10103,10 +12003,10 @@ rows:
   row_order: 20
   key: 59
   key_prefix:
-  marker: "•"
-  part_no: 111 311 561
-  part_no_norm: '111311561'
-  description: Selector fork (3'd and 4 1 h speed)
+  marker:
+  part_no: 113 311 561
+  part_no_norm: '113311561'
+  description: Selector fork (34 and 4'* speed)
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -10150,13 +12050,23 @@ rows:
       text: 59 | "113.311 561 Selector fork (34 and 4'* speed) ............... 1
       continuation:
       min_conf: 300
-  disagreements:
-  - part_no
-  - marker
-  confidence: needs checking
+    third:
+      key: 59
+      key_prefix:
+      marker:
+      part_no: 113 311 561
+      description: Selector fork (3'4 and 4" speed)
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: '59 | #113 311 561 Selector fork (3''4 and 4" speed) ............... 1'
+      continuation:
+      min_conf: 300
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -10174,7 +12084,7 @@ rows:
   marker: "*"
   part_no: 113 311 567
   part_no_norm: '113311567'
-  description: Selector shaft (3rd and 4th speed)
+  description: Selector shaft (3' and 4! speed)
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -10216,6 +12126,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 60 | *113.311 567 Selector shaft (3' and 4! speed) .............. 1
+      continuation:
+      min_conf: 299
+    third:
+      key: 60
+      key_prefix:
+      marker: "*"
+      part_no: 113 311 567
+      description: Selector shaft (3' and 4!" speed)
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 60 *113 311 567 Selector shaft (3' and 4!" speed) 2) 1
       continuation:
       min_conf: 299
   disagreements: []
@@ -10282,6 +12205,19 @@ rows:
       text: 61 N 12 241 2 Spring washer B 8X15 DIN 137 galvanized ..... 2
       continuation:
       min_conf: 359
+    third:
+      key: 61
+      key_prefix:
+      marker:
+      part_no: N 12 241 2
+      description: Spring washer B 8x15 DIN 137 galvanized
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 61 N 12 241 2 Spring washer B 8x15 DIN 137 galvanized ..... 2
+      continuation:
+      min_conf: 359
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10344,6 +12280,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 62 | *113 309 595 Screw — Selector fork ............0 0... 2
+      continuation:
+      min_conf: 361
+    third:
+      key: 62
+      key_prefix:
+      marker: "*"
+      part_no: 113 309 595
+      description: Screw — Selector fork
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 62 =| *113 309 595 Screw — Selector fork .......... 00. cece eee eee 2
       continuation:
       min_conf: 361
   disagreements: []
@@ -10410,6 +12359,19 @@ rows:
       text: '63 | #113311 571 Selector fork (reverse)... 0-2... 00.22 c cee e ee 1'
       continuation:
       min_conf: 361
+    third:
+      key: 63
+      key_prefix:
+      marker:
+      part_no: '113311571'
+      description: Selector fork (reverse)
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 63 | 113311571 Selector fork (reverse) ........ 0.0.00 eee eens 1
+      continuation:
+      min_conf: 361
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10474,6 +12436,19 @@ rows:
       text: 64 | *113 311577 Selector shaft (reverse) .......-.. ce ee eee 1
       continuation:
       min_conf: 361
+    third:
+      key: 64
+      key_prefix:
+      marker: "*"
+      part_no: 113 311577
+      description: Selector shaff (reverse)
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 64 | *113 311577 Selector shaff (reverse) ......... 2... cee eee eee 1
+      continuation:
+      min_conf: 362
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10538,6 +12513,19 @@ rows:
       text: 65 "113311 581A Reverse lever for reverse gear ..........0 eee ees 1
       continuation:
       min_conf: 362
+    third:
+      key: 65
+      key_prefix:
+      marker: "*"
+      part_no: 113311 581A
+      description: Reverse lever for reverse gear
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 65 *113.311 581A Reverse lever for reverse gear ........... eee eee 1
+      continuation:
+      min_conf: 363
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10600,6 +12588,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 66 | *113 311585 Guide for reverse lever ......... 2... 0ce reece 1
+      continuation:
+      min_conf: 362
+    third:
+      key: 66
+      key_prefix:
+      marker: "*"
+      part_no: 113 311585
+      description: Guide for reverse lever
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 66 | *113 311585 Guide for reverse lever ..........00e eee eens 1
       continuation:
       min_conf: 362
   disagreements: []
@@ -10666,6 +12667,19 @@ rows:
       text: 67 N 12 2341 Spring washer B 7 DIN 137 ...............006- 1
       continuation:
       min_conf: 362
+    third:
+      key: 67
+      key_prefix:
+      marker:
+      part_no: N 12 234 1
+      description: Spring washer B 7 DIN 137
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 67 N 12 234 1 Spring washer B 7 DIN 137 .................-- 1
+      continuation:
+      min_conf: 362
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10728,6 +12742,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 68 N 10 3161 Bolt, hex. head M 7X22 DIN 931 .............. 1
+      continuation:
+      min_conf: 363
+    third:
+      key: 68
+      key_prefix:
+      marker:
+      part_no: N 10 316 1
+      description: Bolt, hex. head M 722 DIN 931
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 68 N 10 316 1 Bolt, hex. head M 722 DIN 931 .............. 1
       continuation:
       min_conf: 363
   disagreements: []
@@ -10794,11 +12821,23 @@ rows:
       text: '69 | #113 311 599 Retaining plug — Detent ball .................. 3'
       continuation:
       min_conf: 363
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key: 69
+      key_prefix:
+      marker: "*"
+      part_no: 113 311 599
+      description: Retaining plug — Detent ball
+      quantity: '3'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 69 | *113 311 599 Retaining plug — Detent ball .................. 3
+      continuation:
+      min_conf: 364
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -10858,6 +12897,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 7O | *111 307 621 Sleeve — Locking ball .......... 0.0... c aeons 3
+      continuation:
+      min_conf: 362
+    third:
+      key: 70
+      key_prefix:
+      marker: "*"
+      part_no: 111 307 621
+      description: Sleeve — Locking ball
+      quantity: '3'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 70 | *111 307 621 Sleeve — Locking ball .......... 0... 0.0002 ee ee 3
       continuation:
       min_conf: 362
   disagreements: []
@@ -10924,6 +12976,19 @@ rows:
       text: 71 *111 307 625 Spring — Detent ball ........0 2... cece eee 3
       continuation:
       min_conf: 360
+    third:
+      key: 71
+      key_prefix:
+      marker: "*"
+      part_no: 111 307 625
+      description: Spring — Detent ball
+      quantity: '3'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 71 *111 307 625 Spring — Detent ball .........0 0.2.0.0... ccc eee 3
+      continuation:
+      min_conf: 360
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10988,6 +13053,19 @@ rows:
       text: 72 | *111 307 627 Detent ball ~ Selector shaff ................... 3
       continuation:
       min_conf: 362
+    third:
+      key: 72
+      key_prefix:
+      marker: "*"
+      part_no: 111 307 627
+      description: Detent ball — Selector shaft
+      quantity: '3'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 72 ‘| *111 307 627 Detent ball — Selector shaft ................... 3
+      continuation:
+      min_conf: 363
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -11085,6 +13163,19 @@ rows:
       text: 73 | *111 307 629 Plunger -- Gear lock 1... 0. ce ee ce cee es 2
       continuation:
       min_conf: 361
+    third:
+      key: 73
+      key_prefix:
+      marker: "*"
+      part_no: 111 307 629
+      description: Plunger -- Gear lock
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 73 ‘| *111 307 629 Plunger -- Gear lock ....... cee cece ee ees 2
+      continuation:
+      min_conf: 362
   disagreements: []
   confidence: readings agree
   confidence_reasons: []

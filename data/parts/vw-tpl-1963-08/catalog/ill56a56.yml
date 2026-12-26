@@ -4,7 +4,7 @@
 edition:
   id: vw-tpl-1963-08
   title: VW Transporter Parts List 1960-1967 (August 1963)
-  source_file: August 1963 VW Transporter Parts List 1960-1967.pdf
+  source_file: August_1963_VW_Transporter_Parts_List_1960-1967.pdf
   source_sha256: 9ca023e3b7704c381f4f8f21fe8c02e9d993d4c519952de89595786fa95611a9
 illustration:
   number: 56+A56
@@ -12,6 +12,9 @@ illustration:
   title:
   main_group: '9'
   drawing:
+    pdf_pages:
+    - 639
+    - 641
   lists:
     pdf_pages:
     - 642
@@ -25,9 +28,9 @@ illustration:
     - 650
     - 651
 conventions:
-  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4). No AI or person reading.'
+  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4; third = tesseract 5 on the page enlarged 1.5 times, used only to break ties). No AI or person reading.'
   part_no: the chosen reading's part number with the book's usual spacing ("211 609 237 C") when its shape is recognised, otherwise as read; each reading's raw text is in readings
-  confidence: '"readings agree" or "needs checking"; computed only from the two machine readings and the part-number shape rules'
+  confidence: '"readings agree" or "needs checking"; computed only from the machine readings and the part-number shape rules. Where the two main readings differ and the third reads a field as one of them, two of three agree and that value is used (reason third_reading_decided)'
   cross_edition: 'Main Group 6 only: whether the part number also appears in tesseract''s reading of the site''s 1958-67 scans. Not found does not mean wrong.'
   position: 'suggested: a keyed row starts a position; following rows without a key join it'
   status: unverified until a person confirms or corrects the row
@@ -338,9 +341,9 @@ positions:
   label: Key A 16
   key: A 16
   status: suggested
-- id: ill56a56-ka18
-  label: Key A 18
-  key: A 18
+- id: ill56a56-ka186
+  label: Key A 186
+  key: A 186
   status: suggested
 - id: ill56a56-ka19
   label: Key A 19
@@ -457,7 +460,7 @@ rows:
   marker:
   part_no: 211 955 081 A
   part_no_norm: 211955081A
-  description: Wlndshleld washer
+  description: Windshield washer
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -499,6 +502,21 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 1 211955 081 A | Windshield washer .......................005, 1
+      continuation:
+      min_conf: 376
+    third:
+      key: 1
+      key_prefix:
+      marker:
+      part_no: 211955 081 A
+      description: "| Windshield washer"
+      quantity:
+      - '05'
+      - '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: '1 211955 081 A | Windshield washer .....................0.0 05: 1'
       continuation:
       min_conf: 376
   disagreements: []
@@ -565,6 +583,19 @@ rows:
       text: 2 N 11 5231 Washer A 5.3 DIN 125 1.0.0.0... cee eee 1
       continuation:
       min_conf: 379
+    third:
+      key: 2
+      key_prefix:
+      marker:
+      part_no: N 11 523 1
+      description: Washer A 5.3 DIN 125
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 2 N 11 523 1 Washer A 5.3 DIN 125 .......... 00.0.0 c eee eee 1
+      continuation:
+      min_conf: 379
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -629,6 +660,19 @@ rows:
       text: 3 N 13 969 1 Tapping screw, fillister head B 4.816 DIN 7981 1
       continuation: galvanized
       min_conf: 379
+    third:
+      key: 3
+      key_prefix:
+      marker:
+      part_no: N 13 969 1
+      description: Tapping screw, fillister head B 4.8X16 DIN 7981
+      quantity: '1'
+      applicability: galvanized
+      applicability_inline: false
+      type_and_model:
+      text: 3 N 13 969 1 Tapping screw, fillister head B 4.8X16 DIN 7981 1
+      continuation: galvanized
+      min_conf: 379
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -649,7 +693,7 @@ rows:
   marker:
   part_no: 211 955 111
   part_no_norm: '211955111'
-  description: Motor - Wlndshleld wiper
+  description: Motor - Windshield wiper
   quantity: '1'
   applicability: up to Chassis No. 20 - 117 901
   applicability_inline: false
@@ -696,11 +740,23 @@ rows:
       text: "- 241 955 111 Motor — Windshield wiper ..................55 1"
       continuation: up to Chassis No. 20-117 901
       min_conf: 381
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211955 111
+      description: Motor — Windshield wiper
+      quantity: '1'
+      applicability: up to Chassis No. 20-117 901
+      applicability_inline: false
+      type_and_model:
+      text: "- 211955 111 Motor — Windshield wiper .................... 1"
+      continuation: up to Chassis No. 20-117 901
+      min_conf: 381
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -768,6 +824,19 @@ rows:
       text: 4 211955111 K | Motor 6 V — Windshield wiper ..............--- 1
       continuation: from Chassis No. 20 — 117 902 up to 1 328 871
       min_conf: 382
+    third:
+      key: 4
+      key_prefix:
+      marker:
+      part_no: 211955111K
+      description: "| Motor 6 V — Windshield wiper"
+      quantity: '1'
+      applicability: from Chassis No. 20 — 117 902 up to 1 328 871
+      applicability_inline: false
+      type_and_model:
+      text: 4 211955111K | Motor 6 V — Windshield wiper ................. 1
+      continuation: from Chassis No. 20 — 117 902 up to 1 328 871
+      min_conf: 383
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -790,9 +859,13 @@ rows:
   part_no_norm: 211955111N
   description: Motor 6 V - Windshield wiper
   quantity: '1'
-  applicability: from Chass1is No. 215 000 001 up to 215 190 000
+  applicability: from Chassis No. 215 000 001 up to 215 190 000
   applicability_inline: false
   chassis_from:
+    printed: 215 000 001
+    seq:
+    format: 9-digit
+    note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
   chassis_to:
     printed: 215 190 000
     seq:
@@ -836,11 +909,23 @@ rows:
       text: 5 211 955111.N | Motor 6 V — Windshield wiper ...............-. 1
       continuation: from Chassis No, 215 000 001 up to 215 190 000
       min_conf: 382
-  disagreements:
-  - applicability
-  confidence: needs checking
+    third:
+      key: 5
+      key_prefix:
+      marker:
+      part_no: 211 955111N
+      description: "| Motor 6 V — Windshield wiper"
+      quantity: '1'
+      applicability: from Chassis No. 215 000 001 up to 215 190 000
+      applicability_inline: false
+      type_and_model:
+      text: 5 211 955111N | Motor 6 V — Windshield wiper ................. 1
+      continuation: from Chassis No. 215 000 001 up to 215 190 000
+      min_conf: 382
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -902,6 +987,19 @@ rows:
       text: 6 N 11 5231 Washer A 5.36.5 DIN 125 ........... 0-00 eee 1
       continuation:
       min_conf: 382
+    third:
+      key: 6
+      key_prefix:
+      marker:
+      part_no: N 115231
+      description: "| Washer A5.3X6.5 DIN 125"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 6 N 115231 | Washer A5.3X6.5 DIN 125 .......0...0eee eee 1
+      continuation:
+      min_conf: 383
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -924,7 +1022,7 @@ rows:
   part_no_norm: N110052
   description: Nut, hex. M 5 DIN 934 galvanized
   quantity: '1'
-  applicability: 1-<I'
+  applicability: ley
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -966,11 +1064,23 @@ rows:
       text: 7 N 11 005 2 Nut, hex. M5 DIN 934 galvanized .............. 1
       continuation: ey
       min_conf: 381
-  disagreements:
-  - applicability
-  confidence: needs checking
+    third:
+      key: 7
+      key_prefix:
+      marker:
+      part_no: N 110052
+      description: "| Nut, hex. M5 DIN 934 galvanized"
+      quantity: '1'
+      applicability: ley
+      applicability_inline: false
+      type_and_model:
+      text: 7 N 110052 | Nut, hex. M5 DIN 934 galvanized .............. 1
+      continuation: ley
+      min_conf: 381
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -988,7 +1098,7 @@ rows:
   marker:
   part_no: 211 955 111
   part_no_norm: '211955111'
-  description: fl Motor 6 V - Windshield wiper
+  description: Motor 6 V — Windshield wiper
   quantity: '1'
   applicability: from Chassis No. 216 000 001 up to 216 190 000
   applicability_inline: false
@@ -1038,6 +1148,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "- 211 955111 &} Motor 6 V — Windshield wiper ..............06. 1"
+      continuation: from Chassis No. 216 000 001 up to 216 190 000
+      min_conf: 382
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 955111
+      description: Mofor 6 V — Windshield wiper
+      quantity: '1'
+      applicability: from Chassis No. 216 000 001 up to 216 190 000
+      applicability_inline: false
+      type_and_model:
+      text: "- 211 955111} Mofor 6 V — Windshield wiper ............ee0e- 1"
       continuation: from Chassis No. 216 000 001 up to 216 190 000
       min_conf: 382
   disagreements: []
@@ -1108,6 +1231,19 @@ rows:
       text: "- 211955113A | Motor 12 V (screened) — Windshield wiper ...... 1 M 620"
       continuation: up to Chassis No. 1 328 871
       min_conf: 382
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211955113 A
+      description: "| Motor 12 V (screened) — Windshield wiper"
+      quantity: '1'
+      applicability: up to Chassis No. 1 328 871
+      applicability_inline: false
+      type_and_model: M 620
+      text: "- 211955113 A | Motor 12 V (screened) — Windshield wiper ...... 1 M 620"
+      continuation: up to Chassis No. 1 328 871
+      min_conf: 382
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1130,9 +1266,13 @@ rows:
   part_no_norm: 211955113C
   description: Motor 12 V - Windshield wiper
   quantity: '1'
-  applicability: from Chass1is No. 215 000 001 up to 215 190 000
+  applicability: from Chassis No. 215 000 001 up to 215 190 000
   applicability_inline: false
   chassis_from:
+    printed: 215 000 001
+    seq:
+    format: 9-digit
+    note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
   chassis_to:
     printed: 215 190 000
     seq:
@@ -1177,11 +1317,23 @@ rows:
       text: "- 211955113 C | Motor 12 V — Windshield wiper ................ 1 M 620"
       continuation: from Chassis No. 215 000 001 up to 215 190 000
       min_conf: 383
-  disagreements:
-  - applicability
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211955113 C
+      description: "| Motor 12 V — Windshield wiper"
+      quantity: '1'
+      applicability: from Chassis No. 215 000 001 up to 215 190 000
+      applicability_inline: false
+      type_and_model: M 620
+      text: "- 211955113 C | Motor 12 V — Windshield wiper ................ 1 M 620"
+      continuation: from Chassis No. 215 000 001 up to 215 190 000
+      min_conf: 383
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1262,6 +1414,23 @@ rows:
         from Chassis No. 216 000 001 up to 216 190 000
         S
       min_conf: 384
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211955113D
+      description: "| Motor 12 V (screened) —- Windshield wiper"
+      quantity: '1'
+      applicability: |-
+        from Chassis No. 216 000 001 up to 216 190 000
+        GS
+      applicability_inline: false
+      type_and_model: M 620
+      text: "~ 211955113D | Motor 12 V (screened) —- Windshield wiper ...... 1 M 620"
+      continuation: |-
+        from Chassis No. 216 000 001 up to 216 190 000
+        GS
+      min_conf: 384
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1328,6 +1497,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: Al 211 95511344| Motor 12 V— Windshield wiper ..............6. 1
+      continuation: from Chassis No. 217 000 001
+      min_conf: 372
+    third:
+      key: A 1
+      key_prefix: A
+      marker:
+      part_no: 211 95511344
+      description: Motor 12 V — Windshield wiper
+      quantity: '1'
+      applicability: from Chassis No. 217 000 001
+      applicability_inline: false
+      type_and_model:
+      text: A1 211 95511344| Motor 12 V — Windshield wiper ................ 1
       continuation: from Chassis No. 217 000 001
       min_conf: 372
   disagreements:
@@ -1397,6 +1579,19 @@ rows:
       text: A2 N 12105 1 Spring washer A 6.4 DIN 6768 ..............--. 3
       continuation:
       min_conf: 375
+    third:
+      key: A 2
+      key_prefix: A
+      marker:
+      part_no: N 121051
+      description: Spring washer A 6.4 DIN 6768
+      quantity: '3'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: A2 N 121051 Spring washer A 6.4 DIN 6768 .............---. 3
+      continuation:
+      min_conf: 375
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1461,6 +1656,19 @@ rows:
       text: A3 N 10 212 3 Bolt, hex. head M 6X12 DIN 933 galvanized .... 3
       continuation:
       min_conf: 374
+    third:
+      key: A 3
+      key_prefix: A
+      marker:
+      part_no: N 10 212 3
+      description: Bolt, hex. head M 6X12 DIN 933 galvanized
+      quantity: '3'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: A3 N 10 212 3 Bolt, hex. head M 6X12 DIN 933 galvanized .... 3
+      continuation:
+      min_conf: 375
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1526,6 +1734,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 8 211955117A | Bracket — Windshield wiper motor ............. 1
+      continuation: up to Chassis No. 1 328 871
+      min_conf: 384
+    third:
+      key: 8
+      key_prefix:
+      marker:
+      part_no: 211 955117A
+      description: "| Bracket — Windshield wiper motor"
+      quantity: '1'
+      applicability: up to Chassis No. 1 328 871
+      applicability_inline: false
+      type_and_model:
+      text: 8 211 955117A | Bracket — Windshield wiper motor ............. 1
       continuation: up to Chassis No. 1 328 871
       min_conf: 384
   disagreements: []
@@ -1598,6 +1819,19 @@ rows:
       text: 9 211 955 123 Packing (rubber) — Windshield wiper motor ..... 2
       continuation: from Chassis No. 20 — 117 902 up to 1 328 871
       min_conf: 383
+    third:
+      key: 9
+      key_prefix:
+      marker:
+      part_no: 211 955 123
+      description: Packing (rubber) — Windshield wiper motor
+      quantity: '2'
+      applicability: from Chassis No. 20 — 117 902 up to 1 328 871
+      applicability_inline: false
+      type_and_model:
+      text: 9 211 955 123 Packing (rubber) — Windshield wiper motor ..... 2
+      continuation: from Chassis No. 20 — 117 902 up to 1 328 871
+      min_conf: 384
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1618,7 +1852,7 @@ rows:
   marker:
   part_no: 211 955 193
   part_no_norm: '211955193'
-  description: Rubber ring -
+  description: Rubber ring
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -1660,6 +1894,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "- 211 955 193 Rubber ring — ... 6. ccc ccc eee eens 2"
+      continuation:
+      min_conf: 386
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 955 193
+      description: Rubber ring —
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 211 955 193 Rubber ring — ..... 6. ccc ee ee ees 2"
       continuation:
       min_conf: 386
   disagreements: []
@@ -1714,6 +1961,19 @@ rows:
       continuation:
       min_conf: 919
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 955 111
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Windshield wiper motor 211 955 111
+      continuation:
+      min_conf: 919
+    third:
       key:
       key_prefix:
       marker:
@@ -1790,6 +2050,19 @@ rows:
       text: 10 N 115241 Washer A 6.4 DIN 125 ..... 0.026220. eee eee 2
       continuation:
       min_conf: 257
+    third:
+      key: 10
+      key_prefix:
+      marker:
+      part_no: N 11 5241
+      description: Washer A 6.4 DIN 125
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 10 N 11 5241 Washer A 6.4 DIN 125 ........ 02.0220 2 eee eee 2
+      continuation:
+      min_conf: 257
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1852,6 +2125,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 11 N 10 8301 Screw, fillister head AM 6X15 DIN 85 .......... 2
+      continuation:
+      min_conf: 254
+    third:
+      key: 11
+      key_prefix:
+      marker:
+      part_no: N 10 830 1
+      description: Screw, fillister head AM 6X15 DIN
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 11 N 10 830 1 Screw, fillister head AM 6X15 DIN 85 .......... 2
       continuation:
       min_conf: 254
   disagreements: []
@@ -1919,6 +2205,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "~ 211 955 215 Windshield wiper shatt with crank ...........65+ 2"
+      continuation: up to Chassis No. 20— 117 901
+      min_conf: 265
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 955 215
+      description: Windshield wiper shaft with crank
+      quantity: '2'
+      applicability: up to Chassis No. 20— 117 901
+      applicability_inline: false
+      type_and_model:
+      text: "- 211 955 215 Windshield wiper shaft with crank ...........-+- 2"
       continuation: up to Chassis No. 20— 117 901
       min_conf: 265
   disagreements: []
@@ -1992,6 +2291,19 @@ rows:
       text: 12 211.955 215C | Windshield wiper shaft with crank .........-... 2
       continuation: from Chassis No. 20 — 117 902 up to 1 328 871
       min_conf: 258
+    third:
+      key: 12
+      key_prefix:
+      marker:
+      part_no: 211 955 215 C
+      description: "| Windshield wiper shaft with crank"
+      quantity: '2'
+      applicability: from Chassis No. 20 — 117 902 up to 1 328 871
+      applicability_inline: false
+      type_and_model:
+      text: 12 211 955 215 C | Windshield wiper shaft with crank .........-... 2
+      continuation: from Chassis No. 20 — 117 902 up to 1 328 871
+      min_conf: 258
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2060,6 +2372,19 @@ rows:
       text: 13 211955221 A | Windshield wiper shaft with crank ............. 2
       continuation: from Chassis No. 215 000 001 up to 215 190000
       min_conf: 257
+    third:
+      key: 13
+      key_prefix:
+      marker:
+      part_no: 211 955221 A
+      description: "| Windshield wiper shaft with crank"
+      quantity: '2'
+      applicability: ". from Chassis No. 215 000 001 up to 215 190 000"
+      applicability_inline: false
+      type_and_model:
+      text: 13 211 955221 A | Windshield wiper shaft with crank ............. 2
+      continuation: ". from Chassis No. 215 000 001 up to 215 190 000"
+      min_conf: 257
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2126,6 +2451,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: A4 211 955221 B | Windshield wiper shaft with crank .............. 2
+      continuation: from Chassis No. 216 000 001
+      min_conf: 257
+    third:
+      key: A 4
+      key_prefix: A
+      marker:
+      part_no: 211 955 221 B
+      description: "| Windshield wiper shaft with crank"
+      quantity: '2'
+      applicability: from Chassis No. 216 000 001
+      applicability_inline: false
+      type_and_model:
+      text: A4 211 955 221 B | Windshield wiper shaft with crank .............. 2
       continuation: from Chassis No. 216 000 001
       min_conf: 257
   disagreements: []
@@ -2204,6 +2542,23 @@ rows:
         for hinged windshields
         up to Ghassis No. 1 328 871
       min_conf: 270
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 955 225 B
+      description: "| Windshield wiper shaft with crank"
+      quantity: '2'
+      applicability: |-
+        for hinged windshields
+        up to Ehassis No. 1 328 871
+      applicability_inline: false
+      type_and_model: '132'
+      text: "- 211 955 225 B | Windshield wiper shaft with crank ............-. 2 |M113,M 132"
+      continuation: |-
+        for hinged windshields
+        up to Ehassis No. 1 328 871
+      min_conf: 270
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2272,6 +2627,19 @@ rows:
       text: 14 211 955 227 Bearing —- Windshield wiper shaft .............. 2
       continuation: from Chassis No. 215 000 001
       min_conf: 258
+    third:
+      key: 14
+      key_prefix:
+      marker:
+      part_no: 211 955 227
+      description: Bearing - Windshield wiper shaff
+      quantity: '2'
+      applicability: from Chassis No. 215 000 001
+      applicability_inline: false
+      type_and_model:
+      text: 14 211 955 227 Bearing - Windshield wiper shaff .............. 2
+      continuation: from Chassis No. 215 000 001
+      min_conf: 259
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2347,6 +2715,23 @@ rows:
       applicability_inline: false
       type_and_model: M 132
       text: "- 211 955 231 Rest — Windshield wiper ...............-.60005 1 M 113, M 132"
+      continuation: |-
+        (for hinged windshields)
+        up to Chassis No. 1 328 871
+      min_conf: 269
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 955 231
+      description: Rest — Windshield wiper
+      quantity: '1'
+      applicability: |-
+        (for hinged windshields)
+        up to Chassis No. 1 328 871
+      applicability_inline: false
+      type_and_model: M 132
+      text: "- 211 955 231 Rest — Windshield wiper ...............-...005 1 M 113, M 132"
       continuation: |-
         (for hinged windshields)
         up to Chassis No. 1 328 871
@@ -2430,6 +2815,23 @@ rows:
         (for hinged windshields)
         from Chassis No. 215 000 001
       min_conf: 270
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 955 231A
+      description: "| Rest - Windshield wiper"
+      quantity: '1'
+      applicability: |-
+        (for hinged windshields)
+        from Chassis No. 215 000 001
+      applicability_inline: false
+      type_and_model: M 132
+      text: "- 211 955 231A | Rest - Windshield wiper ..................--- 1 M 113, M 132"
+      continuation: |-
+        (for hinged windshields)
+        from Chassis No. 215 000 001
+      min_conf: 268
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2494,6 +2896,19 @@ rows:
       text: "- N 11 480 1 Tapping screw, countersunk head ........++.0- 1"
       continuation:
       min_conf: 269
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 11 480 1
+      description: Tapping screw, countersunk head
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "~ N 11 480 1 Tapping screw, countersunk head .........-.4+: 1"
+      continuation:
+      min_conf: 269
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2546,6 +2961,19 @@ rows:
       continuation:
       min_conf: 717
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: '7973'
+      description:
+      quantity:
+      applicability: "|"
+      applicability_inline: false
+      type_and_model:
+      text: B 4.819 DIN 7973
+      continuation: "|"
+      min_conf: 715
+    third:
       key:
       key_prefix:
       marker:
@@ -2626,6 +3054,19 @@ rows:
       text: "~ 211955233 Sleeve — Windshield wiper rest 211955 231 ...... 1 M 113, M 132"
       continuation:
       min_conf: 270
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211955233'
+      description: Sleeve — Windshield wiper rest 211 955 231
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: M 132
+      text: "~ 211955233 Sleeve — Windshield wiper rest 211 955 231 ...... 1 M 113, M 132"
+      continuation:
+      min_conf: 270
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2692,6 +3133,19 @@ rows:
       text: "- 211 955 239 Link — Bracket 2.0... ccc cc eee ees 2 M 113, M132"
       continuation: "(for hinged windshields)"
       min_conf: 269
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211955 239
+      description: Link — Bracket
+      quantity: '2'
+      applicability: "(for hinged windshields)"
+      applicability_inline: false
+      type_and_model: M 132
+      text: "— + 211955 239 Link — Bracket ....... 0. cece eee ce eee 2 M 113, M 132"
+      continuation: "(for hinged windshields)"
+      min_conf: 270
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2756,6 +3210,19 @@ rows:
       text: 15 211 955 241 Circlip o.. 0. ee ce eee teen 2
       continuation:
       min_conf: 261
+    third:
+      key: 15
+      key_prefix:
+      marker:
+      part_no: 211 955 241
+      description: Circlip
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 15 211 955 241 Circlip ..... 0. cc eee ee etre eee tenes 2
+      continuation:
+      min_conf: 261
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2774,8 +3241,8 @@ rows:
   key: 16
   key_prefix:
   marker:
-  part_no: 221 955 243 A
-  part_no_norm: 221955243A
+  part_no: 221 955 243
+  part_no_norm: '221955243'
   description: Nut, hex., mat chromium plated
   quantity: '4'
   applicability:
@@ -2820,11 +3287,23 @@ rows:
       text: 16 221 955 243 A} Nut, hex., mat chromium plated ...............4. 4
       continuation:
       min_conf: 263
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 16
+      key_prefix:
+      marker:
+      part_no: 221 955 243
+      description: Aj Nut, hex., mat chromium plated
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 16 221 955 243 Aj Nut, hex., mat chromium plated ................. 4
+      continuation:
+      min_conf: 264
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2884,6 +3363,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 17 N 12 231 1 Spring washer A 10 DIN 137 ..............006- 2
+      continuation:
+      min_conf: 261
+    third:
+      key: 17
+      key_prefix:
+      marker:
+      part_no: N 12 231 1
+      description: Spring washer A 10 DIN 137
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 17 N 12 231 1 Spring washer A 10 DIN 137 ...........0-000-65 2
       continuation:
       min_conf: 261
   disagreements: []
@@ -2953,6 +3445,19 @@ rows:
       text: "- 221955 255A | Dust cover, mat chromium plated ...............- 4"
       continuation: up to Chassis No. 20-117 901
       min_conf: 272
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 955 255A
+      description: "| Dust cover, mat chromium plated"
+      quantity: '4'
+      applicability: up to Chassis No. 20-117 901
+      applicability_inline: false
+      type_and_model:
+      text: "- 221 955 255A | Dust cover, mat chromium plated ............-.. 4"
+      continuation: up to Chassis No. 20-117 901
+      min_conf: 273
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3021,6 +3526,19 @@ rows:
       text: 18 221 255 255B | Dust cover, mat chromium plated 2
       continuation: from Chassis No. 20 ~ 117 902
       min_conf: 265
+    third:
+      key: 18
+      key_prefix:
+      marker:
+      part_no: 221 255 255B
+      description: "| Dust cover, mat chromium plated ne ee ee ee"
+      quantity: '2'
+      applicability: from Chassis No. 20 — 117 902
+      applicability_inline: false
+      type_and_model:
+      text: 18 221 255 255B | Dust cover, mat chromium plated ne ee ee ee 2 2
+      continuation: from Chassis No. 20 — 117 902
+      min_conf: 265
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3087,6 +3605,19 @@ rows:
       type_and_model:
       text: "- 211 955 261 Ferrule — Windshield wiper bearing, inner ...... 2"
       continuation: up fo Chassis No. 20 —- 117 901
+      min_conf: 376
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211955 261
+      description: Ferrule — Windshield wiper bearing, inner
+      quantity: '2'
+      applicability: up fo Chassis No. 20 — 117 901
+      applicability_inline: false
+      type_and_model:
+      text: "- 211955 261 Ferrule — Windshield wiper bearing, inner ...... 2"
+      continuation: up fo Chassis No. 20 — 117 901
       min_conf: 376
   disagreements: []
   confidence: readings agree
@@ -3158,6 +3689,19 @@ rows:
       text: 19 211 955 261 A | Ferrule — Windshield wiper bearing, inner ...... 2
       continuation: from Chassis No. 20 — 117 902 up te 1 328 871
       min_conf: 366
+    third:
+      key: 19
+      key_prefix:
+      marker:
+      part_no: 211955 261 A
+      description: "| Ferrule — Windshield wiper bearing, inner"
+      quantity: '2'
+      applicability: from Chassis No. 20 — 117 902 up te 1 328 871
+      applicability_inline: false
+      type_and_model:
+      text: 19 211955 261 A | Ferrule — Windshield wiper bearing, inner ...... 2
+      continuation: from Chassis No. 20 — 117 902 up te 1 328 871
+      min_conf: 366
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3224,6 +3768,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 20 211955 261B | Ferrule ~ Windshield wiper bearing ........... 2
+      continuation: from Chassis No. 215 000 001
+      min_conf: 366
+    third:
+      key: 20
+      key_prefix:
+      marker:
+      part_no: 211 955 261 B
+      description: "| Ferrule —~ Windshield wiper bearing"
+      quantity: '2'
+      applicability: from Chassis No. 215 000 001
+      applicability_inline: false
+      type_and_model:
+      text: 20 211 955 261 B | Ferrule —~ Windshield wiper bearing ........... 2
       continuation: from Chassis No. 215 000 001
       min_conf: 366
   disagreements: []
@@ -3293,6 +3850,19 @@ rows:
       type_and_model:
       text: "~ 211 955 265 Ferrule — Windshield wiper bearing, outer ...... 2"
       continuation: up to Chassis No. 20-117 901
+      min_conf: 375
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 955 265
+      description: Ferrule — Windshield wiper bearing, outer
+      quantity: '2'
+      applicability: up fo Chassis No. 20-117 901
+      applicability_inline: false
+      type_and_model:
+      text: "- 211 955 265 Ferrule — Windshield wiper bearing, outer ...... 2"
+      continuation: up fo Chassis No. 20-117 901
       min_conf: 375
   disagreements: []
   confidence: readings agree
@@ -3365,6 +3935,19 @@ rows:
       text: 21 211 955 265A Ferrule — Windshield wiper bearing, outer ...... 2
       continuation: from Chassis No. 20 ~ 117 902 up fo 1 328 871
       min_conf: 361
+    third:
+      key: 21
+      key_prefix:
+      marker:
+      part_no: 211 955 265A
+      description: "| Ferrule — Windshield wiper bearing, oufer"
+      quantity: '2'
+      applicability: from Chassis No. 20 — 117 902 up to 1 328 871
+      applicability_inline: false
+      type_and_model:
+      text: 21 211 955 265A | Ferrule — Windshield wiper bearing, oufer ...... 2
+      continuation: from Chassis No. 20 — 117 902 up to 1 328 871
+      min_conf: 361
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3429,6 +4012,19 @@ rows:
       text: 22 211 955 275 Bearing cover .......... cece eee aee ene neeeee 2
       continuation:
       min_conf: 363
+    third:
+      key: 22
+      key_prefix:
+      marker:
+      part_no: 211 955 275
+      description: Bearing COVEr 2.11
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 22 211 955 275 Bearing COVEr 2.11... keene ene eee neeee 2
+      continuation:
+      min_conf: 364
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3496,6 +4092,19 @@ rows:
       text: "- 211 955 319 Connecting rod — Windshield wiper, left ........ 1"
       continuation: up fo Chassis No. 20 — 117 901
       min_conf: 374
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 955 319
+      description: Connecting rod — Windshield wiper, left
+      quantity: '1'
+      applicability: up to Chassis No. 20-117 901
+      applicability_inline: false
+      type_and_model:
+      text: "- 211 955 319 Connecting rod — Windshield wiper, left ........ 1"
+      continuation: up to Chassis No. 20-117 901
+      min_conf: 375
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3566,6 +4175,19 @@ rows:
       text: 23 211955319 A | Connecting rod -- Windshield wiper, left ........ 1
       continuation: from Chassis No. 20 — 117 902 up to 1 328 871
       min_conf: 363
+    third:
+      key: 23
+      key_prefix:
+      marker:
+      part_no: 211 955319 A
+      description: Connecting rod -- Windshield wiper, left
+      quantity: '1'
+      applicability: from Chassis No. 20 — 117 902 up to 1 328 871
+      applicability_inline: false
+      type_and_model:
+      text: 23 211 955319 A Connecting rod -- Windshield wiper, left ........ 1
+      continuation: from Chassis No. 20 — 117 902 up to 1 328 871
+      min_conf: 363
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3633,6 +4255,19 @@ rows:
       text: 24 211 955 320A {| Connecting rod — Windshield wiper, right ....... 1
       continuation: up fo Chassis No. 1 328 871
       min_conf: 365
+    third:
+      key: 24
+      key_prefix:
+      marker:
+      part_no: 211 955 320A
+      description: "} Connecting rod — Windshield wiper, right"
+      quantity: '1'
+      applicability: up fo Chassis No. 1 328 871
+      applicability_inline: false
+      type_and_model:
+      text: 24 211 955 320A } Connecting rod — Windshield wiper, right ....... 1
+      continuation: up fo Chassis No. 1 328 871
+      min_conf: 365
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3698,6 +4333,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 25 211 955 323 Ball joint with grub screw ........... 0... e eee eee 2
+      continuation: up to Chassis No. 1 328 871
+      min_conf: 363
+    third:
+      key: 25
+      key_prefix:
+      marker:
+      part_no: 211 955 323
+      description: Ball joint with grub screw
+      quantity: '2'
+      applicability: up to Chassis No. 1 328 871
+      applicability_inline: false
+      type_and_model:
+      text: 25 211 955 323 Ball joint with grub screw ........ 00.0.0 0 eee eee 2
       continuation: up to Chassis No. 1 328 871
       min_conf: 363
   disagreements: []
@@ -3776,6 +4424,23 @@ rows:
         from Chassis No. 215 000 001 up to 215 190 000
         NN
       min_conf: 362
+    third:
+      key: 26
+      key_prefix:
+      marker:
+      part_no: 211 955 325
+      description: Connecting rod — Windshield wiper, leff
+      quantity: '1'
+      applicability: |-
+        from Chassis No. 215 000 001 up to 215 190 000
+        Ne
+      applicability_inline: false
+      type_and_model:
+      text: 26 211 955 325 Connecting rod — Windshield wiper, leff ........ 1
+      continuation: |-
+        from Chassis No. 215 000 001 up to 215 190 000
+        Ne
+      min_conf: 362
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3842,6 +4507,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: AS 211 955325 A | Connecting rod - Windshield wiper, leff ........ 1
+      continuation: from Chassis No. 216 000 001
+      min_conf: 362
+    third:
+      key: A 5
+      key_prefix: A
+      marker:
+      part_no: 211 955 325A
+      description: "} Connecting rod — Windshield wiper, leff"
+      quantity: '1'
+      applicability: from Chassis No. 216 000 001
+      applicability_inline: false
+      type_and_model:
+      text: A5 211 955 325A } Connecting rod — Windshield wiper, leff ........ 1
       continuation: from Chassis No. 216 000 001
       min_conf: 362
   disagreements: []
@@ -3912,6 +4590,19 @@ rows:
       text: 27) | 211955326A | Connecting rod — Windshield wiper, right ....... 1
       continuation: from Chassis No. 215 000 001 up to 215 190 000
       min_conf: 377
+    third:
+      key: 27
+      key_prefix:
+      marker:
+      part_no: 211955326A
+      description: "| Connecting rod — Windshield wiper, right"
+      quantity: '1'
+      applicability: from Chassis No. 215 000 001 up to 215 190 000
+      applicability_inline: false
+      type_and_model:
+      text: 27 | 211955326A | Connecting rod — Windshield wiper, right ....... 1
+      continuation: from Chassis No. 215 000 001 up to 215 190 000
+      min_conf: 378
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3974,6 +4665,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: A6 211 955 326A | Connecting rod — Windshield wiper, right ....... 1
+      continuation: from Chassis No. 216 000 001
+      min_conf: 363
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 955 326A
+      description: "| Connecting rod — Windshield wiper, right"
+      quantity: '1'
+      applicability: from Chassis No. 216 000 001
+      applicability_inline: false
+      type_and_model:
+      text: Aé 211 955 326A | Connecting rod — Windshield wiper, right ....... 1
       continuation: from Chassis No. 216 000 001
       min_conf: 363
   disagreements: []
@@ -4049,7 +4753,7 @@ rows:
   marker:
   part_no: 111 955 346 A
   part_no_norm: 111955346A
-  description: "| Lock ring 2.0.0"
+  description: Lock ring
   quantity: '4'
   applicability:
   applicability_inline: false
@@ -4081,10 +4785,23 @@ rows:
       text: 28 111.955 346A | Lock ring 2.0.0... cc eee ec eee 4
       continuation:
       min_conf: 359
+    third:
+      key: 28
+      key_prefix:
+      marker:
+      part_no: 111955 346A
+      description: "| Lock ring"
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 28 111955 346A | Lock ring ...... 0. cc cece ec cence 4
+      continuation:
+      min_conf: 359
   disagreements: []
-  confidence: needs checking
+  confidence: readings agree
   confidence_reasons:
-  - only_tesseract
+  - two_of_three_readings
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4146,6 +4863,19 @@ rows:
       text: A7 111 955 349 Spring washer .......... 0... cee cece ec eee eee 3
       continuation:
       min_conf: 360
+    third:
+      key: A 7
+      key_prefix: A
+      marker:
+      part_no: 111 955 349
+      description: Spring washer
+      quantity: '3'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: A7 111 955 349 Spring washer ..... 0.0... 0. cc eee ee ee eee 3
+      continuation:
+      min_conf: 361
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4222,6 +4952,21 @@ rows:
       text: 29 211955 407 Bracket with windshield wiper arm ............. 2 211-216, 231-238,
       continuation: from Chassis No. 579 519 up to 1 328 871 261-274
       min_conf: 359
+    third:
+      key: 29
+      key_prefix:
+      marker:
+      part_no: 211 955 407
+      description: Bracket with windshield wiper arm > +o 6 4H Me HOH HOY
+      quantity: '2'
+      applicability: from Chassis No. 579 519 up fo 1 328 871
+      applicability_inline: false
+      type_and_model: |-
+        211-216, 231-238,
+        261-274
+      text: 29 211 955 407 Bracket with windshield wiper arm > +o 6 4H Me HOH HOY 2 211-216, 231-238,
+      continuation: from Chassis No. 579 519 up fo 1 328 871 261-274
+      min_conf: 359
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4293,6 +5038,19 @@ rows:
       text: "- 221 955 407 Bracket with windshield wiper arm ...........4- 2 221-228, 241, 244"
       continuation: from Chassis No. 20 ~ 117 902 up to 1 328 871
       min_conf: 272
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 955 407
+      description: Bracket with windshield wiper arm
+      quantity: '2'
+      applicability: from Chassis No. 20 - 117 902 up to 1 328 871
+      applicability_inline: false
+      type_and_model: 241, 244
+      text: "- 221 955 407 Bracket with windshield wiper arm ..........05- 2 221-228, 241, 244"
+      continuation: from Chassis No. 20 - 117 902 up to 1 328 871
+      min_conf: 273
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4355,6 +5113,23 @@ rows:
         from Chassis No. 215 000 001
       min_conf: 262
     tesseract:
+      key: 30
+      key_prefix:
+      marker:
+      part_no: 221 955 407 A
+      description: Bracket with windshield wiper arm
+      quantity:
+      applicability: |-
+        (aluminium colored)
+        from Chassis No. 215 000 001
+      applicability_inline: false
+      type_and_model:
+      text: 30 221 955 407 A Bracket with windshield wiper arm .............
+      continuation: |-
+        (aluminium colored)
+        from Chassis No. 215 000 001
+      min_conf: 262
+    third:
       key: 30
       key_prefix:
       marker:
@@ -4442,6 +5217,19 @@ rows:
       text: "- 111955 411A Bracket — Windshield wiper arm 2 211-216, 231-238,"
       continuation: up to Chassis No. 579 518 261-274
       min_conf: 271
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111955411 A
+      description: Bracket ~ Windshield wiper arm
+      quantity: '2'
+      applicability: up to Chassis No. 579 518
+      applicability_inline: false
+      type_and_model: 231-238,
+      text: "- 111955411 A Bracket ~ Windshield wiper arm 2 211-216, 231-238,"
+      continuation: up to Chassis No. 579 518 261-274
+      min_conf: 271
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4509,6 +5297,19 @@ rows:
       text: _ 113 955 411A Bracket — Windshield wiper arm 2 221-228, 241, 244
       continuation: "(aluminium colored) up to Chassis No. 579518"
       min_conf: 272
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 955 411A
+      description: Bracket — Windshield wiper arm
+      quantity: '2'
+      applicability: "(aluminium colored) up to Chassis No. 579518"
+      applicability_inline: false
+      type_and_model: 241, 244
+      text: "- 113 955 411A Bracket — Windshield wiper arm 2 221-228, 241, 244"
+      continuation: "(aluminium colored) up to Chassis No. 579518"
+      min_conf: 272
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4565,6 +5366,19 @@ rows:
       continuation: up lo Chassis No. 579 518 261-274
       min_conf: 394
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 955 421 B
+      description: Arm — Windshield wiper, with blade
+      quantity: '2'
+      applicability: up to Chassis No. 579 518
+      applicability_inline: false
+      type_and_model: 231-238,
+      text: "- 211 955 421 B Arm — Windshield wiper, with blade 2 211-216, 231-238,"
+      continuation: up to Chassis No. 579 518 261-274
+      min_conf: 270
+    third:
       key:
       key_prefix:
       marker:
@@ -4644,6 +5458,19 @@ rows:
       text: "~ 221 955 421.B Arm ~ Windshield wiper, with blade, 2 221-228, 241, 244"
       continuation: aluminium colored up to Chassis No. 579 518
       min_conf: 272
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 221 955 421B
+      description: Arm -— Windshield wiper, with blade,
+      quantity: '2'
+      applicability: aluminium colored up to Chassis No. 579 518
+      applicability_inline: false
+      type_and_model: 241, 244
+      text: "- 221 955 421.B Arm -— Windshield wiper, with blade, 2 221-228, 241, 244"
+      continuation: aluminium colored up to Chassis No. 579 518
+      min_conf: 272
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4705,6 +5532,23 @@ rows:
         from Chassis No. 579 519
       min_conf: 262
     tesseract:
+      key: 32
+      key_prefix:
+      marker:
+      part_no: 221 955 425 C
+      description: Blade — Windshield wiper
+      quantity:
+      applicability: |-
+        (aluminium colored)
+        from Chassis No. 579 519
+      applicability_inline: false
+      type_and_model:
+      text: 32 221 955 425 C Blade — Windshield wiper
+      continuation: |-
+        (aluminium colored)
+        from Chassis No. 579 519
+      min_conf: 261
+    third:
       key: 32
       key_prefix:
       marker:
@@ -4785,6 +5629,19 @@ rows:
       text: "- 211 955 427 Blade — Windshield wiper, sprung"
       continuation:
       min_conf: 271
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 955 427
+      description: Blade — Windshield wiper, sprung
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 211 955 427 Blade — Windshield wiper, sprung"
+      continuation:
+      min_conf: 271
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4852,6 +5709,19 @@ rows:
       text: 33 211 955 511 B Push-pull type switch — Windshield wiper
       continuation: up to Chassis No. 1 328 871
       min_conf: 262
+    third:
+      key: 33
+      key_prefix:
+      marker:
+      part_no: 211 955 511 B
+      description: Push-pull type switch — Windshield wiper
+      quantity:
+      applicability: up to Chassis No. 1 328 871
+      applicability_inline: false
+      type_and_model:
+      text: 33 211 955 511 B Push-pull type switch — Windshield wiper
+      continuation: up to Chassis No. 1 328 871
+      min_conf: 263
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4920,6 +5790,19 @@ rows:
       text: 34 211 955 511 C Push-pull type switch ~ Windshield wiper
       continuation: from Chassis No. 215 000 001 up to 215 190 000
       min_conf: 262
+    third:
+      key: 34
+      key_prefix:
+      marker:
+      part_no: 211 955 511 C
+      description: Push-pull type switch — Windshield wiper
+      quantity:
+      applicability: from Chassis No. 215 000001 up to 215 190 000
+      applicability_inline: false
+      type_and_model:
+      text: 34 211 955 511 C Push-pull type switch — Windshield wiper
+      continuation: from Chassis No. 215 000001 up to 215 190 000
+      min_conf: 262
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4986,6 +5869,19 @@ rows:
       applicability_inline: false
       type_and_model: 231-238,
       text: "- *111 955 541 Knob, black — Push-pull type switch 1 211-216, 231-238,"
+      continuation: up to Chassis No. 1 144 281 261-274
+      min_conf: 272
+    third:
+      key: 1
+      key_prefix:
+      marker: "*"
+      part_no: 111 955 541
+      description: Knob, black — Push-pull type switch
+      quantity: '1'
+      applicability: up to Chassis No. 1 144 281
+      applicability_inline: false
+      type_and_model: 231-238,
+      text: "- {1 *111 955 541 Knob, black — Push-pull type switch 1 211-216, 231-238,"
       continuation: up to Chassis No. 1 144 281 261-274
       min_conf: 272
   disagreements: []
@@ -5061,11 +5957,27 @@ rows:
       text: "— | *113 955 541 Knob — Push-pull lype switch .............-2-55- 1 221-228, 241, 244"
       continuation: up to Chassis No. 1 144 281
       min_conf: 270
-  disagreements:
-  - applicability
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 113 955 541
+      description: Knob -— Push-pull fype switch
+      quantity: '1'
+      applicability: |-
+        up to Chassis No. 1 144 281
+        6/51 - 7/63 567 ivory
+      applicability_inline: false
+      type_and_model: 241, 244
+      text: _ *113 955 541 Knob -— Push-pull fype switch ......... 000520005 1 221-228, 241, 244
+      continuation: |-
+        up to Chassis No. 1 144 281
+        6/51 - 7/63 567 ivory
+      min_conf: 270
+  disagreements: []
   confidence: needs checking
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   - colour_date_lines
   status: unverified
   reviewed_by:
@@ -5136,7 +6048,7 @@ rows:
   row_order: 14
   key: 35
   key_prefix:
-  marker: "•"
+  marker: "*"
   part_no: 113 955 541
   part_no_norm: '113955541'
   description: Knob - Push-pull type switch
@@ -5196,13 +6108,29 @@ rows:
         from Chassis No. 1 144 282 up to 215 190 000
         8/63 - 7/65 A66 silver beige
       min_conf: 264
+    third:
+      key: 35
+      key_prefix:
+      marker: "*"
+      part_no: 113 955 541
+      description: Knob — Push-pull type switch
+      quantity:
+      applicability: |-
+        from Chassis No. 1 144 282 up to 215 190 000
+        8/63 - 7/65 466 silver beige
+      applicability_inline: false
+      type_and_model:
+      text: 35 *113 955 541 Knob — Push-pull type switch
+      continuation: |-
+        from Chassis No. 1 144 282 up to 215 190 000
+        8/63 - 7/65 466 silver beige
+      min_conf: 265
   disagreements:
-  - marker
   - applicability
   confidence: needs checking
   confidence_reasons:
-  - marker_differs
   - applicability_differs
+  - third_reading_decided
   - colour_date_lines
   status: unverified
   reviewed_by:
@@ -5269,6 +6197,19 @@ rows:
       text: A8 211 955 517 Push-puli type switch - Windshield wiper
       continuation: from Chassis No. 216 000 00f
       min_conf: 263
+    third:
+      key: A 8
+      key_prefix: A
+      marker:
+      part_no: 211 955 517
+      description: Push-pull type switch — Windshield wiper
+      quantity:
+      applicability: from Chassis No. 216 000 OOf
+      applicability_inline: false
+      type_and_model:
+      text: A8 211 955 517 Push-pull type switch — Windshield wiper .......
+      continuation: from Chassis No. 216 000 OOf
+      min_conf: 263
   disagreements:
   - applicability
   confidence: needs checking
@@ -5293,14 +6234,16 @@ rows:
   part_no_norm: '113941541'
   description: Knob - Push-pull type switch
   quantity:
-  applicability: from Chassis No. 216 000 001 up lo 216 190 000
+  applicability: |-
+    from Chassis No, 216 000001 up to 216 190 000
+    8/65 ~ 7/66 466 silver beige
   applicability_inline: false
   chassis_from:
-    printed: 216 000 001
+  chassis_to:
+    printed: 216 190 000
     seq:
     format: 9-digit
     note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
-  chassis_to:
   chassis_ranges:
   option_codes: []
   type_and_model:
@@ -5343,11 +6286,27 @@ rows:
         from Chassis No. 216 000 001 up to 216 190000
         8/65 ~ 7/66 466 silver beige
       min_conf: 271
-  disagreements:
-  - applicability
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 941 541
+      description: Knob — Push-pull type switch
+      quantity:
+      applicability: |-
+        from Chassis No, 216 000001 up to 216 190 000
+        8/65 ~ 7/66 466 silver beige
+      applicability_inline: false
+      type_and_model:
+      text: "~ 113 941 541 Knob — Push-pull type switch"
+      continuation: |-
+        from Chassis No, 216 000001 up to 216 190 000
+        8/65 ~ 7/66 466 silver beige
+      min_conf: 271
+  disagreements: []
   confidence: needs checking
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   - colour_date_lines
   status: unverified
   reviewed_by:
@@ -5423,7 +6382,9 @@ rows:
   part_no_norm: 111941541B
   description: Knob - Push-pull type switch
   quantity:
-  applicability: from Chassis No. 217 000 001
+  applicability: |-
+    from Chassis No. 217 000 001
+    8/66 - 043 grey black
   applicability_inline: false
   chassis_from:
     printed: 217 000 001
@@ -5473,11 +6434,27 @@ rows:
         from Chassis No. 217 000 001
         8/66 - 043 grey black
       min_conf: 263
-  disagreements:
-  - applicability
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 941 541 B
+      description: Knob — Push-pull type switch
+      quantity:
+      applicability: |-
+        from Chassis No. 217 000 001
+        8/66 - 043 grey black
+      applicability_inline: false
+      type_and_model:
+      text: Ag 111 941 541 B Knob — Push-pull type switch ..........0.2.008.
+      continuation: |-
+        from Chassis No. 217 000 001
+        8/66 - 043 grey black
+      min_conf: 264
+  disagreements: []
   confidence: needs checking
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   - colour_date_lines
   status: unverified
   reviewed_by:
@@ -5595,6 +6572,19 @@ rows:
       text: N141271 Screw, fillister head AM 5X6 DIN 7985 .........
       continuation:
       min_conf: 591
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 14127 1
+      description: Screw, fillister head AM 5X6 DIN 7985 wee viveee
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 14127 1 Screw, fillister head AM 5X6 DIN 7985 wee viveee
+      continuation:
+      min_conf: 520
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5660,6 +6650,19 @@ rows:
       text: "—- 211.955 541 Knob, red — Push-pull type switch .:............ 1 M 24"
       continuation: "“ (emergency light)"
       min_conf: 363
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211955541'
+      description: Knob, red — - Push-pull type switch .2
+      quantity:
+      applicability: oo (emergency light)
+      applicability_inline: false
+      type_and_model:
+      text: 211955541 Knob, red — - Push-pull type switch .2.........505
+      continuation: oo (emergency light)
+      min_conf: 553
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5728,6 +6731,19 @@ rows:
       text: 37 211 955 605 Frame — Windshield wiper ...........-..00000- 1.
       continuation: from Chassis No. 215 000 001 up to 215 190.000
       min_conf: 352
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 955 605
+      description: Frame — Windshield wiper
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211 955 605 Frame — Windshield wiper ...........-6- e000.
+      continuation:
+      min_conf: 483
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5796,6 +6812,23 @@ rows:
       text: A10 211955605A Frame ~ Windshield wiper
       continuation: "» fram Chassis No. 216 000 001"
       min_conf: 355
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211955605 A
+      description: Frame ~ Windshield wiper
+      quantity:
+      applicability: |-
+        |
+        | ‘ from Chassis No. 216 000 001.
+      applicability_inline: false
+      type_and_model:
+      text: 211955605 A Frame ~ Windshield wiper .................
+      continuation: |-
+        |
+        | ‘ from Chassis No. 216 000 001.
+      min_conf: 557
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5860,6 +6893,19 @@ rows:
       text: All 211 831 449° Plug — Windshield wiper frame ........
       continuation:
       min_conf: 351
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 831449
+      description: "= Plug — Windshield wiper frame"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211 831449 = Plug — Windshield wiper frame ............
+      continuation:
+      min_conf: 486
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5924,12 +6970,23 @@ rows:
       text: Noe 38 = =9N 116952 Washer 6.1 galvanized ...... wae 1
       continuation:
       min_conf: 108
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 116952
+      description: Washer 6.1 galvanized
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 116952 Washer 6.1 galvanized ..............005-.
+      continuation:
+      min_conf: 518
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5991,6 +7048,19 @@ rows:
       text: 39 -N102162 Bolt, hex. head M6X18 DIN 933 galvanized .... 1
       continuation:
       min_conf: 367
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 102162
+      description: Bolt, hex. head M618 DIN 933 galvanized
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "'N 102162 Bolt, hex. head M618 DIN 933 galvanized"
+      continuation:
+      min_conf: 511
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6011,7 +7081,7 @@ rows:
   marker:
   part_no: 111 955 641
   part_no_norm: '111955641'
-  description: ".: Spacer"
+  description: Spacer
   quantity: '4'
   applicability:
   applicability_inline: false
@@ -6055,6 +7125,19 @@ rows:
       text: 40 111955641 Spacer viveteeee 4
       continuation:
       min_conf: 351
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111955641'
+      description: Spacer
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 111955641 Spacer .......cccccccceceeeeeueeeeeeneees
+      continuation:
+      min_conf: 553
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6123,6 +7206,23 @@ rows:
       text: 41 111971215A Ground strip — Windshield wiper motor ......... 1
       continuation: from Chassis No. 215 000 001
       min_conf: 351
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111971215A
+      description: Ground strip — Windshield wiper motor
+      quantity:
+      applicability: |-
+        | : from Chassis No. 215 000 001
+        y
+      applicability_inline: false
+      type_and_model:
+      text: 111971215A Ground strip — Windshield wiper motor ....
+      continuation: |-
+        | : from Chassis No. 215 000 001
+        y
+      min_conf: 575
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6143,7 +7243,7 @@ rows:
   marker:
   part_no: N 11 372 3
   part_no_norm: N113723
-  description: Tapping screw, cheese head B3.9X6.5
+  description: Tapping screw, cheese head 3.9X6.5
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -6187,12 +7287,23 @@ rows:
       text: 42 N 113723 Tapping screw, cheese head B3.9X6.5 ......... 1
       continuation:
       min_conf: 351
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 11 3723
+      description: Tapping screw, cheese f head B 3, 9X65
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 11 372.3 Tapping screw, cheese f head B 3, 9X65 ....
+      continuation:
+      min_conf: 518
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6254,6 +7365,19 @@ rows:
       text: "~- DIN 7971 galvanized"
       continuation:
       min_conf: 773
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '7971'
+      description: galvanized
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "» DIN 7971 galvanized"
+      continuation:
+      min_conf: 773
   disagreements:
   - part_no
   confidence: needs checking
@@ -6276,7 +7400,7 @@ rows:
   marker:
   part_no: 113 955 731
   part_no_norm: '113955731'
-  description: Retaining spring - Cover -
+  description: Retaining spring - Cover
   quantity: '4'
   applicability:
   applicability_inline: false
@@ -6320,6 +7444,19 @@ rows:
       text: "- 113 955731 Retaining spring — Cover —....... ceveee 4"
       continuation:
       min_conf: 361
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '113955731'
+      description: Retaining spring ~ Cover —
+      quantity:
+      applicability: "| Windshield wiper motors 211 955 111 K/N"
+      applicability_inline: false
+      type_and_model:
+      text: 113955731 Retaining spring ~ Cover — ...........-.5.
+      continuation: "| Windshield wiper motors 211 955 111 K/N"
+      min_conf: 553
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6404,7 +7541,7 @@ rows:
   marker:
   part_no: 113 955 735
   part_no_norm: '113955735'
-  description: Gasket - Cover -
+  description: Gasket - Cover
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -6448,6 +7585,19 @@ rows:
       text: "- 113 955 735 Gasket — Cover — Pe 1"
       continuation:
       min_conf: 360
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 955 735
+      description: ". Gasket — Cover - ween e ee cee sew enensacess"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 113 955 735 . Gasket — Cover - ween e ee cee sew enensacess
+      continuation:
+      min_conf: 486
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6512,6 +7662,19 @@ rows:
       text: Windshield wiper motors 211955 111 K/N
       continuation:
       min_conf: 898
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 955 111
+      description: K/N
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Windshield wiper motors 211 955 111 K/N
+      continuation:
+      min_conf: 898
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6532,7 +7695,7 @@ rows:
   marker:
   part_no: 113 955 741
   part_no_norm: '113955741'
-  description: Cover -
+  description: Cover
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -6576,12 +7739,23 @@ rows:
       text: "— 13955761 Cover... eee ee ce ececea scenes Se aees 1 8"
       continuation:
       min_conf: 359
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113955 741
+      description: ": ‘Cover - eesedeueetedecsséesersaeeecures"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: '113.955 741 : ‘Cover - eesedeueetedecsséesersaeeecures'
+      continuation:
+      min_conf: 515
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6642,6 +7816,19 @@ rows:
       type_and_model: "="
       text: Windshield wiper mofors 211 955 111 K/N =
       continuation: "."
+      min_conf: 896
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 955 111
+      description: K/N
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Windshield wiper motors 211 955 111 K/N
+      continuation:
       min_conf: 896
   disagreements: []
   confidence: readings agree
@@ -6707,14 +7894,25 @@ rows:
       text: 'A112 2119557558 Gear with drive shaft ............:'
       continuation: for windshield wiper motor 211 955 111 Q
       min_conf: 352
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211955755B
+      description: Gear with drive shaft
+      quantity:
+      applicability: for windshield wiper motor 211 955 111 Q
+      applicability_inline: false
+      type_and_model:
+      text: 211955755B Gear with drive shaft ............000.0005
+      continuation: for windshield wiper motor 211 955 111 Q
+      min_conf: 578
   disagreements:
-  - part_no
   - key
   confidence: needs checking
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
   - key_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6776,6 +7974,19 @@ rows:
       text: A113 211 955 779 Gasket — Gear COVED cece eee nee nen enee 1
       continuation: for windshield wiper motor 211 955 111 Q
       min_conf: 351
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211955779'
+      description: Gasket — Gear cover
+      quantity:
+      applicability: for windshield wiper motor 211 955 111 Q
+      applicability_inline: false
+      type_and_model:
+      text: 211955779 Gasket — Gear cover .........0seeeeeees
+      continuation: for windshield wiper motor 211 955 111 Q
+      min_conf: 558
   disagreements:
   - key
   confidence: needs checking
@@ -6842,6 +8053,25 @@ rows:
       text: 211 955 783 Gear cover with contacts ........ a
       continuation: for windshield wiper motor 211 955 111 Q
       min_conf: 482
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211955783'
+      description: Gear cover with contacts
+      quantity:
+      applicability: |-
+        | tor windshield wiper motor 211 955 111.
+        VSS 7A Crank oc. ce cece eee ee eceseseeeeeees
+        for windshield wiper motor 211 955 111
+      applicability_inline: false
+      type_and_model:
+      text: 211955783 Gear cover with contacts ... eee e eee eees
+      continuation: |-
+        | tor windshield wiper motor 211 955 111.
+        VSS 7A Crank oc. ce cece eee ee eceseseeeeeees
+        for windshield wiper motor 211 955 111
+      min_conf: 551
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6970,6 +8200,19 @@ rows:
       text: "~ 211955 811B Armature ......... 0. . eee ete ene eoataee 1"
       continuation: for windshield wiper motor 211 955 111.N
       min_conf: 280
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211955 811B
+      description: Armature
+      quantity: '1'
+      applicability: ". for windshield wiper motor 211 955 111.N"
+      applicability_inline: false
+      type_and_model:
+      text: "— 211955 811B Armature .......... cece eee etree neat 1"
+      continuation: ". for windshield wiper motor 211 955 111.N"
+      min_conf: 280
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7032,6 +8275,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "- 113 955 813A = Armature ..... 0.0... cece e eee eee ee nnee 1"
+      continuation: for windshield wiper motors 211 955 111 K/L/M
+      min_conf: 280
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113955813 A
+      description: Armature
+      quantity: '1'
+      applicability: for windshield wiper motors 211 955 111 K/L/M
+      applicability_inline: false
+      type_and_model:
+      text: "- 113955813 A Armature ....... 00 eee ccc e eee eee nes 1"
       continuation: for windshield wiper motors 211 955 111 K/L/M
       min_conf: 280
   disagreements: []
@@ -7098,12 +8354,23 @@ rows:
       text: "“ANG © -21955813A Armature... . 6. cece cece eeeeeeeeseeeeeeeeee 1 ."
       continuation: for windshield wiper motor 211 955 111 Q
       min_conf: 262
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211955813 A
+      description: 9 Armature oo
+      quantity: '1'
+      applicability: for windshield wiper motor 211 955 111 Q
+      applicability_inline: false
+      type_and_model:
+      text: ANG) 211955813 A 9 Armature oo... ce ccc cece eve cesucncecneee 1
+      continuation: for windshield wiper motor 211 955 111 Q
+      min_conf: 236
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -7175,11 +8442,27 @@ rows:
         for windshield wiper motors 211 955 113 D/G
         A17 no longer available
       min_conf: 224
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211955813B
+      description: Armature 2.0
+      quantity: '1'
+      applicability: |-
+        | for windshield wiper motors 211 955 113 D/G
+        A117 no longer available
+      applicability_inline: false
+      type_and_model:
+      text: "- 211955813B Armature 2.0... eee cece tee eee eee ees 1"
+      continuation: |-
+        | for windshield wiper motors 211 955 113 D/G
+        A117 no longer available
+      min_conf: 276
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -7192,7 +8475,7 @@ rows:
   printed_page:
   pdf_page: 647
   row_order: 5
-  key: A 18
+  key: A 186
   key_prefix: A
   marker:
   part_no: 211 955 835
@@ -7206,7 +8489,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: VL
-  position: ill56a56-ka18
+  position: ill56a56-ka186
   position_status: suggested
   bbox_px:
   - 189
@@ -7243,11 +8526,23 @@ rows:
         : for windshield wiper motor 211 955 111 Q
         VL
       min_conf: 261
-  disagreements:
-  - key
-  confidence: needs checking
+    third:
+      key: A 186
+      key_prefix: A
+      marker:
+      part_no: 211 955835
+      description: Insulating plate 0.0
+      quantity: '4'
+      applicability: for windshield wiper motor 211 955 1110
+      applicability_inline: false
+      type_and_model: KL
+      text: "“A186 211 955.835 Insulating plate 0.0... cece eee ee eee 4"
+      continuation: for windshield wiper motor 211 955 1110 KL
+      min_conf: 267
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - key_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -7309,6 +8604,19 @@ rows:
       text: A19 —-211°955 837 Rubber bush ............0ceeeeeeeeeeeeeeeees 3
       continuation: tor windshield wiper motor 211 955 111
       min_conf: 267
+    third:
+      key: A 19
+      key_prefix: A
+      marker:
+      part_no: '244955837'
+      description: Rubber bush
+      quantity: '3'
+      applicability: "| | for windshield wiper motor 211 955 111 Q"
+      applicability_inline: false
+      type_and_model:
+      text: "“ A19 244955837 Rubber bush .............ccececeeeeeeeneeees 3"
+      continuation: "| | for windshield wiper motor 211 955 111 Q"
+      min_conf: 196
   disagreements:
   - part_no
   confidence: needs checking
@@ -7376,6 +8684,19 @@ rows:
       text: A20 211.955 841 Retaining plate with carbon brush ............. 1
       continuation: for windshield wiper motor 211 955 111 Q
       min_conf: 264
+    third:
+      key: A 20
+      key_prefix: A
+      marker:
+      part_no: 211 955 841
+      description: Retaining plate with carbon brush
+      quantity: '1'
+      applicability: for windshield wiper motor 211 955 111 Q
+      applicability_inline: false
+      type_and_model:
+      text: "‘A20 _ 211 955 841 Retaining plate with carbon brush ............. 1"
+      continuation: for windshield wiper motor 211 955 111 Q
+      min_conf: 259
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7440,6 +8761,19 @@ rows:
       text: "- 113955841A = Yoke ~ Carbon brush ...........2--eeceeeeee ee 1"
       continuation: for windshield wiper motors 211 955 111 K/N
       min_conf: 274
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113955 841A
+      description: "= Yoke - Carbon brush"
+      quantity: '1'
+      applicability: "\"for windshield wiper motors 211 955 111 K/N"
+      applicability_inline: false
+      type_and_model:
+      text: "- 113955 841A = Yoke - Carbon brush ...........--.eeeeeeeee ee 1"
+      continuation: "\"for windshield wiper motors 211 955 111 K/N"
+      min_conf: 272
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7457,10 +8791,10 @@ rows:
   row_order: 9
   key:
   key_prefix:
-  marker: "•"
-  part_no: 111 955 849
-  part_no_norm: '111955849'
-  description: Carbon brush -
+  marker:
+  part_no: 411 955 849
+  part_no_norm: '411955849'
+  description: Carbon brush
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -7504,13 +8838,23 @@ rows:
       text: "\"mm 411 955 849 Carbon brush — 0.0... sce eee ee eee cece eens 2"
       continuation:
       min_conf: 238
-  disagreements:
-  - part_no
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 411955 849
+      description: Carbon brush —
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "“= 411-955 849 Carbon brush — .....cccec cece ceeeeveceeenees 2"
+      continuation:
+      min_conf: 237
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -7572,6 +8916,19 @@ rows:
       text: Windshield wiper-riotor 211 955 111
       continuation:
       min_conf: 813
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 955 111
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Windshield wiper tiotor 211 955 111
+      continuation:
+      min_conf: 813
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7589,10 +8946,10 @@ rows:
   row_order: 11
   key:
   key_prefix:
-  marker: "•"
+  marker:
   part_no: 113 955 849 B
   part_no_norm: 113955849B
-  description: Carbon brush -
+  description: Carbon brush
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -7636,11 +8993,23 @@ rows:
       text: "—~ %113955849B Carbon brush ~ ......... 0... ccc cence es 2"
       continuation:
       min_conf: 276
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113955849B
+      description: Carbon brush —
+      quantity: '2'
+      applicability: ": Windshield wiper motors 211 955 111 A/D/F/K/N"
+      applicability_inline: false
+      type_and_model:
+      text: "= %113955849B Carbon brush — ........... 0c cece cent ees 2"
+      continuation: ": Windshield wiper motors 211 955 111 A/D/F/K/N"
+      min_conf: 266
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -7770,6 +9139,21 @@ rows:
       text: "- 113.955 853A Spring for brush holder .............-000200ee 1 “"
       continuation: ". for windshield wiper motors 211 955 111 K/N ; Ne"
       min_conf: 276
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 955 853 A
+      description: Spring for brush holder
+      quantity: '1'
+      applicability: for windshield wiper motors 211 955 111 K/N
+      applicability_inline: false
+      type_and_model: |-
+        a
+        | NL
+      text: "~ 113 955 853 A Spring for brush holder .........00e0eceeeeeees 1. a"
+      continuation: for windshield wiper motors 211 955 111 K/N a | NL
+      min_conf: 277
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7834,6 +9218,19 @@ rows:
       text: "- 211955857 A Set of contact breakers ............ 0c e eee eenee 1"
       continuation: tor windshield wiper motor 211 955 111 K
       min_conf: 276
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211955857 A
+      description: Set of contact breakers
+      quantity: '1'
+      applicability: for windshield wiper motor 211 955 111 K
+      applicability_inline: false
+      type_and_model:
+      text: "- 211955857 A Set of contact breakers ..... 2.0... cece eee ee eeee 1"
+      continuation: for windshield wiper motor 211 955 111 K
+      min_conf: 276
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7858,7 +9255,7 @@ rows:
   quantity:
   - '1'
   - '1'
-  applicability: for windshield wiper motor 211 955 111 N
+  applicability: "| for windshield wiper motor 211 955 111 N"
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -7906,13 +9303,23 @@ rows:
         for windshield wiper motor 211 955 111.N
         (43 211 955 941 Container ~ Washer unit .......-........0005 1
       min_conf: 276
-  disagreements:
-  - part_no
-  - applicability
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211955857B
+      description: Set of contact breakers
+      quantity: '1'
+      applicability: "| for windshield wiper motor 211 955 111 N"
+      applicability_inline: false
+      type_and_model:
+      text: _ 211955857B Set of contact breakers .........0-cecaccececese 1
+      continuation: "| for windshield wiper motor 211 955 111 N"
+      min_conf: 267
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -7962,6 +9369,19 @@ rows:
       continuation:
       min_conf: 269
     tesseract:
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '430241955944'
+      description: Container ~ Washer unit
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 430241955944 Container ~ Washer unit .......0..0000eeeeeee 1
+      continuation:
+      min_conf: 400
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -8027,6 +9447,19 @@ rows:
       text: 44 211 955 947 Screw cap ~ Container ..............0.e eee eee 1
       continuation:
       min_conf: 265
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 955 947
+      description: Screw cap — Container Le cceeecueeecneeeneeree
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Ad 211 955 947 Screw cap — Container Le cceeecueeecneeeneeree 1
+      continuation:
+      min_conf: 266
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8091,6 +9524,19 @@ rows:
       text: 45 211 955 955 Gasket for screw cap with pump .............. 1
       continuation:
       min_conf: 268
+    third:
+      key: 45
+      key_prefix:
+      marker:
+      part_no: 241 955955
+      description: Gasket for screw cap with pump
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 45-241. 955955 Gasket for screw cap with pump ................ 1
+      continuation:
+      min_conf: 347
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8155,6 +9601,19 @@ rows:
       text: 46 211 955 975 T-valve —~ Washer unit .......... 0. cca eee eee 1
       continuation:
       min_conf: 267
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 955 975
+      description: T-valve — Washer unit
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211 955 975 T-valve — Washer unit .....0.. 00. eee eens 1
+      continuation:
+      min_conf: 402
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8219,12 +9678,23 @@ rows:
       text: 47 211 955 977 Screw cap with pump — Container ............- 1
       continuation:
       min_conf: 350
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 47
+      key_prefix:
+      marker:
+      part_no: 211 955 977
+      description: Screw cap with pump — Container
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 47 211 955 977 Screw cap with pump — Container ............. 1
+      continuation:
+      min_conf: 350
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -8289,6 +9759,19 @@ rows:
       type_and_model:
       text: 48 211 955 985 Twin jets — Washer unit .................20045- 2
       continuation: up to Chassis No. 215 190 000
+      min_conf: 348
+    third:
+      key: 48
+      key_prefix:
+      marker:
+      part_no: 211 955 985
+      description: Twin jets — Washer unit
+      quantity: '2'
+      applicability: up fo Chassis No. 215 190 000
+      applicability_inline: false
+      type_and_model:
+      text: 48 211 955 985 Twin jets — Washer unit .................2.065- 2
+      continuation: up fo Chassis No. 215 190 000
       min_conf: 348
   disagreements: []
   confidence: readings agree
@@ -8358,6 +9841,19 @@ rows:
       text: "- 211 955 985 C | Twin jets ~ Washer unit 2"
       continuation: from Chassis No. 216 000 001
       min_conf: 360
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 955 985 C
+      description: "| Twin jets ~ Washer unit"
+      quantity: '2'
+      applicability: from Chassis No. 216 000 001
+      applicability_inline: false
+      type_and_model:
+      text: "- 211 955 985 C | Twin jets ~ Washer unit ........... 0222s e eevee 2"
+      continuation: from Chassis No. 216 000 001
+      min_conf: 360
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8420,6 +9916,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 49 N 20 301 1 Hose 4X1 ~ Washer unit
+      continuation:
+      min_conf: 349
+    third:
+      key: 49
+      key_prefix:
+      marker:
+      part_no: N 20 301 1
+      description: Hose 4X1 ~ Washer unit
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 49 N 20 301 1 Hose 4X1 ~ Washer unit ..................... *
       continuation:
       min_conf: 349
   disagreements: []
@@ -8486,6 +9995,19 @@ rows:
       text: "~ 211 957 021 Speedometer (km) .....................00005 1"
       continuation: up to Chassis No. 20 — 117 901
       min_conf: 279
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 957 021
+      description: Speedometer (km)
+      quantity: '1'
+      applicability: up to Chassis No. 20 — 117 901
+      applicability_inline: false
+      type_and_model:
+      text: "~ 211 957 021 Speedometer (km) ....................-0e ees 1"
+      continuation: up to Chassis No. 20 — 117 901
+      min_conf: 279
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8508,12 +10030,9 @@ rows:
   part_no_norm: 211957021D
   description: Speedometer (km}
   quantity: '1'
-  applicability: from Chassis No. 20 - 117 902 up to 1 219 510
+  applicability: from Chassis No. 20 ~ 117 up to 1 219 510
   applicability_inline: false
   chassis_from:
-    printed: 20 - 117 902
-    seq: 117902
-    format: 20-NNN NNN
   chassis_to:
     printed: 1 219 510
     seq: 1219510
@@ -8556,11 +10075,23 @@ rows:
       text: "~ 211 957021D | Speedometer (km) ........ 902 0.0... cece cece eens 1"
       continuation: from Chassis No. 20-117 up to 1 219 510
       min_conf: 279
-  disagreements:
-  - applicability
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 957021D
+      description: Speedometer (km)
+      quantity: '1'
+      applicability: from Chassis No. 20 ~ 117 up to 1 219 510
+      applicability_inline: false
+      type_and_model:
+      text: _ 211 957021D| Speedometer (km) ........ 902 0.0.0 cece eee eens 1
+      continuation: from Chassis No. 20 ~ 117 up to 1 219 510
+      min_conf: 279
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -8654,6 +10185,25 @@ rows:
         from Chassis No. 1 144 282 up to 1 219 510 1 M 215
         from Chassis No. 1 219 511 1
       min_conf: 271
+    third:
+      key: 50
+      key_prefix:
+      marker:
+      part_no: 211 957 021 F
+      description: "| Speedometer (km)"
+      quantity:
+      - '1'
+      - '1'
+      applicability: |-
+        from Chassis No. 1 144 282 up to 1 219 510
+        from Chassis No. 1 219 511
+      applicability_inline: false
+      type_and_model: '215'
+      text: 50 211 957 021 F | Speedometer (km) ......... 66. c cence eee ee
+      continuation: |-
+        from Chassis No. 1 144 282 up to 1 219 510 1 M 215
+        from Chassis No. 1 219 511 1
+      min_conf: 271
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8672,8 +10222,8 @@ rows:
   key:
   key_prefix:
   marker:
-  part_no: 211 957 023 C
-  part_no_norm: 211957023C
+  part_no: 211 957 023
+  part_no_norm: '211957023'
   description: Speedometer (miles)
   quantity: '1'
   applicability: from Chassis No. 20 - 117 902 up lo 1 219 510
@@ -8722,11 +10272,23 @@ rows:
       text: "- 211 957 023 Cj} Speedometer (miles) .. 0.0... 0... cee eee 1 M 20"
       continuation: from Chassis No. 20— 117 902 up to 1 219510
       min_conf: 279
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 957 023
+      description: C} Speedometer (miles)
+      quantity: '1'
+      applicability: from Chassis No. 20— 117 902 up to 1 219 510
+      applicability_inline: false
+      type_and_model: '20'
+      text: "- 211 957 023 C} Speedometer (miles) ........6 20 cee eee ees 1 M 20"
+      continuation: from Chassis No. 20— 117 902 up to 1 219 510
+      min_conf: 279
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -8827,6 +10389,27 @@ rows:
         from Chassis No. 1 144 282 up to 1 219 510 1 M 20/M 215
         from Chassis No. 1 219 511 1 M 20
       min_conf: 280
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 957 023 D
+      description: "| Speedometer (miles)"
+      quantity:
+      - '1'
+      - '1'
+      applicability: |-
+        from Chassis No. 1 144 282 up to 1 219 510
+        from Chassis No. 1 219 511
+      applicability_inline: false
+      type_and_model: |-
+        20/M 215
+        20
+      text: "~ 211 957 023 D | Speedometer (miles) ........0 0.000 ee cece eaeee"
+      continuation: |-
+        from Chassis No. 1 144 282 up to 1 219 510 1 M 20/M 215
+        from Chassis No. 1 219 511 1 M 20
+      min_conf: 280
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8895,6 +10478,19 @@ rows:
       text: "~ 241 957 023 Speedometer (miles) .............. 000 c ee eee ee 1 M 20"
       continuation: up to Chassis No. 20 ~ 117 901
       min_conf: 280
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 241 957 023
+      description: Speedometer (miles)
+      quantity: '1'
+      applicability: up to Chassis No. 20 — 117 901
+      applicability_inline: false
+      type_and_model: '20'
+      text: "- 241 957 023 Speedometer (miles) ............0.0c0ceeeeees 1 M 20"
+      continuation: up to Chassis No. 20 — 117 901
+      min_conf: 280
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8953,6 +10549,19 @@ rows:
       continuation: from Chassis No. 20 - 117 902 up to 469 505
       min_conf: 404
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 957 033
+      description: Speedometer with trip recorder (miles)
+      quantity: '1'
+      applicability: from Chassis No. 20 — 117 902 up to 469 505
+      applicability_inline: false
+      type_and_model:
+      text: "- 211 957 033 Speedometer with trip recorder (miles) ......... 1"
+      continuation: from Chassis No. 20 — 117 902 up to 469 505
+      min_conf: 277
+    third:
       key:
       key_prefix:
       marker:
@@ -9035,6 +10644,19 @@ rows:
       text: "- 211 957 033 A | Speedometer with trip recorder (miles) ......... 1"
       continuation: from Chassis No. 469 506 up to 1 219 510
       min_conf: 281
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 957 033A
+      description: "| Speedometer with trip recorder (miles)"
+      quantity: '1'
+      applicability: from Chassis No. 469 506 up jo 1 219 510
+      applicability_inline: false
+      type_and_model:
+      text: "- 211 957 033A | Speedometer with trip recorder (miles) ......... 1"
+      continuation: from Chassis No. 469 506 up jo 1 219 510
+      min_conf: 281
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9102,6 +10724,19 @@ rows:
       text: "- 211 957 033B | Speedometer with trip recorder (miles) ......... 1"
       continuation: from Chassis No. 1 219 511
       min_conf: 281
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 957 033 B
+      description: "| Speedometer with trip recorder (miles)"
+      quantity: '1'
+      applicability: from Chassis No. 1 219 511
+      applicability_inline: false
+      type_and_model:
+      text: "- 211 957 033 B | Speedometer with trip recorder (miles) ......... 1"
+      continuation: from Chassis No. 1 219 511
+      min_conf: 281
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9122,7 +10757,7 @@ rows:
   marker:
   part_no: N 17 722 1
   part_no_norm: N177221
-  description: Bulb J 6 V 1.2 W ,DIN 72 601
+  description: Bulb J 6 V 1.2 W DIN 72 601
   quantity: '6'
   applicability: up lo Chassis No. 216 190 000
   applicability_inline: false
@@ -9164,6 +10799,19 @@ rows:
       applicability_inline: false
       type_and_model: "—"
       text: 51 N 17 7221 Bulb J 6V 1.2 W DIN 726401 ..............008- 6
+      continuation: up to Chassis No. 216 190 000 —
+      min_conf: 268
+    third:
+      key: 51
+      key_prefix:
+      marker:
+      part_no: N 17 7221
+      description: Bulb J 6V 1.2 W DIN 72601 ©2000
+      quantity: '6'
+      applicability: up to Chassis No. 216 190 000
+      applicability_inline: false
+      type_and_model: "—"
+      text: 51 N 17 7221 Bulb J 6V 1.2 W DIN 72601 ©2000... . cee eee 6
       continuation: up to Chassis No. 216 190 000 —
       min_conf: 268
   disagreements: []
@@ -9230,6 +10878,19 @@ rows:
       text: "- N177222 | Bulb J12V2W DIN 72601 ................... 6"
       continuation:
       min_conf: 282
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N177222
+      description: "; Bulb J 12 V2 W DIN 72601"
+      quantity: '6'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- N177222 ; Bulb J 12 V2 W DIN 72601 ................... 6"
+      continuation:
+      min_conf: 282
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9286,6 +10947,19 @@ rows:
       continuation:
       min_conf: 737
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: '620'
+      description: and
+      quantity:
+      applicability: from Chassis No. 217 000 001
+      applicability_inline: true
+      type_and_model:
+      text: M 620 and from Chassis No. 217 000 001
+      continuation:
+      min_conf: 737
+    third:
       key:
       key_prefix:
       marker:
@@ -9364,13 +11038,23 @@ rows:
       text: '52 4 #111 957 351 Support for warning light on speedometer ....... 1'
       continuation:
       min_conf: 274
-  disagreements:
-  - marker
-  - key
-  confidence: needs checking
+    third:
+      key: 52
+      key_prefix:
+      marker: "*"
+      part_no: 111 957 351
+      description: Support for warning light on speedometer
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 52 + *111 957 351 Support for warning light on speedometer ....... 1
+      continuation:
+      min_conf: 274
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
-  - key_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9432,11 +11116,23 @@ rows:
       text: '53 | #111 957 397 Socket — Indicator bulb ............ 0.0 c ese veee x'
       continuation:
       min_conf: 274
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key: 53
+      key_prefix:
+      marker: "*"
+      part_no: 111 957 397
+      description: Socket — Indicator bulb
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 53 *111 957 397 Socket — Indicator bulb ............ 0.002 - scene x
+      continuation:
+      min_conf: 262
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9502,11 +11198,23 @@ rows:
       text: "- | #111957 361A | Glass with relaining ring for speedometer ....... 1"
       continuation: from Chassis No. 20 - 117 902
       min_conf: 284
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 111 957 361A
+      description: Glass with retaining ring for speedometer
+      quantity: '1'
+      applicability: from Chassis No. 20 — 117 902
+      applicability_inline: false
+      type_and_model:
+      text: "~ *111 957 361A Glass with retaining ring for speedometer ....... 1"
+      continuation: from Chassis No. 20 — 117 902
+      min_conf: 284
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9571,6 +11279,19 @@ rows:
       text: 54 221 957 371 Ornamental ring ~ Speedometer ............... 1 241, 244
       continuation: from Chassis No. 20 — 117 902
       min_conf: 277
+    third:
+      key: 54
+      key_prefix:
+      marker:
+      part_no: 221 957 371
+      description: Ornamental ring ~ Speedometer
+      quantity: '1'
+      applicability: from Chassis No. 20— 117 902
+      applicability_inline: false
+      type_and_model: '244'
+      text: 54 221 957 371 Ornamental ring ~ Speedometer .............-- 1 241, 244
+      continuation: from Chassis No. 20— 117 902
+      min_conf: 277
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9588,7 +11309,7 @@ rows:
   row_order: 17
   key:
   key_prefix:
-  marker: "•"
+  marker: "*"
   part_no: 111 957 375
   part_no_norm: '111957375'
   description: Gasket Speedometer
@@ -9638,13 +11359,23 @@ rows:
       text: "— | 114.957 375 Gasket — Speedometer ...... 0... cece eer eereee 1"
       continuation: up to Chassis No. 20 — 117 901
       min_conf: 286
-  disagreements:
-  - part_no
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 111957 375
+      description: Gasket - Speedometer
+      quantity: '1'
+      applicability: up to Chassis No. 20-117 901
+      applicability_inline: false
+      type_and_model:
+      text: "— | *111.957 375 Gasket - Speedometer .......... cece cece eee 1"
+      continuation: up to Chassis No. 20-117 901
+      min_conf: 286
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9662,7 +11393,7 @@ rows:
   marker:
   part_no: 111 957 375 A
   part_no_norm: 111957375A
-  description: Gosket - Speedometer
+  description: Gasket - Speedometer
   quantity:
   applicability: from Chassis No. 20 - 117 902
   applicability_inline: false
@@ -9709,6 +11440,19 @@ rows:
       text: "| 111957375A Gasket - Speedometer ..............55 wee"
       continuation: from Chassis No. 20-117902 -
       min_conf: 450
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111957375A
+      description: 7 Gasket - Speedometer
+      quantity:
+      applicability: from Chassis No. 20--117902 |
+      applicability_inline: false
+      type_and_model:
+      text: "| 111957375A 7 Gasket - Speedometer .............+5 — wee"
+      continuation: from Chassis No. 20--117902 |
+      min_conf: 451
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9727,8 +11471,8 @@ rows:
   key: 56
   key_prefix:
   marker:
-  part_no: N 11 52 1
-  part_no_norm: N11521
+  part_no: N 11 523 1
+  part_no_norm: N115231
   description: Washer A 5.3 DIN 125
   quantity: '2'
   applicability:
@@ -9773,12 +11517,23 @@ rows:
       text: N 11 52341 Washer A 5.3 DIN 125 1.2.0... .0eseeee eee
       continuation:
       min_conf: 534
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 11 523 1
+      description: Washer A 5.3 DIN 125 1.0.0
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 11 523 1 Washer A 5.3 DIN 125 1.0.0... ccccssacveacs
+      continuation:
+      min_conf: 535
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - part_no_confirmed_elsewhere
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9840,12 +11595,23 @@ rows:
       text: N 1413014 Screw, countersunk raised head AM 5X11...
       continuation:
       min_conf: 538
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 141304
+      description: Screw, countersunk raised head AM 5X11
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 141304 Screw, countersunk raised head AM 5X11...
+      continuation:
+      min_conf: 538
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - part_no_confirmed_elsewhere
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9895,6 +11661,19 @@ rows:
       continuation:
       min_conf: 851
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: '7985'
+      description: galvanized
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: DIN 7985 galvanized
+      continuation:
+      min_conf: 851
+    third:
       key:
       key_prefix:
       marker:
@@ -9973,6 +11752,19 @@ rows:
       text: 211 957 801 Cable, 2175 mm long ~ Speedometer (LHD) . 211-273
       continuation: up to Chassis No. 20 — 117.901
       min_conf: 505
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211957801'
+      description: Cable, 2175 mm long — Speedometer (LHD)
+      quantity:
+      applicability: up to Chassis No. 20 — 117.901
+      applicability_inline: false
+      type_and_model: 211-273
+      text: 211957801 Cable, 2175 mm long — Speedometer (LHD) ..... 211-273
+      continuation: up to Chassis No. 20 — 117.901
+      min_conf: 572
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10040,6 +11832,21 @@ rows:
       text: 211 957 801D Cable, 2070 mm long — Speedometer (LHD) . 211-273
       continuation: ": from Chassis No. 20 ~ 117 902"
       min_conf: 506
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 957801D
+      description: Cable, 2070 mm long — Speedometer (LHD)
+      quantity:
+      applicability: from Chassis No. 20 ~ 117 902
+      applicability_inline: false
+      type_and_model: |-
+        211-273
+        |
+      text: 211 957801D Cable, 2070 mm long — Speedometer (LHD) 211-273
+      continuation: from Chassis No. 20 ~ 117 902 |
+      min_conf: 506
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10060,7 +11867,7 @@ rows:
   marker:
   part_no: 211 957 801 F
   part_no_norm: 211957801F
-  description: Cable, 2577 mm long - Speedometer (RHO)
+  description: Cable, 2577 mm long - Speedometer (RHD)
   quantity: '1'
   applicability: up to Chassis No. 20 - 117 901
   applicability_inline: false
@@ -10107,6 +11914,19 @@ rows:
       text: 211 957 801 F Cable, 2577 mm long — Speedometer (RHD) . 214-274
       continuation: ": up to Chassis No. 20 ~ 117 901"
       min_conf: 506
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211957801F
+      description: Cable, 2577 mm long — Speedometer (RHD)
+      quantity:
+      applicability: a up to Chassis No. 20-117901 . -
+      applicability_inline: false
+      type_and_model: 214-274
+      text: 211957801F Cable, 2577 mm long — Speedometer (RHD) 214-274
+      continuation: a up to Chassis No. 20-117901 . -
+      min_conf: 584
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10127,7 +11947,7 @@ rows:
   marker:
   part_no: 214 957 801 D
   part_no_norm: 214957801D
-  description: Cable, 2330 mm long - Speedometer (RHO)
+  description: Cable, 2330 mm long - Speedometer (RHD)
   quantity: '1'
   applicability: |-
     from Chassis No. 20 - 117 902
@@ -10188,6 +12008,25 @@ rows:
         from Chassis No. 20 - 117 902
         no longer available, supersaded by: 111 957 855 B
         no longer available, superseded by: 111 957 855 B
+      min_conf: 508
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214 957801D
+      description: Cable, 2330 mm long - Speedometer (RHD)
+      quantity:
+      applicability: |-
+        _ from Chassis No. 20 ~ 117.902.
+        no longer available, superseded by: 111 957
+        no longer available, superseded by: 111 957
+      applicability_inline: false
+      type_and_model: 214-274
+      text: 214 957801D Cable, 2330 mm long - Speedometer (RHD) 214-274
+      continuation: |-
+        _ from Chassis No. 20 ~ 117.902.
+        no longer available, superseded by: 111 957
+        no longer available, superseded by: 111 957
       min_conf: 508
   disagreements:
   - applicability
@@ -10255,6 +12094,19 @@ rows:
       text: 111 957 ass B Grommet — Speedometer cable tee
       continuation:
       min_conf: 505
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111957'
+      description: ass B Grommet - Speedometer cable .
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 111957 ass B Grommet - Speedometer cable .
+      continuation:
+      min_conf: 540
   disagreements:
   - part_no
   confidence: needs checking
@@ -10322,6 +12174,19 @@ rows:
       text: N 200921 Grommet (LHD) ................
       continuation:
       min_conf: 535
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 200921
+      description: Grommet (LHD)
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 211-273.
+      text: "-N 200921 Grommet (LHD) .............. eae. 211-273."
+      continuation:
+      min_conf: 500
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10386,6 +12251,19 @@ rows:
       text: N 12 5121 Cotter pin 2X12 DIN 94 ........
       continuation:
       min_conf: 535
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 125121
+      description: Cotter pin 2X12 DIN 94 ree
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 125121 Cotter pin 2X12 DIN 94 ree
+      continuation:
+      min_conf: 535
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10404,9 +12282,9 @@ rows:
   key:
   key_prefix:
   marker:
-  part_no: N 11 434 1
-  part_no_norm: N114341
-  description: Lack washer 4 DIN 6799
+  part_no: N 12 434 1
+  part_no_norm: N124341
+  description: Lock washer 4 DIN 6799
   quantity: '1'
   applicability: "\\.....,"
   applicability_inline: false
@@ -10450,11 +12328,23 @@ rows:
       text: N 124341 — Lock washer 4 DIN 6799 ........
       continuation:
       min_conf: 537
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 124341
+      description: Lock washer 4 DIN 6799
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 124341 Lock washer 4 DIN 6799 ......
+      continuation:
+      min_conf: 537
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -10516,6 +12406,25 @@ rows:
       text: 63 211 959 061 Bearing cover — Ventilator motors ..............
       continuation: fromm Chassis No. 20 -- 117 902
       min_conf: 285
+    third:
+      key: 63
+      key_prefix:
+      marker:
+      part_no: 211 959 061
+      description: Bearing cover — Ventilator motors
+      quantity: "×"
+      applicability: |-
+        —
+        a from Chassis No. 20 - 117 902
+      applicability_inline: false
+      type_and_model: |-
+        -_:
+        .
+      text: '63-211 959 061 Bearing cover — Ventilator motors .............. X -_:'
+      continuation: |-
+        — .
+        a from Chassis No. 20 - 117 902
+      min_conf: 356
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10583,14 +12492,23 @@ rows:
       text: 64 —s.211 959081 Carrier — Fan oo... ese cece cee c centre en neeee x
       continuation: ": from Chassis No. 20 — 117 902"
       min_conf: 285
-  disagreements:
-  - part_no
-  - key
-  confidence: needs checking
+    third:
+      key: 64
+      key_prefix:
+      marker:
+      part_no: 211 959 081
+      description: Carrier — Fan 2.0
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 64 =. 211 959 081 Carrier — Fan 2.0... cc cc ccc ccc eee e . rte neetence x
+      continuation:
+      min_conf: 285
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  - key_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -10659,6 +12577,21 @@ rows:
       text: "“65. 211959111 Motor — Roof ventilator ......0......00cceeeeees x ."
       continuation: from Chassis No. 20-117 902 up to 216 190 000
       min_conf: 272
+    third:
+      key: 65
+      key_prefix:
+      marker:
+      part_no: '211959111'
+      description: Motor — Roof ventilator
+      quantity:
+      applicability: from Chassis No. 20-117 902 up to 216 190 000
+      applicability_inline: false
+      type_and_model: |-
+        oo
+        | a
+      text: "*65 211959111 Motor — Roof ventilator ...................0085 -& oo"
+      continuation: from Chassis No. 20-117 902 up to 216 190 000 | a
+      min_conf: 275
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10723,6 +12656,25 @@ rows:
       text: "- , 211 959 113 Motor 12 V ~ Roof ventilator ...............00. x"
       continuation:
       min_conf: 289
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 959 113
+      description: Motor 12 V — Roof ventilator
+      quantity: "×"
+      applicability: |-
+        _ ° M 620 and from Chassis No. 217 000 001
+        (66 211959221 | = Bearing (rubber) — Fan ...........-.0ceeeeeeees
+        from Chassis No. 20 — 117 902
+      applicability_inline: false
+      type_and_model: "—"
+      text: oo 211 959 113 Motor 12 V — Roof ventilator ...............0.. °° &
+      continuation: |-
+        _ ° M 620 and from Chassis No. 217 000 001
+        (66 211959221 | = Bearing (rubber) — Fan ...........-.0ceeeeeeees x —
+        from Chassis No. 20 — 117 902
+      min_conf: 266
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10927,11 +12879,23 @@ rows:
       text: "“67 249.959511 Switch, rotary .......c.0ccceeeececeseeenceeaee &"
       continuation: from Chassis No. 20 — 117 902
       min_conf: 245
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 959 511
+      description: Switch, rotary
+      quantity:
+      applicability: from Chassis No. 20 — 117 902
+      applicability_inline: false
+      type_and_model:
+      text: 211 959 511 Switch, rotary ....... 0. cc cee cece eect eseceeeeas &
+      continuation: from Chassis No. 20 — 117 902
+      min_conf: 417
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -10993,6 +12957,19 @@ rows:
       text: "“68 211959513 Handle — Switch, rotary 211959511. ............ &"
       continuation:
       min_conf: 269
+    third:
+      key: 68
+      key_prefix:
+      marker:
+      part_no: 2114 959 513
+      description: Handle — Switch, rotary 211 959511
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 68 2114 959 513 Handle — Switch, rotary 211 959511 ............ &
+      continuation:
+      min_conf: 278
   disagreements: []
   confidence: readings agree
   confidence_reasons: []

@@ -4,7 +4,7 @@
 edition:
   id: vw-tpl-1963-08
   title: VW Transporter Parts List 1960-1967 (August 1963)
-  source_file: August 1963 VW Transporter Parts List 1960-1967.pdf
+  source_file: August_1963_VW_Transporter_Parts_List_1960-1967.pdf
   source_sha256: 9ca023e3b7704c381f4f8f21fe8c02e9d993d4c519952de89595786fa95611a9
 illustration:
   number: '53'
@@ -21,14 +21,15 @@ illustration:
     - 614
     - 615
     - 616
+    - 617
     - 618
     - 619
     - 620
     - 621
 conventions:
-  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4). No AI or person reading.'
+  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4; third = tesseract 5 on the page enlarged 1.5 times, used only to break ties). No AI or person reading.'
   part_no: the chosen reading's part number with the book's usual spacing ("211 609 237 C") when its shape is recognised, otherwise as read; each reading's raw text is in readings
-  confidence: '"readings agree" or "needs checking"; computed only from the two machine readings and the part-number shape rules'
+  confidence: '"readings agree" or "needs checking"; computed only from the machine readings and the part-number shape rules. Where the two main readings differ and the third reads a field as one of them, two of three agree and that value is used (reason third_reading_decided)'
   cross_edition: 'Main Group 6 only: whether the part number also appears in tesseract''s reading of the site''s 1958-67 scans. Not found does not mean wrong.'
   position: 'suggested: a keyed row starts a position; following rows without a key join it'
   status: unverified until a person confirms or corrects the row
@@ -72,6 +73,14 @@ pages:
     pdf_text: Typ 2 23/66
     tesseract: Typ 2 23/66
     footer: Typ 2 23/66
+  stamp_status: unverified
+- pdf_page: 617
+  printed_page: 9-44
+  revision_stamp:
+  stamp_readings:
+    pdf_text:
+    tesseract:
+    footer:
   stamp_status: unverified
 - pdf_page: 618
   printed_page: 9-45
@@ -238,6 +247,50 @@ positions:
 - id: ill53-k33
   label: Key 33
   key: 33
+  status: suggested
+- id: ill53-k34
+  label: Key 34
+  key: 34
+  status: suggested
+- id: ill53-k35
+  label: Key 35
+  key: 35
+  status: suggested
+- id: ill53-k36
+  label: Key 36
+  key: 36
+  status: suggested
+- id: ill53-k37
+  label: Key 37
+  key: 37
+  status: suggested
+- id: ill53-k38
+  label: Key 38
+  key: 38
+  status: suggested
+- id: ill53-k39
+  label: Key 39
+  key: 39
+  status: suggested
+- id: ill53-k40
+  label: Key 40
+  key: 40
+  status: suggested
+- id: ill53-k41
+  label: Key 41
+  key: 41
+  status: suggested
+- id: ill53-k42
+  label: Key 42
+  key: 42
+  status: suggested
+- id: ill53-k43
+  label: Key 43
+  key: 43
+  status: suggested
+- id: ill53-k44
+  label: Key 44
+  key: 44
   status: suggested
 - id: ill53-k45
   label: Key 45
@@ -414,6 +467,19 @@ rows:
       text: 1 271 919031B Fuel gauge (on Insirument panel) .............. 1
       continuation: from Chassis No. 20 — 117 902 up to 216 190 000
       min_conf: 359
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 271 919031B
+      description: Fuel gavge (on Insirument panel) sce weceaweuees 000
+      quantity: '1'
+      applicability: from Chassis No. 20-117 902 up to 216 190
+      applicability_inline: false
+      type_and_model:
+      text: "| 271 919031B Fuel gavge (on Insirument panel) sce weceaweuees 000 1"
+      continuation: from Chassis No. 20-117 902 up to 216 190
+      min_conf: 359
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -511,6 +577,27 @@ rows:
         up to Chassis No. 216 190 000 1 M 620
         from Chassis No. 217 000 001 1
       min_conf: 361
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 919 033
+      description: Fuel gauge 12 V (on instrument panel)
+      quantity:
+      - '1'
+      - '1'
+      applicability: |-
+        up to Chassis No. 216 190 000
+        from Chassis No. 217 000 001
+      applicability_inline: false
+      type_and_model: |-
+        ‘s
+        M 620 ;
+      text: "- 211 919 033 Fuel gauge 12 V (on instrument panel) .......... ‘s"
+      continuation: |-
+        up to Chassis No. 216 190 000 1. M 620 ;
+        from Chassis No. 217 000 001 1
+      min_conf: 361
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -578,11 +665,23 @@ rows:
       text: "~ 111 919 054 Fuel gauge, tank unit ........ 2... cece eee ene 1"
       continuation: from Chassis No. 20-117 901
       min_conf: 360
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 919 051
+      description: Fuel gauge, tank unit
+      quantity: '1'
+      applicability: from Chassis No. 20 - 117 901
+      applicability_inline: false
+      type_and_model:
+      text: "~ 111 919 051 Fuel gauge, tank unit ..............-2. 022 e eee 1"
+      continuation: from Chassis No. 20 - 117 901
+      min_conf: 361
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -653,6 +752,23 @@ rows:
       text: "“2 271 919051 B Fuel gauge 6 V/12 V, tank unit ... ."
       continuation: from Chassis No. 20-117 902
       min_conf: 349
+    third:
+      key: 2
+      key_prefix:
+      marker:
+      part_no: 271919051 B
+      description: Fuel gauge 6 V/12 V, tank unit
+      quantity:
+      applicability: |-
+        from Chassis No. 20 - 117 902
+        ~
+      applicability_inline: false
+      type_and_model:
+      text: 2 271919051 B Fuel gauge 6 V/12 V, tank unit ...
+      continuation: |-
+        from Chassis No. 20 - 117 902
+        ~
+      min_conf: 349
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -717,6 +833,19 @@ rows:
       text: 3 113 919 081 Switch — Off pressure ..... 00... cece eee eee cee 1
       continuation:
       min_conf: 359
+    third:
+      key: 3
+      key_prefix:
+      marker:
+      part_no: '113919081'
+      description: Switch — Oil pressure
+      quantity: '1'
+      applicability: "="
+      applicability_inline: false
+      type_and_model:
+      text: 3 113919081 Switch — Oil pressure .......-..eesceceeeaeeeee 1
+      continuation: "="
+      min_conf: 360
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -737,7 +866,7 @@ rows:
   marker:
   part_no: 113 919 133
   part_no_norm: '113919133'
-  description: Gasket - Fuel gauge lank unit
+  description: Gasket - Fuel gauge tank unit
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -779,6 +908,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 4 113 919 133 Gasket — Fuel gauge tank unit ..............46. 2
+      continuation:
+      min_conf: 360
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 919 133
+      description: Gasket — Fue! gauge tank unit
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "& 113 919 133 Gasket — Fue! gauge tank unit ................ 2"
       continuation:
       min_conf: 360
   disagreements: []
@@ -845,6 +987,19 @@ rows:
       text: "- N 13 8021 Sealing washer A 5X9 DIN 7603 ............6. 5"
       continuation:
       min_conf: 359
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 13 8021
+      description: Sealing washer A 5X9 DIN 7603
+      quantity: '5'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "— N 13 8021 Sealing washer A 5X9 DIN 7603 ............6- 5"
+      continuation:
+      min_conf: 359
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -909,6 +1064,19 @@ rows:
       text: _ N 10 209 1 Bolt, hex head M 5X25 DIN 933 ...........08 5
       continuation:
       min_conf: 358
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 10 209 1
+      description: Bolt, hex head M 5X25 DIN 933
+      quantity: '5'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: a N 10 209 1 Bolt, hex head M 5X25 DIN 933 ...........0.. 5
+      continuation:
+      min_conf: 359
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -974,6 +1142,19 @@ rows:
       text: "~ 241 919 197 Clock, electric 12 Vow... ccc ccc cece ene 1 241, 244/M 620"
       continuation:
       min_conf: 358
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '21919197'
+      description: "— Clock, electric 12 Vo"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 244, 244/M 620
+      text: "- 21919197 — Clock, electric 12 Vo... ..ccccceccceeseeeeess 1 244, 244/M 620"
+      continuation:
+      min_conf: 359
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1036,6 +1217,19 @@ rows:
       applicability_inline: false
       type_and_model: 241, 244
       text: 5 241919201 A = Clock, electric 2.0.0... ce ccc center eter aeeee 1 241, 244
+      continuation:
+      min_conf: 358
+    third:
+      key: 5
+      key_prefix:
+      marker:
+      part_no: 241 919 201 A
+      description: "“Clock, electric cco evecuceceeueeuueuseeatnnes"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 241, 244
+      text: 5 241 919 201 A “Clock, electric cco evecuceceeueeuueuseeatnnes 1 241, 244
       continuation:
       min_conf: 358
   disagreements: []
@@ -1103,6 +1297,19 @@ rows:
       text: "- 111.919 237A) Warning light — Parking light (for Italy only) ..... 1 M 36"
       continuation:
       min_conf: 357
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111919 237A
+      description: Warning light — Parking light (for Italy only) bees
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: M 36
+      text: "-. 111919 237A Warning light — Parking light (for Italy only) bees 1 M 36"
+      continuation:
+      min_conf: 368
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1168,6 +1375,19 @@ rows:
       text: 261 919289 A = Warning light ~ Flashing indicator ............. 1 M 208
       continuation:
       min_conf: 480
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 261 919 289 A
+      description: Warning light — Flashing indicator
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: M 208
+      text: QL. - 261 919 289 A Warning light — Flashing indicator ............. 1 M 208
+      continuation:
+      min_conf: 130
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1186,8 +1406,8 @@ rows:
   key: 6
   key_prefix:
   marker:
-  part_no: 113 915 051
-  part_no_norm: '113915051'
+  part_no: 113 925 051
+  part_no_norm: '113925051'
   description: Bakelite plate - Instrument panel
   quantity: '1'
   applicability: up to Chassis No. 20 - 117 901
@@ -1235,11 +1455,23 @@ rows:
       text: 6 113 925 051 Bakelite plate — Instrument panel ............... 1
       continuation: up to Chassis No. 20 — 117 901
       min_conf: 301
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 6
+      key_prefix:
+      marker:
+      part_no: '113925051'
+      description: Bakelite plate — Instrument panel . sown c een eben
+      quantity: '1'
+      applicability: "= up to Chassis No. 20 — 117 901 |"
+      applicability_inline: false
+      type_and_model:
+      text: 6 113925051 Bakelite plate — Instrument panel . sown c een eben 1
+      continuation: "= up to Chassis No. 20 — 117 901 |"
+      min_conf: 301
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1304,6 +1536,19 @@ rows:
       text: "- 113 925 052 Bakelite plate, right — Instrument panel ......... 1"
       continuation: up to Chassis No. 20 — 117 901
       min_conf: 299
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 925 052
+      description: Bakelite plate, right — Instrument panel
+      quantity: '1'
+      applicability: up to Chassis No. 20 — 117 901
+      applicability_inline: false
+      type_and_model:
+      text: "- 113 925 052 Bakelite plate, right — Instrument panel ......... 1"
+      continuation: up to Chassis No. 20 — 117 901
+      min_conf: 300
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1368,6 +1613,19 @@ rows:
       text: 7 271925071A Socket — Inspection lamp .............. 00 eens x
       continuation:
       min_conf: 296
+    third:
+      key: 7
+      key_prefix:
+      marker:
+      part_no: 271 925071 A
+      description: Socket — Inspection lamp
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 7 271 925071 A Socket — Inspection lamp .............0.eeeee- x
+      continuation:
+      min_conf: 277
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1435,6 +1693,19 @@ rows:
       text: 8 113925079 Switch — Light and windshield wiper (ivory) ..... 2
       continuation: up to Chassis No. 20 — 117.901
       min_conf: 299
+    third:
+      key: 8
+      key_prefix:
+      marker:
+      part_no: '113925079'
+      description: Switch — Light and windshield wiper (ivory) - wee
+      quantity: '2'
+      applicability: "| up to Chassis No. 20 — 117.901"
+      applicability_inline: false
+      type_and_model:
+      text: 8 113925079 Switch — Light and windshield wiper (ivory) - wee 2
+      continuation: "| up to Chassis No. 20 — 117.901"
+      min_conf: 299
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1499,6 +1770,19 @@ rows:
       text: 9 N 17 721 1 Indicator bulb J 6 V 0.6 W DIN 72 601 .......... x
       continuation: Ne
       min_conf: 298
+    third:
+      key: 9
+      key_prefix:
+      marker:
+      part_no: N177211
+      description: Indicator bulb J 6 V 0.6 W DIN 72601
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model: ms a
+      text: 9 N177211 Indicator bulb J 6 V 0.6 W DIN 72601 ........... X ms a
+      continuation:
+      min_conf: 322
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1562,6 +1846,19 @@ rows:
       type_and_model:
       text: 10 111 957 397 Socket — Indicator bulb ........... 0. cece eee ee x
       continuation:
+      min_conf: 290
+    third:
+      key: 10
+      key_prefix:
+      marker:
+      part_no: '111957397'
+      description: Socket — Indicator bulb
+      quantity:
+      applicability: "|"
+      applicability_inline: false
+      type_and_model:
+      text: 10 111957397 Socket — Indicator bulb .........-....ee.0.0085 &
+      continuation: "|"
       min_conf: 290
   disagreements: []
   confidence: readings agree
@@ -1627,12 +1924,27 @@ rows:
       text: 4 11 925 231 Warning light lens, green — Instrument panel ..... 1
       continuation:
       min_conf: 274
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 11
+      key_prefix:
+      marker:
+      part_no: 111925 231
+      description: Warning light lens, green — Instrument panel
+      quantity: '1'
+      applicability: |-
+        s
+        a
+      applicability_inline: false
+      type_and_model:
+      text: 11 111925 231 Warning light lens, green — Instrument panel .... 1
+      continuation: |-
+        s
+        a
+      min_conf: 277
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1692,6 +2004,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "~ 111 925 235 Warning light lens, blue — Instrument panel ...... 1"
+      continuation:
+      min_conf: 298
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 925 235
+      description: Warning light lens, blue — instrument panel
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 111 925 235 Warning light lens, blue — instrument panel ...... 1"
       continuation:
       min_conf: 298
   disagreements: []
@@ -1758,6 +2083,19 @@ rows:
       text: 12 111 925.271 Screw ~ Bakelite plate .........0ceccceeeereens 2
       continuation:
       min_conf: 289
+    third:
+      key: 12
+      key_prefix:
+      marker:
+      part_no: 111 925271
+      description: Screw ~ Bakelite plate
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 12 111 925.271 Screw ~ Bakelite plate ...........eecccceeneees 2
+      continuation:
+      min_conf: 289
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1822,12 +2160,23 @@ rows:
       text: 13 N 14 651 14 Washer 5.8 galvanized .............. 020s eee 2 ;
       continuation:
       min_conf: 276
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 11 651 1
+      description: Washer 5.8 galvanized ae naeeneeeeedienceanes
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: "|"
+      text: 2B N 11 651 1 Washer 5.8 galvanized ae naeeneeeeedienceanes 2 |
+      continuation:
+      min_conf: 265
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1889,6 +2238,19 @@ rows:
       text: 14 N 12.005 1 Lock washer B 5 DIN 127 galvanized ............ 2
       continuation:
       min_conf: 290
+    third:
+      key: 16
+      key_prefix:
+      marker:
+      part_no: N 12 005 1
+      description: Lock washer B 5 DIN 127 galvanized
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 16 N 12 005 1 Lock washer B 5 DIN 127 galvanized ............ 2
+      continuation:
+      min_conf: 276
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1953,6 +2315,19 @@ rows:
       text: 15 N 110052 Nut, hex. M 5 DIN 934 galvanized .............. 2
       continuation:
       min_conf: 289
+    third:
+      key: 45
+      key_prefix:
+      marker:
+      part_no: N 110052
+      description: Nut, hex. M5 DIN 934 galvanized
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 45 N 110052 Nut, hex. M5 DIN 934 galvanized .............. 2
+      continuation:
+      min_conf: 274
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2017,6 +2392,19 @@ rows:
       text: 16 111 925 275 Bracket — Bakelite plate .......... cece eee eee 2
       continuation:
       min_conf: 289
+    third:
+      key: 16
+      key_prefix:
+      marker:
+      part_no: '111925275'
+      description: Bracket - Bakelite plate
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 16 111925275 Bracket - Bakelite plate ..........00ceeeeeeeee 2
+      continuation:
+      min_conf: 290
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2085,6 +2473,19 @@ rows:
       text: 17 111 925 301. Sealing strip — Bakelite plate ................... - 1 —_
       continuation: "/"
       min_conf: 288
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 417 111 925
+      description: 301. Sealing strip — Bakelite plate
+      quantity:
+      applicability: "!"
+      applicability_inline: false
+      type_and_model:
+      text: 417 111 925 301. Sealing strip — Bakelite plate .......
+      continuation: "!"
+      min_conf: 282
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2149,12 +2550,23 @@ rows:
       text: "~ 111 937 031 Fuse box (6 fuses} ..... 0.0.2. e se eeceeseesneeess 1"
       continuation:
       min_conf: 369
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 937 031
+      description: Fuse box (6 fuses}
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: "| a"
+      text: _ 111 937 031 Fuse box (6 fuses} ...... 0.2... eciacsensneees 1 | a
+      continuation:
+      min_conf: 369
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2218,6 +2630,19 @@ rows:
       type_and_model:
       text: "= ©. 211937 035 Fuse box (8 fuses) ........... 00. eee n cen eesene 1"
       continuation: up to Chassis No. 614 455
+      min_conf: 368
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '241937035'
+      description: "—- Fuse box (8 fuses)"
+      quantity: '1'
+      applicability: up fo Chassis No. 614 455
+      applicability_inline: false
+      type_and_model:
+      text: "-~ . 241937035 —- Fuse box (8 fuses) ........0...ccccccceceeeeese . 1"
+      continuation: up fo Chassis No. 614 455
       min_conf: 368
   disagreements: []
   confidence: readings agree
@@ -2286,6 +2711,19 @@ rows:
       text: 18 211 937 037. Fuse box (withoul fuses) ............. cca neeeee 1
       continuation: from Chassis No. 614 456
       min_conf: 359
+    third:
+      key: 18
+      key_prefix:
+      marker:
+      part_no: 211 937 037
+      description: Fuse box (without fuses)
+      quantity: '1'
+      applicability: ". from Chassis No. 614 456"
+      applicability_inline: false
+      type_and_model:
+      text: 18 211 937 037. Fuse box (without fuses) ............. 0c ee eee 1
+      continuation: ". from Chassis No. 614 456"
+      min_conf: 359
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2306,7 +2744,7 @@ rows:
   marker:
   part_no: 111 937 077 E
   part_no_norm: 111937077E
-  description: ", Cable connector (6 points)"
+  description: Cable connector (6 points)
   quantity: "×"
   applicability:
   applicability_inline: false
@@ -2350,11 +2788,23 @@ rows:
       text: "- 114.937 077 E. Cabie connector (6 points) ............0eenee ee x"
       continuation:
       min_conf: 367
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111937077E
+      description: Cable connector (6 points)
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: ":"
+      text: "- 111937077E. Cable connector (6 points) ............020eeees =, :"
+      continuation:
+      min_conf: 367
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2372,7 +2822,7 @@ rows:
   marker:
   part_no: 111 937 079
   part_no_norm: '111937079'
-  description: Ctible divider
+  description: Cable divider
   quantity: "×"
   applicability:
   applicability_inline: false
@@ -2416,11 +2866,23 @@ rows:
       text: "\\ . 1 111 937 079. Cable divider ......... 6.0 cc scene eee cece eernee x"
       continuation:
       min_conf: 106
-  disagreements:
-  - key
-  confidence: needs checking
+    third:
+      key: 19
+      key_prefix:
+      marker:
+      part_no: 111 937 079
+      description: Cable divider
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "\\ . 19 111 937 079. Cable divider .... 0.0... cece cece ee eens x"
+      continuation:
+      min_conf: 81
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - key_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2480,6 +2942,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "=~. 111937093 A Connector with fuse 8..."
+      continuation:
+      min_conf: 376
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111937093 A
+      description: Connector with fuse
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model: "| ."
+      text: "-. 111937093 A Connector with fuse 8 .........0cecceceeeeeees x | ."
       continuation:
       min_conf: 376
   disagreements: []
@@ -2546,6 +3021,19 @@ rows:
       text: "~ 111 937 155 Cover — Fuse box (6 fuses) ..........--..00005, 1"
       continuation:
       min_conf: 368
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 937 155
+      description: Cover — Fuse box (6 fuses)
+      quantity: '1'
+      applicability: "“*"
+      applicability_inline: false
+      type_and_model:
+      text: "~ 111 937 155 Cover — Fuse box (6 fuses) .........0 002000 1"
+      continuation: "“*"
+      min_conf: 368
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2610,6 +3098,19 @@ rows:
       text: "- 211 937 155 Cover -- Fuse box (8 fuses) 211937035 .......... 1"
       continuation:
       min_conf: 365
+    third:
+      key: 7
+      key_prefix:
+      marker:
+      part_no: 211 937 155
+      description: Cover ~ Fuse box (4 fuses) 211937035
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: "|"
+      text: ", 7 - 211 937 155 Cover ~ Fuse box (4 fuses) 211937035 .......... 1 |"
+      continuation:
+      min_conf: 39
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2630,7 +3131,7 @@ rows:
   marker:
   part_no: N 13 968 1
   part_no_norm: N139681
-  description: Tapping screw, fillisfer head B 4.8X13 DIN 7981
+  description: Tapping screw, fillister head B 4.8X13 DIN 7981
   quantity: '2'
   applicability: chromium plated
   applicability_inline: false
@@ -2674,6 +3175,19 @@ rows:
       text: "-~ N 139681 = - Tapping screw, fillister head B 4.813 DIN 7981 2"
       continuation: chromium plated .
       min_conf: 365
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 139681
+      description: "- Tapping screw, fillister head B 4.813 DIN 7981"
+      quantity: '2'
+      applicability: ". chromium plated"
+      applicability_inline: false
+      type_and_model:
+      text: "- a N 139681 - Tapping screw, fillister head B 4.813 DIN 7981 2"
+      continuation: ". chromium plated"
+      min_conf: 14
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2737,6 +3251,19 @@ rows:
       type_and_model:
       text: "~ N 107021 Screw, cheese head AM 5X15 DIN 84 .......... 2"
       continuation:
+      min_conf: 367
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 10 702 1
+      description: Screw, cheese head AM 515 DIN
+      quantity: '2'
+      applicability: "|"
+      applicability_inline: false
+      type_and_model: "| a?"
+      text: "- N 10 702 1 Screw, cheese head AM 515 DIN 84 .......... 2 | a?"
+      continuation: "|"
       min_conf: 367
   disagreements: []
   confidence: readings agree
@@ -2802,6 +3329,19 @@ rows:
       text: 20 N 17 1211 Fuse B DIN 72 5B1 2... ce ee ce eens 6
       continuation:
       min_conf: 356
+    third:
+      key: 20
+      key_prefix:
+      marker:
+      part_no: N171211 9
+      description: Fuse BDIN725B1
+      quantity: '6'
+      applicability:
+      applicability_inline: false
+      type_and_model: "|"
+      text: 20 N171211 9 Fuse BDIN725B1 ........-..00:seceeeeeeeeeee 6
+      continuation: "|"
+      min_conf: 356
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2866,6 +3406,19 @@ rows:
       text: "~ N 17121 4 Fuse 16 DIN 72581 red «oi. ee cece eee 2"
       continuation:
       min_conf: 365
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 171214
+      description: Fuse 16 DIN 72581 red
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: _
+      text: "-_ - N 171214 Fuse 16 DIN 72581 red ..........0.ceceeceeee 2 _"
+      continuation:
+      min_conf: 22
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2930,12 +3483,23 @@ rows:
       text: '21: 111.937555 Cover ~ Fuse box (8 fuses) 211937037.......... 1'
       continuation:
       min_conf: 355
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 21
+      key_prefix:
+      marker:
+      part_no: '111937555'
+      description: Cover ~ Fuse box (8 fuses) 211937037
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: _
+      text: 21 «111937555 Cover ~ Fuse box (8 fuses) 211937037 ........... 1 _
+      continuation:
+      min_conf: 355
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2985,6 +3549,19 @@ rows:
       continuation:
       min_conf: 355
     tesseract:
+      key: 22
+      key_prefix:
+      marker:
+      part_no: 111 937 591
+      description: Retaining clip ~ Fuse box 211 937 037
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 22 111 937 591 Retaining clip ~ Fuse box 211 937 037 ........... 1
+      continuation:
+      min_conf: 357
+    third:
       key: 22
       key_prefix:
       marker:
@@ -3064,6 +3641,19 @@ rows:
       text: "- 211941021 A Headiamp, left (Hella) .....................4.. 1"
       continuation: up to Chassis No. 614 455
       min_conf: 284
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211941021 A
+      description: Headiamp, left (Hella)
+      quantity: '1'
+      applicability: up to Chassis No. 614 455
+      applicability_inline: false
+      type_and_model:
+      text: "- 211941021 A Headiamp, left (Hella) ...................0005. 1"
+      continuation: up to Chassis No. 614 455
+      min_conf: 285
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3130,6 +3720,19 @@ rows:
       type_and_model:
       text: "- 211941 021D Headlamp, left with bulb socket (Bosch) ........ 1"
       continuation: up fo Chassis No. 614 455
+      min_conf: 284
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211941021D
+      description: Headlamp, left with bulb socket (Bosch)
+      quantity: '1'
+      applicability: up to Chassis No. 614 455 .
+      applicability_inline: false
+      type_and_model:
+      text: "- 211941021D Headlamp, left with bulb socket (Bosch) ........ 1"
+      continuation: up to Chassis No. 614 455 .
       min_conf: 284
   disagreements: []
   confidence: readings agree
@@ -3198,6 +3801,19 @@ rows:
       text: 23 211 941 022A Headlamp, right (Hella) ...................... 1
       continuation: up to Chassis No. 614 455
       min_conf: 273
+    third:
+      key: 23
+      key_prefix:
+      marker:
+      part_no: 211 941 022A
+      description: Headlamp, right (Hella)
+      quantity: '1'
+      applicability: up to Chassis No. 614 455.
+      applicability_inline: false
+      type_and_model:
+      text: 23 211 941 022A Headlamp, right (Hella) ................. eee 1
+      continuation: up to Chassis No. 614 455.
+      min_conf: 273
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3265,6 +3881,19 @@ rows:
       text: "- 211941 022D Headlamp, right with bulb socket (Bosch) ....... 1"
       continuation: up to Chassis No. 614 455
       min_conf: 283
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211941022D
+      description: Headlamp, right with bulb socket (Bosch)
+      quantity: '1'
+      applicability: up to Chassis No. 614 455
+      applicability_inline: false
+      type_and_model:
+      text: "= 211941022D Headlamp, right with bulb socket (Bosch) ....... 1"
+      continuation: up to Chassis No. 614 455
+      min_conf: 273
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3328,6 +3957,19 @@ rows:
       applicability_inline: false
       type_and_model: '24'
       text: "- 211 941037 C Headlamp, left (Sealed-Beam) ................. 1 M 24"
+      continuation:
+      min_conf: 282
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 941 037 C
+      description: "= Headlamp, left (Sealed-Beam)"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: '24'
+      text: "- 211 941 037 C = Headlamp, left (Sealed-Beam) ....... veceeeeeee 1 M 24"
       continuation:
       min_conf: 282
   disagreements: []
@@ -3395,6 +4037,19 @@ rows:
       text: 24 211 941 038 C = Headlamp, right (Sealed-Beam) ............... 1 M 24
       continuation:
       min_conf: 274
+    third:
+      key: 24
+      key_prefix:
+      marker:
+      part_no: 211941038 C
+      description: Headlamp, right (Sealed-Beam)
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: '24'
+      text: 24 211941038 C Headlamp, right (Sealed-Beam) ............... 1 M 24
+      continuation:
+      min_conf: 274
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3415,7 +4070,7 @@ rows:
   marker:
   part_no: 211 941 039
   part_no_norm: '211941039'
-  description: Headlamp left, asymmetrical (Halla)
+  description: Headlamp left, asymmetrical (Hella)
   quantity: '1'
   applicability: |-
     (right-hand traffic only)
@@ -3470,6 +4125,23 @@ rows:
       text: "- 211 941 039 Headlamp left, asymmetrical (Hella) ............ 1"
       continuation: |-
         (right-hand traffic only)
+        from Chassis No. 614 456
+      min_conf: 283
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 941 039
+      description: Headlamp left, asymmetrical (Hella)
+      quantity: '1'
+      applicability: |-
+        | (right-hand traffic only)
+        from Chassis No. 614 456
+      applicability_inline: false
+      type_and_model:
+      text: "- 211 941 039 Headlamp left, asymmetrical (Hella) ............ 1"
+      continuation: |-
+        | (right-hand traffic only)
         from Chassis No. 614 456
       min_conf: 283
   disagreements: []
@@ -3549,6 +4221,23 @@ rows:
         (right-hand traffic only)
         from Chassis No. 614 456
       min_conf: 283
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 941 039A
+      description: Headlamp left, asymmetrical (Bosch)
+      quantity: '1'
+      applicability: |-
+        (right-hand traffic only)
+        from Chassis No. 614 456
+      applicability_inline: false
+      type_and_model:
+      text: "- 211 941 039A Headlamp left, asymmetrical (Bosch) ........... 1"
+      continuation: |-
+        (right-hand traffic only)
+        from Chassis No. 614 456
+      min_conf: 283
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3569,7 +4258,7 @@ rows:
   marker:
   part_no: 214 941 039
   part_no_norm: '214941039'
-  description: Headlamp left, asymmefrical (left-hand traffic only)
+  description: Headlamp left, asymmetrical (left-hand traffic only)
   quantity: '1'
   applicability: from Chassis No. 614 456
   applicability_inline: false
@@ -3617,6 +4306,19 @@ rows:
       text: "- 214 941 039 Headlamp left, asymmetrical (left-hand traffic only) 1 M 196"
       continuation: from Chassis No. 614 456
       min_conf: 282
+    third:
+      key: 214
+      key_prefix:
+      marker:
+      part_no: 941 039
+      description: Headlamp left, asymmetrical (left-hand traffic only)
+      quantity: '1'
+      applicability: from Chassis No. 614 456
+      applicability_inline: false
+      type_and_model: '196'
+      text: S214 941 039 Headlamp left, asymmetrical (left-hand traffic only) 1 M 196
+      continuation: from Chassis No. 614 456
+      min_conf: 315
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3637,7 +4339,7 @@ rows:
   marker:
   part_no: 211 941 040
   part_no_norm: '211941040'
-  description: Headlamp right, asymmetrical (Halla}
+  description: Headlamp right, asymmetrical (Hella)
   quantity: '1'
   applicability: |-
     (right-hand traffic only)
@@ -3697,6 +4399,25 @@ rows:
         (right-hand traffic only) ;
         from Chassis No. 614 456 —
       min_conf: 273
+    third:
+      key: 25
+      key_prefix:
+      marker:
+      part_no: 211 941 040
+      description: Headlamp right, asymmetrical (Hella)
+      quantity: '1'
+      applicability: |-
+        (right-hand traffic only) |
+        from Chassis No. 614 456 —
+      applicability_inline: false
+      type_and_model: |-
+        | “s
+        . _
+      text: 25 211 941 040 Headlamp right, asymmetrical (Hella) ........... 1 | “s
+      continuation: |-
+        (right-hand traffic only) | . _
+        from Chassis No. 614 456 —
+      min_conf: 274
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3774,6 +4495,23 @@ rows:
         (right-hand traffic only)
         from Chassis No. 614 456
       min_conf: 283
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211941040A
+      description: Headlamp right, asymmetrical (Bosch)
+      quantity: '1'
+      applicability: |-
+        | (right-hand traffic only)
+        from Chassis No. 614 456
+      applicability_inline: false
+      type_and_model:
+      text: "- 211941040A Headlamp right, asymmetrical (Bosch) .......... 1"
+      continuation: |-
+        | (right-hand traffic only)
+        from Chassis No. 614 456
+      min_conf: 283
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3842,6 +4580,19 @@ rows:
       text: "- 214 941 040 Headlamp right, asymmetrical (leff-hand trafficonly) 1 M 196"
       continuation: from Chassis No. 614 456
       min_conf: 281
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214 941 040
+      description: Headlamp right, asymmetrical (leff-hand trafficonly)
+      quantity: '1'
+      applicability: from Chassis No. 614 456
+      applicability_inline: false
+      type_and_model: '196'
+      text: "- 214 941 040 Headlamp right, asymmetrical (leff-hand trafficonly) 1 M 196"
+      continuation: from Chassis No. 614 456
+      min_conf: 282
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3961,6 +4712,19 @@ rows:
       text: 26 271 941 071 Reversing light ............. 2... .- eee eee ee x
       continuation:
       min_conf: 272
+    third:
+      key: 26
+      key_prefix:
+      marker:
+      part_no: 271 941 071
+      description: Reversing light
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 26 271 941 071 Reversing light ................ Lessee ceeeees &
+      continuation:
+      min_conf: 272
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4030,6 +4794,19 @@ rows:
       text: "- — 211 941 073 Reversing light Lee eee ee eee eee ea eeees 2 M 47 : 211-268"
       continuation: from Chassis No. 217 000 001
       min_conf: 281
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '241941073'
+      description: "— Reversing light"
+      quantity:
+      applicability: from Chassis No. 217 000 001
+      applicability_inline: false
+      type_and_model: M47:214-268
+      text: "—~ ~ 241941073 — Reversing light .............ccceeeeeseeeeeeee = 2) M47:214-268"
+      continuation: from Chassis No. 217 000 001
+      min_conf: 282
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4094,6 +4871,19 @@ rows:
       text: _ N 177332 Bulb 12 V 25 W...... eee eee cence eee tenes 2
       continuation:
       min_conf: 264
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N177332
+      description: Bulb 12 V25 Wo
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "-~ --N177332) Bulb 12 V25 Wo... ce ceceececeeeeeeeeeneee 2"
+      continuation:
+      min_conf: 282
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4163,6 +4953,19 @@ rows:
       text: "- 111 941 521 Switch — Reversing light ........-.---.5+eeeeee 1 M 47 : 211-268"
       continuation: from Chassis No. 217 000 001
       min_conf: 365
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 941 521
+      description: Switch — Reversing light
+      quantity: '1'
+      applicability: from Chassis No. 217 000 001
+      applicability_inline: false
+      type_and_model: '47 : 211-268'
+      text: "- 111 941 521 Switch — Reversing light ...........--- eee eens 1 M 47 : 211-268"
+      continuation: from Chassis No. 217 000 001
+      min_conf: 366
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4180,10 +4983,10 @@ rows:
   row_order: 2
   key: 27
   key_prefix:
-  marker:
+  marker: "*"
   part_no: 111 941 111
   part_no_norm: '111941111'
-  description: Rim - Headlamp lens, chromium plated (Halla) . .
+  description: Rim - Headlamp lens, chromium plated (Hella)
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -4227,11 +5030,23 @@ rows:
       text: 27 | *111 941 111 Rim — Headlamp lens, chromium plated (Hella) .. 2
       continuation:
       min_conf: 356
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key: 27
+      key_prefix:
+      marker: "*"
+      part_no: 111 941 111
+      description: Rim — Headlamp lens, chromium plated (Hella) ..
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 27 | *111 941 111 Rim — Headlamp lens, chromium plated (Hella) .. 2
+      continuation:
+      min_conf: 356
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4291,6 +5106,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "- 211 941111D } Rim — Headlamp lens left, chromium plated (Bosch) 1"
+      continuation:
+      min_conf: 366
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 941111D
+      description: "| Rim — Headlamp lens left, chromium plated (Bosch)"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "~ 211 941111D | Rim — Headlamp lens left, chromium plated (Bosch) 1"
       continuation:
       min_conf: 366
   disagreements: []
@@ -4357,6 +5185,19 @@ rows:
       text: "- 211941111E | Rim — Headlamp lens ...............-ee eee eee 1"
       continuation:
       min_conf: 367
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 941111E
+      description: "| Rim — Headlamp lens"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 211 941111E | Rim — Headlamp lens 1"
+      continuation:
+      min_conf: 367
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4421,12 +5262,23 @@ rows:
       text: for headlamps 211 941 037 B/C/211/214 941 039
       continuation:
       min_conf: 825
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 941 037
+      description: B/C/211/214 941 039
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: for headlamps 211 941 037 B/C/211/214 941 039
+      continuation:
+      min_conf: 825
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4476,6 +5328,19 @@ rows:
       continuation:
       min_conf: 362
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 941 111 F
+      description: Rim — Headlamp lens for headlamp 211941039 A
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 211 941 111 F Rim — Headlamp lens for headlamp 211941039 A 1"
+      continuation:
+      min_conf: 366
+    third:
       key:
       key_prefix:
       marker:
@@ -4552,6 +5417,19 @@ rows:
       text: "- 211941112D} Rim—Headlamp lens right, chromium plated (Bosch) 1"
       continuation:
       min_conf: 366
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211941112D
+      description: Rim—Headlamp lens right, chromium plated (Bosch)
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- | 211941112D} Rim—Headlamp lens right, chromium plated (Bosch) | 1"
+      continuation:
+      min_conf: 366
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4616,6 +5494,19 @@ rows:
       text: 28 211 941112E | Rim — Headlamp lens ...............---.0005- 1
       continuation:
       min_conf: 357
+    third:
+      key: 28
+      key_prefix:
+      marker:
+      part_no: 211 941112 E
+      description: Rim — Headlamp lens Pr
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 28 211 941112 E Rim — Headlamp lens Pr
+      continuation:
+      min_conf: 358
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4680,12 +5571,23 @@ rows:
       text: for headlamps 211 941 038 B/C/211/214 941 040
       continuation:
       min_conf: 828
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 941 038
+      description: B/C/211/214 941 040
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: for headlamps 211 941 038 B/C/211/214 941 040
+      continuation:
+      min_conf: 828
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4747,6 +5649,19 @@ rows:
       text: "- 211 941 112 F Rim — Headlamp lens for headlamp 211 941 040A 1"
       continuation:
       min_conf: 365
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211941112 F
+      description: Rim — Headlamp lens for headlamp 211 941 040 A
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- {| 211941112 F Rim — Headlamp lens for headlamp 211 941 040 A 1"
+      continuation:
+      min_conf: 366
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4814,6 +5729,19 @@ rows:
       text: 29 211 941 115 Lens ~ Headlamp ...........ceeaceereeeeeeres 2
       continuation: up to Chassis No. 614 455
       min_conf: 355
+    third:
+      key: 29
+      key_prefix:
+      marker:
+      part_no: 211 941 115
+      description: Lens — Headlamp
+      quantity: '2'
+      applicability: up to Chassis No. 614 455
+      applicability_inline: false
+      type_and_model:
+      text: 29 211 941 115 Lens — Headlamp ...........cceecocvccecececs 2
+      continuation: up to Chassis No. 614 455
+      min_conf: 356
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4879,6 +5807,19 @@ rows:
       text: '30 | #111 941115H | Lens — Headlamp (clear) ............---se eee ees 2 M24'
       continuation:
       min_conf: 357
+    third:
+      key: 30
+      key_prefix:
+      marker: "*"
+      part_no: 111941115H
+      description: Lens — Headlamp (clear)
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: M 24
+      text: 30 «| *111941115H} Lens — Headlamp (clear) .............--. eee eee 2 M 24
+      continuation:
+      min_conf: 357
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4931,6 +5872,19 @@ rows:
       continuation:
       min_conf: 826
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 941 037
+      description: A/B/C/038 A/B/C
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: for headlamps 211 941 037 A/B/C/038 A/B/C
+      continuation:
+      min_conf: 827
+    third:
       key:
       key_prefix:
       marker:
@@ -5008,6 +5962,19 @@ rows:
       text: "- 211941115C | Lens, left - Headlamp (for France only) ......... 1 M 124"
       continuation:
       min_conf: 366
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211941115C
+      description: "| Lens, left — Headlamp (for France only)"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: M 124
+      text: "~ 211941115C | Lens, left — Headlamp (for France only) ......... 1 M 124"
+      continuation:
+      min_conf: 366
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5075,6 +6042,19 @@ rows:
       text: "- 211 941115D {| Lens — Headlamp (Bosch) ............+ eee eeees 2"
       continuation: up to Chassis No. 614 455
       min_conf: 366
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 941115D
+      description: Lens — Headlamp (Bosch)
+      quantity: '2'
+      applicability: up to Chassis No. 614 455
+      applicability_inline: false
+      type_and_model:
+      text: "- 211 941115D] Lens — Headlamp (Bosch) ............--eeeeees 2"
+      continuation: up to Chassis No. 614 455
+      min_conf: 366
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5139,6 +6119,19 @@ rows:
       text: "- 211 941115E | Lens — Headlamp 211 941 039 .........-.....06- 1"
       continuation:
       min_conf: 367
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 941115E
+      description: "| Lens — Headlamp 211 941 039"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 211 941115E | Lens — Headlamp 211 941 039 .............0 ee 1"
+      continuation:
+      min_conf: 367
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5201,6 +6194,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "- 211 941115 F Lens — Headlamp for headlamp 211 941 039A .... 1"
+      continuation:
+      min_conf: 366
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 941115 F
+      description: "| Lens —Headlamp for headlamp 211 941 039A"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 211 941115 F | Lens —Headlamp for headlamp 211 941 039A .... 1"
       continuation:
       min_conf: 366
   disagreements: []
@@ -5268,6 +6274,19 @@ rows:
       text: "- 214 941 115 Lens — Headlamp 214 941 039 .............----- 1 M196"
       continuation:
       min_conf: 367
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214 941 115
+      description: Lens — Headlamp 214 941 039
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: M 196
+      text: "- 214 941 115 Lens — Headlamp 214 941 039 .............--5-- 1 M 196"
+      continuation:
+      min_conf: 367
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5333,6 +6352,19 @@ rows:
       text: "- 211 941116C | Lens, right - Headlamp (for France only) ....... 1 M 124"
       continuation:
       min_conf: 365
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 941116C
+      description: "| Lens, right — Headlamp (for France only)"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: M 124
+      text: "- 211 941116C | Lens, right — Headlamp (for France only) ....... 1 M 124"
+      continuation:
+      min_conf: 366
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5406,7 +6438,7 @@ rows:
   marker:
   part_no: 211 941 116 E
   part_no_norm: 211941116E
-  description: "| Lens — Headlamp 211941040"
+  description: Lens — Headlamp 211941040
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -5438,10 +6470,23 @@ rows:
       text: 31 211 941116E | Lens — Headlamp 211941040 ................. 1
       continuation:
       min_conf: 354
+    third:
+      key: 31
+      key_prefix:
+      marker:
+      part_no: 211941 116E
+      description: Lens — Headlamp 211 941 040
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 31 211941 116E Lens — Headlamp 211 941 040 ................- 1
+      continuation:
+      min_conf: 354
   disagreements: []
-  confidence: needs checking
+  confidence: readings agree
   confidence_reasons:
-  - only_tesseract
+  - two_of_three_readings
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5509,6 +6554,19 @@ rows:
       text: "- 211941116F | Lens — Headlamp 211941 040A ............... 1"
       continuation:
       min_conf: 366
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 941 116 F
+      description: Lens — Headlamp 211941 O40A
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 211 941 116 F Lens — Headlamp 211941 O40A ..........-4-6- 1"
+      continuation:
+      min_conf: 366
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5572,6 +6630,19 @@ rows:
       applicability_inline: false
       type_and_model: M 196
       text: "- 214 941 116 Lens — Headlamp 211 941040 ...............5. 1 M 196"
+      continuation:
+      min_conf: 366
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214 941 116
+      description: Lens — Headlamp 211941040
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: M 196
+      text: "- 214 941 116 Lens — Headlamp 211941040 ................. 1 M 196"
       continuation:
       min_conf: 366
   disagreements: []
@@ -5638,6 +6709,19 @@ rows:
       text: 32 | *111 941 119 Sealing ring — Headlamp lens (rubber) ......... 2
       continuation:
       min_conf: 356
+    third:
+      key: 32
+      key_prefix:
+      marker: "*"
+      part_no: 111 941 119
+      description: Sealing ring — Headlamp lens (rubber)
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 32 | *111 941 119 Sealing ring — Headlamp lens (rubber) ......... 2
+      continuation:
+      min_conf: 356
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5655,7 +6739,7 @@ rows:
   row_order: 25
   key: 33
   key_prefix:
-  marker:
+  marker: "*"
   part_no: 111 941 125 B
   part_no_norm: 111941125B
   description: Retainer spring - Headlamps lens
@@ -5702,11 +6786,1670 @@ rows:
       text: 33. | *111941125B | Retainer spring — Headlamps lens ...........-. 14
       continuation:
       min_conf: 355
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key: 33
+      key_prefix:
+      marker: "*"
+      part_no: 111941125B
+      description: "| Retainer spring — Headlamps lens"
+      quantity: '14'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 33. | *111941125B | Retainer spring — Headlamps lens ...........-. 14
+      continuation:
+      min_conf: 355
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '53'
+  cross_edition: not_available
+- id: ill53-9-44-01
+  edition: vw-tpl-1963-08
+  printed_page: 9-44
+  pdf_page: 617
+  row_order: 1
+  key:
+  key_prefix:
+  marker: "*"
+  part_no: 111 941 125 B
+  part_no_norm: 111941125B
+  description: Retainer spring - Headlamps lens 111 941 115 B
+  quantity: '14'
+  applicability: up to Chassis No. 1 211 642
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+    printed: 1 211 642
+    seq: 1211642
+    format: 7-digit
+  chassis_ranges:
+  option_codes:
+  - M24
+  type_and_model: M24
+  position: ill53-k33
+  position_status: suggested
+  bbox_px:
+  - 236
+  - 459
+  - 2422
+  - 595
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 111 941125 B
+      description: Retainer spring - Headlamps lens 111 941 115 B
+      quantity: '14'
+      applicability: up to Chassis No. 1 211 642
+      applicability_inline: false
+      type_and_model: M24
+      text: "*111 941125 B Retainer spring - Headlamps lens 111 941 115 B 14 M24"
+      continuation: up to Chassis No. 1 211 642
+      min_conf: 391
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111941115B
+      description: "|"
+      quantity: '14'
+      applicability: up to Chassis No. 1 211 642
+      applicability_inline: false
+      type_and_model:
+      text: "- |7*111941125B | Retainer spring — Headlamps fens 111941115B | 14 | M24"
+      continuation: up to Chassis No. 1 211 642
+      min_conf: 276
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 111941125B
+      description: Retainer spring — Headlamps lens 111 941115 B
+      quantity: '14'
+      applicability: up to Chassis No. 1 211 642
+      applicability_inline: false
+      type_and_model: M 24
+      text: "- | *111941125B Retainer spring — Headlamps lens 111 941115 B 14 M 24"
+      continuation: up to Chassis No. 1 211 642
+      min_conf: 276
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons:
+  - third_reading_decided
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '53'
+  cross_edition: not_available
+- id: ill53-9-44-02
+  edition: vw-tpl-1963-08
+  printed_page: 9-44
+  pdf_page: 617
+  row_order: 2
+  key: 34
+  key_prefix:
+  marker: "*"
+  part_no: 111 941 125 C
+  part_no_norm: 111941125C
+  description: Retainer spring - Headlamps lens 111 941 115 H
+  quantity: '14'
+  applicability: from Chassis No. 1 211 643
+  applicability_inline: false
+  chassis_from:
+    printed: 1 211 643
+    seq: 1211643
+    format: 7-digit
+  chassis_to:
+  chassis_ranges:
+  option_codes:
+  - M24
+  type_and_model: M24
+  position: ill53-k34
+  position_status: suggested
+  bbox_px:
+  - 218
+  - 607
+  - 2422
+  - 738
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key: 34
+      key_prefix:
+      marker: "*"
+      part_no: 111 941 125 C
+      description: Retainer spring - Headlamps lens 111 941 115 H
+      quantity: '14'
+      applicability: from Chassis No. 1 211 643
+      applicability_inline: false
+      type_and_model: M24
+      text: 34 *111 941 125 C Retainer spring - Headlamps lens 111 941 115 H 14 M24
+      continuation: from Chassis No. 1 211 643
+      min_conf: 266
+    tesseract:
+      key: 34
+      key_prefix:
+      marker: "*"
+      part_no: 4111941125C
+      description: "| Retainer spring — Headlamps lens 111941115H |"
+      quantity: '14'
+      applicability: from Chassis No. 1 211 643
+      applicability_inline: false
+      type_and_model:
+      text: 34 = |*4111941125C | Retainer spring — Headlamps lens 111941115H | 14 | M24
+      continuation: from Chassis No. 1 211 643
+      min_conf: 266
+    third:
+      key: 34
+      key_prefix:
+      marker: "*"
+      part_no: 111 941125 C
+      description: Retainer spring — Headlamps lens 111 941115H
+      quantity: '14'
+      applicability: from Chassis No. 1 211 643
+      applicability_inline: false
+      type_and_model: '24'
+      text: 34 *111 941125 C Retainer spring — Headlamps lens 111 941115H 14 M 24
+      continuation: from Chassis No. 1 211 643
+      min_conf: 266
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons:
+  - third_reading_decided
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '53'
+  cross_edition: not_available
+- id: ill53-9-44-03
+  edition: vw-tpl-1963-08
+  printed_page: 9-44
+  pdf_page: 617
+  row_order: 3
+  key: 35
+  key_prefix:
+  marker:
+  part_no: 111 941 135
+  part_no_norm: '111941135'
+  description: Spring clip
+  quantity: '2'
+  applicability: up to Chassis No. 614 455
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+    printed: 614 455
+    seq: 614455
+    format: 6-digit
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill53-k35
+  position_status: suggested
+  bbox_px:
+  - 218
+  - 740
+  - 2422
+  - 891
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key: 35
+      key_prefix:
+      marker: "*"
+      part_no: 111 941135
+      description: Spring clip
+      quantity: '2'
+      applicability: up to Chassis No. 614 455
+      applicability_inline: false
+      type_and_model:
+      text: 35 *111 941135 Spring clip ................................. . 2
+      continuation: up to Chassis No. 614 455
+      min_conf: 266
+    tesseract:
+      key: 35
+      key_prefix:
+      marker:
+      part_no: 111 941 135
+      description: Spring clip .. 0.0.0
+      quantity: '2'
+      applicability: up to Chassis No, 614 455
+      applicability_inline: false
+      type_and_model:
+      text: 35 | "111 941 135 Spring clip .. 0.0.0... cc eeeeeesceceneeveeteeas 2
+      continuation: up to Chassis No, 614 455
+      min_conf: 266
+    third:
+      key: 35
+      key_prefix:
+      marker:
+      part_no: 111 941 135
+      description: Spring clip .. 0.0.0
+      quantity:
+      applicability: up to Chassis No, 614 455
+      applicability_inline: false
+      type_and_model:
+      text: 35 "111 941 135 Spring clip .. 0.0.0... . ccc cee eee
+      continuation: up to Chassis No, 614 455
+      min_conf: 266
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons:
+  - third_reading_decided
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '53'
+  cross_edition: not_available
+- id: ill53-9-44-04
+  edition: vw-tpl-1963-08
+  printed_page: 9-44
+  pdf_page: 617
+  row_order: 4
+  key: 36
+  key_prefix:
+  marker:
+  part_no: 111 941 137
+  part_no_norm: '111941137'
+  description: Adjusting hook
+  quantity: '4'
+  applicability: up to Chassis No. 614 455
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+    printed: 614 455
+    seq: 614455
+    format: 6-digit
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill53-k36
+  position_status: suggested
+  bbox_px:
+  - 218
+  - 901
+  - 2422
+  - 1041
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key: 36
+      key_prefix:
+      marker: "*"
+      part_no: 111 941137
+      description: Adjusting hook
+      quantity: '4'
+      applicability: up to Chassis No. 614 455
+      applicability_inline: false
+      type_and_model:
+      text: 36 *111 941137 Adjusting hook ................•............ 4
+      continuation: up to Chassis No. 614 455
+      min_conf: 267
+    tesseract:
+      key: 36
+      key_prefix:
+      marker:
+      part_no: 111 941 137
+      description: Adjusting hook
+      quantity: '4'
+      applicability: up to Chassis No, 614 455
+      applicability_inline: false
+      type_and_model:
+      text: 36 | "111 941 137 Adjusting hook ......... 0... 0cce ee eneneenes 4
+      continuation: up to Chassis No, 614 455
+      min_conf: 267
+    third:
+      key: 36
+      key_prefix:
+      marker:
+      part_no: 111 941 137
+      description: Adjusting hook
+      quantity:
+      applicability: up to Chassis No. 614 455
+      applicability_inline: false
+      type_and_model:
+      text: 36 = | "111 941 137 Adjusting hook
+      continuation: up to Chassis No. 614 455
+      min_conf: 267
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons:
+  - third_reading_decided
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '53'
+  cross_edition: not_available
+- id: ill53-9-44-05
+  edition: vw-tpl-1963-08
+  printed_page: 9-44
+  pdf_page: 617
+  row_order: 5
+  key: 37
+  key_prefix:
+  marker: "*"
+  part_no: 111 941 137 A
+  part_no_norm: 111941137A
+  description: Adjusting hook Headlamp asymmetrical
+  quantity: '2'
+  applicability: from Chassis No. 614 456
+  applicability_inline: false
+  chassis_from:
+    printed: 614 456
+    seq: 614456
+    format: 6-digit
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill53-k37
+  position_status: suggested
+  bbox_px:
+  - 219
+  - 1053
+  - 2422
+  - 1182
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key: 37
+      key_prefix:
+      marker: "*"
+      part_no: 111 941 137 A
+      description: Adjusting hook Headlamp asymmetrical
+      quantity: '2'
+      applicability: from Chassis No. 614 456
+      applicability_inline: false
+      type_and_model:
+      text: 37 *111 941 137 A Adjusting hook Headlamp asymmetrical ...... . 2
+      continuation: from Chassis No. 614 456
+      min_conf: 266
+    tesseract:
+      key: 37
+      key_prefix:
+      marker: "*"
+      part_no: 111 941 137A
+      description: "|) Adjusting hook — Headlamp asymmetrical"
+      quantity: '2'
+      applicability: from Chassis No. 614 456
+      applicability_inline: false
+      type_and_model:
+      text: 37) | *111 941 137A |) Adjusting hook — Headlamp asymmetrical ....... 2
+      continuation: from Chassis No. 614 456
+      min_conf: 266
+    third:
+      key: 37
+      key_prefix:
+      marker: "*"
+      part_no: 111 941 137A
+      description: Adjusting hook ~ Headlamp asymmetrical
+      quantity:
+      applicability: from Chassis No. 614 456
+      applicability_inline: false
+      type_and_model:
+      text: 37 *111 941 137A Adjusting hook ~ Headlamp asymmetrical .......
+      continuation: from Chassis No. 614 456
+      min_conf: 267
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '53'
+  cross_edition: not_available
+- id: ill53-9-44-06
+  edition: vw-tpl-1963-08
+  printed_page: 9-44
+  pdf_page: 617
+  row_order: 6
+  key: 38
+  key_prefix:
+  marker: "*"
+  part_no: 111 941 139
+  part_no_norm: '111941139'
+  description: Gasket - Adjusting screw
+  quantity: '4'
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill53-k38
+  position_status: suggested
+  bbox_px:
+  - 218
+  - 1198
+  - 2422
+  - 1300
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key: 38
+      key_prefix:
+      marker: "*"
+      part_no: 111 941139
+      description: Gasket - Adjusting screw
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 38 *111 941139 Gasket - Adjusting screw 4
+      continuation:
+      min_conf: 266
+    tesseract:
+      key: 38
+      key_prefix:
+      marker:
+      part_no: 111 941 139
+      description: Gasket — Adjusting screw
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 38 | 111 941 139 Gasket — Adjusting screw ..........202ceer eee 4
+      continuation:
+      min_conf: 266
+    third:
+      key: 38
+      key_prefix:
+      marker: "*"
+      part_no: 111 941 139
+      description: Gasket — Adjusting screw
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 38 *111 941 139 Gasket — Adjusting screw
+      continuation:
+      min_conf: 266
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons:
+  - third_reading_decided
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '53'
+  cross_edition: not_available
+- id: ill53-9-44-07
+  edition: vw-tpl-1963-08
+  printed_page: 9-44
+  pdf_page: 617
+  row_order: 7
+  key:
+  key_prefix:
+  marker:
+  part_no: 111 941 141
+  part_no_norm: '111941141'
+  description: Adjusting screw, length 109 mm (Hella)
+  quantity: '4'
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill53-k38
+  position_status: suggested
+  bbox_px:
+  - 236
+  - 1327
+  - 2422
+  - 1416
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 111 941141
+      description: Adjusting screw, length 109 mm (Hella)
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "*111 941141 Adjusting screw, length 109 mm (Hella) ......... . 4"
+      continuation:
+      min_conf: 391
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 941 141
+      description: Adjusting screw, fength 109 mm (Hella)
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "~~ $111 941 141 Adjusting screw, fength 109 mm (Hella) .......... 4"
+      continuation:
+      min_conf: 276
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 941 144
+      description: Adjusting screw, fength 109 mm (Hella)
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "~ | 111 941 144 Adjusting screw, fength 109 mm (Hella) .........."
+      continuation:
+      min_conf: 276
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons:
+  - third_reading_decided
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '53'
+  cross_edition: not_available
+- id: ill53-9-44-08
+  edition: vw-tpl-1963-08
+  printed_page: 9-44
+  pdf_page: 617
+  row_order: 8
+  key: 39
+  key_prefix:
+  marker: "•"
+  part_no: 211 941 141
+  part_no_norm: '211941141'
+  description: Adjusting screw, length 65 mm
+  quantity: '4'
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill53-k39
+  position_status: suggested
+  bbox_px:
+  - 219
+  - 1449
+  - 2422
+  - 1538
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key: 39
+      key_prefix:
+      marker: "•"
+      part_no: 211 941141
+      description: Adjusting screw, length 65 mm
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 39 •211 941141 Adjusting screw, length 65 mm .......•..••.•.. 4
+      continuation:
+      min_conf: 266
+    tesseract:
+      key: 39
+      key_prefix:
+      marker: "*"
+      part_no: 211 941 141
+      description: Adjusting screw, length 65 mm
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 39 *211 941 141 Adjusting screw, length 65 mm ..........00.005 4
+      continuation:
+      min_conf: 266
+    third:
+      key: 39
+      key_prefix:
+      marker: "*"
+      part_no: 211 941 141
+      description: Adjusting screw, length 65 mm
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 39 *211 941 141 Adjusting screw, length 65 mm
+      continuation:
+      min_conf: 267
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '53'
+  cross_edition: not_available
+- id: ill53-9-44-09
+  edition: vw-tpl-1963-08
+  printed_page: 9-44
+  pdf_page: 617
+  row_order: 9
+  key:
+  key_prefix:
+  marker: "*"
+  part_no: 111 941 141 D
+  part_no_norm: 111941141D
+  description: Adjusting screw, length 110 mm
+  quantity: "×"
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill53-k39
+  position_status: suggested
+  bbox_px:
+  - 236
+  - 1571
+  - 2422
+  - 1660
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 111 941 141 D
+      description: Adjusting screw, length 110 mm
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "*111 941 141 D Adjusting screw, length 110 mm X"
+      continuation:
+      min_conf: 392
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111941141D
+      description: Adjusting screw, length 110 mm
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "~ |%111941141D} Adjusting screw, length 110 mm ............... x"
+      continuation:
+      min_conf: 276
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 111 941 141 D
+      description: Adjusting screw, length 110 mm
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "~ *111 941 141 D Adjusting screw, length 110 mm"
+      continuation:
+      min_conf: 276
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons:
+  - third_reading_decided
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '53'
+  cross_edition: not_available
+- id: ill53-9-44-10
+  edition: vw-tpl-1963-08
+  printed_page: 9-44
+  pdf_page: 617
+  row_order: 10
+  key:
+  key_prefix:
+  marker: "*"
+  part_no: 111 941 143
+  part_no_norm: '111941143'
+  description: Spring, length 45 mm
+  quantity: '4'
+  applicability: Adjusting screw (Hella)
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill53-k39
+  position_status: suggested
+  bbox_px:
+  - 236
+  - 1678
+  - 2422
+  - 1827
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 111 941 143
+      description: Spring, length 45 mm
+      quantity: '4'
+      applicability: Adjusting screw (Hella)
+      applicability_inline: false
+      type_and_model:
+      text: "*111 941 143 Spring, length 45 mm ..•............•.•...•.• 4"
+      continuation: Adjusting screw (Hella)
+      min_conf: 390
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111941143'
+      description: "| Spring, length 45mm"
+      quantity: '4'
+      applicability: Adjusting screw (Hella)
+      applicability_inline: false
+      type_and_model:
+      text: "- [111941143 | Spring, length 45mm ...... 2.0... ee eeee eens 4"
+      continuation: Adjusting screw (Hella)
+      min_conf: 276
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 111 941 143
+      description: Spring, length 45 mm
+      quantity:
+      applicability: Adjusting screw (Hella)
+      applicability_inline: false
+      type_and_model:
+      text: "- *111 941 143 Spring, length 45 mm"
+      continuation: Adjusting screw (Hella)
+      min_conf: 276
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons:
+  - third_reading_decided
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '53'
+  cross_edition: not_available
+- id: ill53-9-44-11
+  edition: vw-tpl-1963-08
+  printed_page: 9-44
+  pdf_page: 617
+  row_order: 11
+  key:
+  key_prefix:
+  marker:
+  part_no: 111 941 143 A
+  part_no_norm: 111941143A
+  description: Spring, length 50 mm
+  quantity: '4'
+  applicability: Adjusting screw (Bosch)
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill53-k39
+  position_status: suggested
+  bbox_px:
+  - 236
+  - 1836
+  - 2422
+  - 1975
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 111 941 143 A
+      description: Spring, length 50 mm -
+      quantity: '4'
+      applicability: Adjusting screw (Bosch)
+      applicability_inline: false
+      type_and_model:
+      text: "*111 941 143 A Spring, length 50 mm - .....................•. 4"
+      continuation: Adjusting screw (Bosch)
+      min_conf: 390
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 941143 A
+      description: "| Spring, length 50 mm —"
+      quantity: '4'
+      applicability: Adjusting screw (Bosch)
+      applicability_inline: false
+      type_and_model:
+      text: "— $111 941143 A | Spring, length 50 mm — ........ 0.50 cc cece eens 4"
+      continuation: Adjusting screw (Bosch)
+      min_conf: 276
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 4111941143 A
+      description: Spring, length 50 mm —
+      quantity:
+      applicability: Adjusting screw (Bosch)
+      applicability_inline: false
+      type_and_model:
+      text: "~ {4111941143 A Spring, length 50 mm —"
+      continuation: Adjusting screw (Bosch)
+      min_conf: 276
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons:
+  - third_reading_decided
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '53'
+  cross_edition: not_available
+- id: ill53-9-44-12
+  edition: vw-tpl-1963-08
+  printed_page: 9-44
+  pdf_page: 617
+  row_order: 12
+  key:
+  key_prefix:
+  marker: "*"
+  part_no: 111 941 143 B
+  part_no_norm: 111941143B
+  description: Spring, length 105 mm
+  quantity: '4'
+  applicability: Adjusting screw (Helle)
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill53-k39
+  position_status: suggested
+  bbox_px:
+  - 236
+  - 1986
+  - 2422
+  - 2124
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 111 941 143 B
+      description: Spring, length 105 mm -
+      quantity: '4'
+      applicability: Adjusting screw (Helle)
+      applicability_inline: false
+      type_and_model:
+      text: "*111 941 143 B Spring, length 105 mm - ......•...••.••.•..... 4"
+      continuation: Adjusting screw (Helle)
+      min_conf: 391
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 17111 941143B
+      description: "| Spring, length 105 mm —"
+      quantity: '4'
+      applicability: Adjusting screw (Hella)
+      applicability_inline: false
+      type_and_model:
+      text: "~ 17111 941143B | Spring, length 105 mm — ..........0csceeeeeeee 4"
+      continuation: Adjusting screw (Hella)
+      min_conf: 276
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 111 941 143 B
+      description: Spring, length 105 mm —
+      quantity:
+      applicability: Adjusting screw (Hella)
+      applicability_inline: false
+      type_and_model:
+      text: _ *111 941 143 B Spring, length 105 mm —
+      continuation: Adjusting screw (Hella)
+      min_conf: 276
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons:
+  - third_reading_decided
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '53'
+  cross_edition: not_available
+- id: ill53-9-44-13
+  edition: vw-tpl-1963-08
+  printed_page: 9-44
+  pdf_page: 617
+  row_order: 13
+  key: 40
+  key_prefix:
+  marker:
+  part_no: 111 941 143 D
+  part_no_norm: 111941143D
+  description: Bush, rubber - Adjusting screw
+  quantity: '4'
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill53-k40
+  position_status: suggested
+  bbox_px:
+  - 218
+  - 2139
+  - 2422
+  - 2226
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key: 40
+      key_prefix:
+      marker:
+      part_no: 111 941 143 D
+      description: Bush, rubber - Adjusting screw
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 40 111 941 143 D Bush, rubber - Adjusting screw ................ . 4
+      continuation:
+      min_conf: 266
+    tesseract:
+      key: 40
+      key_prefix:
+      marker:
+      part_no: 111 941143
+      description: D| Bush, rubber — Adjusting screw
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 40 111 941143 D| Bush, rubber — Adjusting screw ................- 4
+      continuation:
+      min_conf: 266
+    third:
+      key: 40
+      key_prefix:
+      marker:
+      part_no: 111 941 143 D
+      description: Bush, rubber — Adjusting screw
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 40 111 941 143 D Bush, rubber — Adjusting screw .................
+      continuation:
+      min_conf: 266
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons:
+  - third_reading_decided
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '53'
+  cross_edition: not_available
+- id: ill53-9-44-14
+  edition: vw-tpl-1963-08
+  printed_page: 9-44
+  pdf_page: 617
+  row_order: 14
+  key: 41
+  key_prefix:
+  marker: "•"
+  part_no: 111 941 145
+  part_no_norm: '111941145'
+  description: Nut M 4 - Adjusting screw
+  quantity: '4'
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill53-k41
+  position_status: suggested
+  bbox_px:
+  - 220
+  - 2261
+  - 2422
+  - 2348
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key: 41
+      key_prefix:
+      marker: "•"
+      part_no: 111 941 145
+      description: Nut M 4 - Adjusting screw
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 41 •111 941 145 Nut M 4 - Adjusting screw 4
+      continuation:
+      min_conf: 265
+    tesseract:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 111 941 145
+      description: Nut M4 — Adjusting screw
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Al *111 941 145 Nut M4 — Adjusting screw .............--0005- 4
+      continuation:
+      min_conf: 266
+    third:
+      key: 41
+      key_prefix:
+      marker: "*"
+      part_no: 111 941 145
+      description: Nuf M4 ~ Adjusting screw
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 41 *111 941 145 Nuf M4 ~ Adjusting screw
+      continuation:
+      min_conf: 266
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '53'
+  cross_edition: not_available
+- id: ill53-9-44-15
+  edition: vw-tpl-1963-08
+  printed_page: 9-44
+  pdf_page: 617
+  row_order: 15
+  key:
+  key_prefix:
+  marker: "*"
+  part_no: 111 941 145 A
+  part_no_norm: 111941145A
+  description: Nut M 3 - Adjusting screw
+  quantity: '4'
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill53-k41
+  position_status: suggested
+  bbox_px:
+  - 237
+  - 2379
+  - 2422
+  - 2476
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 111 941 145 A
+      description: Nut M 3 - Adjusting screw
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "*111 941 145 A Nut M 3 - Adjusting screw ................... . 4"
+      continuation:
+      min_conf: 392
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 7111941145A
+      description: "| Nut M3 — Adjusting screw"
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "~ |7*111941145A | Nut M3 — Adjusting screw .................... 4"
+      continuation:
+      min_conf: 276
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 111 941 145A
+      description: Nut M3 — Adjusting screw
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- *111 941 145A Nut M3 — Adjusting screw"
+      continuation:
+      min_conf: 277
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons:
+  - third_reading_decided
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '53'
+  cross_edition: not_available
+- id: ill53-9-44-16
+  edition: vw-tpl-1963-08
+  printed_page: 9-44
+  pdf_page: 617
+  row_order: 16
+  key: 42
+  key_prefix:
+  marker:
+  part_no: N 12 507 1
+  part_no_norm: N125071
+  description: Cotter pin 1.5X15 DIN
+  quantity: '4'
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill53-k42
+  position_status: suggested
+  bbox_px:
+  - 218
+  - 2501
+  - 2422
+  - 2593
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key: 42
+      key_prefix:
+      marker:
+      part_no: N 12 5071
+      description: Cotter pin 1.5X15 DIN
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 42 N 12 5071 Cotter pin 1.5X15 DIN 94 .................... . 4
+      continuation:
+      min_conf: 266
+    tesseract:
+      key: 42
+      key_prefix:
+      marker:
+      part_no: N 12 507 1
+      description: Cotter pin 1.5X15 DIN 94.2
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 42 N 12 507 1 Cotter pin 1.5X15 DIN 94.2... 0... 0. cee eee 4
+      continuation:
+      min_conf: 266
+    third:
+      key: 42
+      key_prefix:
+      marker:
+      part_no: N 12 507 1
+      description: Cotter pin 1.5X15 DIN
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 42 N 12 507 1 Cotter pin 1.5X15 DIN 94
+      continuation:
+      min_conf: 266
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '53'
+  cross_edition: not_available
+- id: ill53-9-44-17
+  edition: vw-tpl-1963-08
+  printed_page: 9-44
+  pdf_page: 617
+  row_order: 17
+  key: 43
+  key_prefix:
+  marker: "*"
+  part_no: 111 941 145 B
+  part_no_norm: 111941145B
+  description: Adjusting nut - Headlamp asymmetrical
+  quantity: '2'
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill53-k43
+  position_status: suggested
+  bbox_px:
+  - 218
+  - 2622
+  - 2422
+  - 2720
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key: 43
+      key_prefix:
+      marker: "*"
+      part_no: 111 941 145 B
+      description: Adjusting nut - Headlamp asymmetrical
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 43 *111 941 145 B Adjusting nut - Headlamp asymmetrical 2
+      continuation:
+      min_conf: 265
+    tesseract:
+      key: 43
+      key_prefix:
+      marker: "*"
+      part_no: 111941145B
+      description: "| Adjusting nut — Headlamp asymmetrical"
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 43 | *111941145B | Adjusting nut — Headlamp asymmetrical ........ 2
+      continuation:
+      min_conf: 266
+    third:
+      key: 43
+      key_prefix:
+      marker: "*"
+      part_no: 111 941 145 B
+      description: Adjusting nut — Headlamp asymmetrical
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 43 *111 941 145 B Adjusting nut — Headlamp asymmetrical
+      continuation:
+      min_conf: 266
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '53'
+  cross_edition: not_available
+- id: ill53-9-44-18
+  edition: vw-tpl-1963-08
+  printed_page: 9-44
+  pdf_page: 617
+  row_order: 18
+  key: 44
+  key_prefix:
+  marker: "•"
+  part_no: 111 941 147
+  part_no_norm: '111941147'
+  description: Rubber mounting Headlamp reflector
+  quantity: '6'
+  applicability: "(asymmetrical)"
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill53-k44
+  position_status: suggested
+  bbox_px:
+  - 220
+  - 2741
+  - 2422
+  - 2882
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key: 44
+      key_prefix:
+      marker: "•"
+      part_no: 111 941147
+      description: Rubber mounting Headlamp reflector
+      quantity: '6'
+      applicability: "(asymmetrical)"
+      applicability_inline: false
+      type_and_model:
+      text: 44 •111 941147 Rubber mounting Headlamp reflector 6
+      continuation: "(asymmetrical)"
+      min_conf: 268
+    tesseract:
+      key: 4
+      key_prefix:
+      marker: "*"
+      part_no: 111 941 147
+      description: Rubber mounting - Headlamp reflector
+      quantity: '6'
+      applicability: "(asymmetrical)"
+      applicability_inline: false
+      type_and_model:
+      text: 44 4 *111 941 147 Rubber mounting - Headlamp reflector ........ 6
+      continuation: "(asymmetrical)"
+      min_conf: 269
+    third:
+      key: 44
+      key_prefix:
+      marker: "*"
+      part_no: 111 941 147
+      description: Rubber mounting ~- Headlamp reflector
+      quantity:
+      applicability: "(asymmetrical)"
+      applicability_inline: false
+      type_and_model:
+      text: 44 | *111 941 147 Rubber mounting ~- Headlamp reflector ........
+      continuation: "(asymmetrical)"
+      min_conf: 269
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons:
+  - third_reading_decided
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '53'
+  cross_edition: not_available
+- id: ill53-9-44-19
+  edition: vw-tpl-1963-08
+  printed_page: 9-44
+  pdf_page: 617
+  row_order: 19
+  key:
+  key_prefix:
+  marker:
+  part_no: 211 941 151
+  part_no_norm: '211941151'
+  description: Reflector, left Headlamp 211 941 021
+  quantity: '1'
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill53-k44
+  position_status: suggested
+  bbox_px:
+  - 237
+  - 2896
+  - 2422
+  - 2985
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 941 151
+      description: Reflector, left Headlamp 211 941 021
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211 941 151 Reflector, left Headlamp 211 941 021
+      continuation:
+      min_conf: 400
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 941 151
+      description: Reflector, left - Headlamp 211 941021
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 211 941 151 Reflector, left - Headlamp 211 941021 .......... 1"
+      continuation:
+      min_conf: 277
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211961 151
+      description: Reflector, left - Headlamp 211 941 021
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "— | 211961 151 Reflector, left - Headlamp 211 941 021"
+      continuation:
+      min_conf: 277
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '53'
+  cross_edition: not_available
+- id: ill53-9-44-20
+  edition: vw-tpl-1963-08
+  printed_page: 9-44
+  pdf_page: 617
+  row_order: 20
+  key:
+  key_prefix:
+  marker:
+  part_no: 211 941 151 A
+  part_no_norm: 211941151A
+  description: Reflector, left
+  quantity: '1'
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill53-k44
+  position_status: suggested
+  bbox_px:
+  - 237
+  - 3006
+  - 2422
+  - 3118
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 941151 A
+      description: Reflector, left -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211 941151 A Reflector, left - ....................•......•..
+      continuation:
+      min_conf: 400
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211941151A
+      description: "| Reflector, left — 2.0.00"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "~ | 211941151A | Reflector, left — 2.0.00... ccc cece cee ceeaee ees 1"
+      continuation:
+      min_conf: 277
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 941 151A
+      description: Reflector, left —
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 211 941 151A Reflector, left —"
+      continuation:
+      min_conf: 277
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '53'
+  cross_edition: not_available
+- id: ill53-9-44-21
+  edition: vw-tpl-1963-08
+  printed_page: 9-44
+  pdf_page: 617
+  row_order: 21
+  key:
+  key_prefix:
+  marker:
+  part_no: 211 941 021
+  part_no_norm: '211941021'
+  description: A/031 C
+  quantity:
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill53-k44
+  position_status: suggested
+  bbox_px:
+  - 684
+  - 3067
+  - 2422
+  - 3155
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 941 021
+      description: A/031 C
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Headlamps 211 941 021 A/031 C
+      continuation:
+      min_conf: 809
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 941021
+      description: A/031 C
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Headlamps 211 941021 A/031 C
+      continuation:
+      min_conf: 809
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211941021'
+      description: A/031 C
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Headlamps 211941021 A/031 C
+      continuation:
+      min_conf: 809
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5724,7 +8467,7 @@ rows:
   marker:
   part_no: 211 941 151 D
   part_no_norm: 211941151D
-  description: Reflector, left -
+  description: Reflector, left
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -5733,7 +8476,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill53-k33
+  position: ill53-k44
   position_status: suggested
   bbox_px:
   - 324
@@ -5768,6 +8511,19 @@ rows:
       text: "- 211 941151 D ~~ Reflector, laft ~ 6.0... cece eee ce renee 1"
       continuation:
       min_conf: 364
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211941151D
+      description: "= Reflector, laft —"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "~ 211941151D = Reflector, laft — ......... cc cesecccucevessececs 1"
+      continuation:
+      min_conf: 364
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5797,7 +8553,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill53-k33
+  position: ill53-k44
   position_status: suggested
   bbox_px:
   - 769
@@ -5832,6 +8588,19 @@ rows:
       text: Headlamp 211 941021D
       continuation:
       min_conf: 886
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 941021D
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Headlamp 211 941021D
+      continuation:
+      min_conf: 887
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5852,7 +8621,7 @@ rows:
   marker:
   part_no: 211 941 151 E
   part_no_norm: 211941151E
-  description: Reflector, left -
+  description: Reflector, left
   quantity:
   applicability:
   applicability_inline: false
@@ -5861,7 +8630,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill53-k33
+  position: ill53-k44
   position_status: suggested
   bbox_px:
   - 324
@@ -5896,6 +8665,19 @@ rows:
       text: "- 211 941 151 E Reflector, left- .... ee"
       continuation:
       min_conf: 364
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211941151E
+      description: Reflector, left
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 211941151E Reflector, left ........cccccceccecececeeeueee 1"
+      continuation:
+      min_conf: 364
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5925,7 +8707,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill53-k33
+  position: ill53-k44
   position_status: suggested
   bbox_px:
   - 769
@@ -5960,6 +8742,19 @@ rows:
       text: Headlamp 211 941 039
       continuation:
       min_conf: 886
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 941 039
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Headlamp 211 941 039
+      continuation:
+      min_conf: 887
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5980,7 +8775,7 @@ rows:
   marker:
   part_no: 211 941 151 F
   part_no_norm: 211941151F
-  description: Reflector, left -
+  description: Reflector, left
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -5989,7 +8784,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill53-k33
+  position: ill53-k44
   position_status: suggested
   bbox_px:
   - 322
@@ -6024,6 +8819,19 @@ rows:
       text: "- 211 941 151 F Reflector, loft — 1... ccc cece ee rete eee eeees 1"
       continuation:
       min_conf: 363
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 941 151 F
+      description: Reflector, loft — ..
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 211 941 151 F Reflector, loft — .. 0... cece cece cree ee weer 1"
+      continuation:
+      min_conf: 363
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6053,7 +8861,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill53-k33
+  position: ill53-k44
   position_status: suggested
   bbox_px:
   - 768
@@ -6088,6 +8896,19 @@ rows:
       text: Headlamp 211 941039 A
       continuation:
       min_conf: 885
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 941039 A
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Headlamp 211 941039 A
+      continuation:
+      min_conf: 885
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6108,7 +8929,7 @@ rows:
   marker:
   part_no: 214 941 151
   part_no_norm: '214941151'
-  description: Reflector, left -
+  description: Reflector, left
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -6118,7 +8939,7 @@ rows:
   option_codes:
   - M 196
   type_and_model: M 196
-  position: ill53-k33
+  position: ill53-k44
   position_status: suggested
   bbox_px:
   - 323
@@ -6153,11 +8974,23 @@ rows:
       text: "~ 214 941 154 Reflector, left — ....... seen eee ee eereneesnes 1 M 196"
       continuation:
       min_conf: 363
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214 941 151
+      description: Reflector, left — ..
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: M 196
+      text: "~ 214 941 151 Reflector, left — .. 0... .. ccc ews e cece eeeeveeree 1 M 196"
+      continuation:
+      min_conf: 364
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6184,7 +9017,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill53-k33
+  position: ill53-k44
   position_status: suggested
   bbox_px:
   - 769
@@ -6219,6 +9052,19 @@ rows:
       text: Headlamp 214 941039
       continuation:
       min_conf: 886
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214 941039
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Headlamp 214 941039
+      continuation:
+      min_conf: 887
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6237,9 +9083,9 @@ rows:
   key:
   key_prefix:
   marker:
-  part_no: 211 941 152
-  part_no_norm: '211941152'
-  description: Reflector, right -
+  part_no: 214 941 152
+  part_no_norm: '214941152'
+  description: Reflector, right
   quantity:
   applicability:
   applicability_inline: false
@@ -6248,7 +9094,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill53-k33
+  position: ill53-k44
   position_status: suggested
   bbox_px:
   - 322
@@ -6283,11 +9129,23 @@ rows:
       text: "- 214-941 152 Reflector, right — ...........eeeeceeeeeeeeseeee fl"
       continuation:
       min_conf: 362
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 244 941 152
+      description: Reflector, right —
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 244 941 152 Reflector, right — ..........cceeeeeececeeeeeeee O17"
+      continuation:
+      min_conf: 362
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - part_no_confirmed_elsewhere
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6314,7 +9172,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill53-k33
+  position: ill53-k44
   position_status: suggested
   bbox_px:
   - 769
@@ -6349,6 +9207,19 @@ rows:
       text: Headlamp 211 941 022
       continuation:
       min_conf: 886
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 941022
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Headlamp 211 941022
+      continuation:
+      min_conf: 887
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6369,7 +9240,7 @@ rows:
   marker:
   part_no: 211 941 152 A
   part_no_norm: 211941152A
-  description: Reflector, right -
+  description: Reflector, right
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -6413,6 +9284,19 @@ rows:
       text: "; 45 211941152 A = Reflector, right — 2.0... ... cece crea eee ewe e eens 1"
       continuation:
       min_conf: 171
+    third:
+      key: 45
+      key_prefix:
+      marker:
+      part_no: 211941152 A
+      description: "— Reflector, right -"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: a 45 211941152 A — Reflector, right - ...........ceeeeceeeeeeeeeeee 1
+      continuation:
+      min_conf: 126
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6477,6 +9361,19 @@ rows:
       text: NL Headlamps 211941022 A/032 C
       continuation:
       min_conf: 110
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 941 022
+      description: A/032 C
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: NL | Headlamps 211 941 022 A/032 C
+      continuation:
+      min_conf: 110
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6497,7 +9394,7 @@ rows:
   marker:
   part_no: 211 941 152 D
   part_no_norm: 211941152D
-  description: Reflector, right -
+  description: Reflector, right
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -6541,6 +9438,19 @@ rows:
       text: "~ 211941152D Reflector, right — ......... ccc cece cece ee neeees 1"
       continuation:
       min_conf: 374
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211941152D
+      description: Reflector, right —
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "~ 211941152D Reflector, right — ..........cceeccusececeececee 1"
+      continuation:
+      min_conf: 374
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6561,7 +9471,7 @@ rows:
   marker:
   part_no: 211 941 022 D
   part_no_norm: 211941022D
-  description: ":"
+  description: ''
   quantity:
   applicability:
   applicability_inline: false
@@ -6605,6 +9515,19 @@ rows:
       text: 'Headlamp 211941022 D :'
       continuation:
       min_conf: 885
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211941022 D
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Headlamp 211941022 D
+      continuation:
+      min_conf: 885
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6625,7 +9548,7 @@ rows:
   marker:
   part_no: 211 941 152 E
   part_no_norm: 211941152E
-  description: Reflector, right -
+  description: Reflector, right
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -6667,6 +9590,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 46 211 941152E = Reflector, right — ...........cceeeceeecereceeee 1
+      continuation:
+      min_conf: 351
+    third:
+      key: 46
+      key_prefix:
+      marker:
+      part_no: 211941152 E
+      description: "= Reflector, right —"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 46 211941152 E = Reflector, right — ...........cececcececeececees 1
       continuation:
       min_conf: 351
   disagreements: []
@@ -6733,6 +9669,19 @@ rows:
       text: Headlamp 211941040
       continuation:
       min_conf: 885
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 941040
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Headlamp 211 941040
+      continuation:
+      min_conf: 885
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6753,7 +9702,7 @@ rows:
   marker:
   part_no: 211 941 152 F
   part_no_norm: 211941152F
-  description: Reflector, right -
+  description: Reflector, right
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -6797,6 +9746,19 @@ rows:
       text: "~ 211.941152F Reflector, right — ..........ccccceceeeceseecane 1"
       continuation:
       min_conf: 361
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211941152 F
+      description: Reflector, right — 1.0
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 211941152 F Reflector, right — 1.0... 6... ccc cee eee ee eens 1"
+      continuation:
+      min_conf: 362
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6861,6 +9823,19 @@ rows:
       text: Headlamp 211941040 A
       continuation:
       min_conf: 885
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211941040 A
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Headlamp 211941040 A
+      continuation:
+      min_conf: 885
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6881,7 +9856,7 @@ rows:
   marker:
   part_no: 214 941 152
   part_no_norm: '214941152'
-  description: Reflector, right -
+  description: Reflector, right
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -6924,6 +9899,19 @@ rows:
       applicability_inline: false
       type_and_model: M 196
       text: "- 214 941 152 Reflector, right — . Sect e nena sea eanterennt 1 M 196"
+      continuation:
+      min_conf: 360
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214 941 152
+      description: Reflector, right — .. 2.0
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: M 196
+      text: "~ 214 941 152 Reflector, right — .. 2.0... ceca cece ee eee ee eet 1 M 196"
       continuation:
       min_conf: 360
   disagreements: []
@@ -6990,6 +9978,19 @@ rows:
       text: Headlamp 214 941 040
       continuation:
       min_conf: 884
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214 941 040
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Headlamp 214 941 040
+      continuation:
+      min_conf: 885
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7054,6 +10055,19 @@ rows:
       text: 47 111 941153B Retainer — Headlamp reflectors ............... 2
       continuation:
       min_conf: 349
+    third:
+      key: 47
+      key_prefix:
+      marker:
+      part_no: 111 941153B
+      description: Retainer —- Headlamp reflectors
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 47 111 941153B Retainer —- Headlamp reflectors ............... 2
+      continuation:
+      min_conf: 349
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7116,6 +10130,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 211 941 151 A/I52A
+      continuation:
+      min_conf: 821
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 941 151
+      description: A/I52 A
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211 941 151 A/I52 A
       continuation:
       min_conf: 821
   disagreements: []
@@ -7186,6 +10213,19 @@ rows:
       text: "~ 111941153 C = Retainer ~- Sealed Beam Unif .................. 2 M 24"
       continuation: "\\ up to Chassis No. 1 211 642"
       min_conf: 359
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 941153 C
+      description: Retainer — Sealed Beam Unit
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: M 24
+      text: "= 111 941153 C Retainer — Sealed Beam Unit .................. 2 M 24"
+      continuation:
+      min_conf: 359
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7254,11 +10294,23 @@ rows:
       text: 48 111941153 D Retainer - Sealed Beam Unit .................. 2 M 24
       continuation: from Chassis No. 1 271 643
       min_conf: 347
-  disagreements:
-  - applicability
-  confidence: needs checking
+    third:
+      key: 48
+      key_prefix:
+      marker:
+      part_no: 111941153D
+      description: Retainer — Sealed Beam Unit
+      quantity: '2'
+      applicability: from Chassis No. 1 211 643
+      applicability_inline: false
+      type_and_model: M24
+      text: "‘48 = 111941153D Retainer — Sealed Beam Unit .................. 2 M24"
+      continuation: from Chassis No. 1 211 643
+      min_conf: 342
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -7320,6 +10372,19 @@ rows:
       text: 49 111 941 157 Spring — Bulb socket ...... cence eee eee ceeeee 2
       continuation:
       min_conf: 347
+    third:
+      key: 49
+      key_prefix:
+      marker:
+      part_no: '141941157'
+      description: Spring - Bulb socket
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 49 141941157 Spring - Bulb socket ............c0eceeeeeeeee 2
+      continuation:
+      min_conf: 347
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7340,7 +10405,7 @@ rows:
   marker:
   part_no: 111 941 157 A
   part_no_norm: 111941157A
-  description: Mounting bracket for bulb socket (Bosch) "
+  description: Mounting bracket for bulb socket (Bosch)
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -7382,6 +10447,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "- 111 941157 A = Mounting bracket for bulb socket (Bosch) ...... 2"
+      continuation:
+      min_conf: 357
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 941157 A
+      description: "=Mounting bracket for bulb socket (Bosch)"
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: a 111 941157 A =Mounting bracket for bulb socket (Bosch) .... . 2
       continuation:
       min_conf: 357
   disagreements: []
@@ -7448,6 +10526,19 @@ rows:
       text: "- 111941159 A Bulb socket - Headlamp (Bosch) .........."
       continuation:
       min_conf: 355
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111941159 A
+      description: Bulb socket - Headlamp (Bosch)
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 111941159 A Bulb socket - Headlamp (Bosch) ............... 2"
+      continuation:
+      min_conf: 356
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7468,7 +10559,7 @@ rows:
   marker:
   part_no: 111 941 159 B
   part_no_norm: 111941159B
-  description: Bulb socket - Headlamp (Halla)
+  description: Bulb socket - Headlamp (Hella)
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -7512,6 +10603,19 @@ rows:
       text: 50 111 941159 B Bulb socket — Headlamp (Hella)
       continuation:
       min_conf: 345
+    third:
+      key: 50
+      key_prefix:
+      marker:
+      part_no: 111941159B
+      description: Bulb socket — Headlamp (Hella)
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 50 111941159B Bulb socket — Headlamp (Hella) ............... 2
+      continuation:
+      min_conf: 346
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7532,7 +10636,7 @@ rows:
   marker:
   part_no: 131 941 159 A
   part_no_norm: 131941159A
-  description: Cap - Headlamp asymme~rical
+  description: Cap - Headlamp asymmetrical
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -7564,6 +10668,19 @@ rows:
       continuation:
       min_conf: 343
     tesseract:
+      key: 51
+      key_prefix:
+      marker:
+      part_no: 131941159A
+      description: Cap—Headlamp asymmetrical
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 51 131941159A Cap—Headlamp asymmetrical ................. 2
+      continuation:
+      min_conf: 343
+    third:
       key: 51
       key_prefix:
       marker:
@@ -7640,6 +10757,19 @@ rows:
       text: 52 111 941161A Sealed Beam Unit6V......... Lecce nett wees 2 M 24
       continuation:
       min_conf: 279
+    third:
+      key: 52
+      key_prefix:
+      marker:
+      part_no: 111 941161A
+      description: Sealed Beam Unit 6 V
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: '24'
+      text: 52 111 941161A Sealed Beam Unit 6 V ..... 2... eee ee eee 2 M 24
+      continuation:
+      min_conf: 280
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7703,6 +10833,19 @@ rows:
       applicability_inline: false
       type_and_model: M 24
       text: "~ 111941 261A Sealed Beam Unit 12 Vo... . ccc cece eee eee eee 2 M 24"
+      continuation:
+      min_conf: 287
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111941261A
+      description: Sealed Beam Unit 12 V ..ccccccccceccceececeee
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "~ 111941261A Sealed Beam Unit 12 V ..ccccccccceccceececeee 2 M2"
       continuation:
       min_conf: 287
   disagreements: []
@@ -7770,11 +10913,23 @@ rows:
       text: "§3 111 941163A Lock ring — Sealed Beam Unit .....-........... 2 M 24"
       continuation:
       min_conf: 277
-  disagreements:
-  - key
-  confidence: needs checking
+    third:
+      key: 53
+      key_prefix:
+      marker:
+      part_no: 111 941 163A
+      description: Lock ring — Sealed Beam Unit
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: '24'
+      text: 53 111 941 163A Lock ring — Sealed Beam Unit ................. 2 M 24
+      continuation:
+      min_conf: 277
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - key_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -7842,6 +10997,19 @@ rows:
       type_and_model:
       text: "- 111 941165C Connector plug ........ 2. .ccccannescceeeneoes 2"
       continuation: ". from Chassis No. 614 456 up to 215 190 000"
+      min_conf: 286
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 941 165 C
+      description: "| Connector plug"
+      quantity: '2'
+      applicability: from Chassis No. 614 456 up to 215 190 000
+      applicability_inline: false
+      type_and_model:
+      text: "- = 111 941 165 C | Connector plug ...........cccceusececcecueces 2"
+      continuation: from Chassis No. 614 456 up to 215 190 000
       min_conf: 286
   disagreements: []
   confidence: readings agree
@@ -7911,6 +11079,19 @@ rows:
       text: 54 131 941 341 Guide for flat connector .......... 00.0 cee ues 2
       continuation: from Chassis No. 216 000 001
       min_conf: 278
+    third:
+      key: 54
+      key_prefix:
+      marker:
+      part_no: 131 941 341
+      description: Guide for flat connector
+      quantity: '2'
+      applicability: from Chassis No. 216 000 001
+      applicability_inline: false
+      type_and_model:
+      text: 54 —° 131 941 341 Guide for flat connector ........... 0c eeee 2
+      continuation: from Chassis No. 216 000 001
+      min_conf: 278
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7974,6 +11155,19 @@ rows:
       applicability_inline: false
       type_and_model: M 24
       text: 55 111 941171A — Retaining spring - Sealed Beam Unit ............ 10 M 24
+      continuation:
+      min_conf: 278
+    third:
+      key: 55
+      key_prefix:
+      marker:
+      part_no: 111 941171 A
+      description: Retaining spring - Sealed Beam Unit
+      quantity: '10'
+      applicability:
+      applicability_inline: false
+      type_and_model: '24'
+      text: 55 = 111 941171 A Retaining spring - Sealed Beam Unit ............ 10 M 24
       continuation:
       min_conf: 278
   disagreements: []
@@ -8043,6 +11237,19 @@ rows:
       text: 56 111941173 A Bulb socket — Parking light (Sealed Beam) ...... 2 M 24
       continuation: "|"
       min_conf: 277
+    third:
+      key: 56
+      key_prefix:
+      marker:
+      part_no: 111941173A
+      description: Bulb socket — Parking light (Sealed Beam)
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: '24'
+      text: 56 111941173A Bulb socket — Parking light (Sealed Beam) ...... 2 M 24
+      continuation:
+      min_conf: 277
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8108,6 +11315,19 @@ rows:
       text: 57 N 177181 Bulb G6V 5 W DIN 72601 ............... cee 2 M24
       continuation:
       min_conf: 276
+    third:
+      key: 57
+      key_prefix:
+      marker:
+      part_no: N 17 718 1
+      description: Bulb G6 V 5 W DIN 72 601
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: '24'
+      text: 57 N 17 718 1 Bulb G6 V 5 W DIN 72 601 ..... 0. eee 2 M 24
+      continuation:
+      min_conf: 279
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8173,6 +11393,19 @@ rows:
       text: "- N 17 7182 Bulb G 12 V5 W DIN 72601 ................ . 2 M24"
       continuation:
       min_conf: 286
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 72601 005 2 M
+      description: "= NA771820— Bulb G12 V5 WDIN 72601"
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: 2M
+      text: "= NA771820— Bulb G12 V5 WDIN 72601 ........0.0.....5. 2 M 2M"
+      continuation:
+      min_conf: 237
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8193,7 +11426,7 @@ rows:
   marker:
   part_no: N 17 701 1
   part_no_norm: N177011
-  description: Bulb B 6 V 3S/3S W DIN 72 601 - Headlamp
+  description: Bulb B 6 V 35/35 W DIN 72 601 - Headlamp
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -8237,6 +11470,19 @@ rows:
       text: 58 N 17 701 1 Bulb B 6 V 35/35 W DIN 72 601 — Headiamp .... 2
       continuation:
       min_conf: 276
+    third:
+      key: 58
+      key_prefix:
+      marker:
+      part_no: N 177011
+      description: Bulb B 6 V 35/35 W DIN 72601 — Headlamp
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 58 N 177011 Bulb B 6 V 35/35 W DIN 72601 — Headlamp .... 2
+      continuation:
+      min_conf: 276
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8257,7 +11503,7 @@ rows:
   marker:
   part_no: N 17 705 1
   part_no_norm: N177051
-  description: Bulb A 6 V 45/40 W DIN 72 601 -
+  description: Bulb A 6 V 45/40 W DIN 72 601
   quantity: '2'
   applicability: Headlamp uymmetrical
   applicability_inline: false
@@ -8299,6 +11545,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 59 N 17 705 1 Bulb A 6 V 45/40 W DIN n 601 ~ 6... cee oe 2
+      continuation: Headiamp asymmetrical
+      min_conf: 276
+    third:
+      key: 59
+      key_prefix:
+      marker:
+      part_no: N177051
+      description: BulbA6V 45/40 W DIN 72601 -
+      quantity: '2'
+      applicability: Headiamp asymmetrical
+      applicability_inline: false
+      type_and_model:
+      text: 59 N177051 BulbA6V 45/40 W DIN 72601 -.............. 2
       continuation: Headiamp asymmetrical
       min_conf: 276
   disagreements: []
@@ -8363,6 +11622,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "~ N 17 705 3 Bulb A 12 V 45/40 W DIN 72 601 ............... 2"
+      continuation:
+      min_conf: 284
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N177053
+      description: Bulb A 12 V 45/40 WDIN 72601
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- N177053 Bulb A 12 V 45/40 WDIN 72601 ............... 2"
       continuation:
       min_conf: 284
   disagreements: []
@@ -8430,6 +11702,19 @@ rows:
       text: "~ N 17 705 4 Bulb A 12 V 45/40 W DIN 72 601 ...........0... 2 M 124"
       continuation:
       min_conf: 286
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 177054
+      description: Bulb A 12V 45/40 WDIN 72601
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 177054 Bulb A 12V 45/40 WDIN 72601 ...........0... 2 M124
+      continuation:
+      min_conf: 443
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8494,14 +11779,23 @@ rows:
       text: 60 .N 17-7201 Bulb H 6V 2W DIN 72 601 — Parking light ..... 2
       continuation:
       min_conf: 272
-  disagreements:
-  - part_no
-  - key
-  confidence: needs checking
+    third:
+      key: 60
+      key_prefix:
+      marker:
+      part_no: N177201
+      description: Bulb H 6V 2W DIN 72601 — Parking light
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 60 'N177201 Bulb H 6V 2W DIN 72601 — Parking light ..... 2
+      continuation:
+      min_conf: 273
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  - key_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -8519,7 +11813,7 @@ rows:
   marker:
   part_no: N 17 717 1
   part_no_norm: N177171
-  description: Bulb HL 6 V 4 W DIN 72 601 -
+  description: Bulb HL 6 V 4 W DIN 72 601
   quantity: '2'
   applicability: Headlamp asymmetrical
   applicability_inline: false
@@ -8563,11 +11857,23 @@ rows:
       text: 61 N 177174 Bulb HL 6 V4WDIN72601-..... ran 2 —
       continuation: Headiamp asymmetrical
       min_conf: 273
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 61
+      key_prefix:
+      marker:
+      part_no: N177171
+      description: BulbHL6V4WDIN 72601 —
+      quantity: '2'
+      applicability: Headiamp asymmetrical
+      applicability_inline: false
+      type_and_model:
+      text: 61 N177171 BulbHL6V4WDIN 72601 —.............020. 2
+      continuation: Headiamp asymmetrical
+      min_conf: 273
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -8629,12 +11935,23 @@ rows:
       text: "- N17 7172 Bulb HL 12 V 4 W DIN 72 601 — Parking light ... 2"
       continuation:
       min_conf: 286
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 17 7172
+      description: Bulb HL 12 V 4 Ww DIN 72 601 — Parking light
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "~ N 17 7172 Bulb HL 12 V 4 Ww DIN 72 601 — Parking light ... 2"
+      continuation:
+      min_conf: 286
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -8696,6 +12013,19 @@ rows:
       text: "- 111 911 911 Grommet — Cable ....... cote eee e eet e eens 2"
       continuation:
       min_conf: 286
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 911 911
+      description: Grommet — Cable
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "~_ 111 911 911 Grommet — Cable ......0. 0.0.0.0. cece cece tenes 2"
+      continuation:
+      min_conf: 287
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8758,6 +12088,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 62 111 941 191 Gasket - Headlamp and front panel ........ os 2
+      continuation:
+      min_conf: 276
+    third:
+      key: 62
+      key_prefix:
+      marker:
+      part_no: 111 941 191
+      description: Gasket — Headlamp and front panel
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 62 111 941 191 Gasket — Headlamp and front panel ........... 2
       continuation:
       min_conf: 276
   disagreements: []
@@ -8824,6 +12167,19 @@ rows:
       text: 63 111 941 195 Mounting screw — Headlamp ..............+55- 2
       continuation:
       min_conf: 276
+    third:
+      key: 63
+      key_prefix:
+      marker:
+      part_no: 111 941 195
+      description: Mounting screw — Headlamp
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: '63-111 941 195 Mounting screw — Headlamp .........0..cee008: 2'
+      continuation:
+      min_conf: 347
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8888,6 +12244,19 @@ rows:
       text: 64 111 941 197 Distance piece ~ Headlamp mounting screw ..... 2
       continuation:
       min_conf: 275
+    third:
+      key: 64
+      key_prefix:
+      marker:
+      part_no: 111 941 197
+      description: Distance piece ~ Headlamp mounting screw
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 64 111 941 197 Distance piece ~ Headlamp mounting screw ..... 2
+      continuation:
+      min_conf: 280
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8952,6 +12321,19 @@ rows:
       text: 65 211941 205A = Spot light
       continuation:
       min_conf: 277
+    third:
+      key: 65
+      key_prefix:
+      marker:
+      part_no: 241941205A
+      description: "= Spot light"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 65 «= -241941205A = Spot light .........0. 0c. cece eeeeceeceeseseee
+      continuation:
+      min_conf: 269
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9016,6 +12398,19 @@ rows:
       text: "~- 271 941 211 Rim with scraw — Spot light .............. eneee x"
       continuation:
       min_conf: 362
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 271 941 211
+      description: Rim with scraw — Spot light
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 271 941 211 Rim with scraw — Spot light .................-. x"
+      continuation:
+      min_conf: 361
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9078,6 +12473,19 @@ rows:
       applicability_inline: false
       type_and_model: oe
       text: "- 271941219 Ring - Spot light lens ..... sev eeeeeeeees seseee oe"
+      continuation:
+      min_conf: 361
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '271941219'
+      description: Ring Spot light lens
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: oe
+      text: "- 271941219 Ring Spot light lens ...........cceeeeeeeeeee oe"
       continuation:
       min_conf: 361
   disagreements: []
@@ -9158,6 +12566,23 @@ rows:
         and spof light outer
         up fo Chassis No. 216 190 000
       min_conf: 361
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N177101
+      description: Bulb E 6 V 25 W DIN 72 601 —Reversing light
+      quantity: "×"
+      applicability: |-
+        and spot light outer
+        up fo Chassis No. 216 190 000
+      applicability_inline: false
+      type_and_model:
+      text: "-~ . N177101 Bulb E 6 V 25 W DIN 72 601 —Reversing light .... x"
+      continuation: |-
+        and spot light outer
+        up fo Chassis No. 216 190 000
+      min_conf: 361
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9222,12 +12647,23 @@ rows:
       text: "- N 177102 Bulb E 12 V 25 W DIN 72 601 — Reversing light ... x"
       continuation: "; and spot light outer"
       min_conf: 361
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N177102
+      description: Bulb E 12 V 25 W DIN 72 601 —Reversing light
+      quantity: "×"
+      applicability: and spot light outer
+      applicability_inline: false
+      type_and_model:
+      text: "- N177102 Bulb E 12 V 25 W DIN 72 601 —Reversing light... x"
+      continuation: and spot light outer
+      min_conf: 362
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9292,6 +12728,19 @@ rows:
       type_and_model:
       text: M 620 and from Chassis No. 217 000 001
       continuation:
+      min_conf: 815
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '620'
+      description: and
+      quantity:
+      applicability: from Chassis No. 217 000 001
+      applicability_inline: true
+      type_and_model:
+      text: M 620 and from Chassis No. 217 000 001
+      continuation: "="
       min_conf: 815
   disagreements:
   - part_no
@@ -9369,6 +12818,19 @@ rows:
       text: 66 211941251 Bulb 6 V/35 W — Spof light ................... 1
       continuation: up to Chassis No. 216 190 000
       min_conf: 351
+    third:
+      key: 66
+      key_prefix:
+      marker:
+      part_no: '211941251'
+      description: Bulb 6 V/35 W- Spot light
+      quantity: '1'
+      applicability: up fo Chassis No. 216 190 000
+      applicability_inline: false
+      type_and_model:
+      text: 66 =. 211941251 Bulb 6 V/35 W- Spot light ...................0 1
+      continuation: up fo Chassis No. 216 190 000
+      min_conf: 352
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9433,6 +12895,19 @@ rows:
       text: "- 211.941 253 Bulb 12 V/35 W — Spof light ................0.. 1"
       continuation:
       min_conf: 361
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211941253'
+      description: Bulb 12 V/35 W— Spot light
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 211941253 Bulb 12 V/35 W— Spot light ...................0«7"
+      continuation:
+      min_conf: 365
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9485,6 +12960,19 @@ rows:
       continuation:
       min_conf: 818
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: '620'
+      description: and
+      quantity:
+      applicability: from Chassis No. 217 000 001
+      applicability_inline: true
+      type_and_model:
+      text: M 620 and from Chassis No. 217 000 001
+      continuation:
+      min_conf: 816
+    third:
       key:
       key_prefix:
       marker:
@@ -9564,6 +13052,19 @@ rows:
       text: "~ 211 941 371 Lens ~ Back-up lamp 211 941 073 ............... 2 M47; 211-268"
       continuation:
       min_conf: 360
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '241941371'
+      description: Lens ~ Back-up lamp 211 941073
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: 'M 47: 211-268'
+      text: "—~ 241941371 Lens ~ Back-up lamp 211 941073 .........se008. 2 M 47: 211-268"
+      continuation:
+      min_conf: 365
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9627,6 +13128,19 @@ rows:
       applicability_inline: false
       type_and_model: 'M47: 211-268'
       text: "- 211 941 361: Seal ~ Back-up lamp 211 941073 ........ ve eeee 1 M47: 211-268"
+      continuation:
+      min_conf: 362
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 941 361
+      description: Seal —- Back-up lamp 211 941073
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 'M 47: 211-268'
+      text: '_ 211 941 361: Seal —- Back-up lamp 211 941073 ............... 1 M 47: 211-268'
       continuation:
       min_conf: 362
   disagreements: []
@@ -9694,12 +13208,23 @@ rows:
       text: "~ 211 941 375 Frame with screw — Lens .......-...0.0.. 0-000 1 M47: 211-268"
       continuation:
       min_conf: 359
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 941 375
+      description: Frame with screw ~ Lens
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 'M 47: 211-268'
+      text: "~ 211 941 375 Frame with screw ~ Lens ........ 0.000 scene eae 1 M 47: 211-268"
+      continuation:
+      min_conf: 359
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9761,6 +13286,19 @@ rows:
       text: for back-up lamp 211 941 073
       continuation:
       min_conf: 820
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 941 073
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: ":"
+      text: 'for back-up lamp 211 941 073 :'
+      continuation:
+      min_conf: 821
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9781,7 +13319,7 @@ rows:
   marker:
   part_no: 211 941 511 D
   part_no_norm: 211941511D
-  description: "= Push-pull type switch ~ Headlamp .. be ceeee ewes"
+  description: Push-pull type switch - Headlamp
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -9825,12 +13363,23 @@ rows:
       text: 67 211 941511 D = Push-pull type switch ~ Headlamp .. be ceeee ewes 1
       continuation:
       min_conf: 352
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 67
+      key_prefix:
+      marker:
+      part_no: 211 941511 D
+      description: "= Push-pull type switch - Headiamp .. Lec seeenenes"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 67 211 941511 D = Push-pull type switch - Headiamp .. Lec seeenenes 1
+      continuation:
+      min_conf: 352
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9848,7 +13397,7 @@ rows:
   marker:
   part_no: N 14 127 1
   part_no_norm: N141271
-  description: Screw, tillister head AM 5 X 6 DIN 7985
+  description: Screw, fillister head AM 5 X 6 DIN 7985
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -9890,6 +13439,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 68 N 141271 Screw, fillister head AM 56 DIN 7985 ......... 1
+      continuation:
+      min_conf: 350
+    third:
+      key: 68
+      key_prefix:
+      marker:
+      part_no: N 14127 1
+      description: Screw, fillister head AM 56 DIN 7985
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 68 N 14127 1 Screw, fillister head AM 56 DIN 7985 ......... 1
       continuation:
       min_conf: 350
   disagreements: []
@@ -9964,6 +13526,19 @@ rows:
         — up fo Chassis No. 216 190 000
         3/50 - 7/66 466 silver beige
       min_conf: 360
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 941 541
+      description: Knob — Push-pull type swifch
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "| ~ 113 941 541 Knob — Push-pull type swifch ................. 1"
+      continuation:
+      min_conf: 66
   disagreements:
   - applicability
   confidence: needs checking
@@ -10090,6 +13665,19 @@ rows:
       text: '69 111 941 541B Knob — Push-pull type swifch ................. : 1'
       continuation: from Chassis No. 217 000 001
       min_conf: 351
+    third:
+      key: 69
+      key_prefix:
+      marker:
+      part_no: 114 941 541B
+      description: Knob ~ Push-pull type switch
+      quantity: '1'
+      applicability: from Chassis No. 217 000 001
+      applicability_inline: false
+      type_and_model:
+      text: 69 114 941 541B Knob ~ Push-pull type switch .................. 1
+      continuation: from Chassis No. 217 000 001
+      min_conf: 351
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10152,6 +13740,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 66 - 043 grey black
+      continuation:
+      min_conf: 523
+    third:
+      key: 66
+      key_prefix:
+      marker:
+      part_no: '043'
+      description: grey black
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: a/66 ~ 043 grey black
       continuation:
       min_conf: 523
   disagreements:
@@ -10225,6 +13826,19 @@ rows:
       text: 70 271 941 521A Switch - Reversing light on speedometer ....... x
       continuation: up to Chassis No. 216 190 000
       min_conf: 349
+    third:
+      key: 70
+      key_prefix:
+      marker:
+      part_no: 271 941 521A
+      description: Switch ~ Reversing light on speedometer
+      quantity:
+      applicability: up to Chassis No. 216 190 000
+      applicability_inline: false
+      type_and_model:
+      text: 70 271 941 521A Switch ~ Reversing light on speedometer .......
+      continuation: up to Chassis No. 216 190 000
+      min_conf: 349
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10293,6 +13907,19 @@ rows:
       text: 71 111 941 561 B Dipper switch ............066. bee e cece enna 1
       continuation: up to Chassis No. 215 190 000
       min_conf: 347
+    third:
+      key: 71
+      key_prefix:
+      marker:
+      part_no: 111 941 561 B
+      description: Dipper switch
+      quantity: '1'
+      applicability: up fo Chassis No. 215 190 000
+      applicability_inline: false
+      type_and_model:
+      text: 71 111 941 561 B Dipper switch ...... 0... ec eee e eee eee n een enes 1
+      continuation: up fo Chassis No. 215 190 000
+      min_conf: 347
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10357,6 +13984,19 @@ rows:
       text: 72 N 113401 Tapping screw, countersunk head ........ cesses 2
       continuation:
       min_conf: 350
+    third:
+      key: 72
+      key_prefix:
+      marker:
+      part_no: N 113401
+      description: Tapping screw, countersunk head
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 72, -N 113401 Tapping screw, countersunk head ...........68.. 2
+      continuation:
+      min_conf: 350
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10419,6 +14059,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "$ 4.832 DIN 7972"
+      continuation:
+      min_conf: 807
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '7972'
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "§ 4.832 DIN 7972"
       continuation:
       min_conf: 807
   disagreements:
@@ -10487,12 +14140,23 @@ rows:
       text: "- N11 4841 Tapping screw, countersunk head .............. 2"
       continuation:
       min_conf: 289
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 11
+      key_prefix:
+      marker:
+      part_no: '4841'
+      description: Tapping screw, countersunk head
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N11 4841 Tapping screw, countersunk head .............. 2
+      continuation:
+      min_conf: 471
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - part_no_confirmed_elsewhere
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -10542,6 +14206,19 @@ rows:
       continuation:
       min_conf: 741
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: '7973'
+      description: high-polish galvanized
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: B 4.8 X38 DIN 7973 high-polish galvanized
+      continuation:
+      min_conf: 738
+    third:
       key:
       key_prefix:
       marker:
@@ -10628,6 +14305,19 @@ rows:
       text: "~ 311 941 581C = Relay 6 V — Headlamp flasher ................. 1"
       continuation: from Chassis No. 216 000 001 up to 216 190 000
       min_conf: 288
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 311 941 581C
+      description: "=Relay 6 V — Headlamp flasher"
+      quantity: '1'
+      applicability: from Chassis No. 216 000 001 up to 216 190 000
+      applicability_inline: false
+      type_and_model:
+      text: 311 941 581C =Relay 6 V — Headlamp flasher ............0.2.6. 1
+      continuation: from Chassis No. 216 000 001 up to 216 190 000
+      min_conf: 413
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10693,6 +14383,19 @@ rows:
       text: "~ 311941 583A = Relay 12 V for low beam ...............-000-- 1 M24"
       continuation:
       min_conf: 286
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 311941 583A
+      description: Relay 12 V for low beam
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: '24'
+      text: '311941 583A Relay 12 V for low beam ............-.-0000e: 1 M 24'
+      continuation:
+      min_conf: 445
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10711,8 +14414,8 @@ rows:
   key:
   key_prefix:
   marker:
-  part_no: 311 941 583 B
-  part_no_norm: 311941583B
+  part_no: 311 941 583
+  part_no_norm: '311941583'
   description: Relay 12 V '- Headlamp flasher
   quantity:
   - '1'
@@ -10797,11 +14500,29 @@ rows:
         from Chassis No. 217 000 001 1
         a
       min_conf: 286
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '311941583'
+      description: B= Relay 12 V ~ Headlamp flasher
+      quantity:
+      - '1'
+      - '1'
+      applicability: |-
+        from Chassis No, 216 000 001 up to 216 190 000
+        from Chassis No. 217 000 001
+      applicability_inline: false
+      type_and_model: '620'
+      text: 311941583 B= Relay 12 V ~ Headlamp flasher .................
+      continuation: |-
+        from Chassis No, 216 000 001 up to 216 190 000 1 M 620
+        from Chassis No. 217 000 001 1
+      min_conf: 472
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:

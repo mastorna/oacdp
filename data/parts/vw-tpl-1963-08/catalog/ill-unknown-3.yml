@@ -4,7 +4,7 @@
 edition:
   id: vw-tpl-1963-08
   title: VW Transporter Parts List 1960-1967 (August 1963)
-  source_file: August 1963 VW Transporter Parts List 1960-1967.pdf
+  source_file: August_1963_VW_Transporter_Parts_List_1960-1967.pdf
   source_sha256: 9ca023e3b7704c381f4f8f21fe8c02e9d993d4c519952de89595786fa95611a9
 illustration:
   number:
@@ -16,9 +16,9 @@ illustration:
     pdf_pages:
     - 247
 conventions:
-  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4). No AI or person reading.'
+  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4; third = tesseract 5 on the page enlarged 1.5 times, used only to break ties). No AI or person reading.'
   part_no: the chosen reading's part number with the book's usual spacing ("211 609 237 C") when its shape is recognised, otherwise as read; each reading's raw text is in readings
-  confidence: '"readings agree" or "needs checking"; computed only from the two machine readings and the part-number shape rules'
+  confidence: '"readings agree" or "needs checking"; computed only from the machine readings and the part-number shape rules. Where the two main readings differ and the third reads a field as one of them, two of three agree and that value is used (reason third_reading_decided)'
   cross_edition: 'Main Group 6 only: whether the part number also appears in tesseract''s reading of the site''s 1958-67 scans. Not found does not mean wrong.'
   position: 'suggested: a keyed row starts a position; following rows without a key join it'
   status: unverified until a person confirms or corrects the row
@@ -107,6 +107,27 @@ rows:
         up fo Chassis No. 469 505 ‘
         comprising: ©
       min_conf: 361
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 398 003
+      description: 1 set of gaskets for transmission [Synchromesh) Oo
+      quantity:
+      applicability: |-
+        up to Chassis No. 469 505
+        |
+        comprising: ©
+      applicability_inline: false
+      type_and_model: |-
+        _
+        5
+      text: 111 398 003 1 set of gaskets for transmission [Synchromesh) Oo _
+      continuation: |-
+        up to Chassis No. 469 505 5
+        |
+        comprising: ©
+      min_conf: 361
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -172,11 +193,23 @@ rows:
       text: 143 301 215 Gasket 0.1 mm — Gearshift housing .........sccseeeeeeeceedeececeees 1
       continuation:
       min_conf: 362
-  disagreements:
-  - part_no
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '113301215'
+      description: Gasket 0.1 mm — Gearshift housing
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: renee 1
+      text: 113301215 Gasket 0.1 mm — Gearshift housing ...........2.20sceeeeeeesee renee 1
+      continuation:
+      min_conf: 440
+  disagreements: []
   confidence: needs checking
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   - sp_set_layout
   status: unverified
   reviewed_by:
@@ -239,6 +272,19 @@ rows:
       text: 113 301 217 Gasket 0.15 mm — Gearshift housing ..........-.++sseeeereeeeene reese 1
       continuation:
       min_conf: 362
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 143 301 217
+      description: Gasket 0.15 mm — Gearshift housing
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: '1'
+      text: 143 301 217 Gasket 0.15 mm — Gearshift housing ..........0..0seseeeeseseeeeeenes 1
+      continuation:
+      min_conf: 363
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -304,6 +350,21 @@ rows:
       text: 113301219 Gasket 0.2 mm ~ Gearshift housing Se een eee eee eer eee e et eteeaes 1
       continuation:
       min_conf: 430
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '113301219'
+      description: Gasket 0.2 mm — Gearshift housing
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: |-
+        4
+        |
+      text: 113301219 Gasket 0.2 mm — Gearshift housing .....ccsccccceeceeeevseececeseeee. 4
+      continuation: "|"
+      min_conf: 464
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -369,6 +430,19 @@ rows:
       text: 113 301 235 Gasket 0.1 mm between transmission and gearshift housing ............. 1
       continuation:
       min_conf: 363
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 301 235
+      description: Gasket 0.1 mm between transmission and gearshift housing
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: "............. 1 |"
+      text: 113 301 235 Gasket 0.1 mm between transmission and gearshift housing ............. 1 |
+      continuation:
+      min_conf: 358
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -432,6 +506,19 @@ rows:
       applicability_inline: false
       type_and_model: ".............. 1"
       text: 113 301 237 Gasket 0.2 mm between transmission and gearshift housing .............. 1
+      continuation:
+      min_conf: 359
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 301 237
+      description: Gasket 0.2 mm between transmission and gearshift housing
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: a . ce 1
+      text: 113 301 237 Gasket 0.2 mm between transmission and gearshift housing ..... a . ce 1
       continuation:
       min_conf: 359
   disagreements: []
@@ -501,6 +588,19 @@ rows:
       text: 113 301 239 Gasket 0.3 mm between transmission and gearshift housing .............5 1
       continuation: "."
       min_conf: 363
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 301 239
+      description: Gasket 0.3 mm between fransmission and gearshift housing
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: ".............5 2 1 7"
+      text: 113 301 239 Gasket 0.3 mm between fransmission and gearshift housing .............5 2 1 7
+      continuation:
+      min_conf: 363
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -564,6 +664,19 @@ rows:
       applicability_inline: false
       type_and_model: cere eens 6
       text: '111 501 131 Gasket 0.2 mm — Rear axle tube retainer 2.2.0... 000: screener cere eens 6'
+      continuation:
+      min_conf: 359
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 501 131
+      description: "| Gasket 0.2 mm ~ Rear axle tube retainer 1.05"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: eeeees — «$
+      text: 111 501 131 | Gasket 0.2 mm ~ Rear axle tube retainer 1.05... ...06eeeeeee eee eeeees — «$
       continuation:
       min_conf: 359
   disagreements: []
@@ -631,6 +744,21 @@ rows:
       text: 111 501 133 Gasket 0.1 mm — Rear axle tube retainer ......0..0..0.cecceseee ees eees 4
       continuation:
       min_conf: 362
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111501133'
+      description: Gasket 0.1 mm ~ Rear axle tube retainer
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: |-
+        4 -
+        |
+      text: 111501133 Gasket 0.1 mm ~ Rear axle tube retainer ccvetettetttvteteceeeeetecene 4 -
+      continuation: "|"
+      min_conf: 449
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -696,6 +824,19 @@ rows:
       text: 111 501 291 | Gasket — Bearing cover ....... 6... cece eee eee rece eee e ee cannes 2
       continuation:
       min_conf: 351
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111501291'
+      description: Gasket — Bearing cover
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 9 2
+      text: 111501291 Gasket — Bearing cover .......0.cceeecueeeuseceseeeeeeteetteeneesee 9 2
+      continuation:
+      min_conf: 417
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -759,6 +900,19 @@ rows:
       applicability_inline: false
       type_and_model: '2'
       text: 111 501 296 Gasket between spacer and rear wheel bearing ..........-62.0sceeeeeee 2
+      continuation:
+      min_conf: 361
+    third:
+      key: 11
+      key_prefix:
+      marker:
+      part_no: 501 296
+      description: Gasket between spacer and rear wheel bearing
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: '2'
+      text: 11 501 296 Gasket between spacer and rear wheel bearing ..........-20cseceeeeeee 2
       continuation:
       min_conf: 361
   disagreements: []
@@ -841,6 +995,28 @@ rows:
         from Chassis No. 469 506
         comprising:
       min_conf: 22
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 398 005
+      description: 1 sel of gaskets for transmission (fully synchronized)
+      quantity:
+      applicability: |-
+        from Chassis No. 469 506
+        comprising:
+        |
+      applicability_inline: false
+      type_and_model: |-
+        8
+        |
+      text: 111 398 005 1 sel of gaskets for transmission (fully synchronized) ss 8
+      continuation: |-
+        from Chassis No. 469 506
+        comprising:
+        |
+        |
+      min_conf: 361
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -906,12 +1082,23 @@ rows:
       text: 143 301 185 Gasket — Final drive cover ...... 2... ccc cece cece cree ene e eee neenne 2
       continuation:
       min_conf: 360
-  disagreements:
-  - part_no
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 143 301 185
+      description: Gasket — Final drive cover
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: eseeeteeee, 20
+      text: 143 301 185 Gasket — Final drive cover... 0... ccc cece ccc ccc e cee tn eseeeteeee, 20
+      continuation:
+      min_conf: 360
+  disagreements: []
   confidence: needs checking
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   - sp_set_layout
   status: unverified
   reviewed_by:
@@ -930,7 +1117,7 @@ rows:
   marker:
   part_no: 113 301 185 A
   part_no_norm: 113301185A
-  description: "© Gasket ~ Final drive cover"
+  description: Gasket ~ Final drive cover
   quantity:
   applicability:
   applicability_inline: false
@@ -962,10 +1149,23 @@ rows:
       text: 113 301185A © Gasket ~ Final drive cover .... 0.0... 0c cece ccc erent ee eee e nen ennees 2
       continuation:
       min_conf: 361
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 301185A
+      description: Gasket — Final drive cover
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 0 2
+      text: 113 301185A Gasket — Final drive cover .....0..0.cccescesecceseeseetertuenserse 0 2
+      continuation:
+      min_conf: 361
   disagreements: []
   confidence: needs checking
   confidence_reasons:
-  - only_tesseract
+  - two_of_three_readings
   - sp_set_layout
   status: unverified
   reviewed_by:
@@ -1088,6 +1288,19 @@ rows:
       text: 113 301 191 Gasket — Gear carrion 2.62.0... ccc cece cere reer eee n ene e ence tence eens 1
       continuation:
       min_conf: 360
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 301 191
+      description: Gasket — Gear carrier 6.0
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: anne 1
+      text: 113 301 191 Gasket — Gear carrier 6.0... 0... c eee cc eee ee ence etree tanec cence anne 1
+      continuation:
+      min_conf: 361
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -1153,6 +1366,21 @@ rows:
       text: 211.301 215 Gasket — Gearshift housing ......cccsecccceccecccccevececeeeeccsees 1
       continuation:
       min_conf: 391
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211301 215
+      description: Gasket — Gearshift housing
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: |-
+        eee eee | 1
+        |
+      text: 211.301 215 Gasket — Gearshift housing ........ 0. cece eee eee eee eee e eee eee | 1
+      continuation: "|"
+      min_conf: 392
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -1224,11 +1452,23 @@ rows:
       text: _ 411307 113B Oil seal — Main drive shaft .......... 0.00 cc ccc ccc eee eee eee A
       continuation: E
       min_conf: 103
-  disagreements:
-  - part_no
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 307 113B
+      description: Oil seal ~ Main drive shaft
+      quantity:
+      applicability: E
+      applicability_inline: false
+      type_and_model: eeeeee 1
+      text: _ _ 111 307 113B Oil seal ~ Main drive shaft .....0...0.0.. 000 cc ccc ce eee ee ete eeeeee 1
+      continuation: E
+      min_conf: 111
+  disagreements: []
   confidence: needs checking
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   - sp_set_layout
   status: unverified
   reviewed_by:
@@ -1291,6 +1531,19 @@ rows:
       text: E 113309 381A = Lock plate ~ Drive pinion .......... 00 .cceeee ener eee e eae teeeeeanes 2
       continuation:
       min_conf: 106
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 309 381 A
+      description: Lock plate ~ Drive pinion
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: rena ees 2
+      text: ": 113 309 381 A Lock plate ~ Drive pinion ....,.ce.seceeeeeeeeeeseeeeeeeeeeee rena ees 2"
+      continuation:
+      min_conf: 105
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -1362,6 +1615,19 @@ rows:
       text: q 113 311 225. Lock plate for ball béating retainer ......0.0.0..cccsseseueeeeuseaeess 2
       continuation: "*"
       min_conf: 95
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 311 225
+      description: "“Lock plate for ball béaring retainer"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 2 |
+      text: 'q 113 311 225: “Lock plate for ball béaring retainer ......c.00cccccceecueeseeceeeeees 2 |'
+      continuation:
+      min_conf: 89
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -1427,6 +1693,21 @@ rows:
       text: 111 501 131 Gasket 0.20 mm — Rear axle tube retainer «0.6... 66.66. - 0s scene eee | 6
       continuation:
       min_conf: 360
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 411 501 131
+      description: Gasket 0.20 mm — Rear axle tube retainer
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: |-
+        6.
+        |
+      text: "* 411 501 131 Gasket 0.20 mm — Rear axle tube retainer .....6.6eccccccecceeceseseeee 6."
+      continuation: "|"
+      min_conf: 105
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -1490,6 +1771,19 @@ rows:
       applicability_inline: false
       type_and_model: eee eee 2
       text: 111 501 133 Gasket 0.10 mm — Rear axle tube retainer 2.0.2... eee eee eee 2
+      continuation:
+      min_conf: 359
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 501 133
+      description: Gasket 0.10 mm — Rear axle tube retainer
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: eee e eee | 2
+      text: 111 501 133 Gasket 0.10 mm — Rear axle tube retainer ....... 6.6.6.6 eee seer eee e eee | 2
       continuation:
       min_conf: 359
   disagreements: []
@@ -1557,6 +1851,19 @@ rows:
       text: N 12 4191 Lock ring for main drive shalt and reverse gear .......... 0c cece eee eens 2
       continuation:
       min_conf: 389
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N124191
+      description: "— Lock ring for main drive shaft and reverse gear"
+      quantity: '0'
+      applicability:
+      applicability_inline: false
+      type_and_model: ee eens 2
+      text: N124191 — Lock ring for main drive shaft and reverse gear ........ 0... cece e ee eens 2
+      continuation:
+      min_conf: 463
   disagreements: []
   confidence: needs checking
   confidence_reasons:

@@ -4,7 +4,7 @@
 edition:
   id: vw-tpl-1963-08
   title: VW Transporter Parts List 1960-1967 (August 1963)
-  source_file: August 1963 VW Transporter Parts List 1960-1967.pdf
+  source_file: August_1963_VW_Transporter_Parts_List_1960-1967.pdf
   source_sha256: 9ca023e3b7704c381f4f8f21fe8c02e9d993d4c519952de89595786fa95611a9
 illustration:
   number: '23'
@@ -13,31 +13,22 @@ illustration:
   main_group: '3'
   drawing:
     pdf_pages:
-    - 210
     - 211
+    - 213
   lists:
     pdf_pages:
-    - 213
     - 214
     - 215
     - 216
     - 217
 conventions:
-  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4). No AI or person reading.'
+  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4; third = tesseract 5 on the page enlarged 1.5 times, used only to break ties). No AI or person reading.'
   part_no: the chosen reading's part number with the book's usual spacing ("211 609 237 C") when its shape is recognised, otherwise as read; each reading's raw text is in readings
-  confidence: '"readings agree" or "needs checking"; computed only from the two machine readings and the part-number shape rules'
+  confidence: '"readings agree" or "needs checking"; computed only from the machine readings and the part-number shape rules. Where the two main readings differ and the third reads a field as one of them, two of three agree and that value is used (reason third_reading_decided)'
   cross_edition: 'Main Group 6 only: whether the part number also appears in tesseract''s reading of the site''s 1958-67 scans. Not found does not mean wrong.'
   position: 'suggested: a keyed row starts a position; following rows without a key join it'
   status: unverified until a person confirms or corrects the row
 pages:
-- pdf_page: 213
-  printed_page: 3-4
-  revision_stamp:
-  stamp_readings:
-    pdf_text:
-    tesseract:
-    footer:
-  stamp_status: unverified
 - pdf_page: 214
   printed_page: 3-5
   revision_stamp: Typ 2 20/67
@@ -120,10 +111,6 @@ positions:
   label: Key 12
   key: 12
   status: suggested
-- id: ill23-k13
-  label: Key 13
-  key: 13
-  status: suggested
 - id: ill23-k14
   label: Key 14
   key: 14
@@ -157,175 +144,6 @@ positions:
   key: 0
   status: suggested
 rows:
-- id: ill23-3-4-01
-  edition: vw-tpl-1963-08
-  printed_page: 3-4
-  pdf_page: 213
-  row_order: 1
-  key:
-  key_prefix:
-  marker:
-  part_no: 282 723 222
-  part_no_norm: '282723222'
-  description: '28'
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: 23 22 2
-  position:
-  position_status: suggested
-  bbox_px:
-  - 915
-  - 429
-  - 4805
-  - 539
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 28 27 23 22 2
-      description: '28'
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model: 23 22 2
-      text: 28 27 23 22 2
-      continuation:
-      min_conf: 968
-  disagreements: []
-  confidence: needs checking
-  confidence_reasons:
-  - only_tesseract
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '3'
-  illustration: '23'
-  cross_edition: not_available
-- id: ill23-3-4-02
-  edition: vw-tpl-1963-08
-  printed_page: 3-4
-  pdf_page: 213
-  row_order: 2
-  key:
-  key_prefix:
-  marker:
-  part_no: 3 40 41 38
-  part_no_norm: '3404138'
-  description:
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position:
-  position_status: suggested
-  bbox_px:
-  - 588
-  - 1437
-  - 4805
-  - 1528
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 3 40 41 38
-      description:
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 3? 40 41 38
-      continuation:
-      min_conf: 643
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - only_tesseract
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '3'
-  illustration: '23'
-  cross_edition: not_available
-- id: ill23-3-4-03
-  edition: vw-tpl-1963-08
-  printed_page: 3-4
-  pdf_page: 213
-  row_order: 3
-  key:
-  key_prefix:
-  marker:
-  part_no: 5 14 13
-  part_no_norm: '51413'
-  description: '5'
-  quantity: '13'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: |-
-    |
-    12 11 10 26 25 1 3 33 31
-  position:
-  position_status: suggested
-  bbox_px:
-  - 1439
-  - 2081
-  - 4805
-  - 2601
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 5 14 13
-      description: '5'
-      quantity: '13'
-      applicability:
-      applicability_inline: false
-      type_and_model: |-
-        |
-        12 11 10 26 25 1 3 33 31
-      text: 5 14 13
-      continuation: |-
-        |
-        12 11 10 26 25 1 3 33 31
-      min_conf: 1485
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - only_tesseract
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '3'
-  illustration: '23'
-  cross_edition: not_available
 - id: ill23-3-5-01
   edition: vw-tpl-1963-08
   printed_page: 3-5
@@ -396,6 +214,25 @@ rows:
         a from Chassis No, 20— 117 902 up to 469 505
         up to Chassis No. 469 505
       min_conf: 29
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211300025 E
+      description: Transmission and rear axle assy. (synchromesh] .
+      quantity: '1'
+      applicability: |-
+        " | from Chassis No, 20— 117 902 up to 469 505
+        |
+        up to Chassis No. 469 505
+      applicability_inline: false
+      type_and_model:
+      text: et — 211300025 E Transmission and rear axle assy. (synchromesh] . 1
+      continuation: |-
+        " | from Chassis No, 20— 117 902 up to 469 505
+        |
+        up to Chassis No. 469 505
+      min_conf: 96
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -478,6 +315,27 @@ rows:
         up to Chassis No, 20-035 111
         a the following parts are additionally required:
       min_conf: 360
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 301 031
+      description: Transmission CaS
+      quantity: '1'
+      applicability: |-
+        For installation in vehicles
+        up to Chassis No. 20-035 111
+        SL | the following parts are additionally required:
+      applicability_inline: false
+      type_and_model: |-
+        . |
+        | oo,
+      text: "~ 111 301 031 Transmission CaS ........... cece rece e eer eeee 1 . |"
+      continuation: |-
+        For installation in vehicles | oo,
+        up to Chassis No. 20-035 111
+        SL | the following parts are additionally required:
+      min_conf: 361
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -542,6 +400,30 @@ rows:
       text: 111 301 255 A Transmission carrier
       continuation: without strap
       min_conf: 822
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 301 255 A
+      description: Transmission carrier
+      quantity:
+      applicability: |-
+        without strap
+        |
+        .
+      applicability_inline: false
+      type_and_model: |-
+        7
+        |
+        |
+      text: ": 111 301 255 A Transmission carrier 7"
+      continuation: |-
+        |
+        |
+        without strap
+        |
+        .
+      min_conf: 491
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -606,6 +488,19 @@ rows:
       text: 111301263 Bonded rubber mounting, rear
       continuation:
       min_conf: 896
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111301 263
+      description: Bonded rubber mounting, rear
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: "|"
+      text: ", | 111301 263 Bonded rubber mounting, rear"
+      continuation: "|"
+      min_conf: 5
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -670,6 +565,19 @@ rows:
       text: "- 113 301 031 Transmission case (synchromesh) .........-...5. 1"
       continuation:
       min_conf: 361
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 301 031
+      description: Transmission case (synchromesh) Serre reer
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: "|"
+      text: "- ~~ 113 301 031 Transmission case (synchromesh) Serre reer 1 |"
+      continuation:
+      min_conf: 22
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -690,7 +598,7 @@ rows:
   marker:
   part_no: 113 301 031 B
   part_no_norm: 113301031B
-  description: Transmission ca:ie (synchromesh)
+  description: Transmission case (synchromesh)
   quantity: '1'
   applicability: "(needle bearing)"
   applicability_inline: false
@@ -733,6 +641,21 @@ rows:
       type_and_model:
       text: 1 113 301 031B ~— Transmission case (synchromesh) ............465 1
       continuation: "({needie bearing)"
+      min_conf: 358
+    third:
+      key: 1
+      key_prefix:
+      marker:
+      part_no: 113 301 031B
+      description: "= Transmission case (synchromesh)"
+      quantity: '1'
+      applicability: "{needie bearing)"
+      applicability_inline: false
+      type_and_model: |-
+        _
+        7
+      text: 1 113 301 031B = Transmission case (synchromesh) ............465 1 _
+      continuation: "{needie bearing) 7"
       min_conf: 358
   disagreements: []
   confidence: readings agree
@@ -798,6 +721,19 @@ rows:
       text: "~ N 11 601 1 Expansion plug 10 DIN 470 galvanized ......... 1"
       continuation:
       min_conf: 361
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 116011
+      description: Expansion plug 10 DIN 470 galvanized
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: a — N 116011 Expansion plug 10 DIN 470 galvanized ......... 1
+      continuation:
+      min_conf: 49
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -862,6 +798,19 @@ rows:
       text: 2 111.101 111 Dowel pin - Transmission case .............60- 2
       continuation:
       min_conf: 380
+    third:
+      key: 2
+      key_prefix:
+      marker:
+      part_no: 114101 111
+      description: Dowel pin — Transmission case
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: an 2 114.101 111 Dowel pin — Transmission case .............02. 2
+      continuation:
+      min_conf: 35
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -926,6 +875,19 @@ rows:
       text: ": . — 111.101 193 Oil drain plug ........00 0.0 ccc cece cece cesses | &"
       continuation:
       min_conf: 18
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 114101 193
+      description: Oil drain plug
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "~ 114.101 193 Oil drain plug ..........0.0eeeeeeceeeeeeee es x"
+      continuation:
+      min_conf: 368
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -990,6 +952,19 @@ rows:
       text: "- - 111101195 = Oil drain plug (oversize) ...........-...-..0-5"
       continuation:
       min_conf: 362
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111101195'
+      description: Oil drain plug (oversize)
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: a
+      text: _ — 111101195 Oil drain plug (oversize) ...........0.05.00008 0X a
+      continuation:
+      min_conf: 31
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1054,6 +1029,19 @@ rows:
       text: '- 111 101 196 Oil drain plug (2"4 oversize) .................5 0 €'
       continuation:
       min_conf: 362
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 101 196
+      description: Oil drain plug (2"4 oversize)
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: _— ; - 111 101 196 Oil drain plug (2"4 oversize) ..............+662 °&
+      continuation:
+      min_conf: 26
   disagreements:
   - quantity
   confidence: needs checking
@@ -1120,6 +1108,19 @@ rows:
       text: 3-111 101 197 Oj] drain plug — Magnetic .....5...-.4..+eseee 2
       continuation:
       min_conf: 431
+    third:
+      key: 3
+      key_prefix:
+      marker:
+      part_no: 111 101 197
+      description: Oj} drain plug — Magnetic
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 3-111 101 197 Oj} drain plug — Magnetic .....:..-.....00200 2
+      continuation:
+      min_conf: 432
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1138,8 +1139,8 @@ rows:
   key:
   key_prefix:
   marker:
-  part_no: 111 101 199 OU
-  part_no_norm: 111101199OU
+  part_no: 111 101 199
+  part_no_norm: '111101199'
   description: drain plug - Magnetic (oversize)
   quantity: "×"
   applicability: "|"
@@ -1184,11 +1185,23 @@ rows:
       text: ": . - 111101199 Oil drain plug — Magnetic (oversize) ........64. x . :"
       continuation: "|"
       min_conf: 6
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 101199
+      description: Oil drain plug ~ Magnetic (oversize)
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model: es
+      text: "‘. 111 101-199 Oil drain plug ~ Magnetic (oversize) ........... x es"
+      continuation:
+      min_conf: 36
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1249,6 +1262,23 @@ rows:
       type_and_model: "-"
       text: A 113 301 111 Plastic packing between transmission case and x -
       continuation: rear axle tube
+      min_conf: 353
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 301111
+      description: "© Plastic packing between transmission case and"
+      quantity: "×"
+      applicability: |-
+        |
+        ee oe rear axle tube .
+      applicability_inline: false
+      type_and_model: "~"
+      text: A 113 301111 © Plastic packing between transmission case and x ~
+      continuation: |-
+        |
+        ee oe rear axle tube .
       min_conf: 353
   disagreements: []
   confidence: readings agree
@@ -1312,6 +1342,19 @@ rows:
       applicability_inline: false
       type_and_model: "-"
       text: 5 111 301 115 Retaining plug ..... 6... cece cece ete ene 1 -
+      continuation:
+      min_conf: 360
+    third:
+      key: 5
+      key_prefix:
+      marker:
+      part_no: 111 301 115
+      description: Retaining plug
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: "-"
+      text: 5 111 301 115 Retaining plug ..... 00... ccc cece eee eee 1 -
       continuation:
       min_conf: 360
   disagreements: []
@@ -1378,11 +1421,23 @@ rows:
       text: "- 114-301 127 Oil filler plug M 38X15 0... cee es 1"
       continuation:
       min_conf: 362
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111301 127
+      description: Oil filler plug M 38X15
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "= 111:301 127 Oil filler plug M 38X15 0... 0. eee eee eee ees 1"
+      continuation:
+      min_conf: 381
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1444,6 +1499,19 @@ rows:
       text: 6 111 301127B Oil filler plug M 24X1.5 .. 0.0... eee eee eee 3
       continuation:
       min_conf: 363
+    third:
+      key: 6
+      key_prefix:
+      marker:
+      part_no: 111 301127B
+      description: "= Oil filler plug M 24X15 .."
+      quantity: '3'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 6 111 301127B = Oil filler plug M 24X15 .. 0... 3
+      continuation:
+      min_conf: 363
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1464,7 +1532,7 @@ rows:
   marker:
   part_no: 111 301 129 A
   part_no_norm: 111301129A
-  description: Oil filler plug M 24.5 X 1.5 (oversi:re)
+  description: Oil filler plug M 24.5 X 1.5 (oversize)
   quantity: "×"
   applicability:
   applicability_inline: false
@@ -1506,6 +1574,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "- 111 301129A . Oil filler plug M 24.5X1.5 (oversize) ........... x"
+      continuation:
+      min_conf: 284
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 301129A
+      description: "| oil filler plug M 24.5X1.5 (oversize)"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 111 301129A | oil filler plug M 24.5X1.5 (oversize) ........... ™"
       continuation:
       min_conf: 284
   disagreements: []
@@ -1560,6 +1641,19 @@ rows:
       continuation:
       min_conf: 283
     tesseract:
+      key: 7
+      key_prefix:
+      marker:
+      part_no: N144591
+      description: Stud BM 10 AX45 - Starting motor
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 7 N144591 Stud BM 10 AX45 - Starting motor ............ 1
+      continuation:
+      min_conf: 283
+    third:
       key: 7
       key_prefix:
       marker:
@@ -1636,6 +1730,19 @@ rows:
       text: "~ N 14 480 1 Stud CM 12X15 A/M 10X42 -- Starting motor ... x"
       continuation:
       min_conf: 285
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 14 480 1
+      description: Stud CM 12X1.5 A/M 10X42 - Starting motor
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "| . N 14 480 1 Stud CM 12X1.5 A/M 10X42 - Starting motor... x"
+      continuation:
+      min_conf: 252
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1656,7 +1763,7 @@ rows:
   marker:
   part_no: N 14 460 1
   part_no_norm: N144601
-  description: Stud CM 12X1.5 A/M 10X45 - Starting motor ..
+  description: Stud CM 12X1.5 A/M 10X45 - Starting motor
   quantity: "×"
   applicability:
   applicability_inline: false
@@ -1700,6 +1807,19 @@ rows:
       text: "- N 14 460 1 Stud CM 121.5 A/M 10X45 — Starting motor . _ &"
       continuation:
       min_conf: 283
+    third:
+      key: 14
+      key_prefix:
+      marker:
+      part_no: '4601'
+      description: Stud CM 121.5 A/M 10X45 — Starting motor ..
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- N14 4601 Stud CM 121.5 A/M 10X45 — Starting motor .. x"
+      continuation:
+      min_conf: 284
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1752,6 +1872,19 @@ rows:
       continuation:
       min_conf: 283
     tesseract:
+      key: 8
+      key_prefix:
+      marker:
+      part_no: N 12 2302
+      description: Spring washer B 10 DIN 137 galvanized
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 8 N 12 2302 Spring washer B 10 DIN 137 galvanized ........ 1
+      continuation:
+      min_conf: 283
+    third:
       key: 8
       key_prefix:
       marker:
@@ -1830,11 +1963,23 @@ rows:
         .
         ;
       min_conf: 282
-  disagreements:
-  - quantity
-  confidence: needs checking
+    third:
+      key: 9
+      key_prefix:
+      marker:
+      part_no: N110102
+      description: Nut, hex. M 10 DIN 934 galvanized
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 9 -N110102 Nut, hex. M 10 DIN 934 galvanized ........000. 1
+      continuation:
+      min_conf: 283
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - qty_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1896,6 +2041,19 @@ rows:
       text: 10 N 14455 1 Stud AM 8 AX31 — Axle tube retainer .......... 12
       continuation:
       min_conf: 273
+    third:
+      key: 10
+      key_prefix:
+      marker:
+      part_no: N 14 455 1
+      description: Stud AM 8 AX31 — Axle tube retainer
+      quantity: '12'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 10 N 14 455 1 Stud AM 8 AX31 — Axle tube retainer .... veceee 12
+      continuation:
+      min_conf: 274
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1960,6 +2118,19 @@ rows:
       text: "- N145611 Stud CM 10 A/M 8X30 — Axle tube retainer... x"
       continuation: "|"
       min_conf: 282
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N145611
+      description: Stud CM 10 A/M 8x30 ~ Axle tube retainer a.
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- N145611 Stud CM 10 A/M 8x30 ~ Axle tube retainer a. |"
+      continuation:
+      min_conf: 282
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2022,6 +2193,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 11 N122282 Spring washer B 8 DIN 137 galvanized ......... 12
+      continuation:
+      min_conf: 269
+    third:
+      key: 11
+      key_prefix:
+      marker:
+      part_no: N 12 228 2
+      description: Spring washer B $ DIN 137 galvanized vecseeees
+      quantity: '12'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 11 N 12 228 2 Spring washer B $ DIN 137 galvanized vecseeees 12
       continuation:
       min_conf: 269
   disagreements: []
@@ -2088,6 +2272,19 @@ rows:
       text: 12 N 110085 Nut, hex. MB DIN 934 00.02... .cceeeeceeee ees 12
       continuation:
       min_conf: 271
+    third:
+      key: 12
+      key_prefix:
+      marker:
+      part_no: N 110085
+      description: Nut, hex. M8 DIN 934 00.0
+      quantity: '12'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 12, N 110085 Nut, hex. M8 DIN 934 00.0... .ceceeeeeeeeenee | 12
+      continuation:
+      min_conf: 267
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2103,7 +2300,7 @@ rows:
   printed_page: 3-6
   pdf_page: 215
   row_order: 11
-  key: 13
+  key: 14
   key_prefix:
   marker:
   part_no: N 14 396 1
@@ -2117,7 +2314,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill23-k13
+  position: ill23-k14
   position_status: suggested
   bbox_px:
   - 223
@@ -2152,14 +2349,23 @@ rows:
       text: 13° _ N14 3961 Stud AM 8 A X50 — Gearshift housing ......,... 6
       continuation:
       min_conf: 274
-  disagreements:
-  - part_no
-  - key
-  confidence: needs checking
+    third:
+      key: 14
+      key_prefix:
+      marker:
+      part_no: 396 1
+      description: Stud AM 8 AX50 - Gearshift housing
+      quantity: '6'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 13° N14 396 1 Stud AM 8 AX50 - Gearshift housing .......... 6
+      continuation:
+      min_conf: 276
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  - key_differs
+  - part_no_confirmed_elsewhere
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2186,7 +2392,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill23-k13
+  position: ill23-k14
   position_status: suggested
   bbox_px:
   - 240
@@ -2219,6 +2425,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "- N 14 566 1 Stud CM 10 A/M 8X51 — Gearshift housing ..... x"
+      continuation:
+      min_conf: 281
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 145661
+      description: Stud cM 10 A/M 8X51 — Gearshift housing
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- N 145661 Stud cM 10 A/M 8X51 — Gearshift housing ..... | x"
       continuation:
       min_conf: 281
   disagreements: []
@@ -2285,6 +2504,19 @@ rows:
       text: 14 N 116542 Washer 9.5 galvanized ............. cc cece eee 6
       continuation: "."
       min_conf: 271
+    third:
+      key: 14
+      key_prefix:
+      marker:
+      part_no: N 116542
+      description: Washer 9.5 galvanized ceueecececueeseseueass
+      quantity: '6'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 14 N 116542 Washer 9.5 galvanized ceueecececueeseseueass 6
+      continuation:
+      min_conf: 271
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2349,12 +2581,23 @@ rows:
       text: 15 ON 110085 Nut, hex. M8 DIN 934 ............ ence renee . 6
       continuation:
       min_conf: 270
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 11
+      key_prefix:
+      marker:
+      part_no: '008 5 Nu'
+      description: het, MB DIN 986 oo. scscessseseeveeeeee
+      quantity: '6'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 15 N11 008 5 Nu, het, MB DIN 986 oo. scscessseseeveeeeee 6
+      continuation:
+      min_conf: 307
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - part_no_confirmed_elsewhere
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2372,7 +2615,7 @@ rows:
   marker:
   part_no: 111 301 155
   part_no_norm: '111301155'
-  description: Bush - Starling motor shaft
+  description: Bush - Starting motor shaft
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -2416,6 +2659,19 @@ rows:
       text: 16 111 301 155 Bush —- Starting motor shaft .........6-+-0c0e0es 1
       continuation:
       min_conf: 271
+    third:
+      key: 16
+      key_prefix:
+      marker:
+      part_no: 111 301 155
+      description: Bush — Starting motor shaff
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: "|"
+      text: 16 111 301 155 Bush — Starting motor shaff ..........2..es000-. 1
+      continuation: "|"
+      min_conf: 272
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2478,6 +2734,19 @@ rows:
       applicability_inline: false
       type_and_model: "“"
       text: 17 111 301 161 Bracket 20... cece cece rere rennet eee en eens 1 “
+      continuation:
+      min_conf: 270
+    third:
+      key: 17
+      key_prefix:
+      marker:
+      part_no: 111 301 161
+      description: Bracket
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 17 111 301 161 Bracket .......cseccceeeccaveccucccaveeeenes 4
       continuation:
       min_conf: 270
   disagreements: []
@@ -2544,6 +2813,19 @@ rows:
       text: "- . N 144191 Stud AM BAX112 1.2... ce eee cen ene 1"
       continuation:
       min_conf: 280
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N16M191
+      description: Stud AM BAXN12 0. e cece cence
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "~ — N16M191 Stud AM BAXN12 0. e cece cence 1"
+      continuation:
+      min_conf: 280
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2606,6 +2888,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "- N 14 481 2 Stud CM 10 A/M BX112 02.0 ee cee eee x"
+      continuation:
+      min_conf: 279
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 164042
+      description: Stud CM 10 A/M BX112 «0 eee eee ere
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- N 164042 Stud CM 10 A/M BX112 «0 eee eee ere"
       continuation:
       min_conf: 279
   disagreements: []
@@ -2672,6 +2967,19 @@ rows:
       text: 18 N 10 3221 Bolt, hex head BM 7X170 DIN 931 ............ 1
       continuation:
       min_conf: 271
+    third:
+      key: 18
+      key_prefix:
+      marker:
+      part_no: N 103221
+      description: Bolt, hex head BM 7X170 DIN 931
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 18 | N 103221 Bolt, hex head BM 7X170 DIN 931 ............ 1
+      continuation:
+      min_conf: 265
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2736,6 +3044,19 @@ rows:
       text: 19 N 12 2341 Spring washer B 7 DIN 137 .............. 0000 1
       continuation:
       min_conf: 270
+    third:
+      key: 19
+      key_prefix:
+      marker:
+      part_no: N 122341
+      description: Spring washer B 7 DIN 137
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 19 N 122341 Spring washer B 7 DIN 137..................5. 1
+      continuation:
+      min_conf: 270
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2798,6 +3119,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 20 N 110071 Nut, hex. M 7 DIN 934 ........, be eceeeaeenees 1
+      continuation:
+      min_conf: 270
+    third:
+      key: 20
+      key_prefix:
+      marker:
+      part_no: N 110071
+      description: Nut, hex. M7 DIN 934
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model: ")"
+      text: 20 N 110071 Nut, hex. M7 DIN 934 ....cecccseecesseeeeee 4 )
       continuation:
       min_conf: 270
   disagreements: []
@@ -2875,7 +3209,7 @@ rows:
   marker:
   part_no: N103151 r
   part_no_norm: N103151R
-  description: '''" Bolt/h'
+  description: Bolt/h
   quantity: '10'
   applicability:
   applicability_inline: false
@@ -3095,7 +3429,7 @@ rows:
   marker:
   part_no: ''
   part_no_norm: ''
-  description: "\""
+  description: ''
   quantity:
   - '2'
   - "×"
@@ -3269,7 +3603,7 @@ rows:
   marker:
   part_no: 1130123 0
   part_no_norm: '11301230'
-  description: "• ! ' · Gaske.t,Q.3 'mro.?be.wtJeri transmission"
+  description: Gaske.t,Q.3 mro.?be.wtJeri transmission
   quantity: "×"
   applicability: |-
     ···>gemshift housi~/ ; .
@@ -3577,7 +3911,7 @@ rows:
   marker:
   part_no: 11Jo2s1
   part_no_norm: 11JO2S1
-  description: BotL
+  description: "“Bolt"
   quantity:
   applicability: "(N122401 Spring washer B 20DIN 137 ......"
   applicability_inline: false
@@ -3644,7 +3978,7 @@ rows:
   marker:
   part_no: N 12 240 1
   part_no_norm: N122401
-  description: Spring 'tV~h•r B 20' .OIN 137
+  description: Spring tV~h•r B 20' .OIN 137
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -3697,7 +4031,7 @@ rows:
   marker:
   part_no: 111 301 263
   part_no_norm: '111301263'
-  description: ". Bonded .rubber mounting, rear"
+  description: Bonded .rubber mounting, rear
   quantity: '2'
   applicability: "· ·from .R .. ;· Aitle No. 2 - 456 602"
   applicability_inline: false
@@ -3741,11 +4075,10 @@ rows:
       text: 144 301 263 ms Bonded bber. mounting, rear wnnaly
       continuation:
       min_conf: 423
-  disagreements:
-  - part_no
-  confidence: needs checking
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - part_no_confirmed_elsewhere
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3763,7 +4096,7 @@ rows:
   marker:
   part_no: 456 602
   part_no_norm: '456602'
-  description: _
+  description: ''
   quantity:
   applicability:
   applicability_inline: false
@@ -3818,7 +4151,7 @@ rows:
   marker:
   part_no: N 10 238 3
   part_no_norm: N102383
-  description: Bolt, hex. Read M 8X15 DIN 933'galvanized .
+  description: Bolt, hex. Read M 8X15 DIN 933'galvanized
   quantity: '4'
   applicability:
   applicability_inline: false
@@ -3862,12 +4195,10 @@ rows:
       text: "“N102383 Bolt, hex. Read M 8X15 DIN 933'galvanized ."
       continuation:
       min_conf: 490
-  disagreements:
-  - part_no
-  confidence: needs checking
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - part_no_confirmed_elsewhere
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3885,7 +4216,7 @@ rows:
   marker:
   part_no: N 12 228 2
   part_no_norm: N122282
-  description: Sprlng'~asherit 8 !>lN 137 galvanized
+  description: Spring ‘washer 88 DIN 137 galvanized
   quantity: '8'
   applicability:
   applicability_inline: false
@@ -3951,7 +4282,7 @@ rows:
   marker:
   part_no: N 11 008 5
   part_no_norm: N110085
-  description: ": Nut hex. M 8 DIN 934 ie"
+  description: Nut hex. M 8 DIN 934 ie
   quantity: '8'
   applicability:
   applicability_inline: false
@@ -3995,12 +4326,10 @@ rows:
       text: "- N 11 008 5 : Nut hex. M 8 DIN 934 ie"
       continuation:
       min_conf: 385
-  disagreements:
-  - part_no
-  confidence: needs checking
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - part_no_confirmed_elsewhere
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4018,7 +4347,7 @@ rows:
   marker:
   part_no: 211 301 293
   part_no_norm: '211301293'
-  description: Plate for tubbe{motmting, front
+  description: Plate for rubber mounting, front
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -4085,7 +4414,7 @@ rows:
   marker:
   part_no: 211 301 297
   part_no_norm: '211301297'
-  description: RubbE!r ·mounting, front
+  description: "“Rubber ·mounting, front"
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -4152,7 +4481,7 @@ rows:
   marker:
   part_no: 211 301 297 A
   part_no_norm: 211301297A
-  description: Rubber mounting, front, ovefsize
+  description: Rubber mounting, front, oversize
   quantity: "×"
   applicability: oa 301 » Shim “= Rubber mounting aes
   applicability_inline: false
@@ -4272,7 +4601,7 @@ rows:
   marker:
   part_no: N 11 655 2
   part_no_norm: N116552
-  description: "\\Vasher 11,5 galvanized"
+  description: "\\Washer 11,5 galvanized"
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -4316,12 +4645,10 @@ rows:
       text: "= N11 6352 *, Washer 445 galvanized ar . ."
       continuation:
       min_conf: 389
-  disagreements:
-  - part_no
-  confidence: needs checking
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - part_no_confirmed_elsewhere
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4339,7 +4666,7 @@ rows:
   marker:
   part_no: N 10 253 2
   part_no_norm: N102532
-  description: Boil, hex. heed M 10X22D1N 933 galvanized
+  description: Boil, hex. head M 10X22D1N 933 galvanized
   quantity: '2'
   applicability:
   applicability_inline: false
