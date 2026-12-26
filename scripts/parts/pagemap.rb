@@ -31,14 +31,15 @@ pages = Book.read_pages(opts[:work])
 map = Book.page_map(pages)
 
 # ---- a person's decisions ------------------------------------------------------
+DECIDABLE = %w[illustration printed_page page_type].freeze
 notes = Hash.new { |h, k| h[k] = [] }
 decided = []
 if opts[:decisions]
   (Parts.load(opts[:decisions])["decisions"] || []).each do |d|
     (d["pages"] || []).each do |dp|
       e = map.find { |p| p["pdf_page"] == dp["pdf_page"] } or abort "decision #{d['id']}: no PDF page #{dp['pdf_page']}"
-      machine = e.slice("illustration", "printed_page")
-      %w[illustration printed_page].each { |f| e[f] = dp[f] if dp.key?(f) }
+      machine = e.slice(*DECIDABLE.select { |f| dp.key?(f) })
+      DECIDABLE.each { |f| e[f] = dp[f] if dp.key?(f) }
       e["footer"] = dp["footer"] if dp["footer"]
       e["decision"] = d["id"]
       e["evidence"]["decision"] = "#{d['id']} (#{d['decided']}): machine had #{machine.map { |k, v| "#{k} #{v.inspect}" }.join(', ')}"
