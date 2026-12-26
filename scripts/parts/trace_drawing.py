@@ -49,7 +49,7 @@ def digit_tokens(ink):
     blobs = []
     for i, sl in enumerate(ndimage.find_objects(lab)):
         h = sl[0].stop - sl[0].start; w = sl[1].stop - sl[1].start
-        if 15 <= h <= 42 and 2 <= w <= 32:
+        if 15 <= h <= 56 and 2 <= w <= 42:
             blobs.append([sl[1].start, sl[0].start, sl[1].stop, sl[0].stop])
     blobs.sort(key=lambda b: (b[0], b[1]))
     used = [False] * len(blobs); toks = []
@@ -62,9 +62,11 @@ def digit_tokens(ink):
             grew = False
             for j in range(i + 1, len(blobs)):
                 c = blobs[j]
-                if used[j] or c[0] - g[2] > 9:
+                gh = g[3] - g[1]
+                # digits of one number: a gap and a baseline in proportion to the type size
+                if used[j] or c[0] - g[2] > max(9, 0.45 * gh):
                     continue
-                if c[0] >= g[2] - 2 and abs(c[3] - g[3]) < 8:
+                if c[0] >= g[2] - 2 and abs(c[3] - g[3]) < max(8, 0.3 * gh):
                     used[j] = True; g = [min(g[0], c[0]), min(g[1], c[1]), max(g[2], c[2]), max(g[3], c[3])]; cnt += 1; grew = True
                     members.append(c)
                     break
@@ -300,6 +302,8 @@ def assign_parts(lab, sz, nums):
     """key -> set of component ids, following each label's leader line."""
     h, w = lab.shape
     reach = {}  # component id -> set of keys that reach it
+    lead = {}   # leader-line component id -> set of keys it starts at
+    ends = {}   # key -> [(x, y)] where its leader line ends (at the part)
     glyph = set()
     for n in nums:
         x0, y0, x1, y1 = (int(v) for v in n["box"])
@@ -324,6 +328,11 @@ def assign_parts(lab, sz, nums):
             span = np.sqrt(d[i])
             if span < 30:
                 continue                # a dot or a stray mark, not a leader
+            sl = ndimage.find_objects((lab == c).astype(np.int8))[0]
+            diag = ((sl[0].stop - sl[0].start) ** 2 + (sl[1].stop - sl[1].start) ** 2) ** 0.5
+            if sz[c - 1] / max(1.0, diag) < 7:   # a thin stroke: the leader line itself
+                lead.setdefault(c, set()).add(n["k"])
+                ends.setdefault(n["k"], []).append((ex, ey))
             win2 = lab[max(0, ey - 6):min(h, ey + 7), max(0, ex - 6):min(w, ex + 7)]
             for c2 in np.unique(win2).tolist():
                 if c2 and c2 != c and c2 not in glyph and sz[c2 - 1] >= BIG:
@@ -334,7 +343,8 @@ def assign_parts(lab, sz, nums):
     for c, ks in reach.items():
         if len(ks) == 1:                # reached from exactly one key
             parts.setdefault(ks.pop(), set()).add(c)
-    return parts
+    leaders = {c: next(iter(ks)) for c, ks in lead.items() if len(ks) == 1}
+    return parts, leaders, ends
 
 
 def path_for(mask, off, tr, thr=0.5, sig=1.4, tol=1.2, up=2):
@@ -377,7 +387,8 @@ def trace(image, pdf_page, keys, tm, turn=None, tune=None):
     ob = ndimage.find_objects(lab)
     owner = {}
     area = (X1 - X0) * (Y1 - Y0)
-    for k, cs in assign_parts(lab, sz, nums).items():
+    shapes, leader_of, ends = assign_parts(lab, sz, nums)
+    for k, cs in shapes.items():
         for c in cs:
             sl = ob[c - 1]
             # an outline covering a large part of the drawing (a body shell, a frame) is
@@ -397,7 +408,7 @@ def trace(image, pdf_page, keys, tm, turn=None, tune=None):
                 raise ValueError(f"PDF {pdf_page}: no ink near ({x}, {y}) for key {k}")
             owner[int(ids[np.argmax(cnt)])] = k
     tr = lambda x, y: ((x - X0) * SCALE, (y - Y0) * SCALE)
-    parts, boxes, lines = {}, {}, []
+    parts, boxes, lines, leaders = {}, {}, [], {}
     for i, sl in enumerate(ob):
         if sl is None or sz[i] < 40:      # scanner grain
             continue
@@ -405,7 +416,12 @@ def trace(image, pdf_page, keys, tm, turn=None, tune=None):
         mask = lab[sl] == i + 1
         p = path_for(mask, (sl[0].start, sl[1].start), tr, 0.5 if k else 0.42)
         if k is None:
-            lines.append(p); continue
+            lk = leader_of.get(i + 1)
+            if lk is not None:
+                leaders[str(lk)] = leaders.get(str(lk), "") + p
+            else:
+                lines.append(p)
+            continue
         parts[str(k)] = parts.get(str(k), "") + p
         u0, v0 = tr(sl[1].start, sl[0].start); u1, v1 = tr(sl[1].stop, sl[0].stop)
         b = boxes.get(str(k), [1e9, 1e9, -1e9, -1e9])
@@ -420,6 +436,10 @@ def trace(image, pdf_page, keys, tm, turn=None, tune=None):
         "parts": parts,
         "boxes": {k: [round(v) for v in b] for k, b in boxes.items()},
         "labels": sorted(labels, key=lambda l: (l[0], l[1])),
+        # each key's leader line, and where it meets its part: lit up on hover and select
+        "leaders": leaders,
+        "ends": {str(k): [[round((x - X0) * SCALE, 1), round((y - Y0) * SCALE, 1)] for x, y in pts]
+                 for k, pts in ends.items() if X0 <= pts[0][0] <= X1},
         "stats": {"keys_in_list": len(keys), "keys_found": len(found), "shapes": len(parts), "hand_tuned": bool(tune),
                   "missing": sorted(map(str, set(keys) - set(found))),
                   "method": "automatic: digit shapes learned from the book, callouts filtered by list keys; leader-line shape assignment"},

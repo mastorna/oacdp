@@ -256,6 +256,8 @@
     var c = { s: 1, cx: VW / 2, cy: VH / 2 };
     var hoverKey = null, hoverEl = null, selKey = null, pts = {}, moved = 0, dragging = false;
     var parts = st.querySelectorAll(".pp-dpart"), rings = st.querySelectorAll(".pp-dring");
+    // every key lights up: its own shape if it has one, else its leader line and where it meets the part
+    var leaders = st.querySelectorAll(".pp-dleader"), endsEl = st.querySelectorAll(".pp-dend");
     var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
     var labelOf = function (k) {
       for (var i = 0; i < D.labels.length; i++) if (String(D.labels[i][0]) === String(k)) return D.labels[i];
@@ -290,6 +292,12 @@
     function fly(k) {
       var b = D.boxes[String(k)], cx, cy, bw, bh;
       if (b) { cx = (b[0] + b[2]) / 2; cy = (b[1] + b[3]) / 2; bw = b[2] - b[0]; bh = b[3] - b[1]; }
+      else if (D.ends && D.ends[String(k)]) {
+        // no own shape: the callout and the end of its leader line, both in view
+        var e = D.ends[String(k)][0], l2 = labelOf(k) || [k, e[0], e[1]];
+        cx = (e[0] + l2[1]) / 2; cy = (e[1] + l2[2]) / 2;
+        bw = Math.max(260, Math.abs(e[0] - l2[1]) + 120); bh = Math.max(200, Math.abs(e[1] - l2[2]) + 120);
+      }
       else {
         var l = labelOf(k);
         if (!l) return;
@@ -307,7 +315,7 @@
           list[i].classList.toggle("pp-hov", k === h);
         }
       };
-      mark(parts); mark(rings);
+      mark(parts); mark(rings); mark(leaders); mark(endsEl);
       placeTip();
     }
     function placeTip() {
@@ -382,8 +390,12 @@
       if (moved > 6) return; // that was a drag
       var t = ev.target.closest && ev.target.closest("[data-key]");
       if (!t) return;
-      var i = rowForKey(t.getAttribute("data-key"));
-      if (i >= 0) select(i, true);
+      var k = t.getAttribute("data-key"), i = rowForKey(k);
+      if (i >= 0) { select(i, true); return; }
+      // a key on the drawing that the machine-read list is missing: light it up and say so
+      setHover(k, t);
+      var chip = $("pp-dchip");
+      if (chip) { chip.hidden = false; $("pp-chip-k").textContent = k; $("pp-chip-t").textContent = "Not in the machine-read parts list yet"; $("pp-chip-pn").textContent = ""; }
     });
     svg.addEventListener("pointerover", function (ev) {
       if (ev.pointerType === "touch") return; // touch: tap selects, no hover
@@ -407,9 +419,36 @@
     st.querySelectorAll("[data-dact]").forEach(function (b) {
       b.addEventListener("click", function () {
         var a = b.getAttribute("data-dact");
-        if (a === "zoomin") zoomAt(1.5); else if (a === "zoomout") zoomAt(1 / 1.5); else setCam(1, VW / 2, VH / 2, true);
+        if (a === "zoomin") zoomAt(1.5);
+        else if (a === "zoomout") zoomAt(1 / 1.5);
+        else if (a === "full") setFull(!st.classList.contains("pp-full"));
+        else setCam(1, VW / 2, VH / 2, true);
       });
     });
+
+    // Full screen: the browser's own where it has one (not iPhone), else the drawing fills the window
+    var fullBtn = st.querySelector('[data-dact="full"]');
+    function markFull(on) {
+      st.classList.toggle("pp-full", on);
+      document.documentElement.classList.toggle("pp-noscroll", on);
+      if (fullBtn) { fullBtn.setAttribute("aria-pressed", String(on)); fullBtn.setAttribute("aria-label", on ? "Leave full screen" : "Full screen"); }
+      placeTip();
+    }
+    function setFull(on) {
+      var fs = document.fullscreenElement || document.webkitFullscreenElement;
+      if (on) {
+        markFull(true);
+        var req = st.requestFullscreen || st.webkitRequestFullscreen;
+        if (req) { try { var pr = req.call(st); if (pr && pr.catch) pr.catch(function () {}); } catch (e) { /* the window view stays */ } }
+      } else {
+        if (fs) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+        markFull(false);
+      }
+    }
+    ["fullscreenchange", "webkitfullscreenchange"].forEach(function (evn) {
+      document.addEventListener(evn, function () { if (!(document.fullscreenElement || document.webkitFullscreenElement) && st.classList.contains("pp-full")) markFull(false); });
+    });
+    document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && st.classList.contains("pp-full")) setFull(false); });
 
     // Traced / Original: crossfade in the same camera, so zoom and position stay
     var segs = st.querySelectorAll("[data-view]"), cap = $("pp-stage-cap"), capTraced = cap ? cap.textContent : "";

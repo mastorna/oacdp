@@ -10,32 +10,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>{{ page.title | escape }} · OACDP parts</title>
-<link rel="preload" href="assets/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+{% include site-head.html root="../" %}
 <link rel="stylesheet" href="assets/parts.css">
 </head>
 <body class="pp pp-kind-{{ page.parts_kind }}">
-<a class="pp-skip" href="#pp-main">Skip to content</a>
-<header class="pp-header">
-  <div class="pp-wrap pp-header-in">
-    <a class="pp-brand" href="../index.html">
-      <span class="pp-logo" aria-hidden="true"></span>
-      <span class="pp-brand-text">
-        <span class="pp-brand-name">OACDP</span>
-        <span class="pp-brand-sub">Obsolete Air-Cooled Documentation Project</span>
-      </span>
-    </a>
-    <nav class="pp-nav" aria-label="Main">
-      <a href="index.html"{% if page.parts_kind == "home" %} aria-current="page"{% endif %}>Parts</a>
-      <a href="../library.html">Library</a>
-      <a href="../your-bus.html">Your bus</a>
-      <a href="../aboutdoc.html">About</a>
-      <form class="pp-search-form" action="search.html" method="get" role="search">
-        <label class="pp-vh" for="pp-q-top">Search parts</label>
-        <input id="pp-q-top" class="pp-search" type="search" name="q" placeholder="Part number or part name">
-      </form>
-    </nav>
-  </div>
-</header>
+{%- capture nav %}{% if page.parts_kind == "home" or page.parts_kind == "illustration" or page.parts_kind == "search" %}parts{% endif %}{% endcapture %}
+{% include site-header.html root="../" nav=nav main="pp-main" %}
 
 <div class="pp-preview-note" role="note">
   <div class="pp-wrap">
@@ -87,7 +67,6 @@
 {%- if page.slug_of %}
 <script type="application/json" id="pp-slugs">{{ page.slug_of }}</script>
 {%- endif %}
-<script src="../assets/garage.js"></script>
 <script src="assets/parts.js"></script>
 </body>
 </html>

@@ -44,10 +44,11 @@
       <div class="pp-dzoom">
         <button type="button" class="pp-ibtn" data-dact="zoomin" aria-label="Zoom in"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button>
         <button type="button" class="pp-ibtn" data-dact="zoomout" aria-label="Zoom out"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button>
-        <button type="button" class="pp-ibtn" data-dact="fit" aria-label="Show the whole drawing"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5M12 3h5v5M17 12v5h-5M8 17H3v-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></button>
+        <button type="button" class="pp-ibtn" data-dact="fit" aria-label="Show the whole drawing" title="Show the whole drawing"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="5" width="14" height="10" rx="2" stroke="currentColor" stroke-width="2" fill="none"/><path d="M7 10h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <button type="button" class="pp-ibtn" data-dact="full" aria-label="Full screen" aria-pressed="false" title="Full screen"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path class="pp-i-open" d="M3 8V3h5M12 3h5v5M17 12v5h-5M8 17H3v-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path class="pp-i-close" d="M8 3v5H3M17 8h-5V3M12 17v-5h5M3 12h5v5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></button>
       </div>
     </div>
-    <svg class="pp-dsvg" id="pp-dsvg" viewBox="0 0 {{ dw.vw }} {{ dw.vh }}" role="img" aria-labelledby="pp-dsvg-t" focusable="false">
+    <svg class="pp-dsvg" id="pp-dsvg" style="aspect-ratio: {{ dw.vw }} / {{ dw.vh }}" viewBox="0 0 {{ dw.vw }} {{ dw.vh }}" role="img" aria-labelledby="pp-dsvg-t" focusable="false">
       <title id="pp-dsvg-t">Exploded drawing of Illustration {{ ill.number }}, {{ ill.title | escape }}, traced from {% if dw.scans.size > 1 %}pages {% for s in dw.scans %}{{ s.label }}{% unless forloop.last %} and {% endunless %}{% endfor %}{% else %}page {{ dw.scan.label }}{% endif %} and turned upright. The parts list below selects the same parts by keyboard.</title>
       <defs><clipPath id="pp-dclip"><rect width="{{ dw.vw }}" height="{{ dw.vh }}"/></clipPath></defs>
       <g class="pp-dcam" id="pp-dcam">
@@ -57,6 +58,9 @@
         {%- endfor %}
         <g class="pp-dlayer pp-dtraced">
           <path class="pp-dlines" d="{{ dw.lines | escape }}"/>
+          {%- for p in dw.leaders %}
+          <path class="pp-dleader" data-key="{{ p.k }}" d="{{ p.d | escape }}"/>
+          {%- endfor %}
           {%- for p in dw.parts %}
           <path class="pp-dpart" data-key="{{ p.k }}" d="{{ p.d | escape }}"/>
           {%- endfor %}
@@ -64,6 +68,11 @@
         <g class="pp-dhits">
           {%- for h in dw.hits %}
           <rect class="pp-dhit" data-key="{{ h.k }}" x="{{ h.x }}" y="{{ h.y }}" width="{{ h.w }}" height="{{ h.h }}"/>
+          {%- endfor %}
+        </g>
+        <g class="pp-dends" aria-hidden="true">
+          {%- for e in dw.ends %}
+          <circle class="pp-dend" data-key="{{ e.k }}" cx="{{ e.x }}" cy="{{ e.y }}" r="22"/>
           {%- endfor %}
         </g>
         <g class="pp-drings">
