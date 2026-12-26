@@ -33,6 +33,7 @@ map = Book.page_map(pages)
 # ---- a person's decisions ------------------------------------------------------
 DECIDABLE = %w[illustration printed_page page_type].freeze
 notes = Hash.new { |h, k| h[k] = [] }
+titles = {}
 decided = []
 if opts[:decisions]
   (Parts.load(opts[:decisions])["decisions"] || []).each do |d|
@@ -46,6 +47,7 @@ if opts[:decisions]
       decided << e["pdf_page"]
     end
     (d["illustration_notes"] || {}).each { |num, text| notes[num.to_s] << text.strip }
+    (d["illustration_titles"] || {}).each { |num, tt| titles[num.to_s] = [tt["title"], "decision #{d['id']}: #{tt['source']}"] }
     # pages scanned twice: the copy is kept in the map, marked duplicate_of the
     # page that is used, and left out of illustrations, rows and clash counts
     (d["duplicates"] || []).each do |dup|
@@ -98,6 +100,7 @@ data = {
   "main_groups" => Book::MAIN_GROUPS.map { |k, v| { "id" => k, "title" => v } },
   "illustrations" => Book.illustrations(map.reject { |p| p["duplicate_of"] }).map do |i|
     footer_pages = map.select { |p| p.dig("footer", "illustration") == i["number"] && p["illustration"] != i["number"] }.map { |p| p["pdf_page"] }
+    i = i.merge("title" => titles[i["number"]][0], "title_source" => titles[i["number"]][1]) if titles.key?(i["number"])
     i.merge("notes" => notes[i["number"]], "footer_says_this_illustration" => footer_pages)
   end,
   "pages" => map
