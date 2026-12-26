@@ -1,0 +1,58 @@
+<!doctype html>
+{%- comment -%}
+  Site shell for the new pages (homepage, Library, Your bus), following the
+  approved design canvas "OACDP homepage concept" (2026-12-25). Old archive
+  pages keep src/_layouts/default.html. Pages using this layout sit at the
+  site root, so links are relative to it.
+{%- endcomment -%}
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{%- if site.noindex %}
+<meta name="robots" content="noindex, nofollow">
+{%- endif %}
+<title>{{ page.title | escape }} · OACDP</title>
+<meta name="description" content="Out-of-print technical documents for air-cooled Volkswagens, with an interactive parts catalog for the Type 2 split-window bus.">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="preload" href="assets/fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/garage.js"></script>
+</head>
+<body class="st">
+<a class="st-skip" href="#st-main">Skip to content</a>
+<header class="st-header">
+  <div class="st-wrap st-header-in">
+    <a class="st-brand" href="index.html">
+      <span class="st-logo" aria-hidden="true"></span>
+      <span><span class="st-brand-name">OACDP</span><span class="st-brand-sub">Obsolete Air-Cooled Documentation Project</span></span>
+    </a>
+    <nav class="st-nav" aria-label="Main">
+      <a href="parts/index.html">Parts</a>
+      <a href="library.html"{% if page.nav == "library" %} aria-current="page"{% endif %}>Library</a>
+      <a href="your-bus.html"{% if page.nav == "bus" %} aria-current="page"{% endif %}>Your bus</a>
+      <a href="aboutdoc.html">About</a>
+      <form action="parts/search.html" method="get" role="search">
+        <label class="st-vh" for="st-q">Search parts</label>
+        <input id="st-q" class="st-search" type="search" name="q" placeholder="Part number or part name">
+      </form>
+      <a id="st-chip" class="st-chip" href="your-bus.html"><span class="st-dot" aria-hidden="true"></span><span class="st-chip-t">Add your bus</span></a>
+    </nav>
+  </div>
+</header>
+<main id="st-main">
+{{ content }}
+</main>
+<footer class="st-footer">
+  <div class="st-wrap st-footer-in">
+    <div><p style="font-weight: 700; letter-spacing: .08em; color: #ECE9DF; margin-bottom: 8px">OACDP</p><p>Out-of-print technical documents for the air-cooled VW community. Not affiliated with Volkswagen AG.</p></div>
+    <nav aria-label="Archive"><a href="aboutdoc.html">About and legal</a><a href="classic.html">Classic home page and news</a><a href="queue.html">Upcoming documents</a><a href="thanks.html">Contributors and thanks</a></nav>
+    <nav aria-label="Help"><a href="contact.html">Contact</a><a href="mirroring.html">Mirroring the site</a><a href="utilities.html">Utilities</a><a href="links.html">Links</a></nav>
+    <nav aria-label="Project"><a href="https://github.com/mastorna/oacdp">Source on GitHub</a><a href="https://github.com/mastorna/oacdp/issues/new">Report a problem</a></nav>
+  </div>
+</footer>
+{%- for s in page.scripts %}
+<script src="{{ s }}"></script>
+{%- endfor %}
+</body>
+</html>

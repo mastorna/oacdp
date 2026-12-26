@@ -93,39 +93,82 @@ module PartsPreview
   end
 
   # A traced drawing ("living drawing", docs/design/living-drawings-and-design-guide.md).
+  # `pages` is a list of { "json" =>, "frame" =>, "img_w" =>, "img_h" =>, "scan" => } hashes,
+  # one per traced page; pages of one illustration (fold-outs) sit side by side.
   # `json` = { "lines" => path, "parts" => { key => path }, "boxes" => { key => [x0,y0,x1,y1] },
-  #            "labels" => [[key, x, y], ...] } in the drawing's user space.
-  # `frame` says how that space was cut from the page image: rotated 90 degrees
-  # clockwise, cropped to [x0, y0, x1, y1] (rotated pixels), scaled by `scale`.
-  # Returns what the page needs, including the SVG transform that puts the
-  # unrotated scan (`img_w` x `img_h` px) in the same space. Raises on bad data
-  # so a broken file stops the build instead of reaching the page.
+  #            "labels" => [[key, x, y], ...] } in that page's user space.
+  # `frame` says how that space was cut from the page image: turned `rotate`
+  # degrees clockwise (0, 90 or 270), cropped to [x0, y0, x1, y1] (turned
+  # pixels), scaled by `scale`. Returns what the page needs, including the SVG
+  # transform that puts each unturned scan in the same space. Raises on bad
+  # data so a broken file stops the build instead of reaching the page.
   PATH_RE = /\A[MLHVCSQTAZmlhvcsqtaz0-9 .,\-]*\z/.freeze
+  KEY_RE = /\A(?:\d{1,3}|[A-C] \d{1,3})\z/.freeze
+  GAP = 40
 
-  def drawing_for(json, frame:, img_w:, img_h:, scan:)
-    x0, y0, x1, y1 = frame.fetch("crop")
-    sc = frame.fetch("scale")
-    raise ArgumentError, "only a 90-degree clockwise turn is supported" unless frame.fetch("rotate") == 90
-    raise ArgumentError, "crop is outside the turned page" unless x1 <= img_h && y1 <= img_w
-    vw = ((x1 - x0) * sc).round
-    vh = ((y1 - y0) * sc).round
+  def shift_path(d, dx)
+    return d if dx.zero?
+    d.gsub(/(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)/) { "#{(Regexp.last_match(1).to_f + dx).round(1)} #{Regexp.last_match(2)}" }
+  end
+
+  def scan_matrix(rot, x0, y0, sc, img_w, img_h, dx)
+    m = case rot
+        when 0 then [sc, 0, 0, sc, -x0 * sc + dx, -y0 * sc]
+        when 90 then [0, sc, -sc, 0, (img_h - x0) * sc + dx, -y0 * sc]
+        when 270 then [0, -sc, sc, 0, -x0 * sc + dx, (img_w - y0) * sc]
+        else raise ArgumentError, "turn must be 0, 90 or 270 degrees"
+        end
+    "matrix(#{m.map { |v| v == v.to_i ? v.to_i : v.round(3) }.join(' ')})"
+  end
+
+  def drawing_for(pages)
+    raise ArgumentError, "no pages" if pages.empty?
     num = ->(v) { v.is_a?(Numeric) ? v : raise(ArgumentError, "not a number: #{v.inspect}") }
     path = ->(d) { d.is_a?(String) && d.match?(PATH_RE) ? d : raise(ArgumentError, "unexpected characters in path data") }
-    parts = json.fetch("parts").map { |k, d| { "k" => Integer(k), "d" => path.call(d) } }
-    boxes = json.fetch("boxes").to_h { |k, b| [Integer(k), b.map(&num)] }
-    raise ArgumentError, "parts and boxes have different keys" unless parts.map { |p| p["k"] }.sort == boxes.keys.sort
-    labels = json.fetch("labels").map { |k, x, y| [Integer(k), num.call(x), num.call(y)] }
+    key = ->(k) { k.to_s.match?(KEY_RE) ? k.to_s : raise(ArgumentError, "unexpected key #{k.inspect}") }
+    dx = 0
+    vh = 0
+    lines = []
+    parts = {}
+    boxes = {}
+    labels = []
+    scans = []
+    pages.each do |pg|
+      fr = pg.fetch("frame")
+      x0, y0, x1, y1 = fr.fetch("crop").map(&num)
+      sc = num.call(fr.fetch("scale"))
+      rot = fr.fetch("rotate")
+      tw, th = rot.zero? ? [pg["img_w"], pg["img_h"]] : [pg["img_h"], pg["img_w"]]
+      raise ArgumentError, "crop is outside the turned page" unless x1 <= tw && y1 <= th
+      w = ((x1 - x0) * sc).round
+      h = ((y1 - y0) * sc).round
+      j = pg.fetch("json")
+      lines << shift_path(path.call(j.fetch("lines")), dx)
+      j.fetch("parts").each { |k, d| (parts[key.call(k)] ||= +"") << shift_path(path.call(d), dx) }
+      j.fetch("boxes").each do |k, b|
+        b = b.map(&num)
+        nb = [b[0] + dx, b[1], b[2] + dx, b[3]]
+        o = boxes[key.call(k)]
+        boxes[key.call(k)] = o ? [[o[0], nb[0]].min, [o[1], nb[1]].min, [o[2], nb[2]].max, [o[3], nb[3]].max] : nb
+      end
+      j.fetch("labels").each { |k, x, y| labels << [key.call(k), (num.call(x) + dx).round(1), num.call(y)] }
+      scans << pg.fetch("scan").merge("w" => pg["img_w"], "h" => pg["img_h"],
+                                      "matrix" => scan_matrix(rot, x0, y0, sc, pg["img_w"], pg["img_h"], dx),
+                                      "x" => dx, "cw" => w, "ch" => h)
+      dx += w + GAP
+      vh = [vh, h].max
+    end
+    vw = dx - GAP
+    raise ArgumentError, "parts and boxes have different keys" unless parts.keys.sort == boxes.keys.sort
     # small boxes last, so they sit on top of big ones and stay clickable
     hits = boxes.map { |k, (bx0, by0, bx1, by1)| { "k" => k, "x" => bx0, "y" => by0, "w" => bx1 - bx0, "h" => by1 - by0 } }
-                .sort_by { |h| [-(h["w"] * h["h"]), h["k"]] }
-    # unrotated pixel (x, y) -> turned (img_h - y, x) -> user ((X - x0) * sc, (Y - y0) * sc)
-    m = [0, sc, -sc, 0, (img_h - x0) * sc, -y0 * sc].map { |v| v == v.to_i ? v.to_i : v }
+                .sort_by { |hh| [-(hh["w"] * hh["h"]), hh["k"]] }
     {
-      "vw" => vw, "vh" => vh, "lines" => path.call(json.fetch("lines")), "parts" => parts, "hits" => hits,
+      "vw" => vw, "vh" => vh, "lines" => lines.join, "parts" => parts.map { |k, d| { "k" => k, "d" => d } }, "hits" => hits,
       "labels" => labels.map { |k, x, y| { "k" => k, "x" => x, "y" => y } },
-      "scan" => scan.merge("w" => img_w, "h" => img_h, "matrix" => "matrix(#{m.join(' ')})"),
+      "scan" => scans.first, "scans" => scans,
       # for the page script (no path data)
-      "js" => { "vw" => vw, "vh" => vh, "boxes" => boxes.transform_keys(&:to_s), "labels" => labels, "pdf" => scan["pdf"] }
+      "js" => { "vw" => vw, "vh" => vh, "boxes" => boxes, "labels" => labels, "pdf" => scans.first["pdf"], "pdfs" => scans.map { |s| s["pdf"] } }
     }
   end
 
@@ -143,6 +186,7 @@ module PartsPreview
       work = path.call("work_dir")
       ill32 = PartsPreview.load_yaml(path.call("ill32"))
       ill32_drawing = cfg["ill32_drawing"] && JSON.parse(File.read(path.call("ill32_drawing")))
+      drawings_dir = cfg["drawings_dir"] && File.directory?(path.call("drawings_dir")) ? path.call("drawings_dir") : nil
       pages = pm["pages"].to_h { |p| [p["pdf_page"], p] }
       groups = pm["main_groups"]
       edition = "VW Transporter Parts List 1960–1967 (August 1963)"
@@ -175,20 +219,40 @@ module PartsPreview
         # Illustration 32 also has a traced drawing: it replaces the scan stage
         # (the scan stays as a layer of it), and its rings replace the markers.
         living = nil
+        living_source = nil
         if ai && ill32_drawing
           dp = page_info.call(ill32.dig("illustration", "drawing", "pdf_page"))
-          living = PartsPreview.drawing_for(ill32_drawing, frame: cfg.fetch("ill32_drawing_frame"),
-                                             img_w: dp["w"], img_h: dp["h"],
-                                             scan: { "img" => dp["img"], "pdf" => dp["pdf"], "label" => dp["label"] })
-          markers = []
+          living = PartsPreview.drawing_for([{ "json" => ill32_drawing, "frame" => cfg.fetch("ill32_drawing_frame"),
+                                               "img_w" => dp["w"], "img_h" => dp["h"],
+                                               "scan" => { "img" => dp["img"], "pdf" => dp["pdf"], "label" => dp["label"] } }])
+          living_source = "hand"
+        elsif drawings_dir
+          traced = i["drawing_pdf_pages"].filter_map do |n|
+            f = File.join(drawings_dir, format("pdf-%03d.json", n))
+            next unless File.exist?(f) && pages[n]
+            j = JSON.parse(File.read(f))
+            next unless j["slug"] == slug
+            dp = page_info.call(n)
+            # the tracing was made from the PDF's embedded image; the page map records the same size
+            raise "#{f}: traced from a #{j['img_px'].join('x')} image, page map says #{dp['w']}x#{dp['h']}" unless j["img_px"] == [dp["w"], dp["h"]]
+            { "json" => j, "frame" => j["frame"], "img_w" => dp["w"], "img_h" => dp["h"],
+              "scan" => { "img" => dp["img"], "pdf" => dp["pdf"], "label" => dp["label"] } }
+          end
+          unless traced.empty?
+            living = PartsPreview.drawing_for(traced)
+            living_source = "machine"
+          end
         end
+        markers = [] if living
         group = groups.find { |g| g["id"] == i["main_group"] }
         agree = rows.count { |r| r["conf"] == "agree" }
         summary = {
           "slug" => slug, "number" => i["number"], "title" => i["title"], "group" => i["main_group"],
           "group_title" => group && group["title"], "rows" => rows.length, "agree" => agree,
           "drawings" => drawing.length, "lists" => i["list_pdf_pages"].length,
-          "fold_out" => i["fold_out_drawing"], "source" => ai ? "ai" : "machine"
+          "fold_out" => i["fold_out_drawing"], "source" => ai ? "ai" : "machine",
+          "living" => living_source, "rings" => living ? living["labels"].map { |l| l["k"] }.uniq.length : 0,
+          "shapes" => living ? living["parts"].length : 0
         }
         summaries << summary
         footer_pages = (i["footer_says_this_illustration"] || []).map do |n|
@@ -250,7 +314,24 @@ module PartsPreview
       Dir[File.join(site.source, "_parts_assets", "*")].each do |f|
         site.static_files << CopiedFile.new(site, f, File.join("parts", "assets", File.basename(f)))
       end
-      site.static_files << CopiedFile.new(site, path.call("search_index"), "parts/search-index.json")
+      si = path.call("search_index")
+      if File.exist?(si)
+        site.static_files << CopiedFile.new(site, si, "parts/search-index.json")
+      else
+        Jekyll.logger.warn "Parts:", "no search index at #{si}; search will be empty (build it with scripts/parts/build-db.rb)"
+      end
+      # homepage data: one entry per main group, totals, and the hero picture (kept out of git)
+      site.data["parts_groups"] = groups.map do |g|
+        s = summaries.select { |x| x["group"] == g["id"] }
+        { "id" => g["id"], "title" => g["title"], "ills" => s.length, "rows" => s.sum { |x| x["rows"] } }
+      end.select { |g| g["ills"].positive? && g["id"] =~ /\A\d\z/ }.sort_by { |g| g["id"] == "0" ? 10 : g["id"].to_i }
+      totals = { "rows" => (summaries + unmatched).sum { |s| s["rows"] }.to_s.reverse.scan(/\d{1,3}/).join(",").reverse }
+      hero = cfg["hero_image"] && File.expand_path(cfg["hero_image"], repo)
+      if hero && File.exist?(hero)
+        site.static_files << CopiedFile.new(site, hero, "assets/hero/hero#{File.extname(hero)}")
+        totals["hero"] = "assets/hero/hero#{File.extname(hero)}"
+      end
+      site.data["parts_totals"] = totals
       used_scans.keys.sort.each do |n|
         src = File.join(work, format("page-%03d.png", n))
         site.static_files << CopiedFile.new(site, src, File.join("parts", format("scans/page-%03d.png", n))) if File.exist?(src)

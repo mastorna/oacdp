@@ -48,10 +48,13 @@
       </div>
     </div>
     <svg class="pp-dsvg" id="pp-dsvg" viewBox="0 0 {{ dw.vw }} {{ dw.vh }}" role="img" aria-labelledby="pp-dsvg-t" focusable="false">
-      <title id="pp-dsvg-t">Exploded drawing of Illustration {{ ill.number }}, {{ ill.title | escape }}, traced from page {{ dw.scan.label }} and turned upright. The parts list below selects the same parts by keyboard.</title>
+      <title id="pp-dsvg-t">Exploded drawing of Illustration {{ ill.number }}, {{ ill.title | escape }}, traced from {% if dw.scans.size > 1 %}pages {% for s in dw.scans %}{{ s.label }}{% unless forloop.last %} and {% endunless %}{% endfor %}{% else %}page {{ dw.scan.label }}{% endif %} and turned upright. The parts list below selects the same parts by keyboard.</title>
       <defs><clipPath id="pp-dclip"><rect width="{{ dw.vw }}" height="{{ dw.vh }}"/></clipPath></defs>
       <g class="pp-dcam" id="pp-dcam">
-        <g clip-path="url(#pp-dclip)"><image class="pp-dlayer pp-dscan" href="{{ dw.scan.img }}" width="{{ dw.scan.w }}" height="{{ dw.scan.h }}" transform="{{ dw.scan.matrix }}" preserveAspectRatio="none"/></g>
+        {%- for s in dw.scans %}
+        <clipPath id="pp-dclip{{ forloop.index }}"><rect x="{{ s.x }}" width="{{ s.cw }}" height="{{ s.ch }}"/></clipPath>
+        <g clip-path="url(#pp-dclip{{ forloop.index }})"><image class="pp-dlayer pp-dscan" href="{{ s.img }}" width="{{ s.w }}" height="{{ s.h }}" transform="{{ s.matrix }}" preserveAspectRatio="none"/></g>
+        {%- endfor %}
         <g class="pp-dlayer pp-dtraced">
           <path class="pp-dlines" d="{{ dw.lines | escape }}"/>
           {%- for p in dw.parts %}
@@ -88,10 +91,11 @@
     <div class="pp-tabs" role="group" aria-label="Original pages for this illustration">
       <span class="pp-muted">Original pages</span>
       {%- for p in page.stage_pages %}
-      <a class="pp-tab pp-num{% if p.pdf == dw.scan.pdf %} pp-on{% endif %}" href="{{ p.img }}" data-pdf="{{ p.pdf }}" title="{% if p.type == 'drawing' %}Drawing{% else %}Parts list{% endif %}, PDF page {{ p.pdf }}">{% if p.type == "drawing" %}<span class="pp-tab-d" aria-hidden="true">▣</span>{% endif %}{{ p.label }}</a>
+      {%- assign on = false %}{% for s in dw.scans %}{% if s.pdf == p.pdf %}{% assign on = true %}{% endif %}{% endfor %}
+      <a class="pp-tab pp-num{% if on %} pp-on{% endif %}" href="{{ p.img }}" data-pdf="{{ p.pdf }}" title="{% if p.type == 'drawing' %}Drawing{% else %}Parts list{% endif %}, PDF page {{ p.pdf }}">{% if p.type == "drawing" %}<span class="pp-tab-d" aria-hidden="true">▣</span>{% endif %}{{ p.label }}</a>
       {%- endfor %}
     </div>
-    <span class="pp-muted" id="pp-stage-cap">Traced from Illustration {{ ill.number }} (page {{ dw.scan.label }}, PDF {{ dw.scan.pdf }}), turned upright. Lines stay sharp as you zoom.</span>
+    <span class="pp-muted" id="pp-stage-cap">Traced from Illustration {{ ill.number }} ({% for s in dw.scans %}page {{ s.label }}, PDF {{ s.pdf }}{% unless forloop.last %}; {% endunless %}{% endfor %}), turned upright. Lines stay sharp as you zoom.{% if ill.living == "machine" %} <span class="pp-machine">Key rings and part shapes were placed by machine and not yet checked by a person: {{ ill.rings }} of the keys found on the drawing{% if ill.shapes > 0 %}, {{ ill.shapes }} with their own shape{% endif %}. Use Original scan to compare.</span>{% endif %}</span>
   </div>
 </section>
 {%- else %}

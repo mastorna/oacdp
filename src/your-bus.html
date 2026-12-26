@@ -1,0 +1,66 @@
+---
+title: Your bus
+layout: site
+nav: bus
+---
+<section class="st-wrap st-section">
+  <h1 style="font-size: 44px; margin-bottom: 12px">Your bus</h1>
+  <p class="st-muted" style="max-width: 640px; margin: 0 0 28px">Save one bus or several. The bus marked <b>showing fit</b> is the one the parts pages check against. Everything is saved only in this browser; nothing is sent anywhere. Later this page will also hold a parts list and shopping list for each bus.</p>
+
+  <form id="st-busform" class="st-form" autocomplete="off">
+    <label>Nickname<input id="st-bname" name="name" type="text" placeholder="e.g. The Samba" maxlength="40"></label>
+    <label>Model
+      <select id="st-bmodel" name="model">
+        <option value="">Not sure</option>
+        <option>211 Delivery Van</option>
+        <option>221 Micro Bus</option>
+        <option>231 Kombi</option>
+        <option>241 Micro Bus De Luxe</option>
+        <option>261 Pick-up</option>
+        <option>265 Double Cab Pick-up</option>
+        <option>271 Ambulance</option>
+        <option>Camper (other)</option>
+      </select>
+    </label>
+    <label>Chassis number<input id="st-bchassis" name="chassis" class="st-num" type="text" inputmode="numeric" placeholder="e.g. 20-100 000 or 1 144 300" maxlength="20"></label>
+    <button class="st-btn st-btn-red" type="submit">Add bus</button>
+  </form>
+  <p id="st-busmsg" class="st-small" aria-live="polite" style="margin: 10px 0 28px"></p>
+
+  <h2 style="font-size: 24px; margin-bottom: 14px">Saved buses</h2>
+  <ul id="st-buslist" class="st-buslist"></ul>
+  <p id="st-busempty" class="st-muted">No buses saved yet.</p>
+</section>
+<script>
+(function () {
+  "use strict";
+  var G = window.OACDPGarage;
+  function el(t, c, txt) { var e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; }
+  function paint() {
+    var g = G.load(), act = G.active(g), list = document.getElementById("st-buslist");
+    list.textContent = "";
+    document.getElementById("st-busempty").hidden = g.buses.length > 0;
+    g.buses.forEach(function (b) {
+      var on = act && act.id === b.id, li = el("li", "st-bus" + (on ? " st-active" : ""));
+      li.appendChild(el("b", null, (b.name || "Bus") + (on ? " · showing fit" : "")));
+      li.appendChild(el("span", "st-muted st-num", [b.model || "Model not set", b.chassis || "no chassis number"].join(" · ")));
+      var acts = el("div", "st-bus-actions");
+      if (!on) { var use = el("button", "st-linkbtn", "Show fit for this bus"); use.type = "button"; use.addEventListener("click", function () { g.active = b.id; G.save(g); paint(); }); acts.appendChild(use); }
+      var del = el("button", "st-linkbtn", "Remove"); del.type = "button";
+      del.addEventListener("click", function () { g.buses = g.buses.filter(function (x) { return x.id !== b.id; }); if (g.active === b.id) g.active = g.buses[0] ? g.buses[0].id : null; G.save(g); paint(); });
+      acts.appendChild(del); li.appendChild(acts); list.appendChild(li);
+    });
+  }
+  document.getElementById("st-busform").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var name = document.getElementById("st-bname").value.trim(), model = document.getElementById("st-bmodel").value,
+        chassis = document.getElementById("st-bchassis").value.trim(), msg = document.getElementById("st-busmsg");
+    if (!name && !chassis) { msg.textContent = "Give the bus a nickname or a chassis number."; return; }
+    var g = G.load(), b = { id: "b" + Date.now().toString(36), name: name || "Bus " + (g.buses.length + 1), model: model, chassis: chassis };
+    g.buses.push(b); if (!g.active) g.active = b.id; G.save(g);
+    ev.target.reset(); msg.textContent = "Saved " + b.name + ".";
+    paint();
+  });
+  paint();
+})();
+</script>

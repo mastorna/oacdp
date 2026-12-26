@@ -1,0 +1,56 @@
+---
+title: Library
+layout: site
+nav: library
+---
+{%- assign vehicles = "type2-split:Type 2 split window,type2-bay:Type 2 Bay Window,type1:Type 1,type3:Type 3,type4:Type 4,ghia:Karmann Ghia,type181:Type 181" | split: "," -%}
+{%- assign kinds = "parts:Parts manuals,changes:Change records,workshop:Workshop and repair,accessories:Accessories and conversions" | split: "," -%}
+<section class="st-wrap st-section">
+  <h1 style="font-size: 44px; margin-bottom: 12px">Library</h1>
+  <p class="st-muted" style="max-width: 680px; margin: 0 0 16px">Every document in the archive. <b>Interactive</b> documents have searchable parts and drawings; <b>Viewer</b> documents can be read page by page; the rest open the original scans and PDFs.</p>
+
+  <div role="group" aria-label="Filter by vehicle" class="st-filters" id="st-fv">
+    <button type="button" class="st-filter" data-v="" aria-pressed="true">All vehicles</button>
+    {%- for v in vehicles %}{% assign p = v | split: ":" %}
+    <button type="button" class="st-filter" data-v="{{ p[0] }}" aria-pressed="false">{{ p[1] }}</button>
+    {%- endfor %}
+  </div>
+  <div role="group" aria-label="Filter by kind of document" class="st-filters" id="st-fk" style="margin-top: -12px">
+    <button type="button" class="st-filter" data-k="" aria-pressed="true">All kinds</button>
+    {%- for k in kinds %}{% assign p = k | split: ":" %}
+    <button type="button" class="st-filter" data-k="{{ p[0] }}" aria-pressed="false">{{ p[1] }}</button>
+    {%- endfor %}
+  </div>
+  <p id="st-libcount" class="st-small" aria-live="polite"></p>
+
+  <div class="st-cards" id="st-lib">
+    {%- for d in site.data.library %}
+    <a class="st-doc" href="{{ d.href }}" data-v="{{ d.vehicles | join: ' ' }}" data-k="{{ d.kind }}">
+      <span class="st-badge st-badge-{{ d.level }}">{% case d.level %}{% when "interactive" %}Interactive{% when "viewer" %}Viewer{% else %}Scans and PDFs{% endcase %}</span>
+      <span class="st-doc-t">{{ d.title }}</span>
+      <span class="st-muted" style="font-size: 15px">{{ d.desc }}</span>
+    </a>
+    {%- endfor %}
+  </div>
+</section>
+<script>
+(function () {
+  "use strict";
+  var v = "", k = "";
+  function pick(groupId, attr, val) {
+    document.querySelectorAll("#" + groupId + " button").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute(attr) === val ? "true" : "false"); });
+  }
+  function apply() {
+    var n = 0;
+    document.querySelectorAll("#st-lib .st-doc").forEach(function (d) {
+      var vs = d.getAttribute("data-v").split(" ");
+      var show = (!v || vs.indexOf(v) !== -1 || vs.indexOf("all") !== -1) && (!k || d.getAttribute("data-k") === k);
+      d.hidden = !show; if (show) n++;
+    });
+    document.getElementById("st-libcount").textContent = n + " document" + (n === 1 ? "" : "s");
+  }
+  document.querySelectorAll("#st-fv button").forEach(function (b) { b.addEventListener("click", function () { v = b.getAttribute("data-v"); pick("st-fv", "data-v", v); apply(); }); });
+  document.querySelectorAll("#st-fk button").forEach(function (b) { b.addEventListener("click", function () { k = b.getAttribute("data-k"); pick("st-fk", "data-k", k); apply(); }); });
+  apply();
+})();
+</script>

@@ -149,26 +149,67 @@ rebuilt from them and are not committed; nor are page images or raw OCR. Every r
 
 `catalog.db` is built with the `sqlite3` command, so no gem is needed.
 
-### Parts preview (local only)
+### Parts catalog and the new site shell
 
-A local preview of a parts section in the new OACDP design: a table of
-contents, one page per illustration (scan with zoom/rotate, part card,
-parts table, chassis-number fit check) and a part-number search. It is
-built from the whole-book machine data and the scans in the notes folder,
-into a folder outside the repository, and is never published:
+Since December 2026 the site has a new home page (`src/index.html`), a
+Library of every document (`src/library.html`, listed in
+`src/_data/library.yml`) and a Your bus page (`src/your-bus.html`, saved
+only in the visitor's browser). The old home page is kept at
+`classic.html`. These pages use `src/_layouts/site.html`; the older
+document pages keep `default.html`.
+
+The parts catalog (`src/_plugins/parts_preview.rb`) is part of every build.
+It reads the whole-book YAML from `data/` (committed, text only) and three
+things kept **outside git**, set under `parts_preview_paths` in
+`_config.yml`:
+
+* `work_dir`: the page images (`page-NNN.png`);
+* `search_index`: built with `scripts/parts/build-db.rb`;
+* `hero_image`: the home page picture (its rights are not yet confirmed,
+  so it stays out of the repository).
+
+When any of them is missing the site still builds; the pages just go
+without that part. To try the build with other folders, layer a small
+config file over `_config.yml` that sets new paths.
+
+* `drawings_dir`: the traced "living drawings", one JSON per drawing page.
+
+#### Traced drawings
+
+Every illustration with a readable drawing page gets an interactive drawing
+like Illustration 32's: traced lines that stay sharp when zoomed, the
+original scan one click away, and a ring on each callout number linked to
+the parts list. Rings and part shapes are placed by machine
+(`scripts/parts/trace_drawing.py`) and the pages say so; Illustration 32
+keeps its hand-tuned drawing (`src/_data/parts/vw-tpl-1963-08/ill32-drawing.json`).
+
+	# needs python3 with numpy, pillow, scipy, scikit-image, pyyaml, plus tesseract and pdfimages
+	python3 -I scripts/parts/trace_all.py --pdf "August 1963 VW Transporter Parts List 1960-1967.pdf" \
+	    --out ../oacdp-notes/data-catalog/drawings
+
+It learns the book's digit shapes, finds each callout number on each drawing
+page (keeping only numbers that are keys in that illustration's parts list),
+and gives a part its own shape when exactly one callout's leader line
+reaches it. `report.json` in the output folder lists, per page, how many of
+the list's keys were found. A full run takes about 30 minutes; add
+`--reuse-turns` to rerun faster with the page turns already found.
+
+For a local preview with problem reports saved:
 
 	scripts/parts/preview.sh          # build and serve http://127.0.0.1:4002/parts/
 	scripts/parts/preview.sh --build  # build only
+	ruby scripts/parts/test_parts.rb
 	bundle exec ruby scripts/parts/test_preview.rb
 
 Each illustration page has "Report a problem" buttons (for a part and for
-the page). Reports are saved by the preview server
-(`scripts/parts/preview-server.rb`, 127.0.0.1 only) to
-`data/parts/vw-tpl-1963-08/qa-reports.jsonl`, one line each, so they can be
-committed and worked through. Set your name with `PP_REVIEWER=yourname`.
+the page). Under the preview server (`scripts/parts/preview-server.rb`,
+127.0.0.1 only) reports are saved to
+`data/parts/vw-tpl-1963-08/qa-reports.jsonl`; set your name with
+`PP_REVIEWER=yourname`. On a static host the same buttons offer a
+prefilled GitHub issue instead.
 
-The plugin (`src/_plugins/parts_preview.rb`) does nothing unless
-`_config.preview.yml` is layered on, so the normal site build is unchanged.
+While the new site is a preview, set `noindex: true` in a layered config
+to add a "noindex, nofollow" tag to the new pages.
 
 ## Deploying
 

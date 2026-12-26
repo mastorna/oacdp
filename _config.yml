@@ -60,3 +60,22 @@ keep_files:
   - wog69
   - wog72
   - zips
+
+# Parts catalog (src/_plugins/parts_preview.rb), part of every build since
+# 2026-12-25. Data comes from the repo; the page images, search index and
+# homepage picture are generated or kept outside git (see README, "Parts
+# data"). When they are missing the pages still build, without them.
+parts_preview: true
+parts_preview_paths:
+  page_map: src/_data/parts/vw-tpl-1963-08/page-map.yml
+  ill32: src/_data/parts/vw-tpl-1963-08/ill32.yml
+  ill32_drawing: src/_data/parts/vw-tpl-1963-08/ill32-drawing.json
+  ill32_drawing_frame:
+    rotate: 90
+    crop: [260, 330, 3300, 1830]
+    scale: 0.5
+  yaml_dir: data/parts/vw-tpl-1963-08/catalog
+  work_dir: ../oacdp-notes/data-catalog/work
+  search_index: ../oacdp-notes/data-catalog/search-index.json
+  hero_image: ../oacdp-notes/site-assets/hero.webp
+  drawings_dir: ../oacdp-notes/data-catalog/drawings

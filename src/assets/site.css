@@ -1,0 +1,113 @@
+/* OACDP site shell: homepage, Library, Your bus (design canvas "OACDP homepage concept", approved 2026-12-25).
+   Colours: Pearl White #ECE9DF, Mouse Grey #8E8F8A, Sealing Wax Red #9E1B22 (see docs/design/). */
+@font-face { font-family: "Jost"; font-weight: 300; font-display: swap; src: url("fonts/jost-latin-300-normal.woff2") format("woff2"); }
+@font-face { font-family: "Jost"; font-weight: 400; font-display: swap; src: url("fonts/jost-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Jost"; font-weight: 500; font-display: swap; src: url("fonts/jost-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Jost"; font-weight: 600; font-display: swap; src: url("fonts/jost-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Jost"; font-weight: 700; font-display: swap; src: url("fonts/jost-latin-700-normal.woff2") format("woff2"); }
+
+* { box-sizing: border-box; }
+body.st { margin: 0; background: #FAFAF8; color: #111111; font: 16px/1.5 Jost, Futura, "Century Gothic", sans-serif; }
+.st a { color: #111111; }
+.st a:hover { color: #9E1B22; }
+.st-num { font-variant-numeric: tabular-nums lining-nums; }
+.st-wrap { max-width: 1320px; margin: 0 auto; padding-left: 32px; padding-right: 32px; }
+.st-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.st-skip { position: absolute; left: -999px; top: 8px; background: #111; color: #fff; padding: 8px 12px; z-index: 10; }
+.st-skip:focus { left: 8px; }
+.st :focus-visible { outline: 3px solid #9E1B22; outline-offset: 2px; }
+
+/* header */
+.st-header { background: #FFFFFF; border-bottom: 1px solid #E4E6E6; }
+.st-header-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 28px; padding-top: 14px; padding-bottom: 14px; }
+.st-brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+.st-logo { width: 40px; height: 40px; border-radius: 50%; background: #ECE9DF; box-shadow: inset 0 -20px 0 #8E8F8A, 0 0 0 1px #6F716C; flex: none; }
+.st-brand-name { display: block; font-size: 22px; font-weight: 700; letter-spacing: .08em; line-height: 1.1; }
+.st-brand-sub { display: block; font-size: 13px; color: #5B5F60; }
+.st-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
+.st-nav > a { text-decoration: none; padding: 10px 2px; border-bottom: 2px solid transparent; }
+.st-nav > a[aria-current] { border-bottom-color: #9E1B22; }
+.st-search { font: inherit; font-size: 16px; height: 44px; padding: 0 18px; border: 1px solid #CFD3D4; border-radius: 999px; width: 280px; max-width: 100%; background: #FFFFFF; }
+.st-chip { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px; border: 1px solid #CFD3D4; border-radius: 999px; text-decoration: none; white-space: nowrap; flex: none; box-sizing: border-box; font-size: 15px; font-weight: 500; }
+.st-dot { width: 10px; height: 10px; border-radius: 50%; background: #8E8F8A; }
+.st-chip.st-has .st-dot { background: #B9C06E; }
+
+/* buttons, headings */
+.st-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 999px; font: inherit; font-weight: 600; font-size: 16px; text-decoration: none; cursor: pointer; border: 1.5px solid #111111; background: transparent; color: #111111; }
+.st-btn-red { background: #9E1B22; border-color: #9E1B22; color: #FFFFFF !important; }
+.st-btn-red:hover { background: #861820; }
+.st h1 { font-weight: 500; letter-spacing: -.01em; line-height: 1.05; margin: 0; }
+.st h2 { font-size: 32px; font-weight: 500; line-height: 1.1; margin: 0; }
+.st-muted { color: #3E4243; }
+.st-small { font-size: 13px; color: #5B5F60; }
+
+/* homepage hero */
+.st-hero { background: #FFFFFF; }
+.st-hero-in { display: flex; flex-wrap: wrap; align-items: center; gap: 32px 48px; padding-top: 56px; padding-bottom: 24px; }
+.st-hero-text { flex: 1 1 360px; max-width: 460px; display: flex; flex-direction: column; gap: 20px; }
+.st-hero-text h1 { font-size: clamp(36px, 5vw, 52px); }
+.st-hero-text p { margin: 0; }
+.st-hero-pic { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.st-hero-pic img { display: block; width: 100%; height: auto; }
+.st-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* system strip */
+.st-systems { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 4px; border-top: 1px solid #E4E6E6; border-bottom: 1px solid #E4E6E6; padding: 6px 0; }
+.st-sys { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 12px 14px 16px; border-radius: 10px; text-decoration: none; transition: background-color .25s ease; }
+.st-sys::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 6px; height: 3px; border-radius: 2px; background: #9E1B22; transform: scaleX(0); transform-origin: left; transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+.st-sys:hover { background: #F1EFEA; }
+.st-sys:hover::after { transform: scaleX(1); }
+.st-sys-n { font-size: 28px; font-weight: 300; line-height: 1; }
+.st-sys-name { font-size: 14px; line-height: 1.25; }
+.st-sys-meta { font-size: 12px; color: #5B5F60; }
+
+/* your bus band */
+.st-band { color: #ECE9DF; background: linear-gradient(115deg, #555752 0%, #62645F 38%, #4A4C48 72%, #3A3C39 100%); }
+.st-band a, .st-band a:hover { color: #ECE9DF; }
+.st-band-in { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 24px 48px; padding-top: 40px; padding-bottom: 40px; }
+.st-band-text { flex: 1 1 340px; display: flex; flex-direction: column; gap: 8px; }
+.st-band-text p { margin: 0; color: #E2DED2; max-width: 520px; }
+.st-garage { flex: 1 1 520px; display: flex; flex-wrap: wrap; gap: 10px; }
+.st-busbtn { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 12px 16px; border-radius: 12px; background: rgba(20,21,19,.35); border: 1px solid rgba(236,233,223,.35); min-width: 200px; color: #ECE9DF; font: inherit; text-align: left; cursor: pointer; text-decoration: none; }
+.st-busbtn[aria-pressed="true"] { border: 1.5px solid #ECE9DF; }
+.st-busbtn span { font-size: 14px; color: #E2DED2; }
+.st-addbus { display: inline-flex; align-items: center; justify-content: center; min-height: 60px; padding: 0 20px; border-radius: 12px; border: 1px dashed rgba(236,233,223,.7); text-decoration: none; font-weight: 600; }
+
+/* cards */
+.st-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.st-card { display: flex; flex-direction: column; gap: 10px; padding: 28px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E4E6E6; text-decoration: none; }
+.st-card-t { font-size: 24px; font-weight: 600; }
+.st-section { padding-top: 48px; padding-bottom: 48px; }
+.st-news { display: flex; flex-direction: column; gap: 6px; text-decoration: none; border-top: 3px solid #111111; padding-top: 14px; }
+.st-news:first-child { border-top-color: #9E1B22; }
+.st-news b { font-size: 19px; font-weight: 600; }
+
+/* library */
+.st-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 24px; }
+.st-filter { font: inherit; font-size: 15px; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid #CFD3D4; background: #FFFFFF; cursor: pointer; }
+.st-filter[aria-pressed="true"] { background: #111111; color: #FFFFFF; border-color: #111111; }
+.st-doc { display: flex; flex-direction: column; gap: 8px; padding: 22px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E4E6E6; text-decoration: none; }
+.st-doc-t { font-size: 19px; font-weight: 600; line-height: 1.25; }
+.st-badge { align-self: flex-start; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: #E4E6E6; }
+.st-badge-interactive { background: #9E1B22; color: #FFFFFF; }
+.st-badge-viewer { background: #B9C06E; }
+
+/* your bus page */
+.st-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; align-items: end; padding: 22px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E4E6E6; }
+.st-form label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 15px; }
+.st-form input, .st-form select { font: inherit; font-size: 16px; height: 46px; padding: 0 12px; border: 1.5px solid #111111; border-radius: 10px; background: #FFFFFF; }
+.st-buslist { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+.st-bus { display: flex; flex-direction: column; gap: 8px; padding: 20px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E4E6E6; }
+.st-bus.st-active { border: 2px solid #9E1B22; }
+.st-bus-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.st-linkbtn { font: inherit; font-size: 15px; border: 0; background: none; padding: 6px 0; text-decoration: underline; cursor: pointer; color: #111111; }
+
+/* footer */
+.st-footer { background: #1D1D1B; color: #ECE9DF; margin-top: 0; }
+.st-footer a, .st-footer a:hover { color: #ECE9DF; }
+.st-footer-in { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; padding-top: 40px; padding-bottom: 40px; }
+.st-footer nav { display: flex; flex-direction: column; gap: 8px; font-size: 15px; }
+.st-footer p { margin: 0; font-size: 14px; color: #C9C6BD; }
+
+@media (max-width: 600px) { .st-wrap { padding-left: 16px; padding-right: 16px; } .st-search { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .st-sys, .st-sys::after { transition: none; } }
