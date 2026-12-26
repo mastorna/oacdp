@@ -1,0 +1,7 @@
+{%- comment -%} Fonts and shared styles for every new page; include.root as in site-header.html. {%- endcomment -%}
+{%- assign r = include.root | default: "" -%}
+<link rel="preload" href="{{ r }}assets/fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ r }}assets/fonts/jost-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ r }}assets/fonts/jost-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ r }}assets/site.css">
+<script src="{{ r }}assets/garage.js"></script>

@@ -15,31 +15,11 @@
 <title>{{ page.title | escape }} · OACDP</title>
 <meta name="description" content="Out-of-print technical documents for air-cooled Volkswagens, with an interactive parts catalog for the Type 2 split-window bus.">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
-<link rel="preload" href="assets/fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css">
-<script src="assets/garage.js"></script>
+{% include site-head.html root="" %}
 </head>
 <body class="st">
-<a class="st-skip" href="#st-main">Skip to content</a>
-<header class="st-header">
-  <div class="st-wrap st-header-in">
-    <a class="st-brand" href="index.html">
-      <span class="st-logo" aria-hidden="true"></span>
-      <span><span class="st-brand-name">OACDP</span><span class="st-brand-sub">Obsolete Air-Cooled Documentation Project</span></span>
-    </a>
-    <nav class="st-nav" aria-label="Main">
-      <a href="parts/index.html">Parts</a>
-      <a href="library.html"{% if page.nav == "library" %} aria-current="page"{% endif %}>Library</a>
-      <a href="your-bus.html"{% if page.nav == "bus" %} aria-current="page"{% endif %}>Your bus</a>
-      <a href="aboutdoc.html">About</a>
-      <form action="parts/search.html" method="get" role="search">
-        <label class="st-vh" for="st-q">Search parts</label>
-        <input id="st-q" class="st-search" type="search" name="q" placeholder="Part number or part name">
-      </form>
-      <a id="st-chip" class="st-chip" href="your-bus.html"><span class="st-dot" aria-hidden="true"></span><span class="st-chip-t">Add your bus</span></a>
-    </nav>
-  </div>
-</header>
+{%- capture nav %}{%- if page.nav == "library" %}library{% elsif page.nav == "bus" %}bus{% endif %}{% endcapture %}
+{% include site-header.html root="" nav=nav %}
 <main id="st-main">
 {{ content }}
 </main>
