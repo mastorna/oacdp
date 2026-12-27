@@ -150,3 +150,81 @@ decisions:
       - { pdf_page: 361, page_type: parts_list }
       - { pdf_page: 741, page_type: parts_list }
       - { pdf_page: 749, page_type: parts_list }
+
+  - id: page-headings-2026-12-26
+    decided: 2026-12-26
+    decided_by: project owner
+    reason: >-
+      The project owner found illustrations shown as "untitled" and list pages
+      shown as "not yet matched" whose own pages say what they are: VW prints
+      what an illustration shows at the upper right of each page, and the
+      group (or "SP SETS") at the upper left. Decision: take every missing
+      title from that page heading, file the "not yet matched" pages by their
+      headings and footers, and keep the machine's values in evidence.
+    checked: >-
+      Headings and footers read by Claude from the cleaned page images and,
+      where the scan is poor (PDF 153, 154, 331), from the PDF's own embedded
+      scan, enlarged (2026-12-26). Not yet confirmed by a person on the page.
+    illustration_titles:
+      "5+A5+B5": { title: "Air cooling, Cover plates", source: "page heading, drawing PDF 76 (list PDF 81: Air cooling)" }
+      "8": { title: "Clutch", source: "page heading, drawing pages PDF 126-128" }
+      "18+A18": { title: "Carburetor 30 PICT with vacuum advance, Manifold", source: "page heading, drawing PDF 138" }
+      "19": { title: "Clutch 180, up to Engine No. 6 908 639", source: "page heading, list PDF 154 (PDF 153 is too worn to read, its engine number is consistent)" }
+      "23": { title: "Transmission case, up to Chassis No. 469 505", source: "page heading, drawing PDF 211" }
+      "24": { title: "Transmission case, from Chassis No. 469 506", source: "page heading, drawing PDF 219" }
+      "25": { title: "Gears, Shafts, up to Chassis No. 20-047 101", source: "page heading, drawing PDF 225" }
+      "26": { title: "Gears, Shafts (synchromesh), from Chassis No. 20-047 102 up to 469 505", source: "page heading, drawing PDF 231" }
+      "27": { title: "Gears, Shafts (fully synchronized transmission), from Chassis No. 469 506", source: "page heading, drawing PDF 237" }
+      "31a": { title: "Limited slip differential, from Chassis No. 819 556", source: "page heading, drawing PDF 331 (embedded scan, enlarged)" }
+      "39a": { title: "Drop sides and rear panel lid", source: "page heading, drawing PDF 455 (list PDF 456: Rear panel lid, Dropsides)" }
+      "45": { title: "Tilt for Pick-up", source: "page heading, drawing PDF 525 (list PDF 526: Tilt)" }
+      "47+A47": { title: "Seat benches; Driver's seat as sliding seat, from Chassis No. 971 550", source: "page headings, drawings PDF 535 and 537" }
+      "49": { title: "Generator", source: "page heading, drawing PDF 573" }
+      "50": { title: "Ignition, up to Engine No. 3 580 000", source: "page heading, drawing PDF 583" }
+      "51": { title: "Ignition, from Engine No. 5 000 001", source: "page heading, drawing PDF 591" }
+      "56+A56": { title: "Windshield washer, Windshield wipers, Speedometer, Ventilator parts", source: "page heading, drawing PDF 639 (PDF 641: Windshield wiper from Chassis No. 216 000 001)" }
+      "57": { title: "Electric wiring", source: "page heading, drawing PDF 653" }
+      "59": { title: "VW Pick-up with double cab (M 16)", source: "page headings, list PDF 712-714; Special Models index PDF 708" }
+      "60": { title: "Tilt and bows, Double cab (M 207)", source: "Special Models index PDF 708; page heading PDF 717: VW Pick-up with double cab" }
+      "62": { title: "Divided cab partition, Driver's seat as swivel seat", source: "page heading, drawing PDF 733" }
+      "63": { title: "VW High Roofed Delivery Van", source: "page heading, drawing PDF 743" }
+    illustration_notes:
+      "19": >-
+        This book has only the two inserted pages 1-124a and 1-124b (PDF 153,
+        154) of Illustration 19, with keys 30-48: clutch release bearing,
+        clutch plate linings, operating shaft and return spring. Keys 1-29 and
+        the drawing are not in this scan. They were bound after the SP Sets
+        page 1-124 because of their page numbers. See also Illustration 8, Clutch.
+    section_titles:
+      "1": { title: "SP Sets", source: "page headings (SP SETS), PDF 135-180" }
+      "3": { title: "SP Sets", source: "page heading (SP SETS), PDF 247" }
+      "4": { title: "SP Sets", source: "page headings (SP SETS), PDF 304-308" }
+      "5": { title: "SP Sets", source: "page headings (SP SETS), PDF 334-335" }
+      "6": { title: "SP Sets", source: "page headings (SP SETS), PDF 362-366" }
+      "7": { title: "SP Sets", source: "page heading (SP SETS), PDF 404" }
+      "8": { title: "SP Sets", source: "page headings (SP SETS), PDF 560-568" }
+      "9": { title: "SP Sets", source: "page headings (SP SETS), PDF 658-660" }
+      "SP": { title: "List of all SP Sets", source: "page headings (SP SETS) and footers SP-1 to SP-8, PDF 690-697",
+              note: "Only SP-1, SP-3, SP-5 and SP-6 (PDF 690, 692, 694, 695) have been read by machine so far; SP-2, SP-4, SP-7 and SP-8 are shown as scans only." }
+      "L": { title: "Lacquers, Servicing materials and Sealing compounds", source: "page headings and footers L-1 to L-5, PDF 700-704 and 710-711",
+             note: "The book has two revisions of pages L-3 and L-4: PDF 702-703 (L-3 stamped Typ 2 27/67) and PDF 710-711 (L-3 stamped Typ 2 24/66, the older one). Both are kept." }
+      "S": { title: "Special Models: index (S-1) and Interior trimming of hardboard (S-36)", source: "page headings, PDF 708 and 749" }
+    pages:
+      # list pages of an illustration that the machine could not place
+      - { pdf_page: 316, illustration: "30" }      # Rear suspension list page, 5-6
+      - { pdf_page: 359, illustration: "33+A33" }  # Brake lines list page, 6-20
+      - { pdf_page: 374, illustration: "34" }      # Frame list page
+      # the list of all SP sets, filed under Illustration 59 by the machine
+      - { pdf_page: 690, illustration: null, printed_page: "SP-1", main_group: SP }
+      - { pdf_page: 691, printed_page: "SP-2", main_group: SP, page_type: parts_list }
+      - { pdf_page: 692, illustration: null, printed_page: "SP-3", main_group: SP }
+      - { pdf_page: 693, printed_page: "SP-4", main_group: SP, page_type: parts_list }
+      - { pdf_page: 694, illustration: null, printed_page: "SP-5", main_group: SP }
+      - { pdf_page: 695, illustration: null, printed_page: "SP-6", main_group: SP }
+      - { pdf_page: 696, printed_page: "SP-7", main_group: SP, page_type: parts_list }
+      - { pdf_page: 697, printed_page: "SP-8", main_group: SP, page_type: parts_list }
+      # inserted page of Illustration 19: its footer is worn away; 1-124b follows it
+      - { pdf_page: 153, printed_page: "1-124a" }
+      # Lacquers and Special Models footers the machine missed
+      - { pdf_page: 703, printed_page: "L-4" }
+      - { pdf_page: 708, printed_page: "S-1", main_group: S }  # Special Models index, bound among the L pages

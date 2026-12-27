@@ -11,7 +11,7 @@
   <ul>
     <li>Every row was read from the scans by two machine readings (the PDF's text layer and tesseract). <strong>Machine-read, readings agree</strong> means both read it the same way; <strong>Machine-read, needs checking</strong> means they differ or the layout is unusual. Rows a person has confirmed say <strong>Checked by a person</strong>.</li>
     <li>Illustration 32 (Hydraulic brakes) was read by AI from the pages (<strong>Read by AI, not yet checked</strong>), with key numbers placed on the drawing.</li>
-    <li>Titles come from the book's own contents pages. Page numbers that could not be read are shown as PDF page numbers.</li>
+    <li>Titles come from the book's own contents pages or, where those give none, from the heading VW printed at the top of the page. Page numbers that could not be read are shown as PDF page numbers.</li>
     <li>Always confirm against the original page, which every part links to.</li>
   </ul>
 </section>
@@ -35,7 +35,7 @@
     {%- for u in g.unmatched %}
     <li>
       <a class="pp-ill-link pp-ill-unmatched" href="{{ u.slug }}.html">
-        <span class="pp-ill-num">?</span>
+        <span class="pp-ill-num">{{ u.badge | default: "?" }}</span>
         <span class="pp-ill-body">
           <span class="pp-ill-title">{{ u.title }}</span>
           <span class="pp-ill-meta pp-num">{{ u.rows }} rows on {{ u.lists }} pages</span>
