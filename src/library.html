@@ -27,7 +27,7 @@ nav: library
     {%- for d in site.data.library %}
     <a class="st-doc" href="{{ d.href }}" data-v="{{ d.vehicles | join: ' ' }}" data-k="{{ d.kind }}">
       {%- assign level = d.level %}{% if site.docs_skip contains d.id %}{% assign level = "scans" %}{% endif %}
-      <span class="st-badge st-badge-{{ level }}">{% case level %}{% when "interactive" %}Interactive{% when "viewer" %}Viewer{% else %}Scans and PDFs{% endcase %}</span>
+      <span class="st-badge st-badge-{{ level }}">{% case level %}{% when "interactive" %}Interactive{% when "viewer" %}Viewer{% when "upcoming" %}Not scanned yet{% else %}Scans and PDFs{% endcase %}</span>
       <span class="st-doc-t">{{ d.title }}</span>
       <span class="st-muted" style="font-size: 15px">{{ d.desc }}</span>
     </a>
