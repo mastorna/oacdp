@@ -18,7 +18,7 @@
 {% include site-head.html root="" %}
 </head>
 <body class="st">
-{%- capture nav %}{%- if page.nav == "library" %}library{% elsif page.nav == "bus" %}bus{% endif %}{% endcapture %}
+{%- capture nav %}{%- if page.nav == "library" %}library{% elsif page.nav == "bus" %}bus{% elsif page.nav == "about" %}about{% endif %}{% endcapture %}
 {% include site-header.html root="" nav=nav %}
 <main id="st-main">
 {{ content }}

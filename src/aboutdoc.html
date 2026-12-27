@@ -1,12 +1,17 @@
 ---
-title: About
+title: About and legal
+layout: site
+nav: about
 ---
-<fieldset>
-  <legend>
-    About the Obsolete Air-Cooled Documentation Project
-  </legend>
-      
-  <p>Often while working on a VW, I have run into situations where
+<div class="st-wrap st-info">
+{% include info-nav.html here="about" %}
+<article class="st-prose">
+  <span class="st-kicker">About the archive</span>
+  <h1>About the Obsolete Air-Cooled Documentation Project</h1>
+  <p class="st-lede">Hard-to-find technical references for air-cooled Volkswagens, put online so they are there when you need them.</p>
+  <section id="about" aria-labelledby="about-h">
+    <h2 id="about-h">Why this project exists</h2>
+<p>Often while working on a VW, I have run into situations where
      I was not sure what was correct for my car.  This sometimes
      occurs while trying to locate a specific part that is missing
      on my vehicle.  Generally the first thing I do is pull out one
@@ -65,16 +70,13 @@ title: About
      or selling, please contact me via email.  Thank you!
   </p>
 
-  <p>-Andrew Whitlock</p>
-
-</fieldset>
-
-<fieldset id="legal">
-  <legend>Legal Stuff</legend>
-
-  <p>The OACDP html and logos that belong to the <a href="http://github.com/elliottjohnson/oacdp">oacdp project</a>
+  <p class="st-sig">— Andrew Whitlock, who started the project</p>
+  </section>
+  <section id="legal" aria-labelledby="legal-h">
+    <h2 id="legal-h">Legal stuff</h2>
+<p>The OACDP html and logos that belong to the <a href="http://github.com/elliottjohnson/oacdp">oacdp project</a>
      are copyright 2001-2011 and distributed under the <a href="http://www.gnu.org/licenses/gpl.html"> GNU General Public
-     License</a>.  See the <a href="/mirroring.html">mirroring</a>
+     License</a>.  See the <a href="mirroring.html">mirroring</a>
      page for information about getting access to the complete
      source.  All other copyrighted materials are property of their
      respective owners and are on display for educational purposes
@@ -105,4 +107,6 @@ title: About
      providing these documents are <span class="underlined">NOT
      RESPONSIBLE</span> for how these documents are used.</b>
   </p>
-</fieldset>
+  </section>
+</article>
+</div>

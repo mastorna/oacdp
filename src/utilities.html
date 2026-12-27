@@ -1,10 +1,18 @@
 ---
 title: Utilities
+layout: site
+nav: about
 ---
-<fieldset>
-  <legend>About the OACDP file formats</legend>
-
-  <p>The OACDP uses the following file types:</p>
+<div class="st-wrap st-info">
+{% include info-nav.html here="utilities" %}
+<article class="st-prose">
+  <span class="st-kicker">Utilities</span>
+  <h1>About the OACDP file formats</h1>
+  <p class="st-lede">What the archive’s files are, and what opens them.</p>
+  <p class="st-note"><b>Today:</b> any current browser opens the archive’s JPG, PNG and PDF files directly, on a computer or a phone, so most people need nothing extra. Windows 10 and 11 and macOS can also unpack .tar.gz archives without extra software. The notes below are from the original page; some of the links in them are old.</p>
+  <section aria-labelledby="f-h">
+    <h2 id="f-h">File types</h2>
+<p>The OACDP uses the following file types:</p>
   <ul>
     <li>
       <a href="#images">
@@ -32,31 +40,31 @@ title: Utilities
      you are still having trouble then you
      can <a href="contact.html">visit the contact page</a> and
      let me know.</p>
-</fieldset>
-<fieldset id="images">
-  <legend>Image viewers</legend>
-  <p>JPEG and PNG files are ubiquitous and your browser of
+  </section>
+  <section id="images" aria-labelledby="i-h">
+    <h2 id="i-h">Image viewers</h2>
+<p>JPEG and PNG files are ubiquitous and your browser of
      choice should be able to support viewing them. Here's a
      <a href="http://en.wikipedia.org/wiki/Comparison_of_image_viewers">
        list of image viewers</a> you can choose from.</p>
-</fieldset>
-<fieldset id="pdf">
-  <legend>PDF viewers</legend>
-  <p>The PDF file format was originally a proprietary format
+  </section>
+  <section id="pdf" aria-labelledby="p-h">
+    <h2 id="p-h">PDF viewers</h2>
+<p>The PDF file format was originally a proprietary format
      created by Adobe, but became an open standard with a
      multitude of 
     <a href="http://en.wikipedia.org/wiki/List_of_PDF_software#Viewers">
       available viewers.
     </a>
   </p>
-</fieldset>
-<fieldset id="tar.gz">
-  <legend>Gzipped Tape Archive file format</legend>
-  <p>tar.gz files are a gzipped compressed archive format used
+  </section>
+  <section id="tar.gz" aria-labelledby="t-h">
+    <h2 id="t-h">Gzipped Tape Archive file format</h2>
+<p>tar.gz files are a gzipped compressed archive format used
      in UNIX systems.  If you're using a UNIX system or Mac OS X
      you can uncompress then with something like the following:
   </p>  
-  <pre class="cli">tar -xzf /path/to/the/file.tar.gz</pre>
+  <pre class="st-cli">tar -xzf /path/to/the/file.tar.gz</pre>
   <p>
     If you are using Windows the following utilities can
     un-archive tar.gz files:
@@ -70,4 +78,6 @@ title: Utilities
       <li><a href="http://www.7-zip.org/">7-zip (Freeware)</a></li>
       <li><a href="http://www.winzip.com/">Winzip (Commercial)</a></li>
     </ul>
-</fieldset>
+  </section>
+</article>
+</div>
