@@ -88,6 +88,8 @@ abort "usage: check-index.rb NAME... | --all" if names.empty?
 ok = names.map do |n|
   if n == "tools"
     system("ruby", File.join(root, "scripts/docs/extract-tools.rb"), "--check")
+  elsif YAML.load_file(File.join(root, "src/_data/docs/#{n}.yml"))["generator"] == "grid"
+    system("ruby", File.join(root, "scripts/docs/extract-grid.rb"), n, "--check")
   else
     check(n, root)
   end

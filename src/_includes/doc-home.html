@@ -47,6 +47,19 @@
     </aside>
   </header>
 
+  {%- if doc.brief.size > 0 %}
+  <section class="dr-brief" aria-labelledby="dr-brief-h">
+    <h2 id="dr-brief-h">Contents in brief</h2>
+    {%- for a in doc.grid_anchors %}<span id="{{ a.anchor }}"></span>{% endfor %}
+    <ol class="dr-brief-list">
+      {%- for b in doc.brief %}
+      <li>{% if b.slug %}<a href="{{ doc.name }}-p/{{ b.slug }}.html">{{ b.title | escape }}</a>{% else %}{{ b.title | escape }}{% endif %}</li>
+      {%- endfor %}
+    </ol>
+    <p class="dr-muted">As the original page lists it.</p>
+  </section>
+  {%- endif %}
+
   <section class="dr-contents" id="full" aria-labelledby="dr-contents-h">
     <span id="quick"></span>
     <div class="dr-contents-top">
