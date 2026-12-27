@@ -276,14 +276,26 @@ module PartsPreview
         src_rows = data["rows"].reject { |r| r["hidden"] }
         if i["_combined"]
           # rows without a key belong with the keyed row above them
-          cur = ""
+          # a row printed with two keys ("35/A 22") belongs to both drawings, and so
+          # do the unkeyed rows under it
+          cur = [""]
           src_rows = src_rows.select do |r|
-            cur = PartsPreview.sub_of(r["key"]) if r["key"]
-            # a row printed with two keys ("35/A 22") belongs to both drawings
-            cur == i["_prefix"] || (r["also_keys"] || []).any? { |k| PartsPreview.sub_of(k) == i["_prefix"] }
+            cur = ([r["key"]] + (r["also_keys"] || [])).map { |k| PartsPreview.sub_of(k) } if r["key"]
+            cur.include?(i["_prefix"])
           end
         end
         rows = src_rows.map { |r| PartsPreview.row_for_page(r, ai ? :ai : :machine) }
+        if i["_combined"]
+          # on this drawing's page a two-key row goes by this drawing's key ("A 48"),
+          # its other printed key shown beside it
+          rows.each do |r|
+            next if r["key"].nil? || PartsPreview.sub_of(r["key"]) == i["_prefix"]
+            mine = (r["ak"] || []).find { |k| PartsPreview.sub_of(k) == i["_prefix"] }
+            next unless mine
+            r["ak"] = [r["key"].to_s] + (r["ak"] - [mine])
+            r["key"] = mine
+          end
+        end
         positions = (data["positions"] || []).to_h { |p| [p["id"], p["label"]] }
         # Illustration 32 (ai): the drawing with callouts is PDF 341
         drawing = ai ? [ill32.dig("illustration", "drawing", "pdf_page")] | i["drawing_pdf_pages"] : i["drawing_pdf_pages"]
