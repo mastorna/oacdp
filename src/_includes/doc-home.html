@@ -1,0 +1,79 @@
+{%- comment -%}
+  A scanned document's home page (src/_plugins/docs_reader.rb). Everything
+  comes from src/_data/docs/<name>.yml, which is extracted word for word
+  from the original page in src/_docs_originals/. The original's anchors
+  (#quick, #full, #q1, #f1, #f8a ...) are kept on the matching sections.
+{%- endcomment -%}
+{%- assign doc = page.doc -%}
+{%- assign o = page.origin -%}
+<div class="st-wrap dr-home">
+  <p class="dr-crumbs"><a href="library.html">Library</a> <span aria-hidden="true">›</span> {{ doc.title | escape }}</p>
+  <header class="dr-head">
+    <div class="dr-head-text">
+      <span class="st-kicker">Scanned document · {{ doc.pages.size }} pages</span>
+      <h1>{{ doc.title | escape }}</h1>
+      {%- for para in doc.intro %}
+      <p{% if forloop.first %} class="dr-intro-first"{% endif %}>{{ para }}</p>
+      {%- endfor %}
+      <p class="dr-note">The text above is the archive's original introduction to this document.</p>
+    </div>
+    <aside class="dr-credits" aria-labelledby="dr-credits-h">
+      <h2 id="dr-credits-h">Credits</h2>
+      <dl>
+        {%- for c in doc.credits %}
+        <dt><a href="thanks.html">{{ c.name | escape }}</a></dt>
+        <dd>{{ c.roles | join: ", " | escape }}</dd>
+        {%- endfor %}
+      </dl>
+      <p class="dr-first"><a class="st-btn st-btn-red" href="{{ doc.name }}-p/{{ doc.pages.first.slug }}.html">Start reading</a></p>
+    </aside>
+  </header>
+
+  <section class="dr-contents" id="full" aria-labelledby="dr-contents-h">
+    <span id="quick"></span>
+    <div class="dr-contents-top">
+      <h2 id="dr-contents-h">Contents</h2>
+      <div class="dr-find" hidden>
+        <label for="dr-q" class="st-vh">Search the contents</label>
+        <input id="dr-q" class="st-search dr-q" type="search" placeholder="Search the contents, e.g. crankcase" autocomplete="off">
+        <span class="dr-count" aria-live="polite"></span>
+      </div>
+    </div>
+    <nav class="dr-groups" aria-label="Main groups">
+      {%- for g in doc.groups %}
+      <a href="#{{ g.anchor }}">{{ g.title | remove: "Main Group " | escape }}</a>
+      {%- endfor %}
+    </nav>
+    {%- for g in doc.groups %}
+    {%- assign gp = page.pages_by_group[g.id] %}
+    <div class="dr-group" id="{{ g.anchor }}">
+      <span id="{{ g.quick_anchor }}"></span>
+      <div class="dr-group-head">
+        <h3>{{ g.title | escape }}</h3>
+        <span class="dr-muted">{{ gp.size }} page{% if gp.size != 1 %}s{% endif %}{% if g.archive %} · <a href="{{ o }}{{ g.archive }}">Download all ({{ g.archive | split: "." | last }}, on oacdp.org)</a>{% endif %}</span>
+      </div>
+      {%- assign cur_sec = nil %}
+      {%- assign sec_title = "" %}
+      <ol class="dr-list">
+      {%- for p in gp %}
+        {%- if p.section and p.section != cur_sec %}
+        {%- assign cur_sec = p.section %}
+        {%- assign s = g.sections | where: "anchor", p.section | first %}
+        {%- assign sec_title = s.title | downcase %}
+        </ol>
+        <h4 class="dr-sec" id="{{ s.anchor }}">{{ s.title | escape }}</h4>
+        <ol class="dr-list">
+        {%- endif %}
+        <li data-text="{{ p.description | downcase | escape }} {{ p.applies | downcase }} {{ p.label }} {{ sec_title | escape }} {{ g.title | downcase | escape }}"><a href="{{ doc.name }}-p/{{ p.slug }}.html"><span class="dr-label st-num">{{ p.label }}</span><span class="dr-desc">{% if p.description != "" %}{{ p.description | escape }}{% else %}<span class="dr-muted">no description</span>{% endif %}</span>{% if p.applies != "" and p.applies != "all" %}<span class="dr-applies">{{ p.applies | escape }}</span>{% endif %}</a></li>
+      {%- endfor %}
+      </ol>
+    </div>
+    {%- endfor %}
+    <p class="dr-none" hidden>No pages match. The descriptions are short, so try a single word, or browse the groups above.</p>
+  </section>
+
+  <section class="dr-about-index" aria-labelledby="dr-src-h">
+    <h2 id="dr-src-h">About this index</h2>
+    <p>The page numbers, descriptions and "applies to" labels are the archive's original index, unchanged. A label other than "all" says which models a page is for, as the original index wrote it. Each page opens in the reader; the original scans and section archives stay on oacdp.org.</p>
+  </section>
+</div>

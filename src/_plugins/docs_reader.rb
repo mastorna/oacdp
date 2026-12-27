@@ -1,0 +1,116 @@
+# frozen_string_literal: true
+
+# Document reader for the archive's scanned documents (claude/plans/
+# document-viewer-plan.md). For every data file src/_data/docs/<name>.yml
+# (made by scripts/docs/extract-index.rb from the original index page in
+# src/_docs_originals/) it makes:
+#
+#   <name>.html           the document's home page, at the old URL: header,
+#                         original intro and credits, downloads, and the
+#                         contents in the original's structure, searchable;
+#   <name>-p/<slug>.html  one reader page per scan, with previous/next.
+#
+# Page images: `docs_images_base` (a URL, one folder per document, e.g. a
+# separate free Vercel project) or `docs_images_dir` (a local folder of
+# <name>/<slug>.webp, copied into the build for local preview). Without
+# either, the reader shows the original scan from the archive's own folder
+# (damage/01-002.png), as on oacdp.org, where the scans sit next to the site. Original scans
+# and archives always link to `scans_base_url` (oacdp.org), as before.
+module DocsReader
+  class Page < Jekyll::Page
+    def initialize(site, dir, name, data)
+      @site = site
+      @base = site.source
+      @dir = dir
+      @name = name
+      process(name)
+      @content = ""
+      @data = data
+    end
+  end
+
+  class Copied < Jekyll::StaticFile
+    def initialize(site, src, dest_rel)
+      super(site, File.dirname(src), "", File.basename(src))
+      @src = src
+      @dest_rel = dest_rel
+    end
+
+    def path = @src
+    def destination(dest) = File.join(dest, @dest_rel)
+  end
+
+  class Generator < Jekyll::Generator
+    safe true
+    priority :normal
+
+    def generate(site)
+      docs = site.data["docs"] || {}
+      base = site.config["docs_images_base"]
+      local = site.config["docs_images_dir"]
+      origin = site.config["scans_base_url"] || ""
+      origin = "#{origin}/" unless origin.empty? || origin.end_with?("/")
+      docs.each do |name, doc|
+        pages = doc["pages"]
+        groups = doc["groups"]
+        sizes = {}
+        img_dir = local && File.join(local, name)
+        if img_dir && File.exist?(File.join(img_dir, "sizes.json"))
+          sizes = JSON.parse(File.read(File.join(img_dir, "sizes.json")))
+        end
+        img_for = lambda do |slug|
+          if base then "#{base.chomp('/')}/#{slug}.webp"
+          elsif img_dir && File.exist?(File.join(img_dir, "#{slug}.webp")) then "../#{name}-img/#{slug}.webp"
+          else "../#{pages.find { |x| x['slug'] == slug }['file']}" # the original scan, next to the site (oacdp.org)
+          end
+        end
+        by_group = pages.group_by { |p| p["group"] }
+        total = pages.size
+        pages.each_with_index do |p, i|
+          g = groups.find { |x| x["id"] == p["group"] }
+          sec = p["section"] && g["sections"]&.find { |s| s["anchor"] == p["section"] }
+          # within a group split into sections (Body: damage, paint, sealing),
+          # the page strip and the count follow the section
+          gp = by_group[p["group"]]
+          gp = gp.select { |x| x["section"] == p["section"] } if sec
+          gi = gp.index(p)
+          w, h = sizes[p["slug"]] || [nil, nil]
+          orig_img = !base && !(img_dir && File.exist?(File.join(img_dir, "#{p['slug']}.webp")))
+          data = {
+            "layout" => "site", "nav" => "library", "doc_page" => true,
+            "title" => "#{p['description'].empty? ? "Page #{p['label']}" : p['description']} · #{doc['title']}",
+            "scripts" => ["../assets/doc-reader.js"], "root" => "../",
+            "doc" => { "name" => name, "title" => doc["title"] },
+            "pg" => p, "group" => g, "section" => sec,
+            "prev" => i.positive? ? pages[i - 1] : nil, "next" => pages[i + 1],
+            "index" => i + 1, "total" => total, "group_index" => gi + 1, "group_total" => gp.size,
+            "group_pages" => gp, "img" => img_for.call(p["slug"]), "img_w" => w, "img_h" => h, "img_original" => orig_img,
+            "original" => "#{origin}#{p['file']}", "archive" => g["archive"] && "#{origin}#{g['archive']}"
+          }
+          pg = Page.new(site, "#{name}-p", "#{p['slug']}.html", data)
+          pg.content = "{% include doc-page.html %}"
+          site.pages << pg
+        end
+        home = site.pages.find { |x| x.url == "/#{name}.html" }
+        home_data = {
+          "layout" => "site", "nav" => "library", "title" => doc["title"], "doc_home" => true,
+          "scripts" => ["assets/doc-reader.js"], "doc" => doc,
+          "origin" => origin, "pages_by_group" => by_group
+        }
+        if home
+          home.data.merge!(home_data)
+          home.content = "{% include doc-home.html %}"
+        else
+          hp = Page.new(site, "", "#{name}.html", home_data)
+          hp.content = "{% include doc-home.html %}"
+          site.pages << hp
+        end
+        next unless img_dir && !base && File.directory?(img_dir)
+
+        Dir[File.join(img_dir, "*.webp")].sort.each do |f|
+          site.static_files << Copied.new(site, f, File.join("#{name}-img", File.basename(f)))
+        end
+      end
+    end
+  end
+end
