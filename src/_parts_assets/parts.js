@@ -617,6 +617,10 @@
       var srcs = el("div", "pp-hist-srcs");
       v.sources.forEach(function (s) {
         srcs.appendChild(srcLink(s, H.books));
+        var asP = [];
+        if (s.printed && s.printed.replace(/\s/g, "").toUpperCase() !== v.pn.replace(/\s/g, "").toUpperCase()) asP.push(s.printed);
+        if (s.d && s.d !== v.d) asP.push(s.d);
+        if (asP.length) srcs.appendChild(el("span", "pp-hist-as", "Printed there: " + asP.join(", ")));
         if (s.suggested) srcs.appendChild(el("span", "pp-hist-sugg", "Suggested link, not verified: " + s.how));
         else if (s.how && s.how !== "same part number") srcs.appendChild(el("span", "pp-hist-sugg", s.how));
       });

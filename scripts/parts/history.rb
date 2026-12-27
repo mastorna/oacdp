@@ -87,21 +87,22 @@ end
 ill32["rows"].each do |r|
   pos = positions[r["position"]] or next
   v = (pos["versions"][r["part_no_norm"]] ||= { "pn" => r["part_no"], "pnn" => r["part_no_norm"], "d" => r["description"].to_s.tr("\n", " "), "sources" => [] })
-  v["sources"] << { "book" => "1963", "page" => r["printed_page"], "pdf" => r["pdf_page"], "key" => r["key"], "row" => r["id"],
+  v["sources"] << { "book" => "1963", "printed" => "#{r['marker']}#{r['part_no']}", "d" => r["description"].to_s.tr("\n", " "), "page" => r["printed_page"], "pdf" => r["pdf_page"], "key" => r["key"], "row" => r["id"],
                     "a" => r["applicability"].to_s.tr("\n", " ").then { |a| a.empty? ? nil : a },
                     "ranges" => ranges_of.call(r), "tm" => r["type_and_model"], "q" => Array(r["quantity"]).join(" / "),
                     "status" => "Read by AI, not yet checked by a person" }
 end
 
 # --- the 1958-1967 book ---------------------------------------------------------
-by_pnn = {}
-positions.each_value { |p| p["versions"].each_key { |pnn| by_pnn[pnn] = p } }
+by_pnn = Hash.new { |h, k| h[k] = [] }
+positions.each_value { |p| p["versions"].each { |pnn, v| by_pnn[pnn] << [p, v["sources"].map { |s| s["key"].to_s }] } }
 b5867["rows"].each do |r|
   pnn = r["part_no_norm"]
-  src = { "book" => "5867", "scan" => r["scan"], "side" => r["side"], "key" => r["key"], "row" => r["id"], "a" => r["applicability"],
+  src = { "book" => "5867", "printed" => r["part_no"], "d" => r["description"], "scan" => r["scan"], "side" => r["side"], "key" => r["key"], "row" => r["id"], "a" => r["applicability"],
           "ranges" => ranges_of.call(r), "tm" => r["type_and_model"], "q" => r["quantity"],
           "status" => "Read by AI, not yet checked by a person" }
-  pos = by_pnn[pnn]
+  cands = by_pnn[pnn]
+  pos = (cands.find { |_, keys| keys.include?(r["key"].to_s) } || cands.first)&.first
   how = "same part number"
   if (l = links["older_links"].find { |x| x["row"] == r["id"] })
     pos = positions[l["position"]]
@@ -115,6 +116,7 @@ b5867["rows"].each do |r|
     pos = twin && positions[twin["position"]]
     if pos
       how = "same key (#{r['key']}) and description as #{twin['part_no']} in the August 1963 book, different number"
+      src["suggested"] = true
       pos["notes"] << "The 1958–1967 book prints #{r['part_no']} where the August 1963 book prints #{twin['part_no']} (key #{r['key']}, same description)."
     end
   end
@@ -134,7 +136,7 @@ links["older_links"].each do |l|
   pos = positions[l["position"]] or (problems << "links: no position #{l['position']}") && next
   pnn = r["part_no_norm"]
   v = (pos["versions"][pnn] ||= { "pn" => r["part_no"], "pnn" => pnn, "d" => r["description"], "sources" => [] })
-  v["sources"] << { "book" => "5054", "scan" => r["scan"], "key" => r["key"], "row" => r["id"], "a" => r["applicability"],
+  v["sources"] << { "book" => "5054", "printed" => r["part_no"], "d" => r["description"], "scan" => r["scan"], "key" => r["key"], "row" => r["id"], "a" => r["applicability"],
                     "ranges" => ranges_of.call(r), "q" => r["quantity_grid"], "de" => r["description_de"],
                     "how" => l["evidence"], "suggested" => !l["evidence"].start_with?("same part number"),
                     "status" => "Read by AI, not yet checked by a person" }
@@ -146,8 +148,8 @@ positions.each_value do |p|
   vs = p["versions"].values
   vs.each do |v|
     rs = v["sources"].flat_map { |s| s["ranges"] }
-    v["fs"] = rs.map { |x| x["fs"] }.compact.min
-    v["ts"] = rs.map { |x| x["ts"] }.compact.max
+    v["fs"] = rs.any? { |x| x["f"].nil? } ? nil : rs.map { |x| x["fs"] }.compact.min
+    v["ts"] = rs.any? { |x| x["t"].nil? } ? nil : rs.map { |x| x["ts"] }.compact.max
     v["f9"] = rs.map { |x| x["f9"] }.compact.min
     v["only_5054"] = v["sources"].all? { |s| s["book"] == "5054" }
     # a version printed with an open start (or end) in any range has none
@@ -182,8 +184,9 @@ links["refinement_links"].each do |l|
       "page" => e["page"], "link" => reader.call(e),
       "dates" => e["type2"].map { |t| t["date"] }.uniq, "chassis" => nums, "seq" => seqs.min, "nine" => nines.min,
       "about" => nums.map { |c| approx.call(c) }.compact.first,
-      "heading" => e["heading"], "text" => e["text"], "units" => e["units"],
-      "evidence" => l["evidence"], "ends" => ends_.map { |v| v["pn"] }, "starts" => starts.map { |v| v["pn"] },
+      "heading" => e["heading"], "text" => e["text"],
+      "units" => e["all_numbers"] == e["type2"].size ? e["units"] : nil,
+      "evidence" => l["evidence"], "suggested" => true, "ends" => ends_.map { |v| v["pn"] }, "starts" => starts.map { |v| v["pn"] },
       "status" => "Read by AI, not yet checked by a person"
     }
   end
