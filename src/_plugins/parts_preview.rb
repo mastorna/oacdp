@@ -138,6 +138,7 @@ module PartsPreview
     lines = []
     parts = {}
     boxes = {}
+    pboxes = {}
     labels = []
     scans = []
     leaders = {}
@@ -164,6 +165,7 @@ module PartsPreview
       j.fetch("boxes").each do |k, b|
         b = b.map(&num)
         nb = [b[0] + dx, b[1], b[2] + dx, b[3]]
+        (pboxes[key.call(k)] ||= []) << nb
         o = boxes[key.call(k)]
         boxes[key.call(k)] = o ? [[o[0], nb[0]].min, [o[1], nb[1]].min, [o[2], nb[2]].max, [o[3], nb[3]].max] : nb
       end
@@ -179,7 +181,8 @@ module PartsPreview
     vw = dx - GAP
     raise ArgumentError, "parts and boxes have different keys" unless parts.keys.sort == boxes.keys.sort
     # small boxes last, so they sit on top of big ones and stay clickable
-    hits = boxes.map { |k, (bx0, by0, bx1, by1)| { "k" => k, "x" => bx0, "y" => by0, "w" => bx1 - bx0, "h" => by1 - by0 } }
+    # one hit area per drawing: a key on two drawings must not cover the space between them
+    hits = pboxes.flat_map { |k, bs| bs.map { |(bx0, by0, bx1, by1)| { "k" => k, "x" => bx0, "y" => by0, "w" => bx1 - bx0, "h" => by1 - by0 } } }
                 .sort_by { |hh| [-(hh["w"] * hh["h"]), hh["k"]] }
     {
       "vw" => vw, "vh" => vh, "lines" => lines.join, "parts" => parts.map { |k, d| { "k" => k, "d" => d } }, "hits" => hits,
@@ -188,7 +191,9 @@ module PartsPreview
       "ends" => ends.flat_map { |k, pts| pts.map { |x, y| { "k" => k, "x" => x, "y" => y } } },
       "scan" => scans.first, "scans" => scans,
       # for the page script (no path data)
-      "js" => { "vw" => vw, "vh" => vh, "boxes" => boxes, "labels" => labels, "ends" => ends, "pdf" => scans.first["pdf"], "pdfs" => scans.map { |s| s["pdf"] } }
+      "js" => { "vw" => vw, "vh" => vh, "boxes" => boxes, "pboxes" => pboxes, "labels" => labels, "ends" => ends, "pdf" => scans.first["pdf"], "pdfs" => scans.map { |s| s["pdf"] },
+                # each traced page is a drawing of its own: the page shows one at a time
+                "pages" => scans.map { |s| { "pdf" => s["pdf"], "label" => s["label"], "x" => s["x"], "w" => s["cw"], "h" => s["ch"] } } }
     }
   end
 

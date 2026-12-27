@@ -65,7 +65,7 @@ eq "scan placed by turning, cropping and halving", dw["scan"]["matrix"], "matrix
 # the matrix sends the unrotated page's crop corner (330, 3534-260) to (0, 0)
 a, b, c, d, e, f = dw["scan"]["matrix"][/\((.*)\)/, 1].split.map(&:to_f)
 eq "crop corner lands at the origin", [a * 330 + c * 3274 + e, b * 330 + d * 3274 + f], [0.0, 0.0]
-eq "script data has no path strings", dw["js"].keys.sort, %w[boxes ends labels pdf pdfs vh vw]
+eq "script data has no path strings", dw["js"].keys.sort, %w[boxes ends labels pages pboxes pdf pdfs vh vw]
 # other turns: each sends its crop corner to (0, 0)
 { 0 => [[100, 200], [100, 200]], 270 => [[3534 - 330 - 1, 260], [3534 - 330 - 1, 260]] }.each do |rot, _|
   m = PartsPreview.scan_matrix(rot, 100, 200, 0.5, 2542, 3534, 0)
@@ -79,6 +79,9 @@ eq "two pages side by side", [two["vw"], two["vh"], two["scans"].length], [1520 
 eq "second page's labels shifted right", two["labels"].last, { "k" => "A 3", "x" => 1561.0, "y" => 2 }
 eq "second page's paths shifted right", PartsPreview.shift_path("M1 1 2 2Z", 1560), "M1561.0 1 1562.0 2Z"
 eq "letter keys allowed", two["js"]["pdfs"], [341, 342]
+eq "each drawing's place in the shared space, for one-at-a-time viewing", two["js"]["pages"].map { |p| [p["pdf"], p["x"], p["w"], p["h"]] }, [[341, 0, 1520, 750], [342, 1560, 1520, 750]]
+eq "a key on both drawings keeps one hit area on each, not one across both", two["hits"].select { |h| h["k"] == "1" }.map { |h| [h["x"], h["w"]] }, [[0, 100], [1560, 100]]
+eq "and one shape box on each", two["js"]["pboxes"]["1"], [[0, 0, 100, 100], [1560, 0, 1660, 100]]
 lead = small.merge("leaders" => { "1" => "M5 5 6 6Z" }, "ends" => { "1" => [[6, 6]] })
 ld = PartsPreview.drawing_for([pg.call(small), pg.call(lead, frame, { "img" => "b.png", "pdf" => 342, "label" => "6-5" })])
 eq "leader lines kept per key and shifted with their page", ld["leaders"], [{ "k" => "1", "d" => "M1565.0 5 1566.0 6Z" }]

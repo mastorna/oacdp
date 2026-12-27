@@ -51,6 +51,14 @@
         <button type="button" class="pp-ibtn" data-dact="full" aria-label="Full screen" aria-pressed="false" title="Full screen"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path class="pp-i-open" d="M3 8V3h5M12 3h5v5M17 12v5h-5M8 17H3v-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path class="pp-i-close" d="M8 3v5H3M17 8h-5V3M12 17v-5h5M3 12h5v5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></button>
       </div>
     </div>
+    {%- if dw.scans.size > 1 %}
+    <div class="pp-dpages" id="pp-dpages" role="group" aria-label="This illustration has {{ dw.scans.size }} drawings" hidden>
+      <span class="pp-muted">{{ dw.scans.size }} drawings:</span>
+      {%- for s in dw.scans %}
+      <button type="button" data-dpage="{{ forloop.index0 }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">Drawing {{ forloop.index }}<span class="pp-muted"> · {% if s.label contains "PDF" %}{{ s.label }}{% else %}page {{ s.label }}, PDF {{ s.pdf }}{% endif %}</span></button>
+      {%- endfor %}
+    </div>
+    {%- endif %}
     <svg class="pp-dsvg" id="pp-dsvg" style="aspect-ratio: {{ dw.vw }} / {{ dw.vh }}" viewBox="0 0 {{ dw.vw }} {{ dw.vh }}" role="img" aria-labelledby="pp-dsvg-t" focusable="false">
       <title id="pp-dsvg-t">Exploded drawing of Illustration {{ ill.number }}, {{ ill.title | escape }}, traced from {% if dw.scans.size > 1 %}pages {% for s in dw.scans %}{{ s.label }}{% unless forloop.last %} and {% endunless %}{% endfor %}{% else %}page {{ dw.scan.label }}{% endif %} and turned upright. The parts list below selects the same parts by keyboard.</title>
       <defs><clipPath id="pp-dclip"><rect width="{{ dw.vw }}" height="{{ dw.vh }}"/></clipPath></defs>

@@ -774,6 +774,9 @@ def trace(image, pdf_page, keys, tm, turn=None, tune=None):
     raw = np.array(im.convert("L")) < 128
     rot, score, nums = best_turn(raw, keys, [turn] if turn is not None else [90, 0, 270], tm)
     ink = clear_edges(turned(raw, rot))
+    # hand-marked areas with no drawing in them (copier shadows, stains): not ink
+    for x0, y0, x1, y1 in tune.get("erase", []):
+        ink[max(0, y0):y1, max(0, x0):x1] = False
     nums = dedupe(nums)
     # hand corrections to the rings
     near = lambda n, x, y: abs(n["cx"] - x) < 40 and abs(n["cy"] - y) < 40

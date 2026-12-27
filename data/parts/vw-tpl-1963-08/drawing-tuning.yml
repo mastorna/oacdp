@@ -9,6 +9,7 @@
 #   no_shape:    [key]          the machine gave this key the wrong outline
 #   shapes:      {key: [[x, y], ...]}  give the key the outline(s) under these points
 #   list_keys:   [key]          keys printed in the list that its machine reading missed
+#   erase:       [[x0, y0, x1, y1]]  areas with no drawing in them (copier shadows): not traced
 #
 # Written by Claude from the page images, on the project owner's request
 # (demo set, 2026-12-25). Not yet confirmed by a person.
@@ -52,3 +53,9 @@ pages:
     # the list missed them; read by Claude from the page image, 2026-12-26.
     list_keys: [1, 2, 3, 4, 5, 6, 7]
     add_labels: [[2, 1340, 1912], [3, 1972, 1920], [5, 2052, 920], [6, 2760, 1924]]
+  106:   # Illustration 7, second copy of the fold-out (PDF 102 is the first). This copy
+         # has heavy copier shadows along the margins and the bottom edge, which the
+         # tracer took for ink. Areas outside the drawing, checked on the page image
+         # by Claude, 2026-12-26; parts that sit in the shadow (keys 16, 47, 52, 54, 94) are kept.
+    erase: [[150, 150, 470, 2990], [4460, 150, 4700, 2990], [470, 2520, 900, 2990], [900, 2680, 1300, 2990],
+            [1300, 2520, 2150, 2990], [2150, 2560, 2650, 2990], [2650, 2700, 3250, 2990], [3250, 2500, 4460, 2990]]
