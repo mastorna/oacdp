@@ -6,14 +6,19 @@
 # reader: src/_data/docs/<name>.yml.
 #
 #   ruby scripts/docs/extract-index.rb damage
+#   ruby scripts/docs/extract-index.rb progref4061 --aliases progref,progref61
 #
-# What it keeps, word for word: the title, the intro paragraphs, the credits,
-# every heading of the full index (main groups and their sub-sections) with
-# its anchor, and for every page its scan file, the "applies to" column and
-# the description. The quick index's anchors and the section archives are
-# kept too, so old links (damage.html#q1, #f8a) still land somewhere.
-# Nothing is reworded or corrected here; corrections belong in a separate,
-# reviewed file.
+# What it keeps, word for word: the title, the intro paragraphs (with their
+# links), any other boxes before the indexes (a dedication), the credits,
+# every heading of the full index (groups, sub-sections and in-table
+# anchors) with its anchor, and for every row its scan file (or none, for a
+# page the archive doesn't have), the second column and the description.
+# The quick index's anchors and each group's download (section archive or
+# PDF) are kept too, so old links (damage.html#q1, progref4061.html#fp)
+# still land somewhere. Nothing is reworded or corrected here.
+#
+# --aliases names other old URLs that are copies of this page; the reader
+# turns them into pages that send the visitor to this one.
 #
 # Only the Ruby standard library is used: the old pages are hand-written,
 # regular HTML, read here with patterns. Anything the patterns don't
@@ -23,32 +28,54 @@ require "yaml"
 require "cgi"
 
 module DocIndex
+  # What the second column of the full index means, where the original page
+  # says so. Damage Numbers: "the second column indicates what models each
+  # page applies to". Elsewhere it is the kind of page (table, Special).
+  KIND_LABEL = { "damage" => "applies to" }.freeze
+
   module_function
 
   def text(html)
-    CGI.unescapeHTML(html.gsub(/<[^>]+>/, "")).gsub(/\s+/, " ").strip
+    CGI.unescapeHTML(html.to_s.gsub(/<[^>]+>/, "")).gsub(/\s+/, " ").strip
   end
 
-  def parse(src, name)
+  def squash(html) = html.gsub(/\s+/, " ").strip
+
+  def box(fieldset)
+    legend = text(fieldset[%r{<legend[^>]*>(.*?)</legend>}m, 1])
+    paras = fieldset.scan(%r{<p>(.*?)</p>}m).map { |(p)| squash(p) }
+    lis = fieldset.scan(%r{<li(?: class="[^"]*")?>(.*?)</li>}m).map { |(li)| text(li) }
+    lis.reject! { |l| l == "CREDITS" }
+    { "legend" => legend, "paragraphs" => paras, "lines" => lis }
+  end
+
+  def parse(src, name, aliases: [])
     front = src[/\A---\n(.*?)\n---\n/m, 1] or abort "#{name}: no front matter"
     title = YAML.safe_load(front)["title"]
     body = src.sub(/\A---\n.*?\n---\n/m, "")
-
-    first = body[%r{<fieldset>(.*?)</fieldset>}m, 1] or abort "#{name}: no intro fieldset"
-    intro = first.scan(%r{<p>(.*?)</p>}m).map { |(p)| p.gsub(/\s+/, " ").strip }
-    credits = first.scan(%r{<li>(.*?)</li>}m).map { |(li)| text(li) }.map do |c|
+    fieldsets = body.scan(%r{<fieldset>.*?</fieldset>}m)
+    idx = fieldsets.index { |f| f.include?("<legend>Indexes</legend>") } or abort "#{name}: no Indexes box"
+    first = box(fieldsets[0])
+    credits = first["lines"].map do |c|
       who, role = c.split(":", 2).map(&:strip)
       { "name" => who, "roles" => role.to_s.split(",").map(&:strip) }
     end
+    extras = fieldsets[1...idx].map { |f| box(f) }
+
+    # titles of anchors, from the Indexes box (e.g. #fp "Production Figures")
+    names = fieldsets[idx].scan(%r{<a href="#([^"]+)">(.*?)</a>}m).to_h { |a, t| [a, text(t)] }
 
     quick = body[%r{<legend id="quick">.*?</fieldset>}m] or abort "#{name}: no quick index"
     full = body[%r{<legend id="full">.*?</fieldset>}m] or abort "#{name}: no full index"
 
-    # quick index: anchor and archive per main group
-    archives = {}
+    downloads = {}
     quick.scan(%r{<h3 id="(q[^"]*)">(.*?)</h3>(.*?)(?=<h3|</fieldset>)}m).each do |id, _h, rest|
-      archives[id.sub(/\Aq/, "")] = rest[%r{href="(zips/[^"]+)"}, 1]
+      ul = rest[%r{\A\s*<ul>(.*?)</ul>}m, 1]
+      next unless ul
+      href = ul[%r{href="([^"]+)"}, 1]
+      downloads[id.sub(/\Aq/, "")] = { "file" => href, "label" => text(ul) } if href
     end
+    quick_ids = quick.scan(/id="([^"]+)"/).flatten.uniq
 
     groups = []
     pages = []
@@ -58,7 +85,7 @@ module DocIndex
       if lvl == "3"
         key = id.sub(/\Af/, "")
         cur = { "id" => key, "anchor" => id, "quick_anchor" => "q#{key}", "title" => text(head),
-                "archive" => archives[key], "sections" => [] }
+                "download" => downloads[key], "sections" => [] }
         groups << cur
         sub = nil
       elsif lvl == "4"
@@ -66,31 +93,50 @@ module DocIndex
         sub = { "anchor" => id, "title" => text(head) }
         cur["sections"] << sub
       elsif row
-        next unless row.include?('class="pageIndex"')
-        abort "#{name}: page row before any group" unless cur
-        file = row[%r{class="pageIndex"><a href="([^"]+)"}, 1] or abort "#{name}: unreadable row: #{text(row)}"
-        label = text(row[%r{class="pageIndex">(.*?)</td>}m, 1])
-        applies = text(row[%r{class="pageType">(.*?)</td>}m, 1].to_s)
-        desc = text(row[%r{class="pageDesc">(.*?)</td>}m, 1].to_s)
-        pages << { "file" => file, "slug" => File.basename(file, ".*"), "label" => label,
-                   "group" => cur["id"], "section" => sub && sub["anchor"],
-                   "applies" => applies, "description" => desc }
+        abort "#{name}: table row before any group" unless cur
+        cells = row.scan(%r{<td([^>]*)>(.*?)</td>}m)
+        next if cells.empty?
+        abort "#{name}: row with #{cells.size} cells: #{text(row)}" unless cells.size == 3
+        first_attrs, first_cell = cells[0]
+        if (anchor = first_attrs[/id="([^"]+)"/, 1])
+          # an anchor inside a table starts a section (e.g. #fp)
+          sub = { "anchor" => anchor, "title" => names[anchor] || text(first_cell) }
+          cur["sections"] << sub
+        end
+        file = first_cell[%r{<a href="([^"]+)"}, 1]
+        label = text(first_cell)
+        entry = { "label" => label, "group" => cur["id"], "section" => sub && sub["anchor"],
+                  "kind" => text(cells[1][1]), "description" => text(cells[2][1]) }
+        if file
+          entry = { "file" => file, "slug" => File.basename(file, ".*") }.merge(entry)
+        else
+          entry["missing"] = true # listed in the original, but the archive has no scan
+        end
+        pages << entry
       end
     end
     groups.each { |g| g.delete("sections") if g["sections"].empty? }
+    groups.each { |g| g.delete("download") unless g["download"] }
+    slugs = pages.filter_map { |p| p["slug"] }
+    abort "#{name}: two rows share a scan: #{slugs.tally.select { |_, n| n > 1 }.keys}" if slugs.uniq.size != slugs.size
+
     { "name" => name, "title" => title, "source" => "src/_docs_originals/#{name}.html",
-      "intro" => intro, "credits" => credits, "groups" => groups, "pages" => pages }
+      "kind_label" => KIND_LABEL[name], "aliases" => aliases, "intro" => first["paragraphs"],
+      "credits" => credits, "boxes" => extras, "quick_anchors" => quick_ids,
+      "groups" => groups, "pages" => pages }
   end
 end
 
 if $PROGRAM_NAME == __FILE__
-  name = ARGV[0] or abort "usage: extract-index.rb NAME (e.g. damage)"
+  name = ARGV[0] or abort "usage: extract-index.rb NAME [--aliases a,b]"
+  aliases = (i = ARGV.index("--aliases")) ? ARGV[i + 1].to_s.split(",") : []
   root = File.expand_path("../..", __dir__)
   src = File.read(File.join(root, "src/_docs_originals/#{name}.html"))
-  data = DocIndex.parse(src, name)
+  data = DocIndex.parse(src, name, aliases: aliases)
   out = File.join(root, "src/_data/docs/#{name}.yml")
-  File.write(out, "# Generated by scripts/docs/extract-index.rb #{name} from #{data['source']}.\n" \
+  File.write(out, "# Generated by scripts/docs/extract-index.rb from #{data['source']}.\n" \
                   "# Don't edit by hand: rerun the script. scripts/docs/check-index.rb compares it with the original.\n" +
                   data.to_yaml(line_width: -1))
-  puts "#{out}: #{data['groups'].size} groups, #{data['pages'].size} pages, #{data['credits'].size} credits"
+  scans = data["pages"].count { |p| p["file"] }
+  puts "#{out}: #{data['groups'].size} groups, #{scans} scans, #{data['pages'].size - scans} listed without a scan, #{data['credits'].size} credits"
 end

@@ -51,7 +51,8 @@ module DocsReader
       origin = site.config["scans_base_url"] || ""
       origin = "#{origin}/" unless origin.empty? || origin.end_with?("/")
       docs.each do |name, doc|
-        pages = doc["pages"]
+        listed = doc["pages"]
+        pages = listed.select { |p| p["file"] } # rows without a scan stay on the home page only
         groups = doc["groups"]
         sizes = {}
         img_dir = local && File.join(local, name)
@@ -65,6 +66,7 @@ module DocsReader
           end
         end
         by_group = pages.group_by { |p| p["group"] }
+        listed_by_group = listed.group_by { |p| p["group"] }
         total = pages.size
         pages.each_with_index do |p, i|
           g = groups.find { |x| x["id"] == p["group"] }
@@ -85,7 +87,8 @@ module DocsReader
             "prev" => i.positive? ? pages[i - 1] : nil, "next" => pages[i + 1],
             "index" => i + 1, "total" => total, "group_index" => gi + 1, "group_total" => gp.size,
             "group_pages" => gp, "img" => img_for.call(p["slug"]), "img_w" => w, "img_h" => h, "img_original" => orig_img,
-            "original" => "#{origin}#{p['file']}", "archive" => g["archive"] && "#{origin}#{g['archive']}"
+            "original" => "#{origin}#{p['file']}", "download" => g["download"] && "#{origin}#{g['download']['file']}",
+            "kind_label" => doc["kind_label"]
           }
           pg = Page.new(site, "#{name}-p", "#{p['slug']}.html", data)
           pg.content = "{% include doc-page.html %}"
@@ -95,7 +98,7 @@ module DocsReader
         home_data = {
           "layout" => "site", "nav" => "library", "title" => doc["title"], "doc_home" => true,
           "scripts" => ["assets/doc-reader.js"], "doc" => doc,
-          "origin" => origin, "pages_by_group" => by_group
+          "origin" => origin, "pages_by_group" => listed_by_group, "scan_count" => pages.size
         }
         if home
           home.data.merge!(home_data)
@@ -104,6 +107,15 @@ module DocsReader
           hp = Page.new(site, "", "#{name}.html", home_data)
           hp.content = "{% include doc-home.html %}"
           site.pages << hp
+        end
+        # old URLs that were copies of this page now send the visitor here,
+        # keeping the part after # (an anchor on the old page)
+        (doc["aliases"] || []).each do |a|
+          old = site.pages.find { |x| x.url == "/#{a}.html" }
+          site.pages.delete(old) if old
+          ap = Page.new(site, "", "#{a}.html", { "layout" => nil, "target" => "#{name}.html", "doc_title" => doc["title"], "sitemap" => false })
+          ap.content = "{% include doc-alias.html %}"
+          site.pages << ap
         end
         next unless img_dir && !base && File.directory?(img_dir)
 
