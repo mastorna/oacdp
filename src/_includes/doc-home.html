@@ -10,10 +10,17 @@
   <p class="dr-crumbs"><a href="library.html">Library</a> <span aria-hidden="true">›</span> {{ doc.title | escape }}</p>
   <header class="dr-head">
     <div class="dr-head-text">
-      <span class="st-kicker">Scanned document · {{ doc.pages.size }} pages</span>
+      <span class="st-kicker">Scanned document · {{ page.scan_count }} scans</span>
       <h1>{{ doc.title | escape }}</h1>
       {%- for para in doc.intro %}
       <p{% if forloop.first %} class="dr-intro-first"{% endif %}>{{ para }}</p>
+      {%- endfor %}
+      {%- for b in doc.boxes %}
+      <div class="dr-box">
+        <h2>{{ b.legend | escape }}</h2>
+        {%- for para in b.paragraphs %}<p>{{ para }}</p>{% endfor %}
+        {%- for l in b.lines %}<p class="dr-sig">{{ l | escape }}</p>{% endfor %}
+      </div>
       {%- endfor %}
       <p class="dr-note">The text above is the archive's original introduction to this document.</p>
     </div>
@@ -25,7 +32,7 @@
         <dd>{{ c.roles | join: ", " | escape }}</dd>
         {%- endfor %}
       </dl>
-      <p class="dr-first"><a class="st-btn st-btn-red" href="{{ doc.name }}-p/{{ doc.pages.first.slug }}.html">Start reading</a></p>
+      <p class="dr-first">{%- assign firstscan = doc.pages | where_exp: "x", "x.file" | first %}<a class="st-btn st-btn-red" href="{{ doc.name }}-p/{{ firstscan.slug }}.html">Start reading</a></p>
     </aside>
   </header>
 
@@ -35,7 +42,7 @@
       <h2 id="dr-contents-h">Contents</h2>
       <div class="dr-find" hidden>
         <label for="dr-q" class="st-vh">Search the contents</label>
-        <input id="dr-q" class="st-search dr-q" type="search" placeholder="Search the contents, e.g. crankcase" autocomplete="off">
+        <input id="dr-q" class="st-search dr-q" type="search" placeholder="Search the contents" autocomplete="off">
         <span class="dr-count" aria-live="polite"></span>
       </div>
     </div>
@@ -50,7 +57,7 @@
       <span id="{{ g.quick_anchor }}"></span>
       <div class="dr-group-head">
         <h3>{{ g.title | escape }}</h3>
-        <span class="dr-muted">{{ gp.size }} page{% if gp.size != 1 %}s{% endif %}{% if g.archive %} · <a href="{{ o }}{{ g.archive }}">Download all ({{ g.archive | split: "." | last }}, on oacdp.org)</a>{% endif %}</span>
+        <span class="dr-muted">{{ gp.size }} {% if gp.size != 1 %}entries{% else %}entry{% endif %}{% if g.download %} · <a href="{{ o }}{{ g.download.file }}">Download this group ({{ g.download.file | split: "." | last | upcase }}, on oacdp.org)</a>{% endif %}</span>
       </div>
       {%- assign cur_sec = nil %}
       {%- assign sec_title = "" %}
@@ -64,7 +71,7 @@
         <h4 class="dr-sec" id="{{ s.anchor }}">{{ s.title | escape }}</h4>
         <ol class="dr-list">
         {%- endif %}
-        <li data-text="{{ p.description | downcase | escape }} {{ p.applies | downcase }} {{ p.label }} {{ sec_title | escape }} {{ g.title | downcase | escape }}"><a href="{{ doc.name }}-p/{{ p.slug }}.html"><span class="dr-label st-num">{{ p.label }}</span><span class="dr-desc">{% if p.description != "" %}{{ p.description | escape }}{% else %}<span class="dr-muted">no description</span>{% endif %}</span>{% if p.applies != "" and p.applies != "all" %}<span class="dr-applies">{{ p.applies | escape }}</span>{% endif %}</a></li>
+        <li data-text="{{ p.description | downcase | escape }} {{ p.kind | downcase }} {{ p.label | downcase }} {{ sec_title | escape }} {{ g.title | downcase | escape }}">{% if p.file %}<a href="{{ doc.name }}-p/{{ p.slug }}.html">{% else %}<span class="dr-gone">{% endif %}<span class="dr-label st-num">{{ p.label }}</span><span class="dr-desc">{% if p.description != "" %}{{ p.description | escape }}{% else %}<span class="dr-muted">no description</span>{% endif %}{% unless p.file %} <em class="dr-muted">(no scan in the archive)</em>{% endunless %}</span>{% if doc.kind_label and p.kind != "" and p.kind != "all" %}<span class="dr-applies">{{ p.kind | escape }}</span>{% endif %}{% if p.file %}</a>{% else %}</span>{% endif %}</li>
       {%- endfor %}
       </ol>
     </div>
@@ -74,6 +81,6 @@
 
   <section class="dr-about-index" aria-labelledby="dr-src-h">
     <h2 id="dr-src-h">About this index</h2>
-    <p>The page numbers, descriptions and "applies to" labels are the archive's original index, unchanged. A label other than "all" says which models a page is for, as the original index wrote it. Each page opens in the reader; the original scans and section archives stay on oacdp.org.</p>
+    <p>The page numbers and descriptions{% if doc.kind_label %} and "{{ doc.kind_label }}" labels{% endif %} are the archive's original index, unchanged.{% if doc.kind_label == "applies to" %} A label other than "all" says which models a page is for, as the original index wrote it.{% endif %} Each page opens in the reader; the original scans and downloads stay on oacdp.org.</p>
   </section>
 </div>

@@ -1,0 +1,15 @@
+{%- comment -%} An old URL that was a copy of a document page (src/_plugins/docs_reader.rb): sends the visitor to the document's page, keeping any #anchor. {%- endcomment -%}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ page.doc_title | escape }} · OACDP</title>
+<link rel="canonical" href="{{ page.target }}">
+<meta name="robots" content="noindex">
+<script>location.replace("{{ page.target }}" + location.hash);</script>
+<meta http-equiv="refresh" content="0; url={{ page.target }}">
+</head>
+<body>
+<p>This page has moved to <a href="{{ page.target }}">{{ page.doc_title | escape }}</a>.</p>
+</body>
+</html>

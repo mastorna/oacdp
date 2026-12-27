@@ -90,7 +90,7 @@
     // reading size: the page as wide as the frame, up to about a printed
     // page's width on a desktop, so the text is readable straight away
     var r = stage.getBoundingClientRect(), n = nat();
-    s = Math.min(r.width, 980) / n.w; minS = Math.min(s, r.height / n.h) * 0.8; x = 0; y = 0; apply();
+    s = Math.min(r.width, n.w > n.h ? 2000 : 980) / n.w; minS = Math.min(s, r.height / n.h) * 0.8; x = 0; y = 0; apply();
   };
   var start = read;
   if (img.complete) start(); else img.addEventListener("load", start);
