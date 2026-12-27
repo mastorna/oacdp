@@ -232,7 +232,9 @@ module PartsPreview
       end
       page_info = lambda do |n|
         p = pages[n]
-        { "pdf" => n, "label" => p["printed_page"] || "PDF #{n}", "type" => p["page_type"],
+        # a drawing that prints no page number (PDF 106, the Illustration 7 fold-out) is named for what it is
+        unnumbered = p["page_type"] == "drawing" ? (p["fold_out"] ? "Fold-out drawing" : "Drawing") : "PDF #{n}"
+        { "pdf" => n, "label" => p["printed_page"] || unnumbered, "type" => p["page_type"],
           "fold_out" => p["fold_out"], "w" => p["image_px"][0], "h" => p["image_px"][1],
           "img" => scan_url.call(n) }
       end
