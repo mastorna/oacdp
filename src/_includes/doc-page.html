@@ -1,0 +1,53 @@
+{%- comment -%}
+  One page of a scanned document in the reader (src/_plugins/docs_reader.rb).
+  Works without JavaScript: the image, previous/next and the group's pages
+  are plain links. assets/doc-reader.js adds zoom, drag, keys and swipe.
+{%- endcomment -%}
+{%- assign p = page.pg -%}
+{%- assign d = page.doc -%}
+{%- assign g = page.group -%}
+{%- capture gshort %}{{ g.title | remove: "Main Group " }}{% endcapture -%}
+<div class="st-wrap dr-page">
+  <p class="dr-crumbs"><a href="../library.html">Library</a> <span aria-hidden="true">›</span>
+    <a href="../{{ d.name }}.html">{{ d.title | escape }}</a> <span aria-hidden="true">›</span>
+    <a href="../{{ d.name }}.html#{{ g.anchor }}">{{ g.title | escape }}</a>{% if page.section %} <span aria-hidden="true">›</span> <a href="../{{ d.name }}.html#{{ page.section.anchor }}">{{ page.section.title | escape }}</a>{% endif %}</p>
+
+  <div class="dr-page-head">
+    <div>
+      <h1>{% if p.description != "" %}{{ p.description | escape }}{% else %}Page {{ p.label }}{% endif %}</h1>
+      <p class="dr-meta"><span class="st-num">Page {{ p.label }}</span> of {{ g.title | escape }}{% if p.applies != "" and p.applies != "all" %} · applies to <strong>{{ p.applies | escape }}</strong>{% endif %} · <span class="st-num">{{ page.group_index }}</span> of <span class="st-num">{{ page.group_total }}</span> in {% if page.section %}{{ page.section.title | escape }}{% else %}this group{% endif %}</p>
+    </div>
+    <nav class="dr-step" aria-label="Previous and next page">
+      {%- if page.prev %}<a class="dr-stepbtn" rel="prev" href="{{ page.prev.slug }}.html" data-key="prev"><span aria-hidden="true">←</span> Previous</a>{% else %}<span class="dr-stepbtn dr-off" aria-disabled="true">← Previous</span>{% endif %}
+      {%- if page.next %}<a class="dr-stepbtn" rel="next" href="{{ page.next.slug }}.html" data-key="next">Next <span aria-hidden="true">→</span></a>{% else %}<span class="dr-stepbtn dr-off" aria-disabled="true">Next →</span>{% endif %}
+    </nav>
+  </div>
+
+  <figure class="dr-figure">
+    <div class="dr-tools" hidden>
+      <button type="button" class="dr-btn" data-z="in" aria-label="Zoom in">+</button>
+      <button type="button" class="dr-btn" data-z="out" aria-label="Zoom out">−</button>
+      <button type="button" class="dr-btn dr-btn-w" data-z="read">Read</button>
+      <button type="button" class="dr-btn dr-btn-w" data-z="fit" aria-label="Fit the whole page">Fit</button>
+      <button type="button" class="dr-btn dr-btn-w" data-z="full" aria-pressed="false">Full screen</button>
+    </div>
+    <div class="dr-stage" tabindex="0" aria-label="Scan of page {{ p.label }}. Drag or scroll to move, plus and minus to zoom, arrow keys for the previous or next page.">
+      {%- if page.img %}
+      <img class="dr-img" src="{{ page.img }}"{% if page.img_w %} width="{{ page.img_w }}" height="{{ page.img_h }}"{% endif %} alt="Scan of page {{ p.label }} of {{ d.title | escape }}: {{ p.description | escape }}" decoding="async">
+      {%- else %}
+      <p class="dr-missing">This copy of the site has no web image of this page. <a href="{{ page.original }}">Open the original scan on oacdp.org</a>.</p>
+      {%- endif %}
+    </div>
+    <figcaption class="dr-cap">{% if page.img_original %}The archive's original scan.{% else %}Web copy of the archive's scan, made smaller for the screen; nothing on the page was changed.{% endif %} <a href="{{ page.original }}">Original full-size scan</a>{% if page.archive %} · <a href="{{ page.archive }}">this group's archive</a>{% endif %} (on oacdp.org).</figcaption>
+  </figure>
+
+  {%- capture strip %}{% if page.section %}{{ g.title }}: {{ page.section.title }}{% else %}{{ g.title }}{% endif %}{% endcapture %}
+  <nav class="dr-tabs" aria-label="Pages in {{ strip | escape }}">
+    <h2 class="dr-tabs-h">{{ strip | escape }}</h2>
+    <ol>
+      {%- for q in page.group_pages %}
+      <li><a href="{{ q.slug }}.html"{% if q.slug == p.slug %} aria-current="page"{% endif %} title="{{ q.description | escape }}"><span class="st-num">{{ q.label }}</span> <span class="dr-tab-d">{{ q.description | escape }}</span></a></li>
+      {%- endfor %}
+    </ol>
+  </nav>
+</div>
