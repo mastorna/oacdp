@@ -66,10 +66,10 @@ body.pp { margin: 0; background: var(--pp-ground); color: var(--pp-ink);
 
 /* group tabs */
 .pp-gnav-wrap { padding-top: 22px; }
-.pp-gnav { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; border-top: 1px solid var(--pp-line2);
+/* every group in view: tiles wrap onto more rows instead of scrolling sideways */
+.pp-gnav { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 4px; border-top: 1px solid var(--pp-line2);
   border-bottom: 1px solid var(--pp-line2); padding: 6px 0; }
-.pp-gnav::-webkit-scrollbar { display: none; }
-.pp-grp { position: relative; display: flex; flex-direction: column; gap: 6px; flex: 1 0 112px; padding: 12px 14px 16px;
+.pp-grp { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 12px 14px 16px;
   text-decoration: none; min-height: 44px; transition: background-color .3s var(--pp-ease); }
 .pp-grp::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 4px; height: 3px; background: var(--pp-red);
   transform: scaleX(0); transform-origin: left; transition: transform .4s var(--pp-ease); }
@@ -79,6 +79,7 @@ body.pp { margin: 0; background: var(--pp-ground); color: var(--pp-ink);
 .pp-gnum { font-size: 30px; font-weight: 300; line-height: 1; transition: transform .4s var(--pp-ease); }
 .pp-grp:hover .pp-gnum { transform: translateY(-3px); }
 .pp-gname { font-size: 14px; line-height: 1.25; }
+@media (max-width: 560px) { .pp-gnav { grid-template-columns: repeat(3, 1fr); } .pp-gnum { font-size: 24px; } .pp-grp { padding: 10px 10px 14px; } }
 
 /* titles */
 .pp-main { padding-top: 28px; padding-bottom: 56px; }
