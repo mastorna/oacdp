@@ -63,7 +63,7 @@ pages:
     footer:
   stamp_status: unverified
 - pdf_page: 636
-  printed_page:
+  printed_page: 9-62a
   revision_stamp: Typ 2 27/67
   stamp_readings:
     pdf_text:
@@ -83,6 +83,10 @@ positions:
 - id: ill55-k1
   label: Key 1
   key: 1
+  status: suggested
+- id: ill55-k2
+  label: Key 2
+  key: 2
   status: suggested
 - id: ill55-k3
   label: Key 3
@@ -176,6 +180,10 @@ positions:
   label: Key 25
   key: 25
   status: suggested
+- id: ill55-k26
+  label: Key 26
+  key: 26
+  status: suggested
 - id: ill55-k27
   label: Key 27
   key: 27
@@ -261,8 +269,8 @@ rows:
   key: 1
   key_prefix:
   marker:
-  part_no: 111 953 011 E
-  part_no_norm: 111953011E
+  part_no: 111 953 021 E
+  part_no_norm: 111953021E
   description: Direction Indicator
   quantity: '2'
   applicability: up to Chassis No. 614 455
@@ -323,6 +331,14 @@ rows:
       text: 1 111 953 011 E Direction Indicator up to Chassis No. 614455 .... 2
       continuation: 2 no longer available
       min_conf: 362
+    claude_page:
+      key: '1'
+      part_no: 111 953 021 E
+      description: Direction indicator up to Chassis No. 614 455
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: 'description: bold type has lost the i-dots; first letter of ''indicator'' could be capital ''I'' or lowercase ''i'''
   disagreements: []
   confidence: readings agree
   confidence_reasons:
@@ -334,11 +350,56 @@ rows:
   main_group: '9'
   illustration: '55'
   cross_edition: not_available
-- id: ill55-9-59-02
+  source: claude_page
+- id: ill55-9-59-c02
   edition: vw-tpl-1963-08
   printed_page: 9-59
   pdf_page: 632
   row_order: 2
+  key: 2
+  key_prefix:
+  marker:
+  part_no:
+  part_no_norm: ''
+  description: no longer available
+  quantity:
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill55-k2
+  position_status: suggested
+  bbox_px:
+  bbox_source:
+  readings:
+    claude_page:
+      key: '2'
+      part_no: ''
+      description: no longer available
+      more: []
+      quantity: ''
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: needs checking
+  confidence_reasons:
+  - claude_page_only
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '55'
+  cross_edition: not_available
+  source: claude_page
+- id: ill55-9-59-02
+  edition: vw-tpl-1963-08
+  printed_page: 9-59
+  pdf_page: 632
+  row_order: 3
   key:
   key_prefix:
   marker:
@@ -353,7 +414,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill55-k1
+  position: ill55-k2
   position_status: suggested
   bbox_px:
   - 292
@@ -418,7 +479,7 @@ rows:
   edition: vw-tpl-1963-08
   printed_page: 9-59
   pdf_page: 632
-  row_order: 3
+  row_order: 4
   key: 3
   key_prefix:
   marker:
@@ -479,83 +540,6 @@ rows:
   confidence: needs checking
   confidence_reasons:
   - part_no_differs
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '55'
-  cross_edition: not_available
-- id: ill55-9-59-04
-  edition: vw-tpl-1963-08
-  printed_page: 9-59
-  pdf_page: 632
-  row_order: 4
-  key:
-  key_prefix:
-  marker:
-  part_no: 144 281
-  part_no_norm: '144281'
-  description:
-  quantity:
-  applicability: Ns
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill55-k3
-  position_status: suggested
-  bbox_px:
-  - 687
-  - 1047
-  - 2418
-  - 1186
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-    tesseract:
-      key: 1
-      key_prefix:
-      marker:
-      part_no: 144 281
-      description:
-      quantity:
-      applicability: Ns
-      applicability_inline: false
-      type_and_model:
-      text: cup to Ch No. 1 144 281
-      continuation: Ns
-      min_conf: 802
-    third:
-      key: 1
-      key_prefix:
-      marker:
-      part_no: 144 281
-      description:
-      quantity:
-      applicability: ce
-      applicability_inline: false
-      type_and_model: "~"
-      text: oe vup to Cr No. 1 144 281
-      continuation: |-
-        ce
-        ~
-      min_conf: 432
-    key_column:
-      conf: -1
-      cell_px:
-      - 333
-      - 1041
-      - 403
-      - 1142
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - only_tesseract
-  - bad_shape
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -646,77 +630,11 @@ rows:
   main_group: '9'
   illustration: '55'
   cross_edition: not_available
-- id: ill55-9-59-06
-  edition: vw-tpl-1963-08
-  printed_page: 9-59
-  pdf_page: 632
-  row_order: 6
-  key:
-  key_prefix:
-  marker:
-  part_no: 216 190 000
-  part_no_norm: '216190000'
-  description:
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill55-k3
-  position_status: suggested
-  bbox_px:
-  - 38
-  - 1259
-  - 2418
-  - 1347
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 216 190 000
-      description:
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: MA up to Chassis No. 216 190 000
-      continuation:
-      min_conf: 103
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: 216 190 000
-      description:
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: ww up to Chassis No. 216 190 000
-      continuation:
-      min_conf: 104
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons:
-  - two_of_three_readings
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '55'
-  cross_edition: not_available
 - id: ill55-9-59-07
   edition: vw-tpl-1963-08
   printed_page: 9-59
   pdf_page: 632
-  row_order: 7
+  row_order: 6
   key:
   key_prefix:
   marker:
@@ -815,7 +733,7 @@ rows:
   edition: vw-tpl-1963-08
   printed_page: 9-59
   pdf_page: 632
-  row_order: 8
+  row_order: 7
   key:
   key_prefix:
   marker:
@@ -896,7 +814,7 @@ rows:
   edition: vw-tpl-1963-08
   printed_page: 9-59
   pdf_page: 632
-  row_order: 9
+  row_order: 8
   key:
   key_prefix:
   marker:
@@ -994,7 +912,7 @@ rows:
   edition: vw-tpl-1963-08
   printed_page: 9-59
   pdf_page: 632
-  row_order: 10
+  row_order: 9
   key:
   key_prefix:
   marker:
@@ -1087,7 +1005,7 @@ rows:
   edition: vw-tpl-1963-08
   printed_page: 9-59
   pdf_page: 632
-  row_order: 11
+  row_order: 10
   key: 4
   key_prefix:
   marker:
@@ -1160,86 +1078,11 @@ rows:
   main_group: '9'
   illustration: '55'
   cross_edition: not_available
-- id: ill55-9-59-12
-  edition: vw-tpl-1963-08
-  printed_page: 9-59
-  pdf_page: 632
-  row_order: 12
-  key:
-  key_prefix:
-  marker:
-  part_no: 144 282
-  part_no_norm: '144282'
-  description:
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill55-k4
-  position_status: suggested
-  bbox_px:
-  - 29
-  - 2199
-  - 2418
-  - 2283
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-    tesseract:
-      key: 1
-      key_prefix:
-      marker:
-      part_no: 144 282
-      description:
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: NL from Chassis No. 1 144 282
-      continuation:
-      min_conf: 99
-    third:
-      key: 1
-      key_prefix:
-      marker:
-      part_no: 144 282
-      description:
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: NE oe - from Chassis No. 1 144 282
-      continuation:
-      min_conf: 84
-    key_column:
-      conf: -1
-      cell_px:
-      - 333
-      - 2193
-      - 403
-      - 2289
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - only_tesseract
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '55'
-  cross_edition: not_available
 - id: ill55-9-59-13
   edition: vw-tpl-1963-08
   printed_page: 9-59
   pdf_page: 632
-  row_order: 13
+  row_order: 11
   key:
   key_prefix:
   marker:
@@ -1316,7 +1159,7 @@ rows:
   edition: vw-tpl-1963-08
   printed_page: 9-59
   pdf_page: 632
-  row_order: 14
+  row_order: 12
   key:
   key_prefix:
   marker:
@@ -1393,7 +1236,7 @@ rows:
   edition: vw-tpl-1963-08
   printed_page: 9-59
   pdf_page: 632
-  row_order: 15
+  row_order: 13
   key: 5
   key_prefix:
   marker:
@@ -1470,7 +1313,7 @@ rows:
   edition: vw-tpl-1963-08
   printed_page: 9-59
   pdf_page: 632
-  row_order: 16
+  row_order: 14
   key:
   key_prefix:
   marker:
@@ -1550,7 +1393,7 @@ rows:
   edition: vw-tpl-1963-08
   printed_page: 9-59
   pdf_page: 632
-  row_order: 17
+  row_order: 15
   key:
   key_prefix:
   marker:
@@ -1629,7 +1472,7 @@ rows:
   edition: vw-tpl-1963-08
   printed_page: 9-59
   pdf_page: 632
-  row_order: 18
+  row_order: 16
   key:
   key_prefix:
   marker:
@@ -1702,6 +1545,227 @@ rows:
   main_group: '9'
   illustration: '55'
   cross_edition: not_available
+- id: ill55-9-59-04
+  edition: vw-tpl-1963-08
+  printed_page: 9-59
+  pdf_page: 632
+  row_order: 17
+  key:
+  key_prefix:
+  marker:
+  part_no: 144 281
+  part_no_norm: '144281'
+  description:
+  quantity:
+  applicability: Ns
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill55-k5
+  position_status: suggested
+  bbox_px:
+  - 687
+  - 1047
+  - 2418
+  - 1186
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+    tesseract:
+      key: 1
+      key_prefix:
+      marker:
+      part_no: 144 281
+      description:
+      quantity:
+      applicability: Ns
+      applicability_inline: false
+      type_and_model:
+      text: cup to Ch No. 1 144 281
+      continuation: Ns
+      min_conf: 802
+    third:
+      key: 1
+      key_prefix:
+      marker:
+      part_no: 144 281
+      description:
+      quantity:
+      applicability: ce
+      applicability_inline: false
+      type_and_model: "~"
+      text: oe vup to Cr No. 1 144 281
+      continuation: |-
+        ce
+        ~
+      min_conf: 432
+    key_column:
+      conf: -1
+      cell_px:
+      - 333
+      - 1041
+      - 403
+      - 1142
+  disagreements:
+  - part_no
+  confidence: needs checking
+  confidence_reasons:
+  - only_tesseract
+  - bad_shape
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '55'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
+- id: ill55-9-59-06
+  edition: vw-tpl-1963-08
+  printed_page: 9-59
+  pdf_page: 632
+  row_order: 18
+  key:
+  key_prefix:
+  marker:
+  part_no: 216 190 000
+  part_no_norm: '216190000'
+  description:
+  quantity:
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill55-k5
+  position_status: suggested
+  bbox_px:
+  - 38
+  - 1259
+  - 2418
+  - 1347
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 216 190 000
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: MA up to Chassis No. 216 190 000
+      continuation:
+      min_conf: 103
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 216 190 000
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ww up to Chassis No. 216 190 000
+      continuation:
+      min_conf: 104
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons:
+  - two_of_three_readings
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '55'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
+- id: ill55-9-59-12
+  edition: vw-tpl-1963-08
+  printed_page: 9-59
+  pdf_page: 632
+  row_order: 19
+  key:
+  key_prefix:
+  marker:
+  part_no: 144 282
+  part_no_norm: '144282'
+  description:
+  quantity:
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill55-k5
+  position_status: suggested
+  bbox_px:
+  - 29
+  - 2199
+  - 2418
+  - 2283
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+    tesseract:
+      key: 1
+      key_prefix:
+      marker:
+      part_no: 144 282
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: NL from Chassis No. 1 144 282
+      continuation:
+      min_conf: 99
+    third:
+      key: 1
+      key_prefix:
+      marker:
+      part_no: 144 282
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: NE oe - from Chassis No. 1 144 282
+      continuation:
+      min_conf: 84
+    key_column:
+      conf: -1
+      cell_px:
+      - 333
+      - 2193
+      - 403
+      - 2289
+  disagreements:
+  - part_no
+  confidence: needs checking
+  confidence_reasons:
+  - only_tesseract
+  - bad_shape
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '55'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill55-9-60-01
   edition: vw-tpl-1963-08
   printed_page: 9-60
@@ -6503,7 +6567,7 @@ rows:
   cross_edition: not_available
 - id: ill55-p636-01
   edition: vw-tpl-1963-08
-  printed_page:
+  printed_page: 9-62a
   pdf_page: 636
   row_order: 1
   key:
@@ -6601,79 +6665,11 @@ rows:
   main_group: '9'
   illustration: '55'
   cross_edition: not_available
-- id: ill55-p636-02
-  edition: vw-tpl-1963-08
-  printed_page:
-  pdf_page: 636
-  row_order: 2
-  key:
-  key_prefix:
-  marker:
-  part_no: '466'
-  part_no_norm: '466'
-  description: silver beige
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill55-k16
-  position_status: suggested
-  bbox_px:
-  - 487
-  - 605
-  - 2422
-  - 694
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: '466'
-      description: silver beige
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: Qél - 7/65 466 silver beige
-      continuation:
-      min_conf: 539
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: '466'
-      description: silver beige
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: Wél - 7/65 466 silver beige
-      continuation:
-      min_conf: 540
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - only_tesseract
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '55'
-  cross_edition: not_available
 - id: ill55-p636-03
   edition: vw-tpl-1963-08
-  printed_page:
+  printed_page: 9-62a
   pdf_page: 636
-  row_order: 3
+  row_order: 2
   key: 17
   key_prefix:
   marker:
@@ -6779,9 +6775,9 @@ rows:
   cross_edition: not_available
 - id: ill55-p636-04
   edition: vw-tpl-1963-08
-  printed_page:
+  printed_page: 9-62a
   pdf_page: 636
-  row_order: 4
+  row_order: 3
   key:
   key_prefix:
   marker:
@@ -6854,173 +6850,11 @@ rows:
   main_group: '9'
   illustration: '55'
   cross_edition: not_available
-- id: ill55-p636-05
-  edition: vw-tpl-1963-08
-  printed_page:
-  pdf_page: 636
-  row_order: 5
-  key:
-  key_prefix:
-  marker:
-  part_no: '041'
-  part_no_norm: '041'
-  description: black
-  quantity:
-  applicability: 8/65 - 466 silver beige
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill55-k17
-  position_status: suggested
-  bbox_px:
-  - 0
-  - 1059
-  - 2422
-  - 1150
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: '041'
-      description: black
-      quantity:
-      applicability: 8/65 - 466 silver beige
-      applicability_inline: false
-      type_and_model:
-      text: 8/65 041 black
-      continuation: 8/65 - 466 silver beige
-      min_conf: 541
-    tesseract:
-      key: 65
-      key_prefix:
-      marker:
-      part_no: '041'
-      description: black
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: ': " a65 - 041 black'
-      continuation:
-      min_conf: 7
-    third:
-      key: 65
-      key_prefix:
-      marker:
-      part_no: '041'
-      description: black
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: ": 65 - 041 black"
-      continuation:
-      min_conf: 7
-    key_column:
-      conf: -1
-      cell_px:
-      - 321
-      - 1053
-      - 409
-      - 1154
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - bad_shape
-  - colour_date_lines
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '55'
-  cross_edition: not_available
-- id: ill55-p636-06
-  edition: vw-tpl-1963-08
-  printed_page:
-  pdf_page: 636
-  row_order: 6
-  key:
-  key_prefix:
-  marker:
-  part_no: '466'
-  part_no_norm: '466'
-  description: silver beige
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill55-k17
-  position_status: suggested
-  bbox_px:
-  - 488
-  - 1103
-  - 2422
-  - 1192
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-    tesseract:
-      key: 65
-      key_prefix:
-      marker:
-      part_no: '466'
-      description: silver beige
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 65 ~ 466 silver beige
-      continuation:
-      min_conf: 542
-    third:
-      key: 65
-      key_prefix:
-      marker:
-      part_no: '466'
-      description: silver beige
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: B65 ~ 466 silver beige
-      continuation:
-      min_conf: 542
-    key_column:
-      conf: -1
-      cell_px:
-      - 321
-      - 1097
-      - 409
-      - 1198
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - only_tesseract
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '55'
-  cross_edition: not_available
 - id: ill55-p636-07
   edition: vw-tpl-1963-08
-  printed_page:
+  printed_page: 9-62a
   pdf_page: 636
-  row_order: 7
+  row_order: 4
   key: 18
   key_prefix:
   marker:
@@ -7106,162 +6940,11 @@ rows:
   main_group: '9'
   illustration: '55'
   cross_edition: not_available
-- id: ill55-p636-08
-  edition: vw-tpl-1963-08
-  printed_page:
-  pdf_page: 636
-  row_order: 8
-  key:
-  key_prefix:
-  marker:
-  part_no: 117 902
-  part_no_norm: '117902'
-  description: up to 614 455
-  quantity:
-  applicability: 3/55 - 5/60 041 black
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill55-k18
-  position_status: suggested
-  bbox_px:
-  - 40
-  - 1255
-  - 2422
-  - 1390
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-    tesseract:
-      key: 20
-      key_prefix:
-      marker:
-      part_no: 117 902
-      description: up to 614 455
-      quantity:
-      applicability: 3/55 - 5/60 041 black
-      applicability_inline: false
-      type_and_model:
-      text: NL from Chassis No. 20 — 117 902 up to 614 455
-      continuation: 3/55 - 5/60 041 black
-      min_conf: 101
-    third:
-      key: 20
-      key_prefix:
-      marker:
-      part_no: 117 902
-      description: up to 614 455
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: QL from Chassis No. 20 - 117 902 up to 614 455
-      continuation:
-      min_conf: 101
-    key_column:
-      conf: -1
-      cell_px:
-      - 321
-      - 1249
-      - 409
-      - 1350
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - only_tesseract
-  - bad_shape
-  - colour_date_lines
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '55'
-  cross_edition: not_available
-- id: ill55-p636-09
-  edition: vw-tpl-1963-08
-  printed_page:
-  pdf_page: 636
-  row_order: 9
-  key:
-  key_prefix:
-  marker:
-  part_no: 7860  471
-  part_no_norm: '7860471'
-  description: stone beige
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill55-k18
-  position_status: suggested
-  bbox_px:
-  - 487
-  - 1354
-  - 2422
-  - 1443
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-    tesseract:
-      key: 8
-      key_prefix:
-      marker:
-      part_no: 7860  471
-      description: stone beige
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: as8- 7860 © 471° stone beige
-      continuation:
-      min_conf: 554
-    third:
-      key: 8
-      key_prefix:
-      marker:
-      part_no: 760  471
-      description: stone beige
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: es8- 760 - 471° stone beige
-      continuation:
-      min_conf: 554
-    key_column:
-      conf: -1
-      cell_px:
-      - 321
-      - 1348
-      - 409
-      - 1449
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - only_tesseract
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '55'
-  cross_edition: not_available
 - id: ill55-p636-10
   edition: vw-tpl-1963-08
-  printed_page:
+  printed_page: 9-62a
   pdf_page: 636
-  row_order: 10
+  row_order: 5
   key: 19
   key_prefix:
   marker:
@@ -7342,9 +7025,9 @@ rows:
   cross_edition: not_available
 - id: ill55-p636-11
   edition: vw-tpl-1963-08
-  printed_page:
+  printed_page: 9-62a
   pdf_page: 636
-  row_order: 11
+  row_order: 6
   key: 20
   key_prefix:
   marker:
@@ -7426,9 +7109,9 @@ rows:
   cross_edition: not_available
 - id: ill55-p636-12
   edition: vw-tpl-1963-08
-  printed_page:
+  printed_page: 9-62a
   pdf_page: 636
-  row_order: 12
+  row_order: 7
   key:
   key_prefix:
   marker:
@@ -7509,9 +7192,9 @@ rows:
   cross_edition: not_available
 - id: ill55-p636-13
   edition: vw-tpl-1963-08
-  printed_page:
+  printed_page: 9-62a
   pdf_page: 636
-  row_order: 13
+  row_order: 8
   key: 21
   key_prefix:
   marker:
@@ -7589,9 +7272,9 @@ rows:
   cross_edition: not_available
 - id: ill55-p636-14
   edition: vw-tpl-1963-08
-  printed_page:
+  printed_page: 9-62a
   pdf_page: 636
-  row_order: 14
+  row_order: 9
   key: 22
   key_prefix:
   marker:
@@ -7676,9 +7359,9 @@ rows:
   cross_edition: not_available
 - id: ill55-p636-15
   edition: vw-tpl-1963-08
-  printed_page:
+  printed_page: 9-62a
   pdf_page: 636
-  row_order: 15
+  row_order: 10
   key: 23
   key_prefix:
   marker:
@@ -7766,9 +7449,9 @@ rows:
   cross_edition: not_available
 - id: ill55-p636-16
   edition: vw-tpl-1963-08
-  printed_page:
+  printed_page: 9-62a
   pdf_page: 636
-  row_order: 16
+  row_order: 11
   key: 24
   key_prefix:
   marker:
@@ -7843,9 +7526,9 @@ rows:
   cross_edition: not_available
 - id: ill55-p636-17
   edition: vw-tpl-1963-08
-  printed_page:
+  printed_page: 9-62a
   pdf_page: 636
-  row_order: 17
+  row_order: 12
   key:
   key_prefix:
   marker:
@@ -7949,9 +7632,9 @@ rows:
   cross_edition: not_available
 - id: ill55-p636-18
   edition: vw-tpl-1963-08
-  printed_page:
+  printed_page: 9-62a
   pdf_page: 636
-  row_order: 18
+  row_order: 13
   key: 25
   key_prefix:
   marker: "*"
@@ -8073,80 +7756,42 @@ rows:
   main_group: '9'
   illustration: '55'
   cross_edition: not_available
-- id: ill55-p636-19
+- id: ill55-9-62a-c14
   edition: vw-tpl-1963-08
-  printed_page:
+  printed_page: 9-62a
   pdf_page: 636
-  row_order: 19
-  key:
+  row_order: 14
+  key: 26
   key_prefix:
   marker:
-  part_no: '466'
-  part_no_norm: '466'
-  description: silver beige
+  part_no:
+  part_no_norm: ''
+  description: no longer available
   quantity:
-  applicability: 26 no longer ava,ilable
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill55-k25
+  position: ill55-k26
   position_status: suggested
   bbox_px:
-  - 71
-  - 2785
-  - 2422
-  - 2990
-  bbox_source: tesseract
+  bbox_source:
   readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: '466'
-      description: silver beige
-      quantity:
-      applicability: 26 no longer ava,ilable
-      applicability_inline: false
-      type_and_model:
-      text: "&: 3/55 7/65 466 silver beige"
-      continuation: 26 no longer ava,ilable
-      min_conf: 111
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: '466'
-      description: silver beige
-      quantity:
-      applicability: no longer available
-      applicability_inline: false
-      type_and_model:
-      text: a 3/55 - 7/65 466 silver beige
-      continuation: no longer available
-      min_conf: 112
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: '466'
-      description: silver beige
-      quantity:
-      applicability: 16 no longer available
-      applicability_inline: false
-      type_and_model: uo
-      text: o 3/55 - 7/65 466 silver beige uo
-      continuation: 16 no longer available
-      min_conf: 112
-  disagreements:
-  - part_no
-  - applicability
+    claude_page:
+      key: '26'
+      part_no: ''
+      description: no longer available
+      more: []
+      quantity: ''
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
   confidence: needs checking
   confidence_reasons:
-  - bad_shape
-  - applicability_differs
+  - claude_page_only
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -8154,11 +7799,12 @@ rows:
   main_group: '9'
   illustration: '55'
   cross_edition: not_available
+  source: claude_page
 - id: ill55-p636-20
   edition: vw-tpl-1963-08
-  printed_page:
+  printed_page: 9-62a
   pdf_page: 636
-  row_order: 20
+  row_order: 15
   key: 27
   key_prefix:
   marker: "•"
@@ -8231,6 +7877,474 @@ rows:
   main_group: '9'
   illustration: '55'
   cross_edition: not_available
+- id: ill55-p636-02
+  edition: vw-tpl-1963-08
+  printed_page: 9-62a
+  pdf_page: 636
+  row_order: 16
+  key:
+  key_prefix:
+  marker:
+  part_no: '466'
+  part_no_norm: '466'
+  description: silver beige
+  quantity:
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill55-k27
+  position_status: suggested
+  bbox_px:
+  - 487
+  - 605
+  - 2422
+  - 694
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: '466'
+      description: silver beige
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Qél - 7/65 466 silver beige
+      continuation:
+      min_conf: 539
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '466'
+      description: silver beige
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Wél - 7/65 466 silver beige
+      continuation:
+      min_conf: 540
+  disagreements:
+  - part_no
+  confidence: needs checking
+  confidence_reasons:
+  - only_tesseract
+  - bad_shape
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '55'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
+- id: ill55-p636-05
+  edition: vw-tpl-1963-08
+  printed_page: 9-62a
+  pdf_page: 636
+  row_order: 17
+  key:
+  key_prefix:
+  marker:
+  part_no: '041'
+  part_no_norm: '041'
+  description: black
+  quantity:
+  applicability: 8/65 - 466 silver beige
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill55-k27
+  position_status: suggested
+  bbox_px:
+  - 0
+  - 1059
+  - 2422
+  - 1150
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: '041'
+      description: black
+      quantity:
+      applicability: 8/65 - 466 silver beige
+      applicability_inline: false
+      type_and_model:
+      text: 8/65 041 black
+      continuation: 8/65 - 466 silver beige
+      min_conf: 541
+    tesseract:
+      key: 65
+      key_prefix:
+      marker:
+      part_no: '041'
+      description: black
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ': " a65 - 041 black'
+      continuation:
+      min_conf: 7
+    third:
+      key: 65
+      key_prefix:
+      marker:
+      part_no: '041'
+      description: black
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ": 65 - 041 black"
+      continuation:
+      min_conf: 7
+    key_column:
+      conf: -1
+      cell_px:
+      - 321
+      - 1053
+      - 409
+      - 1154
+  disagreements:
+  - part_no
+  confidence: needs checking
+  confidence_reasons:
+  - bad_shape
+  - colour_date_lines
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '55'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
+- id: ill55-p636-06
+  edition: vw-tpl-1963-08
+  printed_page: 9-62a
+  pdf_page: 636
+  row_order: 18
+  key:
+  key_prefix:
+  marker:
+  part_no: '466'
+  part_no_norm: '466'
+  description: silver beige
+  quantity:
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill55-k27
+  position_status: suggested
+  bbox_px:
+  - 488
+  - 1103
+  - 2422
+  - 1192
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+    tesseract:
+      key: 65
+      key_prefix:
+      marker:
+      part_no: '466'
+      description: silver beige
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 65 ~ 466 silver beige
+      continuation:
+      min_conf: 542
+    third:
+      key: 65
+      key_prefix:
+      marker:
+      part_no: '466'
+      description: silver beige
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: B65 ~ 466 silver beige
+      continuation:
+      min_conf: 542
+    key_column:
+      conf: -1
+      cell_px:
+      - 321
+      - 1097
+      - 409
+      - 1198
+  disagreements:
+  - part_no
+  confidence: needs checking
+  confidence_reasons:
+  - only_tesseract
+  - bad_shape
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '55'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
+- id: ill55-p636-08
+  edition: vw-tpl-1963-08
+  printed_page: 9-62a
+  pdf_page: 636
+  row_order: 19
+  key:
+  key_prefix:
+  marker:
+  part_no: 117 902
+  part_no_norm: '117902'
+  description: up to 614 455
+  quantity:
+  applicability: 3/55 - 5/60 041 black
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill55-k27
+  position_status: suggested
+  bbox_px:
+  - 40
+  - 1255
+  - 2422
+  - 1390
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+    tesseract:
+      key: 20
+      key_prefix:
+      marker:
+      part_no: 117 902
+      description: up to 614 455
+      quantity:
+      applicability: 3/55 - 5/60 041 black
+      applicability_inline: false
+      type_and_model:
+      text: NL from Chassis No. 20 — 117 902 up to 614 455
+      continuation: 3/55 - 5/60 041 black
+      min_conf: 101
+    third:
+      key: 20
+      key_prefix:
+      marker:
+      part_no: 117 902
+      description: up to 614 455
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: QL from Chassis No. 20 - 117 902 up to 614 455
+      continuation:
+      min_conf: 101
+    key_column:
+      conf: -1
+      cell_px:
+      - 321
+      - 1249
+      - 409
+      - 1350
+  disagreements:
+  - part_no
+  confidence: needs checking
+  confidence_reasons:
+  - only_tesseract
+  - bad_shape
+  - colour_date_lines
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '55'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
+- id: ill55-p636-09
+  edition: vw-tpl-1963-08
+  printed_page: 9-62a
+  pdf_page: 636
+  row_order: 20
+  key:
+  key_prefix:
+  marker:
+  part_no: 7860  471
+  part_no_norm: '7860471'
+  description: stone beige
+  quantity:
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill55-k27
+  position_status: suggested
+  bbox_px:
+  - 487
+  - 1354
+  - 2422
+  - 1443
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+    tesseract:
+      key: 8
+      key_prefix:
+      marker:
+      part_no: 7860  471
+      description: stone beige
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: as8- 7860 © 471° stone beige
+      continuation:
+      min_conf: 554
+    third:
+      key: 8
+      key_prefix:
+      marker:
+      part_no: 760  471
+      description: stone beige
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: es8- 760 - 471° stone beige
+      continuation:
+      min_conf: 554
+    key_column:
+      conf: -1
+      cell_px:
+      - 321
+      - 1348
+      - 409
+      - 1449
+  disagreements:
+  - part_no
+  confidence: needs checking
+  confidence_reasons:
+  - only_tesseract
+  - bad_shape
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '55'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
+- id: ill55-p636-19
+  edition: vw-tpl-1963-08
+  printed_page: 9-62a
+  pdf_page: 636
+  row_order: 21
+  key:
+  key_prefix:
+  marker:
+  part_no: '466'
+  part_no_norm: '466'
+  description: silver beige
+  quantity:
+  applicability: 26 no longer ava,ilable
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill55-k27
+  position_status: suggested
+  bbox_px:
+  - 71
+  - 2785
+  - 2422
+  - 2990
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: '466'
+      description: silver beige
+      quantity:
+      applicability: 26 no longer ava,ilable
+      applicability_inline: false
+      type_and_model:
+      text: "&: 3/55 7/65 466 silver beige"
+      continuation: 26 no longer ava,ilable
+      min_conf: 111
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: '466'
+      description: silver beige
+      quantity:
+      applicability: no longer available
+      applicability_inline: false
+      type_and_model:
+      text: a 3/55 - 7/65 466 silver beige
+      continuation: no longer available
+      min_conf: 112
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '466'
+      description: silver beige
+      quantity:
+      applicability: 16 no longer available
+      applicability_inline: false
+      type_and_model: uo
+      text: o 3/55 - 7/65 466 silver beige uo
+      continuation: 16 no longer available
+      min_conf: 112
+  disagreements:
+  - part_no
+  - applicability
+  confidence: needs checking
+  confidence_reasons:
+  - bad_shape
+  - applicability_differs
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '55'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill55-9-62b-01
   edition: vw-tpl-1963-08
   printed_page: 9-62b

@@ -247,6 +247,8 @@
 
   function rowForKey(k) {
     for (var i = 0; i < data.rows.length; i++) if (String(data.rows[i].key) === String(k)) return i;
+    // a row printed with two keys ("35/A 22") answers to its second key too
+    for (var j = 0; j < data.rows.length; j++) if ((data.rows[j].ak || []).map(String).indexOf(String(k)) >= 0) return j;
     return -1;
   }
   function initDrawing(st, D) {
@@ -429,7 +431,12 @@
       // a key on the drawing that the machine-read list is missing: light it up and say so
       setHover(k, t);
       var chip = $("pp-dchip");
-      if (chip) { chip.hidden = false; $("pp-chip-k").textContent = k; $("pp-chip-t").textContent = "Not in the machine-read parts list yet"; $("pp-chip-pn").textContent = ""; }
+      if (chip) {
+        chip.hidden = false; $("pp-chip-k").textContent = k; $("pp-chip-pn").textContent = "";
+        var gap = t.getAttribute("data-gap");
+        $("pp-chip-t").textContent = gap === "not_listed" ? "The book's list has no line for this number"
+          : gap ? "Its list page is not in this scan of the book" : "Not in the parts list yet";
+      }
     });
     svg.addEventListener("pointerover", function (ev) {
       if (ev.pointerType === "touch") return; // touch: tap selects, no hover

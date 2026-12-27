@@ -83,7 +83,7 @@
         </g>
         <g class="pp-drings">
           {%- for l in dw.labels %}
-          <circle class="pp-dring{% unless l.row %} pp-dring-norow{% endunless %}" data-key="{{ l.k }}" cx="{{ l.x }}" cy="{{ l.y }}" r="17"{% unless l.row %}><title>Key {{ l.k }}: not in the machine-read parts list yet</title></circle>{% else %}/>{% endunless %}
+          <circle class="pp-dring{% unless l.row %} pp-dring-norow{% endunless %}"{% if l.gap %} data-gap="{{ l.gap }}"{% endif %} data-key="{{ l.k }}" cx="{{ l.x }}" cy="{{ l.y }}" r="17"{% unless l.row %}><title>Key {{ l.k }}: {% if l.gap == "not_listed" %}the book's list has no line for this number{% elsif l.gap %}its list page is not in this scan of the book{% else %}not in the parts list yet{% endif %}</title></circle>{% else %}/>{% endunless %}
           {%- endfor %}
         </g>
         <g class="pp-dtip" id="pp-dtip" aria-hidden="true">

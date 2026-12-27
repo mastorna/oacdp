@@ -65,7 +65,7 @@ module PartsPreview
 
   def conf_of(r, source)
     return "person" if CHECKED.include?(r["status"])
-    return "ai" if source == :ai
+    return "ai" if source == :ai || r["source"] == "claude_page"
     r["confidence"] == "readings agree" ? "agree" : "check"
   end
 
@@ -83,6 +83,9 @@ module PartsPreview
       "q" => r["quantity"].is_a?(Array) ? r["quantity"].join(" / ") : r["quantity"].to_s,
       "a" => r["applicability"], "tm" => r["type_and_model"], "oc" => r["option_codes"] || [],
       "pos" => r["position"], "pdf" => r["pdf_page"], "pp" => r["printed_page"],
+      # a row printed with two keys ("35/A 22") also answers to the second one
+      "ak" => r["also_keys"],
+      "src" => r["source"],
       "ranges" => ranges,
       # printed ranges the machine could not turn into numbers (9-digit, garbled)
       "unparsed" => (appl.match?(/Chassis/i) && ranges.all? { |x| x["f"].nil? && x["t"].nil? }) ||
@@ -217,6 +220,9 @@ module PartsPreview
       drawings_dir = cfg["drawings_dir"] && File.directory?(path.call("drawings_dir")) ? path.call("drawings_dir") : nil
       pages = pm["pages"].to_h { |p| [p["pdf_page"], p] }
       groups = pm["main_groups"]
+      # keys whose list page this scan of the book does not have (checked on the pages)
+      nis_file = File.expand_path(cfg["not_in_scan"] || "data/parts/vw-tpl-1963-08/not-in-scan.yml", repo)
+      not_in_scan = File.exist?(nis_file) ? (PartsPreview.load_yaml(nis_file)["illustrations"] || {}) : {}
       edition = "VW Transporter Parts List 1960–1967 (August 1963)"
 
       used_scans = {}
@@ -265,13 +271,16 @@ module PartsPreview
         ai = i["number"] == "32"
         file = File.join(yaml_dir, "#{i['_combined'] ? i['_combined']['slug'] : slug}.yml")
         data = ai ? ill32 : (File.exist?(file) ? PartsPreview.load_yaml(file) : { "rows" => [], "positions" => [] })
-        src_rows = data["rows"]
+        # rows a page reading found are not lines of the page (a description's
+        # second line read as a row) stay in the data but not on the site
+        src_rows = data["rows"].reject { |r| r["hidden"] }
         if i["_combined"]
           # rows without a key belong with the keyed row above them
           cur = ""
           src_rows = src_rows.select do |r|
             cur = PartsPreview.sub_of(r["key"]) if r["key"]
-            cur == i["_prefix"]
+            # a row printed with two keys ("35/A 22") belongs to both drawings
+            cur == i["_prefix"] || (r["also_keys"] || []).any? { |k| PartsPreview.sub_of(k) == i["_prefix"] }
           end
         end
         rows = src_rows.map { |r| PartsPreview.row_for_page(r, ai ? :ai : :machine) }
@@ -311,8 +320,15 @@ module PartsPreview
         markers = [] if living
         if living
           # a ring whose key has no row: the machine reading of the list missed it
-          row_keys = rows.map { |r| r["key"].to_s }.to_set
-          living["labels"].each { |l| l["row"] = row_keys.include?(l["k"]) }
+          row_keys = rows.flat_map { |r| [r["key"].to_s] + (r["ak"] || []).map(&:to_s) }.to_set
+          # keys whose list page is not in this scan (not-in-scan.yml): say so instead of "not read"
+          gap = (not_in_scan[i["number"]] || {})
+          living["labels"].each do |l|
+            l["row"] = row_keys.include?(l["k"])
+            next if l["row"]
+            l["gap"] = "missing_page" if gap["keys"]&.include?(l["k"])
+            l["gap"] = "not_listed" if gap["not_listed"]&.include?(l["k"])
+          end
         end
         group = groups.find { |g| g["id"] == i["main_group"] }
         agree = rows.count { |r| r["conf"] == "agree" }

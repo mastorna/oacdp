@@ -20,8 +20,6 @@ illustration:
     - 327
     - 328
     - 329
-    - 332
-    - 333
 conventions:
   made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4; third = tesseract 5 on the page enlarged 1.5 times, used only to break ties). No AI or person reading.'
   part_no: the chosen reading's part number with the book's usual spacing ("211 609 237 C") when its shape is recognised, otherwise as read; each reading's raw text is in readings
@@ -56,22 +54,6 @@ pages:
   stamp_status: unverified
 - pdf_page: 329
   printed_page: 5-18
-  revision_stamp:
-  stamp_readings:
-    pdf_text:
-    tesseract:
-    footer:
-  stamp_status: unverified
-- pdf_page: 332
-  printed_page: 5-21
-  revision_stamp: Typ 2 27/87
-  stamp_readings:
-    pdf_text:
-    tesseract: Typ 2 27/87
-    footer: Typ 2 27/87
-  stamp_status: unverified
-- pdf_page: 333
-  printed_page: 5-22
   revision_stamp:
   stamp_readings:
     pdf_text:
@@ -171,6 +153,10 @@ positions:
 - id: ill31-k23
   label: Key 23
   key: 23
+  status: suggested
+- id: ill31-k24
+  label: Key 24
+  key: 24
   status: suggested
 rows:
 - id: ill31-5-15-01
@@ -3507,8 +3493,8 @@ rows:
   key: 15
   key_prefix:
   marker: "*"
-  part_no: 413 517 157
-  part_no_norm: '413517157'
+  part_no: 113 517 157
+  part_no_norm: '113517157'
   description: Gear - Differential side
   quantity: '2'
   applicability: |-
@@ -3587,6 +3573,17 @@ rows:
         002 green
         (sea Workshop Bulletin)
       min_conf: 377
+    claude_page:
+      key: '15'
+      part_no: "*113 517 157"
+      description: Gear – Differential side
+      more:
+      - 003 pink
+      - 002 green
+      - "(see Workshop Bulletin)"
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -3599,6 +3596,7 @@ rows:
   main_group: '5'
   illustration: '31'
   cross_edition: not_available
+  source: claude_page
 - id: ill31-5-17-02
   edition: vw-tpl-1963-08
   printed_page: 5-17
@@ -4149,8 +4147,8 @@ rows:
   key: 19
   key_prefix:
   marker:
-  part_no: 411 517 177
-  part_no_norm: '411517177'
+  part_no: 111 517 177
+  part_no_norm: '111517177'
   description: Shaft - Differential pinion
   quantity: '1'
   applicability:
@@ -4208,6 +4206,14 @@ rows:
       text: '19 | #411 517 177 Shaft — Differential pinion ...............0000-- 1'
       continuation:
       min_conf: 379
+    claude_page:
+      key: '19'
+      part_no: "*111 517 177"
+      description: Shaft – Differential pinion
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons:
@@ -4219,6 +4225,7 @@ rows:
   main_group: '5'
   illustration: '31'
   cross_edition: not_available
+  source: claude_page
 - id: ill31-5-17-10
   edition: vw-tpl-1963-08
   printed_page: 5-17
@@ -4596,64 +4603,11 @@ rows:
   main_group: '5'
   illustration: '31'
   cross_edition: not_available
-- id: ill31-5-17-15
-  edition: vw-tpl-1963-08
-  printed_page: 5-17
-  pdf_page: 328
-  row_order: 15
-  key: 23
-  key_prefix:
-  marker: "*"
-  part_no: 113 517 199
-  part_no_norm: '113517199'
-  description: Shim 2.8 mm Differential
-  quantity: "×"
-  applicability: N
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill31-k23
-  position_status: suggested
-  bbox_px:
-  - 93
-  - 2232
-  - 2422
-  - 2391
-  bbox_source: pdf_text
-  readings:
-    pdf_text:
-      key: 23
-      key_prefix:
-      marker: "*"
-      part_no: 113 517199
-      description: Shim 2.8 mm Differential
-      quantity: "×"
-      applicability: N
-      applicability_inline: false
-      type_and_model:
-      text: ".. 23 *113 517199 Shim 2.8 mm Differential .........•.•••...... X"
-      continuation: N
-      min_conf: 134
-    tesseract:
-  disagreements: []
-  confidence: needs checking
-  confidence_reasons:
-  - only_text_layer
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '5'
-  illustration: '31'
-  cross_edition: not_available
 - id: ill31-5-17-16
   edition: vw-tpl-1963-08
   printed_page: 5-17
   pdf_page: 328
-  row_order: 16
+  row_order: 15
   key:
   key_prefix:
   marker:
@@ -4731,7 +4685,7 @@ rows:
   edition: vw-tpl-1963-08
   printed_page: 5-17
   pdf_page: 328
-  row_order: 17
+  row_order: 16
   key:
   key_prefix:
   marker: "*"
@@ -4815,7 +4769,7 @@ rows:
   edition: vw-tpl-1963-08
   printed_page: 5-17
   pdf_page: 328
-  row_order: 18
+  row_order: 17
   key:
   key_prefix:
   marker: "*"
@@ -4905,7 +4859,7 @@ rows:
   edition: vw-tpl-1963-08
   printed_page: 5-17
   pdf_page: 328
-  row_order: 19
+  row_order: 18
   key:
   key_prefix:
   marker: "*"
@@ -4983,7 +4937,7 @@ rows:
   edition: vw-tpl-1963-08
   printed_page: 5-17
   pdf_page: 328
-  row_order: 20
+  row_order: 19
   key:
   key_prefix:
   marker: "*"
@@ -5060,7 +5014,7 @@ rows:
   edition: vw-tpl-1963-08
   printed_page: 5-17
   pdf_page: 328
-  row_order: 21
+  row_order: 20
   key:
   key_prefix:
   marker: "*"
@@ -5136,6 +5090,60 @@ rows:
   main_group: '5'
   illustration: '31'
   cross_edition: not_available
+- id: ill31-5-17-15
+  edition: vw-tpl-1963-08
+  printed_page: 5-17
+  pdf_page: 328
+  row_order: 21
+  key: 23
+  key_prefix:
+  marker: "*"
+  part_no: 113 517 199
+  part_no_norm: '113517199'
+  description: Shim 2.8 mm Differential
+  quantity: "×"
+  applicability: N
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill31-k23
+  position_status: suggested
+  bbox_px:
+  - 93
+  - 2232
+  - 2422
+  - 2391
+  bbox_source: pdf_text
+  readings:
+    pdf_text:
+      key: 23
+      key_prefix:
+      marker: "*"
+      part_no: 113 517199
+      description: Shim 2.8 mm Differential
+      quantity: "×"
+      applicability: N
+      applicability_inline: false
+      type_and_model:
+      text: ".. 23 *113 517199 Shim 2.8 mm Differential .........•.•••...... X"
+      continuation: N
+      min_conf: 134
+    tesseract:
+  disagreements: []
+  confidence: needs checking
+  confidence_reasons:
+  - only_text_layer
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '5'
+  illustration: '31'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill31-5-18-01
   edition: vw-tpl-1963-08
   printed_page: 5-18
@@ -5530,7 +5538,7 @@ rows:
   printed_page: 5-18
   pdf_page: 329
   row_order: 6
-  key:
+  key: 24
   key_prefix:
   marker:
   part_no: 113 517 245
@@ -5546,7 +5554,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: "•"
-  position: ill31-k23
+  position: ill31-k24
   position_status: suggested
   bbox_px:
   - 0
@@ -5618,6 +5626,15 @@ rows:
       - 1126
       - 293
       - 1227
+    claude_page:
+      key: '24'
+      part_no: "*113 517 245"
+      description: Shim 0.25 mm – Differential
+      more: []
+      quantity: x
+      type_and_model: ''
+      unsure: 'key: first digit poorly printed; reads as ''24'' (first character looks partly like ''7'')'
+      key_check: unclear on the page; fits the key order around it
   disagreements: []
   confidence: readings agree
   confidence_reasons:
@@ -5629,1915 +5646,4 @@ rows:
   main_group: '5'
   illustration: '31'
   cross_edition: not_available
-- id: ill31-5-21-01
-  edition: vw-tpl-1963-08
-  printed_page: 5-21
-  pdf_page: 332
-  row_order: 1
-  key: 1
-  key_prefix:
-  marker:
-  part_no: 211 517 025 C
-  part_no_norm: 211517025C
-  description: limited slip differential
-  quantity: '1'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill31-k1
-  position_status: suggested
-  bbox_px:
-  - 322
-  - 695
-  - 2421
-  - 810
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 1
-      key_prefix:
-      marker:
-      part_no: 211 517 025 C
-      description: limited slip differential
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 1 211 517 025 C limited slip differential ........................ 1
-      continuation:
-      min_conf: 360
-    tesseract:
-      key: 1
-      key_prefix:
-      marker:
-      part_no: 211517025C
-      description: Limited slip differential
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 1 211.517025C Limited slip differential .........-...sccveceeee 1
-      continuation:
-      min_conf: 358
-    third:
-      key: 1
-      key_prefix:
-      marker:
-      part_no: 211 517025C
-      description: Limited slip differential
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 1 211 517025C Limited slip differential ................50.256. 1
-      continuation:
-      min_conf: 358
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '5'
-  illustration: '31'
-  cross_edition: not_available
-- id: ill31-5-21-02
-  edition: vw-tpl-1963-08
-  printed_page: 5-21
-  pdf_page: 332
-  row_order: 2
-  key:
-  key_prefix:
-  marker:
-  part_no: 113 301 179 C
-  part_no_norm: 113301179C
-  description: Final drive cover, left
-  quantity: '1'
-  applicability: from Chassis No. 215 134 863
-  applicability_inline: false
-  chassis_from:
-    printed: 215 134 863
-    seq:
-    format: 9-digit
-    note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill31-k1
-  position_status: suggested
-  bbox_px:
-  - 319
-  - 817
-  - 2421
-  - 948
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 113 301179 C
-      description: Fin11I drive cover, left
-      quantity: '1'
-      applicability: from Chassis No. 215 134 863
-      applicability_inline: false
-      type_and_model:
-      text: 113 301179 C Fin11I drive cover, left .•..............•.••.••.. 1
-      continuation: from Chassis No. 215 134 863
-      min_conf: 485
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 113 301179 C
-      description: "—- Final drive cover, left"
-      quantity: '1'
-      applicability: from Chassis No. 215 134 863
-      applicability_inline: false
-      type_and_model:
-      text: "- 113 301179 C —- Final drive cover, left ............ 0c cece eneees 1"
-      continuation: from Chassis No. 215 134 863
-      min_conf: 360
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: 113 301179 C
-      description: Final drive cover, left
-      quantity: '1'
-      applicability: from Chassis No. 215 134 863
-      applicability_inline: false
-      type_and_model: |-
-        | |
-        a
-      text: "~ 113 301179 C Final drive cover, left ........ 2... cece eee ewes 1 | |"
-      continuation: from Chassis No. 215 134 863 a
-      min_conf: 360
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '5'
-  illustration: '31'
-  cross_edition: not_available
-- id: ill31-5-21-03
-  edition: vw-tpl-1963-08
-  printed_page: 5-21
-  pdf_page: 332
-  row_order: 3
-  key:
-  key_prefix:
-  marker:
-  part_no: 113 301 179 D
-  part_no_norm: 113301179D
-  description: Final drive cover, left
-  quantity: '1'
-  applicability: up lo Chassis No. 215 134 862
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: |-
-    .
-    ;
-  position: ill31-k1
-  position_status: suggested
-  bbox_px:
-  - 0
-  - 955
-  - 2421
-  - 1103
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 113 301179 D
-      description: Final drive cover, left
-      quantity: '1'
-      applicability: up lo Chassis No. 215 134 862
-      applicability_inline: false
-      type_and_model:
-      text: 113 301179 D Final drive cover, left ...............•.•...•... 1
-      continuation: up lo Chassis No. 215 134 862
-      min_conf: 487
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 113 301179D
-      description: Final drive cover, lefl
-      quantity: '4'
-      applicability: up to Chassis No. 215 134 862
-      applicability_inline: false
-      type_and_model: |-
-        .
-        ;
-      text: ": / = 113 301179D Final drive cover, lefl .......cccccceeeeeeceesee 4 ."
-      continuation: up to Chassis No. 215 134 862 ;
-      min_conf: 9
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: 113301179D
-      description: Final drive cover, lefl
-      quantity: '1'
-      applicability: up to Chassis No. 215 134 862
-      applicability_inline: false
-      type_and_model: |-
-        | | ,;
-        _
-        7
-      text: "= 113301179D Final drive cover, lefl .........c.ccceeceeceeeee 1 | | ,;"
-      continuation: |-
-        up to Chassis No. 215 134 862 | _
-        |
-        7
-      min_conf: 333
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '5'
-  illustration: '31'
-  cross_edition: not_available
-- id: ill31-5-21-04
-  edition: vw-tpl-1963-08
-  printed_page: 5-21
-  pdf_page: 332
-  row_order: 4
-  key:
-  key_prefix:
-  marker:
-  part_no: 113 301 180 C
-  part_no_norm: 113301180C
-  description: Final drive cover, right
-  quantity: '1'
-  applicability: from Chassis No. 215 134 863
-  applicability_inline: false
-  chassis_from:
-    printed: 215 134 863
-    seq:
-    format: 9-digit
-    note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: ";"
-  position: ill31-k1
-  position_status: suggested
-  bbox_px:
-  - 318
-  - 1105
-  - 2421
-  - 1244
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 113 301180 C
-      description: Fin11I drive cover, right
-      quantity: '1'
-      applicability: from Chassis No. 215 134 863
-      applicability_inline: false
-      type_and_model:
-      text: 113 301180 C Fin11I drive cover, right ......•......•...•...... 1
-      continuation: from Chassis No. 215 134 863
-      min_conf: 484
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 113301180 C
-      description: Final drive cover, right
-      quantity:
-      applicability: |-
-        ‘
-        from Chassis No. 215 134 863 ;
-      applicability_inline: false
-      type_and_model: ";"
-      text: "- 113301180 C Final drive cover, right ..........2cccceseeeeeee fl ;"
-      continuation: |-
-        ‘
-        from Chassis No. 215 134 863 ;
-      min_conf: 359
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: 113 301180 C
-      description: Final drive cover, right
-      quantity: '1'
-      applicability: "| from Chassis No. 215134863"
-      applicability_inline: false
-      type_and_model: |-
-        ! -
-        a
-      text: "- 113 301180 C Final drive cover, right .........- 2. ce eee eee 1 ! -"
-      continuation: "| from Chassis No. 215134863 | a"
-      min_conf: 359
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '5'
-  illustration: '31'
-  cross_edition: not_available
-- id: ill31-5-21-05
-  edition: vw-tpl-1963-08
-  printed_page: 5-21
-  pdf_page: 332
-  row_order: 5
-  key:
-  key_prefix:
-  marker:
-  part_no: 113 301 180 D
-  part_no_norm: 113301180D
-  description: Final drive cover, right
-  quantity: '1'
-  applicability: up lo Chassis No. 215 134 862
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: am
-  position: ill31-k1
-  position_status: suggested
-  bbox_px:
-  - 56
-  - 1255
-  - 2421
-  - 1401
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 113 301180 D
-      description: Final drive cover, right
-      quantity: '1'
-      applicability: up lo Chassis No. 215 134 862
-      applicability_inline: false
-      type_and_model:
-      text: "\"--· 113 301180 D Final drive cover, right ....................... 1"
-      continuation: up lo Chassis No. 215 134 862
-      min_conf: 112
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: N  113 301180 D
-      description: "~— Final drive cover, right"
-      quantity: '1'
-      applicability: "- up to Chassis No. 215 134 862"
-      applicability_inline: false
-      type_and_model: am
-      text: N ~ 113 301180 D ~— Final drive cover, right .......... ses eer eee 1 am
-      continuation: "- up to Chassis No. 215 134 862"
-      min_conf: 112
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: 113 301 180 D
-      description: Final drive cover, right
-      quantity: '1'
-      applicability: "| _- up to Chassis No. 215 134 862"
-      applicability_inline: false
-      type_and_model:
-      text: "— ~ 113 301 180 D Final drive cover, right ........0.eceeesererree 1"
-      continuation: "| _- up to Chassis No. 215 134 862"
-      min_conf: 112
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '5'
-  illustration: '31'
-  cross_edition: not_available
-- id: ill31-5-21-06
-  edition: vw-tpl-1963-08
-  printed_page: 5-21
-  pdf_page: 332
-  row_order: 6
-  key: 2
-  key_prefix:
-  marker:
-  part_no: 113 517 167 C
-  part_no_norm: 113517167C
-  description: Thrust washer 4.0 mm for differential
-  quantity: "×"
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill31-k2
-  position_status: suggested
-  bbox_px:
-  - 319
-  - 1411
-  - 2421
-  - 1510
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 2
-      key_prefix:
-      marker:
-      part_no: 113 517167 C
-      description: Thrust washer 4.0 mm for differential
-      quantity: "×"
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 2 113 517167 C Thrust washer 4.0 mm for differential ...•..••.... X
-      continuation:
-      min_conf: 359
-    tesseract:
-      key: 2
-      key_prefix:
-      marker:
-      part_no: 113517167 C
-      description: "= Thrust washer 4.0 mm for differential"
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 2 113517167 C = Thrust washer 4.0 mm for differential ............ ™
-      continuation:
-      min_conf: 358
-    third:
-      key: 2
-      key_prefix:
-      marker:
-      part_no: 113517167 C
-      description: "= Thrust washer 4.0 mm for differential"
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 2 113517167 C = Thrust washer 4.0 mm for differential ............
-      continuation:
-      min_conf: 359
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '5'
-  illustration: '31'
-  cross_edition: not_available
-- id: ill31-5-21-07
-  edition: vw-tpl-1963-08
-  printed_page: 5-21
-  pdf_page: 332
-  row_order: 7
-  key:
-  key_prefix:
-  marker:
-  part_no: 113 517 167 D
-  part_no_norm: 113517167D
-  description: Thrust washer 4.1 mm for differential
-  quantity: "×"
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill31-k2
-  position_status: suggested
-  bbox_px:
-  - 320
-  - 1515
-  - 2421
-  - 1609
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 113 517167 D
-      description: Thrust washer 4.1 mm for differential
-      quantity: "×"
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 113 517167 D Thrust washer 4.1 mm for differential ...•••..•... X
-      continuation:
-      min_conf: 486
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 113517167 D
-      description: "=‘ Thrust washer 4.1 mm for differential"
-      quantity: "×"
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: "- 113517167 D =‘ Thrust washer 4.1 mm for differential ............ x"
-      continuation:
-      min_conf: 360
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: 113 517167 D
-      description: Thrust washer 4.1 mm for differential
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: "- 113 517167 D Thrust washer 4.1 mm for differential ............"
-      continuation:
-      min_conf: 360
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '5'
-  illustration: '31'
-  cross_edition: not_available
-- id: ill31-5-21-08
-  edition: vw-tpl-1963-08
-  printed_page: 5-21
-  pdf_page: 332
-  row_order: 8
-  key:
-  key_prefix:
-  marker:
-  part_no: 113 517 167 E
-  part_no_norm: 113517167E
-  description: Thrust washer 3.9 mm for differential
-  quantity: "×"
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill31-k2
-  position_status: suggested
-  bbox_px:
-  - 319
-  - 1607
-  - 2421
-  - 1713
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 113 517167 E
-      description: Thrust washer 3.9 mm for differenli11I
-      quantity: "×"
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 113 517167 E Thrust washer 3.9 mm for differenli11I •........... X
-      continuation:
-      min_conf: 486
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 113 517167 E
-      description: Thrust washer 3.9 mm for differential
-      quantity: "×"
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: "-_ 113 517167 E Thrust washer 3.9 mm for differential ............ x"
-      continuation:
-      min_conf: 360
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: 113 517 167 E
-      description: Thrust washer 3.9 mm for differential
-      quantity: "×"
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: a 113 517 167 E Thrust washer 3.9 mm for differential ............ x
-      continuation:
-      min_conf: 360
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '5'
-  illustration: '31'
-  cross_edition: not_available
-- id: ill31-5-21-09
-  edition: vw-tpl-1963-08
-  printed_page: 5-21
-  pdf_page: 332
-  row_order: 9
-  key:
-  key_prefix:
-  marker:
-  part_no: 113 517 167 H
-  part_no_norm: 113517167H
-  description: Thrust washer 4.2 mm for differential
-  quantity: "×"
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill31-k2
-  position_status: suggested
-  bbox_px:
-  - 318
-  - 1723
-  - 2421
-  - 1817
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 113 517167 H
-      description: Thrust washer 4.2 mm for differenli11I
-      quantity: "×"
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 113 517167 H Thrust washer 4.2 mm for differenli11I ............ X
-      continuation:
-      min_conf: 483
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 113 517167 H
-      description: "= Thrust washer 4.2 mm for differential"
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: "- 113 517167 H = Thrust washer 4.2 mm for differential ............ D4"
-      continuation:
-      min_conf: 358
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: 113 517167 H
-      description: "= Thrust washer 4.2 mm for differential"
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model: oe
-      text: "- 113 517167 H = Thrust washer 4.2 mm for differential ............ & oe"
-      continuation:
-      min_conf: 358
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '5'
-  illustration: '31'
-  cross_edition: not_available
-- id: ill31-5-21-10
-  edition: vw-tpl-1963-08
-  printed_page: 5-21
-  pdf_page: 332
-  row_order: 10
-  key: 3
-  key_prefix:
-  marker:
-  part_no: N 12 320 1
-  part_no_norm: N123201
-  description: lock ring 65 X 2.5 DIN 472
-  quantity: '2'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill31-k3
-  position_status: suggested
-  bbox_px:
-  - 320
-  - 1812
-  - 2421
-  - 1923
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 3
-      key_prefix:
-      marker:
-      part_no: N 123201
-      description: lock ring 65 X 2.5 DIN 472
-      quantity: '2'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 3 N 123201 lock ring 65 X 2.5 DIN 472 ....••.........•••... 2
-      continuation:
-      min_conf: 359
-    tesseract:
-      key: 3
-      key_prefix:
-      marker:
-      part_no: N 123201
-      description: Lock ring 65X2.5 DIN 472
-      quantity: '2'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 3 N 123201 Lock ring 65X2.5 DIN 472 .........ceeseceeeeee 2
-      continuation:
-      min_conf: 358
-    third:
-      key: 3
-      key_prefix:
-      marker:
-      part_no: N 123201
-      description: Lock ring 65X2.5 DIN 472
-      quantity: '2'
-      applicability: ","
-      applicability_inline: false
-      type_and_model: Oo
-      text: 3 N 123201 Lock ring 65X2.5 DIN 472 .........cseseeeeeeee 2 |
-      continuation: |-
-        ,
-        Oo
-      min_conf: 358
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '5'
-  illustration: '31'
-  cross_edition: not_available
-- id: ill31-5-21-11
-  edition: vw-tpl-1963-08
-  printed_page: 5-21
-  pdf_page: 332
-  row_order: 11
-  key: 4
-  key_prefix:
-  marker:
-  part_no: 113 517 185
-  part_no_norm: '113517185'
-  description: Ball bearing
-  quantity: '2'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill31-k4
-  position_status: suggested
-  bbox_px:
-  - 0
-  - 1919
-  - 2421
-  - 2030
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 4
-      key_prefix:
-      marker:
-      part_no: 113 517185
-      description: BaU bearing
-      quantity: '2'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 4 113 517185 BaU bearing ............................•••... 2
-      continuation:
-      min_conf: 357
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: '113517185'
-      description: Ball bearing
-      quantity: '2'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: ". & 113517185 Ball bearing .............00ceeeeeeeeeeeeeeeee 2"
-      continuation:
-      min_conf: 13
-    third:
-      key: 4
-      key_prefix:
-      marker:
-      part_no: '113517185'
-      description: Ball bearing
-      quantity: '2'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 4 113517185 Ball bearing ...........0..eeceeceeeeeeeeeeeee 2
-      continuation:
-      min_conf: 357
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '5'
-  illustration: '31'
-  cross_edition: not_available
-- id: ill31-5-21-12
-  edition: vw-tpl-1963-08
-  printed_page: 5-21
-  pdf_page: 332
-  row_order: 12
-  key: 5
-  key_prefix:
-  marker:
-  part_no: 113 517 191
-  part_no_norm: '113517191'
-  description: Fulcrum plate - Rear axle shaft
-  quantity: '4'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill31-k5
-  position_status: suggested
-  bbox_px:
-  - 319
-  - 2034
-  - 2421
-  - 2131
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 5
-      key_prefix:
-      marker:
-      part_no: 113 517191
-      description: Fulcrum plate - Rear 11xle shaft
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 5 113 517191 Fulcrum plate - Rear 11xle shaft •......•.•...... 4
-      continuation:
-      min_conf: 358
-    tesseract:
-      key: 5
-      key_prefix:
-      marker:
-      part_no: 113 517 191
-      description: Fulcrum plate — Rear axle shafl
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: '5 113 517 191 Fulcrum plate — Rear axle shafl .............--: 4'
-      continuation:
-      min_conf: 357
-    third:
-      key: 5
-      key_prefix:
-      marker:
-      part_no: 113 517 191
-      description: Fulcrum plate — Rear axle shaff
-      quantity:
-      - '9'
-      - '4'
-      applicability:
-      applicability_inline: false
-      type_and_model: Co _
-      text: 5 113 517 191 Fulcrum plate — Rear axle shaff ................ 9 4 Co _
-      continuation:
-      min_conf: 358
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '5'
-  illustration: '31'
-  cross_edition: not_available
-- id: ill31-5-21-13
-  edition: vw-tpl-1963-08
-  printed_page: 5-21
-  pdf_page: 332
-  row_order: 13
-  key:
-  key_prefix:
-  marker:
-  part_no: 113 517 193
-  part_no_norm: '113517193'
-  description: Fulcrum plate - Rear axle shaft (oversize)
-  quantity: "×"
-  applicability: "\\.._."
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill31-k5
-  position_status: suggested
-  bbox_px:
-  - 0
-  - 2139
-  - 2421
-  - 2285
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: '113517193'
-      description: Fulcrum plate - Rear axle shaft (oversize)
-      quantity: "×"
-      applicability: "\\.._."
-      applicability_inline: false
-      type_and_model:
-      text: 113517193 Fulcrum plate - Rear axle shaft (oversize)· •..•... X
-      continuation: "\\.._."
-      min_conf: 553
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 113 517 193
-      description: Fulcrum plate — Rear axle shaft (oversize)
-      quantity: "×"
-      applicability: es
-      applicability_inline: false
-      type_and_model:
-      text: ". ~ 113 517 193 Fulcrum plate — Rear axle shaft (oversize) ....... x"
-      continuation: es
-      min_conf: 8
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: 113 517 193
-      description: Fulcrum plate —- Rear axle shaft (oversize) neceeee
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: "- 113 517 193 Fulcrum plate —- Rear axle shaft (oversize) neceeee OX"
-      continuation:
-      min_conf: 358
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '5'
-  illustration: '31'
-  cross_edition: not_available
-- id: ill31-5-21-14
-  edition: vw-tpl-1963-08
-  printed_page: 5-21
-  pdf_page: 332
-  row_order: 14
-  key: 6
-  key_prefix:
-  marker:
-  part_no: 211 517 601 A
-  part_no_norm: 211517601A
-  description: Differential housing
-  quantity: '1'
-  applicability: |-
-    ~ ... '(for use with 211 517 617 only)
-    1,1
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill31-k6
-  position_status: suggested
-  bbox_px:
-  - 317
-  - 2257
-  - 2421
-  - 2355
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 6
-      key_prefix:
-      marker:
-      part_no: 211 517 601 A
-      description: Differential housing
-      quantity:
-      applicability: |-
-        ~ ... '(for use with 211 517 617 only)
-        1,1
-      applicability_inline: false
-      type_and_model:
-      text: 6 211 517 601 A Differential housing ..........................
-      continuation: |-
-        ~ ... '(for use with 211 517 617 only)
-        1,1
-      min_conf: 356
-    tesseract:
-      key: 6
-      key_prefix:
-      marker:
-      part_no: 211517601 A
-      description: Differential housing
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 6 211517601 A Differential housing ........cccee cece eee eeeecs 1
-      continuation:
-      min_conf: 356
-    third:
-      key: 6
-      key_prefix:
-      marker:
-      part_no: 211517601 A
-      description: Differential housing
-      quantity: '1'
-      applicability: "(for use with 211 517 617 only)"
-      applicability_inline: false
-      type_and_model: "- wo"
-      text: 6 211517601 A Differential housing .........sceeeeeeeeeeeeeee 1 - wo
-      continuation: "(for use with 211 517 617 only)"
-      min_conf: 357
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '5'
-  illustration: '31'
-  cross_edition: not_available
-- id: ill31-5-21-15
-  edition: vw-tpl-1963-08
-  printed_page: 5-21
-  pdf_page: 332
-  row_order: 15
-  key:
-  key_prefix:
-  marker:
-  part_no: 211 517 617
-  part_no_norm: '211517617'
-  description: only)
-  quantity:
-  applicability: a
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill31-k6
-  position_status: suggested
-  bbox_px:
-  - 55
-  - 2302
-  - 2421
-  - 2448
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 211 517 617
-      description: only)
-      quantity:
-      applicability: a
-      applicability_inline: false
-      type_and_model:
-      text: g — ‘(for use with 211 517 617 only)
-      continuation: a
-      min_conf: 99
-  disagreements: []
-  confidence: needs checking
-  confidence_reasons:
-  - only_tesseract
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '5'
-  illustration: '31'
-  cross_edition: not_available
-- id: ill31-5-21-16
-  edition: vw-tpl-1963-08
-  printed_page: 5-21
-  pdf_page: 332
-  row_order: 16
-  key: 7
-  key_prefix:
-  marker:
-  part_no: 241 517 605 A
-  part_no_norm: 241517605A
-  description: Cover - Differential housing
-  quantity: '1'
-  applicability: |-
-    (for use with 211 517 617 only)
-    >,
-    C
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill31-k7
-  position_status: suggested
-  bbox_px:
-  - 58
-  - 2403
-  - 2421
-  - 2553
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 7
-      key_prefix:
-      marker:
-      part_no: 211 517 605 A
-      description: Cover - Differenli11l housing
-      quantity: '1'
-      applicability: |-
-        (for use with 211 517 617 only)
-        >,
-        C
-      applicability_inline: false
-      type_and_model:
-      text: I!! 7 211 517 605 A Cover - Differenli11l housing .....•••.•.......•. 1
-      continuation: |-
-        (for use with 211 517 617 only)
-        >,
-        C
-      min_conf: 103
-    tesseract:
-      key: 7
-      key_prefix:
-      marker:
-      part_no: 241 517605A
-      description: Cover — Differential housing
-      quantity: '1'
-      applicability: "(for use with 211 517 617 only)"
-      applicability_inline: false
-      type_and_model:
-      text: Fd 7 241. 517605A Cover — Differential housing .............20000. . 1
-      continuation: "(for use with 211 517 617 only)"
-      min_conf: 101
-    third:
-      key: 7
-      key_prefix:
-      marker:
-      part_no: 241517605A
-      description: Cover — Differential housing
-      quantity: '1'
-      applicability: "(for use with 211 517 617 only)"
-      applicability_inline: false
-      type_and_model:
-      text: 7 241517605A Cover — Differential housing .........ceeeeeeees 1
-      continuation: "(for use with 211 517 617 only)"
-      min_conf: 356
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '5'
-  illustration: '31'
-  cross_edition: not_available
-- id: ill31-5-21-17
-  edition: vw-tpl-1963-08
-  printed_page: 5-21
-  pdf_page: 332
-  row_order: 17
-  key: 8
-  key_prefix:
-  marker:
-  part_no: 211 517 611
-  part_no_norm: '211517611'
-  description: Disc, outer
-  quantity: '6'
-  applicability: C,
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: "-"
-  position: ill31-k8
-  position_status: suggested
-  bbox_px:
-  - 43
-  - 2573
-  - 2421
-  - 2719
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 8
-      key_prefix:
-      marker:
-      part_no: '211517611'
-      description: Disc, outer
-      quantity: '6'
-      applicability: C,
-      applicability_inline: false
-      type_and_model:
-      text: E GI '" 8 211517611 Disc, outer ................................... 6
-      continuation: C,
-      min_conf: 104
-    tesseract:
-      key: 8
-      key_prefix:
-      marker:
-      part_no: 211 517 611
-      description: Disc, oufer
-      quantity: '6'
-      applicability: |-
-        g |
-        . .
-      applicability_inline: false
-      type_and_model: "-"
-      text: E 8 211 517 611 Disc, oufer ..... 0. ccc cece cece teeter eeneees 6 -
-      continuation: |-
-        g |
-        . .
-      min_conf: 104
-    third:
-      key: 8
-      key_prefix:
-      marker:
-      part_no: '211517611'
-      description: Disc, oufer
-      quantity: '6'
-      applicability:
-      applicability_inline: false
-      type_and_model: |-
-        |
-        —
-      text: 8 211517611 Disc, oufer ........ cece eee ceeceeeeeateeecere 6 |
-      continuation: "—"
-      min_conf: 355
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '5'
-  illustration: '31'
-  cross_edition: not_available
-- id: ill31-5-21-18
-  edition: vw-tpl-1963-08
-  printed_page: 5-21
-  pdf_page: 332
-  row_order: 18
-  key: 9
-  key_prefix:
-  marker:
-  part_no: 211 517 615
-  part_no_norm: '211517615'
-  description: Disc, inner
-  quantity: '6'
-  applicability: |-
-    C
-    ,:
-    II.
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill31-k9
-  position_status: suggested
-  bbox_px:
-  - 0
-  - 2683
-  - 2421
-  - 2838
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 9
-      key_prefix:
-      marker:
-      part_no: '211517615'
-      description: Disc, inner
-      quantity: '6'
-      applicability: |-
-        C
-        ,:
-        II.
-      applicability_inline: false
-      type_and_model:
-      text: .5 "O ! 9 211517615 Disc, inner ..................................... 6
-      continuation: |-
-        C
-        ,:
-        II.
-      min_conf: 97
-    tesseract:
-      key: 9
-      key_prefix:
-      marker:
-      part_no: 211 517 615
-      description: Dise, immer 2.1
-      quantity: '6'
-      applicability: |-
-        =
-        a
-      applicability_inline: false
-      type_and_model:
-      text: ": 3 9 211 517 615 Dise, immer 2.1... cece te eee ene aenes 6"
-      continuation: |-
-        =
-        a
-      min_conf: 3
-    third:
-      key: 9
-      key_prefix:
-      marker:
-      part_no: 241517 645
-      description: Disc, inner
-      quantity: '6'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 9 241517 645 Disc, inner ...........e eee e ese e eee eeeeeeeeee 6
-      continuation:
-      min_conf: 355
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '5'
-  illustration: '31'
-  cross_edition: not_available
-- id: ill31-5-21-19
-  edition: vw-tpl-1963-08
-  printed_page: 5-21
-  pdf_page: 332
-  row_order: 19
-  key: 10
-  key_prefix:
-  marker:
-  part_no: 211 517 617
-  part_no_norm: '211517617'
-  description: Concave washer
-  quantity: '2'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill31-k10
-  position_status: suggested
-  bbox_px:
-  - 297
-  - 2799
-  - 2421
-  - 2888
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 10
-      key_prefix:
-      marker:
-      part_no: 211 517 617
-      description: Concave w11sher
-      quantity: '2'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 10 211 517 617 Concave w11sher .............•............... 2
-      continuation:
-      min_conf: 345
-    tesseract:
-      key: 10
-      key_prefix:
-      marker:
-      part_no: 211 517 617
-      description: Concave washer
-      quantity: '2'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 10 211 517 617 Concave washer .........0ccr cece ee eneecvenes 2
-      continuation:
-      min_conf: 345
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: 10 21517617
-      description: Concave washer
-      quantity: '2'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 10. -21.517617 Concave washer .........cccceceeceeseeeeeres 2
-      continuation:
-      min_conf: 343
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '5'
-  illustration: '31'
-  cross_edition: not_available
-- id: ill31-5-21-20
-  edition: vw-tpl-1963-08
-  printed_page: 5-21
-  pdf_page: 332
-  row_order: 20
-  key: 11
-  key_prefix:
-  marker:
-  part_no: 211 517 621 A
-  part_no_norm: 211517621A
-  description: Side gear - Differential
-  quantity: '2'
-  applicability: |-
-    · 003 pink
-    (see Workshop Bulletin)
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill31-k11
-  position_status: suggested
-  bbox_px:
-  - 298
-  - 2891
-  - 2421
-  - 3087
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 11
-      key_prefix:
-      marker:
-      part_no: 211517621 A
-      description: Side gear - Differential
-      quantity: '2'
-      applicability: |-
-        · 003 pink
-        (see Workshop Bulletin)
-      applicability_inline: false
-      type_and_model:
-      text: 11 211517621 A Side gear - Differential ......................... 2
-      continuation: |-
-        · 003 pink
-        (see Workshop Bulletin)
-      min_conf: 343
-    tesseract:
-      key: 11
-      key_prefix:
-      marker:
-      part_no: 211517621A
-      description: Side gear — Differential
-      quantity: '2'
-      applicability: |-
-        003 pink ,
-        (see Workshop Bulletin)
-      applicability_inline: false
-      type_and_model:
-      text: 11 -211.517621A Side gear — Differential .........0..cs0ceeeeeee 2
-      continuation: |-
-        003 pink ,
-        (see Workshop Bulletin)
-      min_conf: 343
-    third:
-      key: 11
-      key_prefix:
-      marker:
-      part_no: 211517621A
-      description: Side gear — Differenfial
-      quantity: '2'
-      applicability: |-
-        a 003 pink .
-        .
-        (see Workshop Bulletin)
-      applicability_inline: false
-      type_and_model:
-      text: 11 -:211517621A Side gear — Differenfial .........0..cceeseeeeee 2
-      continuation: |-
-        a 003 pink .
-        .
-        (see Workshop Bulletin)
-      min_conf: 343
-  disagreements: []
-  confidence: needs checking
-  confidence_reasons:
-  - colour_date_lines
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '5'
-  illustration: '31'
-  cross_edition: not_available
-- id: ill31-5-22-01
-  edition: vw-tpl-1963-08
-  printed_page: 5-22
-  pdf_page: 333
-  row_order: 1
-  key: 12
-  key_prefix:
-  marker:
-  part_no: 211 517 625
-  part_no_norm: '211517625'
-  description: Pinion - Differential
-  quantity: '4'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill31-k12
-  position_status: suggested
-  bbox_px:
-  - 236
-  - 434
-  - 2422
-  - 532
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 12
-      key_prefix:
-      marker:
-      part_no: 211 517 625
-      description: Pinion - Differential
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 12 211 517 625 Pinion - Differential .......................... 4
-      continuation:
-      min_conf: 284
-    tesseract:
-      key: 12
-      key_prefix:
-      marker:
-      part_no: 211 517 625
-      description: Pinion — Differential
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 12 211 517 625 Pinion — Differential ..............0c ee eeeseeas = 4
-      continuation:
-      min_conf: 284
-    third:
-      key: 12
-      key_prefix:
-      marker:
-      part_no: 211 517 625
-      description: Pinion — Differential
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 12 211 517 625 Pinion — Differential ..............e.22ceese00. 4
-      continuation:
-      min_conf: 284
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '5'
-  illustration: '31'
-  cross_edition: not_available
-- id: ill31-5-22-02
-  edition: vw-tpl-1963-08
-  printed_page: 5-22
-  pdf_page: 333
-  row_order: 2
-  key: 13
-  key_prefix:
-  marker:
-  part_no: 211 517 631
-  part_no_norm: '211517631'
-  description: Pressure ring
-  quantity: '2'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill31-k13
-  position_status: suggested
-  bbox_px:
-  - 236
-  - 542
-  - 2422
-  - 632
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 13
-      key_prefix:
-      marker:
-      part_no: 211 517631
-      description: Pressure ring
-      quantity: '2'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 13 211 517631 Pressure ring ... ' ............................. 2
-      continuation:
-      min_conf: 282
-    tesseract:
-      key: 13
-      key_prefix:
-      marker:
-      part_no: 211 517 631
-      description: Pressure FINg
-      quantity: '2'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 13 211 517 631 Pressure FINg 1... cee ce cece cere e ences aneees 2
-      continuation:
-      min_conf: 283
-    third:
-      key: 13
-      key_prefix:
-      marker:
-      part_no: 211 517 631
-      description: Pressure FING «6
-      quantity: '2'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 13 211 517 631 Pressure FING «6... cece ce tee ec eee e eee eeeeeees 2
-      continuation:
-      min_conf: 283
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '5'
-  illustration: '31'
-  cross_edition: not_available
-- id: ill31-5-22-03
-  edition: vw-tpl-1963-08
-  printed_page: 5-22
-  pdf_page: 333
-  row_order: 3
-  key: 14
-  key_prefix:
-  marker:
-  part_no: 211 517 635
-  part_no_norm: '211517635'
-  description: Shaft - Differential pinion
-  quantity: '2'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill31-k14
-  position_status: suggested
-  bbox_px:
-  - 236
-  - 642
-  - 2422
-  - 740
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 14
-      key_prefix:
-      marker:
-      part_no: 211 517 635
-      description: Shaft - Differential pinion
-      quantity: '2'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 14 211 517 635 Shaft - Differential pinion ...................... 2
-      continuation:
-      min_conf: 284
-    tesseract:
-      key: 14
-      key_prefix:
-      marker:
-      part_no: 211 517 635
-      description: Shaft — Differential pinion
-      quantity: '2'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 14 211 517 635 Shaft — Differential pinion .........0..0ceeeeees 2
-      continuation:
-      min_conf: 285
-    third:
-      key: 14
-      key_prefix:
-      marker:
-      part_no: 211 517 635
-      description: Shaft — Differential pinion
-      quantity: '2'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 14 211 517 635 Shaft — Differential pinion ........... 0.00. e00ns 2
-      continuation:
-      min_conf: 285
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '5'
-  illustration: '31'
-  cross_edition: not_available
-- id: ill31-5-22-04
-  edition: vw-tpl-1963-08
-  printed_page: 5-22
-  pdf_page: 333
-  row_order: 4
-  key: 15
-  key_prefix:
-  marker:
-  part_no: 211 517 641
-  part_no_norm: '211517641'
-  description: Bolt - Housing
-  quantity: '8'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill31-k15
-  position_status: suggested
-  bbox_px:
-  - 237
-  - 743
-  - 2422
-  - 844
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 15
-      key_prefix:
-      marker:
-      part_no: 211 517 641
-      description: Bolt - Housing
-      quantity: '8'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 15 211 517 641 Bolt - Housing .............................. 8
-      continuation:
-      min_conf: 284
-    tesseract:
-      key: 15
-      key_prefix:
-      marker:
-      part_no: 211 517 641
-      description: Bolt ~ Housing
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 15 211 517 641 Bolt ~ Housing .........cccc cece eee eeeveeee
-      continuation:
-      min_conf: 285
-    third:
-      key: 15
-      key_prefix:
-      marker:
-      part_no: 211 517 641
-      description: Bolt — Housing
-      quantity: '8'
-      applicability:
-      applicability_inline: false
-      type_and_model: |-
-        ~
-        ‘Somat
-      text: 15 211 517 641 Bolt — Housing ...........c cece eeceeeeceaeee = 8
-      continuation: |-
-        ~
-        ‘Somat
-      min_conf: 285
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '5'
-  illustration: '31'
-  cross_edition: not_available
+  source: claude_page
