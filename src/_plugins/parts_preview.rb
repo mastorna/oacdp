@@ -206,6 +206,9 @@ module PartsPreview
       work = path.call("work_dir")
       ill32 = PartsPreview.load_yaml(path.call("ill32"))
       ill32_drawing = cfg["ill32_drawing"] && JSON.parse(File.read(path.call("ill32_drawing")))
+      # "History of this part" for Illustration 32 (scripts/parts/history.rb)
+      hist_file = File.expand_path(cfg["ill32_history"] || "src/_data/parts/vw-tpl-1963-08/ill32-history.json", repo)
+      ill32_history = File.exist?(hist_file) ? JSON.parse(File.read(hist_file, encoding: "utf-8")) : nil
       drawings_dir = cfg["drawings_dir"] && File.directory?(path.call("drawings_dir")) ? path.call("drawings_dir") : nil
       pages = pm["pages"].to_h { |p| [p["pdf_page"], p] }
       groups = pm["main_groups"]
@@ -329,7 +332,8 @@ module PartsPreview
           "notes" => i["notes"] || [], "footer_pages" => footer_pages,
           "positions" => positions, "groups" => groups, "edition" => edition,
           "parts_json" => PartsPreview.json("rows" => rows, "pages" => stage_pages, "markers" => markers, "positions" => positions,
-                                            "source" => summary["source"], "drawing" => living && living["js"])
+                                            "source" => summary["source"], "drawing" => living && living["js"],
+                                            "history" => ai ? ill32_history : nil)
         )
         site.pages << pg
       end
