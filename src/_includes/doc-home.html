@@ -15,11 +15,18 @@
       {%- for para in doc.intro %}
       <p{% if forloop.first %} class="dr-intro-first"{% endif %}>{{ para }}</p>
       {%- endfor %}
+      {%- if doc.disclaimer %}
+      <div class="dr-disclaimer" role="note">
+        <h2>{{ doc.disclaimer.title | escape }}</h2>
+        {%- for para in doc.disclaimer.paragraphs %}<p>{{ para }}</p>{% endfor %}
+      </div>
+      {%- endif %}
       {%- for b in doc.boxes %}
       <div class="dr-box">
         <h2>{{ b.legend | escape }}</h2>
         {%- for para in b.paragraphs %}<p>{{ para }}</p>{% endfor %}
         {%- for l in b.lines %}<p class="dr-sig">{{ l | escape }}</p>{% endfor %}
+        {%- if b.links.size > 0 %}<ul class="dr-links">{% for l in b.links %}<li><a href="{{ o }}{{ l.file }}">{{ l.label | escape }}</a> <span class="dr-muted">(on oacdp.org)</span></li>{% endfor %}</ul>{% endif %}
       </div>
       {%- endfor %}
       <p class="dr-note">The text above is the archive's original introduction to this document.</p>
@@ -28,8 +35,12 @@
       <h2 id="dr-credits-h">Credits</h2>
       <dl>
         {%- for c in doc.credits %}
+        {%- if c.line %}
+        <dt>{{ c.line | escape }}</dt>
+        {%- else %}
         <dt><a href="thanks.html">{{ c.name | escape }}</a></dt>
         <dd>{{ c.roles | join: ", " | escape }}</dd>
+        {%- endif %}
         {%- endfor %}
       </dl>
       <p class="dr-first">{%- assign firstscan = doc.pages | where_exp: "x", "x.file" | first %}<a class="st-btn st-btn-red" href="{{ doc.name }}-p/{{ firstscan.slug }}.html">Start reading</a></p>

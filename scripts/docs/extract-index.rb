@@ -31,7 +31,7 @@ module DocIndex
   # What the second column of the full index means, where the original page
   # says so. Damage Numbers: "the second column indicates what models each
   # page applies to". Elsewhere it is the kind of page (table, Special).
-  KIND_LABEL = { "damage" => "applies to" }.freeze
+  KIND_LABEL = { "damage" => "applies to", "ebersp" => "Types" }.freeze
 
   module_function
 
@@ -43,20 +43,32 @@ module DocIndex
 
   def box(fieldset)
     legend = text(fieldset[%r{<legend[^>]*>(.*?)</legend>}m, 1])
+    # a safety disclaimer (ebersp) is kept apart, with its heading, so the
+    # reader can show it as prominently as the original does
+    fieldset = fieldset.sub(%r{<div class="disclaimer">.*?</div>}m, "")
     paras = fieldset.scan(%r{<p>(.*?)</p>}m).map { |(p)| squash(p) }
     lis = fieldset.scan(%r{<li(?: class="[^"]*")?>(.*?)</li>}m).map { |(li)| text(li) }
     lis.reject! { |l| l == "CREDITS" }
-    { "legend" => legend, "paragraphs" => paras, "lines" => lis }
+    links = fieldset.scan(%r{<li>\s*<a href="([^"]+)">(.*?)</a>\s*</li>}m).map { |f, l| { "file" => f, "label" => text(l) } }
+    lis -= links.map { |l| l["label"] }
+    { "legend" => legend, "paragraphs" => paras, "lines" => lis, "links" => links }
+  end
+
+  def disclaimer(fieldset)
+    d = fieldset[%r{<div class="disclaimer">(.*?)</div>}m, 1] or return nil
+    { "title" => text(d[%r{<h3>(.*?)</h3>}m, 1]), "paragraphs" => d.scan(%r{<p>(.*?)</p>}m).map { |(p)| squash(p) } }
   end
 
   def parse(src, name, aliases: [])
     front = src[/\A---\n(.*?)\n---\n/m, 1] or abort "#{name}: no front matter"
     title = YAML.safe_load(front)["title"]
-    body = src.sub(/\A---\n.*?\n---\n/m, "")
+    # an empty cell is sometimes written <td /> (type1part)
+    body = src.sub(/\A---\n.*?\n---\n/m, "").gsub(%r{<td(\s[^>]*)?\s*/>}, "<td\\1></td>")
     fieldsets = body.scan(%r{<fieldset>.*?</fieldset>}m)
     idx = fieldsets.index { |f| f.include?("<legend>Indexes</legend>") } or abort "#{name}: no Indexes box"
     first = box(fieldsets[0])
     credits = first["lines"].map do |c|
+      next { "line" => c } unless c.include?(":") # "Karl von Salzen (RIP) Provider": kept as written
       who, role = c.split(":", 2).map(&:strip)
       { "name" => who, "roles" => role.to_s.split(",").map(&:strip) }
     end
@@ -81,9 +93,11 @@ module DocIndex
     pages = []
     cur = nil
     sub = nil
-    full.scan(%r{<h([34]) id="([^"]+)">(.*?)</h\1>|<tr>(.*?)</tr>}m).each do |lvl, id, head, row|
+    full.scan(%r{<h([34])(?: id="([^"]+)")?>(.*?)</h\1>|<tr>(.*?)</tr>}m).each do |lvl, id, head, row|
       if lvl == "3"
-        key = id.sub(/\Af/, "")
+        # a heading without an anchor (ebersp: "Cover Page and Index") gets an id of its own
+        key = id ? id.sub(/\Af/, "") : "front"
+        id ||= "ffront"
         cur = { "id" => key, "anchor" => id, "quick_anchor" => "q#{key}", "title" => text(head),
                 "download" => downloads[key], "sections" => [] }
         groups << cur
@@ -96,7 +110,9 @@ module DocIndex
         abort "#{name}: table row before any group" unless cur
         cells = row.scan(%r{<td([^>]*)>(.*?)</td>}m)
         next if cells.empty?
-        abort "#{name}: row with #{cells.size} cells: #{text(row)}" unless cells.size == 3
+        # a row may have no second column (ebersp's cover pages)
+        abort "#{name}: row with #{cells.size} cells: #{text(row)}" unless [2, 3].include?(cells.size)
+        cells.insert(1, ["", ""]) if cells.size == 2
         first_attrs, first_cell = cells[0]
         if (anchor = first_attrs[/id="([^"]+)"/, 1])
           # an anchor inside a table starts a section (e.g. #fp)
@@ -128,7 +144,7 @@ module DocIndex
     end
 
     { "name" => name, "title" => title, "source" => "src/_docs_originals/#{name}.html",
-      "kind_label" => KIND_LABEL[name], "aliases" => aliases, "intro" => first["paragraphs"],
+      "kind_label" => KIND_LABEL[name], "aliases" => aliases, "intro" => first["paragraphs"], "disclaimer" => disclaimer(fieldsets[0]),
       "credits" => credits, "boxes" => extras, "quick_anchors" => quick_ids,
       "groups" => groups, "pages" => pages }
   end

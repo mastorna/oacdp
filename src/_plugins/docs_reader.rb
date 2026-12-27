@@ -114,7 +114,7 @@ module DocsReader
             "index" => i + 1, "total" => total, "group_index" => gi + 1, "group_total" => gp.size,
             "group_pages" => gp, "img" => img_for.call(p["slug"]), "img_w" => w, "img_h" => h, "img_original" => orig_img,
             "original" => "#{origin}#{p['file']}", "download" => g["download"] && "#{origin}#{g['download']['file']}",
-            "kind_label" => doc["kind_label"]
+            "kind_label" => doc["kind_label"], "disclaimer" => doc["disclaimer"]
           }
           pg = Page.new(site, "#{name}-p", "#{p['slug']}.html", data)
           pg.content = "{% include doc-page.html %}"

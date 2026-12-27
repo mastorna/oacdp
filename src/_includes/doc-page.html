@@ -23,6 +23,13 @@
     </nav>
   </div>
 
+  {%- if page.disclaimer %}
+  <details class="dr-disclaimer dr-disclaimer-s" role="note">
+    <summary>{{ page.disclaimer.title | escape }} from the original: read before using this manual</summary>
+    {%- for para in page.disclaimer.paragraphs %}<p>{{ para }}</p>{% endfor %}
+  </details>
+  {%- endif %}
+
   <figure class="dr-figure">
     <div class="dr-tools" hidden>
       <button type="button" class="dr-btn" data-z="in" aria-label="Zoom in">+</button>

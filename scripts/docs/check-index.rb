@@ -18,7 +18,7 @@ require "yaml"
 require "cgi"
 
 def check(name, root)
-  html = File.read(File.join(root, "src/_docs_originals/#{name}.html"))
+  html = File.read(File.join(root, "src/_docs_originals/#{name}.html")).gsub(%r{<td(\s[^>]*)?\s*/>}, "<td\\1></td>")
   data = YAML.load_file(File.join(root, "src/_data/docs/#{name}.yml"))
   txt = ->(s) { CGI.unescapeHTML(s.to_s.gsub(/<[^>]+>/, "")).gsub(/\s+/, " ").strip }
   flat = html.gsub(/\s+/, " ")
@@ -45,6 +45,7 @@ def check(name, root)
   errors << "#{rows.size} full-index rows, #{data['pages'].size} rows in the data" if rows.size != data["pages"].size
   rows.zip(data["pages"]).each_with_index do |(cells, p), i|
     next unless p
+    cells = [cells[0], "", cells[1]] if cells.size == 2
     want = { "file" => cells[0][/href="([^"]+)"/, 1], "label" => txt[cells[0]], "kind" => txt[cells[1]], "description" => txt[cells[2]] }
     want.each { |k, v| errors << "row #{i + 1} #{k}: original #{v.inspect}, data #{p[k].inspect}" if v != p[k] }
   end
@@ -57,7 +58,14 @@ def check(name, root)
   (data["intro"] + data["boxes"].flat_map { |b| b["paragraphs"] }).each do |para|
     errors << "paragraph not found in the original: #{para[0, 60]}..." unless flat.include?(para)
   end
-  data["credits"].each { |c| errors << "credit not found: #{c['name']}" unless txt[html].include?("#{c['name']}: #{c['roles'].join(', ')}") }
+  data["credits"].each do |c|
+    want = c["line"] || "#{c['name']}: #{c['roles'].join(', ')}"
+    errors << "credit not found: #{want}" unless txt[html].include?(want)
+  end
+  (data["disclaimer"] ? data["disclaimer"]["paragraphs"] : []).each do |para|
+    errors << "disclaimer paragraph not found: #{para[0, 60]}" unless flat.include?(para)
+  end
+  errors << "the original's disclaimer is missing" if html.include?('class="disclaimer"') && !data["disclaimer"]
   data["groups"].each do |g|
     d = g["download"] or next
     errors << "download #{d['file']} not in the original" unless html.include?(%(href="#{d['file']}"))
