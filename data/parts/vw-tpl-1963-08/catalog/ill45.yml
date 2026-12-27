@@ -4,7 +4,7 @@
 edition:
   id: vw-tpl-1963-08
   title: VW Transporter Parts List 1960-1967 (August 1963)
-  source_file: August 1963 VW Transporter Parts List 1960-1967.pdf
+  source_file: August_1963_VW_Transporter_Parts_List_1960-1967.pdf
   source_sha256: 9ca023e3b7704c381f4f8f21fe8c02e9d993d4c519952de89595786fa95611a9
 illustration:
   number: '45'
@@ -18,9 +18,9 @@ illustration:
     pdf_pages:
     - 526
 conventions:
-  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4). No AI or person reading.'
+  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4; third = tesseract 5 on the page enlarged 1.5 times, used only to break ties). No AI or person reading.'
   part_no: the chosen reading's part number with the book's usual spacing ("211 609 237 C") when its shape is recognised, otherwise as read; each reading's raw text is in readings
-  confidence: '"readings agree" or "needs checking"; computed only from the two machine readings and the part-number shape rules'
+  confidence: '"readings agree" or "needs checking"; computed only from the machine readings and the part-number shape rules. Where the two main readings differ and the third reads a field as one of them, two of three agree and that value is used (reason third_reading_decided)'
   cross_edition: 'Main Group 6 only: whether the part number also appears in tesseract''s reading of the site''s 1958-67 scans. Not found does not mean wrong.'
   position: 'suggested: a keyed row starts a position; following rows without a key join it'
   status: unverified until a person confirms or corrects the row
@@ -174,6 +174,19 @@ rows:
       text: 1 261 871 061 Hoop, tilt, front ................-2008- veces 1 261-264
       continuation:
       min_conf: 337
+    third:
+      key: 1
+      key_prefix:
+      marker:
+      part_no: 261 871 061
+      description: Hoop, tilt, front
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 261-264
+      text: 1 261 871 061 Hoop, tilt, front .............0.0 00 eee bees anes 1 261-264
+      continuation:
+      min_conf: 337
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -238,6 +251,19 @@ rows:
       text: 2 N 10 241 3 Bolt, hex. head M 8X22 DIN 933 galvanized .... 4 261-264
       continuation:
       min_conf: 341
+    third:
+      key: 2
+      key_prefix:
+      marker:
+      part_no: N 10 241 3
+      description: Bolt, hex. head M 8X22 DIN 933 galvanized
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model: 261-264
+      text: 2 N 10 241 3 Bolt, hex. head M 8X22 DIN 933 galvanized .... 4 261-264
+      continuation:
+      min_conf: 342
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -302,11 +328,23 @@ rows:
       text: 3 N 12 006 2 Lock washer B 8 DIN 127 galvanized ........... 4 261-264
       continuation:
       min_conf: 341
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 3
+      key_prefix:
+      marker:
+      part_no: N 12 008 2
+      description: Lock washer B 8 DIN 127 galvanized
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model: 261-264
+      text: 3 N 12 008 2 Lock washer B 8 DIN 127 galvanized ........... 4 261-264
+      continuation:
+      min_conf: 341
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -368,6 +406,19 @@ rows:
       text: 4 N 11 5262 Washer B 8.4 DIN 125 high-polish galvanized ... 2 261-264
       continuation:
       min_conf: 341
+    third:
+      key: 4
+      key_prefix:
+      marker:
+      part_no: N 11 5262
+      description: Washer B 8.4 DIN 125 high-polish galvanized
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: 261-264
+      text: 4 N 11 5262 Washer B 8.4 DIN 125 high-polish galvanized ... 2 261-264
+      continuation:
+      min_conf: 342
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -430,6 +481,19 @@ rows:
       applicability_inline: false
       type_and_model: 261-264
       text: 5 211 805 189 Washer (rubber) ............2. 00.0000. cee 2 261-264
+      continuation:
+      min_conf: 341
+    third:
+      key: 5
+      key_prefix:
+      marker:
+      part_no: 211 805 189
+      description: Washer (rubber)
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: 261-264
+      text: 5 211 805 189 Washer (rubber) ............... 0002 c eee eee 2 261-264
       continuation:
       min_conf: 341
   disagreements: []
@@ -496,6 +560,19 @@ rows:
       text: 6 261 871 065 Hoop, tilt, rear... 0.0... eee eee eee eee 1 261-264
       continuation:
       min_conf: 340
+    third:
+      key: 6
+      key_prefix:
+      marker:
+      part_no: 261 871 065
+      description: Hoop, tilt, rear ..
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 261-264
+      text: "- 6 261 871 065 Hoop, tilt, rear .. 0... ce ee eee eee eee ene 1 261-264"
+      continuation:
+      min_conf: 114
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -558,6 +635,19 @@ rows:
       applicability_inline: false
       type_and_model: 261-264
       text: 7 261 871 071 | 1 261-264
+      continuation:
+      min_conf: 342
+    third:
+      key: 7
+      key_prefix:
+      marker:
+      part_no: 261 871 071
+      description: Tit oe ee eee eee beens
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 261-264
+      text: 7 261 871 071 Tit oe ee eee eee beens 1 261-264
       continuation:
       min_conf: 342
   disagreements: []
@@ -624,6 +714,19 @@ rows:
       text: 8 261 871135 Rubber buffer ............. Lee e eee ene eens 2 | 261-264
       continuation:
       min_conf: 340
+    third:
+      key: 8
+      key_prefix:
+      marker:
+      part_no: 261 871 135
+      description: Rubber buffer
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: 261-264
+      text: 8 261 871 135 Rubber buffer ...........e002000- beeen owen 2 261-264
+      continuation:
+      min_conf: 340
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -676,6 +779,19 @@ rows:
       continuation:
       min_conf: 342
     tesseract:
+      key: 9
+      key_prefix:
+      marker:
+      part_no: N 13 647 1
+      description: Rivet 6X15 DIN 74 268 galvanized
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model: 261-264
+      text: 9 N 13 647 1 Rivet 6X15 DIN 74 268 galvanized ............ 4 261-264
+      continuation:
+      min_conf: 341
+    third:
       key: 9
       key_prefix:
       marker:
@@ -752,6 +868,19 @@ rows:
       text: 10 261 871 141 Auxiliary tit hoop, front and rear .............. 2 261-264
       continuation:
       min_conf: 331
+    third:
+      key: 10
+      key_prefix:
+      marker:
+      part_no: 261 871 141
+      description: Auxiliary tilt hoop, front and rear
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: 261-264
+      text: 10 261 871 141 Auxiliary tilt hoop, front and rear .............-. 2 = | 261-264
+      continuation:
+      min_conf: 331
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -816,6 +945,19 @@ rows:
       text: 11 N 10 994 2 Screw, countersunk head CM 6X35 DIN 63 ...... 12 | 261-264
       continuation: galvanized
       min_conf: 327
+    third:
+      key: 11
+      key_prefix:
+      marker:
+      part_no: N 10 994 2
+      description: Screw, countersunk head CM 6X35 DIN
+      quantity: '12'
+      applicability: galvanized
+      applicability_inline: false
+      type_and_model: 261-264
+      text: 11 N 10 994 2 Screw, countersunk head CM 6X35 DIN 63 ...... 12 = | 261-264
+      continuation: galvanized
+      min_conf: 328
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -878,6 +1020,19 @@ rows:
       applicability_inline: false
       type_and_model: 261-264
       text: 12 N 12 006 2 Lock washer B 6 DIN 127 galvanized ........... 12 | 261-264
+      continuation:
+      min_conf: 331
+    third:
+      key: 12
+      key_prefix:
+      marker:
+      part_no: N 120062
+      description: "| Lock washer B 6 DIN 127 galvanized"
+      quantity: '12'
+      applicability:
+      applicability_inline: false
+      type_and_model: 261-264
+      text: 12 N 120062 | Lock washer B 6 DIN 127 galvanized ........... 12 | 261-264
       continuation:
       min_conf: 331
   disagreements: []
@@ -944,6 +1099,19 @@ rows:
       text: 13 N 11 006 2 Nut, hex. M 6 DIN 934 galvanized ............. 12 | 261-264
       continuation:
       min_conf: 329
+    third:
+      key: 13
+      key_prefix:
+      marker:
+      part_no: N 110062
+      description: "| Nut, hex. M 6 DIN 934 galvanized"
+      quantity: '12'
+      applicability:
+      applicability_inline: false
+      type_and_model: 261-264
+      text: 13 N 110062 | Nut, hex. M 6 DIN 934 galvanized ............. 12 | 261-264
+      continuation:
+      min_conf: 330
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1006,6 +1174,19 @@ rows:
       applicability_inline: false
       type_and_model: 261-264
       text: 14 261 871 145 Auxiliary hoop, tilt, center .............2.0206- 1 261-264
+      continuation:
+      min_conf: 331
+    third:
+      key: 14
+      key_prefix:
+      marker:
+      part_no: 261 871 145
+      description: Auxiliary hoop, tilt, center
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 261-264
+      text: 14 261 871 145 Auxiliary hoop, tilt, center .............0.0005- 1 261-264
       continuation:
       min_conf: 331
   disagreements: []
@@ -1072,6 +1253,19 @@ rows:
       text: 15 N 12.9501 Wood screw, countersunk head 5X20 DIN 97 ... 6 261-264
       continuation:
       min_conf: 329
+    third:
+      key: 15
+      key_prefix:
+      marker:
+      part_no: N 129501
+      description: "| Wood screw, countersunk head 5X20 DIN"
+      quantity: '6'
+      applicability:
+      applicability_inline: false
+      type_and_model: 261-264
+      text: "— 15 N 129501 | Wood screw, countersunk head 5X20 DIN 97... | 6 | 261-264"
+      continuation:
+      min_conf: 116
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1177,10 +1371,23 @@ rows:
       text: 16 N 10 241 3 Bolt, hex. head M 8X22 DIN 933 galvanized .... 4 261-264
       continuation:
       min_conf: 330
+    third:
+      key: 16
+      key_prefix:
+      marker:
+      part_no: N 10 241 3
+      description: Bolt, hex. head M 8X22 DIN 933 galvanized
+      quantity: '4'
+      applicability: 5S
+      applicability_inline: false
+      type_and_model: 261-264
+      text: gs 16 N 10 241 3 Bolt, hex. head M 8X22 DIN 933 galvanized .... 4 261-264
+      continuation: 5S
+      min_conf: 86
   disagreements: []
-  confidence: needs checking
+  confidence: readings agree
   confidence_reasons:
-  - only_tesseract
+  - two_of_three_readings
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1283,10 +1490,23 @@ rows:
       text: 17 N 12 008 2 Lock washer B 8 DIN 127 galvanized ........... 4 261-264
       continuation:
       min_conf: 329
+    third:
+      key: 17
+      key_prefix:
+      marker:
+      part_no: N 120082
+      description: "| Lock washer B 8 DIN 127 galvanized"
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model: 261-264
+      text: e 17 N 120082 | Lock washer B 8 DIN 127 galvanized ........... 4 | 261-264
+      continuation:
+      min_conf: 86
   disagreements: []
-  confidence: needs checking
+  confidence: readings agree
   confidence_reasons:
-  - only_tesseract
+  - two_of_three_readings
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1304,7 +1524,7 @@ rows:
   marker:
   part_no: 261 871 151
   part_no_norm: '261871151'
-  description: Rod, lilt hoop connecting
+  description: Rod, left hoop connecting
   quantity: '6'
   applicability: |-
     CD
@@ -1357,6 +1577,23 @@ rows:
       text: 18 261 871 151 Rod, lit hoop connecting .............00 0 eee 6 261-264
       continuation:
       min_conf: 329
+    third:
+      key: 18
+      key_prefix:
+      marker:
+      part_no: 261 871 151
+      description: Rod, lift hoop connecting
+      quantity: '6'
+      applicability: |-
+        g
+        E
+      applicability_inline: false
+      type_and_model: 261-264
+      text: "> 18 261 871 151 Rod, lift hoop connecting .............020 008s 6 261-264"
+      continuation: |-
+        g
+        E
+      min_conf: 90
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1377,7 +1614,7 @@ rows:
   marker:
   part_no: 261 871 235
   part_no_norm: '261871235'
-  description: Eyelet - Til.t
+  description: Eyelet - Tilt
   quantity: "×"
   applicability: ".,, ."
   applicability_inline: false
@@ -1421,6 +1658,19 @@ rows:
       text: 19 261 871 235 Eyelet — Tilt 20.2... . 0... ese e eee eee ee eee ae eene x 261-264
       continuation:
       min_conf: 330
+    third:
+      key: 19
+      key_prefix:
+      marker:
+      part_no: 261 871 235
+      description: Eyelet — Tilt 0.0.0
+      quantity: "×"
+      applicability: ":"
+      applicability_inline: false
+      type_and_model: 261-264
+      text: é 19 | 261 871 235 Eyelet — Tilt 0.0.0... ccc cece ee eee eee eee e eee x | 261-264
+      continuation: ":"
+      min_conf: 84
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1485,6 +1735,19 @@ rows:
       text: 20 261 871 239 Plate - Eyelet ....... 0... ce cence ee cence eee x 261-264
       continuation:
       min_conf: 330
+    third:
+      key: 20
+      key_prefix:
+      marker:
+      part_no: 261 871 239
+      description: Plate — Eyelet 2.0
+      quantity: "×"
+      applicability: a
+      applicability_inline: false
+      type_and_model: 261-264
+      text: E 20 261 871 239 Plate — Eyelet 2.0... 0.0.0... cece eee ence ee x 261-264
+      continuation: a
+      min_conf: 86
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1547,6 +1810,19 @@ rows:
       applicability_inline: false
       type_and_model: 261-264
       text: 21 261 863 753 Slat — Platform ..........2.. 00000 e cece ee ences 15 261-264
+      continuation:
+      min_conf: 327
+    third:
+      key: 21
+      key_prefix:
+      marker:
+      part_no: 261 863 753
+      description: Slat — Platform
+      quantity: '15'
+      applicability:
+      applicability_inline: false
+      type_and_model: 261-264
+      text: 21 261 863 753 Slat — Platform .........0 2. eee cee eee eens 15 261-264
       continuation:
       min_conf: 327
   disagreements: []

@@ -4,7 +4,7 @@
 edition:
   id: vw-tpl-1963-08
   title: VW Transporter Parts List 1960-1967 (August 1963)
-  source_file: August 1963 VW Transporter Parts List 1960-1967.pdf
+  source_file: August_1963_VW_Transporter_Parts_List_1960-1967.pdf
   source_sha256: 9ca023e3b7704c381f4f8f21fe8c02e9d993d4c519952de89595786fa95611a9
 illustration:
   number: '31'
@@ -23,9 +23,9 @@ illustration:
     - 332
     - 333
 conventions:
-  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4). No AI or person reading.'
+  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4; third = tesseract 5 on the page enlarged 1.5 times, used only to break ties). No AI or person reading.'
   part_no: the chosen reading's part number with the book's usual spacing ("211 609 237 C") when its shape is recognised, otherwise as read; each reading's raw text is in readings
-  confidence: '"readings agree" or "needs checking"; computed only from the two machine readings and the part-number shape rules'
+  confidence: '"readings agree" or "needs checking"; computed only from the machine readings and the part-number shape rules. Where the two main readings differ and the third reads a field as one of them, two of three agree and that value is used (reason third_reading_decided)'
   cross_edition: 'Main Group 6 only: whether the part number also appears in tesseract''s reading of the site''s 1958-67 scans. Not found does not mean wrong.'
   position: 'suggested: a keyed row starts a position; following rows without a key join it'
   status: unverified until a person confirms or corrects the row
@@ -180,10 +180,10 @@ rows:
   row_order: 1
   key: 1
   key_prefix:
-  marker: "•"
+  marker:
   part_no: 111 517 111 A
   part_no_norm: 111517111A
-  description: Dlfferentlal housing
+  description: Differential housing
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -227,13 +227,27 @@ rows:
       text: 1 111517121 A Differential housing ....................05.006. 1
       continuation:
       min_conf: 369
+    third:
+      key: 1
+      key_prefix:
+      marker:
+      part_no: 411517121 A
+      description: Differential housing
+      quantity:
+      - '0'
+      - '14'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 1 411517121 A Differential housing ....................eee0005 0 14
+      continuation:
+      min_conf: 370
   disagreements:
   - part_no
-  - marker
   confidence: needs checking
   confidence_reasons:
   - part_no_differs
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -295,6 +309,19 @@ rows:
       text: 2 *111517135A Cover — Differential housing 111517121A ..... 1 ,
       continuation:
       min_conf: 369
+    third:
+      key: 2
+      key_prefix:
+      marker:
+      part_no: 111517135A
+      description: Cover — Differential housing 111517121A
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 2 111517135A Cover — Differential housing 111517121A ..... 1
+      continuation:
+      min_conf: 369
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -312,10 +339,10 @@ rows:
   row_order: 3
   key:
   key_prefix:
-  marker: "•"
+  marker:
   part_no: 111 517 1f1
   part_no_norm: 1115171F1
-  description: 'Ring gear and drive pinion unit 7 :'
+  description: Ring gear and drive pinion unit 7
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -359,14 +386,26 @@ rows:
       text: "— 9411517 141 Ring gear and drive pinion unlit 7:34 .......... 1"
       continuation:
       min_conf: 369
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 911597 11
+      description: Ring gear and drive pinion unit 7:34
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: "| a"
+      text: me 911597 11 Ring gear and drive pinion unit 7:34 ........... 1 | a
+      continuation:
+      min_conf: 303
   disagreements:
   - part_no
-  - marker
   confidence: needs checking
   confidence_reasons:
   - part_no_differs
   - bad_shape
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -381,10 +420,10 @@ rows:
   row_order: 4
   key: 3
   key_prefix:
-  marker: "•"
+  marker:
   part_no: 113 517 141 B
   part_no_norm: 113517141B
-  description: 'Ring gear and drive pinion unit 7 :'
+  description: Ring gear and drive pinion unit 7
   quantity: '1'
   applicability: "(synchromesh)"
   applicability_inline: false
@@ -428,11 +467,23 @@ rows:
       text: 3). 113517141 B ~~ Ring gear and drive pinion unit 7:31 ........:. 1
       continuation: "(synchromesh)"
       min_conf: 387
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key: 3
+      key_prefix:
+      marker:
+      part_no: 113517141B
+      description: "— Ring gear and drive pinion unit7:31"
+      quantity: '1'
+      applicability: _ (synchromesh)
+      applicability_inline: false
+      type_and_model:
+      text: 3. 113517141B — Ring gear and drive pinion unit7:31........:. 1
+      continuation: _ (synchromesh)
+      min_conf: 388
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -447,7 +498,7 @@ rows:
   row_order: 5
   key:
   key_prefix:
-  marker: "•"
+  marker:
   part_no: 111 517 145
   part_no_norm: '111517145'
   description: Bolt, hex. head M 10X20 - Ring gear
@@ -501,13 +552,25 @@ rows:
         up to Chassis No. 20 ~ 047 101
         “
       min_conf: 369
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 9411 517 145
+      description: Bolt, hex. head M.10X20 — Ring gear
+      quantity: '6'
+      applicability: 7 up to Chassis No. 20 ~ 047 101
+      applicability_inline: false
+      type_and_model:
+      text: "| — 9411 517 145 Bolt, hex. head M.10X20 — Ring gear.......... 6"
+      continuation: 7 up to Chassis No. 20 ~ 047 101
+      min_conf: 16
   disagreements:
   - part_no
-  - marker
   confidence: needs checking
   confidence_reasons:
   - part_no_differs
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -522,7 +585,7 @@ rows:
   row_order: 6
   key: 4
   key_prefix:
-  marker: "•"
+  marker: "*"
   part_no: 111 517 145 A
   part_no_norm: 111517145A
   description: Bolt, hex. head M 10X25 - Ring gear
@@ -576,11 +639,23 @@ rows:
         from Chassis No. 20 ~- 047 102
         _
       min_conf: 280
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 111517145A
+      description: Bolt, hex. head M 10X25 —Ring gear
+      quantity: '6'
+      applicability: _ from Chassis No. 20 - 047 102
+      applicability_inline: false
+      type_and_model:
+      text: oo | - & ~~ =*111517145A Bolt, hex. head M 10X25 —Ring gear.......... 6
+      continuation: _ from Chassis No. 20 - 047 102
+      min_conf: 3
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -661,11 +736,34 @@ rows:
         003 pink
         up fo Chassis No. 469 505
       min_conf: 367
-  disagreements:
-  - part_no
+    third:
+      key: 5
+      key_prefix:
+      marker:
+      part_no: 111 598 081
+      description: 1 sef of differential pinions
+      quantity: '9'
+      applicability: |-
+        - 001 blue |
+        oo 003 pink
+        up fo Chassis No. 469 505
+        |
+      applicability_inline: false
+      type_and_model: |-
+        |
+        .
+        :
+      text: "| 5 111 598 081 1 sef of differential pinions ................... 9 & |"
+      continuation: |-
+        - 001 blue | .
+        oo 003 pink . :
+        up fo Chassis No. 469 505
+        |
+      min_conf: 18
+  disagreements: []
   confidence: needs checking
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   - colour_date_lines
   status: unverified
   reviewed_by:
@@ -681,7 +779,7 @@ rows:
   row_order: 8
   key: 6
   key_prefix:
-  marker: "•"
+  marker:
   part_no: 111 517 177
   part_no_norm: '111517177'
   description: Shaft - Differential pinion
@@ -728,11 +826,23 @@ rows:
       text: 6 111517177 Shaft — Differential pinion .................... 1
       continuation:
       min_conf: 367
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key: 6
+      key_prefix:
+      marker:
+      part_no: '111517177'
+      description: Shaft — Differential pinion
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: "| —_"
+      text: 6 111517177 Shaft — Differential pinion ................006. 1 | —_
+      continuation:
+      min_conf: 367
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -794,12 +904,23 @@ rows:
       text: 7 = *4111 517 181 Lock pin ~— Differential pinion shaft ............ 1
       continuation:
       min_conf: 365
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 7
+      key_prefix:
+      marker:
+      part_no: 111 517 181
+      description: Lock pin ~ Differential pinion shaff
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 7 = "111 517 181 Lock pin ~ Differential pinion shaff ............ - 1
+      continuation:
+      min_conf: 365
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -814,7 +935,7 @@ rows:
   row_order: 10
   key: 8
   key_prefix:
-  marker: "•"
+  marker:
   part_no: 111 517 185
   part_no_norm: '111517185'
   description: Ball bearing - Differential
@@ -861,11 +982,23 @@ rows:
       text: '8 #111517 185 Ball. bearing ~ Differential .................... 2'
       continuation:
       min_conf: 366
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key: 8
+      key_prefix:
+      marker:
+      part_no: 9111517 185
+      description: Ball bearing ~ Differential
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 8 9111517 185 Ball bearing ~ Differential .............-...... 2
+      continuation:
+      min_conf: 367
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -880,9 +1013,9 @@ rows:
   row_order: 11
   key: 9
   key_prefix:
-  marker: "•"
-  part_no: 113 517 191
-  part_no_norm: '113517191'
+  marker:
+  part_no: 413 517 191
+  part_no_norm: '413517191'
   description: Fulcrum plate - Rear axle shaft
   quantity: '4'
   applicability: "|"
@@ -927,13 +1060,23 @@ rows:
       text: 9 . "413517 191 Fulcrum plate — Rear axle shaff................ 4
       continuation: "|"
       min_conf: 365
-  disagreements:
-  - part_no
-  - marker
-  confidence: needs checking
+    third:
+      key: 9
+      key_prefix:
+      marker:
+      part_no: 413517 191
+      description: Fulcrum plate — Rear axle shaft Lene b eee e ene eee
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ": — 9 . #413517 191 Fulcrum plate — Rear axle shaft Lene b eee e ene eee 4"
+      continuation:
+      min_conf: 12
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -948,7 +1091,7 @@ rows:
   row_order: 12
   key:
   key_prefix:
-  marker: "•"
+  marker:
   part_no: 113 517 193
   part_no_norm: '113517193'
   description: Fulcrum plate - Rear axle shaft (oversize)
@@ -995,11 +1138,25 @@ rows:
       text: "= 113517193 ‘Fulcrum plate — Rear axle shaft (oversize) ....... x"
       continuation:
       min_conf: 365
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '113517193'
+      description: "‘Fulcrum plafe — Rear axle shaft (oversize) eee eee"
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model: |-
+        os
+        |
+      text: "; . —- 113517193 ‘Fulcrum plafe — Rear axle shaft (oversize) eee eee x os"
+      continuation: "|"
+      min_conf: 7
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1014,7 +1171,7 @@ rows:
   row_order: 13
   key: 10
   key_prefix:
-  marker: "•"
+  marker: "*"
   part_no: 111 517 201
   part_no_norm: '111517201'
   description: Shim 2.9 mm - Differential
@@ -1061,11 +1218,23 @@ rows:
       text: CO 10 111517201 © Shim 2.9 mm ~ Differential ................0008 0X
       continuation:
       min_conf: 101
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key: 10
+      key_prefix:
+      marker: "*"
+      part_no: '111517201'
+      description: Shim 2.9 mm ~ Differential
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model: "| |"
+      text: eo 10 *111517201 Shim 2.9 mm ~ Differential ............0eeeeee |X | |
+      continuation:
+      min_conf: 67
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1080,7 +1249,7 @@ rows:
   row_order: 14
   key:
   key_prefix:
-  marker: "•"
+  marker:
   part_no: 111 517 203
   part_no_norm: '111517203'
   description: Shim 3.0 mm - Differential
@@ -1127,11 +1296,23 @@ rows:
       text: "~ 111 517 203 Shim 3.0 mm — Differential ................006- x"
       continuation:
       min_conf: 365
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111517 203
+      description: Shim 3.0 mm - Differential
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: "."
+      text: ~ "111517 203 Shim 3.0 mm - Differential ..................-. *
+      continuation: "."
+      min_conf: 365
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1146,10 +1327,10 @@ rows:
   row_order: 15
   key: 1
   key_prefix:
-  marker: "•"
+  marker: "*"
   part_no: 111 517 205
   part_no_norm: '111517205'
-  description: Shini 3.1 mm Differential
+  description: Shim 3.1 mm Differential
   quantity: "×"
   applicability: I!! ...
   applicability_inline: false
@@ -1193,13 +1374,25 @@ rows:
       text: '5 : ~ 111517205 | Shim 3.1 mm — Differential .............2...05.—-X'
       continuation:
       min_conf: 111
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 111 517 205
+      description: Shim 3.1 mm — Differential
+      quantity: "×"
+      applicability: ":"
+      applicability_inline: false
+      type_and_model:
+      text: "| - *111 517 205 Shim 3.1 mm — Differential ...........2.-0c0e05 X"
+      continuation: ":"
+      min_conf: 10
   disagreements:
-  - marker
   - key
   confidence: needs checking
   confidence_reasons:
-  - marker_differs
   - key_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1214,7 +1407,7 @@ rows:
   row_order: 16
   key:
   key_prefix:
-  marker: "•"
+  marker: "*"
   part_no: 111 517 207
   part_no_norm: '111517207'
   description: Shim 3.2 mm - Differential
@@ -1261,14 +1454,23 @@ rows:
       text: "- 41517207 Shim 3.2 mm ~ Differential ..........-..e0e0e0. &"
       continuation: "."
       min_conf: 364
-  disagreements:
-  - part_no
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 111 517 207
+      description: Shim 3.2 mm ~ Differential
+      quantity:
+      applicability: oy
+      applicability_inline: false
+      type_and_model:
+      text: oe ~ *111 517 207 Shim 3.2 mm ~ Differential .............0see0e- ' Xx.
+      continuation: oy
+      min_conf: 39
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1283,10 +1485,10 @@ rows:
   row_order: 17
   key: 5
   key_prefix:
-  marker: "•"
+  marker:
   part_no: 111 517 209
   part_no_norm: '111517209'
-  description: Sh.im 3.3 mm - Differential
+  description: Shim 3.3 mm - Differential
   quantity: "×"
   applicability: Cl
   applicability_inline: false
@@ -1330,11 +1532,23 @@ rows:
       text: 5 c - "111517 209 Shim 3.3 mm — Differential .............0202085 .
       continuation:
       min_conf: 110
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111517209'
+      description: "| Shim 3.3 mm ~ Differential"
+      quantity: "×"
+      applicability: "— o@ ue |"
+      applicability_inline: false
+      type_and_model: ":"
+      text: '_ E - "111517209 | Shim 3.3 mm ~ Differential .............-0ec008 X :'
+      continuation: "— o@ ue |"
+      min_conf: 11
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1349,7 +1563,7 @@ rows:
   row_order: 18
   key: 5
   key_prefix:
-  marker: "•"
+  marker:
   part_no: 111 517 211
   part_no_norm: '111517211'
   description: Shim 3.4 mm - Differential
@@ -1396,11 +1610,23 @@ rows:
       text: ": - 111517211 Shim 3.4 mm ~ Differential ...........-.00.0068"
       continuation: a
       min_conf: 110
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111517211'
+      description: Shim 3.4 mm — Differential
+      quantity:
+      applicability: '5'
+      applicability_inline: false
+      type_and_model: "|"
+      text: '_ ; : - "111517211 Shim 3.4 mm — Differential .............00.0065 |'
+      continuation: '5'
+      min_conf: 27
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1415,10 +1641,10 @@ rows:
   row_order: 19
   key:
   key_prefix:
-  marker: "•"
+  marker: "*"
   part_no: 111 517 213
   part_no_norm: '111517213'
-  description: Shim 3.5 mm - Diff~rential
+  description: Shim 3.5 mm - Differential
   quantity: "×"
   applicability:
   applicability_inline: false
@@ -1462,13 +1688,23 @@ rows:
       text: "- 411517213 | Shim 3.5 mm ~ Differential .............0..005> x"
       continuation:
       min_conf: 364
-  disagreements:
-  - part_no
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: '111517213'
+      description: Shim 3.5 mm - Differential
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- ¥*111517213 Shim 3.5 mm - Differential .................... X"
+      continuation:
+      min_conf: 364
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1483,7 +1719,7 @@ rows:
   row_order: 20
   key:
   key_prefix:
-  marker: "•"
+  marker:
   part_no: 111 517 215
   part_no_norm: '111517215'
   description: Shim 3.6 mm - Differential
@@ -1530,11 +1766,23 @@ rows:
       text: “ "111 517 215 Shim 3.6 mm ~ Differential ........... 0.2... 0008 x
       continuation:
       min_conf: 364
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 411517 215
+      description: Shim 3.6 mm — Differential
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- #411517 215 Shim 3.6 mm — Differential ...............20006 x"
+      continuation:
+      min_conf: 364
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1549,7 +1797,7 @@ rows:
   row_order: 21
   key:
   key_prefix:
-  marker: "•"
+  marker:
   part_no: 111 517 217
   part_no_norm: '111517217'
   description: Shim 3.7 mm - Differential
@@ -1596,11 +1844,23 @@ rows:
       text: "- #111517 217 Shim 3.7 mm ~ Differential"
       continuation:
       min_conf: 363
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 517 217
+      description: Shim 3.7 mm ~ Differential
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "#111 517 217 Shim 3.7 mm ~ Differential ...........cceseee05 X"
+      continuation:
+      min_conf: 478
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1662,12 +1922,23 @@ rows:
       text: "- *4111 517 219 Shim 3.8 mm — Differential .................... x"
       continuation:
       min_conf: 293
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111517 219
+      description: Shim 3.8 mm — Differential
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 111517 219 Shim 3.8 mm — Differential .................... &"
+      continuation:
+      min_conf: 294
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1682,7 +1953,7 @@ rows:
   row_order: 2
   key:
   key_prefix:
-  marker: "•"
+  marker:
   part_no: 111 517 221
   part_no_norm: '111517221'
   description: Shim 3.9 mm - Differential
@@ -1729,14 +2000,23 @@ rows:
       text: "- #9111517 221 Shim 3.9 mm — Differential ................0005 x"
       continuation:
       min_conf: 293
-  disagreements:
-  - part_no
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111517 221
+      description: Shim 3.9 mm — Differential
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 111517 221 Shim 3.9 mm — Differential ................0005 x"
+      continuation:
+      min_conf: 294
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1751,7 +2031,7 @@ rows:
   row_order: 3
   key:
   key_prefix:
-  marker: "•"
+  marker:
   part_no: 111 517 223
   part_no_norm: '111517223'
   description: Shim 4.0 mm - Differential
@@ -1798,11 +2078,23 @@ rows:
       text: "= = #111517 223 Shim 4.0 mm — Differential ..................0. x"
       continuation:
       min_conf: 293
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111517 223
+      description: Shim 4.0 mm — Differential
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 111517 223 Shim 4.0 mm — Differential .................... XX"
+      continuation:
+      min_conf: 293
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1817,7 +2109,7 @@ rows:
   row_order: 4
   key:
   key_prefix:
-  marker: "•"
+  marker:
   part_no: 111 517 225
   part_no_norm: '111517225'
   description: Shim 4.1 mm - Differential
@@ -1864,14 +2156,23 @@ rows:
       text: "- = #9111517 225 Shim 4.1 mm — Differential ................086- x"
       continuation:
       min_conf: 293
-  disagreements:
-  - part_no
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111517225'
+      description: Shim 4.1 mm - Differential
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 111517225 Shim 4.1 mm - Differential ...............00088 0 X"
+      continuation:
+      min_conf: 293
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1887,8 +2188,8 @@ rows:
   key:
   key_prefix:
   marker: "•"
-  part_no: 111 517 227
-  part_no_norm: '111517227'
+  part_no: 411 517 227
+  part_no_norm: '411517227'
   description: Shim 4.2 mm - Differential
   quantity: "×"
   applicability:
@@ -1933,11 +2234,23 @@ rows:
       text: "- = *411517 227 Shim 4.2 mm - Differential .................... x"
       continuation:
       min_conf: 292
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 411517 227
+      description: Shim 4.2 mm — Differential
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- *411517 227 Shim 4.2 mm — Differential ..................-. -&"
+      continuation:
+      min_conf: 292
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1952,7 +2265,7 @@ rows:
   row_order: 6
   key:
   key_prefix:
-  marker: "•"
+  marker: "*"
   part_no: 111 517 229
   part_no_norm: '111517229'
   description: Shim 4.3 mm - Differential
@@ -1999,13 +2312,23 @@ rows:
       text: "- 411517 229 Shim 4.3 mm — Differential ................000 x"
       continuation:
       min_conf: 292
-  disagreements:
-  - part_no
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 111 517 229
+      description: Shim 4.3 mm — Differential
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- *111 517 229 Shim 4.3 mm — Differential .................... X"
+      continuation:
+      min_conf: 292
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2020,7 +2343,7 @@ rows:
   row_order: 7
   key:
   key_prefix:
-  marker: "•"
+  marker:
   part_no: 111 517 231
   part_no_norm: '111517231'
   description: Shim 4.4 mm - Differential
@@ -2067,13 +2390,23 @@ rows:
       text: "- 411517 231 Shim 4.4 mm — Differential .................005 x"
       continuation:
       min_conf: 292
-  disagreements:
-  - part_no
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111517 231
+      description: Shim 4.4 mm -— Differential
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 111517 231 Shim 4.4 mm -— Differential .................6005"
+      continuation:
+      min_conf: 292
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2088,7 +2421,7 @@ rows:
   row_order: 8
   key:
   key_prefix:
-  marker: "•"
+  marker: "*"
   part_no: 111 517 233
   part_no_norm: '111517233'
   description: Shim 4.5 mm - Differential
@@ -2135,11 +2468,23 @@ rows:
       text: "- = #111 517 233 Shim 4.5 mm — Differential ..............0.00.. x"
       continuation: _
       min_conf: 291
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 111 517 233
+      description: Shim 4.5 mm — Differential
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model: _
+      text: "- *111 517 233 Shim 4.5 mm — Differential ...................- x"
+      continuation: _
+      min_conf: 292
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2154,7 +2499,7 @@ rows:
   row_order: 9
   key: 11
   key_prefix:
-  marker: "•"
+  marker: "*"
   part_no: 111 517 245
   part_no_norm: '111517245'
   description: Shim 0.25 mm - Differential
@@ -2204,11 +2549,23 @@ rows:
       text: '11 #111 517 245 Shim 0.25 mm -— Differential ................... x'
       continuation: from Chassis No. 469 506
       min_conf: 278
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key: 11
+      key_prefix:
+      marker: "*"
+      part_no: 111 517 245
+      description: Shim 0.25 mm — Differential
+      quantity: "×"
+      applicability: from Chassis No. 469 506
+      applicability_inline: false
+      type_and_model:
+      text: 11 *111 517 245 Shim 0.25 mm — Differential ....... Leen ueceeees x
+      continuation: from Chassis No. 469 506
+      min_conf: 279
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2226,7 +2583,7 @@ rows:
   marker:
   part_no: 113 517 121 C
   part_no_norm: 113517121C
-  description: Dlfferentlal housing
+  description: Differential housing
   quantity: '1'
   applicability: |-
     up to Chassis No. 819 555
@@ -2283,11 +2640,27 @@ rows:
         up to Chassis No. 819 555
         (for use with 113 517 145 B only)
       min_conf: 291
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113517121C
+      description: Differenflal housing
+      quantity: '1'
+      applicability: |-
+        up to Chassis No. 819 555
+        (for use with 113 517 145 B only)
+      applicability_inline: false
+      type_and_model:
+      text: "- 113517121C Differenflal housing .......................-.. 1"
+      continuation: |-
+        up to Chassis No. 819 555
+        (for use with 113 517 145 B only)
+      min_conf: 292
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2371,6 +2744,25 @@ rows:
         (for installation in vehicles
         up to Chassis No. 216 028 431
       min_conf: 280
+    third:
+      key: 12
+      key_prefix:
+      marker:
+      part_no: 113517121D
+      description: _ Differential housing
+      quantity: '4'
+      applicability: |-
+        from Chassis No. 819 556
+        (for installation in vehicles
+        up to Chassis No. 216 028 431
+      applicability_inline: false
+      type_and_model:
+      text: 12 113517121D _ Differential housing ..............0e-000es veces 4
+      continuation: |-
+        from Chassis No. 819 556
+        (for installation in vehicles
+        up to Chassis No. 216 028 431
+      min_conf: 280
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2435,6 +2827,19 @@ rows:
       text: the hex. head bolt, 113 517 145 B
       continuation: is additionally required)
       min_conf: 752
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 517145 B
+      description:
+      quantity:
+      applicability: is additionally required) ,
+      applicability_inline: false
+      type_and_model: "."
+      text: the hex. head bolt, 113 517145 B .
+      continuation: is additionally required) ,
+      min_conf: 752
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2455,7 +2860,7 @@ rows:
   marker:
   part_no: 113 517 143
   part_no_norm: '113517143'
-  description: 'Ring gea,r and drive pinion unit 8 :'
+  description: Ring gear and drive pinion unit 8
   quantity: '1'
   applicability: up to Chassis No. 819 555
   applicability_inline: false
@@ -2506,6 +2911,21 @@ rows:
         up to Chassis No. 819 555
         —
       min_conf: 289
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '113517143'
+      description: "= Ring gear and drive pinion unit 8:33"
+      quantity: '1'
+      applicability: up to Chassis No. 819 555
+      applicability_inline: false
+      type_and_model: "—"
+      text: "- 113517143 = Ring gear and drive pinion unit 8:33 .......... 1"
+      continuation: |-
+        up to Chassis No. 819 555
+        —
+      min_conf: 289
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2526,7 +2946,7 @@ rows:
   marker:
   part_no: 311 517 143
   part_no_norm: '311517143'
-  description: 'Ring gea,r and drive pinion unit 8 :'
+  description: Ring gear and drive pinion unit 8
   quantity: '1'
   applicability: |-
     (8 mounting bolts)
@@ -2587,6 +3007,23 @@ rows:
         (8 mounting bolts)
         from Chassis No. 819556 up to 215 036 650 ’
       min_conf: 290
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 311 517 143
+      description: Ring gear and drive pinion unit 8:33
+      quantity: '1'
+      applicability: |-
+        (8 mounting bolts)
+        from Chassis No. 819556 up to 215 036 650
+      applicability_inline: false
+      type_and_model:
+      text: "- 311 517 143 Ring gear and drive pinion unit 8:33 .......... 1"
+      continuation: |-
+        (8 mounting bolts)
+        from Chassis No. 819556 up to 215 036 650 ’
+      min_conf: 291
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2607,7 +3044,7 @@ rows:
   marker:
   part_no: 211 517 143 A
   part_no_norm: 211517143A
-  description: 'Ring gear and drive pinion unit 8 :'
+  description: Ring gear and drive pinion unit 8
   quantity: '1'
   applicability: M 215 and from Chassis No. 215 036 651
   applicability_inline: false
@@ -2656,6 +3093,19 @@ rows:
       text: 13 211517143 A Ring gear and drive pinion unit 8:35 .......... 1
       continuation: M 215 and from Chassis No. 215 036 651
       min_conf: 280
+    third:
+      key: 13
+      key_prefix:
+      marker:
+      part_no: 211 517143 A
+      description: Ring gear and drive pinion unit 8:35
+      quantity: '1'
+      applicability: M 215 and from Chassis No. 215 036 651
+      applicability_inline: false
+      type_and_model:
+      text: 13 211 517143 A Ring gear and drive pinion unit 8:35 .......... 1
+      continuation: M 215 and from Chassis No. 215 036 651
+      min_conf: 280
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2676,7 +3126,7 @@ rows:
   marker:
   part_no: 211 517 143 A
   part_no_norm: 211517143A
-  description: 'Ring gear and drive pinion unit 8 :'
+  description: Ring gear and drive pinion unit 8
   quantity:
   - '1'
   - '1'
@@ -2758,6 +3208,27 @@ rows:
         from Chassis No. 1219511 up fo 215 036 650 1 M 92/M 216
         from Chassis No. 215 036 651 1 M92
       min_conf: 289
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211517143 A
+      description: "- Ring gear and drive pinion unit 8:35"
+      quantity:
+      - '1'
+      - '1'
+      applicability: |-
+        from Chassis No. 1 219511 up fo 215 036 650
+        from Chassis No. 215 036 651
+      applicability_inline: false
+      type_and_model: |-
+        92/M 216
+        92
+      text: "- 211517143 A - Ring gear and drive pinion unit 8:35 .........."
+      continuation: |-
+        from Chassis No. 1 219511 up fo 215 036 650 1 M 92/M 216
+        from Chassis No. 215 036 651 1 M 92
+      min_conf: 296
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2826,6 +3297,19 @@ rows:
       text: 14 113 517 145 Bolt, hex. head M 10X18 — Ring gear .......... 8
       continuation: up to Chassis No. 216 028 431
       min_conf: 280
+    third:
+      key: 14
+      key_prefix:
+      marker:
+      part_no: 113 517145
+      description: Bolt, hex. head M 10X18 — Ring gear
+      quantity: '8'
+      applicability: up to Chassis No. 216 028 431
+      applicability_inline: false
+      type_and_model:
+      text: 14 = 113 517145 Bolt, hex. head M 10X18 — Ring gear.......... 8
+      continuation: up to Chassis No. 216 028 431
+      min_conf: 280
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2888,6 +3372,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "- N 12 2311 Spring washer A10 DIN 137 ...............065 8"
+      continuation:
+      min_conf: 288
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 122311
+      description: Spring washer A10 DIN 137
+      quantity: '8'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- N 122311 Spring washer A10 DIN 137...........-..0.62. 8"
       continuation:
       min_conf: 288
   disagreements: []
@@ -2958,6 +3455,19 @@ rows:
       text: "- 113 517 145 B Bolt, hex. head — Ring gear ............0eeeeeee 8"
       continuation: from Chassis No. 216 028 432
       min_conf: 288
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 517145B
+      description: "—_ Bolt, hex. head — Ring gear"
+      quantity: '8'
+      applicability: from Chassis No. 216 028 432
+      applicability_inline: false
+      type_and_model:
+      text: "- 113 517145B —_ Bolt, hex. head — Ring gear ...............0008- 8"
+      continuation: from Chassis No. 216 028 432
+      min_conf: 288
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2976,8 +3486,8 @@ rows:
   key: 15
   key_prefix:
   marker: "*"
-  part_no: 113 517 157
-  part_no_norm: '113517157'
+  part_no: 413 517 157
+  part_no_norm: '413517157'
   description: Gear - Differential side
   quantity: '2'
   applicability: |-
@@ -3037,13 +3547,29 @@ rows:
         002 green
         (see Workshop Bulletin)
       min_conf: 377
-  disagreements:
-  - part_no
-  - marker
+    third:
+      key: 15
+      key_prefix:
+      marker: "*"
+      part_no: 413 517 157
+      description: Gear — Differential side
+      quantity: '2'
+      applicability: |-
+        003 pink
+        002 green
+        (sea Workshop Bulletin)
+      applicability_inline: false
+      type_and_model:
+      text: 15 | *413 517 157 Gear — Differential side ........-. 0... see eee ee 2
+      continuation: |-
+        003 pink
+        002 green
+        (sea Workshop Bulletin)
+      min_conf: 377
+  disagreements: []
   confidence: needs checking
   confidence_reasons:
-  - part_no_differs
-  - marker_differs
+  - third_reading_decided
   - colour_date_lines
   status: unverified
   reviewed_by:
@@ -3106,6 +3632,19 @@ rows:
       text: "- $*113517167B | Thrust spring 3.2 mm for differential ............ x"
       continuation:
       min_conf: 387
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 113517167B
+      description: "| Thrust spring 3.2 mm for differential"
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "— |*113517167B | Thrust spring 3.2 mm for differential ............ x"
+      continuation:
+      min_conf: 387
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3158,6 +3697,19 @@ rows:
       continuation:
       min_conf: 377
     tesseract:
+      key: 16
+      key_prefix:
+      marker: "*"
+      part_no: 113517167C
+      description: "| Thrust washer 4.0 mm for differential"
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 16 | *113517167C | Thrust washer 4.0 mm for differential ............ x
+      continuation:
+      min_conf: 377
+    third:
       key: 16
       key_prefix:
       marker: "*"
@@ -3234,11 +3786,23 @@ rows:
       text: "- | #113517167D | Thrust washer 4.1 mm for differential ............ x"
       continuation:
       min_conf: 387
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 113517167D
+      description: Thrust washer 4.1 mm for differential
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- |#*113517167D{ Thrust washer 4.1 mm for differential ............ x"
+      continuation:
+      min_conf: 387
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3298,6 +3862,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "- | *113517167E | Thrust washer 3.9 mm for differential ............ x"
+      continuation:
+      min_conf: 388
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 113517167E
+      description: "| Thrust washer 3.9 mm for differential"
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "— | *113517167E | Thrust washer 3.9 mm for differential ...........- x"
       continuation:
       min_conf: 388
   disagreements: []
@@ -3364,14 +3941,23 @@ rows:
       text: "- 4*113517167H | Thrust washer 4.2 mm for differential ............ x"
       continuation:
       min_conf: 386
-  disagreements:
-  - part_no
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 113517167H
+      description: "| Thrust washer 4.2 mm for differential"
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "— |*113517167H | Thrust washer 4.2 mm for differential ............ x"
+      continuation:
+      min_conf: 386
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3431,6 +4017,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 17 N 123201 | Lock ring 65X2.5 DIN 472 .........ce eee eens 2
+      continuation:
+      min_conf: 378
+    third:
+      key: 17
+      key_prefix:
+      marker:
+      part_no: N 12 3201
+      description: Lock ring 65% 2.5 DIN 472
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 17 N 12 3201 Lock ring 65% 2.5 DIN 472 ..... ccc cece cece ees 2
       continuation:
       min_conf: 378
   disagreements: []
@@ -3497,11 +4096,23 @@ rows:
       text: '18 111 517 169 Pinion ~ Differential ... 2.2.0... 0.00: c cue eeeee 2'
       continuation:
       min_conf: 378
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key: 18
+      key_prefix:
+      marker: "*"
+      part_no: 111 517 169
+      description: Pinion — Differential
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 18 | *111 517 169 Pinion — Differential ..........0. cere ue e eens 2
+      continuation:
+      min_conf: 378
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3516,9 +4127,9 @@ rows:
   row_order: 9
   key: 19
   key_prefix:
-  marker: "*"
-  part_no: 111 517 177
-  part_no_norm: '111517177'
+  marker:
+  part_no: 411 517 177
+  part_no_norm: '411517177'
   description: Shaft - Differential pinion
   quantity: '1'
   applicability:
@@ -3563,13 +4174,23 @@ rows:
       text: '19 | #411517 177 Shaft — Differential pinion ........0..... 000 e eee 1'
       continuation:
       min_conf: 379
-  disagreements:
-  - part_no
-  - marker
-  confidence: needs checking
+    third:
+      key: 19
+      key_prefix:
+      marker:
+      part_no: 411 517 177
+      description: Shaft — Differential pinion
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: '19 | #411 517 177 Shaft — Differential pinion ...............0000-- 1'
+      continuation:
+      min_conf: 379
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3631,11 +4252,23 @@ rows:
       text: '20 | #111517 181 Lock pin — Differential pinion shafi ............. 1'
       continuation:
       min_conf: 378
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key: 20
+      key_prefix:
+      marker: "*"
+      part_no: 111 517 181
+      description: Lock pin — Differential pinion shaft
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 20 | *111 517 181 Lock pin — Differential pinion shaft ............. 1
+      continuation:
+      min_conf: 378
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3697,13 +4330,23 @@ rows:
       text: '210 | #113 517 185 Ball bearing — Differential ............-.....04. 2'
       continuation:
       min_conf: 376
-  disagreements:
-  - part_no
-  - marker
-  confidence: needs checking
+    third:
+      key: 21
+      key_prefix:
+      marker: "*"
+      part_no: 113 517 185
+      description: Ball bearing — Differential
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 21 | *113 517 185 Ball bearing — Differential ............-.--..00- 2
+      continuation:
+      min_conf: 376
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3718,7 +4361,7 @@ rows:
   row_order: 12
   key: 22
   key_prefix:
-  marker: "*"
+  marker:
   part_no: 113 517 191
   part_no_norm: '113517191'
   description: Fulcrum plate - Rear axle shaft
@@ -3765,14 +4408,23 @@ rows:
       text: 220 | 4113517191 Fulcrum plate — Rear axle shaft ................ 4
       continuation:
       min_conf: 378
-  disagreements:
-  - part_no
-  - marker
-  confidence: needs checking
+    third:
+      key: 22
+      key_prefix:
+      marker:
+      part_no: 113517 191
+      description: Fulcrum plate — Rear axle shaff
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: '22 | #113517 191 Fulcrum plate — Rear axle shaff ................ A'
+      continuation:
+      min_conf: 378
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3834,6 +4486,19 @@ rows:
       text: "— | *113 517 193 Fulcrum plate — Rear axle shaft (oversize) ....... x"
       continuation:
       min_conf: 389
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 113 517 193
+      description: Fulcrum plate — Rear axle shaft (oversize)
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "-— | *113 517 193 Fulcrum plate — Rear axle shaft (oversize) ....... x"
+      continuation:
+      min_conf: 389
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3886,6 +4551,19 @@ rows:
       text: 23 | "113 517199 Shim 2.8 mm ~ Differential .............00050- x
       continuation:
       min_conf: 379
+    third:
+      key: 23
+      key_prefix:
+      marker: "*"
+      part_no: 113 517199
+      description: Shim 2.8 mm — Differential
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 23 {| *113 517199 Shim 2.8 mm — Differential ............200000e- x
+      continuation:
+      min_conf: 379
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -3909,7 +4587,7 @@ rows:
   part_no_norm: '113517199'
   description: Shim 2.8 mm Differential
   quantity: "×"
-  applicability: "N"
+  applicability: N
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -3932,11 +4610,11 @@ rows:
       part_no: 113 517199
       description: Shim 2.8 mm Differential
       quantity: "×"
-      applicability: "N"
+      applicability: N
       applicability_inline: false
       type_and_model:
       text: ".. 23 *113 517199 Shim 2.8 mm Differential .........•.•••...... X"
-      continuation: "N"
+      continuation: N
       min_conf: 134
     tesseract:
   disagreements: []
@@ -3957,7 +4635,7 @@ rows:
   row_order: 16
   key:
   key_prefix:
-  marker: "*"
+  marker:
   part_no: 113 517 201
   part_no_norm: '113517201'
   description: Shim 2.9 mm Differential
@@ -4004,11 +4682,23 @@ rows:
       text: "~ | #113517 201 Shim 2.9 mm — Differential ............000e sees x!"
       continuation:
       min_conf: 389
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 517 201
+      description: Shim 2.9 mm — Differential
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "~ | #113 517 201 Shim 2.9 mm — Differential .............0es sees x"
+      continuation:
+      min_conf: 389
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4024,8 +4714,8 @@ rows:
   key:
   key_prefix:
   marker: "*"
-  part_no: 113 517 103
-  part_no_norm: '113517103'
+  part_no: 113 517 203
+  part_no_norm: '113517203'
   description: Shim 3.0 mm - Differential
   quantity: "×"
   applicability: |-
@@ -4076,11 +4766,23 @@ rows:
       text: "- | *113 517 203 Shim 3.0 mm - Differential ................006- x"
       continuation:
       min_conf: 389
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 113 517 203
+      description: Shim 3.0 mm — Differential
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- | *113 517 203 Shim 3.0 mm — Differential ............. seeeeee x"
+      continuation:
+      min_conf: 389
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4154,11 +4856,23 @@ rows:
       text: "— | #113 517 205 Shim 3.1 mm — Differential ............02-.2085 x"
       continuation:
       min_conf: 389
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 113 517 205
+      description: Shim 3.1 mm — Differential
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "— | *113 517 205 Shim 3.1 mm — Differential .........0.0 00 ee eee x"
+      continuation:
+      min_conf: 389
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4220,11 +4934,23 @@ rows:
       text: "- = | 113 517 207 Shim 3.2 mm — Differential ..............+.+06: x"
       continuation:
       min_conf: 389
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 113 517 207
+      description: Shim 3.2 mm — Differential
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "~ | *113 517 207 Shim 3.2 mm — Differential ............--22.5065 x"
+      continuation:
+      min_conf: 389
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4284,6 +5010,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "— | *113 517 209 Shim 3.3 mm ~ Differential ..........0.00. 22 eee x"
+      continuation:
+      min_conf: 390
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 113 517 209
+      description: Shim 3.3 mm -~ Differential
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "— | *113 517 209 Shim 3.3 mm -~ Differential ..........0. 6.002 eee x"
       continuation:
       min_conf: 390
   disagreements: []
@@ -4350,11 +5089,25 @@ rows:
       text: "~ | #113517 211 Shim 3.4 mm — Differential ........ 20.0.0... 000 x"
       continuation:
       min_conf: 390
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 113 517 211
+      description: Shim 3.4 mm — Differential
+      quantity:
+      - '08'
+      - "×"
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "~ | *113 517 211 Shim 3.4 mm — Differential .......... 0.000000 08 x"
+      continuation:
+      min_conf: 390
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4369,7 +5122,7 @@ rows:
   row_order: 1
   key:
   key_prefix:
-  marker: "•"
+  marker:
   part_no: 113 517 213
   part_no_norm: '113517213'
   description: Shim 3.5 mm Differential
@@ -4416,11 +5169,23 @@ rows:
       text: "- | #113 517 213 Shim 3.5 mm - Differential ..... 00.0... 00.0000 ee x"
       continuation:
       min_conf: 260
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 517 213
+      description: Shim 3.5 mm -~ Differential
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "— | 113 517 213 Shim 3.5 mm -~ Differential ..... 2.0.0... 0s cee eee x"
+      continuation:
+      min_conf: 260
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4435,7 +5200,7 @@ rows:
   row_order: 2
   key:
   key_prefix:
-  marker: "•"
+  marker:
   part_no: 113 517 215
   part_no_norm: '113517215'
   description: Shim 3.6 mm - Differential
@@ -4482,14 +5247,23 @@ rows:
       text: "— | 4113 517 215 Shim 3.6 mm — Differential ...........00220000% x"
       continuation:
       min_conf: 260
-  disagreements:
-  - part_no
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 517 215
+      description: Shim 3.6 mm — Differential
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "~ #113 517 215 Shim 3.6 mm — Differential ..............+0-00- x"
+      continuation:
+      min_conf: 260
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4504,7 +5278,7 @@ rows:
   row_order: 3
   key:
   key_prefix:
-  marker: "•"
+  marker: "*"
   part_no: 113 517 217
   part_no_norm: '113517217'
   description: Shim 3.7 mm - Differential
@@ -4551,11 +5325,23 @@ rows:
       text: "~ | #113517 217 Shim 3.7 mm -- Differential ...........--...00005 x"
       continuation:
       min_conf: 260
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 113 517 217
+      description: Shim 3.7 mm - Differential
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "~ | *113 517 217 Shim 3.7 mm - Differential ...........-....008- x"
+      continuation:
+      min_conf: 260
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4570,7 +5356,7 @@ rows:
   row_order: 4
   key:
   key_prefix:
-  marker: "•"
+  marker:
   part_no: 113 517 219
   part_no_norm: '113517219'
   description: Shim 3.8 mm - Differential
@@ -4617,14 +5403,23 @@ rows:
       text: "— | 9113517 219 Shim 3.8 mm - Differential .................055 x"
       continuation:
       min_conf: 259
-  disagreements:
-  - part_no
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113517 219
+      description: Shim 3.8 mm — Differential
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: a) — | 113517 219 Shim 3.8 mm — Differential .................055 x
+      continuation:
+      min_conf: 21
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4686,6 +5481,19 @@ rows:
       text: "- *113 517 221 Shim 3.9 mm ~ Differential .................005 x"
       continuation:
       min_conf: 259
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 517 221
+      description: Shim 3.9 mm — Differential
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- #113 517 221 Shim 3.9 mm — Differential .................006 x"
+      continuation:
+      min_conf: 259
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4701,9 +5509,9 @@ rows:
   printed_page: 5-18
   pdf_page: 329
   row_order: 6
-  key: 4
+  key: 2
   key_prefix:
-  marker: "•"
+  marker:
   part_no: 113 517 245
   part_no_norm: '113517245'
   description: Shim 0.25 mm - Differential
@@ -4717,7 +5525,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: "•"
-  position: ill31-k4
+  position: ill31-k2
   position_status: suggested
   bbox_px:
   - 0
@@ -4763,13 +5571,29 @@ rows:
         M
         *
       min_conf: 249
-  disagreements:
-  - marker
-  - key
-  confidence: needs checking
+    third:
+      key: 2
+      key_prefix:
+      marker:
+      part_no: 113 517 245
+      description: Shim 0.25 mm -- Differential ospewn veneer wert eee va ed
+      quantity: "×"
+      applicability: |-
+        .
+        -
+        a
+      applicability_inline: false
+      type_and_model:
+      text: '2 | #113 517 245 Shim 0.25 mm -- Differential ospewn veneer wert eee va ed x'
+      continuation: |-
+        .
+        -
+        a
+      min_conf: 249
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
-  - key_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4831,6 +5655,19 @@ rows:
       text: 1 211.517025C Limited slip differential .........-...sccveceeee 1
       continuation:
       min_conf: 358
+    third:
+      key: 1
+      key_prefix:
+      marker:
+      part_no: 211 517025C
+      description: Limited slip differential
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 1 211 517025C Limited slip differential ................50.256. 1
+      continuation:
+      min_conf: 358
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4851,7 +5688,7 @@ rows:
   marker:
   part_no: 113 301 179 C
   part_no_norm: 113301179C
-  description: Fin11I drive cover, left
+  description: Final drive cover, left
   quantity: '1'
   applicability: from Chassis No. 215 134 863
   applicability_inline: false
@@ -4898,6 +5735,21 @@ rows:
       type_and_model:
       text: "- 113 301179 C —- Final drive cover, left ............ 0c cece eneees 1"
       continuation: from Chassis No. 215 134 863
+      min_conf: 360
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 301179 C
+      description: Final drive cover, left
+      quantity: '1'
+      applicability: from Chassis No. 215 134 863
+      applicability_inline: false
+      type_and_model: |-
+        | |
+        a
+      text: "~ 113 301179 C Final drive cover, left ........ 2... cece eee ewes 1 | |"
+      continuation: from Chassis No. 215 134 863 a
       min_conf: 360
   disagreements: []
   confidence: readings agree
@@ -4967,11 +5819,29 @@ rows:
       text: ": / = 113 301179D Final drive cover, lefl .......cccccceeeeeeceesee 4 ."
       continuation: up to Chassis No. 215 134 862 ;
       min_conf: 9
-  disagreements:
-  - quantity
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113301179D
+      description: Final drive cover, lefl
+      quantity: '1'
+      applicability: up to Chassis No. 215 134 862
+      applicability_inline: false
+      type_and_model: |-
+        | | ,;
+        _
+        7
+      text: "= 113301179D Final drive cover, lefl .........c.ccceeceeceeeee 1 | | ,;"
+      continuation: |-
+        up to Chassis No. 215 134 862 | _
+        |
+        7
+      min_conf: 333
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - qty_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4989,7 +5859,7 @@ rows:
   marker:
   part_no: 113 301 180 C
   part_no_norm: 113301180C
-  description: Fin11I drive cover, right
+  description: Final drive cover, right
   quantity: '1'
   applicability: from Chassis No. 215 134 863
   applicability_inline: false
@@ -5040,6 +5910,21 @@ rows:
       continuation: |-
         ‘
         from Chassis No. 215 134 863 ;
+      min_conf: 359
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 301180 C
+      description: Final drive cover, right
+      quantity: '1'
+      applicability: "| from Chassis No. 215134863"
+      applicability_inline: false
+      type_and_model: |-
+        ! -
+        a
+      text: "- 113 301180 C Final drive cover, right .........- 2. ce eee eee 1 ! -"
+      continuation: "| from Chassis No. 215134863 | a"
       min_conf: 359
   disagreements: []
   confidence: readings agree
@@ -5105,12 +5990,23 @@ rows:
       text: N ~ 113 301180 D ~— Final drive cover, right .......... ses eer eee 1 am
       continuation: "- up to Chassis No. 215 134 862"
       min_conf: 112
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 301 180 D
+      description: Final drive cover, right
+      quantity: '1'
+      applicability: "| _- up to Chassis No. 215 134 862"
+      applicability_inline: false
+      type_and_model:
+      text: "— ~ 113 301 180 D Final drive cover, right ........0.eceeesererree 1"
+      continuation: "| _- up to Chassis No. 215 134 862"
+      min_conf: 112
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5172,6 +6068,19 @@ rows:
       text: 2 113517167 C = Thrust washer 4.0 mm for differential ............ ™
       continuation:
       min_conf: 358
+    third:
+      key: 2
+      key_prefix:
+      marker:
+      part_no: 113517167 C
+      description: "= Thrust washer 4.0 mm for differential"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 2 113517167 C = Thrust washer 4.0 mm for differential ............
+      continuation:
+      min_conf: 359
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5236,6 +6145,19 @@ rows:
       text: "- 113517167 D =‘ Thrust washer 4.1 mm for differential ............ x"
       continuation:
       min_conf: 360
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 517167 D
+      description: Thrust washer 4.1 mm for differential
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 113 517167 D Thrust washer 4.1 mm for differential ............"
+      continuation:
+      min_conf: 360
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5256,7 +6178,7 @@ rows:
   marker:
   part_no: 113 517 167 E
   part_no_norm: 113517167E
-  description: Thrust washer 3.9 mm for differenli11I
+  description: Thrust washer 3.9 mm for differential
   quantity: "×"
   applicability:
   applicability_inline: false
@@ -5300,6 +6222,19 @@ rows:
       text: "-_ 113 517167 E Thrust washer 3.9 mm for differential ............ x"
       continuation:
       min_conf: 360
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 517 167 E
+      description: Thrust washer 3.9 mm for differential
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: a 113 517 167 E Thrust washer 3.9 mm for differential ............ x
+      continuation:
+      min_conf: 360
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5320,7 +6255,7 @@ rows:
   marker:
   part_no: 113 517 167 H
   part_no_norm: 113517167H
-  description: Thrust washer 4.2 mm for differenli11I
+  description: Thrust washer 4.2 mm for differential
   quantity: "×"
   applicability:
   applicability_inline: false
@@ -5362,6 +6297,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "- 113 517167 H = Thrust washer 4.2 mm for differential ............ D4"
+      continuation:
+      min_conf: 358
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 517167 H
+      description: "= Thrust washer 4.2 mm for differential"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: oe
+      text: "- 113 517167 H = Thrust washer 4.2 mm for differential ............ & oe"
       continuation:
       min_conf: 358
   disagreements: []
@@ -5428,6 +6376,21 @@ rows:
       text: 3 N 123201 Lock ring 65X2.5 DIN 472 .........ceeseceeeeee 2
       continuation:
       min_conf: 358
+    third:
+      key: 3
+      key_prefix:
+      marker:
+      part_no: N 123201
+      description: Lock ring 65X2.5 DIN 472
+      quantity: '2'
+      applicability: ","
+      applicability_inline: false
+      type_and_model: Oo
+      text: 3 N 123201 Lock ring 65X2.5 DIN 472 .........cseseeeeeeee 2 |
+      continuation: |-
+        ,
+        Oo
+      min_conf: 358
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5448,7 +6411,7 @@ rows:
   marker:
   part_no: 113 517 185
   part_no_norm: '113517185'
-  description: BaU bearing
+  description: Ball bearing
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -5492,6 +6455,19 @@ rows:
       text: ". & 113517185 Ball bearing .............00ceeeeeeeeeeeeeeeee 2"
       continuation:
       min_conf: 13
+    third:
+      key: 4
+      key_prefix:
+      marker:
+      part_no: '113517185'
+      description: Ball bearing
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 4 113517185 Ball bearing ...........0..eeceeceeeeeeeeeeeee 2
+      continuation:
+      min_conf: 357
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5512,7 +6488,7 @@ rows:
   marker:
   part_no: 113 517 191
   part_no_norm: '113517191'
-  description: Fulcrum plate - Rear 11xle shaft
+  description: Fulcrum plate - Rear axle shaft
   quantity: '4'
   applicability:
   applicability_inline: false
@@ -5556,6 +6532,21 @@ rows:
       text: '5 113 517 191 Fulcrum plate — Rear axle shafl .............--: 4'
       continuation:
       min_conf: 357
+    third:
+      key: 5
+      key_prefix:
+      marker:
+      part_no: 113 517 191
+      description: Fulcrum plate — Rear axle shaff
+      quantity:
+      - '9'
+      - '4'
+      applicability:
+      applicability_inline: false
+      type_and_model: Co _
+      text: 5 113 517 191 Fulcrum plate — Rear axle shaff ................ 9 4 Co _
+      continuation:
+      min_conf: 358
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5620,6 +6611,19 @@ rows:
       text: ". ~ 113 517 193 Fulcrum plate — Rear axle shaft (oversize) ....... x"
       continuation: es
       min_conf: 8
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 517 193
+      description: Fulcrum plate —- Rear axle shaft (oversize) neceeee
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 113 517 193 Fulcrum plate —- Rear axle shaft (oversize) neceeee OX"
+      continuation:
+      min_conf: 358
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5690,6 +6694,19 @@ rows:
       text: 6 211517601 A Differential housing ........cccee cece eee eeeecs 1
       continuation:
       min_conf: 356
+    third:
+      key: 6
+      key_prefix:
+      marker:
+      part_no: 211517601 A
+      description: Differential housing
+      quantity: '1'
+      applicability: "(for use with 211 517 617 only)"
+      applicability_inline: false
+      type_and_model: "- wo"
+      text: 6 211517601 A Differential housing .........sceeeeeeeeeeeeeee 1 - wo
+      continuation: "(for use with 211 517 617 only)"
+      min_conf: 357
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5761,9 +6778,9 @@ rows:
   key: 7
   key_prefix:
   marker:
-  part_no: 211 517 605 A
-  part_no_norm: 211517605A
-  description: Cover - Differenli11l housing
+  part_no: 241 517 605 A
+  part_no_norm: 241517605A
+  description: Cover - Differential housing
   quantity: '1'
   applicability: |-
     (for use with 211 517 617 only)
@@ -5816,11 +6833,23 @@ rows:
       text: Fd 7 241. 517605A Cover — Differential housing .............20000. . 1
       continuation: "(for use with 211 517 617 only)"
       min_conf: 101
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 7
+      key_prefix:
+      marker:
+      part_no: 241517605A
+      description: Cover — Differential housing
+      quantity: '1'
+      applicability: "(for use with 211 517 617 only)"
+      applicability_inline: false
+      type_and_model:
+      text: 7 241517605A Cover — Differential housing .........ceeeeeeees 1
+      continuation: "(for use with 211 517 617 only)"
+      min_conf: 356
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5886,6 +6915,21 @@ rows:
         g |
         . .
       min_conf: 104
+    third:
+      key: 8
+      key_prefix:
+      marker:
+      part_no: '211517611'
+      description: Disc, oufer
+      quantity: '6'
+      applicability:
+      applicability_inline: false
+      type_and_model: |-
+        |
+        —
+      text: 8 211517611 Disc, oufer ........ cece eee ceeceeeeeateeecere 6 |
+      continuation: "—"
+      min_conf: 355
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5963,6 +7007,19 @@ rows:
         =
         a
       min_conf: 3
+    third:
+      key: 9
+      key_prefix:
+      marker:
+      part_no: 241517 645
+      description: Disc, inner
+      quantity: '6'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 9 241517 645 Disc, inner ...........e eee e ese e eee eeeeeeeeee 6
+      continuation:
+      min_conf: 355
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5983,7 +7040,7 @@ rows:
   marker:
   part_no: 211 517 617
   part_no_norm: '211517617'
-  description: Concave w11sher
+  description: Concave washer
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -6027,6 +7084,19 @@ rows:
       text: 10 211 517 617 Concave washer .........0ccr cece ee eneecvenes 2
       continuation:
       min_conf: 345
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 10 21517617
+      description: Concave washer
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 10. -21.517617 Concave washer .........cccceceeceeseeeeeres 2
+      continuation:
+      min_conf: 343
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6101,6 +7171,25 @@ rows:
         003 pink ,
         (see Workshop Bulletin)
       min_conf: 343
+    third:
+      key: 11
+      key_prefix:
+      marker:
+      part_no: 211517621A
+      description: Side gear — Differenfial
+      quantity: '2'
+      applicability: |-
+        a 003 pink .
+        .
+        (see Workshop Bulletin)
+      applicability_inline: false
+      type_and_model:
+      text: 11 -:211517621A Side gear — Differenfial .........0..cceeseeeeee 2
+      continuation: |-
+        a 003 pink .
+        .
+        (see Workshop Bulletin)
+      min_conf: 343
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -6164,6 +7253,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 12 211 517 625 Pinion — Differential ..............0c ee eeeseeas = 4
+      continuation:
+      min_conf: 284
+    third:
+      key: 12
+      key_prefix:
+      marker:
+      part_no: 211 517 625
+      description: Pinion — Differential
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 12 211 517 625 Pinion — Differential ..............e.22ceese00. 4
       continuation:
       min_conf: 284
   disagreements: []
@@ -6230,6 +7332,19 @@ rows:
       text: 13 211 517 631 Pressure FINg 1... cee ce cece cere e ences aneees 2
       continuation:
       min_conf: 283
+    third:
+      key: 13
+      key_prefix:
+      marker:
+      part_no: 211 517 631
+      description: Pressure FING «6
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 13 211 517 631 Pressure FING «6... cece ce tee ec eee e eee eeeeeees 2
+      continuation:
+      min_conf: 283
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6292,6 +7407,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 14 211 517 635 Shaft — Differential pinion .........0..0ceeeeees 2
+      continuation:
+      min_conf: 285
+    third:
+      key: 14
+      key_prefix:
+      marker:
+      part_no: 211 517 635
+      description: Shaft — Differential pinion
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 14 211 517 635 Shaft — Differential pinion ........... 0.00. e00ns 2
       continuation:
       min_conf: 285
   disagreements: []
@@ -6357,6 +7485,23 @@ rows:
       type_and_model:
       text: 15 211 517 641 Bolt ~ Housing .........cccc cece eee eeeveeee
       continuation:
+      min_conf: 285
+    third:
+      key: 15
+      key_prefix:
+      marker:
+      part_no: 211 517 641
+      description: Bolt — Housing
+      quantity: '8'
+      applicability:
+      applicability_inline: false
+      type_and_model: |-
+        ~
+        ‘Somat
+      text: 15 211 517 641 Bolt — Housing ...........c cece eeceeeeceaeee = 8
+      continuation: |-
+        ~
+        ‘Somat
       min_conf: 285
   disagreements: []
   confidence: readings agree

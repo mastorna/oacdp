@@ -136,6 +136,7 @@ rebuilt from them and are not committed; nor are page images or raw OCR. Every r
 
 	scripts/parts/run-readings.sh ORIGINAL.pdf WORK              # images + both readings, restartable (~25 min)
 	ruby scripts/parts/footer-readings.rb --pdf ORIGINAL.pdf --work WORK   # cleaned footer strips, 3rd reading (~13 min)
+	scripts/parts/third-reading.sh WORK 1 752                    # tie-breaking reading of the lists, enlarged pages (~10 min)
 	ruby scripts/parts/pagemap.rb --pdf ORIGINAL.pdf --work WORK --out src/_data/parts/vw-tpl-1963-08/page-map.yml \
 	  --decisions src/_data/parts/vw-tpl-1963-08/page-decisions.yml
 	ruby scripts/parts/cross-edition.rb --scans out/5867part --work WORK --out WORK/parts-5867.txt
@@ -148,6 +149,19 @@ rebuilt from them and are not committed; nor are page images or raw OCR. Every r
 	  --spot-md OUT/spot-check.md [--sample AI-READING.yml ...]
 
 `catalog.db` is built with the `sqlite3` command, so no gem is needed.
+
+How a row's values are chosen. The two main readings (the PDF's text layer
+and tesseract) are compared field by field. Where they differ, the third
+reading (`third-reading.sh`: tesseract on the page enlarged 1.5 times)
+breaks the tie: two of three readings agreeing on a value make it the
+row's value (reason `third_reading_decided`). A part number the readings
+disagree on is also taken when exactly one of the candidates is read alike
+by every reader on another row of the book (`part_no_confirmed_elsewhere`).
+Descriptions are chosen word by word: a word both readers use often across
+the book is a word of the book; a misread word (stray marks, accents
+tesseract adds, one wrong letter where the readings disagree) is replaced
+by the matching word of the book or of another reading. Every value still
+comes from a reading of the page; nothing is typed in.
 
 ### Parts catalog and the new site shell
 
@@ -187,10 +201,13 @@ keeps its hand-tuned drawing (`src/_data/parts/vw-tpl-1963-08/ill32-drawing.json
 	python3 -I scripts/parts/trace_all.py --pdf "August 1963 VW Transporter Parts List 1960-1967.pdf" \
 	    --out ../oacdp-notes/data-catalog/drawings
 
-It learns the book's digit shapes, finds each callout number on each drawing
-page (keeping only numbers that are keys in that illustration's parts list),
-and gives a part its own shape when exactly one callout's leader line
-reaches it. `report.json` in the output folder lists, per page, how many of
+It clears the dark grain along the page edges, learns the book's digit
+shapes and finds each callout number on each drawing page: numbers that are
+keys in that illustration's parts list, and clearly printed numbers the
+machine-read list is missing (their rings say so). From each number it
+follows the leader line, in a straight line, to the outline it ends on, and
+colours that part by flooding along the ink from there; where several
+leaders end on one outline, each key takes the ink nearest its own leader. `report.json` in the output folder lists, per page, how many of
 the list's keys were found. A full run takes about 30 minutes; add
 `--reuse-turns` to rerun faster with the page turns already found.
 
@@ -210,6 +227,11 @@ prefilled GitHub issue instead.
 
 While the new site is a preview, set `noindex: true` in a layered config
 to add a "noindex, nofollow" tag to the new pages.
+
+A build outside oacdp.org (such as the preview) has none of the scan and PDF
+folders listed under `keep_files`. Set `scans_base_url: http://oacdp.org/` in
+a layered config and the old document pages' links into those folders point
+at oacdp.org instead (`src/_plugins/scan_links.rb`).
 
 ## Deploying
 

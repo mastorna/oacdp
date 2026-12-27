@@ -4,7 +4,7 @@
 edition:
   id: vw-tpl-1963-08
   title: VW Transporter Parts List 1960-1967 (August 1963)
-  source_file: August 1963 VW Transporter Parts List 1960-1967.pdf
+  source_file: August_1963_VW_Transporter_Parts_List_1960-1967.pdf
   source_sha256: 9ca023e3b7704c381f4f8f21fe8c02e9d993d4c519952de89595786fa95611a9
 illustration:
   number: '22'
@@ -26,9 +26,9 @@ illustration:
     - 198
     - 203
 conventions:
-  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4). No AI or person reading.'
+  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4; third = tesseract 5 on the page enlarged 1.5 times, used only to break ties). No AI or person reading.'
   part_no: the chosen reading's part number with the book's usual spacing ("211 609 237 C") when its shape is recognised, otherwise as read; each reading's raw text is in readings
-  confidence: '"readings agree" or "needs checking"; computed only from the two machine readings and the part-number shape rules'
+  confidence: '"readings agree" or "needs checking"; computed only from the machine readings and the part-number shape rules. Where the two main readings differ and the third reads a field as one of them, two of three agree and that value is used (reason third_reading_decided)'
   cross_edition: 'Main Group 6 only: whether the part number also appears in tesseract''s reading of the site''s 1958-67 scans. Not found does not mean wrong.'
   position: 'suggested: a keyed row starts a position; following rows without a key join it'
   status: unverified until a person confirms or corrects the row
@@ -462,6 +462,19 @@ rows:
       text: 211251051B Muffler —- Exhaust up to Engine No. 3 399999 ... Engine — 1.2 Liter
       continuation: "(use 111 298 001 for mounting)"
       min_conf: 584
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211251051B
+      description: Muffler — Exhaust
+      quantity:
+      applicability: up to Engine No. 3 399999
+      applicability_inline: true
+      type_and_model: Engine — 1.2 Liter
+      text: 211251051B Muffler — Exhaust up to Engine No. 3 399999 ... Engine — 1.2 Liter
+      continuation: "(use 111 298 001 for mounting)"
+      min_conf: 585
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -532,6 +545,23 @@ rows:
       text: 211251053 Muffler from Engine - Exhaust No. 3 400 000 rere up to 7 336 419 Engine - 1.2 Liter. i
       continuation: "(use 111 298 007 and 211 298.053 for mounting)"
       min_conf: 589
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 251053
+      description: Muffler ~ Exhaust bene eeeeeeeeeteaeeetenetees
+      quantity:
+      applicability: |-
+        from Engine No. 3 400 000 up to 7336419
+        (use 111 298 007 and 211 298.053 for mounting)
+      applicability_inline: false
+      type_and_model: Engine — 1.2 Liter, _
+      text: 211 251053 Muffler ~ Exhaust bene eeeeeeeeeteaeeetenetees Engine — 1.2 Liter, _
+      continuation: |-
+        from Engine No. 3 400 000 up to 7336419
+        (use 111 298 007 and 211 298.053 for mounting)
+      min_conf: 501
   disagreements:
   - applicability
   confidence: needs checking
@@ -616,6 +646,27 @@ rows:
         (when mounting use 111 298 009 and 211 298053
         up fo Engine No. 7 999 651
       min_conf: 498
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 251 053 J
+      description: Muffler — Exhaust Lecce reneeceeeeeneseees
+      quantity: '1'
+      applicability: |-
+        from Engine No. 7 336 420 up 108964971
+        (when mounting use 111 298 009 and 211 298053
+        up to Engine No. 7 999 651
+      applicability_inline: false
+      type_and_model: |-
+        Engine ~ 1.2 Liter |
+        ne
+      text: 211 251 053 J Muffler — Exhaust Lecce reneeceeeeeneseees = 1 Engine ~ 1.2 Liter |
+      continuation: |-
+        from Engine No. 7 336 420 up 108964971 ne
+        (when mounting use 111 298 009 and 211 298053
+        up to Engine No. 7 999 651
+      min_conf: 498
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -686,6 +737,19 @@ rows:
       text: 111 298 009 and 211 298 055
       continuation: from Engine No. 7 999 652)
       min_conf: 836
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 298 009
+      description: and 211 298 055
+      quantity:
+      applicability: from Engine Neo. 7 999 652)
+      applicability_inline: false
+      type_and_model:
+      text: 111 298 009 and 211 298 055
+      continuation: from Engine Neo. 7 999 652)
+      min_conf: 824
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -708,15 +772,10 @@ rows:
   part_no_norm: 211251053L
   description: Muffler - Exhaust
   quantity: '1'
-  applicability: |-
-    (when mounting use 111 298 009 and 211 298053
-    up to Chassis No. 1 144 281
+  applicability: up to Chassis No. t 144 281 -
   applicability_inline: false
   chassis_from:
   chassis_to:
-    printed: 1 144 281
-    seq: 1144281
-    format: 7-digit
   chassis_ranges:
   option_codes: []
   type_and_model: Engine 1.5 liter
@@ -759,11 +818,23 @@ rows:
       text: '211 251053L ; Muffler (when ~ mounting Exhaust . u: use 111 298 009 and 21 1 298053 Engine — 1.5 Lifer |'
       continuation: up to Chassis No. t 144.281 -
       min_conf: 499
-  disagreements:
-  - applicability
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211251053L
+      description: Muffler (when — mounting Exhaust
+      quantity:
+      applicability: up to Chassis No. t 144 281 -
+      applicability_inline: false
+      type_and_model: Engine — 1.5 | Liter
+      text: 211251053L Muffler (when — mounting Exhaust .......cccecceeeeceeecdecees use u rrr 298 009 and 21 1298053 Engine — 1.5 | Liter
+      continuation: up to Chassis No. t 144 281 -
+      min_conf: 583
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -816,6 +887,19 @@ rows:
       continuation: from Chassis No. 1 144 282)
       min_conf: 837
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 298 009
+      description: and 211 298 055
+      quantity:
+      applicability: from Chassis No. 1 144 282)
+      applicability_inline: false
+      type_and_model:
+      text: 111 298 009 and 211 298 055
+      continuation: from Chassis No. 1 144 282)
+      min_conf: 838
+    third:
       key:
       key_prefix:
       marker:
@@ -892,6 +976,19 @@ rows:
       text: 211 251 157 | Damper pipe — Muffler 211 251 053 B
       continuation:
       min_conf: 498
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211251157'
+      description: Damper pipe — Muffler 211 251053B
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211251157 Damper pipe — Muffler 211 251053B........
+      continuation:
+      min_conf: 579
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -912,7 +1009,7 @@ rows:
   marker:
   part_no: 211 251 157 B
   part_no_norm: 211251157B
-  description: Damper pipe - Muffler 211 251 053 C/F/H/J/KL ..
+  description: Damper pipe - Muffler 211 251 053 C/F/H/J/KL
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -956,6 +1053,19 @@ rows:
       text: 211251 157B Damper pipe — Muffler 211 251 053 C/F/H/I/KL ..
       continuation:
       min_conf: 530
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '2112511578'
+      description: Damper pipe — Muffler 211 251053 C/F/H/I/KL
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 2112511578 Damper pipe — Muffler 211 251053 C/F/H/I/KL .
+      continuation:
+      min_conf: 582
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -973,7 +1083,7 @@ rows:
   row_order: 9
   key: 4
   key_prefix:
-  marker: "*"
+  marker:
   part_no: 111 251 221
   part_no_norm: '111251221'
   description: Sealing washer, 32 mm dia. - Damper pipe
@@ -1020,14 +1130,23 @@ rows:
       text: ont 251 221 Sealing washer, 32 mm dia. ~ Damper pipe
       continuation: "|"
       min_conf: 489
-  disagreements:
-  - part_no
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 251 221
+      description: Sealing washer, 32 mm dia. ~ Damper pipe .. |
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "“111 251 221 Sealing washer, 32 mm dia. ~ Damper pipe .. |"
+      continuation:
+      min_conf: 489
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1042,7 +1161,7 @@ rows:
   row_order: 10
   key: 5
   key_prefix:
-  marker: "*"
+  marker:
   part_no: 111 251 223
   part_no_norm: '111251223'
   description: Seal, 32 mm dia. Damper pipe
@@ -1089,11 +1208,23 @@ rows:
       text: ". ; #111 251 223 Seal, 32 mm dia. ~ Damper pipe"
       continuation:
       min_conf: 405
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 251223
+      description: Seal, 32 mm dia. — Damper pipe
+      quantity:
+      applicability: "¥"
+      applicability_inline: false
+      type_and_model:
+      text: "#111 251.223 Seal, 32 mm dia. — Damper pipe ..........."
+      continuation: "¥"
+      min_conf: 489
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1155,6 +1286,19 @@ rows:
       text: N 102387 Bolt, hex. head M 8X15 DIN 933 galvanized ....
       continuation:
       min_conf: 525
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 102387
+      description: Bolt, hex. head M 8X15 DIN 933 galvanized
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 102387 Bolt, hex. head M 8X15 DIN 933 galvanized
+      continuation:
+      min_conf: 525
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1175,7 +1319,7 @@ rows:
   marker:
   part_no: N 12 008 2
   part_no_norm: N120082
-  description: Lock washer B 8 DIN 127 galvanized ..
+  description: Lock washer B 8 DIN 127 galvanized
   quantity: '1'
   applicability: r,;
   applicability_inline: false
@@ -1219,12 +1363,23 @@ rows:
       text: "-N 120082 Lock washer B 8 DIN 127 galvanized .."
       continuation:
       min_conf: 515
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 120082
+      description: Lock washer B 8 DIN 127 galvanized
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 120082. Lock washer B 8 DIN 127 galvanized ........
+      continuation:
+      min_conf: 529
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1284,6 +1439,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: N 115262 Washer B 8.4 DIN 125 high-polish galvanized ....
+      continuation:
+      min_conf: 529
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 115262
+      description: Washer B 8.4 DIN 125 high-polish galvanized .
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 115262 Washer B 8.4 DIN 125 high-polish galvanized .
       continuation:
       min_conf: 529
   disagreements: []
@@ -1350,6 +1518,19 @@ rows:
       text: N110083 | Nui, hex. M8 DIN 934 galvanized
       continuation:
       min_conf: 601
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N110083
+      description: Nut, hex. M 8 DIN 934 galvanized
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N110083. Nut, hex. M 8 DIN 934 galvanized ........ vs
+      continuation:
+      min_conf: 601
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1414,12 +1595,23 @@ rows:
       text: 2112511858 Tail pipe — Muffler up to Engine No. 3 399 999 ... 241-238, 261-274
       continuation:
       min_conf: 582
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211251185B
+      description: Tail pipe — Muffler up fo Engine No. 3 399 999 ..
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 241-238, 261-274
+      text: 211251185B Tail pipe — Muffler up fo Engine No. 3 399 999 .. 241-238, 261-274
+      continuation:
+      min_conf: 582
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1481,6 +1673,19 @@ rows:
       text: 241 251185B = Tail pipe — Muffler up to Engine No. 3 399 999 ... “DAA, hh
       continuation:
       min_conf: 496
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 241251185B
+      description: Tail pipe ~ Muffler
+      quantity:
+      applicability: up to Engine No. 3 399 999 ..
+      applicability_inline: true
+      type_and_model: "“21, 244"
+      text: 241251185B Tail pipe ~ Muffler up to Engine No. 3 399 999 .. “21, 244
+      continuation:
+      min_conf: 582
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1498,7 +1703,7 @@ rows:
   row_order: 17
   key:
   key_prefix:
-  marker: "*"
+  marker:
   part_no: 111 251 221
   part_no_norm: '111251221'
   description: Seal, 32 mm dia •. - Exhaust pipe
@@ -1545,13 +1750,23 @@ rows:
       text: "#111 251 224 Seal, 32 mm dia. — Exhaust pipe"
       continuation: up fo Engine No. 7 336 419
       min_conf: 487
-  disagreements:
-  - part_no
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111251221'
+      description: Seal, 32 mm dia. — Exhaust pipe
+      quantity:
+      applicability: up fo Engine No. 7 336 419
+      applicability_inline: false
+      type_and_model:
+      text: "“111251221 Seal, 32 mm dia. — Exhaust pipe ............"
+      continuation: up fo Engine No. 7 336 419
+      min_conf: 554
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1566,7 +1781,7 @@ rows:
   row_order: 18
   key:
   key_prefix:
-  marker: "*"
+  marker:
   part_no: 111 251 223
   part_no_norm: '111251223'
   description: Seal, 32 mm dia; - Exhaust pipe
@@ -1619,13 +1834,23 @@ rows:
       text: "#141 251 223 Seal, 32 mm dia. — Exhaust pipe"
       continuation: ": up to Engine No. 7 336 419"
       min_conf: 486
-  disagreements:
-  - part_no
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '1412512023'
+      description: Seal, 32 mm dia. — Exhaust pipe
+      quantity:
+      applicability: up to Engine No. 7 336 419
+      applicability_inline: false
+      type_and_model:
+      text: 141.251.2023 Seal, 32 mm dia. — Exhaust pipe ............
+      continuation: up to Engine No. 7 336 419
+      min_conf: 586
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - marker_differs
+  - part_no_confirmed_elsewhere
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1695,6 +1920,23 @@ rows:
       text: 10 = *111 251 241 Seal, 35 mm dia. between heat exchanger ....... 2
       continuation: |-
         and muffler (marked white)
+        from Engine No. 7 336 420
+      min_conf: 279
+    third:
+      key: 9
+      key_prefix:
+      marker: "*"
+      part_no: 411 251 241
+      description: Seal, 35 mm dia. between heat exchanger
+      quantity: '2'
+      applicability: |-
+        | and muffler (marked white)
+        from Engine No. 7 336 420
+      applicability_inline: false
+      type_and_model:
+      text: 10, 9 -*411 251 241 Seal, 35 mm dia. between heat exchanger ....... 2
+      continuation: |-
+        | and muffler (marked white)
         from Engine No. 7 336 420
       min_conf: 279
   disagreements: []
@@ -1771,6 +2013,23 @@ rows:
         and muffler
         from Engine No. 7 336 420
       min_conf: 275
+    third:
+      key: 11
+      key_prefix:
+      marker: "*"
+      part_no: 111251 233 B
+      description: Seal, 35 mm dia. between heat exchanger
+      quantity: '2'
+      applicability: |-
+        and muffler
+        from Engine No. 7 336 420
+      applicability_inline: false
+      type_and_model:
+      text: 11 *111.251 233 B Seal, 35 mm dia. between heat exchanger ....... 2
+      continuation: |-
+        and muffler
+        from Engine No. 7 336 420
+      min_conf: 275
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1788,7 +2047,7 @@ rows:
   row_order: 3
   key: 12
   key_prefix:
-  marker: "*"
+  marker:
   part_no: 111 251 269 A
   part_no_norm: 111251269A
   description: Clip
@@ -1835,13 +2094,23 @@ rows:
       text: 12, "119.251 269A Clip oo. ce cece cee esses eeseeeeeveveraes 6
       continuation:
       min_conf: 278
-  disagreements:
-  - part_no
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 120 119251
+      description: 269A Clip occ e cece eceeeee cee eceeeeeeeeenee
+      quantity: '6'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 120 119.251 269A Clip occ e cece eceeeee cee eceeeeeeeeenee 6
+      continuation:
+      min_conf: 288
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - marker_differs
+  - part_no_confirmed_elsewhere
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1903,6 +2172,19 @@ rows:
       text: 13 N 103481 = Bolt, hex. head BM 6X43 DIN 931 ............. 6
       continuation:
       min_conf: 275
+    third:
+      key: 13
+      key_prefix:
+      marker:
+      part_no: N 103481
+      description: Bolt, hex. head BM 6X43 DIN 931
+      quantity: '6'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 13 N 103481 Bolt, hex. head BM 6X43 DIN 931 ............. 6
+      continuation:
+      min_conf: 276
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1967,12 +2249,23 @@ rows:
       text: 14 *1413 251 273 Nut, hex. M 6 (self locking) ..............50008- 6
       continuation:
       min_conf: 273
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 14
+      key_prefix:
+      marker:
+      part_no: 113 251 273
+      description: Nut, hex. M 6 (self locking)
+      quantity: '6'
+      applicability:
+      applicability_inline: false
+      type_and_model: "."
+      text: 14 © "113 251 273 Nut, hex. M 6 (self locking) ...............0505 6 .
+      continuation:
+      min_conf: 274
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2034,11 +2327,23 @@ rows:
       text: 15 -241.251225 Clip — Tail pipe ......... 0. ccc ccc ee cee scenes 1 ~
       continuation:
       min_conf: 275
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 15
+      key_prefix:
+      marker:
+      part_no: '211251225'
+      description: "= Clip— Tail pipe"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: ";"
+      text: 15 .211.251225 = Clip— Tail pipe ............ee cess eeeeeeeeeeee 1 ;
+      continuation:
+      min_conf: 275
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2098,6 +2403,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 16 211 251 237A Tail pipe — Exhaust system ....... detec ee ese eens 1
+      continuation:
+      min_conf: 275
+    third:
+      key: 16
+      key_prefix:
+      marker:
+      part_no: 211 251 237 A
+      description: Tail pipe — Exhaust system
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 16 211 251 237 A Tail pipe — Exhaust system ..............ccc00e. 1
       continuation:
       min_conf: 275
   disagreements: []
@@ -2164,6 +2482,19 @@ rows:
       text: 17 113 415 421 Bolt, hex. head ........ Lecce acre cence eens 1
       continuation:
       min_conf: 275
+    third:
+      key: 17
+      key_prefix:
+      marker:
+      part_no: 113 415 421
+      description: Bolt, hex. head
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 17 113 415 421 Bolt, hex. head ..... 0.0... eee cece eee cee ee 1
+      continuation:
+      min_conf: 263
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2228,6 +2559,19 @@ rows:
       text: 18 N 110083 Nut, hex. M & DIN 934 galvanized ............. 1
       continuation:
       min_conf: 273
+    third:
+      key: 18
+      key_prefix:
+      marker:
+      part_no: N 110083
+      description: Nut, hex. M 8 DIN 934 galvanized
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 18 N 110083 Nut, hex. M 8 DIN 934 galvanized .............. 1
+      continuation:
+      min_conf: 273
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2280,6 +2624,19 @@ rows:
       continuation:
       min_conf: 272
     tesseract:
+      key: 19
+      key_prefix:
+      marker:
+      part_no: 211 251 245
+      description: Rubber buffer
+      quantity: '1'
+      applicability: up to Engine 7 999651
+      applicability_inline: true
+      type_and_model:
+      text: 19 211 251 245 Rubber buffer up to Engine 7 999651 .......... 1
+      continuation:
+      min_conf: 274
+    third:
       key: 19
       key_prefix:
       marker:
@@ -2356,6 +2713,19 @@ rows:
       text: 20-244. 251 247 Bush, length 18 mm up to Engine No. 7999651... 1
       continuation:
       min_conf: 344
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '200244251'
+      description: 247 Bush, lengih 18 mm
+      quantity: '1'
+      applicability: up to Engine No. 7999651
+      applicability_inline: true
+      type_and_model:
+      text: 200-244-251 247 Bush, lengih 18 mm up to Engine No. 7999651... 1
+      continuation:
+      min_conf: 360
   disagreements:
   - part_no
   confidence: needs checking
@@ -2422,11 +2792,23 @@ rows:
       text: 241 211 251 249 Bush, length 14 mm up to Engine No. 7 999 651 .. 1
       continuation:
       min_conf: 270
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 21
+      key_prefix:
+      marker:
+      part_no: 211 251 249
+      description: Bush, fength 14 mm
+      quantity: '1'
+      applicability: up to Engine No. 7 999 651 ..
+      applicability_inline: true
+      type_and_model:
+      text: 21 211 251 249 Bush, fength 14 mm up to Engine No. 7 999 651 .. 1
+      continuation:
+      min_conf: 271
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2492,11 +2874,23 @@ rows:
       text: 22 "111821149A = Spring washer ........... bi beeeneeneeeeneees . 3 °
       continuation: Nu.
       min_conf: 273
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key: 22
+      key_prefix:
+      marker: "*"
+      part_no: 111821149A
+      description: Spring washer
+      quantity: '3'
+      applicability:
+      applicability_inline: false
+      type_and_model: "| _—"
+      text: 22° *111821149A Spring washer .......sccccccccecceseceeeecere 3 | _—
+      continuation:
+      min_conf: 267
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2558,6 +2952,19 @@ rows:
       text: 23 N 10 247 3 Bolt, hex. head M 8X35 DIN 933 galvanized ,... 1
       continuation:
       min_conf: 272
+    third:
+      key: 23
+      key_prefix:
+      marker:
+      part_no: N 102473
+      description: Bolt, hex. head M 8X35 DIN 933 galvanized
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 23 N 102473 Bolt, hex. head M 8X35 DIN 933 galvanized .... 1
+      continuation:
+      min_conf: 273
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2622,6 +3029,19 @@ rows:
       text: 24 N 11 008 3 Nui, hex. M 8 DIN 934 galvanized ...........0.. 1
       continuation:
       min_conf: 272
+    third:
+      key: 24
+      key_prefix:
+      marker:
+      part_no: N 110083
+      description: Nui, hex. M8 DIN 934 galvanized
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 24 N 110083 Nui, hex. M8 DIN 934 galvanized .............. 1
+      continuation:
+      min_conf: 272
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2639,7 +3059,7 @@ rows:
   row_order: 16
   key:
   key_prefix:
-  marker: "*"
+  marker:
   part_no: 111 251 263 A
   part_no_norm: 111251263A
   description: Gasket - Pre-heating pipe
@@ -2686,11 +3106,23 @@ rows:
       text: ~ "111251263 A Gasket — Pre-heating pipe.............. ba eeees 2
       continuation: "\"up to Engine No, 3 399 999"
       min_conf: 281
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111251263'
+      description: Gasket — Pre-heating pipe
+      quantity: '2'
+      applicability: up to Engine No. 3 399 999
+      applicability_inline: false
+      type_and_model:
+      text: "~ 111251263 Gasket — Pre-heating pipe ..........ece0eceeee | 2"
+      continuation: up to Engine No. 3 399 999
+      min_conf: 282
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2752,6 +3184,19 @@ rows:
       text: 25. *111251261B Gasket — Exhaust pipe flange ..... rr |
       continuation:
       min_conf: 295
+    third:
+      key: 25
+      key_prefix:
+      marker:
+      part_no: 111 251 261 B
+      description: Gasket ~ Exhaust pipe flange re
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 25 “111 251 261 B Gasket ~ Exhaust pipe flange re
+      continuation:
+      min_conf: 285
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2816,11 +3261,23 @@ rows:
       text: "- N 16 239 2 Bolt, hex. head M 8X18 DIN 933 galvanized ..... 4"
       continuation:
       min_conf: 280
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 102392
+      description: Bolt, hex. head M 8X18 DIN 933 galvanized
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- N 102392 Bolt, hex. head M 8X18 DIN 933 galvanized ..... 4"
+      continuation:
+      min_conf: 274
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2838,7 +3295,7 @@ rows:
   marker: "*"
   part_no: 113 251 263
   part_no_norm: '113251263'
-  description: Gatket - Pre-heating pipe
+  description: Gasket - Pre-heating pipe
   quantity: '2'
   applicability: from Engine No. 3 400 000
   applicability_inline: false
@@ -2882,13 +3339,23 @@ rows:
       text: ".26 . 00 #113 251 263 Gasket - Pre-heating pipe .......... se eeeeuee 2"
       continuation: from Engine No. 3 400 000
       min_conf: 254
-  disagreements:
-  - marker
-  - key
-  confidence: needs checking
+    third:
+      key: 26
+      key_prefix:
+      marker: "*"
+      part_no: 113 251 263
+      description: Gasket ~— Pre-heating pipe
+      quantity: '2'
+      applicability: from Engine No. 3 400 000
+      applicability_inline: false
+      type_and_model:
+      text: 26 *113 251 263 Gasket ~— Pre-heating pipe ...........c0cseeeee 2
+      continuation: from Engine No. 3 400 000
+      min_conf: 261
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
-  - key_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2907,8 +3374,13 @@ rows:
   part_no: 211 251 301
   part_no_norm: '211251301'
   description: Bracket - Damper pipe
-  quantity: '1'
-  applicability: from Engine No. 7 999 652
+  quantity:
+  - '1'
+  - '2'
+  applicability: |-
+    from Engine No. 7 999 652
+    15/65 - N 10 238 4 Bolt, hex. head M 8X15 DIN 933 — ...........,
+    Damper pipe bracket
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -2958,13 +3430,31 @@ rows:
         15/65 - N 10 238 4 Bolt, hex. head M 8X15 DIN 933 — ...........> 2
         Damper pipe bracket
       min_conf: 249
-  disagreements:
-  - quantity
-  - applicability
+    third:
+      key: 27
+      key_prefix:
+      marker:
+      part_no: 211 251 301
+      description: Bracket — Damper pipe
+      quantity:
+      - '1'
+      - '2'
+      applicability: |-
+        from Engine No. 7 999 652
+        15/65 - N 10 238 4 Bolt, hex. head M 8X15 DIN 933 — ...........,
+        Damper pipe bracket
+      applicability_inline: false
+      type_and_model:
+      text: 1/63 27 211 251 301 Bracket — Damper pipe ........... 0.0.0 e evan 1
+      continuation: |-
+        from Engine No. 7 999 652
+        15/65 - N 10 238 4 Bolt, hex. head M 8X15 DIN 933 — ..........., 2
+        Damper pipe bracket
+      min_conf: 249
+  disagreements: []
   confidence: needs checking
   confidence_reasons:
-  - qty_differs
-  - applicability_differs
+  - third_reading_decided
   - colour_date_lines
   status: unverified
   reviewed_by:
@@ -2983,7 +3473,7 @@ rows:
   marker:
   part_no: N 10 238 4
   part_no_norm: N102384
-  description: Bolt, hex. head M 8X15 DIN 933 -
+  description: Bolt, hex. head M 8X15 DIN 933
   quantity: '2'
   applicability: Damper pipe bracket
   applicability_inline: false
@@ -3080,6 +3570,19 @@ rows:
       text: 28 N 115262 | Washer B 8.4 DIN 125 high-polish galvanized ... 2
       continuation:
       min_conf: 377
+    third:
+      key: 28
+      key_prefix:
+      marker:
+      part_no: N 115262
+      description: "| Washer B 8.4 DIN 125 high-polish galvanized .."
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 28 N 115262 | Washer B 8.4 DIN 125 high-polish galvanized .. 2
+      continuation:
+      min_conf: 377
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3100,7 +3603,7 @@ rows:
   marker:
   part_no: N 12 241 2
   part_no_norm: N122412
-  description: Spring washer B ax 15 DIN 137 galvanized
+  description: Spring washer B 8X15 DIN 137 galvanized
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -3144,11 +3647,23 @@ rows:
       text: 29 N 12 244 2 Spring washer B 8X15 DIN 137 galvanized ...... 2
       continuation:
       min_conf: 375
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 29
+      key_prefix:
+      marker:
+      part_no: N 122412
+      description: "| Spring washer B 8X15 DIN 137 galvanized"
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 29 N 122412 | Spring washer B 8X15 DIN 137 galvanized ...... 2
+      continuation:
+      min_conf: 376
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3208,6 +3723,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 30 N 11 008 3 Nut, hex. M 8 DIN 934 galvanized .............. 2
+      continuation:
+      min_conf: 376
+    third:
+      key: 30
+      key_prefix:
+      marker:
+      part_no: N 110083
+      description: "| Nut, hex. M 8 DIN 934 galvanized"
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 30 N 110083 | Nut, hex. M 8 DIN 934 galvanized .............. 2
       continuation:
       min_conf: 376
   disagreements: []
@@ -3274,11 +3802,27 @@ rows:
       text: 1/63 31 241 251 307 Clip — Damper pipe bracket ................... 1
       continuation: from Engine No. 7 999 652
       min_conf: 248
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 31
+      key_prefix:
+      marker:
+      part_no: 211 251 307
+      description: Clip — Damper pipe bracket
+      quantity: '1'
+      applicability: |-
+        from Engine No. 7 999 652
+        a
+      applicability_inline: false
+      type_and_model:
+      text: 1/63 31 211 251 307 Clip — Damper pipe bracket ................... 1
+      continuation: |-
+        from Engine No. 7 999 652
+        a
+      min_conf: 248
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3338,6 +3882,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 32 N 10 242 5 Bolt, hex. head BM 8X25 DIN 931 ............. 2
+      continuation:
+      min_conf: 376
+    third:
+      key: 32
+      key_prefix:
+      marker:
+      part_no: N 10 2425
+      description: Bolt, hex. head BM 8X25 DIN 931
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 32 N 10 2425 Bolt, hex. head BM 8X25 DIN 931 ............. 2
       continuation:
       min_conf: 376
   disagreements: []
@@ -3404,6 +3961,19 @@ rows:
       text: 33 N 11 008 3 Nuf, hex. M 8 DIN 934 galvanized .............. 2
       continuation:
       min_conf: 376
+    third:
+      key: 33
+      key_prefix:
+      marker:
+      part_no: N 11 008 3
+      description: Nuf, hex. M 8 DIN 934 galvanized
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 33 N 11 008 3 Nuf, hex. M 8 DIN 934 galvanized .............. 2.
+      continuation:
+      min_conf: 377
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3424,7 +3994,7 @@ rows:
   marker: "*"
   part_no: 111 255 101 C
   part_no_norm: 111255101C
-  description: Heater Junction box, leff
+  description: Heater Junction box, left
   quantity: '1'
   applicability: up to Engine No. 3 399 999
   applicability_inline: false
@@ -3468,6 +4038,19 @@ rows:
       text: "- |*111255 101C | Heater Junction box, leff ...................05- 1"
       continuation: up to Engine No. 3 399 999
       min_conf: 276
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 111255101C
+      description: "| Heater junction box, left"
+      quantity: '1'
+      applicability: up fo Engine No. 3 399 999
+      applicability_inline: false
+      type_and_model:
+      text: "- |*111255101C | Heater junction box, left ..................008. 1"
+      continuation: up fo Engine No. 3 399 999
+      min_conf: 276
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3485,10 +4068,10 @@ rows:
   row_order: 2
   key: 34
   key_prefix:
-  marker: "*"
+  marker:
   part_no: 113 255 101 A
   part_no_norm: 113255101A
-  description: Healer junction box, left
+  description: Heater junction box, left
   quantity: '1'
   applicability: from Engine No. 3 400 000 up to 7 336 419
   applicability_inline: false
@@ -3535,11 +4118,23 @@ rows:
       text: '34 | #113 255101 A | Heater junction box, leff ....... ccc cece eee 1'
       continuation: from Engine No. 3 400 000 up to 7 336 419
       min_conf: 267
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key: 34
+      key_prefix:
+      marker:
+      part_no: 113 255101 A
+      description: "| Heater junction box, left"
+      quantity: '1'
+      applicability: from Engine No. 3 400 000 up to 7 336 419
+      applicability_inline: false
+      type_and_model:
+      text: '34 | #113 255101 A | Heater junction box, left .........-- see ee eee 1'
+      continuation: from Engine No. 3 400 000 up to 7 336 419
+      min_conf: 268
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3557,7 +4152,7 @@ rows:
   marker: "*"
   part_no: 111 255 102 C
   part_no_norm: 111255102C
-  description: Healhr junction box, right
+  description: Heater junction box, right
   quantity: '1'
   applicability: up lo Engine No. 3 399 999
   applicability_inline: false
@@ -3601,6 +4196,19 @@ rows:
       text: "- | *111255102C | Heathr junction box, right ...........-...6.0-- 1"
       continuation: up to Engine No. 3 399 999
       min_conf: 276
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 111 255102 C
+      description: "| WHeathr junction box, right"
+      quantity: '1'
+      applicability: up to Engine No. 3 399 999
+      applicability_inline: false
+      type_and_model:
+      text: "- *111 255102 C | WHeathr junction box, right .............. 0c 1"
+      continuation: up to Engine No. 3 399 999
+      min_conf: 277
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3665,14 +4273,23 @@ rows:
       text: "- 4113 255 102 Heater junction box, right ........... cence eee 1"
       continuation: from Engine No. 3 400 000 up to 7 336 419
       min_conf: 276
-  disagreements:
-  - part_no
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 113 255 102
+      description: Heater junction box, right
+      quantity: '1'
+      applicability: from Engine No. 3 400 000 up to 7 336 419
+      applicability_inline: false
+      type_and_model:
+      text: "- | *113 255 102 Heater junction box, right ..... 0... .. cee eee ees 1"
+      continuation: from Engine No. 3 400 000 up to 7 336 419
+      min_conf: 276
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3734,11 +4351,23 @@ rows:
       text: "- N 10 214 1 Bolt, hex. head M 6X12 SZ DIN 933 ........... 10"
       continuation:
       min_conf: 275
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 10 211 1
+      description: Bolt, hex. head M 6X12 SZ DIN 933
+      quantity: '10'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- N 10 211 1 Bolt, hex. head M 6X12 SZ DIN 933 ........... 10"
+      continuation:
+      min_conf: 276
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3798,6 +4427,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 35 N 12105 1 Spring washer A 6,4 DIN 6798 ..............65. 12
+      continuation:
+      min_conf: 267
+    third:
+      key: 35
+      key_prefix:
+      marker:
+      part_no: N 12105 1
+      description: Spring washer A 6,4 DIN 6798
+      quantity: '12'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 35 N 12105 1 Spring washer A 6,4 DIN 6798 ...............5. 12
       continuation:
       min_conf: 267
   disagreements: []
@@ -3864,6 +4506,19 @@ rows:
       text: 36 N 13 889 1 Tapping screw, hex. head BZ 6.3X11........... 12
       continuation:
       min_conf: 270
+    third:
+      key: 36
+      key_prefix:
+      marker:
+      part_no: N 13 889 1
+      description: Tapping screw, hex. head BZ 6.3 X11
+      quantity: '12'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 36 N 13 889 1 Tapping screw, hex. head BZ 6.3 X11 ........... 12
+      continuation:
+      min_conf: 271
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3884,7 +4539,7 @@ rows:
   marker:
   part_no: 113 255 107
   part_no_norm: '113255107'
-  description: Heat exchanger left without healer flap lever
+  description: Heat exchanger left without heater flap lever
   quantity: '1'
   applicability: |-
     from Engine No. 7 336 420 up to 8 964 971
@@ -3952,6 +4607,27 @@ rows:
         from Engine No. 143 543 Engine — 1.5 Liter
         (Seal off carburetor pre-heating opening
       min_conf: 145
+    third:
+      key: 37
+      key_prefix:
+      marker:
+      part_no: 113 255 107
+      description: Heat exchanger left without heater flap lever
+      quantity: '1'
+      applicability: |-
+        from Engine No. 7 336 420 up to 8 964 971
+        from Engine No. 143 543
+        (Seal off carburetor pre-heating opening
+      applicability_inline: false
+      type_and_model: |-
+        — 1.2 Liter
+        — 1.5 Liter
+      text: 22/664 37 113 255 107 Heat exchanger left without heater flap lever ..... 1
+      continuation: |-
+        from Engine No. 7 336 420 up to 8 964 971 Engine — 1.2 Liter
+        from Engine No. 143 543 Engine — 1.5 Liter
+        (Seal off carburetor pre-heating opening
+      min_conf: 146
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4031,6 +4707,29 @@ rows:
       text: with 113 255 117)
       continuation: |-
         22/66 - 113 255 108 Heat exchanger right without heater flap lever ... 1
+        from Engine No. 7 336 420 up to 8 964 971 Engine — 1.2 Liter
+        from Engine No. 143 543 Engine — 1.5 Liter
+        (Seal off carburetor pre-heating opening
+      min_conf: 749
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 255 117
+      description:
+      quantity: '1'
+      applicability: |-
+        22/66 - 113 255 108 Heat exchanger right without heater flap lever .
+        from Engine No. 7 336 420 up to 8 964 971
+        from Engine No. 143 543
+        (Seal off carburetor pre-heating opening
+      applicability_inline: false
+      type_and_model: |-
+        — 1.2 Liter
+        — 1.5 Liter
+      text: with 113 255 117)
+      continuation: |-
+        22/66 - 113 255 108 Heat exchanger right without heater flap lever . 1
         from Engine No. 7 336 420 up to 8 964 971 Engine — 1.2 Liter
         from Engine No. 143 543 Engine — 1.5 Liter
         (Seal off carburetor pre-heating opening
@@ -4166,6 +4865,19 @@ rows:
       text: with 113 255 117 up to Engine No. H 0 150 202)
       continuation: 22/66 - 113 255 117 Plug for pre-heater pipe in heat exchanger ...... x
       min_conf: 746
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 255 117
+      description:
+      quantity: "×"
+      applicability: up to Engine No. H 0 150 202)
+      applicability_inline: true
+      type_and_model:
+      text: with 113 255 117 up to Engine No. H 0 150 202)
+      continuation: 22/66 - 113 255 117 Plug for pre-heater pipe in heat exchanger ...... x
+      min_conf: 746
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4239,7 +4951,7 @@ rows:
   marker:
   part_no: 113 255 147 A
   part_no_norm: 113255147A
-  description: Healer flap lever - Heal exchanger
+  description: Heater flap lever - Heat exchanger
   quantity: '1'
   applicability: |-
     from Engine No. 7 336 420 up lo 8 665 800
@@ -4302,6 +5014,25 @@ rows:
         from Engine No. 7 336 420 up to 8 665 800 Engine — 1.2 Lifer
         from Engine No. 143 543 up to 576 551 Engine — 1.5 Liter
       min_conf: 276
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 255147A
+      description: "| Heater flap lever — Heat exchanger"
+      quantity: '1'
+      applicability: |-
+        from Engine No. 7 336 420 up to 8 665 800
+        from Engine No. 143 543 up to 576 551
+      applicability_inline: false
+      type_and_model: |-
+        — 1.2 Liter
+        — 1.5 Liter
+      text: "- 113 255147A | Heater flap lever — Heat exchanger ............. 1"
+      continuation: |-
+        from Engine No. 7 336 420 up to 8 665 800 Engine — 1.2 Liter
+        from Engine No. 143 543 up to 576 551 Engine — 1.5 Liter
+      min_conf: 276
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4322,7 +5053,7 @@ rows:
   marker:
   part_no: 113 255 147 B
   part_no_norm: 113255147B
-  description: Healer flap lever - Heal exchanger
+  description: Heater flap lever - Heat exchanger
   quantity: '1'
   applicability: |-
     from Engine No. 8 665 801 up to 8 964 971
@@ -4383,6 +5114,25 @@ rows:
       text: 5/64] 38 113 255147B | Heater flap lever — Heat exchanger ............. 1
       continuation: |-
         from Engine No. 8 665 801 up to 8 964 971 Engine — 1.2 Lifer
+        from Engine No. 576 552 Engine — 1.5 Liter
+      min_conf: 140
+    third:
+      key: 38
+      key_prefix:
+      marker:
+      part_no: 113 255147B
+      description: "| Heater flap lever —- Heat exchanger"
+      quantity: '1'
+      applicability: |-
+        from Engine No. 8 665 801 up to 8 964 971
+        from Engine No. 576 552
+      applicability_inline: false
+      type_and_model: |-
+        — 1.2 Liter
+        — 1.5 Liter
+      text: 5/64] 38 113 255147B | Heater flap lever —- Heat exchanger ............. 1
+      continuation: |-
+        from Engine No. 8 665 801 up to 8 964 971 Engine — 1.2 Liter
         from Engine No. 576 552 Engine — 1.5 Liter
       min_conf: 140
   disagreements: []
@@ -4468,6 +5218,25 @@ rows:
         from Engine No. 7 336 420 up to 8 665 800 Engine — 1.2 Liter
         from Engine No. 143 543 up to 576 551 Engine ~1.5Liter °-
       min_conf: 375
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113255148 A
+      description: Heater flap lever — Heat exchanger
+      quantity:
+      applicability: |-
+        from Engine No. 7 336 420 up to 8 665 800
+        from Engine No. 143 543 up to 576 551
+      applicability_inline: false
+      type_and_model: |-
+        Engine -- 1.2 Liter
+        Engine — 1.5 Liter
+      text: 113255148 A Heater flap lever — Heat exchanger .............
+      continuation: |-
+        from Engine No. 7 336 420 up to 8 665 800 Engine -- 1.2 Liter
+        from Engine No. 143 543 up to 576 551 Engine — 1.5 Liter
+      min_conf: 568
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4551,6 +5320,25 @@ rows:
         trom Engine No. 8 665 801 up to 8 964 971 Engine — 1.2 Liter
         trom Engine No. 576 552 Engine -- 1.5 Lifer
       min_conf: 373
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 255148B
+      description: Heater flap lever — Heat exchanger
+      quantity:
+      applicability: |-
+        from Engine No. 8 665 801 up to 8 964 971
+        from Engine No. 576 552
+      applicability_inline: false
+      type_and_model: |-
+        Engine — 1.2.Liter
+        Engine ~ 1.5 L'ffer
+      text: 113 255148B Heater flap lever — Heat exchanger ............-
+      continuation: |-
+        from Engine No. 8 665 801 up to 8 964 971 | Engine — 1.2.Liter
+        from Engine No. 576 552 Engine ~ 1.5 L'ffer
+      min_conf: 500
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4615,6 +5403,19 @@ rows:
       text: 39 N 12 055 1 Clamping plate 5.0.0.0... 0... cece eee eens 2
       continuation:
       min_conf: 365
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 12 055 1
+      description: Clamping plate 5.0
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 12 055 1 Clamping plate 5.0... eee eee eee 4 cece eee eens
+      continuation:
+      min_conf: 527
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4632,7 +5433,7 @@ rows:
   row_order: 4
   key: 40
   key_prefix:
-  marker: "•"
+  marker: "*"
   part_no: 113 255 165
   part_no_norm: '113255165'
   description: Connection pipe - Heater pipe
@@ -4679,11 +5480,23 @@ rows:
       text: '40 = #113 255 165 Connection pipe ~ Heater pipe ..............6. 2'
       continuation:
       min_conf: 365
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 113 255 165
+      description: Connection pipe — Heater PIPE
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "*113 255 165 Connection pipe — Heater PIPE ...... cee eae"
+      continuation:
+      min_conf: 493
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4701,7 +5514,7 @@ rows:
   marker:
   part_no: 113 255 181
   part_no_norm: '113255181'
-  description: Outlet pipe 60mm dia. with flaps-Heat exchanger,
+  description: Outlet pipe 60mm dia. with flap ~Heat exchanger,
   quantity: '1'
   applicability: left
   applicability_inline: false
@@ -4745,6 +5558,19 @@ rows:
       text: ". ~ 113255 181 Outlet pipe 60mm dia. with flaps~Heat exchanger, 1"
       continuation: ae left
       min_conf: 8
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '113255181'
+      description: Outlet pipe 60mm dia. with flaps ~Heat exchanger,
+      quantity:
+      applicability: left |
+      applicability_inline: false
+      type_and_model:
+      text: 113255181 Outlet pipe 60mm dia. with flaps ~Heat exchanger,
+      continuation: left |
+      min_conf: 565
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4809,11 +5635,23 @@ rows:
       text: "- 113 255 162 Outlet pipe 60mm dia, with flaps—Heat exchanger, 1"
       continuation: right
       min_conf: 374
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 255 182
+      description: Outlet pipe 60mm dia. with flaps—Heat exchanger,
+      quantity:
+      applicability: right
+      applicability_inline: false
+      type_and_model:
+      text: 113 255 182 Outlet pipe 60mm dia. with flaps—Heat exchanger,
+      continuation: right
+      min_conf: 499
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4885,6 +5723,23 @@ rows:
         left
         (seal off carburetor pre-heating opening
       min_conf: 374
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113255203 C
+      description: Cover — Warm air opening on heat exchanger,
+      quantity:
+      applicability: |-
+        | | lett
+        (seal off carburetor pre-heating opening
+      applicability_inline: false
+      type_and_model:
+      text: 113255203 C Cover — Warm air opening on heat exchanger,
+      continuation: |-
+        | | lett
+        (seal off carburetor pre-heating opening
+      min_conf: 568
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4905,7 +5760,7 @@ rows:
   marker:
   part_no: 113 255 117
   part_no_norm: '113255117'
-  description:
+  description: ''
   quantity:
   applicability:
   applicability_inline: false
@@ -4947,6 +5802,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: with 113 255 117)
+      continuation:
+      min_conf: 846
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '113255117'
+      description: "| :"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 'with 113255117) | :'
       continuation:
       min_conf: 846
   disagreements: []
@@ -5013,6 +5881,19 @@ rows:
       text: "- 113 255204 C Cover - Warm air opening on heat exchanger, . . 1"
       continuation: right
       min_conf: 373
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 255204 C
+      description: Cover — Warm air opening on heat exchanger,
+      quantity:
+      applicability: right
+      applicability_inline: false
+      type_and_model:
+      text: 113 255204 C Cover — Warm air opening on heat exchanger,
+      continuation: right
+      min_conf: 501
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5030,7 +5911,7 @@ rows:
   row_order: 10
   key: 41
   key_prefix:
-  marker: "•"
+  marker:
   part_no: 113 255 249
   part_no_norm: '113255249'
   description: Return spring - Heater flap lever, left
@@ -5077,11 +5958,23 @@ rows:
       text: '41 #113 255 249 Return spring — Heater flap lever, left .......... 1'
       continuation:
       min_conf: 360
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 255 249
+      description: Return spring ~ Heater flap lever, jeff
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "#113 255 249 Return spring ~ Heater flap lever, jeff ........"
+      continuation:
+      min_conf: 492
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5143,6 +6036,19 @@ rows:
       text: "- *113 255 250 Return spring — Heater flap lever, right .......... 1"
       continuation:
       min_conf: 373
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 113 255 250
+      description: Return spring — Heater flap lever, right
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "*113 255 250 Return spring — Heater flap lever, right .........."
+      continuation:
+      min_conf: 492
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5160,7 +6066,7 @@ rows:
   row_order: 12
   key:
   key_prefix:
-  marker: "•"
+  marker:
   part_no: 111 255 271 A
   part_no_norm: 111255271A
   description: Return spring - Heating control (dual control only)
@@ -5213,11 +6119,23 @@ rows:
       text: ~ "111255271. A — Return spring — Heating control (dual control only) 2 -
       continuation:
       min_conf: 373
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 255271 A
+      description: Return spring ~ Heating control (dual control only)
+      quantity:
+      applicability: "="
+      applicability_inline: false
+      type_and_model:
+      text: "\"111 255271 A Return spring ~ Heating control (dual control only)"
+      continuation: "="
+      min_conf: 489
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5279,13 +6197,23 @@ rows:
       text: "~ 411255271 B Return spring — Heating control in heater junction 2"
       continuation:
       min_conf: 371
-  disagreements:
-  - part_no
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 111255271B
+      description: Return spring - Heating control in heater junction
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "*111255271B Return spring - Heating control in heater junction"
+      continuation:
+      min_conf: 573
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5347,11 +6275,23 @@ rows:
       text: box up to Engine No. 3 399 999
       continuation:
       min_conf: 841
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 3
+      key_prefix:
+      marker:
+      part_no: 399 999
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ". box up to Engine No. 3 399 999"
+      continuation:
+      min_conf: 587
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5401,6 +6341,19 @@ rows:
       text: '42 #413 255 271 Return spring ~ Heating control in heater junction 2'
       continuation:
       min_conf: 362
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 413 255 271
+      description: Return spring ~ Heating control in heater junction
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "*413 255 271 Return spring ~ Heating control in heater junction"
+      continuation:
+      min_conf: 489
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -5466,6 +6419,19 @@ rows:
       text: box from Engine No. 3 400 000 up to 7 336 419
       continuation:
       min_conf: 839
+    third:
+      key: 3
+      key_prefix:
+      marker:
+      part_no: '400000'
+      description: up to 7 336
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: box from Engine No. 3 400000 up to 7 336 419
+      continuation:
+      min_conf: 840
   disagreements:
   - part_no
   confidence: needs checking
@@ -5532,6 +6498,19 @@ rows:
       text: o 43 111298101 = 1 set of fixing components for heater control cable x
       continuation: ": up to Engine No. 216 054 821"
       min_conf: 116
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111298101'
+      description: "~ 1 set of fixing components for heater contro! cable"
+      quantity:
+      applicability: up to Engine No. 216 054 821
+      applicability_inline: false
+      type_and_model:
+      text: 111298101 ~ 1 set of fixing components for heater contro! cable
+      continuation: up to Engine No. 216 054 821
+      min_conf: 563
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5596,6 +6575,19 @@ rows:
       text: "~ 111298101 A 1 _ set of fixing components for heater control cable x ."
       continuation: from Engine No. 216 054 822
       min_conf: 371
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 114 298101 A
+      description: 1s set of fixing components for heater control cable
+      quantity:
+      applicability: from Engine No. 216 054 822
+      applicability_inline: false
+      type_and_model:
+      text: 114 298101 A 1s set of fixing components for heater control cable
+      continuation: from Engine No. 216 054 822
+      min_conf: 497
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5660,6 +6652,19 @@ rows:
       text: 44 *113255291A —_ Hose, left — Fan housing to heat exchanger ...... 1
       continuation: from Engine No. 7 336 420
       min_conf: 291
+    third:
+      key: 44
+      key_prefix:
+      marker: "*"
+      part_no: 113255291A
+      description: "—_— Hose, left — Fan housing to heat exchanger eens"
+      quantity: '1'
+      applicability: from Engine No. 7 336 420
+      applicability_inline: false
+      type_and_model:
+      text: 44 =*113255291A —_— Hose, left — Fan housing to heat exchanger eens 1
+      continuation: from Engine No. 7 336 420
+      min_conf: 291
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5680,7 +6685,7 @@ rows:
   marker: "•"
   part_no: 113 255 292 A
   part_no_norm: 113255292A
-  description: Hose, right - Fan hou~ing to heat exchanger
+  description: Hose, right - Fan housing to heat exchanger
   quantity: '1'
   applicability: from Engine No. 7 336 420
   applicability_inline: false
@@ -5724,6 +6729,19 @@ rows:
       text: "- *113255292A —_ Hose, right — Fan housing to heat exchanger ..... 1"
       continuation: from Engine No. 7 336 420
       min_conf: 300
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 113255292A
+      description: "— Hose, right — Fan housing to heat exchanger"
+      quantity: '1'
+      applicability: from Engine No. 7 336 420
+      applicability_inline: false
+      type_and_model:
+      text: "= *113255292A — Hose, right — Fan housing to heat exchanger ..... 1"
+      continuation: from Engine No. 7 336 420
+      min_conf: 288
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5786,6 +6804,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 45 *111 501 159 B Strip 9 mm — Heater pipe ........... 0... e ees 4
+      continuation:
+      min_conf: 290
+    third:
+      key: 45
+      key_prefix:
+      marker: "*"
+      part_no: 111 501 159 B
+      description: Strip 9 mm — Heater pipe
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: '45 *111 501 159 B Strip 9 mm — Heater pipe ................5.-.: 4'
       continuation:
       min_conf: 290
   disagreements: []
@@ -5893,10 +6924,23 @@ rows:
       text: 46 *113 255 341A Clip 25 mm — Connection pipe ................. 2
       continuation:
       min_conf: 289
+    third:
+      key: 46
+      key_prefix:
+      marker: "*"
+      part_no: 113255341 A
+      description: Clip 25 mm-— Connection pipe
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 46 = *113255341 A Clip 25 mm-— Connection pipe ................. 2
+      continuation:
+      min_conf: 289
   disagreements: []
-  confidence: needs checking
+  confidence: readings agree
   confidence_reasons:
-  - only_tesseract
+  - two_of_three_readings
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5958,6 +7002,19 @@ rows:
       text: 47 111255 309B ~—_ Link - Heating control cable ................... 2
       continuation:
       min_conf: 288
+    third:
+      key: 47
+      key_prefix:
+      marker:
+      part_no: 111255 309B
+      description: "~—_ Link ~- Heating control cable"
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 47 111255 309B ~—_ Link ~- Heating control cable ................... 2
+      continuation:
+      min_conf: 289
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6022,6 +7079,19 @@ rows:
       text: 48 = *111 255 311 Link pin ......... ee cece eee eee eens 2
       continuation:
       min_conf: 287
+    third:
+      key: 48
+      key_prefix:
+      marker:
+      part_no: 411 255 311
+      description: Link pin
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: "—"
+      text: '48 = #411 255 311 Link pin 10... cece cece cee cee teen tenes 2 —'
+      continuation:
+      min_conf: 288
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6086,6 +7156,19 @@ rows:
       text: 49 N 12 4341 Lock washer 4 DIN 6799 ......... cece cece nee 4
       continuation:
       min_conf: 287
+    third:
+      key: 49
+      key_prefix:
+      marker:
+      part_no: N 12 4341
+      description: Lock washer 4 DIN 6799
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 49 N 12 4341 Lock washer 4 DIN 6799 ......... ee cee ee eee ee 4
+      continuation:
+      min_conf: 282
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6112,7 +7195,7 @@ rows:
   - '1'
   applicability: |-
     from Engine No. 5 000 001 up to 8 150 869
-    up to Engine No. J28 904
+    up to Engine No. 328 904
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -6124,7 +7207,7 @@ rows:
       printed: 8 150 869
       seq: 8150869
       format: 7-digit
-  - text: up to Engine No. J28 904
+  - text: up to Engine No. 328 904
     quantity: '1'
     chassis_from:
     chassis_to:
@@ -6183,11 +7266,31 @@ rows:
         from Engine No. 5 000 001 up to 8 150 869 1 Engine — 1.2 Liter
         up to Engine No. 328 904 1 Engine — 1.5 Liter
       min_conf: 296
-  disagreements:
-  - applicability
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '113255359'
+      description: Pre-heating connecting pipe 570 mm
+      quantity:
+      - '1'
+      - '1'
+      applicability: |-
+        from Engine No. 5 000 001 up to 8 150 869
+        up to Engine No. 328 904
+      applicability_inline: false
+      type_and_model: |-
+        Engine — 1.2 Liter
+        Engine — 1.5 Liter
+      text: "~ 113255359 Pre-heating connecting pipe 570 mm ..........."
+      continuation: |-
+        from Engine No. 5 000 001 up to 8 150 869 1 Engine — 1.2 Liter
+        up to Engine No. 328 904 1 Engine — 1.5 Liter
+      min_conf: 297
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6285,6 +7388,27 @@ rows:
         from Engine No. 8 150 870 up to 8 964 971 1 Engine — 1.2 Liter
         from Engine No. 328 905 up to 1 100 000 1 Engine — 1.5 Liter
       min_conf: 286
+    third:
+      key: 50
+      key_prefix:
+      marker:
+      part_no: 211 255 359
+      description: Pre-heating connecting pipe 900 mm
+      quantity:
+      - '1'
+      - '1'
+      applicability: |-
+        from Engine No. 8 150 870 up to 8 964 971
+        from Engine No. 328 905 up to 1 100 000
+      applicability_inline: false
+      type_and_model: |-
+        Engine — 1.2 Liter
+        Engine — 1.5 Liter
+      text: "-50 211 255 359 Pre-heating connecting pipe 900 mm ..........."
+      continuation: |-
+        from Engine No. 8 150 870 up to 8 964 971 1 Engine — 1.2 Liter
+        from Engine No. 328 905 up to 1 100 000 1. _— Engine — 1.5 Liter
+      min_conf: 282
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6307,7 +7431,7 @@ rows:
   part_no_norm: 211255359A
   description: Pre-heating connecting pipe 420 mm
   quantity: '1'
-  applicability: from Engine No. H O 000 001 up to H O 150 202
+  applicability: from Engine No. H 0 000 001 up to H 0 150 202
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -6349,11 +7473,25 @@ rows:
       text: "- 211 255 359A Pre-heating connecting pipe 420 mm ........... 1"
       continuation: from Engine No. H 0 000 001 up to H 0 150 202
       min_conf: 294
-  disagreements:
-  - applicability
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211255359A
+      description: _ Pre-heating connecting pipe 420 mm
+      quantity: '1'
+      applicability: from Engine No. H 0 000 001 up to H 0 150 202
+      applicability_inline: false
+      type_and_model: '7'
+      text: "~ 211255359A _ Pre-heating connecting pipe 420 mm........... 1"
+      continuation: |-
+        from Engine No. H 0 000 001 up to H 0 150 202
+        7
+      min_conf: 294
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6373,7 +7511,7 @@ rows:
   part_no_norm: 113255355F
   description: Pre-heating connecting pipe 630 mm
   quantity: '1'
-  applicability: from Engine No. H O 150 203
+  applicability: from Engine No. H 0 150 203
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -6415,11 +7553,23 @@ rows:
       text: "- 113 255 355 F Pre-heating connecting pipe 630 mm ........... 1"
       continuation: from Engine No. H 0 150 203
       min_conf: 293
-  disagreements:
-  - applicability
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 255 355 F
+      description: Pre-heating connecting pipe 630 mm
+      quantity: '1'
+      applicability: from Engine No. H 0 150 203
+      applicability_inline: false
+      type_and_model: "~—"
+      text: "- 113 255 355 F Pre-heating connecting pipe 630 mm ........... 1"
+      continuation: from Engine No. H 0 150 203 ~—
+      min_conf: 294
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6481,6 +7631,19 @@ rows:
       text: 51 *113 255 737 Clip for connecting pipe ...................4-. 2
       continuation:
       min_conf: 280
+    third:
+      key: 51
+      key_prefix:
+      marker: "*"
+      part_no: 413 255 737
+      description: Clip for connecting pipe
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 51. *413 255 737 Clip for connecting pipe ................0e eee 2
+      continuation:
+      min_conf: 300
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6545,6 +7708,19 @@ rows:
       text: "- 211 255 427 Adapter 60 to 50 mm dia. — Heat exchanger .... x"
       continuation:
       min_conf: 292
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 255 427
+      description: Adapter 60 to 50 mm dia. — Heat exchanger
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "~. 211 255 427 Adapter 60 to 50 mm dia. — Heat exchanger .... x"
+      continuation:
+      min_conf: 295
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6609,6 +7785,19 @@ rows:
       text: "- 211 255 429 Adapter ring — Heater pipe, rear .............. 2"
       continuation:
       min_conf: 291
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 255 429
+      description: Adapter ring — Heater pipe, rear
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ". - 211 255 429 Adapter ring — Heater pipe, rear .............. 2"
+      continuation:
+      min_conf: 179
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6629,7 +7818,7 @@ rows:
   marker:
   part_no: 211 255 431 D
   part_no_norm: 211255431D
-  description: Muffle-r - Heater
+  description: Muffler - Heater
   quantity: '2'
   applicability: up to Chassis No. 215 036 650
   applicability_inline: false
@@ -6677,6 +7866,23 @@ rows:
       text: "- 211.255431D Muffler — Heater ........0...ccce cee eeeee ees 2"
       continuation: up to Chassis No. 215 036 650
       min_conf: 291
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '244255431'
+      description: "| Muffler — Heater 00.00"
+      quantity: '2'
+      applicability: |-
+        up to Chassis No. 215 036 650
+        |
+      applicability_inline: false
+      type_and_model:
+      text: 244255431 | Muffler — Heater 00.00... .ccccceceececeeeeees 2
+      continuation: |-
+        up to Chassis No. 215 036 650
+        |
+      min_conf: 395
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6745,6 +7951,19 @@ rows:
       text: 52 211 255 431B Muffler —- Heater ................. 00 eee eee eee 2
       continuation: from Chassis No. 215 036 651
       min_conf: 282
+    third:
+      key: 52
+      key_prefix:
+      marker:
+      part_no: 241255431B
+      description: "| ‘Muffler — Heater"
+      quantity: '2'
+      applicability: from Chassis No. 215 036 651
+      applicability_inline: false
+      type_and_model:
+      text: 52. 241.255431B | ‘Muffler — Heater ........... 0. cece cece eee ae ees 2
+      continuation: from Chassis No. 215 036 651
+      min_conf: 282
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6807,6 +8026,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 53 211 255 463 Strip 62-87 mm dia. — Muffler .........-...05. 2
+      continuation:
+      min_conf: 366
+    third:
+      key: 53
+      key_prefix:
+      marker:
+      part_no: 211 255 463
+      description: Strip 62-87 mm dia. — Muffler
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 53 211 255 463 Strip 62-87 mm dia. — Muffler .............
       continuation:
       min_conf: 366
   disagreements: []
@@ -6877,11 +8109,23 @@ rows:
       text: S4 221 255 605A Heater, rear, from Chassis No. 4001 ........... 1 221-228, 241, 244
       continuation:
       min_conf: 366
-  disagreements:
-  - key
-  confidence: needs checking
+    third:
+      key: 54
+      key_prefix:
+      marker:
+      part_no: 221255605A
+      description: Heater, rear,
+      quantity: '1'
+      applicability: from Chassis No. 4001
+      applicability_inline: true
+      type_and_model: 221-228, 241, 244
+      text: 54 221255605A Heater, rear, from Chassis No. 4001 ........... 1 221-228, 241, 244
+      continuation:
+      min_conf: 366
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - key_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6946,6 +8190,19 @@ rows:
       text: "- 2112557154 Heater pipe, 50 mm dia., rear teen enters 2"
       continuation: up fo Chassis No. 1 306 307
       min_conf: 376
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '241255715'
+      description: Heater pipe, 50 mm dia, rear
+      quantity: '2'
+      applicability: "- ; up fo Chassis No. 1 306 307"
+      applicability_inline: false
+      type_and_model:
+      text: "-_ - 241255715 Heater pipe, 50 mm dia, rear ..........-....--. 2"
+      continuation: "- ; up fo Chassis No. 1 306 307"
+      min_conf: 35
   disagreements:
   - part_no
   confidence: needs checking
@@ -7016,12 +8273,23 @@ rows:
       text: 55 s-211255715B Heater pipe, 60 mm dia., rear ......... ce eee eee 2
       continuation: from Chassis No. 1 306 308
       min_conf: 364
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 55
+      key_prefix:
+      marker:
+      part_no: 211255715B
+      description: Heater pipe, 60 mm dia., rear
+      quantity: '2'
+      applicability: from Chassis No. 1 306 308
+      applicability_inline: false
+      type_and_model:
+      text: 55 © 211255715B Heater pipe, 60 mm dia., rear 0... 0... cee eee 2
+      continuation: from Chassis No. 1 306 308
+      min_conf: 364
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -7041,10 +8309,14 @@ rows:
   part_no_norm: 311255720A
   description: Insulating cover - Heater pipe
   quantity: '2'
-  applicability: up to Chassis No. 21 S 036 650
+  applicability: up to Chassis No. 215 036 650
   applicability_inline: false
   chassis_from:
   chassis_to:
+    printed: 215 036 650
+    seq:
+    format: 9-digit
+    note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
   chassis_ranges:
   option_codes: []
   type_and_model:
@@ -7083,11 +8355,23 @@ rows:
       text: "~ 311 255 720 A Insulating cover ~ Heater pipe ................- 2"
       continuation: up to Chassis No. 215 036 650
       min_conf: 376
-  disagreements:
-  - applicability
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 341255720A
+      description: Insulating cover — Heater pipe
+      quantity: '2'
+      applicability: up to Chassis No. 215 036 650
+      applicability_inline: false
+      type_and_model:
+      text: "| - 341255720A Insulating cover — Heater pipe ..........-..000. | _ 2"
+      continuation: up to Chassis No. 215 036 650
+      min_conf: 351
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -7153,11 +8437,23 @@ rows:
       text: Ne 56 211 255 719 E Insulating cover ~ Heater pipe .........
       continuation: from Chassis No. 215 036 451
       min_conf: 102
-  disagreements:
-  - applicability
-  confidence: needs checking
+    third:
+      key: 56
+      key_prefix:
+      marker:
+      part_no: 211255719E
+      description: Insulating cover ~ Heater pipe
+      quantity: '2'
+      applicability: from Chassis No. 215 036 651
+      applicability_inline: false
+      type_and_model:
+      text: "— 56 211255719E Insulating cover ~ Heater pipe ................. 2"
+      continuation: from Chassis No. 215 036 651
+      min_conf: 104
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -7218,6 +8514,19 @@ rows:
       type_and_model:
       text: 57 211 255 717 B Insulating cover — Heater tube ................6 1
       continuation: "."
+      min_conf: 366
+    third:
+      key: 57
+      key_prefix:
+      marker:
+      part_no: 211 25571768
+      description: Insulating cover — Heater tube
+      quantity: '1'
+      applicability: "|"
+      applicability_inline: false
+      type_and_model:
+      text: 57 =211 25571768 Insulating cover — Heater tube ................. 1
+      continuation: "|"
       min_conf: 366
   disagreements: []
   confidence: readings agree
@@ -7286,6 +8595,19 @@ rows:
       text: "~ 211 255 721 Insulating cover — Heater pipe, intermediate ..... 1"
       continuation: up to Chassis No. 20 ~ 117 901
       min_conf: 374
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 255 721
+      description: Insulating cover -- Heater pipe, intermediate
+      quantity: '1'
+      applicability: up to Chassis No. 20-117 901
+      applicability_inline: false
+      type_and_model:
+      text: "~ 211 255 721 Insulating cover -- Heater pipe, intermediate ..... 1"
+      continuation: up to Chassis No. 20-117 901
+      min_conf: 374
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7349,6 +8671,19 @@ rows:
       type_and_model:
       text: 58 211 255723B Insulating cover — Heater pipe, intermediate .... 1
       continuation: "'"
+      min_conf: 364
+    third:
+      key: 58
+      key_prefix:
+      marker:
+      part_no: 211 255723B
+      description: Insulating cover — Heater pipe, intermediate
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 58 211 255723B Insulating cover — Heater pipe, intermediate .... 1.
+      continuation:
       min_conf: 364
   disagreements: []
   confidence: readings agree
@@ -7414,6 +8749,19 @@ rows:
       text: 59 211255725 C — Insulating cover — Heater pipe end piece ....... 1
       continuation: from Chassis No. 4001
       min_conf: 363
+    third:
+      key: 59
+      key_prefix:
+      marker:
+      part_no: 211255725C
+      description: "— Insulating cover — Heater pipe end piece"
+      quantity: '1'
+      applicability: from Chassis No. 4001
+      applicability_inline: false
+      type_and_model:
+      text: 59 211255725C — Insulating cover — Heater pipe end piece ....... 1
+      continuation: from Chassis No. 4001
+      min_conf: 363
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7434,7 +8782,7 @@ rows:
   marker:
   part_no: 211 255 463
   part_no_norm: '211255463'
-  description: Strip 62-87 mm dia. - Heater pipe and insulation ..
+  description: Strip 62-87 mm dia. - Heater pipe and insulation
   quantity: "×"
   applicability:
   applicability_inline: false
@@ -7476,6 +8824,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 60 211 255 463 Strip 62-87 mm dia. — Heater pipe and insulation .. x
+      continuation:
+      min_conf: 366
+    third:
+      key: 60
+      key_prefix:
+      marker:
+      part_no: 211 255 463
+      description: Strip 62-87 mm dia. — Heater pipe and insulation
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 60 211 255 463 Strip 62-87 mm dia. — Heater pipe and insulation... x
       continuation:
       min_conf: 366
   disagreements: []
@@ -7542,6 +8903,19 @@ rows:
       text: Ne 61 211 255 463 Strip 62-87 mm dia. — Insulation, front .......... 1
       continuation:
       min_conf: 106
+    third:
+      key: 61
+      key_prefix:
+      marker:
+      part_no: 211 255 463
+      description: Strip 62-87 mm dia. — Insulation, front
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 61 211 255 463 Strip 62-87 mm dia. — Insulation, front .......... 1
+      continuation:
+      min_conf: 360
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7606,6 +8980,19 @@ rows:
       text: 62 211 255 749 Spring — Heater distributor 211 255881 A ....... 1
       continuation:
       min_conf: 363
+    third:
+      key: 62
+      key_prefix:
+      marker:
+      part_no: 211 255 749
+      description: Spring — Heater distributor 211 255881A
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: ". 7 —"
+      text: 62-211 255 749 Spring — Heater distributor 211 255881A ....... 1 . 7 —
+      continuation:
+      min_conf: 433
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7670,6 +9057,19 @@ rows:
       text: 63-211 255755C Fork piece — Heater pipe .............-.0.00s 1
       continuation:
       min_conf: 434
+    third:
+      key: 63
+      key_prefix:
+      marker:
+      part_no: 211 255 755C
+      description: Fork piece — Heater pipe
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 63 =. 211 255 755C Fork piece — Heater pipe ................0. 008 1
+      continuation:
+      min_conf: 363
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7744,12 +9144,25 @@ rows:
       text: 64 2112557654 End piece, left - Heater pipe ........... . 1 211-216, 231-238,
       continuation: from Chassis No. 4 001 261-264
       min_conf: 359
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 64
+      key_prefix:
+      marker:
+      part_no: 211 255 765 A
+      description: End piece, left —- Heater pipe
+      quantity: '1'
+      applicability: from Chassis No. 4 001
+      applicability_inline: false
+      type_and_model: |-
+        211-216, 231-238,
+        261-264
+      text: 64 211 255 765 A End piece, left —- Heater pipe .................. 1 211-216, 231-238,
+      continuation: from Chassis No. 4 001 261-264
+      min_conf: 360
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -7809,6 +9222,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 65 211255766 A End piece, right — Heater pipe .
+      continuation: from Chassis No. 4001
+      min_conf: 363
+    third:
+      key: 65
+      key_prefix:
+      marker:
+      part_no: 211 255766 A
+      description: "— End piece, right — Heater pipe"
+      quantity: '1'
+      applicability: from Chassis No. 4001
+      applicability_inline: false
+      type_and_model:
+      text: 65 211 255766 A — End piece, right — Heater pipe ................. 1
       continuation: from Chassis No. 4001
       min_conf: 363
   disagreements: []
@@ -7881,6 +9307,21 @@ rows:
       text: "‘, 66 221255775A Endcap a | 221-228, 241, 244,"
       continuation: from Chassis No. 4001 271-274
       min_conf: 71
+    third:
+      key: 66
+      key_prefix:
+      marker:
+      part_no: 221 255775 A
+      description: End capo
+      quantity: '1'
+      applicability: from Chassis No. 4001
+      applicability_inline: false
+      type_and_model: |-
+        221-228, 241, 244, |
+        271-274
+      text: ", 66 221 255775 A End capo... 02. eee cece eee c ete eneens 1 221-228, 241, 244, |"
+      continuation: from Chassis No. 4001 271-274
+      min_conf: 68
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7945,12 +9386,23 @@ rows:
       text: 67 211 255785A Heater pipe — Intermediate .........-....0005% 1
       continuation:
       min_conf: 263
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 67
+      key_prefix:
+      marker:
+      part_no: 211 255 785A
+      description: Heater pipe — Intermediate
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 67 211 255 785A Heater pipe — Intermediate ...........,.000005 2 1
+      continuation:
+      min_conf: 264
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -8015,6 +9467,19 @@ rows:
       text: "- 211 255 787 Heater pipe, intermediate ..................... 1"
       continuation: "; up to Chassis No. 20 ~ 117 901"
       min_conf: 273
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 255 787
+      description: Heater pipe, intermediate
+      quantity: '1'
+      applicability: up to Chassis No. 20 — 117 901 |
+      applicability_inline: false
+      type_and_model:
+      text: "- ‘211 255 787 Heater pipe, intermediate ................ 0000 1"
+      continuation: up to Chassis No. 20 — 117 901 |
+      min_conf: 274
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8067,6 +9532,19 @@ rows:
       continuation:
       min_conf: 259
     tesseract:
+      key: 68
+      key_prefix:
+      marker:
+      part_no: 211 255 791
+      description: Heater pipe — Intermediate brace
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 68 211 255 791 Heater pipe — Intermediate brace .............. 1
+      continuation:
+      min_conf: 262
+    third:
       key: 68
       key_prefix:
       marker:
@@ -8146,6 +9624,19 @@ rows:
       text: 69 211 255 795 Heater pipe, intermediate (LHD) ............... 1 211-273
       continuation: from Chassis No. 20 — 117 902
       min_conf: 260
+    third:
+      key: 69
+      key_prefix:
+      marker:
+      part_no: 211 255 795
+      description: Heater pipe, intermediate (LHD)
+      quantity: '1'
+      applicability: from Chassis No. 20 — 117 902 oe
+      applicability_inline: false
+      type_and_model:
+      text: 69 211 255 795 Heater pipe, intermediate (LHD) ............... 1 211-273
+      continuation: from Chassis No. 20 — 117 902 oe
+      min_conf: 260
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8211,6 +9702,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "~ 214 255 795 - Heater pipe, intermediate (RHD) ............... 1 214-274"
+      continuation: from Chassis No. 20 - 117 902
+      min_conf: 270
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '214255795'
+      description: Heater pipe, intermediate (RHD)}
+      quantity: '1'
+      applicability: from Chassis No. 20 - 117 902
+      applicability_inline: false
+      type_and_model:
+      text: "- 214255795 Heater pipe, intermediate (RHD)} ............... 1 (214-274"
       continuation: from Chassis No. 20 - 117 902
       min_conf: 270
   disagreements: []
@@ -8279,6 +9783,19 @@ rows:
         _
         up to Chassis No. 20 — 117 901
       min_conf: 270
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 241255 801
+      description: Heater pipe, front (LHD)
+      quantity: '4'
+      applicability: ". . up to Chassis No. 20 ~ 117 901"
+      applicability_inline: false
+      type_and_model: _
+      text: "~ 241.255 801 Heater pipe, front (LHD) ..... Leceeececeeeceess 4 244-273 _"
+      continuation: ". . up to Chassis No. 20 ~ 117 901"
+      min_conf: 270
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8346,6 +9863,19 @@ rows:
       text: 70 211 255 801 A Healer pipe, front (LHD) ..............-.00.06 4 211-273
       continuation: from Chassis No. 20 ~ 117 902
       min_conf: 259
+    third:
+      key: 70
+      key_prefix:
+      marker:
+      part_no: 211 255801A
+      description: Healer pipe, front (LHD)
+      quantity: '4'
+      applicability: from Chassis No. 20 -- 117 902
+      applicability_inline: false
+      type_and_model:
+      text: '70 =: 211. 255801A Healer pipe, front (LHD) .............eeeeeeee 4 211-273'
+      continuation: from Chassis No. 20 -- 117 902
+      min_conf: 223
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8413,11 +9943,23 @@ rows:
       text: "- 214255 601 A Heater pipe, front (RHD) ................0 eee ee 1 214-274"
       continuation: from Chassis No. 20 — 117 902
       min_conf: 269
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214255801 A
+      description: Heater pipe, front (RHD)
+      quantity: '1'
+      applicability: "| : from Chassis No. 20 ~ 117 902"
+      applicability_inline: false
+      type_and_model:
+      text: "- 214255801 A Heater pipe, front (RHD) .......... eee cceceeee 1 214-274"
+      continuation: "| : from Chassis No. 20 ~ 117 902"
+      min_conf: 270
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -8483,11 +10025,23 @@ rows:
       text: 71 211 255 925 Heater pipe from Chassis No. 20~117902 ...... 1
       continuation:
       min_conf: 258
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 71
+      key_prefix:
+      marker:
+      part_no: 211 255 825
+      description: Heater pipe trom Chassis No. 20-117902
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 71 211 255 825 Heater pipe trom Chassis No. 20-117902 ...... 1
+      continuation:
+      min_conf: 259
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -8553,6 +10107,19 @@ rows:
       text: 72 211 255 829 End piece — Heater (defroster) ............-64-. 1
       continuation: from Chassis No. 20 — 117 902
       min_conf: 259
+    third:
+      key: 72
+      key_prefix:
+      marker:
+      part_no: 241255 829
+      description: End piece — Heater (defroster)
+      quantity: '1'
+      applicability: "| from Chassis No. 20-117 902"
+      applicability_inline: false
+      type_and_model:
+      text: 72 241255 829 End piece — Heater (defroster) ............202-. 1
+      continuation: "| from Chassis No. 20-117 902"
+      min_conf: 259
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8615,6 +10182,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 73 211 255881 A Distribufor — Heater ..................00.-000- 1
+      continuation:
+      min_conf: 259
+    third:
+      key: 73
+      key_prefix:
+      marker:
+      part_no: 241255881A
+      description: Distributor — Heater
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 73. 241255881A Distributor — Heater ...... beeeeeas ceeeceeenecde 4
       continuation:
       min_conf: 259
   disagreements: []
@@ -8681,6 +10261,19 @@ rows:
       text: Th 111 857 241 Washer (rubber) .........-... 00. c rere ee eees x
       continuation: "“Ne"
       min_conf: 261
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 857 241
+      description: Washer (rubber)
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Th 111 857 241 Washer (rubber) ........... Lee eee renee nea x
+      continuation:
+      min_conf: 256
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8745,6 +10338,19 @@ rows:
       text: 75 113.881 247 Clip ~ Knob 0.0.0.0... 20. c cece cece ener e ene ees 1
       continuation:
       min_conf: 260
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '75113981247'
+      description: Clip — Knob
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 75113981247 Clip — Knob .......... 2.000 ccceeeceeeeeeeeee 4
+      continuation:
+      min_conf: 400
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8807,6 +10413,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 76 111881251 Knob—Lever ...... 000. cccce cee ecaeeeeeeees 1
+      continuation:
+      min_conf: 261
+    third:
+      key: 76
+      key_prefix:
+      marker:
+      part_no: '111881251'
+      description: "© Knob-—Lever"
+      quantity: '14'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 76 = 111881251 © Knob-—Lever.............04. becleceeseeeseee 14
       continuation:
       min_conf: 261
   disagreements: []
@@ -8876,6 +10495,19 @@ rows:
       text: "- 211255891 A Junction piece — Heater ........... ccs ee eee eee 1"
       continuation: up to Chassis No. 20-117 901
       min_conf: 271
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 255891 A
+      description: Junction piece - Heater
+      quantity: '1'
+      applicability: up to Chassis No. 20 — 117 901
+      applicability_inline: false
+      type_and_model:
+      text: "- 211 255.891 A Junction piece - Heater ..........-ceeeeeeeeeee 1"
+      continuation: up to Chassis No. 20 — 117 901
+      min_conf: 264
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8928,6 +10560,19 @@ rows:
       continuation:
       min_conf: 343
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 261 453
+      description: Sealing ring — Combustion air blower
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211 261 453 Sealing ring — Combustion air blower
+      continuation:
+      min_conf: 479
+    third:
       key:
       key_prefix:
       marker:
@@ -9007,6 +10652,19 @@ rows:
       text: 311 261 465 Fuel pump 6 V ............-e eee
       continuation: up to Chassis No. 216 190 000
       min_conf: 480
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 311 261 465
+      description: Fuel pump 6 V
+      quantity:
+      applicability: up to Chassis No. 216 190 000
+      applicability_inline: false
+      type_and_model:
+      text: 311 261 465 Fuel pump 6 V ................
+      continuation: up to Chassis No. 216 190 000
+      min_conf: 480
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9075,6 +10733,19 @@ rows:
       text: 311 261 467 Fuel pump 12 V .............6065-
       continuation: from Chassis No. 217 000 001
       min_conf: 479
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '311261467'
+      description: Fuel pump 12 V
+      quantity:
+      applicability: from Chassis No. 217 000 001
+      applicability_inline: false
+      type_and_model:
+      text: 311261467 Fuel pump 12 V........... 0005.
+      continuation: from Chassis No. 217 000 001
+      min_conf: 549
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9137,6 +10808,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 211 261 469 Union — Fuel pump ...............
+      continuation:
+      min_conf: 479
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 261 469
+      description: Union — Fuel pump beeen eens
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211 261 469. Union — Fuel pump beeen eens
       continuation:
       min_conf: 479
   disagreements: []
@@ -9203,14 +10887,25 @@ rows:
       text: 21 261 471 Sealing washer — Union ............
       continuation:
       min_conf: 459
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 261 471
+      description: Sealing washer — Union
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211 261 471 Sealing washer — Union ..........+5
+      continuation:
+      min_conf: 471
   disagreements:
-  - part_no
   - key
   confidence: needs checking
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
   - key_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9272,6 +10967,19 @@ rows:
       text: "\"311 261 473 Bakelite cap — Fuel pump ."
       continuation:
       min_conf: 468
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 311 261 473
+      description: Bakelite cap — Fuel pump .
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 311 261 473 Bakelite cap — Fuel pump .
+      continuation:
+      min_conf: 480
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9336,12 +11044,23 @@ rows:
       text: 2114 261 491 Fuel line .....
       continuation:
       min_conf: 479
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 261 491
+      description: Fuel line
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211 261 491. Fuel line .........
+      continuation:
+      min_conf: 479
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9401,6 +11120,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 311 261 495 Fuel filter rane
+      continuation:
+      min_conf: 479
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 311 261 495
+      description: Fuel filter
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 311 261 495 Fuel filter ........
       continuation:
       min_conf: 479
   disagreements: []
@@ -9467,6 +11199,19 @@ rows:
       text: 111 209 129 Sealing washer .......
       continuation:
       min_conf: 479
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111209129'
+      description: ". Sealing washer"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 111209129 . Sealing washer ...
+      continuation:
+      min_conf: 548
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9529,6 +11274,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 341 127 561A = =T piece — Fuel line ....
+      continuation:
+      min_conf: 479
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 341 17 561 A
+      description: 1 piece ~ Fuel line
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 341 17 561 A 1 piece ~ Fuel line
       continuation:
       min_conf: 479
   disagreements:
@@ -9597,6 +11355,19 @@ rows:
       text: 211 261 513 Suction pipe from filter to pump ....
       continuation:
       min_conf: 478
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 261 513
+      description: Suction pipe from filter to pump .
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211 261 513 Suction pipe from filter to pump .
+      continuation:
+      min_conf: 478
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9661,6 +11432,19 @@ rows:
       text: 211 261 517 Pump pressure pipe ..............
       continuation:
       min_conf: 478
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 261 517
+      description: Pump pressure pipe
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211 261 517. Pump pressure pipe ...........
+      continuation:
+      min_conf: 478
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9713,6 +11497,19 @@ rows:
       continuation:
       min_conf: 344
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 261 519
+      description: Pressure regulator — Solenoid valve
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211 261 519 Pressure regulator — Solenoid valve
+      continuation:
+      min_conf: 478
+    third:
       key:
       key_prefix:
       marker:
@@ -9793,6 +11590,23 @@ rows:
       text: 211 261 521 Coil 6 V — Pressure regulator ......
       continuation: up to Chassis No. 216 190 000
       min_conf: 478
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 261 521
+      description: ". Coil 6 V — Pressure regulator"
+      quantity:
+      applicability: |-
+        |
+        | up to Chassis No. 216 190 000
+      applicability_inline: false
+      type_and_model:
+      text: 211 261 521 . Coil 6 V — Pressure regulator ......
+      continuation: |-
+        |
+        | up to Chassis No. 216 190 000
+      min_conf: 478
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9861,6 +11675,19 @@ rows:
       text: 211 261 523 Coil 12 V — Pressure regulator .......
       continuation: from Chassis No. 217 000 001
       min_conf: 478
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 261 523
+      description: Coil 12 V — Pressure regulator
+      quantity:
+      applicability: ": from Chassis No. 217 000 001"
+      applicability_inline: false
+      type_and_model:
+      text: 211 261 523 Coil 12 V — Pressure regulator .....
+      continuation: ": from Chassis No. 217 000 001"
+      min_conf: 478
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9925,6 +11752,19 @@ rows:
       text: 211 261 543 Hose from pressure regulator to fuel jet...
       continuation:
       min_conf: 477
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 261 543
+      description: Hose from pressure regulator to fuel jet
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211 261 543 Hose from pressure regulator to fuel jet
+      continuation:
+      min_conf: 478
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9987,6 +11827,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 311 261 533 Strainer 2.0.0... cece eee
+      continuation:
+      min_conf: 478
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 311 261 533
+      description: Strainer
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 311 261 533 Strainer ...........0. 008
       continuation:
       min_conf: 478
   disagreements: []
@@ -10053,6 +11906,19 @@ rows:
       text: 211261545 Fuel jet
       continuation:
       min_conf: 547
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211261545'
+      description: Fuel jet
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211261545 Fuel jet ...........00000.
+      continuation:
+      min_conf: 548
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10117,6 +11983,19 @@ rows:
       text: N 13 830 2 Washer A 8X12 DIN 7603 .....
       continuation:
       min_conf: 506
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 138302
+      description: "| Washer A 8X12 DIN 7603 ."
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 138302 | Washer A 8X12 DIN 7603 .
+      continuation:
+      min_conf: 511
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10183,6 +12062,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 211261551 Heater plug 6V .............
+      continuation: up to Chassis No. 216 190 000
+      min_conf: 545
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211261551'
+      description: Heater plug 6.V
+      quantity:
+      applicability: up to Chassis No. 216 190 000
+      applicability_inline: false
+      type_and_model:
+      text: 211261551 Heater plug 6.V .............
       continuation: up to Chassis No. 216 190 000
       min_conf: 545
   disagreements: []

@@ -4,7 +4,7 @@
 edition:
   id: vw-tpl-1963-08
   title: VW Transporter Parts List 1960-1967 (August 1963)
-  source_file: August 1963 VW Transporter Parts List 1960-1967.pdf
+  source_file: August_1963_VW_Transporter_Parts_List_1960-1967.pdf
   source_sha256: 9ca023e3b7704c381f4f8f21fe8c02e9d993d4c519952de89595786fa95611a9
 illustration:
   number: '49'
@@ -24,9 +24,9 @@ illustration:
     - 580
     - 581
 conventions:
-  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4). No AI or person reading.'
+  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4; third = tesseract 5 on the page enlarged 1.5 times, used only to break ties). No AI or person reading.'
   part_no: the chosen reading's part number with the book's usual spacing ("211 609 237 C") when its shape is recognised, otherwise as read; each reading's raw text is in readings
-  confidence: '"readings agree" or "needs checking"; computed only from the two machine readings and the part-number shape rules'
+  confidence: '"readings agree" or "needs checking"; computed only from the machine readings and the part-number shape rules. Where the two main readings differ and the third reads a field as one of them, two of three agree and that value is used (reason third_reading_decided)'
   cross_edition: 'Main Group 6 only: whether the part number also appears in tesseract''s reading of the site''s 1958-67 scans. Not found does not mean wrong.'
   position: 'suggested: a keyed row starts a position; following rows without a key join it'
   status: unverified until a person confirms or corrects the row
@@ -360,6 +360,19 @@ rows:
       text: 1 111.903021H Generator 180 watts (Bosch) ..............00085 0° 1 Engine — 1.2 Liter
       continuation:
       min_conf: 363
+    third:
+      key: 1
+      key_prefix:
+      marker:
+      part_no: '111903021'
+      description: Generator 180 watts (Bosch)
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: Engine — 1.2 Liter
+      text: S 1 111903021 Generator 180 watts (Bosch) ..............:.... 1 Engine — 1.2 Liter
+      continuation:
+      min_conf: 17
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -424,11 +437,31 @@ rows:
       text: "- 111 903 021 3 Generator 180 watts (VW) See e eee nee eee cece 1 Engine — 1.2 Liter"
       continuation:
       min_conf: 365
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 903 021 J
+      description: Generator 180 watts (VW)
+      quantity:
+      - '1'
+      - '91'
+      applicability: |-
+        (= 211903021B — Generator 200 watts (Bosch) ..........se.0e0e6.
+        | up to Engine No. 1 100 000
+      applicability_inline: false
+      type_and_model: |-
+        Engine — 1.2 Liter
+        Engine -1.5 Liter
+      text: "- 111 903 021 J Generator 180 watts (VW) 20... ccc cece ee ee eee 1 Engine — 1.2 Liter"
+      continuation: |-
+        (= 211903021B — Generator 200 watts (Bosch) ..........se.0e0e6. 91 Engine -1.5 Liter
+        | up to Engine No. 1 100 000
+      min_conf: 356
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -490,6 +523,27 @@ rows:
       text: "= 211903021B Generator 200 watts (Bosch) ...........0000e00- 1 Engine — 1.5 Liter"
       continuation: up to Engine No. 1 100 000
       min_conf: 357
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 903 021 J
+      description: Generator 180 watts (VW)
+      quantity:
+      - '1'
+      - '91'
+      applicability: |-
+        (= 211903021B — Generator 200 watts (Bosch) ..........se.0e0e6.
+        | up to Engine No. 1 100 000
+      applicability_inline: false
+      type_and_model: |-
+        Engine — 1.2 Liter
+        Engine -1.5 Liter
+      text: "- 111 903 021 J Generator 180 watts (VW) 20... ccc cece ee ee eee 1 Engine — 1.2 Liter"
+      continuation: |-
+        (= 211903021B — Generator 200 watts (Bosch) ..........se.0e0e6. 91 Engine -1.5 Liter
+        | up to Engine No. 1 100 000
+      min_conf: 356
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -512,7 +566,9 @@ rows:
   part_no_norm: '131903021'
   description: Generator 6 V {Bosch)
   quantity: '1'
-  applicability: "'from Engine No. H O 000 001 up to H O 183 372"
+  applicability: |-
+    |
+    | from Engine No. H 0 000 001 up to H 0 183 372
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -554,11 +610,30 @@ rows:
       text: "- 131 903 021 Generator 6 V (Bosch) ...........- 1 Engine — 1.5 Liter"
       continuation: from Engine No. H 0 000 001 up to H 0 183 372.
       min_conf: 366
-  disagreements:
-  - applicability
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 131903 021
+      description: Generator 6 V (Bosch)
+      quantity: '14'
+      applicability: |-
+        |
+        | from Engine No. H 0 000 001 up to H 0 183 372
+      applicability_inline: false
+      type_and_model: |-
+        Engine — 1.5 Liter
+        |
+      text: "- 131.903 021 Generator 6 V (Bosch) ........... ececeececeee 14 Engine — 1.5 Liter"
+      continuation: |-
+        |
+        |
+        | from Engine No. H 0 000 001 up to H 0 183 372
+      min_conf: 367
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -632,6 +707,23 @@ rows:
         up to Engine No. 1 100 000
         (use 311 903 791 with M 623)
       min_conf: 365
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 903031E
+      description: Generator 450 watts 12 V (Bosch)
+      quantity: '1'
+      applicability: |-
+        | up to Engine No. 1 100 000
+        (use 311 903 791 with M 623)
+      applicability_inline: false
+      type_and_model: _M620/M623
+      text: "— 113 903031E Generator 450 watts 12 V (Bosch) ............-. 1. _M620/M623"
+      continuation: |-
+        | up to Engine No. 1 100 000
+        (use 311 903 791 with M 623)
+      min_conf: 365
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -652,9 +744,9 @@ rows:
   marker:
   part_no: 113 903 031 F
   part_no_norm: 113903031F
-  description: Genera.tor 12 V (Bosch)
+  description: Generator 12 V (Bosch)
   quantity: '1'
-  applicability: from Engine No. H O 000 001
+  applicability: from Engine No. H 0 000 001
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -697,11 +789,23 @@ rows:
       text: 113 903 031 F Generator 12 V (Bosch) ........... bec eunebeeee 1 M 623
       continuation: from Engine No. H 0 000 001
       min_conf: 491
-  disagreements:
-  - applicability
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113903 031F
+      description: Generator 12 V (Bosch)
+      quantity: '1'
+      applicability: from Engine No. H 0 000 001
+      applicability_inline: false
+      type_and_model: M 623
+      text: 113903 031F Generator 12 V (Bosch) .........-....eeeeceeee 1 M 623
+      continuation: from Engine No. H 0 000 001 .
+      min_conf: 524
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -786,6 +890,19 @@ rows:
         a ; from Engine No. H0 000 001 up to H0183372,«1~=Ss M620
         from Engine No. H 0 183 373 1
       min_conf: 364
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 241903031 A
+      description: Generator 12 V (Bosch)
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "= 241903031 A Generator 12 V (Bosch) .........c00cceeeeeeeee"
+      continuation:
+      min_conf: 340
   disagreements:
   - quantity
   - applicability
@@ -854,6 +971,19 @@ rows:
       text: "- 111 903 109 Pulley — Generator (13 mm belt) ........... wees 1"
       continuation:
       min_conf: 364
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111903109'
+      description: Pulley — Generator (13 mm belt)
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 111903109 Pulley — Generator (13 mm belt) ............... 1"
+      continuation:
+      min_conf: 365
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -920,6 +1050,19 @@ rows:
         up to Engine No. 20-1 120 614
         :
       min_conf: 364
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111903109A
+      description: "= Pulley — Generator (9.5 mm belt)"
+      quantity: '4'
+      applicability: up to Engine No. 20-1 120 614
+      applicability_inline: false
+      type_and_model:
+      text: "— 111903109A = Pulley — Generator (9.5 mm belt) ............5. 4"
+      continuation: up to Engine No. 20-1 120 614
+      min_conf: 365
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -987,6 +1130,19 @@ rows:
       text: "— 111.903109B | Pulley from with Engine hub No. ...............0 20-1 120615 up to 3 399 veces 999 1 anes “"
       continuation:
       min_conf: 363
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111  903 109 B
+      description: Pulley from with Engine hub No
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: "| wv ae"
+      text: "-. 111 | 903 109 B Pulley from with Engine hub No. ...:.... 20~1 0... 120615 cee up eeeeeeeeeeeee fo 3399999 1 | wv ae"
+      continuation:
+      min_conf: 375
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1085,6 +1241,28 @@ rows:
         from Engine No. 3 400.000 up to 8 964 971. 1 Engine —.1.2 _ Liter
         up to Engine No. 1 100 000 1 Engine — 1.5 Liter
       min_conf: 363
+    third:
+      key: 2
+      key_prefix:
+      marker:
+      part_no: 113 903 109
+      description: Pulley with hub
+      quantity:
+      - '1'
+      - '4'
+      applicability: |-
+        from Engine No. 3 400.000 up to 8 964 971 |
+        up to Engine No. 1 100 000
+      applicability_inline: false
+      type_and_model: |-
+        en
+        ‘Engine — 1.2 Liter
+        Engine — 1.5 Liter
+      text: 2 113 903 109 Pulley with hub ............cccccceeseueeeeees ae en
+      continuation: |-
+        from Engine No. 3 400.000 up to 8 964 971 | 1 ‘Engine — 1.2 Liter
+        up to Engine No. 1 100 000 4 Engine — 1.5 Liter
+      min_conf: 363
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1107,7 +1285,7 @@ rows:
   part_no_norm: '131903109'
   description: Pulley with hub
   quantity: '1'
-  applicability: from Engiine No. H O 000 001
+  applicability: from Engine No. H 0 000 001
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -1149,11 +1327,23 @@ rows:
       text: 1 131 903 109 Pulley with hub ......... 0.0.0... cece ee eeee +. 1
       continuation: from Engine No. H 0 000 001
       min_conf: 360
-  disagreements:
-  - applicability
-  confidence: needs checking
+    third:
+      key: 1
+      key_prefix:
+      marker:
+      part_no: 131 903109
+      description: Pulley with hub cece eee eee e ences eens
+      quantity: '1'
+      applicability: from Engine No. H 0 000 001
+      applicability_inline: false
+      type_and_model:
+      text: 1 131 903109 Pulley with hub cece eee eee e ences eens 1
+      continuation: from Engine No. H 0 000 001
+      min_conf: 360
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1215,6 +1405,19 @@ rows:
       text: "- 111 903 115 Hub — Pulley 111 903 109/A ................05. 1"
       continuation:
       min_conf: 362
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 114 903 115
+      description: Hub - Pulley 111 903 109/A
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 114 903 115 Hub - Pulley 111 903 109/A ............ eee 1"
+      continuation:
+      min_conf: 363
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1278,6 +1481,19 @@ rows:
       type_and_model:
       text: "- 111 903 123 Distance washer 1.5 mm — Pulley .............. 6"
       continuation: up to Engine No. 20-991 549
+      min_conf: 361
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111  903 123
+      description: Distance washer 1.5 mm — Pulley
+      quantity: '6'
+      applicability: "| up to Engine No. 20-991 549"
+      applicability_inline: false
+      type_and_model:
+      text: "— 111 | 903 123 Distance washer 1.5 mm — Pulley .............. 6"
+      continuation: "| up to Engine No. 20-991 549"
       min_conf: 361
   disagreements: []
   confidence: readings agree
@@ -1343,6 +1559,19 @@ rows:
       text: Nae 3 111-903 131 A Distance washer 0.5 mm — Pulley .............. . x
       continuation: from Engine No. 20-991 550
       min_conf: 107
+    third:
+      key: 3
+      key_prefix:
+      marker:
+      part_no: 144903131 A
+      description: Distance washer 0.5 mm — Pulley
+      quantity:
+      applicability: from Engine No. 20 — 991 550
+      applicability_inline: false
+      type_and_model:
+      text: Nae 3 144903131 A Distance washer 0.5 mm — Pulley ............... &
+      continuation: from Engine No. 20 — 991 550
+      min_conf: 106
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1406,6 +1635,19 @@ rows:
       type_and_model:
       text: _ 111 903 137 Belt, with 13 mm ...........-.. seen ee nenee eae 1
       continuation: up to Engine No. 20 -— 695 355
+      min_conf: 361
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 903 137
+      description: Belt, with 13 mm
+      quantity: '1'
+      applicability: up to Engine No. 20 — 695 355
+      applicability_inline: false
+      type_and_model:
+      text: "- 111 903 137 Belt, with 13 mm ........0...ccce cece eee eeeeae 1"
+      continuation: up to Engine No. 20 — 695 355
       min_conf: 361
   disagreements: []
   confidence: readings agree
@@ -1473,6 +1715,19 @@ rows:
         from Engine No. 20 ~ 695 356
         :
       min_conf: 359
+    third:
+      key: 4
+      key_prefix:
+      marker:
+      part_no: 111903137B
+      description: "~— Belt, with 9.5 mm"
+      quantity: '1'
+      applicability: from Engine No. 20 ~ 695 356
+      applicability_inline: false
+      type_and_model:
+      text: 4 111903137B ~— Belt, with 9.5 mm .........c.cccccceecceeeccee 1
+      continuation: from Engine No. 20 ~ 695 356
+      min_conf: 360
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1493,7 +1748,7 @@ rows:
   marker:
   part_no: 113 903 141 A
   part_no_norm: 113903141A
-  description: Strap - Genera.tor
+  description: Strap - Generator
   quantity:
   - '1'
   - '1'
@@ -1560,6 +1815,27 @@ rows:
         up to Engine No. 1 100 000 1 Engine — 1.5 Liter
         from Engine No. H 0 000 001 up to H 0 183 372 1 M 620
       min_conf: 359
+    third:
+      key: 5
+      key_prefix:
+      marker:
+      part_no: '113903141'
+      description: Strap — Generator
+      quantity:
+      - '1'
+      - '1'
+      - '1'
+      applicability: up to Engine No. 8964971
+      applicability_inline: true
+      type_and_model: |-
+        Engine — 1.2 Liter’
+        Engine — 1.5 Liter
+        M 620
+      text: 5 113903141 Strap — Generator up to Engine No. 8964971... 1. Engine — 1.2 Liter’
+      continuation: |-
+        up to Engine No. 1 100 000 1. Engine — 1.5 Liter
+        from Engine No..H 0 000 001 up to H 0 183 372 1 M 620
+      min_conf: 360
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1582,7 +1858,7 @@ rows:
   part_no_norm: '131903141'
   description: Strap - Generator
   quantity: '1'
-  applicability: from Engine No. H O 000 001
+  applicability: a from Engine No. H 0 000 001 .
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -1624,11 +1900,23 @@ rows:
       text: "- 131 903 141 Strap — Generator ............ . sees . 1"
       continuation: from Engine No. H 0000 001
       min_conf: 358
-  disagreements:
-  - applicability
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '131903141'
+      description: "= Strap— Generator ooo. ccc ccccccccceeccucceee."
+      quantity: '4'
+      applicability: a from Engine No. H 0 000 001 .
+      applicability_inline: false
+      type_and_model:
+      text: "- 131903141 = Strap— Generator ooo. ccc ccccccccceeccucceee. 4"
+      continuation: a from Engine No. H 0 000 001 .
+      min_conf: 358
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1646,7 +1934,7 @@ rows:
   marker:
   part_no: N 10 242 5
   part_no_norm: N102425
-  description: Bolt, hex. head M 8X25 DIN 933 ga,lvanized
+  description: Bolt, hex. head M 8X25 DIN 933 galvanized
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -1690,6 +1978,19 @@ rows:
       text: 6 N 102425 ~~ Bolt, hex. head M 8X25 DIN 933 galvanized ..... 1
       continuation:
       min_conf: 356
+    third:
+      key: 6
+      key_prefix:
+      marker:
+      part_no: N102425
+      description: Bolt, hex. head M 8X25 DIN 933 galvanized hee
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 6 -N102425° Bolt, hex. head M 8X25 DIN 933 galvanized hee 1
+      continuation:
+      min_conf: 354
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1752,6 +2053,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 7 N 11 008 3 Nut, hex. M 8 DIN 934 galvanized............... 1
+      continuation:
+      min_conf: 357
+    third:
+      key: 8
+      key_prefix:
+      marker:
+      part_no: '934'
+      description: galvanized
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 7 _—-N110083 Nut, hex. M 8 DIN 934 galvanized .............. 1
       continuation:
       min_conf: 357
   disagreements: []
@@ -1818,6 +2132,19 @@ rows:
       text: "— 111119141 Nut— Pulley mounting ........0.seseceeeeesene 1"
       continuation: up to Engine No. 20-1 120614
       min_conf: 356
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '119119441'
+      description: "| Nut Pulley mounting"
+      quantity: '4'
+      applicability: up to Engine No. 20-1 120 614
+      applicability_inline: false
+      type_and_model:
+      text: "— 119119441 | Nut Pulley mounting .......0cceeeeeeeeeceeee 4"
+      continuation: up to Engine No. 20-1 120 614
+      min_conf: 356
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1882,6 +2209,19 @@ rows:
       text: 8 111 903 181 Nut — Pulley mounting
       continuation: from Engine No. 20-1 120 615
       min_conf: 284
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 903 181
+      description: Nut — Pulley mounting
+      quantity: '1'
+      applicability: from Engine No. 20~ 1 120 615 .
+      applicability_inline: false
+      type_and_model:
+      text: 111 903 181 Nut — Pulley mounting ...........-....eeeee eee 1
+      continuation: from Engine No. 20~ 1 120 615 .
+      min_conf: 419
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1946,6 +2286,19 @@ rows:
       text: 9 111 903 183 Spacer for small pulley
       continuation: from Engine No. 20 ~ 1 120 615
       min_conf: 280
+    third:
+      key: 9
+      key_prefix:
+      marker:
+      part_no: 111 903 183
+      description: Spacer for small pulley
+      quantity: '4'
+      applicability: from Engine No. 20 ~ 1 120 615
+      applicability_inline: false
+      type_and_model:
+      text: 9 111 903 183 Spacer for small pulley ..................0525- 4
+      continuation: from Engine No. 20 ~ 1 120 615
+      min_conf: 278
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1964,8 +2317,8 @@ rows:
   key: 10
   key_prefix:
   marker:
-  part_no: 111 903 213 C
-  part_no_norm: 111903213C
+  part_no: 111 903 213
+  part_no_norm: '111903213'
   description: Armature with ball bearing - Generators
   quantity: '1'
   applicability:
@@ -2010,11 +2363,23 @@ rows:
       text: 10 111 903 213 = Armature with ball bearing — Generators .........
       continuation:
       min_conf: 274
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 10
+      key_prefix:
+      marker:
+      part_no: 111 903 213
+      description: "= Armature with ball bearing — Generators"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 10 111 903 213 = Armature with ball bearing — Generators ......... 1
+      continuation:
+      min_conf: 274
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2076,11 +2441,23 @@ rows:
       text: LJ/REF 160/6/2500 L 13; LJ/REF 160/6/2500 L 17;
       continuation:
       min_conf: 783
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 16062500 L
+      description: 13; LJ/REF 160/6/2500 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "| | LJ/REF 160/6/2500 L 13; LJ/REF 160/6/2500 L 17;"
+      continuation:
+      min_conf: 249
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2142,11 +2519,23 @@ rows:
       text: LJ/REF 160/6/2500 L 21
       continuation:
       min_conf: 784
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 16062500 L
+      description: '21'
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: LJ/REF 160/6/2500 L 21
+      continuation:
+      min_conf: 784
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2208,6 +2597,19 @@ rows:
       text: 11 113 903 213 Armature with ball bearing — Generators
       continuation:
       min_conf: 280
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113903 213
+      description: Armature with ball bearing - Generators
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: AL) 113.903 213 Armature with ball bearing - Generators ......... 1
+      continuation:
+      min_conf: 278
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2272,11 +2674,23 @@ rows:
       text: RED 130/6/2600 AL 16; LJ/REG 180/6/2500 L 2;
       continuation:
       min_conf: 763
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 7
+      key_prefix:
+      marker:
+      part_no: 13062600 AL
+      description: 16; LJ/REG 180/6/2500 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "| 7 RED 130/6/2600 AL 16; LJ/REG 180/6/2500 L 2;"
+      continuation:
+      min_conf: 259
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2338,11 +2752,23 @@ rows:
       text: LJ/REG 180/6/2500 L 3; LJ/GEG 200/6/2600 L 19;
       continuation:
       min_conf: 788
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 18062500 L
+      description: 3; LJ/GEG 200/6/2600 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: LJ/REG 180/6/2500 L 3; LJ/GEG 200/6/2600 L 19;
+      continuation:
+      min_conf: 788
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2404,12 +2830,23 @@ rows:
       text: 114 903 021 F/G; 211 903 021 B
       continuation:
       min_conf: 753
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 114 903 021
+      description: F/G; 211 903 021 B
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 114 903 021 F/G; 211 903 021 B
+      continuation:
+      min_conf: 753
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2427,7 +2864,7 @@ rows:
   marker:
   part_no: 211 903 213
   part_no_norm: '211903213'
-  description: Armature with ball bearing -
+  description: Armature with ball bearing
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -2471,6 +2908,19 @@ rows:
       text: 12 211 903 213 Armature with ball bearing —
       continuation:
       min_conf: 276
+    third:
+      key: 12
+      key_prefix:
+      marker:
+      part_no: 211 903 213
+      description: Armature with ball bearing —
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ": 12 | 211 903 213 Armature with ball bearing — ........... . cones 1"
+      continuation:
+      min_conf: 229
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2535,6 +2985,19 @@ rows:
       text: ". Generators 211 903 021; 113 903 021 A/C;"
       continuation:
       min_conf: 651
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 903 021
+      description: 113 903 021 A/C;
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "‘Generators 211 903 021; 113 903 021 A/C;"
+      continuation:
+      min_conf: 784
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2587,6 +3050,19 @@ rows:
       continuation:
       min_conf: 755
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 903 021 J
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 111 903 021 J
+      continuation:
+      min_conf: 755
+    third:
       key:
       key_prefix:
       marker:
@@ -2663,6 +3139,19 @@ rows:
       text: 113.903 213A = Armature with ball bearing - Generators ....... reed
       continuation:
       min_conf: 449
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113903 213A
+      description: Armature with ball bearing - Generators
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "‘ 113.903 213A Armature with ball bearing - Generators ........... 1"
+      continuation:
+      min_conf: 284
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2727,6 +3216,19 @@ rows:
       text: LJ/GEG 450 M 12/3700 FL 19; 113 903 031/D
       continuation:
       min_conf: 793
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 450 M 123700 FL
+      description: 19; 113 903 031/D
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: LJ/GEG 450 M 12/3700 FL 19; 113 903 031/D
+      continuation:
+      min_conf: 793
   disagreements:
   - part_no
   confidence: needs checking
@@ -2748,8 +3250,8 @@ rows:
   key:
   key_prefix:
   marker:
-  part_no: 113 903 213 B
-  part_no_norm: 113903213B
+  part_no: 113 903 213
+  part_no_norm: '113903213'
   description: Armature with ball bearing - Generators
   quantity: '1'
   applicability:
@@ -2794,11 +3296,23 @@ rows:
       text: oo 113 903 213 = Armature with ball bearing — Generators eee eve aae
       continuation:
       min_conf: 264
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113903 2138
+      description: Armature with ball bearing - Generators
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "-~ 113903 2138 Armature with ball bearing - Generators ......... 1"
+      continuation:
+      min_conf: 290
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - part_no_confirmed_elsewhere
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2860,6 +3374,19 @@ rows:
       text: ". 113 903 031 F; 211 903 031"
       continuation:
       min_conf: 495
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 903 031
+      description: F; 211 903 031
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ". . 113 903 031 F; 211 903 031"
+      continuation:
+      min_conf: 495
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2882,7 +3409,7 @@ rows:
   part_no_norm: '131903213'
   description: Armature without ball bearing - Generator
   quantity: '1'
-  applicability:
+  applicability: 131 903 021.
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -2895,7 +3422,7 @@ rows:
   - 216
   - 1494
   - 2413
-  - 1582
+  - 1621
   bbox_source: tesseract
   readings:
     pdf_text:
@@ -2905,11 +3432,11 @@ rows:
       part_no: 131 903 213
       description: Armature without ball bearing - Generator
       quantity: '1'
-      applicability:
+      applicability: 131 903 021
       applicability_inline: false
       type_and_model:
       text: 131 903 213 Armature without ball bearing - Generator •..... 1
-      continuation:
+      continuation: 131 903 021
       min_conf: 416
     tesseract:
       key:
@@ -2918,15 +3445,29 @@ rows:
       part_no: 131 903 213
       description: Armature without bail bearing — Generator
       quantity:
-      applicability:
+      applicability: 134 903 021
       applicability_inline: false
       type_and_model:
       text: om 131 903 213 Armature without bail bearing — Generator ......
-      continuation:
+      continuation: 134 903 021
       min_conf: 274
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 131 903 213
+      description: Armature without ball bearing — Generator
+      quantity: '1'
+      applicability: 131 903 021.
+      applicability_inline: false
+      type_and_model:
+      text: "— 131 903 213 Armature without ball bearing — Generator ...... 1"
+      continuation: 131 903 021.
+      min_conf: 268
   disagreements: []
   confidence: readings agree
-  confidence_reasons: []
+  confidence_reasons:
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2939,72 +3480,6 @@ rows:
   printed_page: 9-6
   pdf_page: 577
   row_order: 18
-  key:
-  key_prefix:
-  marker:
-  part_no: 131 903 021
-  part_no_norm: '131903021'
-  description:
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill49-k19
-  position_status: suggested
-  bbox_px:
-  - 697
-  - 1540
-  - 2413
-  - 1621
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 131 903 021
-      description:
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 131 903 021
-      continuation:
-      min_conf: 752
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 134 903 021
-      description:
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 134 903 021
-      continuation:
-      min_conf: 752
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '49'
-  cross_edition: not_available
-- id: ill49-9-6-19
-  edition: vw-tpl-1963-08
-  printed_page: 9-6
-  pdf_page: 577
-  row_order: 19
   key: 13
   key_prefix:
   marker:
@@ -3054,6 +3529,21 @@ rows:
       text: 13 N 127051 Woodruff key 3X5 DIN 6688 ........ 0.0 ce cee
       continuation:
       min_conf: 279
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 413 N 127051
+      description: "= Woodruff key 3X5 DIN 6888"
+      quantity:
+      - '0'
+      - '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "“413 N 127051 = Woodruff key 3X5 DIN 6888 .................. 0 2"
+      continuation:
+      min_conf: 287
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3064,17 +3554,17 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-6-20
+- id: ill49-9-6-19
   edition: vw-tpl-1963-08
   printed_page: 9-6
   pdf_page: 577
-  row_order: 20
+  row_order: 19
   key: 14
   key_prefix:
   marker:
   part_no: 111 903 221 A
   part_no_norm: 111903221A
-  description: "—_ Ball bearing — Armature for generators"
+  description: Ball bearing — Armature for generators
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -3118,12 +3608,23 @@ rows:
       text: 14 111. 903221A —_ Ball bearing — Armature for generators ...........
       continuation:
       min_conf: 277
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 14
+      key_prefix:
+      marker:
+      part_no: 111903221A
+      description: Ball bearing — Armature for generators
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 14 = 111903221A Ball bearing — Armature for generators ........... 2
+      continuation:
+      min_conf: 259
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3131,17 +3632,17 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-6-21
+- id: ill49-9-6-20
   edition: vw-tpl-1963-08
   printed_page: 9-6
   pdf_page: 577
-  row_order: 21
+  row_order: 20
   key:
   key_prefix:
   marker:
   part_no: 13062600 AL
   part_no_norm: 13062600AL
-  description: 16; LI/REF 160/6/2500 L
+  description: 16; LJ/REF 160/6/2500 L
   quantity:
   applicability:
   applicability_inline: false
@@ -3185,11 +3686,23 @@ rows:
       text: RED 130/6/2600 AL 16; LJ/REF 160/6/2500 L 13;
       continuation:
       min_conf: 758
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 13062600 AL
+      description: 16; LJ/REF 160/6/2500 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ye RED 130/6/2600 AL 16; LJ/REF 160/6/2500 L 13;
+      continuation:
+      min_conf: 257
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3197,11 +3710,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-6-22
+- id: ill49-9-6-21
   edition: vw-tpl-1963-08
   printed_page: 9-6
   pdf_page: 577
-  row_order: 22
+  row_order: 21
   key:
   key_prefix:
   marker:
@@ -3251,11 +3764,23 @@ rows:
       text: "» LJ/REF 160/6/2500 L 17; LJ/REF 160/6/2500 L 21;"
       continuation:
       min_conf: 698
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 16062500 L
+      description: 17; LJ/REF 160/6/2500 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "» LJ/REF 160/6/2500 L 17; LJ/REF 160/6/2500 L 21;"
+      continuation:
+      min_conf: 698
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3263,11 +3788,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-6-23
+- id: ill49-9-6-22
   edition: vw-tpl-1963-08
   printed_page: 9-6
   pdf_page: 577
-  row_order: 23
+  row_order: 22
   key:
   key_prefix:
   marker:
@@ -3317,11 +3842,23 @@ rows:
       text: LJ/REG 180/6/2500 L 3; LJ/REG 180/6/2500 L 3;
       continuation:
       min_conf: 785
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 18062500 L
+      description: 3; LJ/REG 180/6/2500 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: LJ/REG 180/6/2500 L 3; LJ/REG 180/6/2500 L 3;
+      continuation:
+      min_conf: 785
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3329,11 +3866,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-6-24
+- id: ill49-9-6-23
   edition: vw-tpl-1963-08
   printed_page: 9-6
   pdf_page: 577
-  row_order: 24
+  row_order: 23
   key:
   key_prefix:
   marker:
@@ -3383,11 +3920,23 @@ rows:
       text: 'LJ/GEG 200/6/2600 L 19: 111 903 02t F/G;'
       continuation:
       min_conf: 786
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 20062600 L
+      description: '19: 111 903 02t F/G;'
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 'LJ/GEG 200/6/2600 L 19: 111 903 02t F/G;'
+      continuation:
+      min_conf: 786
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3395,11 +3944,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-6-25
+- id: ill49-9-6-24
   edition: vw-tpl-1963-08
   printed_page: 9-6
   pdf_page: 577
-  row_order: 25
+  row_order: 24
   key:
   key_prefix:
   marker:
@@ -3407,7 +3956,7 @@ rows:
   part_no_norm: '211903021'
   description: B; 131 903 021; 113 903 031 F;
   quantity:
-  applicability:
+  applicability: 211 903 031
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -3420,70 +3969,6 @@ rows:
   - 692
   - 1921
   - 2413
-  - 2006
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 211 903 021
-      description: B; 131 903 021; 113 903 031 F;
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 211 903 021 B; 131 903 021; 113 903 031 F;
-      continuation:
-      min_conf: 748
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 211 903 021
-      description: B; 131 903 021; 113 903 031 F;
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 211 903 021 B; 131 903 021; 113 903 031 F;
-      continuation:
-      min_conf: 748
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '49'
-  cross_edition: not_available
-- id: ill49-9-6-26
-  edition: vw-tpl-1963-08
-  printed_page: 9-6
-  pdf_page: 577
-  row_order: 26
-  key:
-  key_prefix:
-  marker:
-  part_no: 211 903 031
-  part_no_norm: '211903031'
-  description:
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill49-k14
-  position_status: suggested
-  bbox_px:
-  - 692
-  - 1966
-  - 2413
   - 2047
   bbox_source: tesseract
   readings:
@@ -3491,28 +3976,45 @@ rows:
       key:
       key_prefix:
       marker:
-      part_no: 211 903 031
-      description:
+      part_no: 211 903 021
+      description: B; 131 903 021; 113 903 031 F;
       quantity:
-      applicability:
+      applicability: 211 903 031
       applicability_inline: false
       type_and_model:
-      text: 211 903 031
-      continuation:
+      text: 211 903 021 B; 131 903 021; 113 903 031 F;
+      continuation: 211 903 031
       min_conf: 748
     tesseract:
       key:
       key_prefix:
       marker:
-      part_no: 211 903 031
-      description:
+      part_no: 211 903 021
+      description: B; 131 903 021; 113 903 031 F;
       quantity:
-      applicability:
+      applicability: 211 903 031
       applicability_inline: false
       type_and_model:
-      text: 211 903 031
-      continuation:
+      text: 211 903 021 B; 131 903 021; 113 903 031 F;
+      continuation: 211 903 031
       min_conf: 748
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 903 021
+      description: B; 131 903 021; 113 903 031 F;
+      quantity:
+      applicability: |-
+        .
+        211 903 031
+      applicability_inline: false
+      type_and_model:
+      text: 211 903 021 B; 131 903 021; 113 903 031 F;
+      continuation: |-
+        .
+        211 903 031
+      min_conf: 727
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3523,11 +4025,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-6-27
+- id: ill49-9-6-25
   edition: vw-tpl-1963-08
   printed_page: 9-6
   pdf_page: 577
-  row_order: 27
+  row_order: 25
   key:
   key_prefix:
   marker:
@@ -3577,11 +4079,23 @@ rows:
       text: "“415 111 903 223 Lockring ~ Generators ........... 0... cece eens"
       continuation:
       min_conf: 268
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 15
+      key_prefix:
+      marker:
+      part_no: '111903223'
+      description: "~— Lockring ~ Generators"
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 15. 111903223 ~— Lockring ~ Generators ... 0.0... 0.00. cee e eee eee 2
+      continuation:
+      min_conf: 282
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3589,11 +4103,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-6-28
+- id: ill49-9-6-26
   edition: vw-tpl-1963-08
   printed_page: 9-6
   pdf_page: 577
-  row_order: 28
+  row_order: 26
   key:
   key_prefix:
   marker:
@@ -3643,11 +4157,23 @@ rows:
       text: RED 130/6/2600 AL 16; LJ/REF 160/6/2500 L 13;
       continuation:
       min_conf: 756
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 13062600 AL
+      description: 16; LJ/REF 160/6/2500 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: RED 130/6/2600 AL 16; LJ/REF 160/6/2500 L 13;
+      continuation:
+      min_conf: 756
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3655,17 +4181,17 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-6-29
+- id: ill49-9-6-27
   edition: vw-tpl-1963-08
   printed_page: 9-6
   pdf_page: 577
-  row_order: 29
+  row_order: 27
   key:
   key_prefix:
   marker:
   part_no: 16062500 L
   part_no_norm: 16062500L
-  description: 17; LI/REF 160/6/2500 L
+  description: 17; LJ/REF 160/6/2500 L
   quantity:
   applicability:
   applicability_inline: false
@@ -3709,11 +4235,23 @@ rows:
       text: LJ/REF 160/6/2500 L 17; LJ/REF 160/6/2500 L 2t;
       continuation:
       min_conf: 778
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 16062500 L
+      description: 17; LJ/REF 160/6/2500 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: LJ/REF 160/6/2500 L 17; LJ/REF 160/6/2500 L 21;
+      continuation:
+      min_conf: 778
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3721,17 +4259,17 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-6-30
+- id: ill49-9-6-28
   edition: vw-tpl-1963-08
   printed_page: 9-6
   pdf_page: 577
-  row_order: 30
+  row_order: 28
   key:
   key_prefix:
   marker:
   part_no: 18062500 L
   part_no_norm: 18062500L
-  description: 2; LI/REG 180/6/2500 L
+  description: 2; LJ/REG 180/6/2500 L
   quantity:
   applicability:
   applicability_inline: false
@@ -3775,11 +4313,23 @@ rows:
       text: LJ/REG 180/6/2500 L 2; LJ/REG 180/6/2500 L 3;
       continuation:
       min_conf: 783
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 18062500 L
+      description: 2; LJ/REG 180/6/2500 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: ";"
+      text: LJ/REG 180/6/2500 L 2; LJ/REG 180/6/2500 L 3; ;
+      continuation:
+      min_conf: 783
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3787,11 +4337,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-6-31
+- id: ill49-9-6-29
   edition: vw-tpl-1963-08
   printed_page: 9-6
   pdf_page: 577
-  row_order: 31
+  row_order: 29
   key:
   key_prefix:
   marker:
@@ -3841,11 +4391,23 @@ rows:
       text: LJ/GEG 200/6/2600 L 19; 111 903 021 F/G; —
       continuation:
       min_conf: 785
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 20062600 L
+      description: 19; 111 903 021 F/G;
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: "—"
+      text: LJ/GEG 200/6/2600 L 19; 111 903 021 F/G; —
+      continuation:
+      min_conf: 785
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3853,11 +4415,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-6-32
+- id: ill49-9-6-30
   edition: vw-tpl-1963-08
   printed_page: 9-6
   pdf_page: 577
-  row_order: 32
+  row_order: 30
   key:
   key_prefix:
   marker:
@@ -3907,6 +4469,19 @@ rows:
       text: 211 903 021 B; 131 903 021
       continuation:
       min_conf: 746
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 903 021
+      description: B; 131 903 021
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211 903 021 B; 131 903 021
+      continuation:
+      min_conf: 746
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3917,11 +4492,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-6-33
+- id: ill49-9-6-31
   edition: vw-tpl-1963-08
   printed_page: 9-6
   pdf_page: 577
-  row_order: 33
+  row_order: 31
   key: 16
   key_prefix:
   marker:
@@ -3971,6 +4546,19 @@ rows:
       text: 16 111 903 225 Oil slinger ~ Generators ............0..-0056- as 2
       continuation:
       min_conf: 275
+    third:
+      key: 16
+      key_prefix:
+      marker:
+      part_no: 111 903 225
+      description: Oil slinger - Generators
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ". 16. 111 903 225 Oil slinger - Generators ..............00000008 2"
+      continuation:
+      min_conf: 251
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3981,11 +4569,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-6-34
+- id: ill49-9-6-32
   edition: vw-tpl-1963-08
   printed_page: 9-6
   pdf_page: 577
-  row_order: 34
+  row_order: 32
   key:
   key_prefix:
   marker:
@@ -4035,11 +4623,23 @@ rows:
       text: RED 130/6/2600 AL 16; LJ/REF 160/6/2500 L 13;
       continuation:
       min_conf: 755
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 13062600 AL
+      description: 16; LJ/REF 160/6/2500 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: RED 130/6/2600 AL 16; LJ/REF 160/6/2500 L 13;
+      continuation:
+      min_conf: 755
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4047,17 +4647,17 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-6-35
+- id: ill49-9-6-33
   edition: vw-tpl-1963-08
   printed_page: 9-6
   pdf_page: 577
-  row_order: 35
+  row_order: 33
   key:
   key_prefix:
   marker:
   part_no: 16062500 L
   part_no_norm: 16062500L
-  description: 17 i LI/REF 160/6/2500 L
+  description: 17; LJ/REF 160/6/2500 L
   quantity:
   applicability:
   applicability_inline: false
@@ -4101,11 +4701,23 @@ rows:
       text: LJ/REF 160/6/2500 L 17; LJ/REF 160/6/2500 L 21;
       continuation:
       min_conf: 778
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 16062500 L
+      description: 17; LJ/REF 160/6/2500 Lb.
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: LJ/REF 160/6/2500 L 17; LJ/REF 160/6/2500 Lb. 21;
+      continuation:
+      min_conf: 778
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4113,11 +4725,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-6-36
+- id: ill49-9-6-34
   edition: vw-tpl-1963-08
   printed_page: 9-6
   pdf_page: 577
-  row_order: 36
+  row_order: 34
   key:
   key_prefix:
   marker:
@@ -4167,11 +4779,23 @@ rows:
       text: LJ/REG 180/6/2500 L 2; LJ/REG 180/6/2500 L 3;
       continuation:
       min_conf: 781
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 18062500 L
+      description: 2; LJ/REG 180/6/2500 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: LJ/REG 180/6/2500 L 2; LJ/REG 180/6/2500 L 3;
+      continuation:
+      min_conf: 781
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4179,11 +4803,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-6-37
+- id: ill49-9-6-35
   edition: vw-tpl-1963-08
   printed_page: 9-6
   pdf_page: 577
-  row_order: 37
+  row_order: 35
   key:
   key_prefix:
   marker:
@@ -4233,11 +4857,23 @@ rows:
       text: LJ/GEG 200/6/2600 L 19; 111 903 021 F/G;
       continuation:
       min_conf: 783
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 20062600 L
+      description: 19; 111 903 021 F/G;
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: LJ/GEG 200/6/2600 L 19; 111 903 021 F/G;
+      continuation:
+      min_conf: 784
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4245,11 +4881,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-6-38
+- id: ill49-9-6-36
   edition: vw-tpl-1963-08
   printed_page: 9-6
   pdf_page: 577
-  row_order: 38
+  row_order: 36
   key:
   key_prefix:
   marker:
@@ -4299,6 +4935,19 @@ rows:
       text: 211 903 021 B; 131 903 021
       continuation:
       min_conf: 746
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 903 021
+      description: B; 131 903 021
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211 903 021 B; 131 903 021
+      continuation:
+      min_conf: 746
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4309,11 +4958,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-6-39
+- id: ill49-9-6-37
   edition: vw-tpl-1963-08
   printed_page: 9-6
   pdf_page: 577
-  row_order: 39
+  row_order: 37
   key: 17
   key_prefix:
   marker:
@@ -4363,6 +5012,19 @@ rows:
       text: A7 211 903 225 Oil slinger - Generators
       continuation:
       min_conf: 268
+    third:
+      key: 47
+      key_prefix:
+      marker:
+      part_no: 211 903 225
+      description: Oil slinger ~ Generators
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 47 211 903 225 Oil slinger ~ Generators .........-.650eeee reese 1
+      continuation:
+      min_conf: 260
   disagreements:
   - key
   confidence: needs checking
@@ -4375,17 +5037,17 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-6-40
+- id: ill49-9-6-38
   edition: vw-tpl-1963-08
   printed_page: 9-6
   pdf_page: 577
-  row_order: 40
+  row_order: 38
   key:
   key_prefix:
   marker:
   part_no: 211 903 021
   part_no_norm: '211903021'
-  description: i 113 903 021 A/C; 111 903 021 J
+  description: 113 903 021 A/C; 111 903 021 J
   quantity:
   applicability:
   applicability_inline: false
@@ -4429,6 +5091,19 @@ rows:
       text: 211 903 021; 113 903 021 A/C; 111 903 021 J
       continuation:
       min_conf: 744
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 903 021
+      description: 113 903 021 A/C; 111 903 021 J
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: co 211 903 021; 113 903 021 A/C; 111 903 021 J
+      continuation:
+      min_conf: 293
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4439,17 +5114,17 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-6-41
+- id: ill49-9-6-39
   edition: vw-tpl-1963-08
   printed_page: 9-6
   pdf_page: 577
-  row_order: 41
+  row_order: 39
   key: 18
   key_prefix:
   marker:
   part_no: 111 903 235
   part_no_norm: '111903235'
-  description: Spring washe:r - Generators
+  description: Spring washer - Generators
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -4493,6 +5168,19 @@ rows:
       text: 18 111 903 235 Spring washer -~ Generators ............200 eee
       continuation:
       min_conf: 273
+    third:
+      key: 18
+      key_prefix:
+      marker:
+      part_no: 111 903 235
+      description: Spring washer — Generators
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 18 111 903 235 Spring washer — Generators ...........0200000. 9 1
+      continuation:
+      min_conf: 261
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4503,11 +5191,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-6-42
+- id: ill49-9-6-40
   edition: vw-tpl-1963-08
   printed_page: 9-6
   pdf_page: 577
-  row_order: 42
+  row_order: 40
   key:
   key_prefix:
   marker:
@@ -4557,11 +5245,23 @@ rows:
       text: 'RED 130/6/2600 AL #6; LJ/REF 160/6/2500 L 13;'
       continuation:
       min_conf: 755
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 13062600 AL
+      description: 16; LJ/REF 160/6/2500 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "; - RED 130/6/2600 AL 16; LJ/REF 160/6/2500 L 13;"
+      continuation:
+      min_conf: 400
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4569,11 +5269,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-6-43
+- id: ill49-9-6-41
   edition: vw-tpl-1963-08
   printed_page: 9-6
   pdf_page: 577
-  row_order: 43
+  row_order: 41
   key:
   key_prefix:
   marker:
@@ -4623,11 +5323,23 @@ rows:
       text: LJ/REF 160/6/2500 L 17; LJ/REF 160/6/2500 L 21;
       continuation:
       min_conf: 775
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 16062500 L
+      description: 17; LJ/REF 160/6/2500 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: LJ/REF 160/6/2500 L 17; LJ/REF 160/6/2500 L 21;
+      continuation:
+      min_conf: 776
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4635,17 +5347,17 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-6-44
+- id: ill49-9-6-42
   edition: vw-tpl-1963-08
   printed_page: 9-6
   pdf_page: 577
-  row_order: 44
+  row_order: 42
   key:
   key_prefix:
   marker:
   part_no: 18062500 L
   part_no_norm: 18062500L
-  description: 2; LI/REG 180/6/2500 L
+  description: 2; LJ/REG 180/6/2500 L
   quantity:
   applicability:
   applicability_inline: false
@@ -4689,11 +5401,23 @@ rows:
       text: LI/REG 180/6/2500 L 2; LJ/REG 180/6/2500 L 3;
       continuation:
       min_conf: 780
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 18062500 L
+      description: 2; LJ/REG 180/6/2500 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: LU/REG 180/6/2500 L 2; LJ/REG 180/6/2500 L 3;
+      continuation:
+      min_conf: 780
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4701,11 +5425,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-6-45
+- id: ill49-9-6-43
   edition: vw-tpl-1963-08
   printed_page: 9-6
   pdf_page: 577
-  row_order: 45
+  row_order: 43
   key:
   key_prefix:
   marker:
@@ -4755,11 +5479,23 @@ rows:
       text: 'LJ/GEG 200/6/2600 L 19; 111 903 021 F/G:'
       continuation:
       min_conf: 783
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 20062600 L
+      description: 19; 111 903 021 F/G;
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "~LJ/GEG 200/6/2600 L 19; 111 903 021 F/G;"
+      continuation:
+      min_conf: 771
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4767,11 +5503,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-6-46
+- id: ill49-9-6-44
   edition: vw-tpl-1963-08
   printed_page: 9-6
   pdf_page: 577
-  row_order: 46
+  row_order: 44
   key:
   key_prefix:
   marker:
@@ -4779,7 +5515,7 @@ rows:
   part_no_norm: '211903021'
   description: B; 131 903 021; 113 903 031 F;
   quantity:
-  applicability:
+  applicability: 211 903 031
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -4792,7 +5528,7 @@ rows:
   - 689
   - 2995
   - 2413
-  - 3080
+  - 3121
   bbox_source: tesseract
   readings:
     pdf_text:
@@ -4802,11 +5538,11 @@ rows:
       part_no: 211 903 021
       description: B; 131 903 021; 113 903 031 F;
       quantity:
-      applicability:
+      applicability: 211 903 031
       applicability_inline: false
       type_and_model:
       text: 211 903 021 B; 131 903 021; 113 903 031 F;
-      continuation:
+      continuation: 211 903 031
       min_conf: 745
     tesseract:
       key:
@@ -4815,81 +5551,29 @@ rows:
       part_no: 211 903 021B
       description: 131 903 021; 113 903 031 F;
       quantity:
-      applicability:
+      applicability: 211 903 031
       applicability_inline: false
       type_and_model:
       text: 211 903 021.B; 131 903 021; 113 903 031 F;
-      continuation:
+      continuation: 211 903 031
       min_conf: 745
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '49'
-  cross_edition: not_available
-- id: ill49-9-6-47
-  edition: vw-tpl-1963-08
-  printed_page: 9-6
-  pdf_page: 577
-  row_order: 47
-  key:
-  key_prefix:
-  marker:
-  part_no: 211 903 031
-  part_no_norm: '211903031'
-  description:
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill49-k18
-  position_status: suggested
-  bbox_px:
-  - 689
-  - 3041
-  - 2413
-  - 3121
-  bbox_source: tesseract
-  readings:
-    pdf_text:
+    third:
       key:
       key_prefix:
       marker:
-      part_no: 211 903 031
-      description:
+      part_no: 211 903 021
+      description: ".B; 131 903 021; 113 903 031 F;"
       quantity:
-      applicability:
+      applicability: 211 903 031
       applicability_inline: false
       type_and_model:
-      text: 211 903 031
-      continuation:
-      min_conf: 745
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 211 903 031
-      description:
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 211 903 031
-      continuation:
-      min_conf: 745
+      text: 211 903 021 .B; 131 903 021; 113 903 031 F;
+      continuation: 211 903 031
+      min_conf: 746
   disagreements: []
   confidence: readings agree
-  confidence_reasons: []
+  confidence_reasons:
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4904,7 +5588,7 @@ rows:
   row_order: 1
   key: 19
   key_prefix:
-  marker: "•"
+  marker:
   part_no: 111 903 237
   part_no_norm: '111903237'
   description: Spacer washer - Generators
@@ -4951,11 +5635,23 @@ rows:
       text: '19 | #111 903 237 Spacer washer - Generators ................55- 2'
       continuation:
       min_conf: 330
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key: 1
+      key_prefix:
+      marker:
+      part_no: 4111 903 237
+      description: Spacer washer — Generators
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 19 1 "4111 903 237 Spacer washer — Generators
+      continuation:
+      min_conf: 331
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4973,7 +5669,7 @@ rows:
   marker:
   part_no: 13062600 AL
   part_no_norm: 13062600AL
-  description: 16; LI/REF 160/6/2500 L
+  description: 16; LJ/REF 160/6/2500 L
   quantity:
   applicability:
   applicability_inline: false
@@ -5017,11 +5713,23 @@ rows:
       text: RED 130/6/2600 AL 16; LJ/REF 160/6/2500 L 13;
       continuation:
       min_conf: 810
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 13062600 AL
+      description: 16; LJ/REF 160/6/2500 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: RED 130/6/2600 AL 16; LJ/REF 160/6/2500 L 13;
+      continuation:
+      min_conf: 810
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5039,7 +5747,7 @@ rows:
   marker:
   part_no: 16062500 L
   part_no_norm: 16062500L
-  description: 17; LI/REF 160/6/2500 L
+  description: 17; LJ/REF 160/6/2500 L
   quantity:
   applicability:
   applicability_inline: false
@@ -5083,11 +5791,23 @@ rows:
       text: LJ/REF 160/6/2500 L 17; LJ/REF 160/6/2500 L 21;
       continuation:
       min_conf: 831
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 16062500 L
+      description: 17; LJ/REF 160/6/2500 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: LJ/REF 160/6/2500 L 17; LJ/REF 160/6/2500 L 21;
+      continuation:
+      min_conf: 832
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5149,11 +5869,23 @@ rows:
       text: LJ/REG 180/6/2500 L 2; LJ/REG 180/6/2500 L 3;
       continuation:
       min_conf: 838
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 18062500 L
+      description: 2; LJ/REG 180/6/2500 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 'LJ/REG 180/6/2500 L 2; LJ/REG 180/6/2500 L 3:'
+      continuation:
+      min_conf: 838
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5215,11 +5947,23 @@ rows:
       text: LJ/GEG 200/6/2600 L 19; 111 903 021 F/G;
       continuation:
       min_conf: 839
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 20062600 L
+      description: '19; 111 903 021 F/G:'
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 'LJ/GEG 200/6/2600 L 19; 111 903 021 F/G:'
+      continuation:
+      min_conf: 840
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5237,7 +5981,7 @@ rows:
   marker:
   part_no: 211 903 021
   part_no_norm: '211903021'
-  description: B; 13'1 903 021
+  description: B; 131 903 021
   quantity:
   applicability:
   applicability_inline: false
@@ -5269,6 +6013,19 @@ rows:
       continuation:
       min_conf: 804
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 903 021
+      description: B; 131 903 021
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211 903 021 B; 131 903 021
+      continuation:
+      min_conf: 804
+    third:
       key:
       key_prefix:
       marker:
@@ -5345,6 +6102,19 @@ rows:
       text: 20 | *211 903 237 Distance ring — Generators ...........0ceeeeess 1
       continuation:
       min_conf: 330
+    third:
+      key: 20
+      key_prefix:
+      marker: "*"
+      part_no: 211 903 237
+      description: Distance ring — Generators
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 20 =| *211 903 237 Distance ring — Generators
+      continuation:
+      min_conf: 330
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5407,6 +6177,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 211 903 021; 113 903 021 A/C; 111 903 021 J
+      continuation:
+      min_conf: 803
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 903 021
+      description: '113 903021 A/C: 1119030215'
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: '211 903 021: 113 903021 A/C: 1119030215'
       continuation:
       min_conf: 803
   disagreements: []
@@ -5473,6 +6256,19 @@ rows:
       text: 21 *111 903 351 A | Field coil | ~ Generators ........ ccc cece ee eneer 1
       continuation:
       min_conf: 327
+    third:
+      key: 21
+      key_prefix:
+      marker: "*"
+      part_no: 111 903 351A
+      description: Field coil | ~ Generators
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 21 *111 903 351A Field coil | ~ Generators
+      continuation:
+      min_conf: 327
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5537,11 +6333,23 @@ rows:
       text: LJ/REF 160/6/2500 L 13; LJ/REF 160/6/2500 L 17;
       continuation:
       min_conf: 832
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 16062500 L
+      description: 13; LJ/REF 160/6/2500 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: LJ/REF 160/6/2500 L 13; LJ/REF 160/6/2500 L 17;
+      continuation:
+      min_conf: 832
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5603,11 +6411,23 @@ rows:
       text: LJ/REF 160/6/2500 L 21
       continuation:
       min_conf: 832
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 16062500 L
+      description: '21'
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: LJ/REF 160/6/2500 L 21
+      continuation:
+      min_conf: 832
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5667,6 +6487,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 22 311 903 351 Field coil | ~ Generators ...........200005 tenes 1
+      continuation:
+      min_conf: 330
+    third:
+      key: 22
+      key_prefix:
+      marker:
+      part_no: 311 903 351
+      description: Field coil | — Generators
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 22 311 903 351 Field coil | — Generators ......... ccc cue eevance
       continuation:
       min_conf: 330
   disagreements: []
@@ -5733,11 +6566,23 @@ rows:
       text: LJ/REG 180/6/2500 L 2; LJ/REG 180/6/2500 L 3;
       continuation:
       min_conf: 837
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 18062500 L
+      description: 2; LJ/REG 180/6/2500 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: LJ/REG 180/6/2500 L 2; LJ/REG 180/6/2500 L 3;
+      continuation:
+      min_conf: 838
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5757,7 +6602,7 @@ rows:
   part_no_norm: 20062600L
   description: 19; 211 903 021 B
   quantity: '1'
-  applicability: 2/64 - •113 903 351 B Field coil I - Generators 111 903 021 F/G ........
+  applicability: 2/64 - |*113 903 351B | Field coil | - Generators 111 903021 F/G ........
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -5799,13 +6644,25 @@ rows:
       text: LJ/GEG 200/6/2600 L 19; 211 903 021 B
       continuation: 2/64 - 1*113 903 351B | Field coil | - Generators 111 903021 F/G ........ 1
       min_conf: 842
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 20062600 L
+      description: 19; 211 903 021 B
+      quantity:
+      applicability: 2/64 - |*113 903 351B | Field coil | - Generators 111 903021 F/G ........
+      applicability_inline: false
+      type_and_model:
+      text: LJ/GEG 200/6/2600 L 19; 211 903 021 B
+      continuation: 2/64 - |*113 903 351B | Field coil | - Generators 111 903021 F/G ........
+      min_conf: 842
   disagreements:
   - part_no
-  - applicability
   confidence: needs checking
   confidence_reasons:
   - bad_shape
-  - applicability_differs
+  - third_reading_decided
   - colour_date_lines
   status: unverified
   reviewed_by:
@@ -5868,6 +6725,19 @@ rows:
       text: 23 *211 903 351 A | Field coil | — Generators .......... 0000. cea 1
       continuation:
       min_conf: 329
+    third:
+      key: 23
+      key_prefix:
+      marker: "*"
+      part_no: 211 903 351A
+      description: "| Field coil | — Generators =———S"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 23. | *211 903 351A | Field coil | — Generators =———S
+      continuation:
+      min_conf: 330
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5950,6 +6820,23 @@ rows:
         19/65 - 211 903 351 B Field coil | - Generator 111 903 021J) .......... 1
         3/64 - *113 903 351A | Field coil | — Generators ................0005. 1 M 620
       min_conf: 803
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211903021'
+      description: 113903021A/0
+      quantity: '1'
+      applicability: |-
+        18/65 - 211 903 351 B Field coil } — Generator 111 903021J ..........
+        3/64 ~ |*113 903 351A | Field coil | — Generators ae eee eee ea eam een weet eee
+      applicability_inline: false
+      type_and_model: '620'
+      text: 211903021; 113903021A/0
+      continuation: |-
+        18/65 - 211 903 351 B Field coil } — Generator 111 903021J ..........
+        3/64 ~ |*113 903 351A | Field coil | — Generators ae eee eee ea eam een weet eee 1 M 620
+      min_conf: 883
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -6030,7 +6917,7 @@ rows:
   marker:
   part_no: 450 M 123700 FL
   part_no_norm: 450M123700FL
-  description: 19; 113 903 031 ID
+  description: 19; 113 903 031
   quantity: '1'
   applicability: 19/66 - 113 903 351C | Field coil 1 ~ Generators ....... 0.2.00. ccc cues
   applicability_inline: false
@@ -6076,11 +6963,23 @@ rows:
       text: LJ/GEG 450 M 12/3700 FL 19; 113 903 031/D
       continuation: 19/66 - 113 903 351C | Field coil 1 ~ Generators ....... 0.2.00. ccc cues 1 M 620/M 623
       min_conf: 842
-  disagreements:
-  - part_no
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 450 M 123700 FL
+      description: 19; 113 903 031/D
+      quantity: '1'
+      applicability: 19/66 - 113 903 351 C | Field coil | ~ Generators ee ee Y
+      applicability_inline: false
+      type_and_model: "|M620/M 623"
+      text: LJ/GEG 450 M 12/3700 FL 19; 113 903 031/D
+      continuation: 19/66 - 113 903 351 C | Field coil | ~ Generators ee ee Y 1 |M620/M 623
+      min_conf: 842
+  disagreements: []
   confidence: needs checking
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   - colour_date_lines
   status: unverified
   reviewed_by:
@@ -6197,6 +7096,19 @@ rows:
       type_and_model:
       text: 113 903 031 F; 211 903 031
       continuation: 15/65 - 131 903 351 Field coil |~ Generator 131 903021 ............ 1
+      min_conf: 807
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 903 031
+      description: F; 211 903 031
+      quantity:
+      applicability: 15/65 - 131 903 351 Field coil [~- Generator 131 903021 ............
+      applicability_inline: false
+      type_and_model:
+      text: 113 903 031 F; 211 903 031
+      continuation: 15/65 - 131 903 351 Field coil [~- Generator 131 903021 ............
       min_conf: 807
   disagreements: []
   confidence: needs checking
@@ -6316,6 +7228,19 @@ rows:
       text: "~- *111 903 353 Field coil Il ~ Generator .......... 02.2.5 cease 1"
       continuation:
       min_conf: 342
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 111 903 353
+      description: Field coil Il ~ Generator
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "~- *111 903 353 Field coil Il ~ Generator .............0. 0c eee."
+      continuation:
+      min_conf: 342
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6380,11 +7305,23 @@ rows:
       text: RED 130/6/2600 AL 16
       continuation:
       min_conf: 811
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 13062600 AL
+      description: '16'
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: RED 130/6/2600 AL 16
+      continuation:
+      min_conf: 811
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6402,7 +7339,7 @@ rows:
   marker: "•"
   part_no: 111 903 353 B
   part_no_norm: 111903353B
-  description: Field coil II - Generators
+  description: Field coil 1] - Generators
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -6446,6 +7383,19 @@ rows:
       text: 24 *111 903 353 B Field coil 1] - Generators
       continuation:
       min_conf: 331
+    third:
+      key: 24
+      key_prefix:
+      marker: "*"
+      part_no: 111 903 353B
+      description: "| Field coil 1] — Generators"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 24 *111 903 353B | Field coil 1] — Generators
+      continuation:
+      min_conf: 331
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6466,7 +7416,7 @@ rows:
   marker:
   part_no: 16062500 L
   part_no_norm: 16062500L
-  description: 13; LI/REF 160/6/2500 L
+  description: 13; LJ/REF 160/6/2500 L
   quantity:
   applicability:
   applicability_inline: false
@@ -6510,11 +7460,23 @@ rows:
       text: LJ/REF 160/6/2500 L 13; LJ/REF 160/6/2500 L 17;
       continuation:
       min_conf: 834
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 16062500 L
+      description: 13; LJ/REF 160/6/2500 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: LJ/REF 160/6/2500 L 13; LJ/REF 160/6/2500 L 17;
+      continuation:
+      min_conf: 834
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6576,11 +7538,23 @@ rows:
       text: LJ/REF 160/6/2500 L 21
       continuation:
       min_conf: 833
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 16062500 L
+      description: '21'
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: LJ/REF 160/6/2500 L 21
+      continuation:
+      min_conf: 834
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6598,7 +7572,7 @@ rows:
   marker: "•"
   part_no: 113 903 353
   part_no_norm: '113903353'
-  description: Field coil II - Generators
+  description: Field coil {1 - Generators
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -6640,6 +7614,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 25 *113 903 353 Field coil {1 - Generators ............ cere eee
+      continuation:
+      min_conf: 331
+    third:
+      key: 25
+      key_prefix:
+      marker: "*"
+      part_no: 113 903 353
+      description: Field coil {{ — Generators
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 25 *113 903 353 Field coil {{ — Generators
       continuation:
       min_conf: 331
   disagreements: []
@@ -6710,6 +7697,23 @@ rows:
       continuation: |-
         2/64 - *113 903 353 B Field coil 1] ~ Generators 111903021 F/G ......
         19/66 ~ 113 903 353 C | Field coil I — Generators 1 |M 620/M 623
+      min_conf: 839
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 18062500 L
+      description: '2: LJ/REG 180/6/2500 L'
+      quantity: '1'
+      applicability: |-
+        2/64 - |%*113 903 353 B | Field coil I! - Generators 111 903 021 F/G
+        19/66 ~ 113 903 353 C | Field coil Il — Generators
+      applicability_inline: false
+      type_and_model: 620/M 623
+      text: 'LJ/REG 180/6/2500 L 2: LJ/REG 180/6/2500 L 3'
+      continuation: |-
+        2/64 - |%*113 903 353 B | Field coil I! - Generators 111 903 021 F/G
+        19/66 ~ 113 903 353 C | Field coil Il — Generators 1 1M 620/M 623
       min_conf: 839
   disagreements:
   - part_no
@@ -6835,6 +7839,19 @@ rows:
       text: '113 903 031 F: 211 903 031'
       continuation:
       min_conf: 808
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 903 031
+      description: F; 211 903 031
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 113 903 031 F; 211 903 031
+      continuation:
+      min_conf: 808
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6855,7 +7872,7 @@ rows:
   marker: "•"
   part_no: 211 903 353 A
   part_no_norm: 211903353A
-  description: Field coil II Generato·rs
+  description: Field coil II Generators
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -6899,6 +7916,19 @@ rows:
       text: 26 *211 903 353 A Field coil 1! — Generators ee es
       continuation:
       min_conf: 330
+    third:
+      key: 26
+      key_prefix:
+      marker: "*"
+      part_no: 211 903 353 A
+      description: Field coil Il — Generators [i i
+      quantity:
+      applicability: "|"
+      applicability_inline: false
+      type_and_model:
+      text: 26 *211 903 353 A Field coil Il — Generators [i i
+      continuation: "|"
+      min_conf: 330
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6921,7 +7951,7 @@ rows:
   part_no_norm: '211903021'
   description: 113 903 021 A/C
   quantity: '1'
-  applicability: ">,"
+  applicability: 18/65 ~ 211 903 353 B Field coil Il — Generator 111 903021) ..........
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -6963,11 +7993,23 @@ rows:
       text: 211 903 021; 113 903 021 A/C
       continuation: 18/65 ~ 211 903 353 B Field coil Il - Generator 111903021) .......... 1
       min_conf: 803
-  disagreements:
-  - applicability
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 903 021
+      description: 113 903 021 A/C
+      quantity: '1'
+      applicability: 18/65 ~ 211 903 353 B Field coil Il — Generator 111 903021) ..........
+      applicability_inline: false
+      type_and_model:
+      text: 211 903 021; 113 903 021 A/C
+      continuation: 18/65 ~ 211 903 353 B Field coil Il — Generator 111 903021) .......... 1
+      min_conf: 804
+  disagreements: []
   confidence: needs checking
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   - colour_date_lines
   status: unverified
   reviewed_by:
@@ -7083,6 +8125,19 @@ rows:
       text: "~ 311 903 353 Field coil Il - Generators ........2 0. ccee cece 1"
       continuation:
       min_conf: 340
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 311 903 353
+      description: Field coil fl - Generators
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "~ 311 903 353 Field coil fl - Generators .......... 0.00.00 eee 1"
+      continuation:
+      min_conf: 340
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7154,6 +8209,19 @@ rows:
       text: LJ/GEG 200/6/2600 L 19; 211 903 021B
       continuation: 3/64 ~ |%113.903 353A | Field coil Il ~ Generators .............00- 000s 1 M 620
       min_conf: 842
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 20062600 L
+      description: 19; 211 903 021B
+      quantity: '1'
+      applicability: 3/64 ~ |%*113 903 353A | Field coil Il ~- Generators .............00- cence
+      applicability_inline: false
+      type_and_model: '620'
+      text: LJ/GEG 200/6/2600 L 19; 211 903 021B
+      continuation: 3/64 ~ |%*113 903 353A | Field coil Il ~- Generators .............00- cence 1 M 620
+      min_conf: 842
   disagreements:
   - part_no
   - applicability
@@ -7179,7 +8247,7 @@ rows:
   marker:
   part_no: 450 M 1231700
   part_no_norm: 450M1231700
-  description: FL 19; 1H 903. 031 ID
+  description: 19; 113 903,031/D
   quantity:
   - '1'
   - '1'
@@ -7241,6 +8309,25 @@ rows:
         15/65 - 131 903 353 Field coil Il - Generator 131 903 021 ............ 1
         8/65 ~ 211 903 361 Cable — Armature — Generator 111 903021] ..... 1
       min_conf: 845
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 450 M 123700 FL
+      description: 19; 113 903.031/D
+      quantity:
+      - '1'
+      - '1'
+      applicability: |-
+        15/65 - 131 903 353 Field coil Il - Generator 131 903 021 ............
+        8/65 ~ 211 903 361 Cable — Armature ~ Generator 111 903021) .....
+      applicability_inline: false
+      type_and_model:
+      text: LJ/GEG 450 M 12/3700 FL 19; 113 903.031/D
+      continuation: |-
+        15/65 - 131 903 353 Field coil Il - Generator 131 903 021 ............ 1
+        8/65 ~ 211 903 361 Cable — Armature ~ Generator 111 903021) ..... 1
+      min_conf: 846
   disagreements:
   - part_no
   confidence: needs checking
@@ -7371,7 +8458,7 @@ rows:
   marker:
   part_no: N 10 999 1
   part_no_norm: N109991
-  description: Screw, countersunk head, AM 1 OX 13.5 DIN
+  description: Screw, countersunk head, AM 1013.5 DIN
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -7415,6 +8502,19 @@ rows:
       text: 27 N 10 999 1 Screw, countersunk head, AM 1013.5 DIN 63 .. 2
       continuation:
       min_conf: 262
+    third:
+      key: 27
+      key_prefix:
+      marker:
+      part_no: N 10 999 1
+      description: Screw, countersunk head, AM 1013.5 DIN
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 27 N 10 999 1 Screw, countersunk head, AM 1013.5 DIN 63 .. | 2
+      continuation:
+      min_conf: 262
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7432,7 +8532,7 @@ rows:
   row_order: 2
   key:
   key_prefix:
-  marker: "•"
+  marker:
   part_no: 111 903 505
   part_no_norm: '111903505'
   description: End plate with carbon brushes - Generator
@@ -7479,14 +8579,26 @@ rows:
       text: "— 1111903 505 End plate with carbon brushes — Generator ...... 1"
       continuation:
       min_conf: 273
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 17111903 505
+      description: End plate with carbon brushes ~ Generafor
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 17111903 505 End plate with carbon brushes ~ Generafor ...... 1"
+      continuation:
+      min_conf: 273
   disagreements:
   - part_no
-  - marker
   confidence: needs checking
   confidence_reasons:
   - part_no_differs
   - bad_shape
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -7548,11 +8660,23 @@ rows:
       text: RED 130/6/2600-AL 16
       continuation:
       min_conf: 743
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 13062600AL
+      description: '16'
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: RED 130/6/2600-AL 16
+      continuation:
+      min_conf: 744
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -7612,6 +8736,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 28 =|*111903505A | End plate with carbon brushes — Generators ..... 1
+      continuation:
+      min_conf: 262
+    third:
+      key: 28
+      key_prefix:
+      marker: "*"
+      part_no: 111 903 505A
+      description: "| End plate with carbon brushes — Generators"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 28 =| *111 903 505A | End plate with carbon brushes — Generators ..... 1
       continuation:
       min_conf: 262
   disagreements: []
@@ -7678,11 +8815,23 @@ rows:
       text: LJ/REF 160/6/2500 L 13; LJ/REF 160/6/2500 L 17;
       continuation:
       min_conf: 766
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 16062500 L
+      description: 13; LJ/REF 160/6/2500 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: LJ/REF 160/6/2500 L 13; LJ/REF 160/6/2500 L 17;
+      continuation:
+      min_conf: 766
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -7744,11 +8893,23 @@ rows:
       text: LJ/REF 160/6/2500 L 21; LJ/REG 180/6/2500 L 2;
       continuation:
       min_conf: 764
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 16062500 L
+      description: 21; LJ/REG 180/6/2500 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: LJ/REF 160/6/2500 L 21; LJ/REG 180/6/2500 L 2;
+      continuation:
+      min_conf: 764
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -7766,7 +8927,7 @@ rows:
   marker:
   part_no: 18062500L3
   part_no_norm: 18062500L3
-  description: LJ/GEG 200/6/2600L19;
+  description: 3; LJ/GEG 200/6/2600 L
   quantity:
   applicability:
   applicability_inline: false
@@ -7798,6 +8959,19 @@ rows:
       continuation:
       min_conf: 771
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 18062500 L
+      description: 3; LJ/GEG 200/6/2600 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: LJ/REG 180/6/2500 L 3; LJ/GEG 200/6/2600 L 19;
+      continuation:
+      min_conf: 771
+    third:
       key:
       key_prefix:
       marker:
@@ -7877,6 +9051,19 @@ rows:
       text: 211 903 021 B
       continuation: 2/64 - *111 903 505B | End plate with carbon brushes — ................ 1
       min_conf: 733
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 903 021 B
+      description:
+      quantity: '1'
+      applicability: 2/64 - *111 903 505B | End plate with carbon brushes — ..............4..
+      applicability_inline: false
+      type_and_model:
+      text: 211 903 021 B
+      continuation: 2/64 - *111 903 505B | End plate with carbon brushes — ..............4.. 1
+      min_conf: 733
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -7943,6 +9130,19 @@ rows:
       text: Generators 111 903 021 F/G
       continuation: 19/66 - 113 903 505 End plate with carbon brushes — ...............-. 1 M 620/M 623
       min_conf: 801
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 903 021
+      description: F/G
+      quantity: '1'
+      applicability: 19/66 ~ 113 903 505 End plate with carbon brushes — ...............-.
+      applicability_inline: false
+      type_and_model: 620/M 623
+      text: Generators 111 903 021 F/G
+      continuation: 19/66 ~ 113 903 505 End plate with carbon brushes — ...............-. 1 M 620/M 623
+      min_conf: 802
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -7996,6 +9196,19 @@ rows:
       continuation:
       min_conf: 804
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 903 031
+      description: F; 211 903 031
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Generators 113 903 031 F; 211 903 031
+      continuation:
+      min_conf: 804
+    third:
       key:
       key_prefix:
       marker:
@@ -8072,12 +9285,23 @@ rows:
       text: 29 =| *211 903 S05 End plate with carbon brushes — Generators ..... 1
       continuation:
       min_conf: 262
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 29
+      key_prefix:
+      marker: "*"
+      part_no: 211 903 505
+      description: End plate wiih carbon brushes — Generators
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 29 = - | *211 903 505 End plate wiih carbon brushes — Generators ..... 1
+      continuation:
+      min_conf: 262
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -8097,7 +9321,9 @@ rows:
   part_no_norm: '211903021'
   description: 113 903 021 A/C; 111 903 021 J
   quantity: '1'
-  applicability: 15/65 - 131 903 505 End plate with carbon brushes - Generator ......
+  applicability: |-
+    15/65 - 131 903 505 End plate with carbon brushes - Generator ......
+    131 903 021
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -8110,7 +9336,7 @@ rows:
   - 67
   - 1178
   - 2430
-  - 1334
+  - 1372
   bbox_source: tesseract
   readings:
     pdf_text:
@@ -8120,11 +9346,15 @@ rows:
       part_no: 211 903 021
       description: 113 903 021 A/C; 111 903 021 J
       quantity: '1'
-      applicability: 15/65 - 131 903 505 End plate with carbon brushes - Generator ......
+      applicability: |-
+        15/65 - 131 903 505 End plate with carbon brushes - Generator ......
+        131 903 021
       applicability_inline: false
       type_and_model:
       text: 211 903 021; 113 903 021 A/C; 111 903 021 J
-      continuation: 15/65 - 131 903 505 End plate with carbon brushes - Generator ...... 1
+      continuation: |-
+        15/65 - 131 903 505 End plate with carbon brushes - Generator ...... 1
+        131 903 021
       min_conf: 735
     tesseract:
       key:
@@ -8133,11 +9363,32 @@ rows:
       part_no: 211 903 021
       description: 113 903 021 A/C; 111 903 021 J
       quantity: '1'
-      applicability: 15/65 - 131 903 505 End plate with carbon brushes — Generator ......
+      applicability: |-
+        15/65 - 131 903 505 End plate with carbon brushes — Generator ......
+        131 903 021
       applicability_inline: false
       type_and_model:
       text: 211 903 021; 113 903 021 A/C; 111 903 021 J
-      continuation: 15/65 - 131 903 505 End plate with carbon brushes — Generator ...... 1
+      continuation: |-
+        15/65 - 131 903 505 End plate with carbon brushes — Generator ...... 1
+        131 903 021
+      min_conf: 735
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 903 021
+      description: 113 903 021 A/C; 111 903 021 J
+      quantity: '1'
+      applicability: |-
+        15/65 - 131 903 505 End plate with carbon brushes — Generator ......
+        131 903 021
+      applicability_inline: false
+      type_and_model:
+      text: 211 903 021; 113 903 021 A/C; 111 903 021 J
+      continuation: |-
+        15/65 - 131 903 505 End plate with carbon brushes — Generator ...... 1
+        131 903 021
       min_conf: 735
   disagreements: []
   confidence: needs checking
@@ -8155,70 +9406,6 @@ rows:
   printed_page: 9-8
   pdf_page: 579
   row_order: 13
-  key:
-  key_prefix:
-  marker:
-  part_no: 131 903 021
-  part_no_norm: '131903021'
-  description:
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill49-k29
-  position_status: suggested
-  bbox_px:
-  - 682
-  - 1294
-  - 2430
-  - 1372
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 131 903 021
-      description:
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 131 903 021
-      continuation:
-      min_conf: 736
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 131 903 021
-      description:
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 131 903 021
-      continuation:
-      min_conf: 736
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '49'
-  cross_edition: not_available
-- id: ill49-9-8-14
-  edition: vw-tpl-1963-08
-  printed_page: 9-8
-  pdf_page: 579
-  row_order: 14
   key: 30
   key_prefix:
   marker: "•"
@@ -8268,6 +9455,19 @@ rows:
       text: 30 *111903 515A | Carbon brush — Generators ..............0 000 2
       continuation:
       min_conf: 262
+    third:
+      key: 30
+      key_prefix:
+      marker: "*"
+      part_no: 111903 515A
+      description: Carbon brush — Generators
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 30 *111903 515A Carbon brush — Generators ............ 000000 2
+      continuation:
+      min_conf: 263
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8278,11 +9478,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-8-15
+- id: ill49-9-8-14
   edition: vw-tpl-1963-08
   printed_page: 9-8
   pdf_page: 579
-  row_order: 15
+  row_order: 14
   key:
   key_prefix:
   marker:
@@ -8332,11 +9532,23 @@ rows:
       text: RED 130/6/2600 AL 16; LJ/REF 160/6/2500 L 13;
       continuation:
       min_conf: 741
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 13062600 AL
+      description: 16; LJ/REF 160/6/2500 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ". RED 130/6/2600 AL 16; LJ/REF 160/6/2500 L 13;"
+      continuation:
+      min_conf: 399
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -8344,11 +9556,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-8-16
+- id: ill49-9-8-15
   edition: vw-tpl-1963-08
   printed_page: 9-8
   pdf_page: 579
-  row_order: 16
+  row_order: 15
   key:
   key_prefix:
   marker:
@@ -8398,11 +9610,23 @@ rows:
       text: LJ/REF 160/6/2500 L 17; LJ/REF 160/6/2500 L 21;
       continuation:
       min_conf: 764
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 16062500 L
+      description: 17; LJ/REF 160/6/2500 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: LJ/REF 160/6/2500 L 17; LJ/REF 160/6/2500 L 21;
+      continuation:
+      min_conf: 764
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -8410,11 +9634,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-8-17
+- id: ill49-9-8-16
   edition: vw-tpl-1963-08
   printed_page: 9-8
   pdf_page: 579
-  row_order: 17
+  row_order: 16
   key:
   key_prefix:
   marker:
@@ -8464,11 +9688,23 @@ rows:
       text: 'LJ/REG 180/6/2500 L 2: LJ/REG 180/6/2500 L 3;'
       continuation:
       min_conf: 771
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 18062500 L
+      description: 2; LJ/REG 180/6/2500 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: LJ/REG 180/6/2500 L 2; LJ/REG 180/6/2500 L 3;
+      continuation:
+      min_conf: 772
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -8476,11 +9712,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-8-18
+- id: ill49-9-8-17
   edition: vw-tpl-1963-08
   printed_page: 9-8
   pdf_page: 579
-  row_order: 18
+  row_order: 17
   key:
   key_prefix:
   marker:
@@ -8530,11 +9766,23 @@ rows:
       text: LJ/GEG 200/6/2600 L 19; 111 903 021 F/G;
       continuation:
       min_conf: 772
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 20062600 L
+      description: 19; 111 903 021 F/G;
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: LJ/GEG 200/6/2600 L 19; 111 903 021 F/G;
+      continuation:
+      min_conf: 772
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -8542,11 +9790,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-8-19
+- id: ill49-9-8-18
   edition: vw-tpl-1963-08
   printed_page: 9-8
   pdf_page: 579
-  row_order: 19
+  row_order: 18
   key:
   key_prefix:
   marker:
@@ -8596,6 +9844,19 @@ rows:
       text: 211 903 021 B
       continuation:
       min_conf: 732
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 903 021 B
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211 903 021 B
+      continuation:
+      min_conf: 732
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8606,11 +9867,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-8-20
+- id: ill49-9-8-19
   edition: vw-tpl-1963-08
   printed_page: 9-8
   pdf_page: 579
-  row_order: 20
+  row_order: 19
   key: 31
   key_prefix:
   marker: "•"
@@ -8660,6 +9921,19 @@ rows:
       text: 31 *111 903 515A | Carbon brush — Generators ........... 000000 2
       continuation:
       min_conf: 259
+    third:
+      key: 31
+      key_prefix:
+      marker: "*"
+      part_no: 111 903 515A
+      description: "| Carbon brush — Generators"
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: '31 *111 903 515A | Carbon brush — Generators ...............0000: 2'
+      continuation:
+      min_conf: 260
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8670,11 +9944,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-8-21
+- id: ill49-9-8-20
   edition: vw-tpl-1963-08
   printed_page: 9-8
   pdf_page: 579
-  row_order: 21
+  row_order: 20
   key:
   key_prefix:
   marker:
@@ -8724,6 +9998,19 @@ rows:
       text: 211 903 021; 113 903 021A
       continuation:
       min_conf: 734
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 903 021
+      description: 113 903 021A
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211 903 021; 113 903 021A
+      continuation:
+      min_conf: 734
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8734,11 +10021,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-8-22
+- id: ill49-9-8-21
   edition: vw-tpl-1963-08
   printed_page: 9-8
   pdf_page: 579
-  row_order: 22
+  row_order: 21
   key:
   key_prefix:
   marker: "•"
@@ -8788,6 +10075,19 @@ rows:
       text: "- *211 903 515 Carbon brush — Generators 113 903021 C; ...... 2"
       continuation:
       min_conf: 271
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 211 903 515
+      description: Carbon brush — Generators 113 903 021 C
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- *211 903 515 Carbon brush — Generators 113 903 021 C; ...... 2"
+      continuation:
+      min_conf: 271
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8798,11 +10098,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-8-23
+- id: ill49-9-8-22
   edition: vw-tpl-1963-08
   printed_page: 9-8
   pdf_page: 579
-  row_order: 23
+  row_order: 22
   key:
   key_prefix:
   marker:
@@ -8853,6 +10153,19 @@ rows:
       text: 111 903021 J
       continuation: 3/64 - |*111903515B | Carbon brush — Generators ........... 000.000 ee 2 M 620
       min_conf: 736
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 903021 J
+      description:
+      quantity: '2'
+      applicability: 3/64 - *111 903 515B Carbon brush — Generators ........... 0000s eee
+      applicability_inline: false
+      type_and_model:
+      text: 111 903021 J
+      continuation: 3/64 - *111 903 515B Carbon brush — Generators ........... 0000s eee 2 M 620
+      min_conf: 736
   disagreements:
   - applicability
   confidence: needs checking
@@ -8866,11 +10179,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-8-24
+- id: ill49-9-8-23
   edition: vw-tpl-1963-08
   printed_page: 9-8
   pdf_page: 579
-  row_order: 24
+  row_order: 23
   key: 19
   key_prefix:
   marker:
@@ -8921,6 +10234,19 @@ rows:
       text: LJ/GEG 450 M 12/3700 FL 19; 113 903,031/D
       continuation: 49/66 - 113 903 515 Carbon brush — Generators ........... 00.0 aee 2 M 620/M 623
       min_conf: 777
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 450 M 123700 FL
+      description: '19: 113 903,031/D'
+      quantity: '2'
+      applicability: 49/66 - 113 903 515 _ Carbon brush — Generators ...............0006-
+      applicability_inline: false
+      type_and_model: 620/M 623
+      text: 'LJ/GEG 450 M 12/3700 FL 19: 113 903,031/D'
+      continuation: 49/66 - 113 903 515 _ Carbon brush — Generators ...............0006- 2 M 620/M 623
+      min_conf: 778
   disagreements:
   - part_no
   - applicability
@@ -8937,11 +10263,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-8-25
+- id: ill49-9-8-24
   edition: vw-tpl-1963-08
   printed_page: 9-8
   pdf_page: 579
-  row_order: 25
+  row_order: 24
   key:
   key_prefix:
   marker:
@@ -8991,6 +10317,19 @@ rows:
       text: 113 903 031 F; 211 903 031
       continuation: 15/65 - 131 903 515 Carbon brush — Generator 131 903021 .......... 2
       min_conf: 738
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 903 031
+      description: F; 211 903 031
+      quantity: '2'
+      applicability: 45/65 - 131 903 515 Carbon brush — Generator 131 903021 ..........
+      applicability_inline: false
+      type_and_model:
+      text: 113 903 031 F; 211 903 031
+      continuation: 45/65 - 131 903 515 Carbon brush — Generator 131 903021 .......... 2
+      min_conf: 738
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -9002,11 +10341,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-8-26
+- id: ill49-9-8-25
   edition: vw-tpl-1963-08
   printed_page: 9-8
   pdf_page: 579
-  row_order: 26
+  row_order: 25
   key: 32
   key_prefix:
   marker: "*"
@@ -9056,11 +10395,23 @@ rows:
       text: 32 [#111903 519A Spring — Brush generators ............. 0.0 eee 2
       continuation:
       min_conf: 262
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key: 32
+      key_prefix:
+      marker: "*"
+      part_no: 111903 519A
+      description: Spring — Brush generafors
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 32 | *111903 519A Spring — Brush generafors .............0-00 cere 2
+      continuation:
+      min_conf: 263
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9068,11 +10419,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-8-27
+- id: ill49-9-8-26
   edition: vw-tpl-1963-08
   printed_page: 9-8
   pdf_page: 579
-  row_order: 27
+  row_order: 26
   key:
   key_prefix:
   marker:
@@ -9122,11 +10473,23 @@ rows:
       text: RED 130/6/2600 AL 16; LJ/REF 160/6/2500 L 13;
       continuation:
       min_conf: 742
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 13062600 AL
+      description: 16; LJ/REF 160/6/2500 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ". RED 130/6/2600 AL 16; LJ/REF 160/6/2500 L 13;"
+      continuation:
+      min_conf: 273
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9134,11 +10497,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-8-28
+- id: ill49-9-8-27
   edition: vw-tpl-1963-08
   printed_page: 9-8
   pdf_page: 579
-  row_order: 28
+  row_order: 27
   key:
   key_prefix:
   marker:
@@ -9188,11 +10551,23 @@ rows:
       text: LJ/REF 160/6/2500 L 17; LJ/REF 160/6/2500 L 21;
       continuation:
       min_conf: 765
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 16062500 L
+      description: 17; LJ/REF 160/6/2500 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: LJ/REF 160/6/2500 L 17; LJ/REF 160/6/2500 L 21;
+      continuation:
+      min_conf: 766
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9200,11 +10575,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-8-29
+- id: ill49-9-8-28
   edition: vw-tpl-1963-08
   printed_page: 9-8
   pdf_page: 579
-  row_order: 29
+  row_order: 28
   key:
   key_prefix:
   marker:
@@ -9254,11 +10629,23 @@ rows:
       text: LJ/REG 180/6/2500 L 2; LJ/REG 180/6/2500 L 3;
       continuation:
       min_conf: 772
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 18062500 L
+      description: 2; LJ/REG 180/6/2500 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: LJ/REG 180/6/2500 L 2; LJ/REG 180/6/2500 L 3;
+      continuation:
+      min_conf: 772
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9266,11 +10653,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-8-30
+- id: ill49-9-8-29
   edition: vw-tpl-1963-08
   printed_page: 9-8
   pdf_page: 579
-  row_order: 30
+  row_order: 29
   key:
   key_prefix:
   marker:
@@ -9320,11 +10707,23 @@ rows:
       text: LJ/GEG 200/6/2600 L 19; 111 903 021 F/G;
       continuation:
       min_conf: 773
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 20062600 L
+      description: 19; 111 903 021 F/G;
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: LJ/GEG 200/6/2600 L 19; 111 903 021 F/G;
+      continuation:
+      min_conf: 773
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9332,11 +10731,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-8-31
+- id: ill49-9-8-30
   edition: vw-tpl-1963-08
   printed_page: 9-8
   pdf_page: 579
-  row_order: 31
+  row_order: 30
   key:
   key_prefix:
   marker:
@@ -9386,6 +10785,19 @@ rows:
       text: 211 903 021 B
       continuation:
       min_conf: 731
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 903 021 B
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211 903 021 B
+      continuation:
+      min_conf: 731
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9396,11 +10808,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-8-32
+- id: ill49-9-8-31
   edition: vw-tpl-1963-08
   printed_page: 9-8
   pdf_page: 579
-  row_order: 32
+  row_order: 31
   key: 33
   key_prefix:
   marker:
@@ -9450,6 +10862,19 @@ rows:
       text: 33 N 10 703 2 Screw, cheese head AM 4X8 DIN 84 galvanized 3
       continuation:
       min_conf: 260
+    third:
+      key: 33
+      key_prefix:
+      marker:
+      part_no: N 10 703 2
+      description: Screw, cheese head AM 4X8 DIN 84 galvanized
+      quantity: '3'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 33 N 10 703 2 Screw, cheese head AM 4X8 DIN 84 galvanized 3
+      continuation:
+      min_conf: 260
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9460,11 +10885,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-8-33
+- id: ill49-9-8-32
   edition: vw-tpl-1963-08
   printed_page: 9-8
   pdf_page: 579
-  row_order: 33
+  row_order: 32
   key: 34
   key_prefix:
   marker:
@@ -9514,6 +10939,19 @@ rows:
       text: 34 N 12 0041 Lock washer B 4 DIN 127 .................055 5
       continuation:
       min_conf: 261
+    third:
+      key: 34
+      key_prefix:
+      marker:
+      part_no: N 12 004 1
+      description: Lock washer B 4 DIN 127
+      quantity: '5'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 34 N 12 004 1 Lock washer B 4 DIN 127 ................405. 5
+      continuation:
+      min_conf: 261
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9524,11 +10962,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-8-34
+- id: ill49-9-8-33
   edition: vw-tpl-1963-08
   printed_page: 9-8
   pdf_page: 579
-  row_order: 34
+  row_order: 33
   key: 35
   key_prefix:
   marker:
@@ -9578,6 +11016,19 @@ rows:
       text: 35 N 10 695 1 Screw, cheese head AM 4X6 DIN 84 galvanized 2
       continuation:
       min_conf: 261
+    third:
+      key: 35
+      key_prefix:
+      marker:
+      part_no: N 10 695 1
+      description: Screw, cheese head AM 4X6 DIN 84 galvanized
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 35 N 10 695 1 Screw, cheese head AM 4X6 DIN 84 galvanized 2
+      continuation:
+      min_conf: 261
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9588,11 +11039,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-8-35
+- id: ill49-9-8-34
   edition: vw-tpl-1963-08
   printed_page: 9-8
   pdf_page: 579
-  row_order: 35
+  row_order: 34
   key: 36
   key_prefix:
   marker: "*"
@@ -9642,6 +11093,19 @@ rows:
       text: 36 *211 903 519 Spring — Brush .......... 0.0.0 0c cece ee eee ee 2
       continuation:
       min_conf: 262
+    third:
+      key: 36
+      key_prefix:
+      marker: "*"
+      part_no: 211 903 519
+      description: Spring — Brush
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 36 *211 903 519 Spring — Brush ....... 0... c cece eee eee eee 2
+      continuation:
+      min_conf: 262
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9652,11 +11116,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-8-36
+- id: ill49-9-8-35
   edition: vw-tpl-1963-08
   printed_page: 9-8
   pdf_page: 579
-  row_order: 36
+  row_order: 35
   key:
   key_prefix:
   marker:
@@ -9706,6 +11170,19 @@ rows:
       text: for generaiors 211 903 021; 113 903 021 A/C;
       continuation:
       min_conf: 733
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 903 021
+      description: 113 903 021 A/C;
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: for generators 211 903 021; 113 903 021 A/C;
+      continuation:
+      min_conf: 733
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9716,11 +11193,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-8-37
+- id: ill49-9-8-36
   edition: vw-tpl-1963-08
   printed_page: 9-8
   pdf_page: 579
-  row_order: 37
+  row_order: 36
   key:
   key_prefix:
   marker:
@@ -9770,10 +11247,100 @@ rows:
       text: 111 903 021 J
       continuation: 15/65 - 131 903.519 Spring — Brush ............... 2
       min_conf: 736
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 903 021 J
+      description:
+      quantity: '2'
+      applicability: 15/65 - 131 903 519 Spring — Brush ...........
+      applicability_inline: false
+      type_and_model:
+      text: 111 903 021 J
+      continuation: 15/65 - 131 903 519 Spring — Brush ........... 2
+      min_conf: 736
   disagreements: []
   confidence: needs checking
   confidence_reasons:
   - colour_date_lines
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '49'
+  cross_edition: not_available
+- id: ill49-9-8-37
+  edition: vw-tpl-1963-08
+  printed_page: 9-8
+  pdf_page: 579
+  row_order: 37
+  key:
+  key_prefix:
+  marker:
+  part_no: 131 903 021
+  part_no_norm: '131903021'
+  description: 113 903 031 F;
+  quantity:
+  applicability: 211 903 031
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill49-k36
+  position_status: suggested
+  bbox_px:
+  - 678
+  - 2931
+  - 2430
+  - 3055
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 131 903 021
+      description: 113 903 031 F;
+      quantity:
+      applicability: 211 903 031
+      applicability_inline: false
+      type_and_model:
+      text: for generators 131 903 021; 113 903 031 F;
+      continuation: 211 903 031
+      min_conf: 732
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 131 903 021
+      description: 113 903 031 F;
+      quantity:
+      applicability: 211 903 031
+      applicability_inline: false
+      type_and_model:
+      text: for generators 131 903 021; 113 903 031 F;
+      continuation: 211 903 031
+      min_conf: 733
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 131 903 021
+      description: "; 113 903 031 F;"
+      quantity:
+      applicability: 211 903 031
+      applicability_inline: false
+      type_and_model:
+      text: for generafors 131 903 021 ; 113 903 031 F;
+      continuation: 211 903 031
+      min_conf: 733
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9786,134 +11353,6 @@ rows:
   printed_page: 9-8
   pdf_page: 579
   row_order: 38
-  key:
-  key_prefix:
-  marker:
-  part_no: 131 903 021
-  part_no_norm: '131903021'
-  description: 113 903 031 F;
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill49-k36
-  position_status: suggested
-  bbox_px:
-  - 680
-  - 2931
-  - 2430
-  - 3018
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 131 903 021
-      description: 113 903 031 F;
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: for generators 131 903 021; 113 903 031 F;
-      continuation:
-      min_conf: 732
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 131 903 021
-      description: 113 903 031 F;
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: for generators 131 903 021; 113 903 031 F;
-      continuation:
-      min_conf: 733
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '49'
-  cross_edition: not_available
-- id: ill49-9-8-39
-  edition: vw-tpl-1963-08
-  printed_page: 9-8
-  pdf_page: 579
-  row_order: 39
-  key:
-  key_prefix:
-  marker:
-  part_no: 211 903 031
-  part_no_norm: '211903031'
-  description:
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill49-k36
-  position_status: suggested
-  bbox_px:
-  - 678
-  - 2976
-  - 2430
-  - 3055
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 211 903 031
-      description:
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 211 903 031
-      continuation:
-      min_conf: 734
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 211 903 031
-      description:
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 211 903 031
-      continuation:
-      min_conf: 734
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '49'
-  cross_edition: not_available
-- id: ill49-9-8-40
-  edition: vw-tpl-1963-08
-  printed_page: 9-8
-  pdf_page: 579
-  row_order: 40
   key:
   key_prefix:
   marker: "*"
@@ -9963,6 +11402,19 @@ rows:
       text: "- |*111 903 537 End plate, fan side ..........."
       continuation:
       min_conf: 271
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 111 903 537
+      description: End plate, fan side
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- | *111 903 537 End plate, fan side ....... eae et ee ee weer ere mee eevee &"
+      continuation:
+      min_conf: 271
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9973,17 +11425,17 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-8-41
+- id: ill49-9-8-39
   edition: vw-tpl-1963-08
   printed_page: 9-8
   pdf_page: 579
-  row_order: 41
+  row_order: 39
   key:
   key_prefix:
   marker:
   part_no: '130'
   part_no_norm: '130'
-  description: walls; 111 903 021 F/G
+  description: watts; 111 903 021 F/G
   quantity:
   applicability:
   applicability_inline: false
@@ -10027,6 +11479,19 @@ rows:
       text: for generators 130 watts; 111 903 021 F/G
       continuation:
       min_conf: 730
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '130'
+      description: watts; 1 11 903 021 F/G
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: for generators 130 watts; 1 11 903 021 F/G
+      continuation:
+      min_conf: 731
   disagreements:
   - part_no
   confidence: needs checking
@@ -10093,6 +11558,19 @@ rows:
       text: 111 903537A End plate, fan side — Generators ...............
       continuation:
       min_conf: 498
+    third:
+      key: 37
+      key_prefix:
+      marker:
+      part_no: 111 903537A
+      description: End plate, fan side - Generators
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 37 111 903537A End plate, fan side - Generators ............... 1
+      continuation:
+      min_conf: 364
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10155,6 +11633,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: LJ/REF 160/6/2500.L 13; LJ/REF 160/6/2500 L 17;
+      continuation:
+      min_conf: 866
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 16062500 L
+      description: 13; LJ/REF 160/6/2500 L
+      quantity: '17'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: LJ/REF 160/6/2500 L 13; LJ/REF 160/6/2500 L 17;
       continuation:
       min_conf: 866
   disagreements:
@@ -10223,11 +11714,23 @@ rows:
       text: LJ/REF 160/6/2500 L 21
       continuation:
       min_conf: 866
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 16062500 L
+      description: '21'
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: LJ/REF 160/6/2500 L 21
+      continuation:
+      min_conf: 866
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -10245,7 +11748,7 @@ rows:
   marker:
   part_no: 113 903 537
   part_no_norm: '113903537'
-  description: End plate, {an side - Generators
+  description: End plate, fan side - Generators
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -10289,6 +11792,19 @@ rows:
       text: 38 113 903 537 End plate, fan side — Generators ...............
       continuation:
       min_conf: 364
+    third:
+      key: 38
+      key_prefix:
+      marker:
+      part_no: 113 903 537
+      description: End plate, fan side — Generators
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 38 113 903 537 End plate, fan side — Generators ............... 1
+      continuation:
+      min_conf: 364
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10309,7 +11825,7 @@ rows:
   marker:
   part_no: 18062500 L
   part_no_norm: 18062500L
-  description: 2; LI/REG 180/6/2500 L
+  description: 2; LJ/REG 180/6/2500 L
   quantity: '3'
   applicability:
   applicability_inline: false
@@ -10353,11 +11869,23 @@ rows:
       text: LJ/REG 180/6/2500 L 2; LJ/REG 180/6/2500 L 3;
       continuation:
       min_conf: 873
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 18062500 L
+      description: 2; LJ/REG 180/6/2500 L
+      quantity: '3'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: LJ/REG 180/6/2500 L 2; LJ/REG 180/6/2500 L 3;
+      continuation:
+      min_conf: 873
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -10419,11 +11947,23 @@ rows:
       text: LJ/GEG 200/6/2600 L 19; 211 903 021 B
       continuation:
       min_conf: 875
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 20062600 L
+      description: 19; 211 903 021 B
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: LJ/GEG 200/6/2600 L 19; 211 903 021 B |
+      continuation:
+      min_conf: 876
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -10485,6 +12025,19 @@ rows:
       text: 39 211 903 537 End plate, fan side —- Generators ...............
       continuation:
       min_conf: 364
+    third:
+      key: 39
+      key_prefix:
+      marker:
+      part_no: 211 903 537
+      description: End plate, fan side — Generators
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 39 211 903 537 End plate, fan side — Generators ............... 1
+      continuation:
+      min_conf: 364
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10537,6 +12090,19 @@ rows:
       continuation:
       min_conf: 837
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 903 021
+      description: 113 903 021 A/C; 111 903 021 J
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211 903 021; 113 903 021 A/C; 111 903 021 J
+      continuation:
+      min_conf: 837
+    third:
       key:
       key_prefix:
       marker:
@@ -10613,6 +12179,19 @@ rows:
       text: "- 131 903 537 End plate, fan side —- Generators ..............."
       continuation:
       min_conf: 375
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 131 903 537
+      description: End plate, fan side — Generators
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 131 903 537 End plate, fan side — Generators ............... 1"
+      continuation:
+      min_conf: 376
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10665,6 +12244,19 @@ rows:
       continuation:
       min_conf: 839
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 131 903 021
+      description: 113 903 031 F; 211 903 031
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 131 903 021; 113 903 031 F; 211 903 031
+      continuation:
+      min_conf: 839
+    third:
       key:
       key_prefix:
       marker:
@@ -10741,6 +12333,19 @@ rows:
       text: 40 113 903 539 Oil slinger — Generators ........ 0.0 cece eee eee
       continuation:
       min_conf: 363
+    third:
+      key: 40
+      key_prefix:
+      marker:
+      part_no: 113 903 539
+      description: Oil slinger — Generators
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "| 40 113 903 539 Oil slinger — Generators ............... cee eee 1"
+      continuation:
+      min_conf: 326
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10805,11 +12410,23 @@ rows:
       text: RED 130/6/2600 AL 16; LJ/REG 180/6/2500 L 2;
       continuation:
       min_conf: 847
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 13062600 AL
+      description: 16; LJ/REG 180/6/2500 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: RED 130/6/2600 AL 16; LJ/REG 180/6/2500 L 2;
+      continuation:
+      min_conf: 847
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -10871,11 +12488,23 @@ rows:
       text: LJ/REG 180/6/2500 L 3; LJ/GEG 200/6/2600 L 19;
       continuation:
       min_conf: 871
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 18062500 L
+      description: 3; LJ/GEG 200/6/2600 L
+      quantity: '19'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: LJ/REG 180/6/2500 L 3; LJ/GEG 200/6/2600 L 19;
+      continuation:
+      min_conf: 871
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -10893,7 +12522,7 @@ rows:
   marker:
   part_no: 211 903 021
   part_no_norm: '211903021'
-  description: B; 13'1 903 021
+  description: B; 131 903 021
   quantity:
   applicability:
   applicability_inline: false
@@ -10925,6 +12554,19 @@ rows:
       continuation:
       min_conf: 109
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 903 021
+      description: B; 131 903 021
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211 903 021 B; 131 903 021
+      continuation:
+      min_conf: 838
+    third:
       key:
       key_prefix:
       marker:
@@ -11001,6 +12643,19 @@ rows:
       text: 41 111 903 541 Spring washer — Generators ............-.0000-
       continuation:
       min_conf: 361
+    third:
+      key: 41
+      key_prefix:
+      marker:
+      part_no: 111 903 541
+      description: Spring washer — Generators
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 41 111 903 541 Spring washer — Generators ............-.+052. 1
+      continuation:
+      min_conf: 362
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -11065,11 +12720,23 @@ rows:
       text: LJ/REF 160/6/2500 L 13; LJ/REF 160/6/2500 L 17;
       continuation:
       min_conf: 866
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 16062500 L
+      description: 13; LJ/REF 160/6/2500 L
+      quantity: '17'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "; LJ/REF 160/6/2500 L 13; LJ/REF 160/6/2500 L 17;"
+      continuation:
+      min_conf: 398
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -11131,11 +12798,23 @@ rows:
       text: LJ/REF 160/6/2500 L 21; LJ/GEG 200/6/2600 L 19;
       continuation:
       min_conf: 863
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 16062500 L
+      description: 21; LJ/GEG 200/6/2600 L
+      quantity: '19'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: LJ/REF 160/6/2500 L 21; LJ/GEG 200/6/2600 L 19;
+      continuation:
+      min_conf: 864
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -11197,6 +12876,19 @@ rows:
       text: 211 903 021 B
       continuation:
       min_conf: 835
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 903 021 B
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211 903 021 B
+      continuation:
+      min_conf: 836
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -11261,6 +12953,19 @@ rows:
       text: 42 211 903 541 Thrust ring — Generators
       continuation:
       min_conf: 362
+    third:
+      key: 42
+      key_prefix:
+      marker:
+      part_no: 211 903 541
+      description: Thrust ring — Generators
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 42 211 903 541 Thrust ring — Generators ...... oo ese eaeuneen 1
+      continuation:
+      min_conf: 363
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -11313,6 +13018,19 @@ rows:
       continuation:
       min_conf: 836
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 903 021
+      description: 113 903 021 A/C; 111 903 021 J
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211 903 021; 113 903 021 A/C; 111 903 021 J
+      continuation:
+      min_conf: 836
+    third:
       key:
       key_prefix:
       marker:
@@ -11389,6 +13107,19 @@ rows:
       text: "‘ 43 113 903 543 Retaining plate —- Generators ............0eees"
       continuation:
       min_conf: 30
+    third:
+      key: 43
+      key_prefix:
+      marker:
+      part_no: 113 903 543
+      description: Retaining plate — Generators
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: i 43-113 903 543 Retaining plate — Generators ..............000- 1
+      continuation:
+      min_conf: 19
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -11453,11 +13184,23 @@ rows:
       text: RED 130/6/2600 AL 16; LJ/REG 180/6/2500 L 2;
       continuation:
       min_conf: 844
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 13062600 AL
+      description: 16; LJ/REG 180/6/2500 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "| RED 130/6/2600 AL 16; LJ/REG 180/6/2500 L 2;"
+      continuation:
+      min_conf: 4
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -11519,11 +13262,23 @@ rows:
       text: LJ/REG 180/6/2500 L 3; LJ/GEG 200/6/2600 L 19;
       continuation:
       min_conf: 869
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 18062500 L
+      description: 3; LJ/GEG 200/6/2600 L
+      quantity: '19'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: LJ/REG 180/6/2500 L 3; LJ/GEG 200/6/2600 L 19;
+      continuation:
+      min_conf: 869
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -11541,7 +13296,7 @@ rows:
   marker:
   part_no: 211 903 021
   part_no_norm: '211903021'
-  description: B; 13!1 903 021
+  description: B; 131 903 021
   quantity:
   applicability:
   applicability_inline: false
@@ -11573,6 +13328,19 @@ rows:
       continuation:
       min_conf: 837
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 903 021
+      description: B; 131 903 021
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211 903 021 B; 131 903 021
+      continuation:
+      min_conf: 837
+    third:
       key:
       key_prefix:
       marker:
@@ -11649,6 +13417,19 @@ rows:
       text: 44 211 903 543 Retaining plate — Generators
       continuation:
       min_conf: 361
+    third:
+      key: 44
+      key_prefix:
+      marker:
+      part_no: 211 903543
+      description: Ss Retaining plate —- Generators
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 44 = 211 903543 Ss Retaining plate —- Generators .................. 1
+      continuation:
+      min_conf: 368
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -11713,12 +13494,23 @@ rows:
       text: 211903021/113903021A/C
       continuation:
       min_conf: 1056
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 903 021113
+      description: 903 021 A/C
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211 903 021/113 903 021 A/C
+      continuation:
+      min_conf: 834
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - part_no_confirmed_elsewhere
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -11780,6 +13572,19 @@ rows:
       text: 45 111 903 545 Snap ring — Generators ............. eee eee eee
       continuation:
       min_conf: 360
+    third:
+      key: 45
+      key_prefix:
+      marker:
+      part_no: 111 903 545
+      description: Snap ring — Generators
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 45 111 903 545 Snap ring — Generators ............0ceceeeeees 1
+      continuation:
+      min_conf: 369
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -11844,11 +13649,23 @@ rows:
       text: RED 130/6/2600 AL 16; LJ/REF 160/6/2500 L 13;
       continuation:
       min_conf: 843
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 13062600 AL
+      description: 16; LJ/REF 160/6/2500 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: RED 130/6/2600 AL 16; LJ/REF 160/6/2500 L 13;
+      continuation:
+      min_conf: 844
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -11910,11 +13727,23 @@ rows:
       text: LJ/REF 160/6/2500 L 17; LJ/REF 160/6/2500 L 21;
       continuation:
       min_conf: 864
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 16062500 L
+      description: 17; LJ/REF 160/6/2500 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: LJ/REF 160/6/2500 L 17; LJ/REF 160/6/2500 L 21;
+      continuation:
+      min_conf: 864
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -11976,11 +13805,23 @@ rows:
       text: LJ/GEG 200/6/2600 L 19; 211 903 021 B
       continuation:
       min_conf: 872
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 20062600 L
+      description: 19; 211 903 021 B
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: LJ/GEG 200/6/2600 L 19; 211 903 021 B
+      continuation:
+      min_conf: 872
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -12040,6 +13881,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 46 113 903 545 Cup washer — Generators
+      continuation:
+      min_conf: 359
+    third:
+      key: 46
+      key_prefix:
+      marker:
+      part_no: 113 903 545
+      description: Cup washer ~ Generators
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 46 113 903 545 Cup washer ~ Generators ..............s0ceee- 1
       continuation:
       min_conf: 359
   disagreements: []
@@ -12106,11 +13960,23 @@ rows:
       text: LJ/REG 180/6/2500 L 2; LJ/REG 180/6/2500 L 3;
       continuation:
       min_conf: 870
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 18062500 L
+      description: 2; LJ/REG 180/6/2500 L
+      quantity: '3'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: LJ/REG 180/6/2500 L 2; LJ/REG 180/6/2500 L 3;
+      continuation:
+      min_conf: 870
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -12172,11 +14038,23 @@ rows:
       text: LJ/GEG 200/6/2600 L 19; 111 903 021 F/G;
       continuation:
       min_conf: 870
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 20062600 L
+      description: 19; 111 903 021 F/G;
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: LJ/GEG 200/6/2600 L 19; 111 903 021 F/G;
+      continuation:
+      min_conf: 870
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -12226,6 +14104,19 @@ rows:
       continuation:
       min_conf: 832
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 903 021 B
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211 903 021 B
+      continuation:
+      min_conf: 832
+    third:
       key:
       key_prefix:
       marker:
@@ -12302,6 +14193,19 @@ rows:
       text: 47 211 903 555 Bolt — Housing for generators .:...............
       continuation:
       min_conf: 348
+    third:
+      key: 47
+      key_prefix:
+      marker:
+      part_no: 211 903 555
+      description: Bolt — Housing for generators
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 47 211 903 555 Bolt — Housing for generators .............4.-- 2
+      continuation:
+      min_conf: 349
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -12366,11 +14270,23 @@ rows:
       text: RED 130/6/2600 AL 16; LJ/REF 160/6/2500 L 13;
       continuation:
       min_conf: 840
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 13062600 AL
+      description: 16; LJ/REF 160/6/2500 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "| RED 130/6/2600 AL 16; LJ/REF 160/6/2500 L 13;"
+      continuation:
+      min_conf: 646
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -12432,11 +14348,23 @@ rows:
       text: LJ/REF 160/6/2500 L 17; LJ/REF 160/6/2500 L 21;
       continuation:
       min_conf: 863
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 16062500 L
+      description: 17; LJ/REF 160/6/2500 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: LJ/REF 160/6/2500 L 17; LJ/REF 160/6/2500 L 21;
+      continuation:
+      min_conf: 864
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -12498,11 +14426,23 @@ rows:
       text: LI/REG 180/6/2500 L 2; LJ/REG 180/6/2500 L 3;
       continuation:
       min_conf: 868
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 18062500 L
+      description: 2; LJ/REG 180/6/2500 L
+      quantity: '3'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: LI/REG 180/6/2500 L 2; LJ/REG 180/6/2500 L 3;
+      continuation:
+      min_conf: 868
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -12564,11 +14504,23 @@ rows:
       text: LJ/GEG 200/6/2600 L 19; 111 903 021 F/G;
       continuation:
       min_conf: 870
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 20062600 L
+      description: 19; 111 903 021 F/G;
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: LJ/GEG 200/6/2600 L 19; 111 903 021 F/G;
+      continuation:
+      min_conf: 870
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -12584,8 +14536,8 @@ rows:
   key:
   key_prefix:
   marker:
-  part_no: 211 903 021
-  part_no_norm: '211903021'
+  part_no: 211 903 021 B
+  part_no_norm: 211903021B
   description: "/B; 113 903 021 A/C; 111 903 021 J"
   quantity:
   applicability:
@@ -12630,11 +14582,23 @@ rows:
       text: 211 903 021/B; 113 903 021 A/C; 111 903 021 J
       continuation:
       min_conf: 831
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 903 021B
+      description: 113 903 021 A/C; 111 903 021 J
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211 903 021/B; 113 903 021 A/C; 111 903 021 J
+      continuation:
+      min_conf: 831
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -12694,6 +14658,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "- 131 903 555 Bolt — Housing for generators ...............5+."
+      continuation:
+      min_conf: 369
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '131903555'
+      description: "= Bolt — Housing for generators"
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 131903555 = Bolt — Housing for generators .................. 2"
       continuation:
       min_conf: 369
   disagreements: []
@@ -12760,6 +14737,19 @@ rows:
       text: 131 903 021; 113 903 031 F; 211 903 031
       continuation:
       min_conf: 834
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 131 903 021
+      description: 113 903 031 F; 211 903 031
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 131 903 021; 113 903 031 F; 211 903 031
+      continuation:
+      min_conf: 835
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -12822,6 +14812,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 48 'N120062 — Lockwasher B 6 DIN 127 galvanized ............
+      continuation:
+      min_conf: 357
+    third:
+      key: 48
+      key_prefix:
+      marker:
+      part_no: N 12 006 2
+      description: Lockwasher B 6 DIN 127 galvanized beveeeeccece
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 48 N 12 006 2 Lockwasher B 6 DIN 127 galvanized beveeeeccece AL
       continuation:
       min_conf: 357
   disagreements: []
@@ -12888,6 +14891,19 @@ rows:
       text: 49 N 110062 Nut, hex. M 6 DIN 934 galvanized
       continuation:
       min_conf: 358
+    third:
+      key: 49
+      key_prefix:
+      marker:
+      part_no: N 110062
+      description: Nut, hex. M 6 DIN 934 galvanized i
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 49 'N 110062 Nut, hex. M 6 DIN 934 galvanized i
+      continuation:
+      min_conf: 359
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -12950,6 +14966,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 50 111 903 565 Oil slinger — Generators ........ 0... cc cee eee 2
+      continuation:
+      min_conf: 283
+    third:
+      key: 50
+      key_prefix:
+      marker:
+      part_no: 111 903 565
+      description: Oil slinger - Generators
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 50 111 903 565 Oil slinger - Generators ............ 00 cee eee 13; 2
       continuation:
       min_conf: 283
   disagreements: []
@@ -13016,11 +15045,23 @@ rows:
       text: RED 130/6/2600 AL 16; LJ/REF 160/6/2500 L 13;
       continuation:
       min_conf: 763
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 13062600 AL
+      description: 16; LJ/REF 160/6/2500 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: RED 130/6/2600 AL 16; LJ/REF 160/6/2500 L
+      continuation:
+      min_conf: 764
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -13082,11 +15123,23 @@ rows:
       text: LJ/REF 160/6/2500 L 17; LJ/REF 160/6/2500 L 21;
       continuation:
       min_conf: 786
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 16062500 L
+      description: 17; LJ/REF 160/6/2500 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: LJ/REF 160/6/2500 L 17; LJ/REF 160/6/2500 L 21;
+      continuation:
+      min_conf: 786
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -13148,11 +15201,23 @@ rows:
       text: LJ/REG 180/6/2500 L 2; LJ/REG 1B0/6/2500 L 3;
       continuation:
       min_conf: 790
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 18062500 L
+      description: 2; LJ/REG 180/6/2500 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: LJ/REG 180/6/2500 L 2; LJ/REG 180/6/2500 L 3;
+      continuation:
+      min_conf: 790
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -13214,11 +15279,23 @@ rows:
       text: LJ/GEG 200/6/2600 L 19; 111 903 021 F/G;
       continuation:
       min_conf: 794
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 20062600 L
+      description: 19; 111 903 021 F/G;
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: LJ/GEG 200/6/2600 L 19; 111 903 021 F/G;
+      continuation:
+      min_conf: 794
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -13238,7 +15315,7 @@ rows:
   part_no_norm: '211903021'
   description: B; 131 903 021; 113 903 031 F;
   quantity:
-  applicability:
+  applicability: 211 903 031
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -13248,10 +15325,10 @@ rows:
   position: ill49-k50
   position_status: suggested
   bbox_px:
-  - 699
+  - 697
   - 696
   - 2421
-  - 781
+  - 820
   bbox_source: tesseract
   readings:
     pdf_text:
@@ -13261,11 +15338,11 @@ rows:
       part_no: 211 903 021
       description: B; 131 903 021; 113 903 031 F;
       quantity:
-      applicability:
+      applicability: 211 903 031
       applicability_inline: false
       type_and_model:
       text: 211 903 021 B; 131 903 021; 113 903 031 F;
-      continuation:
+      continuation: 211 903 031
       min_conf: 754
     tesseract:
       key:
@@ -13274,11 +15351,24 @@ rows:
       part_no: 211 903 021
       description: B; 131 903 021; 113 903 031 F;
       quantity:
-      applicability:
+      applicability: 211 903 031
       applicability_inline: false
       type_and_model:
       text: 211 903 021 B; 131 903 021; 113 903 031 F;
-      continuation:
+      continuation: 211 903 031
+      min_conf: 755
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 903 021
+      description: B; 131 903 021; 113 903 031 F;
+      quantity:
+      applicability: 211 903 031
+      applicability_inline: false
+      type_and_model:
+      text: 211 903 021 B; 131 903 021; 113 903 031 F;
+      continuation: 211 903 031
       min_conf: 755
   disagreements: []
   confidence: readings agree
@@ -13295,70 +15385,6 @@ rows:
   printed_page: 9-10
   pdf_page: 581
   row_order: 7
-  key:
-  key_prefix:
-  marker:
-  part_no: 211 903 031
-  part_no_norm: '211903031'
-  description:
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill49-k50
-  position_status: suggested
-  bbox_px:
-  - 697
-  - 741
-  - 2421
-  - 820
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 211 903 031
-      description:
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 211 903 031
-      continuation:
-      min_conf: 753
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 211 903 031
-      description:
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 211 903 031
-      continuation:
-      min_conf: 753
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '49'
-  cross_edition: not_available
-- id: ill49-9-10-08
-  edition: vw-tpl-1963-08
-  printed_page: 9-10
-  pdf_page: 581
-  row_order: 8
   key: 51
   key_prefix:
   marker:
@@ -13408,14 +15434,23 @@ rows:
       text: 51 s-:211. 903 565 Gasket (felt) — Generators ............2.0.ce00e 2
       continuation:
       min_conf: 278
-  disagreements:
-  - part_no
-  - key
-  confidence: needs checking
+    third:
+      key: 51
+      key_prefix:
+      marker:
+      part_no: 211 903 565
+      description: Gasket (talt) - Generators
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 51 211 903 565 Gasket (talt) - Generators .............. cecewes 2
+      continuation:
+      min_conf: 278
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  - key_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -13423,11 +15458,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-10-09
+- id: ill49-9-10-08
   edition: vw-tpl-1963-08
   printed_page: 9-10
   pdf_page: 581
-  row_order: 9
+  row_order: 8
   key:
   key_prefix:
   marker:
@@ -13477,6 +15512,19 @@ rows:
       text: 211 903 021; 113 903 021 A/C; 111 903 021 J
       continuation:
       min_conf: 752
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 903 021
+      description: 113 903 021 A/C; 111 903021 J
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211 903 021; 113 903 021 A/C; 111 903021 J
+      continuation:
+      min_conf: 752
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -13487,11 +15535,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-10-10
+- id: ill49-9-10-09
   edition: vw-tpl-1963-08
   printed_page: 9-10
   pdf_page: 581
-  row_order: 10
+  row_order: 9
   key: 52
   key_prefix:
   marker:
@@ -13541,6 +15589,19 @@ rows:
       text: 52 211 903 567 Retaining ring ~ Generators ................+-- 1
       continuation:
       min_conf: 280
+    third:
+      key: 52
+      key_prefix:
+      marker:
+      part_no: 211 903 567
+      description: Retaining ring ~ Generators
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 52 211 903 567 Retaining ring ~ Generators ...... cece eeeeeees 1
+      continuation:
+      min_conf: 280
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -13551,11 +15612,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-10-11
+- id: ill49-9-10-10
   edition: vw-tpl-1963-08
   printed_page: 9-10
   pdf_page: 581
-  row_order: 11
+  row_order: 10
   key:
   key_prefix:
   marker:
@@ -13605,6 +15666,19 @@ rows:
       text: 211 903 021; 113 903 021 A/C; 111 903 021 J
       continuation:
       min_conf: 752
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 903 021
+      description: 113 903 021 A/C; 111 903 021 J
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211 903 021; 113 903 021 A/C; 111 903 021 J
+      continuation:
+      min_conf: 752
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -13615,17 +15689,17 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-10-12
+- id: ill49-9-10-11
   edition: vw-tpl-1963-08
   printed_page: 9-10
   pdf_page: 581
-  row_order: 12
+  row_order: 11
   key:
   key_prefix:
   marker:
   part_no: 131 903 791
   part_no_norm: '131903791'
-  description: Set of connection parts for terminals OF and D+ -
+  description: Set of connection parts for terminals OF and D+
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -13669,6 +15743,19 @@ rows:
       text: "- 131 903 791 Set of connection parts for terminals DF and D+ —- 1"
       continuation:
       min_conf: 290
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 131 903 791
+      description: Set of connection parts for terminals DF and D+ — =
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 131 903 791 Set of connection parts for terminals DF and D+ — = 1"
+      continuation:
+      min_conf: 290
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -13679,11 +15766,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-10-13
+- id: ill49-9-10-12
   edition: vw-tpl-1963-08
   printed_page: 9-10
   pdf_page: 581
-  row_order: 13
+  row_order: 12
   key:
   key_prefix:
   marker:
@@ -13733,6 +15820,19 @@ rows:
       text: Generators 131 903 021; 211 903 031
       continuation:
       min_conf: 822
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 131 903 021
+      description: 211 903 031
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Generators 131 903 021; 211 903 031
+      continuation:
+      min_conf: 822
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -13743,17 +15843,17 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-10-14
+- id: ill49-9-10-13
   edition: vw-tpl-1963-08
   printed_page: 9-10
   pdf_page: 581
-  row_order: 14
+  row_order: 13
   key:
   key_prefix:
   marker:
   part_no: 311 903 791
   part_no_norm: '311903791'
-  description: Suppression casing - Connections -
+  description: Suppression casing - Connections
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -13798,6 +15898,19 @@ rows:
       text: "~ 311 903 791 Suppression casing — Connections — ............ 1 M 623"
       continuation:
       min_conf: 288
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 311 903 791
+      description: Suppression casing — Connections —
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: '623'
+      text: "~ 311 903 791 Suppression casing — Connections — ..... bee eees 1 M 623"
+      continuation:
+      min_conf: 288
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -13808,11 +15921,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-10-15
+- id: ill49-9-10-14
   edition: vw-tpl-1963-08
   printed_page: 9-10
   pdf_page: 581
-  row_order: 15
+  row_order: 14
   key:
   key_prefix:
   marker:
@@ -13862,6 +15975,19 @@ rows:
       text: Generators 115 903 031 D/F
       continuation:
       min_conf: 820
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 115 903 031
+      description: D/F
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Generators 115 903 031 D/F
+      continuation:
+      min_conf: 820
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -13872,11 +15998,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-10-16
+- id: ill49-9-10-15
   edition: vw-tpl-1963-08
   printed_page: 9-10
   pdf_page: 581
-  row_order: 16
+  row_order: 15
   key:
   key_prefix:
   marker:
@@ -13926,6 +16052,19 @@ rows:
       text: "- 311 903 795 Rubber cap ~ Terminal generator ............... 2 _"
       continuation:
       min_conf: 288
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 311 903 795
+      description: Rubber cap ~ Terminal generator
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: _
+      text: "- 311 903 795 Rubber cap ~ Terminal generator ............ Le 2 _"
+      continuation:
+      min_conf: 288
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -13936,11 +16075,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-10-17
+- id: ill49-9-10-16
   edition: vw-tpl-1963-08
   printed_page: 9-10
   pdf_page: 581
-  row_order: 17
+  row_order: 16
   key:
   key_prefix:
   marker:
@@ -13990,11 +16129,23 @@ rows:
       text: LJ/GEG 200/6/2600 L 19; 211 903 021 B
       continuation:
       min_conf: 789
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 20062600 L
+      description: 19; 211 903 021 B
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: LJ/GEG 200/6/2600 L 19; 211 903 021 B
+      continuation:
+      min_conf: 790
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -14002,11 +16153,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-10-18
+- id: ill49-9-10-17
   edition: vw-tpl-1963-08
   printed_page: 9-10
   pdf_page: 581
-  row_order: 18
+  row_order: 17
   key:
   key_prefix:
   marker:
@@ -14056,6 +16207,19 @@ rows:
       text: "~ 111903 801 A = Voltage regulator - Generator ................. 1"
       continuation:
       min_conf: 287
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111903801 A
+      description: "= Voliage regulator ~ Generator . ee"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "-~ 111903801 A = Voliage regulator ~ Generator . ee"
+      continuation:
+      min_conf: 287
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -14066,11 +16230,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-10-19
+- id: ill49-9-10-18
   edition: vw-tpl-1963-08
   printed_page: 9-10
   pdf_page: 581
-  row_order: 19
+  row_order: 18
   key:
   key_prefix:
   marker:
@@ -14120,11 +16284,23 @@ rows:
       text: RED 130/6/2600 AL 16
       continuation:
       min_conf: 761
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 13062600 AL
+      description: '16'
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: RED 130/6/2600 AL 16
+      continuation:
+      min_conf: 761
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -14132,11 +16308,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-10-20
+- id: ill49-9-10-19
   edition: vw-tpl-1963-08
   printed_page: 9-10
   pdf_page: 581
-  row_order: 20
+  row_order: 19
   key: 53
   key_prefix:
   marker:
@@ -14186,6 +16362,19 @@ rows:
       text: 53 111 903 801C = =©Voltage regulator - Generators ............ wee
       continuation:
       min_conf: 277
+    third:
+      key: 53
+      key_prefix:
+      marker:
+      part_no: 111903 801C
+      description: Voltage regulator ~ Generators
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 53 111903 801C Voltage regulator ~ Generators ...........0400. 4
+      continuation:
+      min_conf: 277
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -14196,11 +16385,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-10-21
+- id: ill49-9-10-20
   edition: vw-tpl-1963-08
   printed_page: 9-10
   pdf_page: 581
-  row_order: 21
+  row_order: 20
   key:
   key_prefix:
   marker:
@@ -14250,11 +16439,23 @@ rows:
       text: LJ/REF 160/6/2500 L 13; LJ/REF 160/6/2500 L 17; -
       continuation:
       min_conf: 780
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 16062500 L
+      description: 13; LJ/REF 160/6/2500 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: "-"
+      text: "~_LJ/REF 160/6/2500 L 13; LJ/REF 160/6/2500 L 17; -"
+      continuation:
+      min_conf: 749
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -14262,11 +16463,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-10-22
+- id: ill49-9-10-21
   edition: vw-tpl-1963-08
   printed_page: 9-10
   pdf_page: 581
-  row_order: 22
+  row_order: 21
   key:
   key_prefix:
   marker:
@@ -14316,11 +16517,23 @@ rows:
       text: LJ/REF 160/6/2500 L 21
       continuation:
       min_conf: 782
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 16062500 L
+      description: '21'
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: LJ/REF 160/6/2500 L 21
+      continuation:
+      min_conf: 783
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -14328,11 +16541,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-10-23
+- id: ill49-9-10-22
   edition: vw-tpl-1963-08
   printed_page: 9-10
   pdf_page: 581
-  row_order: 23
+  row_order: 22
   key: 54
   key_prefix:
   marker:
@@ -14382,6 +16595,19 @@ rows:
       text: 54 113 903 801 F Voltage regulator — Generators ................ 1
       continuation:
       min_conf: 276
+    third:
+      key: 54
+      key_prefix:
+      marker:
+      part_no: 113 903 801 F
+      description: Voltage regulator — Generators
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 54 113 903 801 F Voltage regulator — Generators ................ 1
+      continuation:
+      min_conf: 276
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -14392,11 +16618,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-10-24
+- id: ill49-9-10-23
   edition: vw-tpl-1963-08
   printed_page: 9-10
   pdf_page: 581
-  row_order: 24
+  row_order: 23
   key:
   key_prefix:
   marker:
@@ -14446,6 +16672,19 @@ rows:
       text: 111 903 021 G/F/H; LJ/REG 180/6/2500 L 2;
       continuation:
       min_conf: 751
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 903 021
+      description: G/F/H; LJ/REG 180/6/2500 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 111 903 021 G/F/H; LJ/REG 180/6/2500 L 2;
+      continuation:
+      min_conf: 751
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -14456,11 +16695,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-10-25
+- id: ill49-9-10-24
   edition: vw-tpl-1963-08
   printed_page: 9-10
   pdf_page: 581
-  row_order: 25
+  row_order: 24
   key:
   key_prefix:
   marker:
@@ -14510,11 +16749,23 @@ rows:
       text: LJ/REG 180/6/2500 L 3; 113 903 021
       continuation:
       min_conf: 786
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 18062500 L
+      description: 3; 113 903 021
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: LJ/REG 180/6/2500 L 3; 113 903 021
+      continuation:
+      min_conf: 786
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -14522,11 +16773,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-10-26
+- id: ill49-9-10-25
   edition: vw-tpl-1963-08
   printed_page: 9-10
   pdf_page: 581
-  row_order: 26
+  row_order: 25
   key: 55
   key_prefix:
   marker:
@@ -14576,6 +16827,19 @@ rows:
       text: 55 113 903 801C Voltage regulator — Generators ................ 1
       continuation:
       min_conf: 277
+    third:
+      key: 55
+      key_prefix:
+      marker:
+      part_no: 113903 801C
+      description: Voltage regulator ~ Generators
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 55 113903 801C Voltage regulator ~ Generators .......... beneee 1
+      continuation:
+      min_conf: 277
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -14586,11 +16850,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-10-27
+- id: ill49-9-10-26
   edition: vw-tpl-1963-08
   printed_page: 9-10
   pdf_page: 581
-  row_order: 27
+  row_order: 26
   key:
   key_prefix:
   marker:
@@ -14640,6 +16904,19 @@ rows:
       text: 113 903 021 A/C
       continuation:
       min_conf: 751
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 903 021
+      description: A/C
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 113 903 021 A/C
+      continuation:
+      min_conf: 751
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -14650,11 +16927,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-10-28
+- id: ill49-9-10-27
   edition: vw-tpl-1963-08
   printed_page: 9-10
   pdf_page: 581
-  row_order: 28
+  row_order: 27
   key:
   key_prefix:
   marker:
@@ -14704,6 +16981,19 @@ rows:
       text: "- 113 903 801G = Voltage regulator - Generator 111 903021J ..... 1"
       continuation:
       min_conf: 285
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 903 801G
+      description: Voltage regulator - Generator 1119030213
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 113 903 801G Voltage regulator - Generator 1119030213 ..... 1"
+      continuation:
+      min_conf: 285
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -14714,11 +17004,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-10-29
+- id: ill49-9-10-28
   edition: vw-tpl-1963-08
   printed_page: 9-10
   pdf_page: 581
-  row_order: 29
+  row_order: 28
   key: 56
   key_prefix:
   marker:
@@ -14768,6 +17058,19 @@ rows:
       text: 56 N 120051 Lock washer B 5 DIN 127 galvanized ........... 2
       continuation:
       min_conf: 278
+    third:
+      key: 56
+      key_prefix:
+      marker:
+      part_no: N120051
+      description: Lock washer B 5 DIN 127 galvanized
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 56 N120051 Lock washer B 5 DIN 127 galvanized ........... 2
+      continuation:
+      min_conf: 265
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -14778,11 +17081,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-10-30
+- id: ill49-9-10-29
   edition: vw-tpl-1963-08
   printed_page: 9-10
   pdf_page: 581
-  row_order: 30
+  row_order: 29
   key: 57
   key_prefix:
   marker:
@@ -14834,6 +17137,21 @@ rows:
       text: 57 N 10 811 1 Screw, fillister head AM 5X8 DIN 5 ........... 2 ~
       continuation: "; galvanized Ee"
       min_conf: 275
+    third:
+      key: 57
+      key_prefix:
+      marker:
+      part_no: N 10 811 1
+      description: Screw, fillister head AM 5X8 DIN
+      quantity: '2'
+      applicability: galvanized
+      applicability_inline: false
+      type_and_model: |-
+        ~
+        | ——
+      text: 57 N 10 811 1 Screw, fillister head AM 5X8 DIN 85 ........... 2 ~
+      continuation: galvanized | ——
+      min_conf: 276
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -14844,11 +17162,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-10-31
+- id: ill49-9-10-30
   edition: vw-tpl-1963-08
   printed_page: 9-10
   pdf_page: 581
-  row_order: 31
+  row_order: 30
   key:
   key_prefix:
   marker:
@@ -14898,6 +17216,19 @@ rows:
       text: "~ 311 903 801 Voltage regulator —~ Generators ...........0005 1"
       continuation:
       min_conf: 285
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 311 903 801
+      description: Voltage regulator — Generators
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 311 903 801 Voltage regulator — Generators .............-- 1"
+      continuation:
+      min_conf: 279
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -14908,11 +17239,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-10-32
+- id: ill49-9-10-31
   edition: vw-tpl-1963-08
   printed_page: 9-10
   pdf_page: 581
-  row_order: 32
+  row_order: 31
   key:
   key_prefix:
   marker:
@@ -14962,6 +17293,19 @@ rows:
       text: LJ/GEG 200/6/2600 L 19; 211 903021 B
       continuation:
       min_conf: 789
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 20062600 L
+      description: 19; 211 903021 B
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: LJ/GEG 200/6/2600 L 19; 211 903021 B
+      continuation:
+      min_conf: 789
   disagreements:
   - part_no
   confidence: needs checking
@@ -14975,11 +17319,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-10-33
+- id: ill49-9-10-32
   edition: vw-tpl-1963-08
   printed_page: 9-10
   pdf_page: 581
-  row_order: 33
+  row_order: 32
   key:
   key_prefix:
   marker:
@@ -15029,6 +17373,19 @@ rows:
       text: "- 131 903 801 Voltage regulator —- Generator 131 903021 ...... 1"
       continuation:
       min_conf: 284
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 131903 801
+      description: Voltage regulator — Generator 131 903 021 eo mee
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "— 131.903 801 Voltage regulator — Generator 131 903 021 eo mee"
+      continuation:
+      min_conf: 284
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -15039,11 +17396,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-10-34
+- id: ill49-9-10-33
   edition: vw-tpl-1963-08
   printed_page: 9-10
   pdf_page: 581
-  row_order: 34
+  row_order: 33
   key:
   key_prefix:
   marker:
@@ -15094,6 +17451,19 @@ rows:
       text: "- 113903 803 A Voltage regulator 12 V — Generators .......... 1 M 620"
       continuation:
       min_conf: 283
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 903 803 A
+      description: "= Voltage regulator 12 V — Generators"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: '620'
+      text: "- 113 903 803 A = Voltage regulator 12 V — Generators .......... 1 M 620"
+      continuation:
+      min_conf: 283
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -15104,11 +17474,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-10-35
+- id: ill49-9-10-34
   edition: vw-tpl-1963-08
   printed_page: 9-10
   pdf_page: 581
-  row_order: 35
+  row_order: 34
   key:
   key_prefix:
   marker:
@@ -15158,11 +17528,23 @@ rows:
       text: LJ/GEG 450 M 12/3700 FL 19; 113 903 031
       continuation:
       min_conf: 749
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 450 M 123700 FL
+      description: 19; 113 903 031
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: LJ/GEG 450 M 12/3700 FL 19; 113 903 031
+      continuation:
+      min_conf: 749
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -15170,11 +17552,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-10-36
+- id: ill49-9-10-35
   edition: vw-tpl-1963-08
   printed_page: 9-10
   pdf_page: 581
-  row_order: 36
+  row_order: 35
   key:
   key_prefix:
   marker:
@@ -15225,6 +17607,19 @@ rows:
       text: _ 113 903 803 C = Voitage regulator 12 V ~ Generator ............ 1 M 623
       continuation:
       min_conf: 283
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 903 803 C
+      description: "= Voltage regulator 12 V — Generator"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: '623'
+      text: "- 113 903 803 C = Voltage regulator 12 V — Generator ............ 1 M 623"
+      continuation:
+      min_conf: 284
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -15235,11 +17630,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-10-37
+- id: ill49-9-10-36
   edition: vw-tpl-1963-08
   printed_page: 9-10
   pdf_page: 581
-  row_order: 37
+  row_order: 36
   key:
   key_prefix:
   marker:
@@ -15289,6 +17684,19 @@ rows:
       text: 113 903 031 D
       continuation:
       min_conf: 750
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 903 031 D
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 113 903 031 D
+      continuation:
+      min_conf: 751
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -15299,11 +17707,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-10-38
+- id: ill49-9-10-37
   edition: vw-tpl-1963-08
   printed_page: 9-10
   pdf_page: 581
-  row_order: 38
+  row_order: 37
   key:
   key_prefix:
   marker:
@@ -15354,6 +17762,19 @@ rows:
       text: "- 211 903 803 Voltage regulator 12 V - Generator 211 903 031 1 M 620"
       continuation:
       min_conf: 284
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 903 803
+      description: Voltage regulator 12 V - Generator 211 903 031
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: '620'
+      text: "- 211 903 803 Voltage regulator 12 V - Generator 211 903 031 1 M 620"
+      continuation:
+      min_conf: 284
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -15364,11 +17785,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-10-39
+- id: ill49-9-10-38
   edition: vw-tpl-1963-08
   printed_page: 9-10
   pdf_page: 581
-  row_order: 39
+  row_order: 38
   key:
   key_prefix:
   marker:
@@ -15419,6 +17840,19 @@ rows:
       text: "- 113 903 803D Voltage regulator 12 V — Generator 113903031F 1 M 623"
       continuation:
       min_conf: 283
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113903 803D
+      description: "= Voltage regulator 12 V — Generator 113903031F"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: '623'
+      text: "- 113903 803D = Voltage regulator 12 V — Generator 113903031F 1 M 623"
+      continuation:
+      min_conf: 283
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -15429,11 +17863,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-10-40
+- id: ill49-9-10-39
   edition: vw-tpl-1963-08
   printed_page: 9-10
   pdf_page: 581
-  row_order: 40
+  row_order: 39
   key:
   key_prefix:
   marker:
@@ -15483,6 +17917,19 @@ rows:
       text: "- N 15 899 1 Tapping screw, raised head A 4.9X16 DIN 7981 .. 2"
       continuation: galvanized
       min_conf: 282
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 15 899 1
+      description: Tapping screw, raised head A 4.9X16 DIN 7981 ..
+      quantity: '2'
+      applicability: galvanized |
+      applicability_inline: false
+      type_and_model:
+      text: "- N 15 899 1 Tapping screw, raised head A 4.9X16 DIN 7981 .. 2"
+      continuation: galvanized |
+      min_conf: 283
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -15493,11 +17940,11 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
-- id: ill49-9-10-41
+- id: ill49-9-10-40
   edition: vw-tpl-1963-08
   printed_page: 9-10
   pdf_page: 581
-  row_order: 41
+  row_order: 40
   key:
   key_prefix:
   marker:
@@ -15547,6 +17994,19 @@ rows:
       text: "~ N 12 2251 Spring washer B 5 DIN 137 galvanized"
       continuation:
       min_conf: 281
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 122251
+      description: Spring washer B 5 DIN 137 galvanized
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ". N 122251 Spring washer B 5 DIN 137 galvanized ......... 2"
+      continuation:
+      min_conf: 268
   disagreements: []
   confidence: readings agree
   confidence_reasons: []

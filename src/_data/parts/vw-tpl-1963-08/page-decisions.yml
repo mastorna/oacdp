@@ -102,3 +102,51 @@ decisions:
       "42": { title: "Mouldings; Instrument panel fittings and rear view mirror", source: "contents page PDF 408 (text layer: Mouldihgs, recir)" }
       "52": { title: "Starting motor", source: "contents page PDF 572" }
       "61": { title: "Sliding door", source: "heading of the drawing page PDF 721" }
+
+  - id: structure-audit-2026-12-26
+    decided: 2026-12-26
+    decided_by: Claude, asked by the project owner for a rigorous review of the book's structure
+    reason: >-
+      Pages whose illustration or page type the machine got wrong. Each
+      list page's footer prints its illustration ("Illustration 8"), and
+      each drawing page prints its number beside the drawing; these were
+      compared with the page map on every page, and every disagreement and
+      every page without a footer reading was looked at on the page images.
+    checked: >-
+      Footer strips of all list pages, and thumbnails of every page mapped
+      as a drawing or as a list page without keys, looked at by Claude on
+      2026-12-26. Not yet confirmed by a person.
+    pages:
+      # list pages filed under the wrong illustration
+      - { pdf_page: 131, illustration: "8" }        # footer: Illustration 8, 1-109 (was "1")
+      - { pdf_page: 296, illustration: "29" }       # footer: Illustration 29, 4-17 (was 28)
+      - { pdf_page: 297, illustration: "29" }       # footer: Illustration 29, 4-18 (was 28)
+      - { pdf_page: 382, illustration: "35" }       # footer: Illustration 35, keys 1-11 (was 34)
+      - { pdf_page: 460, illustration: "39a" }      # between 39a pages 459 and 462 (keys 58-73)
+      - { pdf_page: 461, illustration: "39a" }      # footer: Illustration 39a, 8-48 (was 39)
+      - { pdf_page: 486, illustration: "41" }       # footer: Illustration 41, 8-71 (was 40)
+      - { pdf_page: 487, illustration: "41" }       # footer: Illustration 41 (was 40)
+      - { pdf_page: 617, illustration: "53" }       # footer: Illustration 53, 9-44 (was "5")
+      # SP set pages (main group 1), not part of an illustration
+      - { pdf_page: 149, illustration: null }
+      - { pdf_page: 150, illustration: null }
+      - { pdf_page: 151, illustration: null }
+      - { pdf_page: 152, illustration: null }
+      # drawings the machine took for list pages
+      - { pdf_page: 60, illustration: "3", page_type: drawing }
+      - { pdf_page: 92, illustration: "6", page_type: drawing }
+      - { pdf_page: 128, illustration: "8", page_type: drawing }
+      - { pdf_page: 213, illustration: "23", page_type: drawing }
+      - { pdf_page: 237, illustration: "27", page_type: drawing }   # Illustration 27 had no drawing
+      - { pdf_page: 455, illustration: "39a", page_type: drawing }  # Illustration 39a had no drawing
+      - { pdf_page: 465, illustration: "40", page_type: drawing }   # Illustration 40 had no drawing
+      - { pdf_page: 591, illustration: "51", page_type: drawing }
+      # drawings of supplement illustrations that have no list in this book
+      - { pdf_page: 96, illustration: null }    # prints "Illustration A12", 1-78b (was filed under 6)
+      - { pdf_page: 104, illustration: null }   # prints "Illustration A13", 1-84b (was filed under 7+A7)
+      # pages the machine took for drawings
+      - { pdf_page: 589, illustration: null, page_type: other }       # blank back of a fold-out
+      - { pdf_page: 210, illustration: null, page_type: contents }    # Transmission contents page
+      - { pdf_page: 361, page_type: parts_list }
+      - { pdf_page: 741, page_type: parts_list }
+      - { pdf_page: 749, page_type: parts_list }

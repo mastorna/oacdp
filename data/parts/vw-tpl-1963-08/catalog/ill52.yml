@@ -4,12 +4,12 @@
 edition:
   id: vw-tpl-1963-08
   title: VW Transporter Parts List 1960-1967 (August 1963)
-  source_file: August 1963 VW Transporter Parts List 1960-1967.pdf
+  source_file: August_1963_VW_Transporter_Parts_List_1960-1967.pdf
   source_sha256: 9ca023e3b7704c381f4f8f21fe8c02e9d993d4c519952de89595786fa95611a9
 illustration:
   number: '52'
   slug: ill52
-  title:
+  title: Starting motor
   main_group: '9'
   drawing:
     pdf_pages:
@@ -28,9 +28,9 @@ illustration:
     - 608
     - 609
 conventions:
-  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4). No AI or person reading.'
+  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4; third = tesseract 5 on the page enlarged 1.5 times, used only to break ties). No AI or person reading.'
   part_no: the chosen reading's part number with the book's usual spacing ("211 609 237 C") when its shape is recognised, otherwise as read; each reading's raw text is in readings
-  confidence: '"readings agree" or "needs checking"; computed only from the two machine readings and the part-number shape rules'
+  confidence: '"readings agree" or "needs checking"; computed only from the machine readings and the part-number shape rules. Where the two main readings differ and the third reads a field as one of them, two of three agree and that value is used (reason third_reading_decided)'
   cross_edition: 'Main Group 6 only: whether the part number also appears in tesseract''s reading of the site''s 1958-67 scans. Not found does not mean wrong.'
   position: 'suggested: a keyed row starts a position; following rows without a key join it'
   status: unverified until a person confirms or corrects the row
@@ -280,10 +280,6 @@ positions:
 - id: ill52-k40
   label: Key 40
   key: 40
-  status: suggested
-- id: ill52-k41
-  label: Key 41
-  key: 41
   status: suggested
 - id: ill52-k42
   label: Key 42
@@ -540,14 +536,25 @@ rows:
       text: "- *113911021A Starting motor (VW) .... 2.0.0... cece cece eee 1 Engine — 1.2 Liter"
       continuation: up to Engine No. 8 964 971
       min_conf: 381
-  disagreements:
-  - part_no
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 113911021A
+      description: Starting motor (VW)
+      quantity: '1'
+      applicability: up to Engine No. 8 964 971
+      applicability_inline: false
+      type_and_model: |-
+        Engine-1.2Liter
+        _
+      text: "~ *113911021.A Starting motor (VW) ..............c0c0000028. 1 Engine-1.2Liter"
+      continuation: up to Engine No. 8 964 971 _
+      min_conf: 381
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -609,6 +616,32 @@ rows:
       text: "- ‘ *113911021B Starting motor (Bosch) ............cseeee0..25. 1 Engine-1.2 Liter"
       continuation: up to Engine No. 8 964 971
       min_conf: 382
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 113911021B
+      description: Starting motor (Bosch) bec ccaveceuvcseuneeuuers
+      quantity:
+      - '1'
+      - '1'
+      applicability: |-
+        up to Engine No. 8 964 971
+        | - (311911021 Starting motor 6 V (Bosch) .........sseseeeeeeee
+        up to Engine No. H 0 183 372
+      applicability_inline: false
+      type_and_model: |-
+        = Engine ~ 1.2 Liter
+        Engine ~ 1.5 Liter
+        7
+        |
+      text: "“ . ~ *113911021B Starting motor (Bosch) bec ccaveceuvcseuneeuuers 1 = Engine ~ 1.2 Liter"
+      continuation: |-
+        up to Engine No. 8 964 971
+        | - (311911021 Starting motor 6 V (Bosch) .........sseseeeeeeee 1 Engine ~ 1.5 Liter
+        up to Engine No. H 0 183 372 7
+        |
+      min_conf: 7
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -673,6 +706,32 @@ rows:
       text: "- 311911021 Starting motor 6 V (Bosch) ..........0eseeeceee2 1 Engine - 1.5 Liter"
       continuation: up to Engine No. H 0 183 372
       min_conf: 399
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 113911021B
+      description: Starting motor (Bosch) bec ccaveceuvcseuneeuuers
+      quantity:
+      - '1'
+      - '1'
+      applicability: |-
+        up to Engine No. 8 964 971
+        | - (311911021 Starting motor 6 V (Bosch) .........sseseeeeeeee
+        up to Engine No. H 0 183 372
+      applicability_inline: false
+      type_and_model: |-
+        = Engine ~ 1.2 Liter
+        Engine ~ 1.5 Liter
+        7
+        |
+      text: "“ . ~ *113911021B Starting motor (Bosch) bec ccaveceuvcseuneeuuers 1 = Engine ~ 1.2 Liter"
+      continuation: |-
+        up to Engine No. 8 964 971
+        | - (311911021 Starting motor 6 V (Bosch) .........sseseeeeeeee 1 Engine ~ 1.5 Liter
+        up to Engine No. H 0 183 372 7
+        |
+      min_conf: 7
   disagreements:
   - applicability
   confidence: needs checking
@@ -692,12 +751,12 @@ rows:
   row_order: 4
   key:
   key_prefix:
-  marker: "•"
+  marker:
   part_no: 113 911 023
   part_no_norm: '113911023'
   description: Starting motor 12 V (Bosch)
   quantity: '1'
-  applicability: up to Engine No.HO 183 372
+  applicability: "| up to Engine No. H 0 183 372"
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -740,16 +799,23 @@ rows:
       text: N - 143911023 Starting motor 12V (Bosch) ...............5.. 1 M620
       continuation: up to Engine No. H 0 183 372
       min_conf: 106
-  disagreements:
-  - part_no
-  - marker
-  - applicability
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '143911023'
+      description: Starting motor 12V (Bosch)
+      quantity: '1'
+      applicability: "| up to Engine No. H 0 183 372"
+      applicability_inline: false
+      type_and_model: M620 |
+      text: a - 143911023 Starting motor 12V (Bosch) ...............56. 1 M620 |
+      continuation: "| up to Engine No. H 0 183 372"
+      min_conf: 106
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  - marker_differs
-  - applicability_differs
+  - part_no_confirmed_elsewhere
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -765,11 +831,11 @@ rows:
   key: 1
   key_prefix:
   marker:
-  part_no: 211 911 023
-  part_no_norm: '211911023'
+  part_no: 241 911 023
+  part_no_norm: '241911023'
   description: Starting motor 12 V (Bosch)
   quantity: '1'
-  applicability: from Engine No.HO 183 373
+  applicability: ". . from Engine No. H 0 183 373"
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -811,13 +877,23 @@ rows:
       text: '1 241 911 023 Starting motor 12 V (Bosch) ..............0002: 1'
       continuation: "; from Engine No. H 0 183 373"
       min_conf: 384
-  disagreements:
-  - part_no
-  - applicability
-  confidence: needs checking
+    third:
+      key: 1
+      key_prefix:
+      marker:
+      part_no: 241 911023
+      description: Starting motor 12 V (Bosch)
+      quantity: '1'
+      applicability: ". . from Engine No. H 0 183 373"
+      applicability_inline: false
+      type_and_model: "."
+      text: 1-241 911023 Starting motor 12 V (Bosch) ...........0ceeeeee 1 .
+      continuation: ". . from Engine No. H 0 183 373"
+      min_conf: 450
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -879,6 +955,19 @@ rows:
       text: "- N 110183 = Nut, hex. M 8X1 DIN 934 (brass) .............. 1"
       continuation:
       min_conf: 378
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N110183
+      description: Nut, hex. M 8X1 DIN 934 (brass)
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "-~ N110183 Nut, hex. M 8X1 DIN 934 (brass) ..........-... 1"
+      continuation:
+      min_conf: 386
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -899,7 +988,7 @@ rows:
   marker:
   part_no: 111 911 105
   part_no_norm: '111911105'
-  description: Housing with field coils -
+  description: Housing with field coils
   quantity: '1'
   applicability: Starting motor AL/EED 0.4/6 L 4
   applicability_inline: false
@@ -949,14 +1038,26 @@ rows:
       text: "- 11.9911 105 Housing with field coils ~ ..........0eeeeeeeeee 9 1 :"
       continuation: Starting motor AL/EED 0.4/6 L 4 ~
       min_conf: 378
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '11911105'
+      description: Housing with field coils —
+      quantity: '1'
+      applicability: Starting motor AL/EED 0.4/6 L 4
+      applicability_inline: false
+      type_and_model:
+      text: ce - 11911105 Housing with field coils — ........... sees eens 1
+      continuation: Starting motor AL/EED 0.4/6 L 4
+      min_conf: 74
   disagreements:
   - part_no
-  - quantity
   confidence: needs checking
   confidence_reasons:
   - part_no_differs
   - bad_shape
-  - qty_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -974,7 +1075,7 @@ rows:
   marker: "•"
   part_no: 111 911 105 A
   part_no_norm: 111911105A
-  description: Housing with field coils, -
+  description: Housing with field coils,
   quantity: '1'
   applicability: Starting motors AL/EED 0.5/6 L 34;
   applicability_inline: false
@@ -1018,6 +1119,19 @@ rows:
       text: 2 =*111911105A = Housing with field coils ~ ......... cece e eee eee 1
       continuation: Starting motors AL/EED 0.5/6 L 34; oe
       min_conf: 378
+    third:
+      key: 2
+      key_prefix:
+      marker: "*"
+      part_no: 111911105A
+      description: Housing with field coils
+      quantity: '1'
+      applicability: ". Starting motors AL/EED 0.5/6 L 34;"
+      applicability_inline: false
+      type_and_model: coe
+      text: ": | 2 *111911105A Housing with field coils ~ ....... 0. cence ee neee 1"
+      continuation: ". Starting motors AL/EED 0.5/6 L 34; coe"
+      min_conf: 1
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1082,6 +1196,19 @@ rows:
       text: AL/EED 0.5/6 L 44; AL/EED 0.5/6 L 49 .
       continuation:
       min_conf: 878
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: ''
+      description: ae AL/EED 0.5/6 L 44; AL/EED 0.5/6 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: '| "'
+      text: ae AL/EED 0.5/6 L 44; AL/EED 0.5/6 L 49 | "
+      continuation:
+      min_conf: 199
   disagreements:
   - part_no
   confidence: needs checking
@@ -1104,7 +1231,7 @@ rows:
   marker: "•"
   part_no: 211 911 105 A
   part_no_norm: 211911105A
-  description: Housing with field coils -
+  description: Housing with field coils
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -1148,6 +1275,19 @@ rows:
       text: 3 *211911105A © Housing with field coils ~ .......... ccc eens 1
       continuation:
       min_conf: 375
+    third:
+      key: 3
+      key_prefix:
+      marker: "*"
+      part_no: 211911105A
+      description: "© Housing with field coils"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 3. -*211911105A © Housing with field coils ~ ............c ee eee ee 1
+      continuation:
+      min_conf: 389
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1212,6 +1352,19 @@ rows:
       text: Starting motors 111911 021 D; 113911 021A
       continuation:
       min_conf: 880
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111911 021
+      description: D; 113911021 A
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Starting motors 111911 021 D; 113911021 A
+      continuation:
+      min_conf: 849
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1229,7 +1382,7 @@ rows:
   row_order: 12
   key:
   key_prefix:
-  marker: "•"
+  marker:
   part_no: 111 911 115
   part_no_norm: '111911115'
   description: Field coil - Starting motor AL/EED 0.4/6 L
@@ -1276,14 +1429,30 @@ rows:
       text: "- 4119911115 Field coil ~ Starting motor AL/EED 0.4/6L4.... 1"
       continuation: "- og"
       min_conf: 375
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '411911115'
+      description: Field coil — Starting motor AL/EED 0.4/6L4
+      quantity: '1'
+      applicability: |-
+        "OR | a
+        |
+      applicability_inline: false
+      type_and_model:
+      text: "- 411911115 Field coil — Starting motor AL/EED 0.4/6L4.... 1"
+      continuation: |-
+        "OR | a
+        |
+      min_conf: 375
   disagreements:
   - part_no
-  - marker
   confidence: needs checking
   confidence_reasons:
   - part_no_differs
   - bad_shape
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1298,7 +1467,7 @@ rows:
   row_order: 13
   key: 4
   key_prefix:
-  marker: "•"
+  marker: "*"
   part_no: 111 911 115 A
   part_no_norm: 111911115A
   description: Field AL/EED coil - 0.5/6 Starting L 44; motors AL/EED AL/EED 0.5/6 L 0.5/6 49 L
@@ -1345,13 +1514,23 @@ rows:
       text: 8 4 111 917 115A Field coil — Starting motors AL/EED 0.5/6 L 34; ... 1
       continuation:
       min_conf: 121
-  disagreements:
-  - part_no
-  - marker
-  confidence: needs checking
+    third:
+      key: 4
+      key_prefix:
+      marker: "*"
+      part_no: 111911115A
+      description: Field coil — Starting motors AL/EED 0.5/6
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: "-"
+      text: 5 4 *111911115A Field coil — Starting motors AL/EED 0.5/6 34;... 1 -
+      continuation:
+      min_conf: 121
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1401,6 +1580,19 @@ rows:
       text: z - AL/EED 0.5/6 L 44; AL/EED 0.5/6 L 49
       continuation:
       min_conf: 121
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 2  ALEED 056 L
+      description: 44; AL/EED 0.5/6 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 2 , AL/EED 0.5/6 L 44; AL/EED 0.5/6 L 49
+      continuation:
+      min_conf: 121
   disagreements:
   - part_no
   confidence: needs checking
@@ -1421,7 +1613,7 @@ rows:
   row_order: 15
   key: 3
   key_prefix:
-  marker: "•"
+  marker:
   part_no: 113 911 115
   part_no_norm: '113911115'
   description: Field coil- Starting motors
@@ -1468,13 +1660,25 @@ rows:
       text: 3 = 413911115 Field coil’— Starting motors ............e00e00. 1
       continuation:
       min_conf: 125
+    third:
+      key: 8
+      key_prefix:
+      marker:
+      part_no: '443944115'
+      description: Field coil — Starling motors
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: Oe
+      text: 8 443-944-115 Field coil — Starling motors ..............00000. 1 Oe
+      continuation:
+      min_conf: 69
   disagreements:
   - part_no
-  - marker
   confidence: needs checking
   confidence_reasons:
   - part_no_differs
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1542,6 +1746,21 @@ rows:
       text: E AL/EEF 0.5/6 L 1; 113911 021B
       continuation: '3'
       min_conf: 122
+    third:
+      key: 1
+      key_prefix:
+      marker:
+      part_no: 113911 0218
+      description:
+      quantity:
+      applicability: "; c) : ‘"
+      applicability_inline: false
+      type_and_model: |-
+        2
+        »
+      text: "— &£ | AL/EEF 0.5/6 1 1; 113911 0218 | 2"
+      continuation: "; c) : ‘ »"
+      min_conf: 5
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1612,6 +1831,19 @@ rows:
       text: 3 5 113 911115A Field coil — Starting motor 211 911023 .......... 1 ,
       continuation: z=
       min_conf: 120
+    third:
+      key: 5
+      key_prefix:
+      marker:
+      part_no: 193911115A
+      description: Field coil ~ Starting motor 211911023
+      quantity: '1'
+      applicability: "."
+      applicability_inline: false
+      type_and_model:
+      text: "; 5 193911115A Field coil ~ Starting motor 211911023 .......... 1,"
+      continuation: "."
+      min_conf: 120
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1676,6 +1908,19 @@ rows:
       text: "- 311 911115 Field coil ~- Starting motors ............ ence eens 1"
       continuation:
       min_conf: 375
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 311 911115
+      description: Field coil ~ Starting motors
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 311 911115 Field coil ~ Starting motors ...........0 eee eeees 1"
+      continuation:
+      min_conf: 375
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1728,6 +1973,19 @@ rows:
       continuation:
       min_conf: 880
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 311 911 021
+      description: 131 911 021
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: AL/EGF 0.6/6 L (5/1); 311 911 021; 131 911 021
+      continuation:
+      min_conf: 880
+    third:
       key:
       key_prefix:
       marker:
@@ -1804,6 +2062,19 @@ rows:
       text: N 109991 Screw, countersunk head AM 1013.5 DIN 63 ...
       continuation:
       min_conf: 527
+    third:
+      key: 6
+      key_prefix:
+      marker:
+      part_no: N109991
+      description: Screw, countersunk head AM 10x 13.5 DIN
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 6 N109991_ Screw, countersunk head AM 10x 13.5 DIN 63 ... 4
+      continuation:
+      min_conf: 371
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1824,7 +2095,7 @@ rows:
   marker: "•"
   part_no: 111 911 145
   part_no_norm: '111911145'
-  description: Hook bolt -
+  description: Hook bolt
   quantity: '2'
   applicability: Starting motors AL/EED 0.4/6 L 4;
   applicability_inline: false
@@ -1868,6 +2139,19 @@ rows:
       text: 7 *111 911145 a Coke) <i ols) | Re a 2
       continuation: Starting motors AL/EED 0.4/6 L 4;
       min_conf: 291
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 111 911145
+      description: Hook bolt — 2.0
+      quantity: '2'
+      applicability: Starting motors AL/EED 0.4/6 L 4;
+      applicability_inline: false
+      type_and_model:
+      text: "*111 911145 Hook bolt — 2.0... ck cece cence ee en eas 2"
+      continuation: Starting motors AL/EED 0.4/6 L 4;
+      min_conf: 409
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1932,11 +2216,23 @@ rows:
       text: AL/EED 0.5/6 L 34; AL/EED 0.5/6 L 44;
       continuation:
       min_conf: 794
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: ALEED 056 L
+      description: 34; AL/EED 0.5/6 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: AL/EED 0.5/6 L 34; AL/EED 0.5/6 L 44;
+      continuation:
+      min_conf: 795
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1998,11 +2294,23 @@ rows:
       text: AL/EED 0.5/6 L 49
       continuation:
       min_conf: 794
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: ALEED 056 L
+      description: '49'
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: AL/EED 0.5/6 L 49
+      continuation:
+      min_conf: 795
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2064,6 +2372,19 @@ rows:
       text: 8 N 12 2341 Spring washer B 7 DIN 137 ...........-eeeae eee 3
       continuation:
       min_conf: 290
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 122341
+      description: Spring washer B 7 DIN 137
+      quantity: '3'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 122341 Spring washer B 7 DIN 137 ........ ++. +eeeeeeee 3
+      continuation:
+      min_conf: 439
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2084,7 +2405,7 @@ rows:
   marker:
   part_no: N 11 007 1
   part_no_norm: N110071
-  description: Nut, h~x. M 7 DIN 934
+  description: Nut, hex. M 7 DIN 934
   quantity: '3'
   applicability:
   applicability_inline: false
@@ -2128,6 +2449,19 @@ rows:
       text: 9 N 110071 = Nut, hex. M7 DIN 934 ..........000eeeeeeee we 3
       continuation:
       min_conf: 289
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 110071
+      description: "= Nut, hex. M7 DIN 934"
+      quantity: '3'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 110071 = Nut, hex. M7 DIN 934 .........ccceceeceeeeeee 3
+      continuation:
+      min_conf: 446
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2192,11 +2526,23 @@ rows:
       text: "= *413 911145 Bolt — Housing for starting motors ...........5.. 2"
       continuation:
       min_conf: 291
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 113 911145
+      description: Bolt — Housing for starting motors
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: "|"
+      text: "*113 911145 Bolt — Housing for starting motors .............. 2 |"
+      continuation:
+      min_conf: 408
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2256,6 +2602,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: AL/EEF 0.5/6 L 1; 113 911 0218
+      continuation:
+      min_conf: 790
+    third:
+      key: 1
+      key_prefix:
+      marker:
+      part_no: 113911 021 B
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: AL/EEF 0.5/6 L 1; 113.911 021 B
       continuation:
       min_conf: 790
   disagreements:
@@ -2325,6 +2684,19 @@ rows:
       text: 10 113911 145A = Bolt — Housing for starting motor 211 911023 .... 2
       continuation:
       min_conf: 276
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113911 145A
+      description: Bolt — Housing for starting motor 211911023
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 113911 145A Bolt — Housing for starting motor 211911023 .... 2
+      continuation:
+      min_conf: 450
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2389,6 +2761,19 @@ rows:
       text: 11 N 11 5231 Washer A 5.3 DIN 125 ........-.. 22.002 eeneeee 2
       continuation:
       min_conf: 277
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 115231
+      description: Washer A 5.3 DIN 125
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 115231 Washer A 5.3 DIN 125 .............cceeeeaeees 2
+      continuation:
+      min_conf: 444
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2453,6 +2838,19 @@ rows:
       text: "— = *211911 145 Bolt M 7 — Housing for sfarting motors ......... 2 —"
       continuation:
       min_conf: 290
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 211 911 145
+      description: Bolt M 7 — Housing for starting motors
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: a
+      text: "*211 911 145 Bolt M 7 — Housing for starting motors ......... 2 a"
+      continuation:
+      min_conf: 407
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2517,6 +2915,19 @@ rows:
       text: "; 211 911021/111 911021D/113 911021A"
       continuation:
       min_conf: 563
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211911 021111
+      description: 911021 D/113 911021A
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211911 021/111 911021 D/113 911021A
+      continuation:
+      min_conf: 787
   disagreements:
   - part_no
   confidence: needs checking
@@ -2583,6 +2994,19 @@ rows:
       text: "- - N 122341 Spring washer B 7 DIN 137 ........00.ce0eeeeee 2"
       continuation:
       min_conf: 288
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 12 234 1
+      description: Spring washer B 7 DIN 137
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 12 234 1 Spring washer B 7 DIN 137 ...........-0000008- 2
+      continuation:
+      min_conf: 443
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2647,6 +3071,19 @@ rows:
       text: 12 211911 145A Bolt M5 —~ Housing for starting motor 113911021A 2
       continuation:
       min_conf: 279
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211911145'
+      description: Bolt M 5 —Housing for starting motor 113911021A
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211911145 Bolt M 5 —Housing for starting motor 113911021A 2
+      continuation:
+      min_conf: 501
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2711,6 +3148,19 @@ rows:
       text: 13 N 11 523 1 Washer A 5.3 DIN 125 ..........00ee ees peeves 2
       continuation:
       min_conf: 279
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 115231
+      description: "© Washer A 5.3 DIN 125"
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 115231 © Washer A 5.3 DIN 125 ........sceceeeeeeeeeeee 2
+      continuation:
+      min_conf: 445
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2775,6 +3225,19 @@ rows:
       text: "- 311 911 145 Bolt ~ Housing for starting motors .............. 2"
       continuation:
       min_conf: 289
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 311 914145
+      description: Bolt ~ Housing for starting motors
+      quantity: '2'
+      applicability: "|"
+      applicability_inline: false
+      type_and_model:
+      text: 311 914.145 Bolt ~ Housing for starting motors .............. 2
+      continuation: "|"
+      min_conf: 414
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2839,6 +3302,19 @@ rows:
       text: "; AL/EGF 0.6/6 L (5/1); 311 911 021"
       continuation:
       min_conf: 603
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 311 911 021
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- AL/EGF 0.6/6 L (5/1); 311 911 021"
+      continuation:
+      min_conf: 598
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2903,6 +3379,19 @@ rows:
       text: "- N 11 5241 Washer A 6.4 DIN 125 ..........0.. 000 eevee 2"
       continuation:
       min_conf: 289
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 115241
+      description: Washer A 6.4 DIN 125
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 115241 Washer A 6.4 DIN 125 .........ccec eevee eens 2
+      continuation:
+      min_conf: 444
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2920,7 +3409,7 @@ rows:
   row_order: 18
   key: 14
   key_prefix:
-  marker: "•"
+  marker: "*"
   part_no: 211 911 205
   part_no_norm: '211911205'
   description: End plate with carbon· brushes - Starting motors
@@ -2967,11 +3456,23 @@ rows:
       text: 14 211.911 205 End plate with carbon brushes — Starting motors 1
       continuation:
       min_conf: 273
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 211 911 205
+      description: End plate with carbon brushes - Starting motors
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "*211 911 205 End plate with carbon brushes - Starting motors 1"
+      continuation:
+      min_conf: 405
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3033,6 +3534,19 @@ rows:
       text: 211911021/111911021D/113 911021A
       continuation:
       min_conf: 979
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211911 021111911021D113
+      description: 911021A
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211911 021/111911021D/113 911021A
+      continuation:
+      min_conf: 786
   disagreements:
   - part_no
   confidence: needs checking
@@ -3056,7 +3570,7 @@ rows:
   marker: "*"
   part_no: 113 911 209 A
   part_no_norm: 113911209A
-  description: Brush holder plate for starling motors
+  description: Brush holder plate for starting motors
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -3100,6 +3614,19 @@ rows:
       text: "- *113911 209A ~~ Brush holder plate for starting motors ........... 1"
       continuation:
       min_conf: 287
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113911 209A
+      description: "— Brush holder plate for starting mofors"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "“113911 209A — Brush holder plate for starting mofors ........... 1"
+      continuation:
+      min_conf: 438
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3164,6 +3691,19 @@ rows:
       text: ". AL/EEF 0.5 /6 L 1; 113 911 021 B; “"
       continuation:
       min_conf: 597
+    third:
+      key: 1
+      key_prefix:
+      marker:
+      part_no: 113 911 021
+      description: B;
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: a
+      text: AL/EEF 0.5 /6 L 1; 113 911 021 B; a
+      continuation:
+      min_conf: 788
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3186,7 +3726,7 @@ rows:
   part_no_norm: '311911021'
   description: 113 911 023;
   quantity:
-  applicability:
+  applicability: 131 911 021
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -3199,7 +3739,7 @@ rows:
   - 697
   - 2198
   - 2421
-  - 2286
+  - 2323
   bbox_source: tesseract
   readings:
     pdf_text:
@@ -3222,11 +3762,29 @@ rows:
       part_no: 311 911 021
       description: 113 911 023;
       quantity:
-      applicability:
+      applicability: 131 911 021
       applicability_inline: false
       type_and_model: wo
       text: AL/EGF 6/6 L (5/1); 311 911 021; 113 911 023; wo
-      continuation:
+      continuation: 131 911 021
+      min_conf: 795
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 311 911 021
+      description: 113 911 023;
+      quantity:
+      applicability: 131 911 021
+      applicability_inline: false
+      type_and_model: |-
+        co
+        .
+        .
+      text: AL/EGF 6/6 L (5/1); 311 911 021; 113 911 023; co
+      continuation: |-
+        .
+        131 911 021 .
       min_conf: 795
   disagreements: []
   confidence: readings agree
@@ -3260,11 +3818,11 @@ rows:
   position: ill52-k1
   position_status: suggested
   bbox_px:
-  - 698
-  - 2244
+  - 697
+  - 2245
   - 2421
-  - 2323
-  bbox_source: tesseract
+  - 2329
+  bbox_source: pdf_text
   readings:
     pdf_text:
       key:
@@ -3280,21 +3838,10 @@ rows:
       continuation:
       min_conf: 788
     tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 131 911 021
-      description:
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 131 911 021
-      continuation:
-      min_conf: 753
   disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
+  confidence: needs checking
+  confidence_reasons:
+  - only_text_layer
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3356,6 +3903,19 @@ rows:
       text: 15 113911209B —_ Brush holder plate — Starting motor 211911023... 1
       continuation:
       min_conf: 278
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113911 209B
+      description: "= Brush holder plate — Starting motor 211 911023 .."
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 113911 209B = Brush holder plate — Starting motor 211 911023 .. 1
+      continuation:
+      min_conf: 447
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3374,9 +3934,9 @@ rows:
   key: 16
   key_prefix:
   marker: "*"
-  part_no: 111 911 213 A
-  part_no_norm: 111911213A
-  description: Commutator end bearing bush -
+  part_no: 411 911 213 A
+  part_no_norm: 411911213A
+  description: Commutator end bearing bush
   quantity: '1'
   applicability: Starting motors AUEED 0.4/6 L 4;
   applicability_inline: false
@@ -3420,13 +3980,25 @@ rows:
       text: 16 9 *411911213A = Commutator end bearing bush — ............... 1
       continuation: Starting motors AL/EED 0.4/6 L 4;
       min_conf: 278
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 411911 213A
+      description: "=Commutator end bearing bush —"
+      quantity: '1'
+      applicability: Starting mofors AL/EED 0.4/6 L 4;
+      applicability_inline: false
+      type_and_model:
+      text: "*411911 213A =Commutator end bearing bush — ..............-- 1"
+      continuation: Starting mofors AL/EED 0.4/6 L 4;
+      min_conf: 437
   disagreements:
-  - part_no
   - key
   confidence: needs checking
   confidence_reasons:
-  - part_no_differs
   - key_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3444,7 +4016,7 @@ rows:
   marker:
   part_no: ALEED 056 L
   part_no_norm: ALEED056L
-  description: 34; AUEED 0.5/6 L
+  description: 34; AL/EED 0.5/6 L
   quantity:
   applicability:
   applicability_inline: false
@@ -3488,11 +4060,23 @@ rows:
       text: AL/EED 0.5/6 L 34; AL/EED 0.5/6 L 44;
       continuation:
       min_conf: 794
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: ALEED 056 L
+      description: 34; AL/EED 0.5/6 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 'AL/EED 0.5/6 L 34; AL/EED 0.5/6 L 44:'
+      continuation:
+      min_conf: 794
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3554,11 +4138,23 @@ rows:
       text: AL/EED 0.5/6 L 49; AL/EEF 0.5/6 L 1;
       continuation:
       min_conf: 792
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: ALEED 056 L
+      description: 49; AL/EEF 0.5/6 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: AL/EED 0.5/6 L 49; AL/EEF 0.5/6 L 1;
+      continuation:
+      min_conf: 792
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3618,6 +4214,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 113 911 021 B; AL/EGF 0.6/6 L (5/1); 311 911 021;
+      continuation:
+      min_conf: 754
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 131 911021
+      description: 911 021 B; 211 AL/EGF 911 023 0.6/6L (SIN); 311911 021;
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 113 131 911021; 911 021 B; 211 AL/EGF 911 023 0.6/6L (SIN); 311911 021;
       continuation:
       min_conf: 754
   disagreements: []
@@ -3701,9 +4310,9 @@ rows:
   row_order: 30
   key: 17
   key_prefix:
-  marker: "•"
-  part_no: 211 911 113
-  part_no_norm: '211911113'
+  marker: "*"
+  part_no: 211 911 213
+  part_no_norm: '211911213'
   description: Bush - End plate 211 911 205
   quantity: '1'
   applicability:
@@ -3748,13 +4357,23 @@ rows:
       text: '17 #211 911 213 Bush — End plate 211911205 ......... cee ee eee 1'
       continuation:
       min_conf: 278
-  disagreements:
-  - part_no
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 211 911 213
+      description: Bush — End plate 211911205
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "*211 911 213 Bush — End plate 211911205 ......... 0. cece eee 1"
+      continuation:
+      min_conf: 405
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3772,7 +4391,7 @@ rows:
   marker: "*"
   part_no: 111 911 215 A
   part_no_norm: 111911215A
-  description: Carbon brush -
+  description: Carbon brush
   quantity: '4'
   applicability: Starting motors AL'EED 0.4/6 L 4;
   applicability_inline: false
@@ -3816,11 +4435,23 @@ rows:
       text: '18 #111911 215A = Carbon brush — .............., beeen eeeeeeee . 4'
       continuation: Starting motors AL/EED 0.4/6 L 4;
       min_conf: 278
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 111911  215A
+      description: "= Carbon brush —"
+      quantity: '4'
+      applicability: Starting motors AL/EED 0.4/6 L 4;
+      applicability_inline: false
+      type_and_model:
+      text: "*111911 | 215A = Carbon brush — 2... ccc cece cere caer ee teeee 4"
+      continuation: Starting motors AL/EED 0.4/6 L 4;
+      min_conf: 437
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3838,7 +4469,7 @@ rows:
   marker:
   part_no: AUEED 056 L
   part_no_norm: AUEED056L
-  description: 34; AUEED 0.5/6 L
+  description: 34; AL/EED 0.5/6 L
   quantity:
   applicability:
   applicability_inline: false
@@ -3870,6 +4501,19 @@ rows:
       continuation:
       min_conf: 791
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: ALEED 056 L
+      description: 34; AL/EED 0.5/6 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: AL/EED 0.5/6 L 34; AL/EED 0.5/6 L 44;
+      continuation:
+      min_conf: 791
+    third:
       key:
       key_prefix:
       marker:
@@ -3949,11 +4593,23 @@ rows:
       text: AL/EED 0.5/6 L 49
       continuation:
       min_conf: 791
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: ALEED 056 L
+      description: '49'
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: AL/EED 0.5/6 L 49
+      continuation:
+      min_conf: 791
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3971,7 +4627,7 @@ rows:
   marker:
   part_no: 111 911 215 A
   part_no_norm: 111911215A
-  description: Carbon brush - Starling motors
+  description: Carbon brush - Starting motors
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -4015,6 +4671,19 @@ rows:
       text: 19 111911215A Carbon brush — Starting motors
       continuation:
       min_conf: 367
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111911215A
+      description: Carbon brush — Starting motors
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: '111911215A Carbon brush — Starting motors .........e.eee:'
+      continuation:
+      min_conf: 589
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4077,6 +4746,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 211 911 021; 111 911021 D
+      continuation:
+      min_conf: 840
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 911 021
+      description: 111911 021 D
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211 911 021; 111911 021 D
       continuation:
       min_conf: 840
   disagreements: []
@@ -4147,6 +4829,19 @@ rows:
       text: "- 111 911 215B Carbon brush — Starting motors AL/EEF 0.5/6 L 1: 4"
       continuation:
       min_conf: 379
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111911 215B
+      description: "= Carbon brush — Starting motors AL/EEF 0. 5/6 L"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 111.911 215B = Carbon brush — Starting motors AL/EEF 0. 5/6 L 1;
+      continuation:
+      min_conf: 536
   disagreements:
   - quantity
   confidence: needs checking
@@ -4213,6 +4908,19 @@ rows:
       text: 113 911 021 B; AL/EGF 0.6/6 L (5/1);
       continuation:
       min_conf: 846
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 911 021
+      description: B; AL/EGF 0.6/6 L (5/1);
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "| 113 911 021 B; AL/EGF 0.6/6 L (5/1);"
+      continuation:
+      min_conf: 595
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4265,6 +4973,19 @@ rows:
       continuation:
       min_conf: 842
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 311 911 021
+      description: 131 911 021
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 311 911 021; 131 911 021
+      continuation:
+      min_conf: 842
+    third:
       key:
       key_prefix:
       marker:
@@ -4341,11 +5062,23 @@ rows:
       text: 20 111911215 = Carbon brush — Starting motors ........6... 000. x
       continuation:
       min_conf: 366
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111911215C
+      description: "| Carbon brush — Starting motors"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 111.911215C | Carbon brush — Starting motors ..........+-2055
+      continuation:
+      min_conf: 589
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4407,6 +5140,19 @@ rows:
       text: ". AL/EEF 0,.8/12 L 1; 113 911 023; 211 911 023"
       continuation:
       min_conf: 712
+    third:
+      key: 1
+      key_prefix:
+      marker:
+      part_no: 113 911 023
+      description: 211 911 023
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: AL/EEF 0.8/12 L 1; 113 911 023; 211 911 023
+      continuation:
+      min_conf: 878
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4427,7 +5173,7 @@ rows:
   marker:
   part_no: 211 911 215
   part_no_norm: '211911215'
-  description: Carbon brush - Starling motor 113 911 021 A
+  description: Carbon brush - Starting motor 113 911 021 A
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -4471,6 +5217,19 @@ rows:
       text: "- 211 911 215 Carbon brush - Starting motor 113 911021A.... 2"
       continuation:
       min_conf: 373
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211911215'
+      description: Carbon brush — Starting motor 113911021A
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211911215 Carbon brush — Starting motor 113911021A ....
+      continuation:
+      min_conf: 567
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4535,11 +5294,23 @@ rows:
       text: 210-111. 911 219 Spring —Brush ..........00eceee sree eee eeaeees 4
       continuation: Starting motors AL/EED 0.4/6 L 4;
       min_conf: 437
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111911 219
+      description: Spring — Brush
+      quantity:
+      applicability: ": Starting motors AL/EED 0.4/6 L 4;"
+      applicability_inline: false
+      type_and_model:
+      text: 111.911 219 Spring — Brush ..........0.cecece eect eesaeees
+      continuation: ": Starting motors AL/EED 0.4/6 L 4;"
+      min_conf: 527
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4601,11 +5372,23 @@ rows:
       text: AL/EED 0.5/6 L 34; AL/EED 0.5/6 L 44;
       continuation:
       min_conf: 880
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: ALEED 056 L
+      description: 34; AL/EED 0.5/6 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: AL/EED 0.5/6 L 34; AL/EED 0.5/6 L 44;
+      continuation:
+      min_conf: 880
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4667,6 +5450,19 @@ rows:
       text: AL/EED 0.5/6 L 49
       continuation:
       min_conf: 879
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: ALEED 056 L
+      description: '49'
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: AL/EED 0.5/6 L 49
+      continuation:
+      min_conf: 879
   disagreements:
   - part_no
   confidence: needs checking
@@ -4690,7 +5486,7 @@ rows:
   marker:
   part_no: 113 911 219
   part_no_norm: '113911219'
-  description: Spring - Brush for starti,ng motors AL/EEF 0.5/6 L
+  description: Spring - Brush for starting motors AL/EEF 0.5/6 L
   quantity:
   - '1'
   - '4'
@@ -4738,6 +5534,19 @@ rows:
       text: "- 113911219 Spring — Brush for starting motors AL/EEF 0.5/6L1; 4"
       continuation:
       min_conf: 377
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 911 219
+      description: Spring ~ Brush for starting motors AL/EEF 0.5/6L1;
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 113 911 219 Spring ~ Brush for starting motors AL/EEF 0.5/6L1;
+      continuation:
+      min_conf: 503
   disagreements:
   - quantity
   confidence: needs checking
@@ -4804,6 +5613,19 @@ rows:
       text: "; AL/EGF 0.6/6 L (5/1); 113 911 021 B;"
       continuation:
       min_conf: 563
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 911 021
+      description: B;
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: AL/EGF 0.6/6 L (5/1); 113 911 021 B;
+      continuation:
+      min_conf: 880
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4868,6 +5690,19 @@ rows:
       text: 311 911 021; 131 911 021
       continuation:
       min_conf: 840
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 311911 024
+      description: 131 911 021
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 311.911 024; 131 911 021
+      continuation:
+      min_conf: 875
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4932,6 +5767,19 @@ rows:
       text: 22. 113911 219A Spring — Brush for starting motor 211 911023 .... 2
       continuation:
       min_conf: 384
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113911219A
+      description: "| Spring — Brush for starfing motor 211 911023"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 113911219A | Spring — Brush for starfing motor 211 911023 ....
+      continuation:
+      min_conf: 588
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4952,7 +5800,7 @@ rows:
   marker:
   part_no: 211 911 219
   part_no_norm: '211911219'
-  description: Spring - Brush 21191121S
+  description: Spring - Brush 211911215
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -4996,6 +5844,19 @@ rows:
       text: 23 211 911 219 Spring — Brush 211911215 ............ deeveees 2
       continuation:
       min_conf: 364
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 911 219
+      description: Spring — Brush 211911215 1.2
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211 911 219 Spring — Brush 211911215 1.2... . cence eevee
+      continuation:
+      min_conf: 499
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5060,6 +5921,19 @@ rows:
       text: 24 N 10 6951 Screw, cheese head AM 4%6 DIN 84 galvanized 2
       continuation:
       min_conf: 364
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 10695 1
+      description: Screw, cheese head AM 4%6 DIN 84 galvanized
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 10695 1 Screw, cheese head AM 4%6 DIN 84 galvanized
+      continuation:
+      min_conf: 531
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5124,6 +5998,19 @@ rows:
       text: 25 N 120041 Lock washer B 4 DIN 127 .........e.. se eeeeeee 2
       continuation:
       min_conf: 365
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 12 004 1
+      description: Lock washer 8 4 DIN 127
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 12 004 1 Lock washer 8 4 DIN 127 .........c.--eeee-
+      continuation:
+      min_conf: 529
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5188,6 +6075,19 @@ rows:
       text: "- 211 911 231 Insulating plate ~ Starting motor 113911021A... 2"
       continuation:
       min_conf: 375
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 911 231
+      description: Insulating plate ~ Starting motor 113 911021 A
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211 911 231 Insulating plate ~ Starting motor 113 911021 A
+      continuation:
+      min_conf: 500
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5208,7 +6108,7 @@ rows:
   marker:
   part_no: 111 911 235
   part_no_norm: '111911235'
-  description: End cap for commutator bearing -
+  description: End cap for commutator bearing
   quantity: '1'
   applicability: Starting motors AL/EEO 0.4/6 L 4;
   applicability_inline: false
@@ -5252,6 +6152,23 @@ rows:
       text: 26 111 911 235 End cap for commutator bearing — ............- 1
       continuation: Starting motors AL/EED 0.4/6 L 4;
       min_conf: 363
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 911 235
+      description: End cap for commutator bearing
+      quantity:
+      applicability: |-
+        ,
+        . Starting motors AL/EED 0.4/6 L 4;
+      applicability_inline: false
+      type_and_model:
+      text: 111 911 235 End cap for commutator bearing ~ ...........
+      continuation: |-
+        ,
+        . Starting motors AL/EED 0.4/6 L 4;
+      min_conf: 498
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5316,6 +6233,19 @@ rows:
       text: AL/EED 0.5/6 L 34; AL/EED 0.5/6 L 44;
       continuation:
       min_conf: 878
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: ALEED 056 L
+      description: 34; AL/EED 0.5/6 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: AL/EED 0.5/6 L 34; AL/EED 0.5/6 L 44;
+      continuation:
+      min_conf: 879
   disagreements:
   - part_no
   confidence: needs checking
@@ -5383,11 +6313,23 @@ rows:
       text: AL/EED 0.5/6 L 49
       continuation:
       min_conf: 877
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: ALEED 056 L
+      description: '49'
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: AL/EED 0.5/6 L 49
+      continuation:
+      min_conf: 877
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5449,6 +6391,19 @@ rows:
       text: 27 N 10704 2 Screw, cheese head AM 510 DIN 84 seen a eeeee 2
       continuation: ". high-polish galvanized"
       min_conf: 363
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 10704 2
+      description: Screw, cheese head AM 510 DIN
+      quantity:
+      applicability: high-polish galvanized
+      applicability_inline: false
+      type_and_model:
+      text: N 10704 2 Screw, cheese head AM 510 DIN 84 .......
+      continuation: high-polish galvanized
+      min_conf: 527
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5469,9 +6424,11 @@ rows:
   marker:
   part_no: 113 911 235
   part_no_norm: '113911235'
-  description: Commutator bearing -
+  description: Commutator bearing
   quantity: '1'
-  applicability: Starling motors AL/EEF 0.5/6 L 1; 113 911 021 B;
+  applicability: |-
+    Starling motors AL/EEF 0.5/6 L 1; 113 911 021 B;
+    211 911 023
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -5484,7 +6441,7 @@ rows:
   - 290
   - 2239
   - 2422
-  - 2389
+  - 2427
   bbox_source: tesseract
   readings:
     pdf_text:
@@ -5494,11 +6451,15 @@ rows:
       part_no: 113 911 235
       description: Commutator bearing -
       quantity: '1'
-      applicability: Starling motors AL/EEF 0.5/6 L 1; 113 911 021 B;
+      applicability: |-
+        Starling motors AL/EEF 0.5/6 L 1; 113 911 021 B;
+        211 911 023
       applicability_inline: false
       type_and_model:
       text: "'--· 28 113 911 235 Commutator bearing - ....................... 1"
-      continuation: Starling motors AL/EEF 0.5/6 L 1; 113 911 021 B;
+      continuation: |-
+        Starling motors AL/EEF 0.5/6 L 1; 113 911 021 B;
+        211 911 023
       min_conf: 112
     tesseract:
       key: 28
@@ -5507,12 +6468,33 @@ rows:
       part_no: 113911 235
       description: Commutator bearing —
       quantity: '1'
-      applicability: Starting motors AL/EEF 0.5/6 L 1; 113 911 021 B;
+      applicability: |-
+        Starting motors AL/EEF 0.5/6 L 1; 113 911 021 B;
+        211 911 023
       applicability_inline: false
       type_and_model:
       text: "“28 = 113911 235 Commutator bearing — .......0..0cecee eee eees 1"
-      continuation: Starting motors AL/EEF 0.5/6 L 1; 113 911 021 B;
+      continuation: |-
+        Starting motors AL/EEF 0.5/6 L 1; 113 911 021 B;
+        211 911 023
       min_conf: 351
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 911 235
+      description: Commutator bearing —
+      quantity:
+      applicability: |-
+        Starting motors AL/EEF 0.5/6 L 1; 113 911 021 B;
+        211 911 023
+      applicability_inline: false
+      type_and_model:
+      text: 113 911 235 Commutator bearing — ........ 00. c cece ee eee
+      continuation: |-
+        Starting motors AL/EEF 0.5/6 L 1; 113 911 021 B;
+        211 911 023
+      min_conf: 498
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5528,70 +6510,6 @@ rows:
   printed_page: 9-31
   pdf_page: 602
   row_order: 25
-  key:
-  key_prefix:
-  marker:
-  part_no: 211 911 023
-  part_no_norm: '211911023'
-  description:
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill52-k28
-  position_status: suggested
-  bbox_px:
-  - 782
-  - 2347
-  - 2422
-  - 2427
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 211 911 023
-      description:
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 211 911 023
-      continuation:
-      min_conf: 838
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 211 911 023
-      description:
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 211 911 023
-      continuation:
-      min_conf: 838
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '52'
-  cross_edition: not_available
-- id: ill52-9-31-26
-  edition: vw-tpl-1963-08
-  printed_page: 9-31
-  pdf_page: 602
-  row_order: 26
   key: 29
   key_prefix:
   marker:
@@ -5641,6 +6559,19 @@ rows:
       text: 29 211 911 235 Sealing cap — Starling motors .........00.0ceeee
       continuation:
       min_conf: 361
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 911 235
+      description: Sealing cap — Starting MOLOTS oo cece cece cece ees
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211 911 235 Sealing cap — Starting MOLOTS oo cece cece cece ees
+      continuation:
+      min_conf: 495
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5651,11 +6582,11 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
-- id: ill52-9-31-27
+- id: ill52-9-31-26
   edition: vw-tpl-1963-08
   printed_page: 9-31
   pdf_page: 602
-  row_order: 27
+  row_order: 26
   key:
   key_prefix:
   marker:
@@ -5705,9 +6636,110 @@ rows:
       text: 211.911 021; 111 911 021 D; 113 911 021A
       continuation:
       min_conf: 872
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 911 021
+      description: 111 911 021 D; 113 911 021A
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211 911 021; 111 911 021 D; 113 911 021A
+      continuation:
+      min_conf: 837
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '52'
+  cross_edition: not_available
+- id: ill52-9-31-27
+  edition: vw-tpl-1963-08
+  printed_page: 9-31
+  pdf_page: 602
+  row_order: 27
+  key:
+  key_prefix:
+  marker:
+  part_no: 311 911 235
+  part_no_norm: '311911235'
+  description: Commutator bearing
+  quantity: '1'
+  applicability: |-
+    Starting motors AL/EGF 0.6/6 L (5/1 ); 311 911 021;
+    131 911 021
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill52-k29
+  position_status: suggested
+  bbox_px:
+  - 331
+  - 2581
+  - 2422
+  - 2756
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 311 911 235
+      description: Commutator bearing -
+      quantity: '1'
+      applicability: |-
+        Starting motors AL/EGF 0.6/6 L (5/1 ); 311 911 021;
+        131 911 021
+      applicability_inline: false
+      type_and_model:
+      text: 311 911 235 Commutator bearing - ...•••................. 1
+      continuation: |-
+        Starting motors AL/EGF 0.6/6 L (5/1 ); 311 911 021;
+        131 911 021
+      min_conf: 496
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 311 941 235
+      description: Commutator bearing —
+      quantity: '1'
+      applicability: |-
+        Starting motors AL/EGF 0.6/6 L (5/1); 311 911 021;
+        131 911 021
+      applicability_inline: false
+      type_and_model:
+      text: "- 311 941 235 Commutator bearing — ......-. 0-0 eee eens eae 1"
+      continuation: |-
+        Starting motors AL/EGF 0.6/6 L (5/1); 311 911 021;
+        131 911 021
+      min_conf: 371
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '311911235'
+      description: Commutator bearing —
+      quantity:
+      applicability: Starting mofors AL/EGF 0.6/6 L (5/1); 311911 021;
+      applicability_inline: false
+      type_and_model:
+      text: 311911235 Commutator bearing — .......0-ccececaceeuees
+      continuation: Starting mofors AL/EGF 0.6/6 L (5/1); 311911 021;
+      min_conf: 565
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons:
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5723,139 +6755,9 @@ rows:
   key:
   key_prefix:
   marker:
-  part_no: 311 911 235
-  part_no_norm: '311911235'
-  description: Commutator bearing -
-  quantity: '1'
-  applicability: Starting motors AL/EGF 0.6/6 L (5/1 ); 311 911 021;
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill52-k29
-  position_status: suggested
-  bbox_px:
-  - 331
-  - 2581
-  - 2422
-  - 2719
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311 911 235
-      description: Commutator bearing -
-      quantity: '1'
-      applicability: Starting motors AL/EGF 0.6/6 L (5/1 ); 311 911 021;
-      applicability_inline: false
-      type_and_model:
-      text: 311 911 235 Commutator bearing - ...•••................. 1
-      continuation: Starting motors AL/EGF 0.6/6 L (5/1 ); 311 911 021;
-      min_conf: 496
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311 941 235
-      description: Commutator bearing —
-      quantity: '1'
-      applicability: Starting motors AL/EGF 0.6/6 L (5/1); 311 911 021;
-      applicability_inline: false
-      type_and_model:
-      text: "- 311 941 235 Commutator bearing — ......-. 0-0 eee eens eae 1"
-      continuation: Starting motors AL/EGF 0.6/6 L (5/1); 311 911 021;
-      min_conf: 371
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '52'
-  cross_edition: not_available
-- id: ill52-9-31-29
-  edition: vw-tpl-1963-08
-  printed_page: 9-31
-  pdf_page: 602
-  row_order: 29
-  key:
-  key_prefix:
-  marker:
-  part_no: 131 911 021
-  part_no_norm: '131911021'
-  description:
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill52-k29
-  position_status: suggested
-  bbox_px:
-  - 782
-  - 2677
-  - 2422
-  - 2756
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 131 911 021
-      description:
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 131 911 021
-      continuation:
-      min_conf: 836
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 131 911 021
-      description:
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 131 911 021
-      continuation:
-      min_conf: 836
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '52'
-  cross_edition: not_available
-- id: ill52-9-31-30
-  edition: vw-tpl-1963-08
-  printed_page: 9-31
-  pdf_page: 602
-  row_order: 30
-  key:
-  key_prefix:
-  marker:
   part_no: 111 911 255
   part_no_norm: '111911255'
-  description: Intermediate be&ring -
+  description: Intermediate bearing
   quantity:
   applicability: Starting motor AL/EED 0.4/6 L 4
   applicability_inline: false
@@ -5899,11 +6801,23 @@ rows:
       text: "- 111.941 255 Intermediate bearing —"
       continuation: Starting motor AL/EED 0.4/6 L 4
       min_conf: 371
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 911 255
+      description: Intermediate bearing eee e eee een ec enens
+      quantity:
+      applicability: "; Starting motor AL/EED 0.4/6 L 4"
+      applicability_inline: false
+      type_and_model:
+      text: 111 911 255 Intermediate bearing eee e eee een ec enens
+      continuation: "; Starting motor AL/EED 0.4/6 L 4"
+      min_conf: 495
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5911,17 +6825,17 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
-- id: ill52-9-31-31
+- id: ill52-9-31-29
   edition: vw-tpl-1963-08
   printed_page: 9-31
   pdf_page: 602
-  row_order: 31
+  row_order: 29
   key: 30
   key_prefix:
   marker:
   part_no: 111 911 255 A
   part_no_norm: 111911255A
-  description: Intermediate bearing -
+  description: Intermediate bearing
   quantity: '1'
   applicability: Starting motors AL/EEO 0 . .5/6 L 34;
   applicability_inline: false
@@ -5965,6 +6879,19 @@ rows:
       text: 30 111911 255A Intermediate bearing - ..........ceecceeeeeees 1
       continuation: "; ’ Starting motors AL/EED 0.5/6 L 34;"
       min_conf: 362
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111911255A
+      description: Intermediate bearing -
+      quantity:
+      applicability: Starting motors AL/EED 0.5/6 L 34;
+      applicability_inline: false
+      type_and_model:
+      text: 111911255A Intermediate bearing - ........eecceeeeese eens
+      continuation: Starting motors AL/EED 0.5/6 L 34;
+      min_conf: 582
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5975,11 +6902,11 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
-- id: ill52-9-31-32
+- id: ill52-9-31-30
   edition: vw-tpl-1963-08
   printed_page: 9-31
   pdf_page: 602
-  row_order: 32
+  row_order: 30
   key:
   key_prefix:
   marker:
@@ -6029,6 +6956,19 @@ rows:
       text: AL/EED 0.5/6 L 44; AL/EED 0.5/6 L 49
       continuation:
       min_conf: 879
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: ALEED 056 L
+      description: 44; AL/EED 0.5/6 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: AL/EED 0.5/6 L 44; AL/EED 0.5/6 L 49
+      continuation:
+      min_conf: 880
   disagreements:
   - part_no
   confidence: needs checking
@@ -6052,7 +6992,7 @@ rows:
   marker:
   part_no: 113 911 255
   part_no_norm: '113911255'
-  description: Intermediate bearing -
+  description: Intermediate bearing
   quantity: '1'
   applicability: Starting motors AL/EEF 0.5/6 L 1; 113 911 021 B
   applicability_inline: false
@@ -6096,12 +7036,23 @@ rows:
       text: "- 113.9114 255 Intermediate bearing — .......:...--- voeeeees 1"
       continuation: Starting motors AL/EEF 0.5/6 L 1; 113 911 021 B
       min_conf: 297
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '113911255'
+      description: Intermediate bearing —
+      quantity: '1'
+      applicability: ". Starting motors AL/EEF 0.5/6 L 1; 113 911 o2t B"
+      applicability_inline: false
+      type_and_model:
+      text: "= 113911255 Intermediate bearing —........6ec0eeceeeeeeee 1"
+      continuation: ". Starting motors AL/EEF 0.5/6 L 1; 113 911 o2t B"
+      min_conf: 271
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6163,6 +7114,19 @@ rows:
       text: 31 413.911 255 A Intermediate bearing ~ Starting motor 211911023 1
       continuation:
       min_conf: 273
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 31113911 255A
+      description: "‘Intermediate bearing ~ Starting motor 211 911 ms"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 31113911 255A ‘Intermediate bearing ~ Starting motor 211 911 ms 1
+      continuation:
+      min_conf: 373
   disagreements:
   - part_no
   confidence: needs checking
@@ -6229,11 +7193,23 @@ rows:
       text: 32 241911255. End plate with terminal — Starting motors ........ 1
       continuation:
       min_conf: 275
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211911 255
+      description: End plate with terminal — Starting motors
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211911 255° End plate with terminal — Starting motors ........ 1
+      continuation:
+      min_conf: 454
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6295,6 +7271,19 @@ rows:
       text: 211.911 021; 111 911 021 D; 113911 021A
       continuation:
       min_conf: 794
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211911 021
+      description: 111 911 021 D; 113911 021 A
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "| 211911 021; 111 911 021 D; 113911 021 A"
+      continuation:
+      min_conf: 462
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6315,7 +7304,7 @@ rows:
   marker:
   part_no: 311 911 255
   part_no_norm: '311911255'
-  description: Intermediate bearing —
+  description: Intermediate bearing
   quantity: '1'
   applicability: Starting motors AL/EGF 0.6/6 L (5/1); 311 911 021
   applicability_inline: false
@@ -6359,12 +7348,23 @@ rows:
       text: aie 311 911 255 Intermediate bearing — ..............0000eeeeee 1
       continuation: Starting motors AL/EGF 0.6/6 L (5/1); 311 911 021
       min_conf: 264
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '311911255'
+      description: Intermediate bearing — civcceesteteeeeeecevense
+      quantity: '4'
+      applicability: "| Starting motors AL/EGF 0.6/6 L (5/1); 311 911 021"
+      applicability_inline: false
+      type_and_model:
+      text: ". _ 311911255 Intermediate bearing — civcceesteteeeeeecevense 4"
+      continuation: "| Starting motors AL/EGF 0.6/6 L (5/1); 311 911 021"
+      min_conf: 231
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6426,6 +7426,19 @@ rows:
       text: 33 211 911 263 Insulating sleeve ~ Starting motors .............. 2
       continuation:
       min_conf: 260
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 33219911 263
+      description: "“Insulating 211 911 sleeve O21; 111911 ~ Starting 021 D; motors 113 911"
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 33219911 263 “Insulating 211 911 sleeve O21; 111911 ~ Starting 021 D; motors 113 911 ..........0005 021A 2
+      continuation:
+      min_conf: 365
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6490,11 +7503,10 @@ rows:
       text: 211 911 024; 111 911 021 D; 113 911 021A
       continuation:
       min_conf: 758
-  disagreements:
-  - part_no
-  confidence: needs checking
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - part_no_confirmed_elsewhere
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6556,12 +7568,23 @@ rows:
       text: 34-2191. 265B Terminal ~ Starting motors ......:.ssseseeeeeeee 2
       continuation:
       min_conf: 397
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211911 265B
+      description: Terminal — Starting motors
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211911 265B Terminal — Starting motors .........ecceeeeeeeee 2
+      continuation:
+      min_conf: 456
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6623,6 +7646,19 @@ rows:
       text: a 211911 021; 111 911 021 D; 113 911 021A ee
       continuation:
       min_conf: 276
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211911 O21
+      description: 111911 021 D; 113 911 021A
+      quantity:
+      applicability: "|"
+      applicability_inline: false
+      type_and_model:
+      text: 211.911 O21; 111911 021 D; 113 911 021A
+      continuation: "|"
+      min_conf: 910
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6643,7 +7679,7 @@ rows:
   marker:
   part_no: 211 911 267 A
   part_no_norm: 211911267A
-  description: Contact piece - Starting mot.ors
+  description: Contact piece - Starting motors
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -6687,6 +7723,19 @@ rows:
       text: 35. -211911. 267A Contact piece — Starting motors .............--. 2
       continuation:
       min_conf: 283
+    third:
+      key: 35
+      key_prefix:
+      marker:
+      part_no: 211 911 267 A
+      description: Contact piece — . Starting motors cece eweceacteres
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "; 35° 211 911 267 A Contact piece — . Starting motors cece eweceacteres 2"
+      continuation:
+      min_conf: 254
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6751,11 +7800,23 @@ rows:
       text: se 211 941 021; 111 911 021 D; 113 911 021A
       continuation:
       min_conf: 299
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211911 021
+      description: 111941 021 D; 113.911 021A
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: oe 211911 021; 111941 021 D; 113.911 021A
+      continuation:
+      min_conf: 303
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6817,6 +7878,19 @@ rows:
       text: 36. 211 911 271 Insulating washer — Starting motors ............4. 2
       continuation:
       min_conf: 282
+    third:
+      key: 36
+      key_prefix:
+      marker:
+      part_no: 241  914 274
+      description: Insulating 211 911 washer 021; 111 ~ Starting 911 021 D; motors 113.911
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: '_ : “36-241 | 914 274 Insulating 211 911 washer 021; 111 ~ Starting 911 021 D; motors 113.911 ...........22.. 021A 2'
+      continuation:
+      min_conf: 209
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6945,6 +8019,19 @@ rows:
       text: "- 37 N120082 . Lock washer B 8 DIN 127 galvanized ,.......... 4"
       continuation:
       min_conf: 227
+    third:
+      key: 37
+      key_prefix:
+      marker:
+      part_no: N 120082
+      description: Lock washer B 8 DIN 127 galvanized
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model: "|"
+      text: 37 N 120082 Lock washer B 8 DIN 127 galvanized ........... 4
+      continuation: "|"
+      min_conf: 284
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7009,6 +8096,19 @@ rows:
       text: '38 N 110083 Nut, hex. M 8 DIN 934 galvanized .............. 4 :'
       continuation:
       min_conf: 281
+    third:
+      key: 1
+      key_prefix:
+      marker:
+      part_no: '008 3'
+      description: Nut, hex. M 8 DIN 934 galvanized
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model: "| os"
+      text: 38 UN 1 008 3 Nut, hex. M 8 DIN 934 galvanized ............. 4 | os
+      continuation:
+      min_conf: 283
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7029,7 +8129,7 @@ rows:
   marker:
   part_no: 113 911 285
   part_no_norm: '113911285'
-  description: Solenoid switch 6 V -
+  description: Solenoid switch 6 V
   quantity: '1'
   applicability: Starting motors AL/EED 0.4/6 L 4;
   applicability_inline: false
@@ -7073,6 +8173,19 @@ rows:
       text: 939-113 co 914 285 ‘Solenoid switch 6 Vo -— 2.00... 4/6 4; eee eee eee eee 1
       continuation: Starting motors AL/EED 0. L
       min_conf: 283
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 939 Se 113911
+      description: "| 285 © Solenoid Starting switch motors 6 AL/EED Vo"
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 939 Se 113.911. | 285 © Solenoid Starting switch motors 6 AL/EED Vo ...0..0.ceececeeseeeeees 0.4/6 L 4; | 4
+      continuation:
+      min_conf: 266
   disagreements:
   - part_no
   - applicability
@@ -7098,7 +8211,7 @@ rows:
   marker:
   part_no: ALEED 056 L
   part_no_norm: ALEED056L
-  description: 34; AL/EEO 0.5/6 L
+  description: 34; AL/EED 0.5/6 L
   quantity:
   applicability:
   applicability_inline: false
@@ -7142,11 +8255,23 @@ rows:
       text: AL/EED 0.5/6 L 34; AL/EED 0.5/6 L 44;
       continuation:
       min_conf: 793
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: ALEED 056 L
+      description: 34; AL/EED 0.5/6 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: AL/EED 0.5/6 L 34; AL/EED 0.5/6 L 44;
+      continuation:
+      min_conf: 793
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -7208,11 +8333,23 @@ rows:
       text: AL/EED 0.5/6 L 49
       continuation:
       min_conf: 794
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: ALEED 056 L
+      description: '49.'
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: AL/EED 0.5/6 L 49.
+      continuation:
+      min_conf: 794
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -7274,6 +8411,19 @@ rows:
       text: 40 ~N 102154 — Bolt, hex. head M 6X15 DIN 933 galvanized .... 2 -
       continuation:
       min_conf: 282
+    third:
+      key: 40
+      key_prefix:
+      marker:
+      part_no: N102154
+      description: Bolt, hex. head M 6X15 DIN 933 galvanized
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: "| a"
+      text: 40 ~N102154 Bolt, hex. head M 6X15 DIN 933 galvanized .... 2 | | a
+      continuation:
+      min_conf: 254
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7289,7 +8439,7 @@ rows:
   printed_page: 9-32
   pdf_page: 603
   row_order: 20
-  key: 41
+  key: 1
   key_prefix:
   marker:
   part_no: N 12 006 2
@@ -7303,7 +8453,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill52-k41
+  position: ill52-k1
   position_status: suggested
   bbox_px:
   - 215
@@ -7338,11 +8488,23 @@ rows:
       text: "-#1 = N120062 = Lock washer B.6 DIN 127 galvanized ........... 2"
       continuation:
       min_conf: 270
-  disagreements:
-  - key
-  confidence: needs checking
+    third:
+      key: 1
+      key_prefix:
+      marker:
+      part_no: N120062
+      description: "— Lock washer B 6 DIN 127 galvanized"
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "#1 N120062 — Lock washer B 6 DIN 127 galvanized ........... 2"
+      continuation:
+      min_conf: 284
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - key_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -7404,6 +8566,19 @@ rows:
       text: "‘42 113.911285A Switch housing with coil — Starting mofors ...... 1"
       continuation:
       min_conf: 277
+    third:
+      key: 42
+      key_prefix:
+      marker:
+      part_no: 113 911 285A
+      description: Switch housing with coil — Starting motors
+      quantity: '1'
+      applicability: "|"
+      applicability_inline: false
+      type_and_model:
+      text: ": 42 113 911 285A Switch housing with coil — Starting motors ...... 1"
+      continuation: "|"
+      min_conf: 248
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7466,6 +8641,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 211 911021; 111 911 021 D; 113 911 021A
+      continuation:
+      min_conf: 754
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 911021
+      description: 111 911 021 D; 113911 021A
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211 911021; 111 911 021 D; 113911 021A
       continuation:
       min_conf: 754
   disagreements: []
@@ -7532,6 +8720,19 @@ rows:
       text: 43 N 122241 Spring washer B 4 DIN 137 ...........00000085 2
       continuation:
       min_conf: 282
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 122241
+      description: Spring washer B 4 DIN 137
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 4B N 122241 Spring washer B 4 DIN 137 .............000055 2
+      continuation:
+      min_conf: 273
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7596,6 +8797,19 @@ rows:
       text: hh N 110042 Nut, hex. M 4 DIN 934 galvanized ............. 2
       continuation:
       min_conf: 259
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 110042
+      description: Nut, hex. M 4 DIN 934 galvanized
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: hh N 11.0042 Nut, hex. M 4 DIN 934 galvanized ........0.0.. 2
+      continuation:
+      min_conf: 265
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7660,6 +8874,19 @@ rows:
       text: "- -N 108861 Screw, fillister head M5X5X1.6 DIN 922........ 1"
       continuation: galvanized, for starting motor 111911 021D
       min_conf: 291
+    third:
+      key: 5
+      key_prefix:
+      marker:
+      part_no: N108861
+      description: Screw, fillister head M5X5X1.6DIN922
+      quantity: '1'
+      applicability: galvanized, for starting mofor D
+      applicability_inline: false
+      type_and_model:
+      text: 5 u oe N108861 Screw, fillister head M5X5X1.6DIN922....... 111911021 1
+      continuation: galvanized, for starting mofor D
+      min_conf: 254
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7680,9 +8907,9 @@ rows:
   marker:
   part_no: 113 911 285 B
   part_no_norm: 113911285B
-  description: Solenoid switch 6 V -
+  description: Solenoid switch 6 V
   quantity: '1'
-  applicability: Starting motors AL/EEF 0.5/6 L 1; 113 911 021 B
+  applicability: "| Starting motors AL/EEF 0.5/6L1;113911021B"
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -7724,11 +8951,23 @@ rows:
       text: "~ 113.911 285B = Solenoid switch 6 V~ 1.0... cece cee eee eee 1"
       continuation: Starting motors AL/EEF 0.5/6 L 1; 113 91f 021 B
       min_conf: 291
-  disagreements:
-  - applicability
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113911285B
+      description: Solenoid switch 6 V—- 2.00
+      quantity: '1'
+      applicability: "| Starting motors AL/EEF 0.5/6L1;113911021B"
+      applicability_inline: false
+      type_and_model:
+      text: "- 113911285B Solenoid switch 6 V—- 2.00... cece eee eee | 1"
+      continuation: "| Starting motors AL/EEF 0.5/6L1;113911021B"
+      min_conf: 293
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -7746,9 +8985,11 @@ rows:
   marker:
   part_no: 311 911 285
   part_no_norm: '311911285'
-  description: Solenoid switch 6 V -
+  description: Solenoid switch 6 V
   quantity: '1'
-  applicability: 'Starting motors AL/EGF 0.6/6 L {5/1}; 311 911 021:'
+  applicability: |-
+    Starting motors AL/EGF 0.6/6 L {5/1}; 311 911 021:
+    131 911 021
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -7761,7 +9002,7 @@ rows:
   - 443
   - 476
   - 2421
-  - 610
+  - 646
   bbox_source: tesseract
   readings:
     pdf_text:
@@ -7771,11 +9012,15 @@ rows:
       part_no: 311 911 285
       description: Solenoid switch 6 V -
       quantity: '1'
-      applicability: 'Starting motors AL/EGF 0.6/6 L {5/1}; 311 911 021:'
+      applicability: |-
+        Starting motors AL/EGF 0.6/6 L {5/1}; 311 911 021:
+        131 911 021
       applicability_inline: false
       type_and_model:
       text: 311 911 285 Solenoid switch 6 V - ...•.•....••....•• , , •••• 1
-      continuation: 'Starting motors AL/EGF 0.6/6 L {5/1}; 311 911 021:'
+      continuation: |-
+        Starting motors AL/EGF 0.6/6 L {5/1}; 311 911 021:
+        131 911 021
       min_conf: 498
     tesseract:
       key:
@@ -7784,12 +9029,33 @@ rows:
       part_no: 311 911 285
       description: Solenoid switch 6 V -
       quantity:
-      applicability: Starting motors AL/EGF 0.6/6 L (5/1); 311 911 021;
+      applicability: |-
+        Starting motors AL/EGF 0.6/6 L (5/1); 311 911 021;
+        131 911 021
       applicability_inline: false
       type_and_model:
       text: 311 911 285 Solenoid switch 6 V - .... cece cece eee e eee eeee
-      continuation: Starting motors AL/EGF 0.6/6 L (5/1); 311 911 021;
+      continuation: |-
+        Starting motors AL/EGF 0.6/6 L (5/1); 311 911 021;
+        131 911 021
       min_conf: 498
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 311 911 285
+      description: Solenoid switch 6 V = 1.2
+      quantity:
+      applicability: |-
+        Starting motors AL/EGF 0.6/6 L (5/1); 311 911 021;
+        131 911 021
+      applicability_inline: false
+      type_and_model:
+      text: 311 911 285 Solenoid switch 6 V = 1.2... cc cece eee e anes
+      continuation: |-
+        Starting motors AL/EGF 0.6/6 L (5/1); 311 911 021;
+        131 911 021
+      min_conf: 499
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7805,76 +9071,12 @@ rows:
   printed_page: 9-33
   pdf_page: 604
   row_order: 2
-  key:
-  key_prefix:
-  marker:
-  part_no: 131 911 021
-  part_no_norm: '131911021'
-  description:
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill52-k43
-  position_status: suggested
-  bbox_px:
-  - 784
-  - 566
-  - 2421
-  - 646
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 131 911 021
-      description:
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 131 911 021
-      continuation:
-      min_conf: 839
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 131 911 021
-      description:
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 131 911 021
-      continuation:
-      min_conf: 839
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '52'
-  cross_edition: not_available
-- id: ill52-9-33-03
-  edition: vw-tpl-1963-08
-  printed_page: 9-33
-  pdf_page: 604
-  row_order: 3
   key: 45
   key_prefix:
   marker:
   part_no: 113 911 287
   part_no_norm: '113911287'
-  description: Solenoid switch 12 V -
+  description: Solenoid switch 12 V
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -7918,6 +9120,96 @@ rows:
       text: 45 113 911 287 Solenoid switch 12 V— ... 0... cee eee eee eee
       continuation:
       min_conf: 364
+    third:
+      key: 5
+      key_prefix:
+      marker:
+      part_no: '113911287'
+      description: "— Solenoid switch 12 V—"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "£5 «113911287 — Solenoid switch 12 V— ....ccccccccececcceceee 1"
+      continuation:
+      min_conf: 365
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '52'
+  cross_edition: not_available
+- id: ill52-9-33-03
+  edition: vw-tpl-1963-08
+  printed_page: 9-33
+  pdf_page: 604
+  row_order: 3
+  key: 1
+  key_prefix:
+  marker:
+  part_no: 113 911 023
+  part_no_norm: '113911023'
+  description:
+  quantity:
+  applicability: 211 911 023
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill52-k1
+  position_status: suggested
+  bbox_px:
+  - 781
+  - 669
+  - 2421
+  - 814
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key: 1
+      key_prefix:
+      marker:
+      part_no: 113 911 023
+      description:
+      quantity:
+      applicability: 211 911 023
+      applicability_inline: false
+      type_and_model:
+      text: Starting motors AL/EEF 0.8/12 L 1; 113 911 023;
+      continuation: 211 911 023
+      min_conf: 877
+    tesseract:
+      key: 1
+      key_prefix:
+      marker:
+      part_no: 113911 023
+      description:
+      quantity:
+      applicability: 211 911 023
+      applicability_inline: false
+      type_and_model:
+      text: Starting motors AL/EEF 0.8/1 2 L 1; 113911 023;
+      continuation: 211 911 023
+      min_conf: 877
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '023'
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Starting motors AL/EEF 0.8/12 L 1;113 ant 023;
+      continuation:
+      min_conf: 877
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7933,134 +9225,6 @@ rows:
   printed_page: 9-33
   pdf_page: 604
   row_order: 4
-  key: 1
-  key_prefix:
-  marker:
-  part_no: 113 911 023
-  part_no_norm: '113911023'
-  description:
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill52-k1
-  position_status: suggested
-  bbox_px:
-  - 782
-  - 669
-  - 2421
-  - 794
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 1
-      key_prefix:
-      marker:
-      part_no: 113 911 023
-      description:
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: Starting motors AL/EEF 0.8/12 L 1; 113 911 023;
-      continuation:
-      min_conf: 877
-    tesseract:
-      key: 1
-      key_prefix:
-      marker:
-      part_no: 113911 023
-      description:
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: Starting motors AL/EEF 0.8/1 2 L 1; 113911 023;
-      continuation:
-      min_conf: 877
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '52'
-  cross_edition: not_available
-- id: ill52-9-33-05
-  edition: vw-tpl-1963-08
-  printed_page: 9-33
-  pdf_page: 604
-  row_order: 5
-  key:
-  key_prefix:
-  marker:
-  part_no: 211 911 023
-  part_no_norm: '211911023'
-  description:
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill52-k1
-  position_status: suggested
-  bbox_px:
-  - 781
-  - 735
-  - 2421
-  - 814
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 211 911 023
-      description:
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 211 911 023
-      continuation:
-      min_conf: 838
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 211 911 023
-      description:
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 211 911 023
-      continuation:
-      min_conf: 838
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '52'
-  cross_edition: not_available
-- id: ill52-9-33-06
-  edition: vw-tpl-1963-08
-  printed_page: 9-33
-  pdf_page: 604
-  row_order: 6
   key: 46
   key_prefix:
   marker:
@@ -8110,6 +9274,19 @@ rows:
       text: 46 N 10 988 1 Screw, countersunk head AM 6X20 DIN 63
       continuation: galvanized
       min_conf: 368
+    third:
+      key: 46
+      key_prefix:
+      marker:
+      part_no: N 109861
+      description: Screw, countersunk head AM 6X20 DIN
+      quantity: '2'
+      applicability: galvanized
+      applicability_inline: false
+      type_and_model:
+      text: 46 N 109861 Screw, countersunk head AM 6X20 DIN 63...... 2
+      continuation: galvanized
+      min_conf: 368
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8120,17 +9297,17 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
-- id: ill52-9-33-07
+- id: ill52-9-33-05
   edition: vw-tpl-1963-08
   printed_page: 9-33
   pdf_page: 604
-  row_order: 7
+  row_order: 5
   key: 47
   key_prefix:
   marker:
   part_no: 211 911 289
   part_no_norm: '211911289'
-  description: Insulating disc -
+  description: Insulating disc
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -8174,6 +9351,19 @@ rows:
       text: 47 211 911 289 Insulating disc — .. re neeceeees
       continuation:
       min_conf: 363
+    third:
+      key: 47
+      key_prefix:
+      marker:
+      part_no: 211 911 289
+      description: Insulating disc — 1.0
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 47 211 911 289 Insulating disc — 1.0... ccc cece eee cee eee eeee 1
+      continuation:
+      min_conf: 364
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8184,11 +9374,11 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
-- id: ill52-9-33-08
+- id: ill52-9-33-06
   edition: vw-tpl-1963-08
   printed_page: 9-33
   pdf_page: 604
-  row_order: 8
+  row_order: 6
   key:
   key_prefix:
   marker:
@@ -8238,11 +9428,23 @@ rows:
       text: Switch housings 211 911 285/113 914 285 A
       continuation:
       min_conf: 864
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 911 285113
+      description: 911 285A
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Switch housings 211 911 285/113 911 285A
+      continuation:
+      min_conf: 864
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -8250,17 +9452,17 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
-- id: ill52-9-33-09
+- id: ill52-9-33-07
   edition: vw-tpl-1963-08
   printed_page: 9-33
   pdf_page: 604
-  row_order: 9
+  row_order: 7
   key:
   key_prefix:
   marker:
   part_no: 111 911 311
   part_no_norm: '111911311'
-  description: Armature - StorHng motor AUEED 0.416 L
+  description: Armature - Starting motor AL/EED 0.416 L
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -8304,11 +9506,23 @@ rows:
       text: "- 111911314 Armature — Starting motor AL/EED 0.4/6L 4....."
       continuation:
       min_conf: 375
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111911 311
+      description: Armature - Starting motor AL/EED 04/6L4
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 111.911 311 Armature - Starting motor AL/EED 04/6L4..... 1"
+      continuation:
+      min_conf: 375
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -8316,17 +9530,17 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
-- id: ill52-9-33-10
+- id: ill52-9-33-08
   edition: vw-tpl-1963-08
   printed_page: 9-33
   pdf_page: 604
-  row_order: 10
+  row_order: 8
   key: 48
   key_prefix:
   marker:
   part_no: 111 911 311 A
   part_no_norm: 111911311A
-  description: Armature -
+  description: Armature
   quantity: '1'
   applicability: Starting motors AL/EED 0.5/6 L 34;
   applicability_inline: false
@@ -8370,6 +9584,19 @@ rows:
       text: 48 111 911 311A Armature ~ .....
       continuation: _ Starting mators AL/EED 0. 5/6 L 34;
       min_conf: 362
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111911311 A
+      description: Armature —
+      quantity: '1'
+      applicability: Starting motors AL/EED 0.5/6 L 34;
+      applicability_inline: false
+      type_and_model: "‘"
+      text: AB 111911311 A Armature — 20... cece cece cece cceeersceecese 1” ‘
+      continuation: Starting motors AL/EED 0.5/6 L 34;
+      min_conf: 355
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8380,11 +9607,11 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
-- id: ill52-9-33-11
+- id: ill52-9-33-09
   edition: vw-tpl-1963-08
   printed_page: 9-33
   pdf_page: 604
-  row_order: 11
+  row_order: 9
   key:
   key_prefix:
   marker:
@@ -8434,6 +9661,19 @@ rows:
       text: "—_ . AL/EED 0.5/6 L 44; AL/EED 0.5/6 L 49"
       continuation:
       min_conf: 105
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: A  ALEED 056 L
+      description: 44; AL/EED 0.5/6 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: A | AL/EED 0.5/6 L 44; AL/EED 0.5/6 L 49
+      continuation:
+      min_conf: 105
   disagreements:
   - part_no
   confidence: needs checking
@@ -8446,11 +9686,11 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
-- id: ill52-9-33-12
+- id: ill52-9-33-10
   edition: vw-tpl-1963-08
   printed_page: 9-33
   pdf_page: 604
-  row_order: 12
+  row_order: 10
   key:
   key_prefix:
   marker:
@@ -8500,6 +9740,19 @@ rows:
       text: "- 113 911 311 Armature — Starting mofors AL/EEF 0.5/6 L 1; .... 1"
       continuation:
       min_conf: 375
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 911 311
+      description: Armature ~- Starting motors AL/EEF 0.5/6 L
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 113 911 311 Armature ~- Starting motors AL/EEF 0.5/6 L 1; .... 1"
+      continuation:
+      min_conf: 375
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8510,11 +9763,11 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
-- id: ill52-9-33-13
+- id: ill52-9-33-11
   edition: vw-tpl-1963-08
   printed_page: 9-33
   pdf_page: 604
-  row_order: 13
+  row_order: 11
   key:
   key_prefix:
   marker:
@@ -8564,6 +9817,19 @@ rows:
       text: 113 911 021B
       continuation:
       min_conf: 839
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 911 021B
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 113 911 021B
+      continuation:
+      min_conf: 839
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8574,11 +9840,11 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
-- id: ill52-9-33-14
+- id: ill52-9-33-12
   edition: vw-tpl-1963-08
   printed_page: 9-33
   pdf_page: 604
-  row_order: 14
+  row_order: 12
   key: 49
   key_prefix:
   marker:
@@ -8628,6 +9894,19 @@ rows:
       text: 49 113 911311B Armature — Starting motor 211 911 023
       continuation:
       min_conf: 365
+    third:
+      key: 49
+      key_prefix:
+      marker:
+      part_no: 113 911311B
+      description: Armature — Starting motor 211911023
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 49 113 911311B Armature — Starting motor 211911023 .......... 1
+      continuation:
+      min_conf: 365
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8638,17 +9917,17 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
-- id: ill52-9-33-15
+- id: ill52-9-33-13
   edition: vw-tpl-1963-08
   printed_page: 9-33
   pdf_page: 604
-  row_order: 15
+  row_order: 13
   key: 50
   key_prefix:
   marker:
   part_no: 211 911 311 A
   part_no_norm: 211911311A
-  description: Armature -
+  description: Armature
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -8692,6 +9971,19 @@ rows:
       text: 50 211911311 A = Armature 0... cece O11 021 eee nee e nee
       continuation:
       min_conf: 366
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '50211911311'
+      description: A 9 Armature ~
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 50211911311 A 9 Armature ~ 0... eee eee e een e ence ee eeee 1
+      continuation:
+      min_conf: 524
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8702,11 +9994,11 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
-- id: ill52-9-33-16
+- id: ill52-9-33-14
   edition: vw-tpl-1963-08
   printed_page: 9-33
   pdf_page: 604
-  row_order: 16
+  row_order: 14
   key:
   key_prefix:
   marker:
@@ -8756,12 +10048,23 @@ rows:
       text: Starting motors 111 D;113911021A
       continuation:
       min_conf: 879
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 911 021
+      description: D; 113911021 A
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Starting motors 111 911 021 D; 113911021 A
+      continuation:
+      min_conf: 879
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -8769,19 +10072,21 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
-- id: ill52-9-33-17
+- id: ill52-9-33-15
   edition: vw-tpl-1963-08
   printed_page: 9-33
   pdf_page: 604
-  row_order: 17
+  row_order: 15
   key:
   key_prefix:
   marker:
   part_no: 311 911 311
   part_no_norm: '311911311'
-  description: Armature -
+  description: Armature
   quantity: '1'
-  applicability: Starting motors AL/EGF 0.6/6 L (5/1); 311 911 021;
+  applicability: |-
+    Starting motors AL/EGF 0.6/6 L (5/1); 311 911 021;
+    .131 911 021
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -8794,7 +10099,7 @@ rows:
   - 336
   - 1706
   - 2421
-  - 1838
+  - 1875
   bbox_source: tesseract
   readings:
     pdf_text:
@@ -8804,11 +10109,15 @@ rows:
       part_no: 311 911 311
       description: Armature -
       quantity: '1'
-      applicability: Starting motors AL/EGF 0.6/6 L (5/1); 311 911 021;
+      applicability: |-
+        Starting motors AL/EGF 0.6/6 L (5/1); 311 911 021;
+        .131 911 021
       applicability_inline: false
       type_and_model:
       text: 311 911 311 Armature - ..........•.•...... , , , ......... , , . 1
-      continuation: Starting motors AL/EGF 0.6/6 L (5/1); 311 911 021;
+      continuation: |-
+        Starting motors AL/EGF 0.6/6 L (5/1); 311 911 021;
+        .131 911 021
       min_conf: 499
     tesseract:
       key:
@@ -8817,11 +10126,32 @@ rows:
       part_no: 311 911 311
       description: Armature — veer
       quantity:
-      applicability: Starting motors AL/EGF 0.6/6 L (5/1); 311 911 021;
+      applicability: |-
+        Starting motors AL/EGF 0.6/6 L (5/1); 311 911 021;
+        131 911 021
       applicability_inline: false
       type_and_model:
       text: "- 311 911 311 Armature — veer ."
-      continuation: Starting motors AL/EGF 0.6/6 L (5/1); 311 911 021;
+      continuation: |-
+        Starting motors AL/EGF 0.6/6 L (5/1); 311 911 021;
+        131 911 021
+      min_conf: 376
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 311 911 311
+      description: Armature — oo
+      quantity: '1'
+      applicability: |-
+        Starting motors AL/EGF 0.6/6 L (5/1); 311 911 021;
+        131 911 021
+      applicability_inline: false
+      type_and_model:
+      text: "- 311 911 311 Armature — oo... ccc cece ccc cece eenentacee 1"
+      continuation: |-
+        Starting motors AL/EGF 0.6/6 L (5/1); 311 911 021;
+        131 911 021
       min_conf: 376
   disagreements: []
   confidence: readings agree
@@ -8833,75 +10163,11 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
-- id: ill52-9-33-18
+- id: ill52-9-33-16
   edition: vw-tpl-1963-08
   printed_page: 9-33
   pdf_page: 604
-  row_order: 18
-  key:
-  key_prefix:
-  marker:
-  part_no: 131 911 021
-  part_no_norm: '131911021'
-  description:
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill52-k50
-  position_status: suggested
-  bbox_px:
-  - 779
-  - 1796
-  - 2421
-  - 1875
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 131 911 021
-      description:
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: ".131 911 021"
-      continuation:
-      min_conf: 837
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 131 911 021
-      description:
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 131 911 021
-      continuation:
-      min_conf: 837
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '52'
-  cross_edition: not_available
-- id: ill52-9-33-19
-  edition: vw-tpl-1963-08
-  printed_page: 9-33
-  pdf_page: 604
-  row_order: 19
+  row_order: 16
   key: 51
   key_prefix:
   marker:
@@ -8951,14 +10217,23 @@ rows:
       text: 51 111 911 320 Small parts kit ~ Starting motors
       continuation:
       min_conf: 364
-  disagreements:
-  - part_no
-  - key
-  confidence: needs checking
+    third:
+      key: 51
+      key_prefix:
+      marker:
+      part_no: '111911320'
+      description: Small parts kit ~ Starting motors
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 51 111911320 Small parts kit ~ Starting motors ............... 1
+      continuation:
+      min_conf: 364
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  - key_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -8966,11 +10241,11 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
-- id: ill52-9-33-20
+- id: ill52-9-33-17
   edition: vw-tpl-1963-08
   printed_page: 9-33
   pdf_page: 604
-  row_order: 20
+  row_order: 17
   key:
   key_prefix:
   marker:
@@ -9020,6 +10295,19 @@ rows:
       text: EED 0.4/6 L 4; EED 0,5/6 L 34;
       continuation:
       min_conf: 848
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: FED 046 L 4 EED
+      description: 0,5/6 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 'FED 0.4/6 L 4; EED 0,5/6 L 34; :'
+      continuation:
+      min_conf: 848
   disagreements:
   - part_no
   confidence: needs checking
@@ -9032,11 +10320,11 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
-- id: ill52-9-33-21
+- id: ill52-9-33-18
   edition: vw-tpl-1963-08
   printed_page: 9-33
   pdf_page: 604
-  row_order: 21
+  row_order: 18
   key:
   key_prefix:
   marker:
@@ -9086,11 +10374,23 @@ rows:
       text: EED 0.5/6 L 44; EED 0.5/6 L 49
       continuation:
       min_conf: 847
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: EED 056 L 44
+      description: EED 0.5/6 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: EED 0.5/6 L 44; EED 0.5/6 L 49
+      continuation:
+      min_conf: 847
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9098,17 +10398,17 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
-- id: ill52-9-33-22
+- id: ill52-9-33-19
   edition: vw-tpl-1963-08
   printed_page: 9-33
   pdf_page: 604
-  row_order: 22
+  row_order: 19
   key: 52
   key_prefix:
   marker:
   part_no: 113 911 320
   part_no_norm: '113911320'
-  description: Small parts kit - Starting moti:,rs
+  description: Small parts kit - Starting motors
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -9152,6 +10452,19 @@ rows:
       text: 52 113 911 320 Small parts kit — Starting motors
       continuation:
       min_conf: 366
+    third:
+      key: 52
+      key_prefix:
+      marker:
+      part_no: 113 911 320
+      description: Small parts kit — Starting mofors
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 52 113 911 320 Small parts kit — Starting mofors ............005 1
+      continuation:
+      min_conf: 366
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9162,11 +10475,11 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
-- id: ill52-9-33-23
+- id: ill52-9-33-20
   edition: vw-tpl-1963-08
   printed_page: 9-33
   pdf_page: 604
-  row_order: 23
+  row_order: 20
   key: 1
   key_prefix:
   marker:
@@ -9216,6 +10529,19 @@ rows:
       text: AL/EEF 0.5/6 L 1; 113 911 021 B;
       continuation:
       min_conf: 875
+    third:
+      key: 1
+      key_prefix:
+      marker:
+      part_no: 113 911 021
+      description: B;
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: AL/EEF 0.5/6 L 1; 113 911 021 B;
+      continuation:
+      min_conf: 875
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9226,11 +10552,11 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
-- id: ill52-9-33-24
+- id: ill52-9-33-21
   edition: vw-tpl-1963-08
   printed_page: 9-33
   pdf_page: 604
-  row_order: 24
+  row_order: 21
   key:
   key_prefix:
   marker:
@@ -9280,6 +10606,19 @@ rows:
       text: 131 911 021; AL/EGF 0.6/6 L (5/1);
       continuation:
       min_conf: 840
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 131 911 021
+      description: AL/EGF 0.6/6 L (5/1);
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 131 911 021; AL/EGF 0.6/6 L (5/1);
+      continuation:
+      min_conf: 840
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9290,11 +10629,11 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
-- id: ill52-9-33-25
+- id: ill52-9-33-22
   edition: vw-tpl-1963-08
   printed_page: 9-33
   pdf_page: 604
-  row_order: 25
+  row_order: 22
   key:
   key_prefix:
   marker:
@@ -9344,6 +10683,19 @@ rows:
       text: 311 911 021; 113 911 023; 211 911 023
       continuation:
       min_conf: 839
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 311 911 021
+      description: 113 911 023; 211 911 023
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 311 911 021; 113 911 023; 211 911 023
+      continuation:
+      min_conf: 839
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9354,11 +10706,11 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
-- id: ill52-9-33-26
+- id: ill52-9-33-23
   edition: vw-tpl-1963-08
   printed_page: 9-33
   pdf_page: 604
-  row_order: 26
+  row_order: 23
   key: 53
   key_prefix:
   marker:
@@ -9408,6 +10760,19 @@ rows:
       text: 53. 211911320 ~ Small parts kit - Starting motors ............... 1
       continuation:
       min_conf: 365
+    third:
+      key: 53
+      key_prefix:
+      marker:
+      part_no: '211911320'
+      description: "~ Small parts kit - Starting mofors"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 53. 211911320 ~ Small parts kit - Starting mofors ............... 1
+      continuation:
+      min_conf: 365
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9418,11 +10783,11 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
-- id: ill52-9-33-27
+- id: ill52-9-33-24
   edition: vw-tpl-1963-08
   printed_page: 9-33
   pdf_page: 604
-  row_order: 27
+  row_order: 24
   key:
   key_prefix:
   marker:
@@ -9472,11 +10837,23 @@ rows:
       text: 111911 021D; 113911 021A
       continuation:
       min_conf: 875
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111911 021
+      description: D; 113. 911021A
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 111911 021 D; 113. 911021A
+      continuation:
+      min_conf: 875
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9484,21 +10861,19 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
-- id: ill52-9-33-28
+- id: ill52-9-33-25
   edition: vw-tpl-1963-08
   printed_page: 9-33
   pdf_page: 604
-  row_order: 28
+  row_order: 25
   key: 54
   key_prefix:
   marker:
   part_no: 111 911 335 B
   part_no_norm: 111911335B
-  description: Starter pinion -
+  description: Starter pinion
   quantity: '1'
-  applicability: |-
-    Starting motors AL/EED 0.4/6 L 4;
-    AL/EEO O.S/6 L 34; AL/EED .O.S/6 L 44;
+  applicability: Starling motors AL/EED 0.4/6 L 4;
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -9544,11 +10919,23 @@ rows:
       text: 54 111911335B = Starfer pinion — 22.5.0... cece cere ee ete eeee
       continuation: Starting motors AL/EED 0.4/6 L 4;
       min_conf: 364
-  disagreements:
-  - applicability
-  confidence: needs checking
+    third:
+      key: 54
+      key_prefix:
+      marker:
+      part_no: 111911335B
+      description: "«= Starter pinion —"
+      quantity: '1'
+      applicability: Starling motors AL/EED 0.4/6 L 4;
+      applicability_inline: false
+      type_and_model:
+      text: 54 111911335B «= Starter pinion — ......... ee ccc cece c ete eecceene 1
+      continuation: Starling motors AL/EED 0.4/6 L 4;
+      min_conf: 365
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9556,11 +10943,11 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
-- id: ill52-9-33-29
+- id: ill52-9-33-26
   edition: vw-tpl-1963-08
   printed_page: 9-33
   pdf_page: 604
-  row_order: 29
+  row_order: 26
   key:
   key_prefix:
   marker:
@@ -9598,6 +10985,19 @@ rows:
       text: AL/EED 0.5/6 L 34; AL/EED 0.5/6 L 44;
       continuation:
       min_conf: 879
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: ALEED 056 L
+      description: 34; AL/EED 0.5/6 L.44;
+      quantity:
+      applicability: "."
+      applicability_inline: false
+      type_and_model:
+      text: AL/EED 0.5/6 L 34; AL/EED 0.5/6 L.44;
+      continuation: "."
+      min_conf: 879
   disagreements:
   - part_no
   confidence: needs checking
@@ -9611,11 +11011,11 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
-- id: ill52-9-33-30
+- id: ill52-9-33-27
   edition: vw-tpl-1963-08
   printed_page: 9-33
   pdf_page: 604
-  row_order: 30
+  row_order: 27
   key:
   key_prefix:
   marker:
@@ -9665,6 +11065,19 @@ rows:
       text: a AL/EED. 0.5/6 L 49
       continuation:
       min_conf: 158
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: ALEED 056 L
+      description: '49'
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "— | AL/EED 0.5/6 L 49"
+      continuation:
+      min_conf: 158
   disagreements:
   - part_no
   confidence: needs checking
@@ -9678,18 +11091,20 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
-- id: ill52-9-33-31
+- id: ill52-9-33-28
   edition: vw-tpl-1963-08
   printed_page: 9-33
   pdf_page: 604
-  row_order: 31
+  row_order: 28
   key:
   key_prefix:
   marker:
   part_no: 113 911 335 A
   part_no_norm: 113911335A
   description: Starter pinion - Starting motors AL/EEF 0.5/6 L
-  quantity: '1'
+  quantity:
+  - '1'
+  - '1'
   applicability:
   applicability_inline: false
   chassis_from:
@@ -9734,11 +11149,25 @@ rows:
       text: "- 113911335A Starter pinion — Starting motors AL/EEF 0.5/6L 1; 1"
       continuation:
       min_conf: 377
-  disagreements:
-  - quantity
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113911335A
+      description: Starter pinion — Starting motors AL/EEF 0.5/6 L
+      quantity:
+      - '1'
+      - '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 113911335A Starter pinion — Starting motors AL/EEF 0.5/6 L 1; 1"
+      continuation:
+      min_conf: 377
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - qty_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9746,11 +11175,11 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
-- id: ill52-9-33-32
+- id: ill52-9-33-29
   edition: vw-tpl-1963-08
   printed_page: 9-33
   pdf_page: 604
-  row_order: 32
+  row_order: 29
   key:
   key_prefix:
   marker:
@@ -9800,6 +11229,19 @@ rows:
       text: 113 011 021 B
       continuation:
       min_conf: 839
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 011 021B
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 113 011 021B
+      continuation:
+      min_conf: 839
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9810,11 +11252,11 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
-- id: ill52-9-33-33
+- id: ill52-9-33-30
   edition: vw-tpl-1963-08
   printed_page: 9-33
   pdf_page: 604
-  row_order: 33
+  row_order: 30
   key: 55
   key_prefix:
   marker:
@@ -9864,6 +11306,19 @@ rows:
       text: ": 55 113911335C = Starter pinion — Starting motor 211 or 023 ...... 1"
       continuation:
       min_conf: 4
+    third:
+      key: 55
+      key_prefix:
+      marker:
+      part_no: '113911335'
+      description: "— Starfer pinion — Starting mofor 211911023"
+      quantity: '1'
+      applicability: "=."
+      applicability_inline: false
+      type_and_model:
+      text: 55 113911335 — Starfer pinion — Starting mofor 211911023....... 1
+      continuation: "=."
+      min_conf: 366
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9874,11 +11329,11 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
-- id: ill52-9-33-34
+- id: ill52-9-33-31
   edition: vw-tpl-1963-08
   printed_page: 9-33
   pdf_page: 604
-  row_order: 34
+  row_order: 31
   key: 56
   key_prefix:
   marker:
@@ -9928,6 +11383,19 @@ rows:
       text: ": 56 211 911335A = Starfer pinion — Starting motors ................ 1"
       continuation:
       min_conf: 8
+    third:
+      key: 56
+      key_prefix:
+      marker:
+      part_no: 211 911335A
+      description: "= Starter pinion — Starfing motors"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: "|"
+      text: 56 211 911335A = Starter pinion — Starfing motors ................ 1. |
+      continuation:
+      min_conf: 364
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9938,11 +11406,11 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
-- id: ill52-9-33-35
+- id: ill52-9-33-32
   edition: vw-tpl-1963-08
   printed_page: 9-33
   pdf_page: 604
-  row_order: 35
+  row_order: 32
   key:
   key_prefix:
   marker:
@@ -9992,6 +11460,19 @@ rows:
       text: "“ 211 911 021; 111 911 021 D; 113 911 021A"
       continuation:
       min_conf: 9
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 911 021
+      description: 111 911 021 D; 113 911 021A
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: "."
+      text: 211 911 021; 111 911 021 D; 113 911 021A .
+      continuation:
+      min_conf: 838
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10002,17 +11483,17 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
-- id: ill52-9-33-36
+- id: ill52-9-33-33
   edition: vw-tpl-1963-08
   printed_page: 9-33
   pdf_page: 604
-  row_order: 36
+  row_order: 33
   key:
   key_prefix:
   marker:
   part_no: 311 911 335
   part_no_norm: '311911335'
-  description: Starter pinion -
+  description: Starter pinion
   quantity: '1'
   applicability: Starting motors AL/EGF 0.6/6 L (5/1);
   applicability_inline: false
@@ -10056,6 +11537,19 @@ rows:
       text: "~ 311 911 335 Starter pinion ~ 2.0... ceca eee ee eee enone cba 1."
       continuation: Starting motors AL/EGF 0.6/6 L (5/1);
       min_conf: 373
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 311 911 335
+      description: Starter pinion
+      quantity: '1'
+      applicability: "| Starting motors AL/EGF 0.6/6 L (5/1);"
+      applicability_inline: false
+      type_and_model:
+      text: "~ 311 911 335 Starter pinion ~ ........0csceccecceeeeueeeuees 1."
+      continuation: "| Starting motors AL/EGF 0.6/6 L (5/1);"
+      min_conf: 374
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10066,11 +11560,11 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
-- id: ill52-9-33-37
+- id: ill52-9-33-34
   edition: vw-tpl-1963-08
   printed_page: 9-33
   pdf_page: 604
-  row_order: 37
+  row_order: 34
   key:
   key_prefix:
   marker:
@@ -10120,6 +11614,19 @@ rows:
       text: 311 911 021; 131 911 021
       continuation:
       min_conf: 838
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 311 911 021
+      description: 131 911 021
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 311 911 021; 131 911 021
+      continuation:
+      min_conf: 838
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10140,7 +11647,7 @@ rows:
   marker:
   part_no: 211 911 339 A
   part_no_norm: 211911339A
-  description: Connecting bush -
+  description: Connecting bush
   quantity:
   applicability:
   applicability_inline: false
@@ -10184,6 +11691,19 @@ rows:
       text: SF 211911339A Connecting bush ~ ........... 0.265 nan 4
       continuation:
       min_conf: 230
+    third:
+      key: 57
+      key_prefix:
+      marker:
+      part_no: 241911339A
+      description: Connecting bush —
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "‘57 ~—-:241911339A Connecting bush — .........00ccceseeceeceeeee 1"
+      continuation:
+      min_conf: 258
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10248,6 +11768,19 @@ rows:
       text: ", Free-wheel 211 911 335A"
       continuation:
       min_conf: 215
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211911 335A
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "| Free-wheel 211911 335A"
+      continuation:
+      min_conf: 259
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10312,6 +11845,19 @@ rows:
       text: "| 5B 111.911 341 Bearing bush in pinion drive 111 911 335 A/B .... 1"
       continuation:
       min_conf: 196
+    third:
+      key: 58
+      key_prefix:
+      marker:
+      part_no: 111911 344
+      description: Bearing bush in pinion drive 111911 335A/B
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 58 111911 344 Bearing bush in pinion drive 111911 335A/B.... 1
+      continuation:
+      min_conf: 244
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10374,6 +11920,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "- 211 911 341 : Steel ball — Starting mofors .............000000 x"
+      continuation:
+      min_conf: 273
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211911341'
+      description: "© “Stee! ball — Starting motors"
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- | 211911341 © “Stee! ball — Starting motors ........-.. 60.2. a x"
       continuation:
       min_conf: 273
   disagreements: []
@@ -10440,6 +11999,19 @@ rows:
       text: 211 911 021; 111 911 021 D; 113911 021A
       continuation:
       min_conf: 736
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 911 021
+      description: 111 911 021 D; 113 911 021 A
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211 911 021; 111 911 021 D; 113 911 021 A
+      continuation:
+      min_conf: 736
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10504,6 +12076,19 @@ rows:
       text: "~ 211 911 343 Spring befween pinion drive and end plate — .... 1"
       continuation:
       min_conf: 273
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 911 343
+      description: Spring befween pinion drive and end plate —
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: _ 211 911 343 Spring befween pinion drive and end plate — .... 1
+      continuation:
+      min_conf: 274
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10556,6 +12141,19 @@ rows:
       continuation:
       min_conf: 775
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 911 021 F
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Starting motor 111 911 021 F
+      continuation:
+      min_conf: 775
+    third:
       key:
       key_prefix:
       marker:
@@ -10632,6 +12230,19 @@ rows:
       text: 59 111 911 343 A Guide ring, rear, for starter pinion 111 911335 A 1
       continuation:
       min_conf: 263
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 59441 911 343A
+      description: Guide ring, rear, for starter pinion 111911335 A
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 59441 911 343A Guide ring, rear, for starter pinion 111911335 A 1
+      continuation:
+      min_conf: 297
   disagreements:
   - key
   confidence: needs checking
@@ -10698,11 +12309,23 @@ rows:
       text: "~ 241941 345 Thrust washer - Starfing motor 111911 021F ..... 1"
       continuation:
       min_conf: 272
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211911345'
+      description: Thrust washer ~ Starting motor 111911021F
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 211911345 Thrust washer ~ Starting motor 111911021F..... 1"
+      continuation:
+      min_conf: 275
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -10764,6 +12387,19 @@ rows:
       text: "- 111 911 349 Disc washer for starter pinion 111911 335A ...:. 1"
       continuation:
       min_conf: 271
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '449911349'
+      description: Disc washer for starter pinion 111911335A
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "= 449911349 Disc washer for starter pinion 111911335A...:. 1"
+      continuation:
+      min_conf: 260
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10826,6 +12462,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "~ 111911 354 Cover plate ............ Leah eeeeenenee ceeaaee 1"
+      continuation:
+      min_conf: 271
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111944 354
+      description: Cover plate
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "~ 111944 354 Cover plate ........ 00sec ccc eee eee eeuceaeee 1"
       continuation:
       min_conf: 271
   disagreements:
@@ -10894,6 +12543,19 @@ rows:
       text: for starter pinion 111 911 335/A/B
       continuation:
       min_conf: 731
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 911 335AB
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "| for starter pinion 111 911 335/A/B"
+      continuation:
+      min_conf: 394
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10914,7 +12576,7 @@ rows:
   marker:
   part_no: 111 911 365
   part_no_norm: '111911365'
-  description: Engaging fork -
+  description: Engaging fork
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -10958,12 +12620,23 @@ rows:
       text: "“60 111.9114 365 Engaging fork — .......cccseeccuseeeeeeeeuees 1"
       continuation:
       min_conf: 238
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 60
+      key_prefix:
+      marker:
+      part_no: 111911 365
+      description: Engaging fork —
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 60 111.911 365 Engaging fork — .......c.cceeeceseeecesseesee 1
+      continuation:
+      min_conf: 238
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -11025,6 +12698,19 @@ rows:
       text: "; Starter pinion 111 911 335/A/B"
       continuation:
       min_conf: 229
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111911 335AB
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Starter pinion 111911 335/A/B
+      continuation:
+      min_conf: 762
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -11045,7 +12731,7 @@ rows:
   marker:
   part_no: 113 911 365
   part_no_norm: '113911365'
-  description: Engaging fork -
+  description: Engaging fork
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -11089,6 +12775,19 @@ rows:
       text: 61 113 911 365 Engaging fork ~ 2.0.0.0... . ccc cece cette ee nnees 1
       continuation:
       min_conf: 255
+    third:
+      key: 61
+      key_prefix:
+      marker:
+      part_no: 113 911 365
+      description: Engaging fork
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 61 113 911 365 Engaging fork ~ ..........eccccceaeeeeeeseene 1
+      continuation:
+      min_conf: 255
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -11109,7 +12808,7 @@ rows:
   marker:
   part_no: 113 911 335
   part_no_norm: '113911335'
-  description: A/C/311 911 335
+  description: 911 335
   quantity:
   applicability:
   applicability_inline: false
@@ -11141,6 +12840,19 @@ rows:
       continuation:
       min_conf: 763
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 911 335AC311
+      description: 911 335
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Starter pinion 113 911 335/A/C/311 911 335
+      continuation:
+      min_conf: 763
+    third:
       key:
       key_prefix:
       marker:
@@ -11220,6 +12932,19 @@ rows:
       text: 62 211911365 - Lever linkage — Starting motors ................ 1
       continuation:
       min_conf: 257
+    third:
+      key: 62
+      key_prefix:
+      marker:
+      part_no: '211911365'
+      description: "- Lever linkage - Starting motors"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 62 211911365 - Lever linkage - Starting motors ................ 1
+      continuation:
+      min_conf: 246
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -11284,6 +13009,19 @@ rows:
       text: 211 911 021; 111 911 021 DB; 113.911 O21 A
       continuation:
       min_conf: 731
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 911 021
+      description: 111 911 021 D; 113911 021A
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ". 211 911 021; 111 911 021 D; 113911 021A"
+      continuation:
+      min_conf: 186
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -11348,6 +13086,19 @@ rows:
       text: 63 211 911-381 Pivot ~ Starting motors ......-....0. cc eee e eae 1
       continuation:
       min_conf: 256
+    third:
+      key: 63
+      key_prefix:
+      marker:
+      part_no: 211 911381
+      description: Pivot ~— Starting motors ..0
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 63 211 911-381 Pivot ~— Starting motors ..0........0ce cee eeeeee = 1
+      continuation:
+      min_conf: 248
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -11412,6 +13163,19 @@ rows:
       text: 211 911 021; 111 911 021 D; 113 911 021A
       continuation:
       min_conf: 731
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 911021
+      description: 111 911 021 D; 113 911021 A
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211 911021; 111 911 021 D; 113 911021 A
+      continuation:
+      min_conf: 732
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -11476,6 +13240,19 @@ rows:
       text: 64 111 911 383 _ Bolt — Engaging fork ......... 0c. cece ee eee tees 1
       continuation: Starting motors AL/EED 0.4/6 L 4;
       min_conf: 256
+    third:
+      key: 64
+      key_prefix:
+      marker:
+      part_no: 111 911 383
+      description: _ Bolt - Engaging fork
+      quantity: '1'
+      applicability: Starting motors AL/EED 0.4/6 £ 4;
+      applicability_inline: false
+      type_and_model:
+      text: 64 111 911 383 _ Bolt - Engaging fork 22... 0... ccc sce eee ec eees 1
+      continuation: Starting motors AL/EED 0.4/6 £ 4;
+      min_conf: 255
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -11540,11 +13317,23 @@ rows:
       text: AL/EED 0.5/6 L 34; AL/EED 0.5/6 L 44;
       continuation:
       min_conf: 772
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: ALEED 056 L
+      description: 34; AL/EED 0.5/6 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: AL/EED 0.5/6 L 34; AL/EED 0.5/6 L 44;
+      continuation:
+      min_conf: 772
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -11606,11 +13395,23 @@ rows:
       text: AL/EED 0.5/6 L 49 , WL
       continuation:
       min_conf: 771
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: ALEED 056 L
+      description: '49'
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: Se
+      text: AL/EED 0.5/6 L 49 Se
+      continuation:
+      min_conf: 771
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -11672,6 +13473,19 @@ rows:
       text: 65 113911383 — Bolt, cheese head — .......... 0... cee eee eens 1
       continuation:
       min_conf: 256
+    third:
+      key: 65
+      key_prefix:
+      marker:
+      part_no: 113 9114 383
+      description: "- Bolt, cheese head —"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 65 113 9114 383 - Bolt, cheese head — ........... ccc cee eee ees 1
+      continuation:
+      min_conf: 249
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -11724,6 +13538,19 @@ rows:
       continuation:
       min_conf: 784
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 911 365
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Engaging fork 113 911 365
+      continuation:
+      min_conf: 784
+    third:
       key:
       key_prefix:
       marker:
@@ -11800,6 +13627,19 @@ rows:
       text: 66 N 12 006 2 Lock washer B 6 DIN 127 galvanized ........... 1
       continuation:
       min_conf: 253
+    third:
+      key: 66
+      key_prefix:
+      marker:
+      part_no: N 12 006 2
+      description: Lock washer B 6 DIN 127 galvanized
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 66 N 12 006 2 Lock washer B 6 DIN 127 galvanized .......... . 1
+      continuation:
+      min_conf: 270
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -11864,12 +13704,23 @@ rows:
       text: 67 IN 110062 = Nut, hex. M 6 DIN 934 galvanized .............. 1
       continuation:
       min_conf: 256
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 67
+      key_prefix:
+      marker:
+      part_no: '110062'
+      description: "= Nut, hex. M 6 DIN 934 galvanized"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 67 NN 110062 = Nut, hex. M 6 DIN 934 galvanized .............. 1
+      continuation:
+      min_conf: 256
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - part_no_confirmed_elsewhere
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -11929,6 +13780,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: ". 68 211 911 383 Mounting bolt — Starting mofors ...........006- 2"
+      continuation:
+      min_conf: 211
+    third:
+      key: 68
+      key_prefix:
+      marker:
+      part_no: 211 911 383
+      description: Mounting bolt — Starting motors
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ". 68 211 911 383 Mounting bolt — Starting motors ..........5000. 2"
       continuation:
       min_conf: 211
   disagreements: []
@@ -11995,6 +13859,19 @@ rows:
       text: "; 211 911 021; 111 911 021 D; 113 911 021A"
       continuation:
       min_conf: 231
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 911 021
+      description: 111 911 021 D; 113911 021A
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ", 211 911 021; 111 911 021 D; 113911 021A"
+      continuation:
+      min_conf: 231
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -12059,12 +13936,23 @@ rows:
       text: ". 69 111 905 235 Spring clip — Starting motors ..........040sse0e 1"
       continuation:
       min_conf: 209
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 69
+      key_prefix:
+      marker:
+      part_no: 111 905 235
+      description: Spring clip — Starting MOtOFS
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: _. = 69 111 905 235 Spring clip — Starting MOtOFS ....eeeceeeeeeeacs 1—
+      continuation:
+      min_conf: 197
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -12126,6 +14014,19 @@ rows:
       text: "; 211 911 021; 111 911 021 D; 113 911 021A"
       continuation:
       min_conf: 489
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 911 021
+      description: 111 911 021 D; 113 911 Q21A
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211 911 021; 111 911 021 D; 113 911 Q21A
+      continuation:
+      min_conf: 728
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -12190,6 +14091,19 @@ rows:
       text: 70 211911405 ~ Solenoid core — Starting motors ................ 1
       continuation:
       min_conf: 253
+    third:
+      key: 70
+      key_prefix:
+      marker:
+      part_no: 211911 405
+      description: Solenoid core — Starting motors
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 70 «.211911 405 Solenoid core — Starting motors ..........-...5. 1
+      continuation:
+      min_conf: 262
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -12254,6 +14168,19 @@ rows:
       text: 211 911 021; 111 911.021 D; 113 911 021A
       continuation:
       min_conf: 728
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 911021
+      description: 111 911.021 D; 113 911 021A
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "| 211 911021; 111 911.021 D; 113 911 021A"
+      continuation:
+      min_conf: 617
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -12316,6 +14243,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 71 211 911 421 Insulating plate — Starting motors ee
+      continuation:
+      min_conf: 370
+    third:
+      key: 71
+      key_prefix:
+      marker:
+      part_no: 211 911 421
+      description: Insulating plate — Starting motors
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: Dé
+      text: 71 211 911 421 Insulating plate — Starting motors ............5-5 = 1 Dé
       continuation:
       min_conf: 370
   disagreements: []
@@ -12382,6 +14322,19 @@ rows:
       text: 211 911 021; 111 911 021 D; 113 911 021A
       continuation:
       min_conf: 847
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 911 021
+      description: 111 911 021 D; 113 911 O21 A
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: "."
+      text: 211 911 021; 111 911 021 D; 113 911 O21 A .
+      continuation:
+      min_conf: 847
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -12444,6 +14397,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "- 211911457 A Cup washer — Starting motors 113 911 021 A; ..... 1"
+      continuation:
+      min_conf: 383
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 911 457 A
+      description: Cup washer ~ Starting motors 113 911021 A
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "~ 211 911 457 A Cup washer ~ Starting motors 113 911021 A; ..... 1"
       continuation:
       min_conf: 383
   disagreements: []
@@ -12510,6 +14476,19 @@ rows:
       text: 211911 021; 111 911021 D
       continuation:
       min_conf: 881
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 911 021
+      description: 111 911021 D
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211 911 021; 111 911021 D
+      continuation:
+      min_conf: 846
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -12572,6 +14551,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 72 211 911 465 Rubber (seal) profile — Starting motors .......... 1
+      continuation:
+      min_conf: 373
+    third:
+      key: 72
+      key_prefix:
+      marker:
+      part_no: '211911465'
+      description: Rubber (seal) profile — Starting motors
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 72 211911465 Rubber (seal) profile — Starting motors .......... 1
       continuation:
       min_conf: 373
   disagreements: []
@@ -12638,6 +14630,19 @@ rows:
       text: "© 211.911 021; 111 911 021 D; 113 911021 A"
       continuation:
       min_conf: 764
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 241911 021
+      description: 111 911 021 D; 113 911021 A
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 241.911 021; 111 911 021 D; 113 911021 A
+      continuation:
+      min_conf: 765
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -12658,7 +14663,7 @@ rows:
   marker:
   part_no: 211 911 471
   part_no_norm: '211911471'
-  description: Thrust washer 1.0 mm, inner -
+  description: Thrust washer 1.0 mm, inner
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -12702,6 +14707,19 @@ rows:
       text: "—-~ | 211911 471 Thrust washer 1.0 mm, inner — ............0.05- 1"
       continuation:
       min_conf: 382
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '241911471'
+      description: Thrust washer 1.0 mm, inner—
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "~ . 241911471 Thrust washer 1.0 mm, inner—...............0. 1"
+      continuation:
+      min_conf: 382
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -12722,7 +14740,7 @@ rows:
   marker:
   part_no: 211 911 021
   part_no_norm: '211911021'
-  description: "; 111 911 021 D"
+  description: 111 911 021 D
   quantity:
   applicability:
   applicability_inline: false
@@ -12766,6 +14784,19 @@ rows:
       text: Starting motors 211 911 021; 111 911 021 D
       continuation:
       min_conf: 886
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 911 021
+      description: 111 911 021 D
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Starting motors 211 911 021; 111 911 021 D
+      continuation:
+      min_conf: 886
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -12786,7 +14817,7 @@ rows:
   marker:
   part_no: 211 911 471 A
   part_no_norm: 211911471A
-  description: Thrust washer 0.8 mm, inner -
+  description: Thrust washer 0.8 mm, inner
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -12828,6 +14859,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "- 211911471 A — Thrust washer 0.8 mm, inner — .......---.....5. 1"
+      continuation:
+      min_conf: 382
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211911 471A
+      description: "— Thrust washer 0.8 mm, inner —"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "~ 211911 471A — Thrust washer 0.8 mm, inner — ..............4.- 1"
       continuation:
       min_conf: 382
   disagreements: []
@@ -12894,6 +14938,19 @@ rows:
       text: Starting motor 113 911021A
       continuation:
       min_conf: 886
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 911021 A
+      description:
+      quantity:
+      applicability: "—"
+      applicability_inline: false
+      type_and_model:
+      text: Starting motor 113 911021 A
+      continuation: "—"
+      min_conf: 887
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -12956,6 +15013,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "- 211 911 475 Bronze dise ~ Starting mofors .........5....-5- 2"
+      continuation:
+      min_conf: 382
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '241911475'
+      description: Bronze disc — Starting motors
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 241911475 Bronze disc — Starting motors ................. 2"
       continuation:
       min_conf: 382
   disagreements: []
@@ -13022,11 +15092,23 @@ rows:
       text: 211 941 021; 111911 021 D; 113 911 021A
       continuation: NL . .
       min_conf: 846
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 911 021
+      description: 111 911 021 D; 113 911 021A
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211 911 021; 111 911 021 D; 113 911 021A
+      continuation:
+      min_conf: 846
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -13044,9 +15126,9 @@ rows:
   marker:
   part_no: 113 911 479
   part_no_norm: '113911479'
-  description: Stop ring on armature shelf -
+  description: Stop ring on armature shelf
   quantity: '1'
-  applicability: Starting motors AL/EEF 0,5/6 L 1; 113 911 021 B;
+  applicability: Starting motors AL/EEF 0,5/6 L 1; 113 911 021
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -13088,11 +15170,25 @@ rows:
       text: "- 113 911 479 Stop ring on armature shalt ~ ..........20ceeee 1"
       continuation: Starting motors AL/EEF 0,5/6 L 1; 113 914 021 B;
       min_conf: 382
-  disagreements:
-  - applicability
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113911 479
+      description: Stop ring on armature shaft -
+      quantity: '1'
+      applicability: Starting motors AL/EEF 0,5/6 L 1; 113 911 021
+      applicability_inline: false
+      type_and_model: |-
+        es
+        | ae
+      text: "- 113.911 479 Stop ring on armature shaft - .......-.....60.. 1 es"
+      continuation: Starting motors AL/EEF 0,5/6 L 1; 113 911 021 B; | ae
+      min_conf: 382
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -13154,6 +15250,19 @@ rows:
       text: AL/EGF 0.6/6 L (5/1); 311 911 021; 131 911 021
       continuation:
       min_conf: 890
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 311 911 021
+      description: 131 911 021
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: '7'
+      text: AL/EGF 0.6/6 L (5/1); 311 911 021; 131 911 021 7
+      continuation:
+      min_conf: 891
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -13174,7 +15283,7 @@ rows:
   marker:
   part_no: 113 911 479 A
   part_no_norm: 113911479A
-  description: Stop ring on armature shaft -
+  description: Stop ring on armature shaft
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -13218,6 +15327,19 @@ rows:
       text: 73 113911479 A = Stop ring on armature shaft — ............0000e- 1
       continuation:
       min_conf: 371
+    third:
+      key: 73
+      key_prefix:
+      marker:
+      part_no: 113 911 479A
+      description: Stop ring on armature shaff—
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 73-113 911 479A Stop ring on armature shaff— .....-.....-00500- 1
+      continuation:
+      min_conf: 530
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -13282,6 +15404,19 @@ rows:
       text: Starting motor 211 911 023
       continuation:
       min_conf: 885
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 911 023
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "‘Starting motor 211 911 023"
+      continuation:
+      min_conf: 850
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -13302,7 +15437,7 @@ rows:
   marker:
   part_no: 211 911 481
   part_no_norm: '211911481'
-  description: Cup washer -
+  description: Cup washer
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -13344,6 +15479,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "- 211 911 481 Cup washer — 0.0.0... eee cece eens 2"
+      continuation:
+      min_conf: 382
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 241941 481
+      description: Cup washer —
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 241.941 481 Cup washer — .......cccceeeeneceeeceeesenee 2"
       continuation:
       min_conf: 382
   disagreements: []
@@ -13410,6 +15558,19 @@ rows:
       text: Starting motors 111 911021 D; 113911 021A
       continuation:
       min_conf: 886
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 911021
+      description: D;113911021A
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Starting motors 111 911021 D;113911021A
+      continuation:
+      min_conf: 886
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -13474,6 +15635,19 @@ rows:
       text: "- 241 911 485 Circlip — Starting motors .......0. ecco eee 2"
       continuation:
       min_conf: 383
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '291911485'
+      description: Circlip — Starting. motors
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- .291.911.485 Circlip — Starting. motors .........ceeececueeee: 2"
+      continuation:
+      min_conf: 404
   disagreements:
   - part_no
   confidence: needs checking
@@ -13540,6 +15714,19 @@ rows:
       text: 211 911 021; 111 911 021 D; 113 911 021A
       continuation: '4'
       min_conf: 845
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 911 021
+      description: 111 911 021 D; 113 911 021A
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: '4'
+      text: 211 911 021; 111 911 021 D; 113 911 021A
+      continuation: '4'
+      min_conf: 846
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -13604,6 +15791,19 @@ rows:
       text: 74 113 911 495 Cap ~ Starting motors AL/EEF 0.5/6L 1; ......... 1
       continuation:
       min_conf: 371
+    third:
+      key: 74
+      key_prefix:
+      marker:
+      part_no: 113911 495
+      description: Cap ~ Starting motors AL/EEF 0.5/6L
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 74° 113.911 495 Cap ~ Starting motors AL/EEF 0.5/6L 1; ......... 1
+      continuation:
+      min_conf: 377
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -13656,6 +15856,19 @@ rows:
       continuation:
       min_conf: 891
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 911 021
+      description: B; 311 911
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: AL/EGF 0.6/6 L (5/1); 113 911 021 B; 311 911 021;
+      continuation:
+      min_conf: 891
+    third:
       key:
       key_prefix:
       marker:
@@ -13732,6 +15945,19 @@ rows:
       text: 131 911021; 211 911 023
       continuation:
       min_conf: 848
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 131 911021
+      description: 211 911 023
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 131 911021; 211 911 023
+      continuation:
+      min_conf: 849
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -13794,6 +16020,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 75 211 911 495 Cap — Starting motors ............cece eee eens 1
+      continuation:
+      min_conf: 371
+    third:
+      key: 75
+      key_prefix:
+      marker:
+      part_no: 211 911 495
+      description: Cap — Starting motors
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 75 211 911 495 Cap — Starting motors ..........ccceuereveeeee 1
       continuation:
       min_conf: 371
   disagreements: []
@@ -13860,6 +16099,19 @@ rows:
       text: Qe 211 911 021; 111 911 021 D; 113 911 021A
       continuation:
       min_conf: 108
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 911 021
+      description: 111 911 021 D; 113 911 021A
+      quantity:
+      applicability: "|"
+      applicability_inline: false
+      type_and_model:
+      text: Le 211 911 021; 111 911 021 D; 113 911 021A
+      continuation: "|"
+      min_conf: 110
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -13924,6 +16176,21 @@ rows:
       text: 76 111 911 499 Gasket — Cap ........escaeeeeee seen eeeeues sees 1
       continuation: Starting motors AL/EED 0.4/6 L 4;
       min_conf: 373
+    third:
+      key: 7
+      key_prefix:
+      marker:
+      part_no: 111911 499
+      description: Gasket — Cap
+      quantity: '1'
+      applicability: Starting motors AL/EED 0.4/6 L 4;
+      applicability_inline: false
+      type_and_model: |-
+        | a
+        : :
+      text: 7% = 111.911 499 Gasket — Cap... ccc cee cescceeccceceuerresers 1 | a
+      continuation: 'Starting motors AL/EED 0.4/6 L 4; : :'
+      min_conf: 373
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -13944,7 +16211,7 @@ rows:
   marker:
   part_no: AUEED 056 L
   part_no_norm: AUEED056L
-  description: 34; All/EED 0.5/6 L
+  description: 34; AL/EED 0.5/6 L
   quantity:
   applicability:
   applicability_inline: false
@@ -13988,6 +16255,19 @@ rows:
       text: AL/EED 0.5/6 L 34; AL/EED 0.5/6 L 44;
       continuation:
       min_conf: 889
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: ALEED 056 L
+      description: '34: AL/EED 0.5/6 L'
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: '_AL/EED 0.5/6 L 34: AL/EED 0.5/6 L 44;'
+      continuation:
+      min_conf: 880
   disagreements:
   - part_no
   confidence: needs checking
@@ -14055,11 +16335,23 @@ rows:
       text: AL/EED 0.5/6 L 49
       continuation:
       min_conf: 889
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: ALEED 056 L
+      description: 49 a
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: AL/EED 0.5/6 L 49 a
+      continuation:
+      min_conf: 889
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -14119,6 +16411,19 @@ rows:
       applicability_inline: false
       type_and_model: "."
       text: 77 N 106951 Screw, cheese head AM 4X6 DIN 84 galvanized 2 .
+      continuation:
+      min_conf: 372
+    third:
+      key: 77
+      key_prefix:
+      marker:
+      part_no: N106951
+      description: Screw, cheese head AM 4X6 DIN 84 galvanized
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: "."
+      text: 77 N106951 Screw, cheese head AM 4X6 DIN 84 galvanized 2 .
       continuation:
       min_conf: 372
   disagreements: []
@@ -14183,6 +16488,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 78 N 12.004 1 Lock washer B 4 DIN 127 ........-. dee er nen ees 2
+      continuation:
+      min_conf: 374
+    third:
+      key: 78
+      key_prefix:
+      marker:
+      part_no: N 12004 1
+      description: Lock washer B 4 DIN 127
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 78 N 12.004 1 Lock washer B 4 DIN 127 .......s ee cee cence ene 2
       continuation:
       min_conf: 374
   disagreements: []
@@ -14252,6 +16570,19 @@ rows:
       text: 79 113 911 509 Push button — Starter, ivory ............5.00005. 1
       continuation: up to Chassis No. 20-041 711
       min_conf: 371
+    third:
+      key: 79
+      key_prefix:
+      marker:
+      part_no: 113 911 509
+      description: Push button — Starter, ivory
+      quantity: '1'
+      applicability: up to Chassis No. 20 — 041 711
+      applicability_inline: false
+      type_and_model:
+      text: 79 113 911 509 Push button — Starter, ivory ........0... 0c eee eee 1
+      continuation: up to Chassis No. 20 — 041 711
+      min_conf: 371
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -14316,11 +16647,23 @@ rows:
       text: 80 141 911 511 Push button — Starter ......... 0.0 c eee eee ee 1
       continuation:
       min_conf: 373
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 80
+      key_prefix:
+      marker:
+      part_no: '111911511'
+      description: "= Push button — Starter"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 80 = «111911511 = Push button — Starter ..............ccceeeeeeee 1
+      continuation:
+      min_conf: 373
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -14382,6 +16725,19 @@ rows:
       text: "- 111911911 Grommet - Starter wiring ........ 0. sc ce eee eens 1"
       continuation:
       min_conf: 382
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111911911'
+      description: Grommet — Starter wiring
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 111911911 Grommet — Starter wiring ..........2.eese00008 1"
+      continuation:
+      min_conf: 383
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -14451,6 +16807,19 @@ rows:
       type_and_model:
       text: "- 211 915 305 Mounting strap ~ Battery ............00ceeeceee 1"
       continuation: from Chassis No. 20-041 712 up to 20— 117 901
+      min_conf: 273
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211945 305
+      description: Mounting strap — Battery
+      quantity: '1'
+      applicability: "| from Chassis No. 20 - 041 712 up to 20-117 901"
+      applicability_inline: false
+      type_and_model:
+      text: "~ 211945 305 Mounting strap — Battery .........0.0ceceeeeeee 1"
+      continuation: "| from Chassis No. 20 - 041 712 up to 20-117 901"
       min_conf: 273
   disagreements: []
   confidence: readings agree
@@ -14523,6 +16892,19 @@ rows:
       text: 81 211915 305B Mounting strap ~ Batfery ........-.. ce ceeeeeeee 1
       continuation: from Chassis No. 20-117 902 up to 216 190 000
       min_conf: 253
+    third:
+      key: 81
+      key_prefix:
+      marker:
+      part_no: 211915305B
+      description: Mounting strap ~ Battery
+      quantity: '1'
+      applicability: from Chassis No. 20 ~ 117 902 up to 216 190 000
+      applicability_inline: false
+      type_and_model:
+      text: 81 211915305B Mounting strap ~ Battery .........0.cecceeeueee 1
+      continuation: from Chassis No. 20 ~ 117 902 up to 216 190 000
+      min_conf: 246
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -14587,6 +16969,19 @@ rows:
       text: "= 211.915 305C . Mounting strap with fastener ~ Battery .......... x"
       continuation:
       min_conf: 264
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211915 305C
+      description: Mounting strap with fastener — Battery
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: _ 211.915 305C Mounting strap with fastener — Battery .......... x
+      continuation:
+      min_conf: 256
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -14651,6 +17046,19 @@ rows:
       text: "- 131 915 303 Mounting strap ~ Battery (length 395 mm) ....... x"
       continuation: for batiery 6 V
       min_conf: 273
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 131 915 303
+      description: Mounting strap ~ Battery (length 395 mm)
+      quantity: "×"
+      applicability: ". for battery 6 V"
+      applicability_inline: false
+      type_and_model:
+      text: "- 131 915 303 Mounting strap ~ Battery (length 395 mm) ....... x"
+      continuation: ". for battery 6 V"
+      min_conf: 274
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -14675,7 +17083,7 @@ rows:
   quantity: "×"
   applicability: |-
     for battery 12 V
-    (see Workshop Bulletin E-S)
+    (see Workshop Bulletin E-5)
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -14725,11 +17133,27 @@ rows:
         ; for battery 12 V
         (see Workshop Bulletin E~5)
       min_conf: 272
-  disagreements:
-  - applicability
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 131915303 A
+      description: "= Mounting strap ~ Battery (length 422 mm)"
+      quantity:
+      applicability: |-
+        for battery 12 V
+        (see Workshop Bulletin E-5)
+      applicability_inline: false
+      type_and_model:
+      text: "- 131915303 A = Mounting strap ~ Battery (length 422 mm) ...... Xx"
+      continuation: |-
+        for battery 12 V
+        (see Workshop Bulletin E-5)
+      min_conf: 272
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -14795,6 +17219,19 @@ rows:
       text: _ 111.915 305A Mounting strap - Battery ............... 000008 1 M 620
       continuation: up to Chassis No. 216 190 000
       min_conf: 272
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111915305A
+      description: "| Mounting strap - Battery"
+      quantity: '1'
+      applicability: up to Chassis No. 216 190 000
+      applicability_inline: false
+      type_and_model:
+      text: "| - 111915305A | Mounting strap - Battery ...........00..e00000. 1 M620"
+      continuation: up to Chassis No. 216 190 000
+      min_conf: 261
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -14863,6 +17300,19 @@ rows:
       text: 82-131 915 313 Retaining clip — Battery ..............000.00005 1
       continuation: from Chassis No. 217 000 001
       min_conf: 333
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '820131915313'
+      description: Retaining clip — Battery
+      quantity: '4'
+      applicability: ". from Chassis No. 217 000 001"
+      applicability_inline: false
+      type_and_model:
+      text: 820131915313 Retaining clip — Battery .......... beeen ee cece 4
+      continuation: ". from Chassis No. 217 000 001"
+      min_conf: 396
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -14925,6 +17375,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 83 N115262 Washer B 8.4 DIN 125 high-polish galvanized ... 1
+      continuation:
+      min_conf: 262
+    third:
+      key: 83
+      key_prefix:
+      marker:
+      part_no: N 115262
+      description: Washer B 8.4 DIN 125 high-polish galvanized
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 83 N 115262 Washer B 8.4 DIN 125 high-polish galvanized ... 1
       continuation:
       min_conf: 262
   disagreements: []
@@ -14991,6 +17454,19 @@ rows:
       text: 84 N 10 246 1 Bolt hex. head M & X45 DIN 933 galvanized ...... 1
       continuation:
       min_conf: 261
+    third:
+      key: 4
+      key_prefix:
+      marker:
+      part_no: N 102461
+      description: Bolt hex. head M 8X45 DIN 933 galvanized
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: a4 N 102461 Bolt hex. head M 8X45 DIN 933 galvanized ....... 1
+      continuation:
+      min_conf: 261
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -15011,7 +17487,7 @@ rows:
   marker:
   part_no: 111 915 331
   part_no_norm: '111915331'
-  description: Retaining clip - Bottery
+  description: Retaining clip - Battery
   quantity: '2'
   applicability: up to Chassis No. 20 - 117 901
   applicability_inline: false
@@ -15056,6 +17532,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: _ 111 915 331 Retaining clip ~ Battery ..........eeeeeeeeeeee 2
+      continuation: up to Chassis No. 20 — 117 901
+      min_conf: 260
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111915 331
+      description: Retaining clip ~ Battery
+      quantity: '2'
+      applicability: up to Chassis No. 20 — 117 901
+      applicability_inline: false
+      type_and_model:
+      text: "= 111.915 331 Retaining clip ~ Battery ........ecceeesvceeeee 2"
       continuation: up to Chassis No. 20 — 117 901
       min_conf: 260
   disagreements: []
@@ -15125,6 +17614,19 @@ rows:
       text: "~ 111 915 333 Spring — Battery cover ..........--.eeeeeeeeee 2"
       continuation: 'up to Chassis No. 20 - 117 901 :'
       min_conf: 270
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '1919915333'
+      description: Spring — Battery cover Leccaeceeeeuuanenesess
+      quantity: '2'
+      applicability: up to Chassis No. 20 ~ 117 901
+      applicability_inline: false
+      type_and_model:
+      text: "= 1919.915333 Spring — Battery cover Leccaeceeeeuuanenesess 2"
+      continuation: up to Chassis No. 20 ~ 117 901
+      min_conf: 272
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -15147,10 +17649,13 @@ rows:
   part_no_norm: '111915405'
   description: Cover - Battery
   quantity: '1'
-  applicability: up to Chassis No. 20 - 1 f 7 901
+  applicability: up to Chassis No. 20 — 117 901
   applicability_inline: false
   chassis_from:
   chassis_to:
+    printed: 20 — 117 901
+    seq: 117901
+    format: 20-NNN NNN
   chassis_ranges:
   option_codes: []
   type_and_model: ee
@@ -15191,11 +17696,25 @@ rows:
         up to Chassis No. 20 — 117 901
         ee
       min_conf: 271
-  disagreements:
-  - applicability
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111915405'
+      description: Cover — Battery
+      quantity: '1'
+      applicability: up to Chassis No. 20 — 117 901
+      applicability_inline: false
+      type_and_model: Nee
+      text: "- 111915405 Cover — Battery ....... 0.0 cece nsec er cece eerie 1"
+      continuation: |-
+        up to Chassis No. 20 — 117 901
+        Nee
+      min_conf: 271
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -15264,6 +17783,19 @@ rows:
       text: 85 211 915 405 Cover — Battery Pe ee a a es 1
       continuation: from Chassis No. 20 ~ 117 902 up te 216 190 000
       min_conf: 262
+    third:
+      key: 241
+      key_prefix:
+      marker:
+      part_no: 915 405
+      description: Cover — Battery
+      quantity: '1'
+      applicability: a from Chassis No. 20 ~ 117 902 up to 216 190 000
+      applicability_inline: false
+      type_and_model:
+      text: 85.241 915 405 Cover — Battery ........0..0cccceceeceeeeeeeee 1
+      continuation: a from Chassis No. 20 ~ 117 902 up to 216 190 000
+      min_conf: 324
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -15333,6 +17865,19 @@ rows:
       text: "~ 113 915 405 Cover — Batiery 12 V Lecce eee eeae 1 M 620"
       continuation: up to Chassis No. 216 190 000
       min_conf: 269
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '113915405'
+      description: ". Cover — Battery 12 V"
+      quantity: '1'
+      applicability: up to Chassis No. 216 190 000
+      applicability_inline: false
+      type_and_model:
+      text: "- 113915405 . Cover — Battery 12 V .... 0... cece eee 1 M 620"
+      continuation: up to Chassis No. 216 190 000
+      min_conf: 270
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -15401,6 +17946,19 @@ rows:
       text: "—_ 111915405D Cover — Battery 88 Ah ......... ceceeeeeeseeees 1 M168"
       continuation: up to Chassis No. 216 190 000
       min_conf: 243
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111915405D
+      description: Cover — Battery 88 Ah
+      quantity: '1'
+      applicability: up to Chassis No. 216 190 000
+      applicability_inline: false
+      type_and_model:
+      text: "~ 111915405D Cover — Battery 88 Ah ...........0ceeceeeeeeee 1 M168"
+      continuation: up to Chassis No. 216 190 000
+      min_conf: 264
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -15469,6 +18027,19 @@ rows:
       text: 86 111 915 441 Mat ~ Battery well ......... Senne nee neon eee as 2
       continuation: up to Chassis No. 216 190 000
       min_conf: 257
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 915 441
+      description: Mat — Battery well
+      quantity: '2'
+      applicability: up to Chassis No. 216 190 000
+      applicability_inline: false
+      type_and_model:
+      text: 111 915 441 Mat — Battery well ..........0...0-0ceceeeeees 2
+      continuation: up to Chassis No. 216 190 000
+      min_conf: 394
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -15533,6 +18104,19 @@ rows:
       text: ". 87° N 11 526 2 Washer 8.4 DIN 125 high-polish galvanized ..... 1"
       continuation:
       min_conf: 209
+    third:
+      key: 87
+      key_prefix:
+      marker:
+      part_no: N 115262
+      description: "© Washer 8.4 DIN 125 high-polish galvanized Sees"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 87 N 115262 © Washer 8.4 DIN 125 high-polish galvanized Sees 1
+      continuation:
+      min_conf: 252
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -15597,6 +18181,19 @@ rows:
       text: 88 N 110083 Nut, hex. M 8 DIN 934 galvanized .............. 1
       continuation:
       min_conf: 260
+    third:
+      key: 88
+      key_prefix:
+      marker:
+      part_no: N 110083
+      description: Nut, hex. M 8 DIN 934 galvanized
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 88 N 110083 Nut, hex. M 8 DIN 934 galvanized .............. 1
+      continuation:
+      min_conf: 272
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -15659,6 +18256,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "- 113 915 511 Circuit breaker 12 V ........ weer eeeees 1 M 623"
+      continuation:
+      min_conf: 268
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 915 511
+      description: Circuit breaker 12 V
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 113 915 511 Circuit breaker 12 V 2... 0... ccc cee acco eee 1 M 623"
       continuation:
       min_conf: 268
   disagreements: []
@@ -15732,6 +18342,21 @@ rows:
       text: "~ 211 915 305 Mounting strap — Batfery ......... 00.2 c eee e eee | 1"
       continuation: from Chassis No. 20-041 712 up to 20-117 901
       min_conf: 366
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211915 305
+      description: Mounting strap — Battery
+      quantity: '14'
+      applicability: from Chassis No. 20-041 712 up to 20-117 901
+      applicability_inline: false
+      type_and_model:
+      text: "— | 211915 305 Mounting strap — Battery ........0...cceeecaees 14 |"
+      continuation: |-
+        from Chassis No. 20-041 712 up to 20-117 901
+        |
+      min_conf: 366
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -15803,6 +18428,19 @@ rows:
       text: "~ 211915 305 A | Mounting strap ~ Batfery ........ 06.0... e eae 1"
       continuation: from Chassis No. 20 — 117 902 up to 216 035 183
       min_conf: 367
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 915 305A
+      description: "| Mounting strap — Batfery"
+      quantity: '1'
+      applicability: from Chassis No. 20 — 117 902 up to 216 035 183
+      applicability_inline: false
+      type_and_model:
+      text: "- 211 915 305A | Mounting strap — Batfery ........- 62. cee eee 1"
+      continuation: from Chassis No. 20 — 117 902 up to 216 035 183
+      min_conf: 367
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -15825,17 +18463,16 @@ rows:
   part_no_norm: 211915305B
   description: Mounting strap - Battery
   quantity: '1'
-  applicability: from Chassis No. 20 - 117 902 up to 216 190 000
+  applicability: from Chassis No. 20-117 902 up to 216 190
   applicability_inline: false
   chassis_from:
-    printed: 20 - 117 902
+    printed: 20-117 902
     seq: 117902
     format: 20-NNN NNN
   chassis_to:
-    printed: 216 190 000
-    seq:
-    format: 9-digit
-    note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
+    printed: 216 190
+    seq: 216190
+    format: 6-digit
   chassis_ranges:
   option_codes: []
   type_and_model:
@@ -15874,11 +18511,23 @@ rows:
       text: 92 211 915 305B | Mounting strap — Battery ............... 000005. 1
       continuation: from Chassis No. 20 - 117 902 up to 216 190 000
       min_conf: 359
-  disagreements:
-  - applicability
-  confidence: needs checking
+    third:
+      key: 92
+      key_prefix:
+      marker:
+      part_no: 211 915 305B
+      description: "{| Mounting strap — Battery"
+      quantity: '1'
+      applicability: from Chassis No. 20-117 902 up to 216 190
+      applicability_inline: false
+      type_and_model:
+      text: 92 211 915 305B {| Mounting strap — Battery ......... 0.0... e eee aee 1
+      continuation: from Chassis No. 20-117 902 up to 216 190 000
+      min_conf: 359
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -15938,6 +18587,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "- 211915305 C | Mounting.strap with fastener ~ Battery .......... x"
+      continuation:
+      min_conf: 369
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 915305 C
+      description: "| Mounting.strap with fastener — Battery"
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 211 915305 C | Mounting.strap with fastener — Battery .......... x"
       continuation:
       min_conf: 369
   disagreements: []
@@ -16002,6 +18664,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "- 131 915 303 Mounting strap — Battery (length 395 mm) ....... x"
+      continuation: for battery 6 V
+      min_conf: 369
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '131915303'
+      description: "| Mounting strap ~ Battery (length 395 mm)"
+      quantity: "×"
+      applicability: for battery 6 V
+      applicability_inline: false
+      type_and_model:
+      text: "- 131915303 | Mounting strap ~ Battery (length 395 mm) ....... x"
       continuation: for battery 6 V
       min_conf: 369
   disagreements: []
@@ -16078,6 +18753,23 @@ rows:
         for battery 12 V
         (see Workshop Bulletin E-6)
       min_conf: 369
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 131915303A
+      description: "| Mounting strap — Battery (length 422 mm)"
+      quantity: "×"
+      applicability: |-
+        for battery 12 V
+        (see Workshop Bulletin E-6)
+      applicability_inline: false
+      type_and_model:
+      text: "- 131915303A | Mounting strap — Battery (length 422 mm) ...... x"
+      continuation: |-
+        for battery 12 V
+        (see Workshop Bulletin E-6)
+      min_conf: 370
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -16147,6 +18839,19 @@ rows:
       text: "- 111915 305A ; Mounting strap - Battery ........ 000 c eee eee eee 1 M 620"
       continuation: up to Chassis No. 216 190 000
       min_conf: 369
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111915 305A
+      description: "; Mounting strap - Battery"
+      quantity: '1'
+      applicability: up to Chassis No. 216 190 000
+      applicability_inline: false
+      type_and_model: M 620
+      text: "- 111915 305A ; Mounting strap - Battery .............0- ee eee, 1 M 620"
+      continuation: up to Chassis No. 216 190 000
+      min_conf: 369
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -16167,7 +18872,7 @@ rows:
   marker:
   part_no: 131 915 313
   part_no_norm: '131915313'
-  description: Retaining dip - Battery
+  description: Retaining clip ~ Battery .. 2.2
   quantity: '1'
   applicability: from Chassis No. 217 000 001
   applicability_inline: false
@@ -16214,6 +18919,19 @@ rows:
       type_and_model:
       text: "- 131 915 313 Retaining clip ~ Battery .. 2.2... 2.2... eee eee 1"
       continuation: from Chassis No. 217 000 001
+      min_conf: 370
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 131 915 313
+      description: Retaining clip ~ Battery
+      quantity: '1'
+      applicability: from Chassis No, 217 000 001
+      applicability_inline: false
+      type_and_model:
+      text: "- 131 915 313 Retaining clip ~ Battery .... 2.0.0.0... cee eee {| 1"
+      continuation: from Chassis No, 217 000 001
       min_conf: 370
   disagreements: []
   confidence: readings agree
@@ -16280,6 +18998,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "- 111 915 331 Retaining clip — Battery ..............0 cece ee 2"
+      continuation: up to Chassis No. 20 — 117 901
+      min_conf: 370
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 915 331
+      description: Retaining clip — Battery
+      quantity: '2'
+      applicability: up to Chassis No. 20 — 117 901
+      applicability_inline: false
+      type_and_model:
+      text: _ 111 915 331 Retaining clip — Battery ........ 0.0.0 ce eee eee 2
       continuation: up to Chassis No. 20 — 117 901
       min_conf: 370
   disagreements: []
@@ -16355,6 +19086,19 @@ rows:
       text: "- 111 915 333 Spring ~ Battery cover ......... 2. e cece eeeee 2"
       continuation: up to Chassis No. 20 -- 117 901
       min_conf: 369
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 915 333
+      description: Spring ~ Battery cover
+      quantity: '2'
+      applicability: up to Chassis No. 20-- 117 901
+      applicability_inline: false
+      type_and_model:
+      text: "~ 111 915 333 Spring ~ Battery cover ......... 0. cee eee eens 2"
+      continuation: up to Chassis No. 20-- 117 901
+      min_conf: 369
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -16377,18 +19121,10 @@ rows:
   part_no_norm: '111915405'
   description: Cover - Battery
   quantity: '1'
-  applicability: |-
-    .5 .., up to Chassis No. 20 117 901
-    !!
-    .5
-    ii:
+  applicability: up to Chassis No. 20 ~ 117 901
   applicability_inline: false
   chassis_from:
   chassis_to:
-    printed: 20 117 901
-    seq:
-    format: 8-digit
-    note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
   chassis_ranges:
   option_codes: []
   type_and_model:
@@ -16435,11 +19171,23 @@ rows:
       text: _ 111 915 405 Cover — Battery ..............0.02 000000 ese eee 1
       continuation: up to Chassis No. 20 ~ 117 901
       min_conf: 369
-  disagreements:
-  - applicability
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 915 405
+      description: Cover — Battery
+      quantity: '1'
+      applicability: up to Chassis No. 20 ~ 117 901
+      applicability_inline: false
+      type_and_model:
+      text: _ 111 915 405 Cover — Battery ..... 0.0.0... ccc eee eee eee 1 |
+      continuation: up to Chassis No. 20 ~ 117 901
+      min_conf: 370
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -16508,6 +19256,19 @@ rows:
       text: 93 211 915 405 Cover — Battery ..... 0... cece ee eee ; 1
       continuation: from Chassis No. 20 - 117 902 up to 216 190 000
       min_conf: 360
+    third:
+      key: 93
+      key_prefix:
+      marker:
+      part_no: 211 915 405
+      description: Cover — Battery
+      quantity: '1'
+      applicability: from Chassis No. 20 —- 117 902 up to 216 190 000
+      applicability_inline: false
+      type_and_model:
+      text: 93 211 915 405 Cover — Battery ....... 0... eee cee ee eee eee eee { 1
+      continuation: from Chassis No. 20 —- 117 902 up to 216 190 000
+      min_conf: 361
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -16577,6 +19338,19 @@ rows:
       text: "~ 113 915 405 Cover - Battery 12 Vo... ee cc eee 1 M 620"
       continuation: up to Chassis No. 216 190 000
       min_conf: 369
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 915 405
+      description: Cover -- Batfery 12 Vo
+      quantity: '1'
+      applicability: up to Chassis No. 216 190 000
+      applicability_inline: false
+      type_and_model: 1M620
+      text: _ 113 915 405 Cover -- Batfery 12 Vo... . 6 ec ee eee 1 1M620
+      continuation: up to Chassis No. 216 190 000
+      min_conf: 369
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -16595,8 +19369,8 @@ rows:
   key:
   key_prefix:
   marker:
-  part_no: 111 915 405 D
-  part_no_norm: 111915405D
+  part_no: 111 915 405 DJ
+  part_no_norm: 111915405DJ
   description: Cover Battery 88 Ah
   quantity: '1'
   applicability: up to Chassis No. 216 190 000
@@ -16646,11 +19420,23 @@ rows:
       text: "- 111915.405Dj} Cover ~ Battery 88 Ah .......... 2... eee 1 M 168"
       continuation: up to Chassis No. 216 190 000
       min_conf: 280
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111915405Dj
+      description: Cover — Battery 88 Ah
+      quantity: '1'
+      applicability: up to Chassis No. 216 190 000
+      applicability_inline: false
+      type_and_model:
+      text: "- 111915405Dj} Cover — Battery 88 Ah ..........-....200200055 1 M 168"
+      continuation: up to Chassis No. 216 190 000
+      min_conf: 280
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -16716,11 +19502,23 @@ rows:
       text: 94 111 915 444 Mat — Battery well ......0..00... 000.0 e eee eee 2
       continuation: up to Chassis No. 216 190 000
       min_conf: 270
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 94
+      key_prefix:
+      marker:
+      part_no: 111 915 441
+      description: Mat — Battery well 2.2.0.0
+      quantity: '2'
+      applicability: up to Chassis No. 216 190 000
+      applicability_inline: false
+      type_and_model:
+      text: 94 111 915 441 Mat — Battery well 2.2.0.0... 00.0000. eee eee 2
+      continuation: up to Chassis No. 216 190 000
+      min_conf: 270
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -16782,6 +19580,19 @@ rows:
       text: 95 N 11 5262 Washer 8.4 DIN 125 high-polish galvanized ..... 1
       continuation:
       min_conf: 269
+    third:
+      key: 95
+      key_prefix:
+      marker:
+      part_no: N 115262
+      description: "| Washer 8.4 DIN 125 high-polish galvanized"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 95 N 115262 | Washer 8.4 DIN 125 high-polish galvanized ..... 1
+      continuation:
+      min_conf: 270
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -16834,6 +19645,19 @@ rows:
       continuation:
       min_conf: 269
     tesseract:
+      key: 96
+      key_prefix:
+      marker:
+      part_no: N 11 008 3
+      description: Nut, hex. M 8 DIN 934 galvanized
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 96 N 11 008 3 Nut, hex. M 8 DIN 934 galvanized .............. 1
+      continuation:
+      min_conf: 269
+    third:
       key: 96
       key_prefix:
       marker:
@@ -16909,6 +19733,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "- 113 915 511 Circuit breaker 12 V 2.2.2.0... eee eee 1 M 623"
+      continuation:
+      min_conf: 277
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '113915511'
+      description: Circuit breaker 12 Vo
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- | 113915511 Circuit breaker 12 Vo... 2.0... c cece cece eee ee 1 1M 623"
       continuation:
       min_conf: 277
   disagreements: []

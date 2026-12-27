@@ -69,7 +69,7 @@ nav: home
       var btn = document.createElement("button"); btn.type = "button"; btn.className = "st-busbtn";
       btn.setAttribute("aria-pressed", act && act.id === b.id ? "true" : "false");
       var t = document.createElement("b"); t.textContent = (b.name || "Bus") + (act && act.id === b.id ? " · showing fit" : "");
-      var s = document.createElement("span"); s.className = "st-num"; s.textContent = [b.model, b.chassis].filter(Boolean).join(" · ");
+      var s = document.createElement("span"); s.className = "st-num"; s.textContent = [/^\d{3}$/.test(b.model || "") ? "Model " + b.model : b.model, b.chassis].filter(Boolean).join(" · ");
       btn.appendChild(t); btn.appendChild(s);
       btn.addEventListener("click", function () { g.active = b.id; window.OACDPGarage.save(g); paint(); });
       box.appendChild(btn);

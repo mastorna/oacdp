@@ -4,7 +4,7 @@
 edition:
   id: vw-tpl-1963-08
   title: VW Transporter Parts List 1960-1967 (August 1963)
-  source_file: August 1963 VW Transporter Parts List 1960-1967.pdf
+  source_file: August_1963_VW_Transporter_Parts_List_1960-1967.pdf
   source_sha256: 9ca023e3b7704c381f4f8f21fe8c02e9d993d4c519952de89595786fa95611a9
 illustration:
   number: '21'
@@ -23,9 +23,9 @@ illustration:
     - 187
     - 188
 conventions:
-  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4). No AI or person reading.'
+  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4; third = tesseract 5 on the page enlarged 1.5 times, used only to break ties). No AI or person reading.'
   part_no: the chosen reading's part number with the book's usual spacing ("211 609 237 C") when its shape is recognised, otherwise as read; each reading's raw text is in readings
-  confidence: '"readings agree" or "needs checking"; computed only from the two machine readings and the part-number shape rules'
+  confidence: '"readings agree" or "needs checking"; computed only from the machine readings and the part-number shape rules. Where the two main readings differ and the third reads a field as one of them, two of three agree and that value is used (reason third_reading_decided)'
   cross_edition: 'Main Group 6 only: whether the part number also appears in tesseract''s reading of the site''s 1958-67 scans. Not found does not mean wrong.'
   position: 'suggested: a keyed row starts a position; following rows without a key join it'
   status: unverified until a person confirms or corrects the row
@@ -128,9 +128,9 @@ positions:
   label: Key 17
   key: 17
   status: suggested
-- id: ill21-k18
-  label: Key 18
-  key: 18
+- id: ill21-k48
+  label: Key 48
+  key: 48
   status: suggested
 - id: ill21-k19
   label: Key 19
@@ -191,7 +191,7 @@ rows:
   marker:
   part_no: 211 201 055
   part_no_norm: '211201055'
-  description: Fuel tank wHh filler cap 80 mm dla
+  description: Fuel tank with filler cap 80 mm dia
   quantity: '1'
   applicability: up to Chassis No. 20 117 901
   applicability_inline: false
@@ -241,6 +241,19 @@ rows:
       text: 211 201 055 Fuel fank with filler cap 80 mm dia. ..... . 1 211-244 ne
       continuation: up fo Chassis No. 20 ~ 117 901 Sot re
       min_conf: 499
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 201 055
+      description: Fuel fank with filler cap 80 mm dia
+      quantity:
+      applicability: up to Chassis No. 20 — 117 901 |
+      applicability_inline: false
+      type_and_model:
+      text: 211 201 055 Fuel fank with filler cap 80 mm dia. ....
+      continuation: up to Chassis No. 20 — 117 901 |
+      min_conf: 500
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -308,11 +321,23 @@ rows:
       text: 2 —- 241201 055. Fuel tank with filler-cap 60 mm dia. ............ 1 Loe a
       continuation:
       min_conf: 373
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 201055B
+      description: "= Fuel tank with filler cap 60 mm dia"
+      quantity:
+      applicability: a from Chassis No. 20-117902
+      applicability_inline: false
+      type_and_model:
+      text: 211 201055B = Fuel tank with filler cap 60 mm dia. ....
+      continuation: a from Chassis No. 20-117902
+      min_conf: 499
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -432,6 +457,23 @@ rows:
       text: o - 261201055 ~—- Fuel tank with filler cap 80 mm dia. ............. 1 261,263
       continuation: i up to Chassis No. 20-117 901
       min_conf: 67
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 261 201055
+      description: "- “Fuel tank with filler cap 80 mm dia. ce cecaeeccee"
+      quantity: '94'
+      applicability: |-
+        ‘Up to Chassis No. 20 - 117 901
+        me
+      applicability_inline: false
+      type_and_model: '261,263'
+      text: 261 201.055 - “Fuel tank with filler cap 80 mm dia. ce cecaeeccee 9-4 ee 261,263
+      continuation: |-
+        ‘Up to Chassis No. 20 - 117 901
+        me
+      min_conf: 497
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -452,7 +494,7 @@ rows:
   marker:
   part_no: 211 201 145
   part_no_norm: '211201145'
-  description: Ring, threaqed - Fuel gauge (tank unit)
+  description: Ring, threaded - Fuel gauge (tank unit)
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -496,11 +538,23 @@ rows:
       text: oy wm 291201 145 © Ring, threaded - Fuel gauge (tank unif) ........ 1
       continuation:
       min_conf: 69
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211201 145
+      description: "‘Ring, threaded ~ Fuel gauge (tank unit)"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211-201 145° ‘Ring, threaded ~ Fuel gauge (tank unit)
+      continuation:
+      min_conf: 517
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -562,6 +616,19 @@ rows:
       text: 3 «- 211201195 = Gasket — Fuel tank .........cccccecceccevcseee 1
       continuation:
       min_conf: 369
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 201195
+      description: "| Gasket — Fuel tank"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211 201195 | Gasket — Fuel tank .............0004
+      continuation:
+      min_conf: 495
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -629,6 +696,19 @@ rows:
       text: 4 311201221 Feed pipe from Chassis No. 802986 ............. 1. 211-264 ee
       continuation:
       min_conf: 370
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '311201221'
+      description: Feed pipe
+      quantity: '1'
+      applicability: from Chassis No. 802 986
+      applicability_inline: true
+      type_and_model: 211-264
+      text: 311201221 Feed pipe from Chassis No. 802 986 . 1 211-264
+      continuation:
+      min_conf: 561
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -696,6 +776,19 @@ rows:
       text: 5 .311.201231A = Nut— Feed pipe ............0..cceeeeeeeeeeee 1) 211-266
       continuation: from Chassis No. 802 986
       min_conf: 369
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 311201  231A
+      description: "— Nut - Feed pipe"
+      quantity:
+      applicability: from Chassis No. 802 986
+      applicability_inline: false
+      type_and_model:
+      text: 311201 —_ 231A — Nut - Feed pipe .............-
+      continuation: from Chassis No. 802 986
+      min_conf: 520
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -763,6 +856,19 @@ rows:
       text: 6 = 311.201 235 Gasket — Feed pipe ...... 0.260. cece peeeeeees 1 211-264
       continuation: "‘from Chassis No. 802 986"
       min_conf: 367
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 311 201 235
+      description: Gasket ~ Feed pipe
+      quantity:
+      applicability: "‘from Chassis No. 802 986"
+      applicability_inline: false
+      type_and_model:
+      text: 311 201 235 Gasket ~ Feed pipe .........-.
+      continuation: "‘from Chassis No. 802 986"
+      min_conf: 493
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -840,6 +946,23 @@ rows:
         from Chassis No. 20 ~ 117 902 |
         4
       min_conf: 366
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 201 255
+      description: Gasket — Fuel tank filler
+      quantity:
+      applicability: |-
+        from Chassis No. 20 ~ 117 902 |
+        4
+      applicability_inline: false
+      type_and_model:
+      text: 211 201 255 Gasket — Fuel tank filler .......
+      continuation: |-
+        from Chassis No. 20 ~ 117 902 |
+        4
+      min_conf: 488
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -912,11 +1035,23 @@ rows:
         -up fo Chassis No. 20 030 867
         ‘
       min_conf: 365
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111201551'
+      description: Filler cap 100 mm dia
+      quantity:
+      applicability: "| ‘up to Chassis No. 20 030 867"
+      applicability_inline: false
+      type_and_model:
+      text: 111201551 Filler cap 100 mm dia. .........
+      continuation: "| ‘up to Chassis No. 20 030 867"
+      min_conf: 546
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -978,6 +1113,19 @@ rows:
       text: 8 111201551A Filler cap 80 mm dia. ........-0-eceeeeeeeeeeee 1
       continuation:
       min_conf: 363
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111201 551A
+      description: Filler cap 80mm dia
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 111201 551A Filler cap 80mm dia. ..........
+      continuation:
+      min_conf: 522
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1042,6 +1190,19 @@ rows:
       text: 9 211 201-551 Filler cap 60 mm dia. ..........0..0e cece erences 1 tes
       continuation:
       min_conf: 364
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211201551'
+      description: Filler cap 60 mmdia
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211201551 Filler cap 60 mmdia. ...........
+      continuation:
+      min_conf: 555
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1062,7 +1223,7 @@ rows:
   marker:
   part_no: 111 201 557 B
   part_no_norm: 111201557B
-  description: Gasket (rubber) Fuel tank ,filler cap 111 201 551
+  description: Gasket (rubber) Fuel tank filler cap 111 201 551
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -1106,6 +1267,19 @@ rows:
       text: "- 111201557B Gasket (rubber} — Fuel tank filler cap 111.201.5511 -211-244"
       continuation:
       min_conf: 364
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111201557B
+      description: Gasket (rubber) — Fuel tank filler cap 111.201 551
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 214-246
+      text: 111201557B Gasket (rubber) — Fuel tank filler cap 111.201 551 214-246
+      continuation:
+      min_conf: 567
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1124,9 +1298,9 @@ rows:
   key: 10
   key_prefix:
   marker:
-  part_no: 111 201 557 C
-  part_no_norm: 111201557C
-  description: ", Gaslcet(rubber)-Fuel tank filler cap 1f1 201 551"
+  part_no: 111 201 557
+  part_no_norm: '111201557'
+  description: C- Gasket (rubber)—Fuel tank filler cap 111201 551
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -1170,11 +1344,23 @@ rows:
       text: 10 111201557 Gasket (rubber)—Fuel tank filler cap 111201551A 1
       continuation:
       min_conf: 357
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 201557
+      description: C- Gasket (rubber)—Fuel tank filler cap 111201 551A
+      quantity:
+      applicability: "~ so"
+      applicability_inline: false
+      type_and_model:
+      text: 111 201557 C- Gasket (rubber)—Fuel tank filler cap 111201 551A
+      continuation: "~ so"
+      min_conf: 483
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1236,6 +1422,19 @@ rows:
       text: 211201 557A Gasket (rubber) — Fuel tank filler cap 211 201 551
       continuation:
       min_conf: 458
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 204 557A
+      description: Gasket (rubber) — Fuel tank filler cap 211 201 551
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211 204 557A Gasket (rubber) — Fuel tank filler cap 211 201 551
+      continuation:
+      min_conf: 420
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1256,7 +1455,7 @@ rows:
   marker:
   part_no: 211 201 557 B
   part_no_norm: 211201557B
-  description: Gasket (cork) - Fuel tank filler cap 211 201 551 •.
+  description: Gasket (cork) - Fuel tank filler cap 211 201 551
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -1300,12 +1499,23 @@ rows:
       text: 21 1201 557 B | Gasket (cork) — Fuel tank filler cap 211 201551.
       continuation:
       min_conf: 415
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211201 557 B
+      description: "» Gasket (cork) — Fuel tank filler cap 21 1 201 551"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211201 557 B » Gasket (cork) — Fuel tank filler cap 21 1 201 551
+      continuation:
+      min_conf: 451
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1367,11 +1577,23 @@ rows:
       text: 111 201 574 Cover ~ Tank unit opening wees ;
       continuation:
       min_conf: 425
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111201571'
+      description: "= Cover ~ Tank unit opening . bees"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 111201571 = Cover ~ Tank unit opening . bees
+      continuation:
+      min_conf: 492
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1433,6 +1655,19 @@ rows:
       text: 113.919 133 Gasket - Fille rn
       continuation:
       min_conf: 452
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 919 133
+      description: Gasket ~ Filler =
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 113 919 133 Gasket ~ Filler =
+      continuation:
+      min_conf: 427
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1497,6 +1732,19 @@ rows:
       text: N 138021 Sealing washer A 5X9 DIN 7603 ..
       continuation:
       min_conf: 450
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N138021
+      description: Sealing washer A 5X9 DIN 7603 .
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "/N138021 Sealing washer A 5X9 DIN 7603 ."
+      continuation:
+      min_conf: 530
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1561,6 +1809,19 @@ rows:
       text: N 102091 —- Bolt, hex. head M 5X25 DIN 933
       continuation:
       min_conf: 457
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 102051
+      description: Bolt, hex. head M 5X25 DIN 933
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 102051 Bolt, hex. head M 5X25 DIN 933
+      continuation:
+      min_conf: 460
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1630,6 +1891,19 @@ rows:
       text: 211 201 651 Mounting strap — Fuel tank .....
       continuation: from Chassis No. 20 — 117 902
       min_conf: 426
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211201651'
+      description: "= Mounting strap — Fuel tank"
+      quantity:
+      applicability: from Chassis No. 20 — 117 902
+      applicability_inline: false
+      type_and_model:
+      text: 211201651 = Mounting strap — Fuel tank .....
+      continuation: from Chassis No. 20 — 117 902
+      min_conf: 477
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1692,6 +1966,19 @@ rows:
       applicability_inline: false
       type_and_model: 211-244, 271-274
       text: N 115262 Washer B 8.4 DIN 125 high-polish galvanized . 211-244, 271-274
+      continuation:
+      min_conf: 455
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 115262
+      description: Washer B 8.4 DIN 125 high-polish galvanized
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 211-244, 271-274
+      text: N 115262 Washer B 8.4 DIN 125 high-polish galvanized ... 211-244, 271-274
       continuation:
       min_conf: 455
   disagreements: []
@@ -1758,6 +2045,19 @@ rows:
       text: N 102473 _ Bolt, hex. head M 8X35 DIN 933 galvanized ... 211-244, 271-274
       continuation:
       min_conf: 457
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 102473
+      description: _ Bolt, hex. head M 8X35 DIN 933 galvanized
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 211-244, 271-274
+      text: N 102473 _ Bolt, hex. head M 8X35 DIN 933 galvanized ..... 211-244, 271-274
+      continuation:
+      min_conf: 458
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1778,7 +2078,7 @@ rows:
   marker:
   part_no: 211 209 021 A
   part_no_norm: 211209021A
-  description: Fuel tap (pipe connedlon 6 mm O.D.)
+  description: Fuel tap (pipe connection 6 mm O.D.)
   quantity: '1'
   applicability: up to Chassis No. 20 -117 901
   applicability_inline: false
@@ -1823,6 +2123,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 16 211209021 A ‘Fuel tap (pipe connection 6 mm O.D.] .......... 1
+      continuation: up to Chassis No. 20 —117 901
+      min_conf: 346
+    third:
+      key: 16
+      key_prefix:
+      marker:
+      part_no: 211209021 A
+      description: "=‘ Fuel tap (pipe connection 6 mm O.D.]"
+      quantity: '1'
+      applicability: up to Chassis No. 20 —117 901
+      applicability_inline: false
+      type_and_model:
+      text: 16 211209021 A =‘ Fuel tap (pipe connection 6 mm O.D.] .......... 1
       continuation: up to Chassis No. 20 —117 901
       min_conf: 346
   disagreements: []
@@ -1904,6 +2217,25 @@ rows:
       text: 17 211 209021 E Fuel tap from Chassis No. 20-117 902 .......... 1 271-274
       continuation: from Chassis No. 20-117 902 up to 802 985 1 211-268
       min_conf: 345
+    third:
+      key: 17
+      key_prefix:
+      marker:
+      part_no: 211 209021
+      description: Fuel tap
+      quantity:
+      - '1'
+      - '1'
+      applicability: from Chassis No. 20—117902
+      applicability_inline: true
+      type_and_model: |-
+        271-274
+        211-268
+      text: 17 211 209021 Fuel tap from Chassis No. 20—117902 .......... 1 271-274
+      continuation: |-
+        from Chassis No. 20-117 902 up to 802 985 1 211-268
+        |
+      min_conf: 345
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1919,7 +2251,7 @@ rows:
   printed_page: 2-7
   pdf_page: 187
   row_order: 3
-  key: 18
+  key: 48
   key_prefix:
   marker: "*"
   part_no: 111 209 095
@@ -1933,7 +2265,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill21-k18
+  position: ill21-k48
   position_status: suggested
   bbox_px:
   - 273
@@ -1968,11 +2300,23 @@ rows:
       text: 48 ¥*111 209 095 Rubber cap ~ Fuel fap 211 209 021 D/E.......... 1
       continuation:
       min_conf: 333
-  disagreements:
-  - key
-  confidence: needs checking
+    third:
+      key: 48
+      key_prefix:
+      marker: "*"
+      part_no: '111209095'
+      description: Rubber cap — Fuel tap 211 209021 D/E
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 48 © *111.209095 Rubber cap — Fuel tap 211 209021 D/E.......... 1
+      continuation:
+      min_conf: 333
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - key_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1987,7 +2331,7 @@ rows:
   row_order: 4
   key: 19
   key_prefix:
-  marker: "*"
+  marker:
   part_no: 111 209 113
   part_no_norm: '111209113'
   description: Seal Fuel tap cone (fuel taps 211 209 021/A)
@@ -2034,13 +2378,23 @@ rows:
       text: '19 #411 209 113 Seal — Fuel tap cone (fuel taps 211 209 021/A) ... 1'
       continuation: NL
       min_conf: 345
-  disagreements:
-  - part_no
-  - marker
-  confidence: needs checking
+    third:
+      key: 19
+      key_prefix:
+      marker:
+      part_no: 111 209 113
+      description: Seal — Fuel tap cone (fuel faps 211 209 021/A)
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 19-111 209 113 Seal — Fuel tap cone (fuel faps 211 209 021/A) ... 1
+      continuation:
+      min_conf: 416
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2055,10 +2409,10 @@ rows:
   row_order: 5
   key: 20
   key_prefix:
-  marker: "*"
+  marker:
   part_no: 111 209 113 A
   part_no_norm: 111209113A
-  description: Seal - Fuel tap cone (fuel tap 211 209 021 D/E) ..
+  description: Seal - Fuel tap cone (fuel tap 211 209 021 D/E)
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -2102,11 +2456,23 @@ rows:
       text: 20 «#111 209113 A Seal — Fuel tap cone (fuel tap 211 209 021 D/E) .. 1
       continuation:
       min_conf: 345
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key: 20
+      key_prefix:
+      marker:
+      part_no: 7111209113 A
+      description: "= Seal — Fuel tap cone (fuel tap 211 209 021 D/E) .."
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 20 7111209113 A = Seal — Fuel tap cone (fuel tap 211 209 021 D/E) .. 1
+      continuation:
+      min_conf: 345
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2166,6 +2532,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "- *111209115 Circlip —- Fuel taps 211209021/A ..°........... 1"
+      continuation:
+      min_conf: 354
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 111 209 115
+      description: Circlip - Fuel taps 211209021/A ..5
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- *111 209 115 Circlip - Fuel taps 211209021/A ..5........... = 1"
       continuation:
       min_conf: 354
   disagreements: []
@@ -2232,6 +2611,19 @@ rows:
       text: 21 *211 209 115 Circlip — Fuel tap 211 209 021 D/E .............. 1
       continuation:
       min_conf: 341
+    third:
+      key: 21
+      key_prefix:
+      marker: "*"
+      part_no: 211 209 115
+      description: Circlip — Fuel tap 211 209 021 D/E
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 21 *211 209 115 Circlip — Fuel tap 211 209 021 D/E .............. 1
+      continuation:
+      min_conf: 341
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2249,7 +2641,7 @@ rows:
   row_order: 8
   key:
   key_prefix:
-  marker: "•"
+  marker:
   part_no: 111 209 117
   part_no_norm: '111209117'
   description: Filter bowl Fuel tap
@@ -2296,11 +2688,23 @@ rows:
       text: "- #111 209 117 Filter bowl ~ Fuel fap 1.2.2.0... cave eee ceens 1"
       continuation:
       min_conf: 353
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 209117
+      description: Filter bowl — Fuel fap
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 111 209117 Filter bowl — Fuel fap ............ ccc uee ee eees 1"
+      continuation:
+      min_conf: 353
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2362,6 +2766,19 @@ rows:
       text: 22 *111209117A Filter bowl — Fuel fap with wing nut ........... 1
       continuation:
       min_conf: 342
+    third:
+      key: 22
+      key_prefix:
+      marker: "*"
+      part_no: 111209117A
+      description: Filter bowl — Fuel tap with wing nut
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 22. *111.209117A Filter bowl — Fuel tap with wing nut ............ 1
+      continuation:
+      min_conf: 344
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2379,7 +2796,7 @@ rows:
   row_order: 10
   key:
   key_prefix:
-  marker: "•"
+  marker:
   part_no: 111 209 119
   part_no_norm: '111209119'
   description: Filter Fuel tap
@@ -2426,11 +2843,23 @@ rows:
       text: "- ©111 209119 Filter — Fuel tap .... 0.0... cscs cece eee ene 1"
       continuation:
       min_conf: 352
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111209119'
+      description: Filter — Fuel fap
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 111209119 Filter — Fuel fap ....... 0... eee cee eee eeeee 1"
+      continuation:
+      min_conf: 352
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2445,7 +2874,7 @@ rows:
   row_order: 11
   key: 23
   key_prefix:
-  marker: "*"
+  marker:
   part_no: 111 209 119 A
   part_no_norm: 111209119A
   description: Filter - Fuel tap with wing nut
@@ -2492,11 +2921,23 @@ rows:
       text: 23. «-111209119A Filter — Fuel tap with wing nut ................ 1
       continuation: NL
       min_conf: 341
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key: 23
+      key_prefix:
+      marker:
+      part_no: 111 209119A
+      description: Filter — Fuel tap with wing nut
+      quantity: '1'
+      applicability: a
+      applicability_inline: false
+      type_and_model:
+      text: 23. «#111 209119A Filter — Fuel tap with wing nut ................ 1
+      continuation: a
+      min_conf: 341
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2511,7 +2952,7 @@ rows:
   row_order: 12
   key:
   key_prefix:
-  marker: "*"
+  marker:
   part_no: 111 209 125
   part_no_norm: '111209125'
   description: Screw - Fuel tap filter
@@ -2564,14 +3005,26 @@ rows:
       text: "~- 7411 209 125 Screw — Fuel tap filter 2.2... 0.0.00. ccc secu eee 1"
       continuation: ";"
       min_conf: 351
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '7411209125'
+      description: Screw — Fuel tap filter
+      quantity: '1'
+      applicability: ";"
+      applicability_inline: false
+      type_and_model: "-"
+      text: "- 7411209125 Screw — Fuel tap filter ....... 0.0.0.0 c eee eeaee 1 -"
+      continuation: ";"
+      min_conf: 352
   disagreements:
   - part_no
-  - marker
   confidence: needs checking
   confidence_reasons:
   - part_no_differs
   - bad_shape
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2639,11 +3092,23 @@ rows:
       text: Fd 24 111 209129 Sealing washer — Fuel tap filter bowl ........... 1
       continuation: ze
       min_conf: 96
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key: 24
+      key_prefix:
+      marker: "*"
+      part_no: 111 209129
+      description: Sealing washer — Fuel tap filter bowl
+      quantity: '1'
+      applicability: "> |"
+      applicability_inline: false
+      type_and_model:
+      text: eg 24 *111 209129 Sealing washer — Fuel tap filter bowl ........... 1
+      continuation: "> |"
+      min_conf: 124
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2663,10 +3128,7 @@ rows:
   part_no_norm: '111209131'
   description: Wing nut - Fuel tap
   quantity: '1'
-  applicability: |-
-    Cl
-    .5
-    ,:,
+  applicability: re) £ *
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -2718,13 +3180,23 @@ rows:
         cc)
         £
       min_conf: 99
-  disagreements:
-  - marker
-  - applicability
-  confidence: needs checking
+    third:
+      key: 25
+      key_prefix:
+      marker: "*"
+      part_no: 111 209131
+      description: Wing nut — Fuel tap
+      quantity: '1'
+      applicability: re) £ *
+      applicability_inline: false
+      type_and_model: '7'
+      text: E 25 *111 209131 Wing nut — Fuel tap ...... 0... cc eee ee eee ees 1
+      continuation: re) £ * 7
+      min_conf: 100
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2786,11 +3258,23 @@ rows:
       text: '3 — #111 209133 Knurled nut — Fuel tap ......... 0... ccs ee eevee 1'
       continuation: "£"
       min_conf: 97
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key: 3
+      key_prefix:
+      marker: "*"
+      part_no: '111209133'
+      description: "= Knurled nut - Fuel fap"
+      quantity: '1'
+      applicability: "&"
+      applicability_inline: false
+      type_and_model: a
+      text: 3 - *111209133 = Knurled nut - Fuel fap ...............e000000e 1 a
+      continuation: "&"
+      min_conf: 97
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2840,6 +3324,19 @@ rows:
       continuation:
       min_conf: 340
     tesseract:
+      key: 26
+      key_prefix:
+      marker: "*"
+      part_no: 111 209 139
+      description: Sealing washer — Fuel filter in tank
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 26 = *111 209 139 Sealing washer — Fuel filter in tank ............ 1
+      continuation:
+      min_conf: 340
+    third:
       key: 26
       key_prefix:
       marker: "*"
@@ -2916,6 +3413,19 @@ rows:
       text: 27 *211 209 147 Fuel filter 2.2.0.0. cece e eee ee eee eee 1
       continuation:
       min_conf: 340
+    third:
+      key: 27
+      key_prefix:
+      marker:
+      part_no: 211 209 147
+      description: Fuel filter ee re ar re
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 27 == ¥211 209 147 Fuel filter ee re ar re 1
+      continuation:
+      min_conf: 340
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2933,7 +3443,7 @@ rows:
   row_order: 1
   key: 28
   key_prefix:
-  marker: "*"
+  marker:
   part_no: 111 209 159
   part_no_norm: '111209159'
   description: Nut, hex. - Fuel tap
@@ -2980,11 +3490,23 @@ rows:
       text: 28 "111209159 - Nut, hex. — Fuel tap .....
       continuation:
       min_conf: 306
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key: 28
+      key_prefix:
+      marker:
+      part_no: '111209159'
+      description: Nut, hex. — Fuel tap
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 28 111209159 Nut, hex. — Fuel tap ............cceecee eee eee 1
+      continuation:
+      min_conf: 271
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3046,6 +3568,19 @@ rows:
       text: 211 209 165 Lever — Fuel tap .........
       continuation:
       min_conf: 438
+    third:
+      key: 29
+      key_prefix:
+      marker:
+      part_no: 241 209 165
+      description: Lever — Fuel fap
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 29-241 209 165 Lever — Fuel fap ........... 0c cece eee euenvene 1
+      continuation:
+      min_conf: 377
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3066,7 +3601,7 @@ rows:
   marker:
   part_no: N 12 507 1
   part_no_norm: N125071
-  description: Cotter pin 1.S x 15 DIN
+  description: Cotter pin 1.5X15 DIN
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -3108,6 +3643,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 30 N 12 507 1 Cotter pin 1.5X15 DIN 94 00... ccc cece eee es 1
+      continuation:
+      min_conf: 305
+    third:
+      key: 30
+      key_prefix:
+      marker:
+      part_no: N125071
+      description: Cotter pin 1.5X15 DIN
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 30 =N125071 Cotter pin 1.5X15 DIN 94 .......ccecccceseeeee 1
       continuation:
       min_conf: 305
   disagreements: []
@@ -3174,6 +3722,19 @@ rows:
       text: "~ 261209163 . Operating rod ~ Fuel tap ..............0e. 005s 1 261-264"
       continuation:
       min_conf: 313
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 261 209163
+      description: ". Operating rod ~ Fuel fap"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 261-264
+      text: "“ 261 209163 . Operating rod ~ Fuel fap .................-.-. 1 261-264"
+      continuation:
+      min_conf: 313
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3236,6 +3797,19 @@ rows:
       applicability_inline: false
       type_and_model: 261-264
       text: "- *111911911 Grommet ~ Fuel tap handle .............--0005 1 261-264"
+      continuation:
+      min_conf: 314
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 111 911911
+      description: Grommet ~ Fuel tap handle
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 261-264
+      text: "—- *111 911911 Grommet ~ Fuel tap handle ..............24055 1 261-264"
       continuation:
       min_conf: 314
   disagreements: []
@@ -3302,6 +3876,19 @@ rows:
       text: "~ N 12 5311 Cotter pin 3X22 DIN 94 1.0... ec cece nee 1 261-264"
       continuation:
       min_conf: 315
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 125311
+      description: Cotter pin 3X22 DIN 94 0.0
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: '261-264 :'
+      text: "- N 125311 Cotter pin 3X22 DIN 94 0.0... . cee eeeceeeees © 1 261-264 :"
+      continuation:
+      min_conf: 316
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3366,6 +3953,19 @@ rows:
       text: 31 211 209 173 Bolt — Bowden cable retaining .............065 1 cS
       continuation:
       min_conf: 304
+    third:
+      key: 31
+      key_prefix:
+      marker:
+      part_no: 211 209 173
+      description: Bolt — Bowden cable retaining
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: "—"
+      text: 31-211. 209 173 Bolt — Bowden cable retaining ................ 1 —
+      continuation:
+      min_conf: 375
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3430,6 +4030,19 @@ rows:
       text: 32 111 937 135 Set scraw 2.0... ccc cae ee ete cece neceneee 1
       continuation:
       min_conf: 307
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 937 135
+      description: Set scraw 2.0
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: Soe
+      text: 111 937 135 Set scraw 2.0... ec ccc et ew ete eee nerunene 1 Soe
+      continuation:
+      min_conf: 440
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3494,6 +4107,19 @@ rows:
       text: "- *111 209 185 Hose 7X2.5%325 oo cece cere ere eveneeee x"
       continuation:
       min_conf: 315
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111209185'
+      description: Hose 7X2.5X325
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model: "|"
+      text: "— 111209185 Hose 7X2.5X325 .... cc ccc cesecceeececeeeees X |"
+      continuation:
+      min_conf: 316
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3558,6 +4184,25 @@ rows:
       text: "- N 203551 Hose 5X25 ....cceccceccceeuceeerevenrerees #"
       continuation: "” ;"
       min_conf: 315
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N203551
+      description: Hose 5X25 occ cecccccccccecccucecccceuvense
+      quantity:
+      applicability: |-
+        .
+        a
+        ae
+      applicability_inline: false
+      type_and_model:
+      text: "~ -N203551 Hose 5X25 occ cecccccccccecccucecccceuvense *"
+      continuation: |-
+        .
+        a
+        ae
+      min_conf: 316
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3575,10 +4220,10 @@ rows:
   row_order: 11
   key:
   key_prefix:
-  marker: "*"
+  marker:
   part_no: 111 209 189
   part_no_norm: '111209189'
-  description: "• Grommet - Fuel pipe 8 mm dia"
+  description: Grommet - Fuel pipe 8 mm dia
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -3622,11 +4267,23 @@ rows:
       text: "= 111209189 Grommet — Fuel pipe 8 mm dia. ............... 1 261-264"
       continuation:
       min_conf: 317
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111209189'
+      description: Grommet — Fuel pipe 8 mm dia
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 261-264
+      text: "- 111209189 Grommet — Fuel pipe 8 mm dia. ..............- 1 261-264"
+      continuation:
+      min_conf: 317
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3686,6 +4343,19 @@ rows:
       applicability_inline: false
       type_and_model: 261-264
       text: "- *111209189A Grommet - Fuel pipe 6 mm dia. ............4. 1 = 261-264"
+      continuation:
+      min_conf: 318
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 111209189A
+      description: Grommet - Fuel pipe 6 mm dia
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 261-264
+      text: "- *111209189A Grommet - Fuel pipe 6 mm dia. .............. 1 261-264"
       continuation:
       min_conf: 318
   disagreements: []
@@ -3752,11 +4422,23 @@ rows:
       text: "~ #113 209 205 ‘Plug — Fuel hose .............cc ese eeeeeeeeeae"
       continuation:
       min_conf: 316
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 113 209 205
+      description: "‘Plug — Fuel hose"
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "~ *113 209 205 ‘Plug — Fuel hose .......... cc cceceeeceereeeens X"
+      continuation:
+      min_conf: 316
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:

@@ -4,7 +4,7 @@
 edition:
   id: vw-tpl-1963-08
   title: VW Transporter Parts List 1960-1967 (August 1963)
-  source_file: August 1963 VW Transporter Parts List 1960-1967.pdf
+  source_file: August_1963_VW_Transporter_Parts_List_1960-1967.pdf
   source_sha256: 9ca023e3b7704c381f4f8f21fe8c02e9d993d4c519952de89595786fa95611a9
 illustration:
   number: '19'
@@ -17,9 +17,9 @@ illustration:
     - 153
     - 154
 conventions:
-  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4). No AI or person reading.'
+  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4; third = tesseract 5 on the page enlarged 1.5 times, used only to break ties). No AI or person reading.'
   part_no: the chosen reading's part number with the book's usual spacing ("211 609 237 C") when its shape is recognised, otherwise as read; each reading's raw text is in readings
-  confidence: '"readings agree" or "needs checking"; computed only from the two machine readings and the part-number shape rules'
+  confidence: '"readings agree" or "needs checking"; computed only from the machine readings and the part-number shape rules. Where the two main readings differ and the third reads a field as one of them, two of three agree and that value is used (reason third_reading_decided)'
   cross_edition: 'Main Group 6 only: whether the part number also appears in tesseract''s reading of the site''s 1958-67 scans. Not found does not mean wrong.'
   position: 'suggested: a keyed row starts a position; following rows without a key join it'
   status: unverified until a person confirms or corrects the row
@@ -129,7 +129,7 @@ rows:
   marker:
   part_no: 111 141 177 A
   part_no_norm: 111141177A
-  description: ". Retaining spring — 10.6"
+  description: Retaining spring — 10.6
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -173,6 +173,19 @@ rows:
       text: 111141177 A . Retaining spring — 10.6... eee ec cee ences
       continuation:
       min_conf: 574
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111141177'
+      description: A. Retaining spring —
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 111141177 A. Retaining spring — .........cc0c cee ceeee cues
+      continuation:
+      min_conf: 707
   disagreements:
   - part_no
   confidence: needs checking
@@ -240,6 +253,19 @@ rows:
       text: Clutch release bearing 111 141 167A
       continuation:
       min_conf: 868
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 141 167A
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: _ Clutch release bearing 111 141 167A
+      continuation:
+      min_conf: 771
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -260,7 +286,7 @@ rows:
   marker:
   part_no: 111 198 651
   part_no_norm: '111198651'
-  description: set of lining_s - Clutch plates 111141031/A
+  description: set of linings - Clutch plates 111141031/A
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -303,6 +329,23 @@ rows:
       type_and_model:
       text: 111198651 1 set of linings - Clutch plates 111 141031/A.... 1
       continuation:
+      min_conf: 571
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111198651'
+      description: 1 set of linings — Clutch plates 111 141031/A
+      quantity: '1'
+      applicability: |-
+        .
+        :
+      applicability_inline: false
+      type_and_model:
+      text: 111198651 1 set of linings — Clutch plates 111 141031/A .... 1
+      continuation: |-
+        .
+        : >
       min_conf: 571
   disagreements: []
   confidence: readings agree
@@ -368,6 +411,19 @@ rows:
       text: 111198651 A 1 set of linings ~ Clutch plates 111 141 031 B/C/E 4
       continuation:
       min_conf: 570
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111198651'
+      description: "{set of linings ~ Clutch plates 111141031 B/C/E"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 111198651 {set of linings ~ Clutch plates 111141031 B/C/E 1
+      continuation:
+      min_conf: 569
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -388,7 +444,7 @@ rows:
   marker:
   part_no: 311 141 195
   part_no_norm: '311141195'
-  description: Tubular rivet -:- Cluh:h plate lining
+  description: Tubular rivet -:- Clutch plate lining
   quantity: '16'
   applicability:
   applicability_inline: false
@@ -432,6 +488,19 @@ rows:
       text: 311141195. Tubular rivet ~ Clutch plate lining .............. 16
       continuation:
       min_conf: 572
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '311141195'
+      description: Tubular rivet ~ Clutch plate lining
+      quantity: '16'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 311141195 Tubular rivet ~ Clutch plate lining ............ 16
+      continuation:
+      min_conf: 607
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -499,6 +568,19 @@ rows:
       text: "*111141701B Operating shaft up to Chassis No. 469 505"
       continuation:
       min_conf: 578
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 111141701B
+      description: Operating shatt
+      quantity:
+      applicability: up to Chassis No. 469 505 ..
+      applicability_inline: true
+      type_and_model:
+      text: "*111141701B Operating shatt up to Chassis No. 469 505 .."
+      continuation:
+      min_conf: 575
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -566,13 +648,23 @@ rows:
       text: 113141701 Operating shaft ............
       continuation: from Chassis No. 469 506
       min_conf: 581
-  disagreements:
-  - part_no
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 113 141 701 C
+      description: Operating shaft
+      quantity:
+      applicability: from Chassis No. 469 506 os
+      applicability_inline: false
+      type_and_model:
+      text: "*113 141 701 C Operating shaft ..... 0. ccc ee cee eee"
+      continuation: from Chassis No. 469 506 os
+      min_conf: 495
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -590,7 +682,7 @@ rows:
   marker: "•"
   part_no: 111 141 711
   part_no_norm: '111141711'
-  description: Bush - Operating ~haft
+  description: Bush - Operating ~shaft
   quantity: '2'
   applicability: up to Chassis. No. 469 505
   applicability_inline: false
@@ -632,6 +724,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "*111141711 Bush — Operating shaft ......"
+      continuation:
+      min_conf: 559
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: '111141711'
+      description: Bush - Operating shaff
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "*111141711 Bush - Operating shaff ...........--.0seeeeees"
       continuation:
       min_conf: 559
   disagreements: []
@@ -686,6 +791,19 @@ rows:
       text: oO up to Chassis No. 469 505
       continuation:
       min_conf: 544
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 469 505
+      description:
+      quantity:
+      applicability: "¢"
+      applicability_inline: false
+      type_and_model:
+      text: oe - up to Chassis No. 469 505
+      continuation: "¢"
+      min_conf: 602
   disagreements:
   - part_no
   confidence: needs checking
@@ -706,7 +824,7 @@ rows:
   row_order: 10
   key: 36
   key_prefix:
-  marker: "*"
+  marker:
   part_no: 113 141 711
   part_no_norm: '113141711'
   description: Bush right - Operating shaft
@@ -756,11 +874,23 @@ rows:
       text: "#113 141 711 Bush right — Operating shaft ."
       continuation: from Chassis No. 469 506
       min_conf: 494
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 9143 141 711
+      description: "- Bush right — Operating shaft"
+      quantity:
+      applicability: from Chassis No. 469 506 ©
+      applicability_inline: false
+      type_and_model:
+      text: 9143 141 711 - Bush right — Operating shaft ..............0005
+      continuation: from Chassis No. 469 506 ©
+      min_conf: 493
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -775,7 +905,7 @@ rows:
   row_order: 11
   key: 37
   key_prefix:
-  marker: "*"
+  marker:
   part_no: 113 141 713
   part_no_norm: '113141713'
   description: Bush left - Operating· shaft
@@ -825,14 +955,27 @@ rows:
       text: 9143 141 713 Bush left — Operating. shaft ..
       continuation: from Chassis No. 469 506 —
       min_conf: 493
-  disagreements:
-  - part_no
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 143 141  713
+      description: "— Bush left _ Operating shatt ooccclecesesesel"
+      quantity: '4'
+      applicability: |-
+        from Chassis No. 469 506 _ .
+        “
+      applicability_inline: false
+      type_and_model:
+      text: "#143 141 | 713 — Bush left _ Operating shatt ooccclecesesesel - . 4"
+      continuation: |-
+        from Chassis No. 469 506 _ .
+        “
+      min_conf: 491
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  - marker_differs
+  - part_no_confirmed_elsewhere
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -897,6 +1040,19 @@ rows:
       text: "*113 141717 Washer — Operating shaft ..."
       continuation: from Chassis No. 469 506
       min_conf: 493
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 141717
+      description: Washer — Operating shaft
+      quantity:
+      applicability: from Chassis No. 469 506
+      applicability_inline: false
+      type_and_model:
+      text: "#113 141717. Washer — Operating shaft ...... beveccesuceeus"
+      continuation: from Chassis No. 469 506
+      min_conf: 493
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -915,8 +1071,8 @@ rows:
   key: 39
   key_prefix:
   marker: "*"
-  part_no: 113 311 141
-  part_no_norm: '113311141'
+  part_no: 413 311 141
+  part_no_norm: '413311141'
   description: Lock bolt
   quantity:
   applicability: from Chassis No. 469 506
@@ -964,13 +1120,23 @@ rows:
       text: "#413 311141 Lock bolt from Chassis No. 469 506"
       continuation:
       min_conf: 492
-  disagreements:
-  - part_no
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: '413311141'
+      description: Lock bolt
+      quantity:
+      applicability: from Chassis No. 469 506
+      applicability_inline: true
+      type_and_model:
+      text: "*413311141. Lock bolt from Chassis No. 469 506 ..........-."
+      continuation:
+      min_conf: 556
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -985,7 +1151,7 @@ rows:
   row_order: 14
   key: 40
   key_prefix:
-  marker: "*"
+  marker:
   part_no: 111 141 719 B
   part_no_norm: 111141719B
   description: Clutch operating lever
@@ -1032,11 +1198,23 @@ rows:
       text: 111141719B = Clutch operating lever ...........
       continuation:
       min_conf: 575
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111141 719B
+      description: Clutch operating lever
+      quantity:
+      applicability: "<"
+      applicability_inline: false
+      type_and_model:
+      text: 111141 719B Clutch operating lever ........-..-..0.eeeeeee
+      continuation: "<"
+      min_conf: 523
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1098,6 +1276,19 @@ rows:
       text: N 124161 | Lock ring 16X1 DIN 471 ....:....
       continuation:
       min_conf: 527
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 124161
+      description: Lock ring 16X1 DIN 471
+      quantity:
+      applicability: as
+      applicability_inline: false
+      type_and_model:
+      text: 'N 124161 Lock ring 16X1 DIN 471 ....:...00.0eeeec eee:'
+      continuation: as
+      min_conf: 529
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1162,6 +1353,19 @@ rows:
       text: N 10 247 3 Bolt, hex. head M 8X35 DIN 933 galvanized
       continuation:
       min_conf: 529
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 102473
+      description: Bolt, hex. head M 8X35 DIN 933 galvanized
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 102473 Bolt, hex. head M 8X35 DIN 933 galvanized ....
+      continuation:
+      min_conf: 518
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1307,10 +1511,10 @@ rows:
   row_order: 1
   key: 45
   key_prefix:
-  marker: "•"
+  marker: "*"
   part_no: 111 141 723 A
   part_no_norm: 111141723A
-  description: Return spring - Clutch operaf.ing lever
+  description: Return spring - Clutch operating lever
   quantity: '1'
   applicability: up to Chassis No. 469 505
   applicability_inline: false
@@ -1357,11 +1561,25 @@ rows:
       text: "“111.141 723A Return spring — Clutch operating lever ......... © 1"
       continuation: up to Chassis No. 469 505 ; a
       min_conf: 432
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key: 45
+      key_prefix:
+      marker: "*"
+      part_no: 411141723A
+      description: Return spring — Clutch operating lever
+      quantity: '1'
+      applicability: up to Chassis No. 469505
+      applicability_inline: false
+      type_and_model: |-
+        —_ oF
+        a Dot = 7
+      text: 45 *411141723A Return spring — Clutch operating lever ......... 1 —_ oF
+      continuation: up to Chassis No. 469505 | a Dot = 7
+      min_conf: 272
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1426,6 +1644,24 @@ rows:
       text: "*113 141 723 Return spring — Clutch operating lever ......... 1 ."
       continuation: from Chassis No. 469 506
       min_conf: 400
+    third:
+      key: 46
+      key_prefix:
+      marker: "*"
+      part_no: 113 141 723
+      description: Return spring — Clutch operating lever
+      quantity:
+      applicability: from Chassis No. 469 506
+      applicability_inline: false
+      type_and_model: |-
+        re
+        —
+        |
+      text: 46 *113 141 723 Return spring — Clutch operating lever ......... 0 100 re
+      continuation: |-
+        from Chassis No. 469 506 . —
+        |
+      min_conf: 267
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1490,6 +1726,19 @@ rows:
       text: "*111 141 727 Seat ~ Return spring ........-..... ec eee eee 1"
       continuation:
       min_conf: 396
+    third:
+      key: 47
+      key_prefix:
+      marker:
+      part_no: 111141 727
+      description: Seat — Return spring
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: ","
+      text: '47 #111141 727 Seat — Return spring .............--.eceeeeees 1 ,'
+      continuation:
+      min_conf: 272
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1554,6 +1803,19 @@ rows:
       text: "*111 141 731 Lock ring H 16X49... ec cee eens 1"
       continuation: Ne
       min_conf: 397
+    third:
+      key: 48
+      key_prefix:
+      marker: "*"
+      part_no: 111 141 731
+      description: Lock ring H 16X4
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: NL
+      text: 48 = *111 141 731 Lock ring H 16X4 1... ... ee eee e cece cee eeee = 1
+      continuation: NL
+      min_conf: 271
   disagreements: []
   confidence: readings agree
   confidence_reasons: []

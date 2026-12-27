@@ -4,7 +4,7 @@
 edition:
   id: vw-tpl-1963-08
   title: VW Transporter Parts List 1960-1967 (August 1963)
-  source_file: August 1963 VW Transporter Parts List 1960-1967.pdf
+  source_file: August_1963_VW_Transporter_Parts_List_1960-1967.pdf
   source_sha256: 9ca023e3b7704c381f4f8f21fe8c02e9d993d4c519952de89595786fa95611a9
 illustration:
   number:
@@ -21,9 +21,9 @@ illustration:
     - 365
     - 366
 conventions:
-  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4). No AI or person reading.'
+  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4; third = tesseract 5 on the page enlarged 1.5 times, used only to break ties). No AI or person reading.'
   part_no: the chosen reading's part number with the book's usual spacing ("211 609 237 C") when its shape is recognised, otherwise as read; each reading's raw text is in readings
-  confidence: '"readings agree" or "needs checking"; computed only from the two machine readings and the part-number shape rules'
+  confidence: '"readings agree" or "needs checking"; computed only from the machine readings and the part-number shape rules. Where the two main readings differ and the third reads a field as one of them, two of three agree and that value is used (reason third_reading_decided)'
   cross_edition: 'Main Group 6 only: whether the part number also appears in tesseract''s reading of the site''s 1958-67 scans. Not found does not mean wrong.'
   position: 'suggested: a keyed row starts a position; following rows without a key join it'
   status: unverified until a person confirms or corrects the row
@@ -109,7 +109,7 @@ rows:
   marker:
   part_no: 211 611 741
   part_no_norm: '211611741'
-  description: Brake fine from master cylinde'r to :r .. piece
+  description: Brake line from master cylinder to T-piece
   quantity: '1'
   applicability: |-
     (length 2460 mm) (LHD)
@@ -162,6 +162,19 @@ rows:
       text: 211 611741 Braké line from master cylinder to T=piecé ...... 211-273
       continuation:
       min_conf: 418
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 611 741
+      description: "- Brake line from master ‘cylinder to 4 Tpiece aces"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 211-273,
+      text: "- mt 611 741°. - Brake line from master ‘cylinder to 4 Tpiece aces 1 211-273,"
+      continuation:
+      min_conf: 347
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -214,6 +227,19 @@ rows:
       text: 7 eo (length 2460 mm) (LHD)
       continuation:
       min_conf: 410
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '2460'
+      description: mm) (LHD)
+      quantity:
+      applicability: "“up to Chassis No. 20-117 701"
+      applicability_inline: false
+      type_and_model:
+      text: Be ~ (length 2460 mm) (LHD) te
+      continuation: "“up to Chassis No. 20-117 701"
+      min_conf: 517
   disagreements:
   - part_no
   confidence: needs checking
@@ -292,7 +318,7 @@ rows:
   marker:
   part_no: 214611 74t
   part_no_norm: 21461174T
-  description: S-rake line from master cylinder to T-piece
+  description: Brake line from master cylinder to T-piece
   quantity: '1'
   applicability: |-
     (length 2990 mm) (RHD)
@@ -365,6 +391,19 @@ rows:
         : (length 2990 mm) (RHD).. -
         up to Chassis No. 20 - 117 901
       min_conf: 362
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '2990'
+      description: 'from. mm) master: (RHD) cylinder . - fo - Tepiece re, ot “ wt :'
+      quantity: '1'
+      applicability: up fo Chassis No. 20 _ “4 17 901
+      applicability_inline: false
+      type_and_model: 214-274
+      text: 'Brake . (length line 2990 from. mm) master: (RHD) cylinder . - fo - Tepiece re, ot “ wt : 1 214-274'
+      continuation: up fo Chassis No. 20 _ “4 17 901
+      min_conf: 684
   disagreements:
   - part_no
   - applicability
@@ -390,7 +429,7 @@ rows:
   marker:
   part_no: '2146117441'
   part_no_norm: '2146117441'
-  description: 'ae ~ B 4 ¢* (length tine 3413-mm)RHD) from r j : » eylir é jece a'
+  description: 'a ~ B 4 ¢* (length line 3413-mm)RHD) from r j : » eylir é jece a'
   quantity:
   applicability: ">.» from Chassis No. 20-117 902"
   applicability_inline: false
@@ -425,6 +464,19 @@ rows:
       text: '214.611.7441. ae ~ B 4 ¢* (length tine 3413-mm)RHD) from r j : » eylir é jece a ..... Mb-274'
       continuation: ">.» from Chassis No. 20-117 902"
       min_conf: 417
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '294'
+      description: 'Peay 611.741 a B ‘ey Eo Brake (length line 3413. from mm) | {RHD) rc in | der. oe BE - ‘ : we'
+      quantity: '1'
+      applicability: "“from Chassis No. 20 - 117 902"
+      applicability_inline: false
+      type_and_model: oe
+      text: ": 294 Peay 611.741 a B ‘ey Eo Brake (length line 3413. from mm) | {RHD) rc in | der. oe BE - ‘ : we 1 214274 oe"
+      continuation: "“from Chassis No. 20 - 117 902"
+      min_conf: 330
   disagreements:
   - part_no
   confidence: needs checking
@@ -448,7 +500,7 @@ rows:
   marker:
   part_no: 214 611 741 B
   part_no_norm: 214611741B
-  description: Bra~e 'line from ~ter cylinder to T-plece
+  description: Brake (length line 2815 from mm) master (LHD) “cylinder . to Piece
   quantity:
   applicability: |-
     (length 3413 nimf(RHD)
@@ -501,6 +553,19 @@ rows:
       text: 8/36, es :211611 7a B ~~ * Brake (length line 2815 from mm) master (LHD) “cylinder . to Tpiece 211-273
       continuation: from. Chassis Nox 20. —117 902
       min_conf: 321
+    third:
+      key: 6
+      key_prefix:
+      marker:
+      part_no: 211611 741B
+      description: 'Brake (iéngth line 2815: from mm) master (LHD) cylindor to | Tce Bo we | -_'
+      quantity: '1'
+      applicability: 'from: Chassis. No. 2 oe 1 17 902'
+      applicability_inline: false
+      type_and_model: 244-273 |
+      text: '6, on 211611 741.B Brake (iéngth line 2815: from mm) master (LHD) cylindor to | Tce Bo we | -_ 1 244-273 |'
+      continuation: 'from: Chassis. No. 2 oe 1 17 902'
+      min_conf: 346
   disagreements:
   - part_no
   - applicability
@@ -570,6 +635,19 @@ rows:
       text: "~ 2119611 751 Grommet ~ Brake line (rubber) :.... .."
       continuation:
       min_conf: 367
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211614 751
+      description: Brake line (robbed. a . -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "“211614 751 Brake line (robbed. a . -"
+      continuation:
+      min_conf: 435
   disagreements:
   - part_no
   confidence: needs checking
@@ -637,6 +715,19 @@ rows:
       text: 413 611-755 T-piece:— Brake lines ...........00..
       continuation:
       min_conf: 406
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '113611755'
+      description: Tepiece-+ Brake lines
+      quantity:
+      applicability: ye an ’
+      applicability_inline: false
+      type_and_model:
+      text: "“113.611.755. Tepiece-+ Brake lines 0... 60... 00ee 0"
+      continuation: ye an ’
+      min_conf: 493
   disagreements:
   - part_no
   confidence: needs checking
@@ -660,7 +751,7 @@ rows:
   marker:
   part_no: N 10 343 1
   part_no_norm: N103431
-  description: Bolt, he.x. head BM 6X25 DlN 931
+  description: Bolt, hex. head BM 6X25 DIN 931
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -704,12 +795,23 @@ rows:
       text: N10 3434 Bolt, hex. head BM 6X25 DIN 931 ...
       continuation:
       min_conf: 440
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N103431
+      description: Bolt, hex. head BM 6X25 DIN 931
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "-N103431 Bolt, hex. head BM 6X25 DIN 931 ......"
+      continuation:
+      min_conf: 504
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -727,7 +829,7 @@ rows:
   marker:
   part_no: N 12 226 2
   part_no_norm: N122262
-  description: Sprir\g washer B 6 DIN 137 galvanized
+  description: Spring washer B 6 DIN 137 galvanized
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -771,12 +873,23 @@ rows:
       text: ON 122262 __ Spring washer B 6-DIN 137 galvanized ..
       continuation:
       min_conf: 338
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 12226 2
+      description: Spring washer B & DIN 137 galvanized a
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- N 12.226 2. Spring washer B & DIN 137 galvanized a"
+      continuation:
+      min_conf: 394
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -794,7 +907,7 @@ rows:
   marker:
   part_no: 211 611 763
   part_no_norm: '211611763'
-  description: Brake llne between r.:piece and brake hose, rear,
+  description: Brake line between r.:piece and brake hose, rear,
   quantity: '1'
   applicability: |-
     left (!l!fflgfh 720 mm) · ·
@@ -848,6 +961,23 @@ rows:
         ne left (length 720 mm)
         up to ‘Chassis No. 20 — 117 901
       min_conf: 400
+    third:
+      key: 11
+      key_prefix:
+      marker:
+      part_no: '763'
+      description: Brake deft (length line between 720mm) Tepiece and brake oe hose, rear, |
+      quantity:
+      applicability: |-
+        uP to Ghassis No. 20 - 117 901
+        | oe manTex. Brak deft (length line between 218mm) T-piece and broke hose, rear,
+      applicability_inline: false
+      type_and_model:
+      text: a eo “ é11 763 Brake deft (length line between 720mm) Tepiece and brake oe hose, rear, |
+      continuation: |-
+        uP to Ghassis No. 20 - 117 901
+        | oe manTex. Brak deft (length line between 218mm) T-piece and broke hose, rear,
+      min_conf: 350
   disagreements:
   - part_no
   confidence: needs checking
@@ -870,7 +1000,7 @@ rows:
   marker:
   part_no: 211 611 763 A
   part_no_norm: 211611763A
-  description: Brake line !$tween T-piece and brake hose, rear,
+  description: Brake line between T-piece and brake hose, rear,
   quantity: '1'
   applicability: |-
     left (length 218. mm)
@@ -923,6 +1053,23 @@ rows:
       text: "“914 611-763 A. Brake left (length fine between 218 mm) T-piece and brake hose, rear,"
       continuation: 'qa . rn — : from ‘ . Chassis No. 20 - 117 902 up to 170.000'
       min_conf: 424
+    third:
+      key: 11
+      key_prefix:
+      marker:
+      part_no: '763'
+      description: Brake deft (length line between 720mm) Tepiece and brake oe hose, rear, |
+      quantity:
+      applicability: |-
+        uP to Ghassis No. 20 - 117 901
+        | oe manTex. Brak deft (length line between 218mm) T-piece and broke hose, rear,
+      applicability_inline: false
+      type_and_model:
+      text: a eo “ é11 763 Brake deft (length line between 720mm) Tepiece and brake oe hose, rear, |
+      continuation: |-
+        uP to Ghassis No. 20 - 117 901
+        | oe manTex. Brak deft (length line between 218mm) T-piece and broke hose, rear,
+      min_conf: 350
   disagreements:
   - part_no
   - applicability
@@ -947,7 +1094,7 @@ rows:
   marker:
   part_no: 211 611 763 B
   part_no_norm: 211611763B
-  description: Brake line betweEll'! T-piece and brake hose, rear,
+  description: Brake line between T-piece and brake hose, rear,
   quantity: '1'
   applicability: |-
     left (length 160 nim)
@@ -997,6 +1144,19 @@ rows:
       text: 241 611 a 763B Brake left (length line bchweak 160 mm) Tepiece and brake hose, rear,
       continuation: 'from Chassis No. #70 001'
       min_conf: 412
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211614'
+      description: "‘eke left (length line bétween 160 mm) Tepiece - and brake hose, rear,"
+      quantity:
+      applicability: from, Chassis No. 170 001
+      applicability_inline: false
+      type_and_model:
+      text: oy ee 211-614 ‘eke left (length line bétween 160 mm) Tepiece - and brake hose, rear,
+      continuation: from, Chassis No. 170 001
+      min_conf: 365
   disagreements:
   - part_no
   - applicability
@@ -1066,6 +1226,27 @@ rows:
       text: 74 ae 611764 Brake line between Tpiece and brake hose, rear,
       continuation:
       min_conf: 412
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '944611764'
+      description: 'oe o right. : Brake | line (length. between 1040 T-piece mn) -. and brake. hose, a rear,'
+      quantity:
+      applicability: |-
+        up to Chassis No. 20 — 117901 |
+        >
+        ; A ~cright Brake line (length between 680 mm) ‘Tepiece. : d brake p hose, rear, .
+        from. Chassis No. 20= = 117 902 up to 170 000
+      applicability_inline: false
+      type_and_model:
+      text: '944-611-764 oe o right. : Brake | line (length. between 1040 T-piece mn) -. and brake. hose, a rear,'
+      continuation: |-
+        up to Chassis No. 20 — 117901 |
+        >
+        ; A ~cright Brake line (length between 680 mm) ‘Tepiece. : d brake p hose, rear, .
+        from. Chassis No. 20= = 117 902 up to 170 000
+      min_conf: 432
   disagreements:
   - part_no
   confidence: needs checking
@@ -1156,7 +1337,7 @@ rows:
   marker:
   part_no: 211 611 764 A
   part_no_norm: 211611764A
-  description: _Brake line between T-piece 'anq, brake hose; rear,
+  description: _Brake line between T-piece ‘and brake hose; rear,
   quantity: '1'
   applicability: |-
     right (length 680 mm)
@@ -1222,6 +1403,19 @@ rows:
         “tight (length 373-mm) _
         from Chassis No. 170 001 an a
       min_conf: 356
+    third:
+      key: 7
+      key_prefix:
+      marker:
+      part_no: '241'
+      description: haan Brake “Tight line (length between ‘573. n mm) Tepiecs | and brake . hose,
+      quantity:
+      applicability: "- from Chassis Na, 170 001 a re"
+      applicability_inline: false
+      type_and_model:
+      text: 7 rs 241 haan Brake “Tight line (length between ‘573. n mm) Tepiecs | and brake . hose,
+      continuation: "- from Chassis Na, 170 001 a re"
+      min_conf: 362
   disagreements:
   - part_no
   - applicability
@@ -1388,15 +1582,37 @@ rows:
         Rivet C 4X75 Loe ccc cece tee cee eee e ene t eee en eee 45
         7
       min_conf: 354
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 698 071 A
+      description: 1 set of brake linings 40, rear for Transporter (Jurid)
+      quantity:
+      - '4'
+      - '45'
+      applicability: |-
+        ; from Chassis No. 20 - 117 902 up to 1 144 281
+        |
+        ; comprising:
+        Brake lining 40, rear (standard) ......... cc cece eee cere eee eee e ee eeeee
+        Rivet C AX7.5 occ cece cee ere eee ee nee teen eres ene e teen eneeene
+      applicability_inline: false
+      type_and_model:
+      text: 211 698 071 A 1 set of brake linings 40, rear for Transporter (Jurid)
+      continuation: |-
+        ; from Chassis No. 20 - 117 902 up to 1 144 281
+        |
+        ; comprising:
+        Brake lining 40, rear (standard) ......... cc cece eee cere eee eee e ee eeeee 4
+        Rivet C AX7.5 occ cece cee ere eee ee nee teen eres ene e teen eneeene 45
+      min_conf: 355
   disagreements:
-  - part_no
-  - quantity
   - applicability
   confidence: needs checking
   confidence_reasons:
-  - part_no_differs
-  - qty_differs
   - applicability_differs
+  - third_reading_decided
   - sp_set_layout
   status: unverified
   reviewed_by:
@@ -1420,14 +1636,15 @@ rows:
   - '4'
   - '35'
   applicability: |-
-    up to Chassis No. 20 - 117 901
-    comprising:
-    Brake lining 40 (oversize)
-    Rivet C 4X7.5 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+    up to Chassis No. 20-117 901
+    “uo
+    comprising: |
+    Brake lining 40 (oversize) Lecce cuceeeueecuceneuceseeeeeususucuceues
+    : Rivet C 4X75... cecececeecceeeseeuesseeteengeeeeeeeeeeeunaes
   applicability_inline: false
   chassis_from:
   chassis_to:
-    printed: 20 - 117 901
+    printed: 20-117 901
     seq: 117901
     format: 20-NNN NNN
   chassis_ranges:
@@ -1484,11 +1701,35 @@ rows:
         —
         comprising:
       min_conf: 353
-  disagreements:
-  - applicability
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 698 072
+      description: 1 set of brake linings 40, front or rear for Transporter (oversize, Jurid}
+      quantity:
+      - '4'
+      - '35'
+      applicability: |-
+        up to Chassis No. 20-117 901
+        “uo
+        comprising: |
+        Brake lining 40 (oversize) Lecce cuceeeueecuceneuceseeeeeususucuceues
+        : Rivet C 4X75... cecececeecceeeseeuesseeteengeeeeeeeeeeeunaes
+      applicability_inline: false
+      type_and_model: _
+      text: '211 698 072 1 set of brake linings 40, front or rear for Transporter (oversize, Jurid} :'
+      continuation: |-
+        up to Chassis No. 20-117 901
+        “uo
+        comprising: |
+        Brake lining 40 (oversize) Lecce cuceeeueecuceneuceseeeeeususucuceues 4
+        : Rivet C 4X75... cecececeecceeeseeuesseeteengeeeeeeeeeeeunaes 35 _
+      min_conf: 353
+  disagreements: []
   confidence: needs checking
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   - sp_set_layout
   status: unverified
   reviewed_by:
@@ -1640,6 +1881,29 @@ rows:
         Brake lining 40 (standard) ........... cece cee ee cece eee tee etna 4
         Rivet C 4X75 oo cc ee eee nent ence ee eee teen ene e eas 35
       min_conf: 351
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 698 073
+      description: 1 set of brake linings 40, front or rear for Transporter (Energit)
+      quantity:
+      - '4'
+      - '35'
+      applicability: |-
+        . up to Chassis No. 20-117 901
+        comprising:
+        Brake lining 40 (standard) Lecce beeen eee detente tees beeen ene es
+        Rivet C4AX75S occ cece ccc cece e ete eee ee cette eeeesneetteteeeeenee
+      applicability_inline: false
+      type_and_model:
+      text: 211 698 073 1 set of brake linings 40, front or rear for Transporter (Energit)
+      continuation: |-
+        . up to Chassis No. 20-117 901
+        comprising:
+        Brake lining 40 (standard) Lecce beeen eee detente tees beeen ene es 4
+        Rivet C4AX75S occ cece ccc cece e ete eee ee cette eeeesneetteteeeeenee 35
+      min_conf: 352
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -1659,24 +1923,30 @@ rows:
   key:
   key_prefix:
   marker:
-  part_no: 211 698 071
-  part_no_norm: '211698071'
+  part_no: 211 698 074
+  part_no_norm: '211698074'
   description: 1 set of brake linings 40, front or rear for Transporter (oversize, Energlt)
   quantity:
   - '4'
   - '35'
   applicability: |-
-    up to Chassis No. 20 - 117 901
+    | up to Chassis No. 20-117 901
     comprising:
-    Brake lining 40 (oversize)
-    Rivet C 4X7.5 . . . . . . . . . .. . . .. .. . . . . .. . . .. .. . .. . .. . .. . . . .. . . . . . . ..
   applicability_inline: false
   chassis_from:
   chassis_to:
-    printed: 20 - 117 901
-    seq: 117901
-    format: 20-NNN NNN
   chassis_ranges:
+  - text: "| up to Chassis No. 20-117 901"
+    quantity: '4'
+    chassis_from:
+    chassis_to:
+      printed: 20-117 901
+      seq: 117901
+      format: 20-NNN NNN
+  - text: 'comprising:'
+    quantity: '35'
+    chassis_from:
+    chassis_to:
   option_codes: []
   type_and_model:
   position: ill-unknown-6-k74
@@ -1728,13 +1998,27 @@ rows:
         up to Chassis No. 20-117 901
         comprising:
       min_conf: 419
-  disagreements:
-  - part_no
-  - applicability
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211698074'
+      description: 1 set of brake linings 40, front or rear for Transporter (oversize, Energit)
+      quantity:
+      applicability: |-
+        | up to Chassis No. 20-117 901
+        comprising:
+      applicability_inline: false
+      type_and_model:
+      text: Ne | 211698074 1 set of brake linings 40, front or rear for Transporter (oversize, Energit)
+      continuation: |-
+        | up to Chassis No. 20-117 901
+        comprising:
+      min_conf: 99
+  disagreements: []
   confidence: needs checking
   confidence_reasons:
-  - part_no_differs
-  - applicability_differs
+  - third_reading_decided
   - sp_set_layout
   status: unverified
   reviewed_by:
@@ -1742,7 +2026,7 @@ rows:
   corrections: []
   main_group: '6'
   illustration:
-  cross_edition: found_in_1958_67
+  cross_edition: base_number_found_in_1958_67
 - id: ill-unknown-6-6-23-06
   edition: vw-tpl-1963-08
   printed_page: 6-23
@@ -1788,6 +2072,21 @@ rows:
       type_and_model:
       text: Brake lining 40 (oversize) 2.2... 6. eee cc cee cence ee cece nee eens 4
       continuation: Rivet C 4X75 oo. ccc cee eee eee eee eee eens n eee eee tence 35
+      min_conf: 684
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: ''
+      description: Brake lining 40 (oversize) 2.0.0
+      quantity:
+      - '4'
+      - '35'
+      applicability: CN OS
+      applicability_inline: false
+      type_and_model:
+      text: Brake lining 40 (oversize) 2.0.0... 0... c cece cence cee ee eeeeeeeeeees 4
+      continuation: CN OS 35
       min_conf: 684
   disagreements:
   - part_no
@@ -1889,6 +2188,32 @@ rows:
         Brake lining 40, rear (oversize) ..............00005 . tee eeeeoes 4
         Rivet C 4X75 oie ccc cece ete cee eee eens ert t eee enees 45
       min_conf: 349
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 698 O74 A
+      description: 1 sef of brake linings 40, rear for Transporter (oversize, Energif)
+      quantity:
+      - '4'
+      - '45'
+      applicability: |-
+        from Chassis No. 20-117 902 up to 1 144 281
+        comprising: .
+        Brake lining 40, rear (oversize) ........ 0. cece cee ceececneeeeenceees
+        Rivet C 4X75 coc ccc eee ee tee ee eet m eee eee een eter ete e ee eees
+      applicability_inline: false
+      type_and_model: |-
+        er
+        ee
+        oe
+      text: 211 698 O74 A 1 sef of brake linings 40, rear for Transporter (oversize, Energif) er
+      continuation: |-
+        from Chassis No. 20-117 902 up to 1 144 281 ee
+        comprising: .
+        Brake lining 40, rear (oversize) ........ 0. cece cee ceececneeeeenceees 4 oe
+        Rivet C 4X75 coc ccc eee ee tee ee eet m eee eee een eter ete e ee eees 45
+      min_conf: 350
   disagreements:
   - part_no
   - applicability
@@ -1915,7 +2240,7 @@ rows:
   marker:
   part_no: 211 698 093
   part_no_norm: '211698093'
-  description: 1 set of brake linings 4S, rear for Transporter (Energlt)
+  description: 1 set of brake linings 45, rear for Transporter (Energit)
   quantity:
   - '4'
   - '40'
@@ -2002,7 +2327,7 @@ rows:
   marker:
   part_no: ''
   part_no_norm: ''
-  description: Brake fining 45, rear 1.0.0
+  description: Brake fining 45, rear
   quantity:
   - '4'
   - '40'
@@ -2061,7 +2386,7 @@ rows:
   marker:
   part_no: 211 698 094
   part_no_norm: '211698094'
-  description: t set of brake llnlngs .4S, rear for Transporter (oversize, EnergltJ
+  description: 1 set of brake linings 45, rear for Transporter (oversize, Energit}
   quantity:
   - '4'
   - '40'
@@ -2135,6 +2460,19 @@ rows:
         Brake lining 45, rear (oversize)... 2... 02... c cece eee e eee ener eens 4
         Rivet C 4X75 occ ccc cece nee nee en eee e enn eee eee te nnates 40
       min_conf: 283
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 698 094
+      description: 1 set of brake linings 45, rear for Transporter (oversize, Energit}
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: ". .."
+      text: 211 698 094 1 set of brake linings 45, rear for Transporter (oversize, Energit} . ..
+      continuation:
+      min_conf: 283
   disagreements:
   - applicability
   confidence: needs checking
@@ -2157,18 +2495,19 @@ rows:
   marker:
   part_no: 211 698 111
   part_no_norm: '211698111'
-  description: t set of brake llnlngs SO, front for Transporler (JurldJ
+  description: 1 set of brake Linings 50, front for Transporter (Jurld)
   quantity:
   - '4'
   - '45'
   applicability: |-
-    from Chassis No. 20 - 117 902 up to 1 144 281
-    comprising:
-    Brake lining 50, front
-    Rivet C 4X7.5 ••.•...•..............•........ ·.......•............
+    from Chassis No. 20-117 902 up to 1 144 281 -
+    |
+    comprising: .
+    Brake lining 50, front ee eee eee eee
+    Rivel C 4X7.5 co cece cece cece cece ence eee e ere enh tenet
   applicability_inline: false
   chassis_from:
-    printed: 20 - 117 902
+    printed: 20-117 902
     seq: 117902
     format: 20-NNN NNN
   chassis_to:
@@ -2233,11 +2572,39 @@ rows:
         Brake lining 50, front .......... 6. cece eee cere eee erence terre eens 4
         SS —5 OO D- - 45 ~—
       min_conf: 284
-  disagreements:
-  - applicability
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211698111'
+      description: "= 1 set of brake linings 50, front for Transporter (Jurld)"
+      quantity:
+      applicability: |-
+        from Chassis No. 20-117 902 up to 1 144 281 -
+        |
+        comprising: .
+        Brake lining 50, front ee eee eee eee
+        Rivel C 4X7.5 co cece cece cece cece ence eee e ere enh tenet
+      applicability_inline: false
+      type_and_model: |-
+        |
+        ee 4
+        e ees 45 oo
+        |
+      text: 211698111 = 1 set of brake linings 50, front for Transporter (Jurld)
+      continuation: |-
+        from Chassis No. 20-117 902 up to 1 144 281 -
+        |
+        |
+        comprising: .
+        Brake lining 50, front ee eee eee eee eee ee 4
+        Rivel C 4X7.5 co cece cece cece cece ence eee e ere enh tenet eee tere nen e ees 45 oo
+        |
+      min_conf: 351
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2255,7 +2622,7 @@ rows:
   marker:
   part_no: 211 698 112
   part_no_norm: '211698112'
-  description: t set of brake llnlngs SO, front for Transporter (oversize, Jurldl
+  description: 1 set of brake !Linings 50, front for Transporter (oversize, Jurid}
   quantity:
   - '4'
   - '45'
@@ -2328,6 +2695,32 @@ rows:
         comprising:
         Brake lining 50, front (oversize) ........ cc cece cee eee eee eee ee nenes 4
         i
+      min_conf: 287
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 698 112
+      description: 1 set of brake !Inings 50, front for Transporter (oversize, Jurid}
+      quantity:
+      applicability: |-
+        : from Chassis No. 20-117 902 up to 1 144 281
+        comprising: ;
+        Brake fining 50, front (oversize) 2.0... cece eee ce eee
+        Rivet Cc 4X75 Lede ene nee nunnennnacsneceensaeauebabaseceecesnseces
+      applicability_inline: false
+      type_and_model: |-
+        .
+        a
+        | “
+        eee 4 _
+      text: 211 698 112 1 set of brake !Inings 50, front for Transporter (oversize, Jurid} .
+      continuation: |-
+        : from Chassis No. 20-117 902 up to 1 144 281 a
+        | “
+        comprising: ;
+        Brake fining 50, front (oversize) 2.0... cece eee ce eee cece eee eee 4 _
+        Rivet Cc 4X75 Lede ene nee nunnennnacsneceensaeauebabaseceecesnseces
       min_conf: 287
   disagreements:
   - quantity
@@ -2408,7 +2801,7 @@ rows:
   marker:
   part_no: 211 698 114
   part_no_norm: '211698114'
-  description: 1 set of brake llnlngs SO, front for Transporter [oversize, EnergltJ
+  description: 1 set of brake linings 50, front for Transporter (oversize,
   quantity:
   - '4'
   - '45'
@@ -2473,6 +2866,32 @@ rows:
         comprising:
         Brake lining 50, front (oversize) ..............-4- seer essence neeaeen 4
         Rivet C AX7S occ ccc ccc ccc cee cee e eee een eee eee e ener nee e een enee 45
+      min_conf: 381
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 698 114
+      description: 1 set of brake linings 50, front for Transporter (oversize,
+      quantity:
+      applicability: |-
+        trom Chassis No. 20-117 902 up fo 1 144 281
+        comprising:
+        Brake lining 50, front (oversize) ......... 2.0... e eee
+        s
+        Rivet = C 4 x75 ae eee ere veer ve eee OR EEE RE KRES He HHH
+      applicability_inline: false
+      type_and_model: |-
+        een ee eees
+        :
+        HEHEHE HHH HE
+      text: 211 698 114 1 set of brake linings 50, front for Transporter (oversize, Energlt}
+      continuation: |-
+        trom Chassis No. 20-117 902 up fo 1 144 281
+        comprising:
+        Brake lining 50, front (oversize) ......... 2.0... e eee eee eee een ee eees
+        s :
+        Rivet = C 4 x75 ae eee ere veer ve eee OR EEE RE KRES He HHH HEE THR HHH HEH HEHEHE HHH HE
       min_conf: 381
   disagreements: []
   confidence: readings agree
@@ -2562,7 +2981,7 @@ rows:
   marker:
   part_no: 211 698 133
   part_no_norm: '211698133'
-  description: 1 set of brake linings SS, front for Transporter [Energlt)
+  description: 1 set of brake linings 35, front for Transporter (Energit)
   quantity:
   - '4'
   - '40'
@@ -2638,6 +3057,29 @@ rows:
         Brake lining 55, front ...........-.000-0-00e ee caves eee ee see etenes 4
         LA t=) A OM 2 (Fn 40
       min_conf: 383
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 698 133
+      description: 1 set of brake linings 55, front for Transporter (Energif)
+      quantity:
+      applicability: |-
+        M 216 and from Chassis No. 1 144 282
+        comprising:
+        Brake lining 565, front cee PR OTHER EHH HAR ORE
+        Rivet * Cc AX7.5 eooe : ee ea wee awe eee ee ee eevee eee eR He HEHE A
+      applicability_inline: false
+      type_and_model: |-
+        HOR REKE DOD
+        HEHE HEH HH DR
+      text: 211 698 133 1 set of brake linings 55, front for Transporter (Energif)
+      continuation: |-
+        M 216 and from Chassis No. 1 144 282
+        comprising:
+        Brake lining 565, front cee PR OTHER EHH HAR ORE SHEE OHHH ODS HOR REKE DOD
+        Rivet * Cc AX7.5 eooe : ee ea wee awe eee ee ee eevee eee eR He HEHE A OOH HEHEHE HH HEHE HEH HH DR
+      min_conf: 383
   disagreements:
   - applicability
   confidence: needs checking
@@ -2658,9 +3100,9 @@ rows:
   key:
   key_prefix:
   marker:
-  part_no: 211 698 131
-  part_no_norm: '211698131'
-  description: set of brake linings SS, front for Transporter [oversize, Energit)
+  part_no: 211 698 134
+  part_no_norm: '211698134'
+  description: 1 set of brake linings 55, front for Transporter (oversize,
   quantity: '4'
   applicability: |-
     M 216 and from Chassis No. 1 144 282
@@ -2723,18 +3165,44 @@ rows:
         comprising:
         Brake lining 55, front (oversize) .......... cc pce cece eeene ec eneeeaees 4
       min_conf: 384
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 698 134
+      description: 1 set of brake linings 55, front for Transporter (oversize,
+      quantity:
+      applicability: |-
+        M216 and from Chassis No. 1 144 282
+        comprising:
+        Brake lining 55, front (oversize) een ec eee e en aaety
+        *
+        > Rivet Cc 4X74 eee teow neve ewe ve eee GHA Or ee Rea
+      applicability_inline: false
+      type_and_model: |-
+        eeaneeeusoeeenee
+        .
+        HHH HE HEHE
+      text: "“ 211 698 134 1 set of brake linings 55, front for Transporter (oversize, Energit)"
+      continuation: |-
+        M216 and from Chassis No. 1 144 282
+        comprising:
+        Brake lining 55, front (oversize) een ec eee e en aaety eb eeaneeeusoeeenee
+        .
+        *
+        > Rivet Cc 4X74 eee teow neve ewe ve eee GHA Or ee Rea HEH HEHEHE H HHH HE HEHE
+      min_conf: 41
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
   corrections: []
   main_group: '6'
   illustration:
-  cross_edition: not_found_in_1958_67
+  cross_edition: found_in_1958_67
 - id: ill-unknown-6-6-25-05
   edition: vw-tpl-1963-08
   printed_page: 6-25
@@ -2855,7 +3323,7 @@ rows:
   marker:
   part_no: 111 698 183
   part_no_norm: '111698183'
-  description: Repair kit for brake master cylinder 19.0S [30 mm stroke)
+  description: Repair kit for brake master cylinder 19.05 [30 mm stroke)
   quantity:
   - '1'
   - '2'
@@ -2957,6 +3425,50 @@ rows:
         E ; id} Co 5 |
         Oo 5
         &
+      min_conf: 385
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 698 183
+      description: Repair kit for brake master cylinder 19.05 (30 mm stroke)
+      quantity:
+      applicability: |-
+        up to Chassis No. 20-117 901
+        a
+        a6
+        comprising: *
+        qi ° Check valve ... 0. ccc ee ec eee cee teen ene
+        Piston * return spring * Pe ar ar ae a a 2
+        ,
+        e ,
+        je E : PISIOM ist . occ ee ee ee cee eee e eee been eee
+        eo J . Secondary cup ee eR HHT EO ROHR HH HEHE HH HHH HEH HHO HO RH HEE
+        Piston a slop Se
+        Lockring « Ce ee
+        Boot ee eae e ane e Ge RP Re Rh eR HH HE HH EH HF EE Se EE HEH THD H HO HO
+      applicability_inline: false
+      type_and_model: |-
+        ‘
+        ecusneeeatetrcees
+        HEH HH HHH
+        2
+        PRR oS HE
+      text: 111 698 183 Repair kit for brake master cylinder 19.05 (30 mm stroke)
+      continuation: |-
+        up to Chassis No. 20-117 901 ‘
+        a
+        a6
+        comprising: *
+        qi ° Check valve ... 0. ccc ee ec eee cee teen ene ecusneeeatetrcees
+        Piston * return spring * Pe ar ar ae a a 2
+        ,
+        e ,
+        je E : PISIOM ist . occ ee ee ee cee eee e eee been eee eteeeesesaueeeceeen
+        eo J . Secondary cup ee eR HHT EO ROHR HH HEHE HH HHH HEH HHO HO RH HEE HER RHEE HER RHE HEH HH HHH
+        Piston a slop Se ee
+        Lockring « Ce ee 2
+        Boot ee eae e ane e Ge RP Re Rh eR HH HE HH EH HF EE Se EE HEH THD H HO HO Hw HEHE HE HE FC PRR oS HE
       min_conf: 385
   disagreements:
   - quantity
@@ -3229,7 +3741,7 @@ rows:
   marker:
   part_no: 211 698 201 B
   part_no_norm: 211698201B
-  description: Repair kit for tandem master cylinder 21.l, 211 611 011 M/P (LHD)
+  description: Repair kit for tandem master cylinder 22.2, 211 611 011 M/P
   quantity:
   - '4'
   - '1'
@@ -3420,6 +3932,104 @@ rows:
         o> 1
         Support ring ....... ee ey
       min_conf: 287
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '241698201'
+      description: Repair kit for tandem master cylinder 22.2, 214 611 014 M/P
+      quantity:
+      applicability: |-
+        from Chassis No. 227 019 488 up to January 1967 Oo
+        |
+        |
+        vo comprising: |
+        PrimMaAry CUP 0... ce cee cee cece ene eee eee e eee
+        Secondary cup ew eeeecre nen eee ee eereeenseeaerenneeoeseseoereseeses
+        Boot oe ew sea ewreseeese ee eee nese see ese eae eee ee eee wse een savers e
+        . Washer a
+        Primary piston oon @oeoervrnreoe en evn er eoaneevsneee ee eaeme eae e ee esos
+        Secondary piston cece eee eee eee e cece eee e sete steer
+        . . Seal i
+        Lockring i ir i i Sa
+        Support aT ©
+        Repalr kit for tandem master cylinder 22.2, 244 611 044 Q
+        from Chassis No, February 1967)
+        |
+        comprising: |
+        Primary cup Pa
+        i Secondary CUD .... eee e eee eee ce eee eee
+        ' Boot eee ere navr'in ee oe ee eer eee se eaneraceovmenoeeees eet oeveeesraeveee
+        coe _ = . Washer ee i
+        :
+        uy wo. Primary piston a
+        Secondary piston cee ee ee ee ee wwe ee eee eee eee eee
+        - Seal oo. ccc cc ce eee cece ete a eee eee a rene testes
+        Lockring’ 0... 0... cece cee ete teen
+        Support ring ....
+      applicability_inline: false
+      type_and_model: |-
+        HO
+        a as
+        |
+        | ”
+        4
+        oes : 1
+        se vane eo . 1
+        2
+        eave ne 1.
+        1
+        1
+        :
+        a 1 ,
+        . 2
+        _
+        |
+        A
+        e ees, 1 ey
+        ee ssa & 1
+        7 2
+        . 1 : 7
+        |
+        ee eee , 1
+        1 o
+        ene 1 ,
+      text: "“241698201 Repair kit for tandem master cylinder 22.2, 214 611 014 M/P (LHD) HO"
+      continuation: |-
+        from Chassis No. 227 019 488 up to January 1967 Oo , a as
+        |
+        |
+        |
+        |
+        |
+        vo comprising: | | ”
+        PrimMaAry CUP 0... ce cee cee cece ene eee eee e eee ee eeeeenecans 4
+        Secondary cup ew eeeecre nen eee ee eereeenseeaerenneeoeseseoereseeses oes : 1
+        Boot oe ew sea ewreseeese ee eee nese see ese eae eee ee eee wse een savers e eee Stee ee se vane eo . 1
+        . Washer a 2
+        Primary piston oon @oeoervrnreoe en evn er eoaneevsneee ee eaeme eae e ee esos eee seev eave ne 1.
+        Secondary piston cece eee eee eee e cece eee e sete steer eceuseeenenas 1
+        . . Seal i 1
+        :
+        Lockring i ir i i Sa aa ae a 1 ,
+        Support aT © . 2
+        Repalr kit for tandem master cylinder 22.2, 244 611 044 Q (LHD)
+        from Chassis No, February 1967) _
+        | |
+        |
+        comprising: |
+        Primary cup Pa A
+        i Secondary CUD .... eee e eee eee ce eee eee eee alee een e ees, 1 ey
+        ' Boot eee ere navr'in ee oe ee eer eee se eaneraceovmenoeeees eet oeveeesraeveee eee eee tee ee ssa & 1
+        coe _ = . Washer ee i 7 2
+        :
+        uy wo. Primary piston a . 1 : 7
+        |
+        Secondary piston cee ee ee ee ee wwe ee eee eee eee eee eee eee eee ee eee , 1
+        - Seal oo. ccc cc ce eee cece ete a eee eee a rene testes esesenssateeees 1 o
+        Lockring’ 0... 0... cece cee ete teen nett ene 1 ,
+        Support ring ....
+      min_conf: 361
   disagreements:
   - applicability
   confidence: needs checking
@@ -3442,7 +4052,7 @@ rows:
   marker:
   part_no: 241 698 201 C
   part_no_norm: 241698201C
-  description: Repair kit for tandem master cylinder 22.2, 211 611 011 ©
+  description: Repair kit for tandem master cylinder 22.2, 211 611 011
   quantity:
   applicability: |-
     mo from Chassis No, February 1967
@@ -3505,6 +4115,104 @@ rows:
         Washer .... 0... ccc ccc cece eee eee ee eee ene sence eet et ete tnteeeee 2
         Primary piston .............4. wee cece eee een nees seeee > 4
       min_conf: 279
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '241698201'
+      description: Repair kit for tandem master cylinder 22.2, 214 611 014 M/P
+      quantity:
+      applicability: |-
+        from Chassis No. 227 019 488 up to January 1967 Oo
+        |
+        |
+        vo comprising: |
+        PrimMaAry CUP 0... ce cee cee cece ene eee eee e eee
+        Secondary cup ew eeeecre nen eee ee eereeenseeaerenneeoeseseoereseeses
+        Boot oe ew sea ewreseeese ee eee nese see ese eae eee ee eee wse een savers e
+        . Washer a
+        Primary piston oon @oeoervrnreoe en evn er eoaneevsneee ee eaeme eae e ee esos
+        Secondary piston cece eee eee eee e cece eee e sete steer
+        . . Seal i
+        Lockring i ir i i Sa
+        Support aT ©
+        Repalr kit for tandem master cylinder 22.2, 244 611 044 Q
+        from Chassis No, February 1967)
+        |
+        comprising: |
+        Primary cup Pa
+        i Secondary CUD .... eee e eee eee ce eee eee
+        ' Boot eee ere navr'in ee oe ee eer eee se eaneraceovmenoeeees eet oeveeesraeveee
+        coe _ = . Washer ee i
+        :
+        uy wo. Primary piston a
+        Secondary piston cee ee ee ee ee wwe ee eee eee eee eee
+        - Seal oo. ccc cc ce eee cece ete a eee eee a rene testes
+        Lockring’ 0... 0... cece cee ete teen
+        Support ring ....
+      applicability_inline: false
+      type_and_model: |-
+        HO
+        a as
+        |
+        | ”
+        4
+        oes : 1
+        se vane eo . 1
+        2
+        eave ne 1.
+        1
+        1
+        :
+        a 1 ,
+        . 2
+        _
+        |
+        A
+        e ees, 1 ey
+        ee ssa & 1
+        7 2
+        . 1 : 7
+        |
+        ee eee , 1
+        1 o
+        ene 1 ,
+      text: "“241698201 Repair kit for tandem master cylinder 22.2, 214 611 014 M/P (LHD) HO"
+      continuation: |-
+        from Chassis No. 227 019 488 up to January 1967 Oo , a as
+        |
+        |
+        |
+        |
+        |
+        vo comprising: | | ”
+        PrimMaAry CUP 0... ce cee cee cece ene eee eee e eee ee eeeeenecans 4
+        Secondary cup ew eeeecre nen eee ee eereeenseeaerenneeoeseseoereseeses oes : 1
+        Boot oe ew sea ewreseeese ee eee nese see ese eae eee ee eee wse een savers e eee Stee ee se vane eo . 1
+        . Washer a 2
+        Primary piston oon @oeoervrnreoe en evn er eoaneevsneee ee eaeme eae e ee esos eee seev eave ne 1.
+        Secondary piston cece eee eee eee e cece eee e sete steer eceuseeenenas 1
+        . . Seal i 1
+        :
+        Lockring i ir i i Sa aa ae a 1 ,
+        Support aT © . 2
+        Repalr kit for tandem master cylinder 22.2, 244 611 044 Q (LHD)
+        from Chassis No, February 1967) _
+        | |
+        |
+        comprising: |
+        Primary cup Pa A
+        i Secondary CUD .... eee e eee eee ce eee eee eee alee een e ees, 1 ey
+        ' Boot eee ere navr'in ee oe ee eer eee se eaneraceovmenoeeees eet oeveeesraeveee eee eee tee ee ssa & 1
+        coe _ = . Washer ee i 7 2
+        :
+        uy wo. Primary piston a . 1 : 7
+        |
+        Secondary piston cee ee ee ee ee wwe ee eee eee eee eee eee eee eee ee eee , 1
+        - Seal oo. ccc cc ce eee cece ete a eee eee a rene testes esesenssateeees 1 o
+        Lockring’ 0... 0... cece cee ete teen nett ene 1 ,
+        Support ring ....
+      min_conf: 361
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -3526,7 +4234,7 @@ rows:
   marker:
   part_no: ''
   part_no_norm: ''
-  description: Secondary piston 2.0.0.0
+  description: Secondary piston
   quantity:
   applicability: |-
     Seal occ ccc eee cee eee ee eee eee teen eee
@@ -3734,7 +4442,7 @@ rows:
   marker:
   part_no: 113 698 273
   part_no_norm: '113698273'
-  description: Repair kif for 1 wheel brake cylinder
+  description: Repair kit for 1 wheel brake cylinder
   quantity:
   applicability: |-
     up to Chassis No. 20— 117 901
@@ -3791,14 +4499,25 @@ rows:
         up to Chassis No. 20— 117 901
         comprising:
       min_conf: 364
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 698 273
+      description: "‘Repalr kit for 1 wheel brake cylinder"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: oe
+      text: "— 113 698 273 ‘Repalr kit for 1 wheel brake cylinder 19 ."
+      continuation: oe
+      min_conf: 63
   disagreements:
-  - part_no
   - applicability
   confidence: needs checking
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
   - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3860,11 +4579,23 @@ rows:
       text: 241 611 483 Rubber cap ............. ee 1
       continuation:
       min_conf: 360
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211611483'
+      description: "= Rubber cap"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: De
+      text: 211611483 = Rubber cap ..... 2.0... cece e cece cert ee ene te eeeeteeeeeeteterenee De
+      continuation:
+      min_conf: 431
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3926,6 +4657,19 @@ rows:
       text: 113611615 Pressure spring — Cup expander ........ ccc ses cececeewenersneeereeee | 1
       continuation:
       min_conf: 430
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 611 615
+      description: Pressure spring — Cup expander
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: ". 1 ae"
+      text: 113 611 615 Pressure spring — Cup expander .........ccccseceeeeeeeeeeneeeeeeeeee . 1 ae
+      continuation:
+      min_conf: 363
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4130,6 +4874,23 @@ rows:
         from Chassis No. 20 ~ 117 902 oe
         . comprising: ,
       min_conf: 360
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 698 291
+      description: Repair kit for 1 wheel brake cylinder 22.2 |
+      quantity:
+      applicability: |-
+        from Chassis No. 20 — 117902 us
+        . comprising: . | ;
+      applicability_inline: false
+      type_and_model:
+      text: 211 698 291 Repair kit for 1 wheel brake cylinder 22.2 |
+      continuation: |-
+        from Chassis No. 20 — 117902 us
+        . comprising: . | ;
+      min_conf: 360
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4194,6 +4955,19 @@ rows:
       text: 211 611 483 Rubber cap ... 2... eee cc eee ene teen ee eet ener eee eee | 1
       continuation:
       min_conf: 361
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 611 483
+      description: Rubber cap
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: seeneeeeeteeees 4
+      text: 211 611 483 Rubber cap ....... cee cece eee cece cnet ete e ree e setae seeneeeeeteeees 4
+      continuation:
+      min_conf: 361
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4214,7 +4988,7 @@ rows:
   marker:
   part_no: 211 611 637 A
   part_no_norm: 211611637A
-  description: CUD eee cee cee cece reer een ete een
+  description: Cup eee cee cee cece reer een ete
   quantity:
   applicability:
   applicability_inline: false
@@ -4246,10 +5020,23 @@ rows:
       text: 211611637 A CUD eee cee cee cece reer een ete een eateaeeuereeerententepeaseaees 2
       continuation:
       min_conf: 448
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211611637 A
+      description: Cup occ cece eee e cece ene nen ee nee
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: '2'
+      text: 211611637 A Cup occ cece eee e cece ene nen ee nee eneeteeeteeeneeegs 2
+      continuation:
+      min_conf: 446
   disagreements: []
-  confidence: needs checking
+  confidence: readings agree
   confidence_reasons:
-  - only_tesseract
+  - two_of_three_readings
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4441,6 +5228,19 @@ rows:
         up to Chassis No. 20 ~ 117 901
         . comprising:
       min_conf: 431
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 698293
+      description: Repalr kif for 4 wheel brake cylinder
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 113 698293 Repalr kif for 4 wheel brake cylinder 22
+      continuation:
+      min_conf: 365
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4461,7 +5261,7 @@ rows:
   marker:
   part_no: 211 611 483
   part_no_norm: '211611483'
-  description: Rubbe·r cap
+  description: Rubber cap
   quantity:
   applicability:
   applicability_inline: false
@@ -4505,6 +5305,19 @@ rows:
       text: 211 611 483 Rubber cap oo... ccc cece cece cece ccc e eee e eee eeeeetetesetneeenenees 1
       continuation:
       min_conf: 361
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 241 611 483
+      description: Rubber cap
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: '1'
+      text: "- 241 611 483 Rubber cap ..... cece cece cece cece eee eect ee eteeeetetesteseeeeees 1"
+      continuation:
+      min_conf: 249
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4569,11 +5382,23 @@ rows:
       text: 113 614 615 Pressure spring — Cup expander ........6.esss es sececerereererenecee 1
       continuation:
       min_conf: 363
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 611 615
+      description: Pressure spring — Cup expander Leen eee deste eens
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: '1'
+      text: 113 611 615. Pressure spring — Cup expander Leen eee deste eens eeaeeeeneenneenenes 1
+      continuation:
+      min_conf: 363
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4701,11 +5526,10 @@ rows:
       text: 113611 695E, Boot... ieee ccc e ee eee cent eee e eee e eee tease een eet eeeenanes 2
       continuation:
       min_conf: 396
-  disagreements:
-  - part_no
-  confidence: needs checking
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - part_no_confirmed_elsewhere
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4780,11 +5604,32 @@ rows:
         from Chassis No. 20— 117 902 ,
         comprising:
       min_conf: 363
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 698 411
+      description: Repair kif for 1 wheel brake cylinder 25.4 SO
+      quantity:
+      applicability: |-
+        _ | from Chassis No.20-117902
+        comprising: | |
+      applicability_inline: false
+      type_and_model: |-
+        oo
+        | Se
+        os
+        |
+      text: 211 698 411 Repair kif for 1 wheel brake cylinder 25.4 SO oo
+      continuation: |-
+        _ | from Chassis No.20-117902 re | Se
+        comprising: | | — os
+        |
+      min_conf: 363
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4866,7 +5711,7 @@ rows:
   marker:
   part_no: 211 611 459 C
   part_no_norm: 211611459C
-  description: Boot cece eee e cc e ee eee eet n eee e eect e een
+  description: CUD cece cece ccc ee cence et eesecereseeeecascceteseenesttteesetseee
   quantity:
   applicability:
   applicability_inline: false
@@ -4898,6 +5743,19 @@ rows:
       text: 211.611 459 C Boot cece eee e cc e ee eee eet n eee e eect e een ntneceeeeenceeeenas 1
       continuation:
       min_conf: 396
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 611 639
+      description: CUD cece cece ccc ee cence et eesecereseeeecascceteseenesttteesetseee
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 2”
+      text: 211 611 639 CUD cece cece ccc ee cence et eesecereseeeecascceteseenesttteesetseee 2”
+      continuation:
+      min_conf: 363
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -4951,10 +5809,23 @@ rows:
       continuation:
       min_conf: 362
     tesseract:
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 611 459 C
+      description: Boot ee errr eee
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: reer ee 1° -
+      text: 211 611 459 C Boot ee errr eee Terre er ere reer ee 1° -
+      continuation:
+      min_conf: 363
   disagreements: []
-  confidence: needs checking
+  confidence: readings agree
   confidence_reasons:
-  - only_text_layer
+  - two_of_three_readings
   status: unverified
   reviewed_by:
   reviewed_at:

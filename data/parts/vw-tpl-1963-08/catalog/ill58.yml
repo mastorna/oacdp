@@ -4,7 +4,7 @@
 edition:
   id: vw-tpl-1963-08
   title: VW Transporter Parts List 1960-1967 (August 1963)
-  source_file: August 1963 VW Transporter Parts List 1960-1967.pdf
+  source_file: August_1963_VW_Transporter_Parts_List_1960-1967.pdf
   source_sha256: 9ca023e3b7704c381f4f8f21fe8c02e9d993d4c519952de89595786fa95611a9
 illustration:
   number: '58'
@@ -19,9 +19,9 @@ illustration:
     - 668
     - 669
 conventions:
-  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4). No AI or person reading.'
+  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4; third = tesseract 5 on the page enlarged 1.5 times, used only to break ties). No AI or person reading.'
   part_no: the chosen reading's part number with the book's usual spacing ("211 609 237 C") when its shape is recognised, otherwise as read; each reading's raw text is in readings
-  confidence: '"readings agree" or "needs checking"; computed only from the two machine readings and the part-number shape rules'
+  confidence: '"readings agree" or "needs checking"; computed only from the machine readings and the part-number shape rules. Where the two main readings differ and the third reads a field as one of them, two of three agree and that value is used (reason third_reading_decided)'
   cross_edition: 'Main Group 6 only: whether the part number also appears in tesseract''s reading of the site''s 1958-67 scans. Not found does not mean wrong.'
   position: 'suggested: a keyed row starts a position; following rows without a key join it'
   status: unverified until a person confirms or corrects the row
@@ -116,7 +116,7 @@ rows:
   marker:
   part_no: 211 011 201
   part_no_norm: '211011201'
-  description: "· Dri.ve phlion - Jack"
+  description: "“Drive pinion - Jack"
   quantity: '1'
   applicability: T09LS A.MD.ACCESSORIES .
   applicability_inline: false
@@ -160,6 +160,23 @@ rows:
       text: a 211 011 201. “Drive pinion — Jack van caluesvauevscceuasceos
       continuation:
       min_conf: 386
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211011 201
+      description: "“Drive pinion — Jack"
+      quantity:
+      applicability: |-
+        4
+        Ce a
+      applicability_inline: false
+      type_and_model:
+      text: 211011 201 “Drive pinion — Jack .....0.c.cee eee eeeeaeeeens
+      continuation: |-
+        4
+        Ce a
+      min_conf: 531
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -357,12 +374,23 @@ rows:
       text: Ni 30055 Wrench 8X13 ee
       continuation:
       min_conf: 532
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N300551
+      description: "© Wrench 8X13 ..0"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N300551 © Wrench 8X13 ..0....0..
+      continuation:
+      min_conf: 611
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -444,7 +472,7 @@ rows:
   marker:
   part_no: N 30 002 1
   part_no_norm: N300021
-  description: ". fliers - Combination"
+  description: fliers - Combination
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -488,6 +516,19 @@ rows:
       text: N 30 0021 Pliers Combination
       continuation:
       min_conf: 532
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 300021
+      description: "“Pliers — Combination"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 300021” “Pliers — Combination .....
+      continuation:
+      min_conf: 537
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -552,12 +593,23 @@ rows:
       text: N 300053 1 Wrench a x9. , a .
       continuation:
       min_conf: 529
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 30053 1
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 30053 1
+      continuation:
+      min_conf: 529
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -619,12 +671,23 @@ rows:
       text: 'ut 012.431 A ‘Cover : Spare wheel .'
       continuation:
       min_conf: 499
-  disagreements:
-  - part_no
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 241012131A
+      description: Cover — Spare wheel
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 241012131A Cover — Spare wheel ....
+      continuation:
+      min_conf: 580
+  disagreements: []
   confidence: needs checking
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   - colour_date_lines
   status: unverified
   reviewed_by:
@@ -643,7 +706,7 @@ rows:
   marker:
   part_no: 3617164 388
   part_no_norm: '3617164388'
-  description: como green =
+  description: como green
   quantity:
   applicability:
   applicability_inline: false
@@ -675,6 +738,19 @@ rows:
       text: 361-7164 388 como green = 31
       continuation:
       min_conf: 617
+    third:
+      key: 61
+      key_prefix:
+      marker:
+      part_no: 2764  388
+      description: como green -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 61-2764 | 388 como green - 81
+      continuation:
+      min_conf: 591
   disagreements:
   - part_no
   confidence: needs checking
@@ -742,6 +818,19 @@ rows:
       text: 461 ~ <7/64, ‘467 basalt grey - 75, 30°
       continuation:
       min_conf: 538
+    third:
+      key: 6
+      key_prefix:
+      marker:
+      part_no: 764 467
+      description: basalt grey - 75,
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 6-764. 467 basalt grey - 75, 30.
+      continuation:
+      min_conf: 584
   disagreements:
   - part_no
   confidence: needs checking
@@ -798,6 +887,19 @@ rows:
       text: wed | 528 grey - 70, 71, 72
       continuation:
       min_conf: 549
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '528'
+      description: grey - 70, 71,
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: CC 528 grey - 70, 71, 72
+      continuation:
+      min_conf: 528
   disagreements:
   - part_no
   confidence: needs checking
@@ -821,7 +923,7 @@ rows:
   marker:
   part_no: 111 012 201
   part_no_norm: '111012201'
-  description: i A Socket ‘wrench eee eben ene e ee tee
+  description: oo 012201 - Socket Sparking Wrench plug,
   quantity: '1'
   applicability: Sparking plug, wheel bolt and jack
   applicability_inline: false
@@ -865,6 +967,19 @@ rows:
       text: 111 012.201 i A Socket ‘wrench eee eben ene e ee tee
       continuation: Sparking plug, wheel bolt and jack
       min_conf: 500
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111'
+      description: oo 012201 - Socket Sparking Wrench plug, —
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 111 oo 012201 - Socket Sparking Wrench plug, — ....eescecsecueceaeseees wheel bolt and jack
+      continuation:
+      min_conf: 498
   disagreements:
   - part_no
   confidence: needs checking
@@ -888,7 +1003,7 @@ rows:
   marker:
   part_no: 343 012 201
   part_no_norm: '343012201'
-  description: "· Socket wrench - Sparking plug"
+  description: Socket wrench - Sparking plug
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -932,6 +1047,19 @@ rows:
       text: 343.012 201 a Socket wrench — Sparking plug .....
       continuation:
       min_conf: 524
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 343 012 201
+      description: "» Socket wrench ~ - Sparking plug eee"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 343 012 201. » Socket wrench ~ - Sparking plug eee
+      continuation:
+      min_conf: 493
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -996,6 +1124,19 @@ rows:
       text: 111012203 Wrench ~ Sparking plug .........-.
       continuation:
       min_conf: 572
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 012
+      description: Wrench — sporting plug vos. seas ‘
+      quantity:
+      applicability: "|"
+      applicability_inline: false
+      type_and_model:
+      text: 111 012 Wrench — sporting plug vos. seas ‘
+      continuation: "|"
+      min_conf: 499
   disagreements:
   - part_no
   confidence: needs checking
@@ -1019,7 +1160,7 @@ rows:
   marker:
   part_no: 111 012 221
   part_no_norm: '111012221'
-  description: Tommy bar, 400 mm long -
+  description: Tommy bar, 400 mm long
   quantity: '1'
   applicability: Socket wrench and jack ·
   applicability_inline: false
@@ -1063,6 +1204,23 @@ rows:
       text: 111 012 221 Tommy bar, 400 mm long—.......es
       continuation: Socket wrench and jack
       min_conf: 501
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111012221'
+      description: "“Tommy bar, 400 mm. long - ve vevees"
+      quantity:
+      applicability: |-
+        | Socket wrench and jack
+        (343012221 Qperating bar, 190 mm ~ Spark plug wrench
+      applicability_inline: false
+      type_and_model:
+      text: 111012221 “Tommy bar, 400 mm. long - ve vevees
+      continuation: |-
+        | Socket wrench and jack
+        (343012221 Qperating bar, 190 mm ~ Spark plug wrench
+      min_conf: 562
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1149,7 +1307,7 @@ rows:
   marker:
   part_no: 111 012 231
   part_no_norm: '111012231'
-  description: Box. wr•n~h 36 mm
+  description: Box. wrench 36 mm
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -1193,6 +1351,19 @@ rows:
       text: 111012231 Box wrench 36 mm ........ecseeceeeeee eee
       continuation:
       min_conf: 566
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111012231'
+      description: "© Box wrench 36mm"
+      quantity:
+      applicability: "(111012235B - Socket wrench 13'mm...s...08.-"
+      applicability_inline: false
+      type_and_model:
+      text: 111012231 © Box wrench 36mm ......... 6000.
+      continuation: "(111012235B - Socket wrench 13'mm...s...08.-"
+      min_conf: 571
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1213,7 +1384,7 @@ rows:
   marker:
   part_no: 111 012 235 B
   part_no_norm: 111012235B
-  description: Sode.et wrench 13 mm
+  description: Side.et wrench 13 mm
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -1321,6 +1492,19 @@ rows:
       text: 311012243 Hub cap removal tool ........ 00. 0.e-seeeeens
       continuation:
       min_conf: 569
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '311012243'
+      description: Hub cap removal tool
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 311012243 Hub cap removal tool ...........
+      continuation:
+      min_conf: 569
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1385,6 +1569,19 @@ rows:
       text: 111012285 Screwdriver for slotted and Phillips head screws.
       continuation:
       min_conf: 551
+    third:
+      key: 1
+      key_prefix:
+      marker:
+      part_no: 1012 255
+      description: "‘Screwdriver for slotted and Phillips head screws"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 1 1012 255 ‘Screwdriver for slotted and Phillips head screws ..
+      continuation:
+      min_conf: 476
   disagreements:
   - part_no
   confidence: needs checking
@@ -1520,6 +1717,27 @@ rows:
       text: "© 911.012 301A Starting handle ........0c..ccesseeeeeeetedeee 1"
       continuation:
       min_conf: 366
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211012 301A
+      description: "‘Starting handle oe ees velaeveetuas . voetecies"
+      quantity: '1'
+      applicability: |-
+        Pump — Housings sealing compoundD3...-....5
+        -
+        y
+      applicability_inline: false
+      type_and_model: |-
+        |
+        | a
+      text: o 211.012 301A ‘Starting handle oe ees velaeveetuas . voetecies 1 |
+      continuation: |-
+        Pump — Housings sealing compoundD3...-....5 100 | a
+        -
+        y
+      min_conf: 367
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -1594,7 +1812,7 @@ rows:
   marker:
   part_no: 111 012 625
   part_no_norm: '111012625'
-  description: _ Inspection. lamp eee e ween eee e nee ees wee
+  description: Inspection. lamp eee e ween eee e nee ees wee
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -1647,7 +1865,7 @@ rows:
   marker:
   part_no: 111 012 627
   part_no_norm: '111012627'
-  description: Cable plug - lnspecti,en t:amp
+  description: Cable plug - Inspection t:amp
   quantity:
   - '1'
   - '1'
@@ -1713,6 +1931,21 @@ rows:
         no longer available coke 1
         (see Accessories Catalogue) ,
       min_conf: 512
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 114012 627
+      description: "— Cable plug — Inspection lamp"
+      quantity:
+      applicability: "(see Accessories Catalogue) ©"
+      applicability_inline: false
+      type_and_model: |-
+        ae | :
+        7
+      text: '114.012 627 — Cable plug — Inspection lamp... ae | :'
+      continuation: "(see Accessories Catalogue) © 7"
+      min_conf: 446
   disagreements:
   - quantity
   confidence: needs checking
@@ -1736,9 +1969,7 @@ rows:
   part_no: 211 016 051
   part_no_norm: '211016051'
   description: Gearshift lock (Anti-theft device »Sperrwolfa)
-  quantity:
-  - "×"
-  - "×"
+  quantity: "×"
   applicability: nee
   applicability_inline: false
   chassis_from:
@@ -1783,14 +2014,26 @@ rows:
       text: 211016051 Gearshift lock (Anti-theft device »Sperrwolfa) .... x ae
       continuation: nee x
       min_conf: 504
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211616051'
+      description: Gearshift lock (Anti-theft device »Sperrwolfa)
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model: i
+      text: 211616051. Gearshift lock (Anti-theft device »Sperrwolfa) ..... x i
+      continuation:
+      min_conf: 510
   disagreements:
   - part_no
-  - quantity
   confidence: needs checking
   confidence_reasons:
   - part_no_differs
   - bad_shape
-  - qty_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1840,10 +2083,23 @@ rows:
       continuation:
       min_conf: 421
     tesseract:
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 016053A
+      description: Key blank BKS -— Gearshift lock
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model: 'a rn :'
+      text: '111 016053A Key blank BKS -— Gearshift lock ........0.00000s x ; a rn :'
+      continuation:
+      min_conf: 422
   disagreements: []
-  confidence: needs checking
+  confidence: readings agree
   confidence_reasons:
-  - only_text_layer
+  - two_of_three_readings
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1905,11 +2161,39 @@ rows:
       text: 113016056 Cover — Gearshift lock cylinder ........0065. wee 1
       continuation:
       min_conf: 445
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '113016054'
+      description: Cover — Gearshift lock cylinder
+      quantity:
+      - '1'
+      - '1'
+      - "×"
+      - '1'
+      applicability: |-
+        "Screw, countersunk head AM 3X8DIN63.......
+        chromium plated
+        Clip Valve clearance” 01 1
+        5 - ‘Sticker. 12 V Cee een ea eect tees ee eet eeeeenees ,
+      applicability_inline: false
+      type_and_model: |-
+        oe as
+        a8
+        Ft Fe
+        . i 7 .
+      text: "“113016054 Cover — Gearshift lock cylinder ........0.0.000. 1 oe as"
+      continuation: |-
+        "Screw, countersunk head AM 3X8DIN63....... 1 a8
+        chromium plated
+        Clip Valve clearance” 01 1 x Ft Fe
+        5 - ‘Sticker. 12 V Cee een ea eect tees ee eet eeeeenees , 1 . i 7 .
+      min_conf: 518
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1927,7 +2211,7 @@ rows:
   marker:
   part_no: N 10 901 2
   part_no_norm: N109012
-  description: "· Screw, countersunk head AM )XS DIN"
+  description: Screw, countersunk head AM )XS DIN
   quantity:
   - '1'
   - "×"
@@ -2029,7 +2313,7 @@ rows:
   marker:
   part_no: 314 100 177
   part_no_norm: '314100177'
-  description: ‘Clip "Valve clearance” OA mm oicccc cee cee c eee
+  description: ‘Clip "Valve clearance” OA mm oicccc cee cee c
   quantity: "×"
   applicability:
   applicability_inline: false

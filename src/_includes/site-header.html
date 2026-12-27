@@ -1,0 +1,27 @@
+{%- comment -%}
+  The one header for every new page (site.html and parts.html), so nothing
+  moves when you go from one to the other. include.root is the path back to
+  the site root: "" for root pages, "../" for parts pages. include.nav names
+  the current section for aria-current.
+{%- endcomment -%}
+{%- assign r = include.root | default: "" -%}
+<a class="st-skip" href="#{{ include.main | default: 'st-main' }}">Skip to content</a>
+<header class="st-header">
+  <div class="st-wrap st-header-in">
+    <a class="st-brand" href="{{ r }}index.html">
+      <span class="st-logo" aria-hidden="true"></span>
+      <span><span class="st-brand-name">OACDP</span><span class="st-brand-sub">Obsolete Air-Cooled Documentation Project</span></span>
+    </a>
+    <nav class="st-nav" aria-label="Main">
+      <a href="{{ r }}parts/index.html"{% if include.nav == "parts" %} aria-current="page"{% endif %}>Parts</a>
+      <a href="{{ r }}library.html"{% if include.nav == "library" %} aria-current="page"{% endif %}>Library</a>
+      <a href="{{ r }}your-bus.html"{% if include.nav == "bus" %} aria-current="page"{% endif %}>Your bus</a>
+      <a href="{{ r }}aboutdoc.html">About</a>
+      <form action="{{ r }}parts/search.html" method="get" role="search">
+        <label class="st-vh" for="st-q">Search parts</label>
+        <input id="st-q" class="st-search" type="search" name="q" placeholder="Part number or part name">
+      </form>
+      <a id="st-chip" class="st-chip" href="{{ r }}your-bus.html"><span class="st-dot" aria-hidden="true"></span><span class="st-chip-t">Add your bus</span></a>
+    </nav>
+  </div>
+</header>

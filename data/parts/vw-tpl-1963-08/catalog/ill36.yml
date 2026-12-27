@@ -4,7 +4,7 @@
 edition:
   id: vw-tpl-1963-08
   title: VW Transporter Parts List 1960-1967 (August 1963)
-  source_file: August 1963 VW Transporter Parts List 1960-1967.pdf
+  source_file: August_1963_VW_Transporter_Parts_List_1960-1967.pdf
   source_sha256: 9ca023e3b7704c381f4f8f21fe8c02e9d993d4c519952de89595786fa95611a9
 illustration:
   number: '36'
@@ -22,9 +22,9 @@ illustration:
     - 393
     - 394
 conventions:
-  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4). No AI or person reading.'
+  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4; third = tesseract 5 on the page enlarged 1.5 times, used only to break ties). No AI or person reading.'
   part_no: the chosen reading's part number with the book's usual spacing ("211 609 237 C") when its shape is recognised, otherwise as read; each reading's raw text is in readings
-  confidence: '"readings agree" or "needs checking"; computed only from the two machine readings and the part-number shape rules'
+  confidence: '"readings agree" or "needs checking"; computed only from the machine readings and the part-number shape rules. Where the two main readings differ and the third reads a field as one of them, two of three agree and that value is used (reason third_reading_decided)'
   cross_edition: 'Main Group 6 only: whether the part number also appears in tesseract''s reading of the site''s 1958-67 scans. Not found does not mean wrong.'
   position: 'suggested: a keyed row starts a position; following rows without a key join it'
   status: unverified until a person confirms or corrects the row
@@ -175,6 +175,10 @@ positions:
   label: Key 24
   key: 24
   status: suggested
+- id: ill36-k25
+  label: Key 25
+  key: 25
+  status: suggested
 - id: ill36-k26
   label: Key 26
   key: 26
@@ -311,7 +315,7 @@ rows:
   row_order: 1
   key: 1
   key_prefix:
-  marker: "*"
+  marker:
   part_no: 111 711 105
   part_no_norm: '111711105'
   description: Ball housing - Gearshift lever
@@ -358,13 +362,25 @@ rows:
       text: 1 "214711 105 Ball housing — Gearshift lever .................. 1
       continuation:
       min_conf: 381
+    third:
+      key: 1
+      key_prefix:
+      marker:
+      part_no: 211711 105
+      description: Ball housing — Gearshift lever
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 1 "211711 105 Ball housing — Gearshift lever .................. 1
+      continuation:
+      min_conf: 381
   disagreements:
   - part_no
-  - marker
   confidence: needs checking
   confidence_reasons:
   - part_no_differs
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -431,6 +447,23 @@ rows:
       continuation: |-
         3/50 ~ 469 anthracite ~ 75, 76, 77, 80, 81, 83, 94
         5/65 ~ 043 grey black - 70, 71, 72
+      min_conf: 385
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 2 4111711115A
+      description: "| Rubber boot — Gearshift lever"
+      quantity: '1'
+      applicability: |-
+        3/50 - 469 anthracite ~ 75, 76, 77, 80, 81, 83, 94
+        8/65 ~ 043 grey black - 70, 71, 72
+      applicability_inline: false
+      type_and_model:
+      text: 2 4|*111711115A | Rubber boot — Gearshift lever ..............05+ 1
+      continuation: |-
+        3/50 - 469 anthracite ~ 75, 76, 77, 80, 81, 83, 94
+        8/65 ~ 043 grey black - 70, 71, 72
       min_conf: 385
   disagreements: []
   confidence: needs checking
@@ -610,11 +643,27 @@ rows:
       text: "~ 211 711 124 Gearshift lever .......0... 0.2 e eee eee cee eee 1"
       continuation: up to Chassis No. 501 706
       min_conf: 384
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 711 121
+      description: Gearshift lever
+      quantity: '1'
+      applicability: |-
+        —
+        up to Chassis No. 501 706
+      applicability_inline: false
+      type_and_model:
+      text: "~ 211 711 121 Gearshift lever... 0... ccc cece eee eens 1"
+      continuation: |-
+        —
+        up to Chassis No. 501 706
+      min_conf: 384
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -681,6 +730,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 3 211711121A } Gearshift lever .......0. ccc cece eee eee 1
+      continuation: from Chassis No. 501 707 up to 216 028 111
+      min_conf: 383
+    third:
+      key: 3
+      key_prefix:
+      marker:
+      part_no: 211711121 A
+      description: "|} Gearshift lever 2.0.2.0"
+      quantity: '1'
+      applicability: from Chassis No. 501 707 up to 216 028 111
+      applicability_inline: false
+      type_and_model:
+      text: 3 211711121 A |} Gearshift lever 2.0.2.0... 00. cece ee ee cee eens 1
       continuation: from Chassis No. 501 707 up to 216 028 111
       min_conf: 383
   disagreements: []
@@ -751,6 +813,19 @@ rows:
       text: 4 211 711 121 B Gearshift lever 2.0.2.0... cece cee eee eee 1
       continuation: from Chassis No. 216 028 112
       min_conf: 386
+    third:
+      key: 4
+      key_prefix:
+      marker:
+      part_no: 211 7111218
+      description: "| Gearshift lever 2.2.0.0"
+      quantity: '1'
+      applicability: from Chassis No. 216 028 112
+      applicability_inline: false
+      type_and_model:
+      text: 4 211 7111218 | Gearshift lever 2.2.0.0... 0... cee cece re eee 1
+      continuation: from Chassis No. 216 028 112
+      min_conf: 387
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -821,11 +896,27 @@ rows:
         3/50 - 7/66 | 466 silver beige
         8/66 ~ 043 grey black
       min_conf: 384
-  disagreements:
-  - part_no
+    third:
+      key: 5
+      key_prefix:
+      marker:
+      part_no: '113711141'
+      description: Knob — Gearshift lever
+      quantity: '1'
+      applicability: |-
+        3/50 - 7/66 466 silver beige
+        8/66 - 043 grey black
+      applicability_inline: false
+      type_and_model:
+      text: 5 "113711141 Knob — Gearshift lever .......... 0020000 e eee 1
+      continuation: |-
+        3/50 - 7/66 466 silver beige
+        8/66 - 043 grey black
+      min_conf: 384
+  disagreements: []
   confidence: needs checking
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   - colour_date_lines
   status: unverified
   reviewed_by:
@@ -954,7 +1045,7 @@ rows:
   marker: "*"
   part_no: 211 711 145 A
   part_no_norm: 211711145A
-  description: Spring Gear,hift lever
+  description: Spring Gearshift lever
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -998,6 +1089,19 @@ rows:
       text: 6 |*211711145A | Spring — Gearshiff lever ...........2.-20 eee 1
       continuation:
       min_conf: 383
+    third:
+      key: 6
+      key_prefix:
+      marker: "*"
+      part_no: 211711145A
+      description: "| Spring — Gearshift lever"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 6 |*211711145A | Spring — Gearshift lever .......... 02. cee eee eee 1
+      continuation:
+      min_conf: 384
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1015,7 +1119,7 @@ rows:
   row_order: 12
   key: 7
   key_prefix:
-  marker: "*"
+  marker:
   part_no: 211 711 149
   part_no_norm: '211711149'
   description: Stop - Gearshift lever
@@ -1062,11 +1166,23 @@ rows:
       text: '7 | #211711 149 Stop — Gearshift lever 2.0.0.0... e ee ee enue 1'
       continuation:
       min_conf: 383
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key: 711
+      key_prefix:
+      marker:
+      part_no: '149'
+      description: Stop — Gearshift lever 2.0
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 7 4*211.711 149 Stop — Gearshift lever 2.0... 0... eee eee eee 1.
+      continuation:
+      min_conf: 383
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1126,6 +1242,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 8 N 10 242 5 Bolt, hex. head, M 8X25 DIN 933 galvanized .... 2
+      continuation:
+      min_conf: 383
+    third:
+      key: 8
+      key_prefix:
+      marker:
+      part_no: N 102425
+      description: Bolt, hex. head, M 8X25 DIN 933 galvanized
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 8 N 102425 Bolt, hex. head, M 8X25 DIN 933 galvanized .... 2
       continuation:
       min_conf: 383
   disagreements: []
@@ -1192,6 +1321,19 @@ rows:
       text: 9 N 12 241 2 Spring washer B 8X15 DIN 137 galvanized ...... 2
       continuation:
       min_conf: 383
+    third:
+      key: 9
+      key_prefix:
+      marker:
+      part_no: N 122412
+      description: "| Spring washer B 8X15 DIN 137 galvanized"
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 9 N 122412 | Spring washer B 8X15 DIN 137 galvanized ...... 2
+      continuation:
+      min_conf: 384
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1256,6 +1398,19 @@ rows:
       text: 10 N 11 6542 Washer 9.5 galvanized ..........0..0..0 bene 2
       continuation:
       min_conf: 376
+    third:
+      key: 10
+      key_prefix:
+      marker:
+      part_no: N 116542
+      description: "| Washer 9.5 galvanized"
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 10 N 116542 | Washer 9.5 galvanized ......... 00.0... eae 2
+      continuation:
+      min_conf: 377
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1321,6 +1476,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "~ 211 711155 Rod — Gearshift, front 20.0.0... 0 ee ees 1"
+      continuation: up to Chassis No. 501 706
+      min_conf: 384
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 711155
+      description: Rod — Gearshift, front
+      quantity: '1'
+      applicability: up to Chassis No. 501 706
+      applicability_inline: false
+      type_and_model:
+      text: "- 211 711155 Rod — Gearshift, front... 0.0.0... ee ees 1"
       continuation: up to Chassis No. 501 706
       min_conf: 384
   disagreements: []
@@ -1391,6 +1559,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "- 214711 155 Rod — Gearshift, front ......... 0. ccce ee eens 1"
+      continuation: from Chassis No. 501 707 up to 835 087
+      min_conf: 382
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '214711155'
+      description: Rod — Gearshift, front
+      quantity: '1'
+      applicability: from Chassis No. 501 707 up to 835 087
+      applicability_inline: false
+      type_and_model:
+      text: "- 214711155 Rod — Gearshift, front ... 2.0... 00. ce cee cence 1"
       continuation: from Chassis No. 501 707 up to 835 087
       min_conf: 382
   disagreements: []
@@ -1464,6 +1645,19 @@ rows:
       text: 11 211 7111558 Rod — Gearshift, front... 06.0.0 ee ee eee eee 1
       continuation: from Chassis No. 835 088 up to 216 028 111
       min_conf: 374
+    third:
+      key: 11
+      key_prefix:
+      marker:
+      part_no: 211 7111558
+      description: Rod — Gearshift, front
+      quantity: '1'
+      applicability: from Chassis No. 835 088 up to 216 028 111
+      applicability_inline: false
+      type_and_model:
+      text: 11 211 7111558 Rod — Gearshift, front... 0.0.0.0... 2 cee eee eee 1
+      continuation: from Chassis No. 835 088 up to 216 028 111
+      min_conf: 374
   disagreements:
   - part_no
   confidence: needs checking
@@ -1487,7 +1681,7 @@ rows:
   marker:
   part_no: 211 711 155 C
   part_no_norm: 211711155C
-  description: Rod - Gearshift, f.ront
+  description: Rod - Gearshift, front
   quantity: '1'
   applicability: from Chassis No. 216 028 112
   applicability_inline: false
@@ -1533,6 +1727,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 12 211711155 C Rod — Gearshift, front... 0.0.0... ee eee ee 1
+      continuation: from Chassis No. 216 028 112
+      min_conf: 374
+    third:
+      key: 12
+      key_prefix:
+      marker:
+      part_no: 211 711155 C
+      description: Rod — Gearshift, front
+      quantity: '1'
+      applicability: from Chassis No. 216 028 112
+      applicability_inline: false
+      type_and_model:
+      text: 12 211 711155 C Rod — Gearshift, front... 6.0... 00. c sce ee eee 1
       continuation: from Chassis No. 216 028 112
       min_conf: 374
   disagreements: []
@@ -1602,6 +1809,19 @@ rows:
       text: 13 211 711167A | Sealing sleeve for transmission shift rod, rear .... 1
       continuation: from Chassis No. 306 726
       min_conf: 376
+    third:
+      key: 13
+      key_prefix:
+      marker:
+      part_no: 211711167A
+      description: 1 Sealing sleeve for transmission shift rod, rear
+      quantity: '1'
+      applicability: from Chassis No. 306 726
+      applicability_inline: false
+      type_and_model:
+      text: 13 211711167A 1 Sealing sleeve for transmission shift rod, rear .... 1
+      continuation: from Chassis No. 306 726
+      min_conf: 376
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1669,6 +1889,19 @@ rows:
       text: "- 211711 169 Coupling, front — Gearshift rod .............-. 1"
       continuation: up to Chassis No. 835 087
       min_conf: 383
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 711 169
+      description: Coupling, front — Gearshift rod
+      quantity: '1'
+      applicability: up to Chassis No. 835 087
+      applicability_inline: false
+      type_and_model:
+      text: "~ 211 711 169 Coupling, front — Gearshift rod ............... 1"
+      continuation: up to Chassis No. 835 087
+      min_conf: 383
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1691,9 +1924,12 @@ rows:
   part_no_norm: 211711169A
   description: Coupling - Gearshift rod
   quantity: '1'
-  applicability: from Chas5is No. 835 088
+  applicability: from Chassis No. 835088
   applicability_inline: false
   chassis_from:
+    printed: '835088'
+    seq: 835088
+    format: 6-digit
   chassis_to:
   chassis_ranges:
   option_codes: []
@@ -1737,11 +1973,23 @@ rows:
         from Chassis No. 835 088
         |
       min_conf: 378
-  disagreements:
-  - applicability
-  confidence: needs checking
+    third:
+      key: 14
+      key_prefix:
+      marker:
+      part_no: 211711 169A
+      description: Coupling — Gearshift TOU oo. cae eee eee
+      quantity: '1'
+      applicability: from Chassis No. 835088
+      applicability_inline: false
+      type_and_model:
+      text: 14 211711 169A Coupling — Gearshift TOU oo. cae eee eee 1
+      continuation: from Chassis No. 835088
+      min_conf: 379
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1761,10 +2009,13 @@ rows:
   part_no_norm: '214711171'
   description: Rod - Gearshift, rear
   quantity: '1'
-  applicability: up to Chassis No. 83S 087 . .
+  applicability: up to Chassis No. 835087..
   applicability_inline: true
   chassis_from:
   chassis_to:
+    printed: '835087'
+    seq: 835087
+    format: 6-digit
   chassis_ranges:
   option_codes: []
   type_and_model:
@@ -1803,11 +2054,23 @@ rows:
       text: "~ 214711 171 Rod ~— Gearshift, rear up to Chassis No. 835 087. . 1"
       continuation:
       min_conf: 384
-  disagreements:
-  - applicability
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214711 171
+      description: Rod — Gearshift, rear
+      quantity: '1'
+      applicability: up to Chassis No. 835087..
+      applicability_inline: true
+      type_and_model:
+      text: "~ 214711 171 Rod — Gearshift, rear up to Chassis No. 835087.. | 1"
+      continuation:
+      min_conf: 384
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1825,7 +2088,7 @@ rows:
   marker:
   part_no: 211 711 171 B
   part_no_norm: 211711171B
-  description: Rod - Gearshift, rea, from Chass.is No. 835088 ..
+  description: Rod - Gearshift, rear from Chass.is No. 835088
   quantity: '1'
   applicability: from Chassis No. 835.088 ..
   applicability_inline: false
@@ -1867,6 +2130,19 @@ rows:
       applicability_inline: true
       type_and_model:
       text: 15 211711171B | Rod ~ Gearshift, rear from Chassis No. 835.088 .. 1
+      continuation:
+      min_conf: 270
+    third:
+      key: 15
+      key_prefix:
+      marker:
+      part_no: 211711171B
+      description: "| Rod — Gearshift, rear"
+      quantity: '1'
+      applicability: from Chassis No. 835.088 ..
+      applicability_inline: true
+      type_and_model:
+      text: 15 211711171B | Rod — Gearshift, rear from Chassis No. 835.088 .. 1
       continuation:
       min_conf: 270
   disagreements: []
@@ -1933,6 +2209,19 @@ rows:
       text: 16 | *111711175A | Coupling - Gearshift rod ..........0..000- sees 1
       continuation:
       min_conf: 268
+    third:
+      key: 16
+      key_prefix:
+      marker: "*"
+      part_no: 111711175A
+      description: "| Coupling — Gearshitt rod"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 16 | *111711175A | Coupling — Gearshitt rod ...........00005 a 1
+      continuation:
+      min_conf: 268
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1953,7 +2242,7 @@ rows:
   marker:
   part_no: 211 711 185 A
   part_no_norm: 211711185A
-  description: Guide bush - Ge1mhift rod, rear
+  description: Guide bush - Gearshift rod, rear
   quantity: '2'
   applicability: up to Chassis No. 835 087
   applicability_inline: false
@@ -1999,6 +2288,19 @@ rows:
       type_and_model:
       text: "- 211711185A | Guide bush — Gearshift rod, rear ...........5-- 2"
       continuation: ". up to Chassis No. 835 087"
+      min_conf: 276
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 711185A
+      description: "} Guide bush — Gearshift rod, rear"
+      quantity: '2'
+      applicability: up to Chassis No. 835 087
+      applicability_inline: false
+      type_and_model:
+      text: "- 211 711185A } Guide bush — Gearshift rod, rear ...........5-- 2"
+      continuation: up to Chassis No. 835 087
       min_conf: 276
   disagreements: []
   confidence: readings agree
@@ -2066,6 +2368,19 @@ rows:
       type_and_model:
       text: 17 211 711185B } Guide bush ~ Gearshift rod, rear .........-.26. 2
       continuation: from Chassis No. 835 088
+      min_conf: 270
+    third:
+      key: 17
+      key_prefix:
+      marker:
+      part_no: 211 711185B
+      description: "| Guide bush — Gearshift rod, rear"
+      quantity: '2'
+      applicability: trom Chassis No. 835 088
+      applicability_inline: false
+      type_and_model:
+      text: 17 211 711185B | Guide bush — Gearshift rod, rear .........22+6. 2
+      continuation: trom Chassis No. 835 088
       min_conf: 270
   disagreements: []
   confidence: readings agree
@@ -2139,7 +2454,7 @@ rows:
   row_order: 6
   key: 18
   key_prefix:
-  marker: "•"
+  marker: "*"
   part_no: 111 711 189
   part_no_norm: '111711189'
   description: Screw - Gearshift rod coupling
@@ -2186,11 +2501,23 @@ rows:
       text: 18 | 111711189 | Screw — Gearshift rod coupling .............065 4
       continuation:
       min_conf: 268
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key: 18
+      key_prefix:
+      marker: "*"
+      part_no: 111 711 189
+      description: Screw — Gearshift rod coupling
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: '18 | *111 711 189 Screw — Gearshift rod coupling .............06: 4'
+      continuation:
+      min_conf: 269
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2252,6 +2579,19 @@ rows:
       text: "- 211 711195 Guide tube ~ Gearshift rod, rear .......-..-.... 1"
       continuation:
       min_conf: 277
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 711 195
+      description: Guide tube — Gearshift rod, rear
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "~ 211 711 195 Guide tube — Gearshift rod, rear ............... 1"
+      continuation:
+      min_conf: 277
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2272,7 +2612,7 @@ rows:
   marker:
   part_no: 211 711 197
   part_no_norm: '211711197'
-  description: Sleeve - Gearshift ,rod guide
+  description: Sleeve - Gearshift rod guide
   quantity: '1'
   applicability: from Chassis No. 216 028 112
   applicability_inline: false
@@ -2320,6 +2660,19 @@ rows:
       text: '19 211 711 197 Sleeve — Gearshift rod guide ...............65: 1'
       continuation: from Chassis No. 216 028 112
       min_conf: 266
+    third:
+      key: 19
+      key_prefix:
+      marker:
+      part_no: 211 711 197
+      description: Sleeve — Gearshift rod guide
+      quantity: '1'
+      applicability: from Chassis No. 216 028 112
+      applicability_inline: false
+      type_and_model:
+      text: '19 211 711 197 Sleeve — Gearshift rod guide .................4: 1'
+      continuation: from Chassis No. 216 028 112
+      min_conf: 266
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2340,7 +2693,7 @@ rows:
   marker:
   part_no: 211 711 199
   part_no_norm: '211711199'
-  description: Gutde spring - Geers.hilt rod, rear
+  description: Guide spring - Gearshift rod, rear
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -2372,6 +2725,19 @@ rows:
       continuation:
       min_conf: 400
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 711 199
+      description: Guide spring — Gearshift rod, rear
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 211 711 199 Guide spring — Gearshift rod, rear .............- 1"
+      continuation:
+      min_conf: 259
+    third:
       key:
       key_prefix:
       marker:
@@ -2452,6 +2818,19 @@ rows:
       text: 20 | *111.701255B | Guide — Gearshift rod ... 00... cc eee cece eee 1
       continuation: up to Chassis No. 216 028 111
       min_conf: 266
+    third:
+      key: 20
+      key_prefix:
+      marker: "*"
+      part_no: 111 701 255B
+      description: "| Guide ~ Gearshift rod"
+      quantity: '1'
+      applicability: up to Chassis No. 216 028 111
+      applicability_inline: false
+      type_and_model:
+      text: 20) =| *111 701 255B | Guide ~ Gearshift rod ......... cee eee eee eee 1
+      continuation: up to Chassis No. 216 028 111
+      min_conf: 266
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2520,6 +2899,19 @@ rows:
       text: 21 *111701 259A | Sleeve — Gearshift rod guide ...............6.. 1
       continuation: up to Chassis No. 216 028 111
       min_conf: 261
+    third:
+      key: 21
+      key_prefix:
+      marker: "*"
+      part_no: 111 701 259A
+      description: "| Sleeve — Gearshift rod guide"
+      quantity: '1'
+      applicability: up to Chassis No. 216 028 111
+      applicability_inline: false
+      type_and_model:
+      text: 21 *111 701 259A | Sleeve — Gearshift rod guide ..............005. 1
+      continuation: up to Chassis No. 216 028 111
+      min_conf: 261
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2540,7 +2932,7 @@ rows:
   marker: "•"
   part_no: 111 701 263
   part_no_norm: '111701263'
-  description: Retarining rlng - Gearshift rod guide sJeeve
+  description: Retaining ring - Gearshift rod guide sleeve
   quantity: '1'
   applicability: up to Chassis No. 216 028 111
   applicability_inline: false
@@ -2586,6 +2978,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 22 «| *111 701 263 Retaining ring — Gearshift rod guide sleeve ..... 1
+      continuation: up to Chassis No. 216 028 111
+      min_conf: 266
+    third:
+      key: 22
+      key_prefix:
+      marker: "*"
+      part_no: 111 701 263
+      description: Retaining ring —- Gearshift red guide sleeve
+      quantity: '1'
+      applicability: up to Chassis No. 216 028 111
+      applicability_inline: false
+      type_and_model:
+      text: 22 | *111 701 263 Retaining ring —- Gearshift red guide sleeve ..... 1
       continuation: up to Chassis No. 216 028 111
       min_conf: 266
   disagreements: []
@@ -2640,6 +3045,19 @@ rows:
       continuation:
       min_conf: 398
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 711 209
+      description: Leaf spring — Gearshift rod, front
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 211 711 209 Leaf spring — Gearshift rod, front ............... 1"
+      continuation:
+      min_conf: 275
+    third:
       key:
       key_prefix:
       marker:
@@ -2717,6 +3135,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "~ 211 711 305 Lever ~ Hand brake ............00.02.00ce eee 1"
+      continuation: up to Chassis No. 20-041 711
+      min_conf: 276
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 711 305
+      description: Lever — Hand brake
+      quantity: '1'
+      applicability: up to Chassis No. 20-041 711
+      applicability_inline: false
+      type_and_model:
+      text: "~ 211 711 305 Lever — Hand brake ................ 0.00 c ee ees 1"
       continuation: up to Chassis No. 20-041 711
       min_conf: 276
   disagreements: []
@@ -2818,6 +3249,25 @@ rows:
         from Chassis No. 20 ~ 041 712 up to 614 455 1
         from Chassis No. 215 098 337 1 M 36
       min_conf: 274
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211711 305A
+      description: "| Lever — Hand brake"
+      quantity:
+      - '1'
+      - '1'
+      applicability: |-
+        from Chassis No. 20 ~ 041 712 up to 614 455
+        from Chassis No. 215 098 337
+      applicability_inline: false
+      type_and_model: '36'
+      text: "- 211711 305A | Lever — Hand brake .............. eee eenenee"
+      continuation: |-
+        from Chassis No. 20 ~ 041 712 up to 614 455 1
+        from Chassis No. 215 098 337 1 M 36
+      min_conf: 275
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2885,6 +3335,19 @@ rows:
       text: 23 211711 305B | Lever — Hand brake .......... 0c. cnc cece enone 1
       continuation: from Chassis No. 614 456
       min_conf: 263
+    third:
+      key: 23
+      key_prefix:
+      marker:
+      part_no: 211 711 305B
+      description: "| Lever — Hand brake"
+      quantity: '1'
+      applicability: from Chassis No. 614 456
+      applicability_inline: false
+      type_and_model:
+      text: 23 211 711 305B | Lever — Hand brake .......... 0... cece eee eee 1
+      continuation: from Chassis No. 614 456
+      min_conf: 263
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2949,11 +3412,23 @@ rows:
       text: 24 = «111.711 321 Pawl — Hand brake ....... 6. ccc eee ee eee ee 1
       continuation:
       min_conf: 264
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key: 24
+      key_prefix:
+      marker: "*"
+      part_no: 111 711 321
+      description: Pawl — Hand brake
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 24 =| *111 711 321 Pawl — Hand brake ......... 0. ccc eee eee eee es 1
+      continuation:
+      min_conf: 264
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2966,7 +3441,7 @@ rows:
   printed_page: 7-22
   pdf_page: 391
   row_order: 18
-  key: 5
+  key: 25
   key_prefix:
   marker: "*"
   part_no: 111 711 323
@@ -2980,7 +3455,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill36-k5
+  position: ill36-k25
   position_status: suggested
   bbox_px:
   - 215
@@ -3015,16 +3490,23 @@ rows:
       text: 25 1111711 323 Pin — Hand brake pawl .. 0.0.6.0... eee eee 1
       continuation:
       min_conf: 263
-  disagreements:
-  - part_no
-  - marker
-  - key
-  confidence: needs checking
+    third:
+      key: 25
+      key_prefix:
+      marker: "*"
+      part_no: 111 711 323
+      description: Pin — Hand brake pawl
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 25 = | *111 711 323 Pin — Hand brake pawl ..... 0.0... eee eee eee 1
+      continuation:
+      min_conf: 263
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  - marker_differs
-  - key_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3054,7 +3536,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill36-k5
+  position: ill36-k25
   position_status: suggested
   bbox_px:
   - 233
@@ -3089,13 +3571,25 @@ rows:
       text: "~ |411 711 325 Rod — Hand brake pawl .......... 002.22 eeee 1"
       continuation: up to Chassis No. 20 — 041 711
       min_conf: 272
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 4111 711 325
+      description: Rod — Hand brake pawl
+      quantity: '1'
+      applicability: up to Chassis No. 20 — 041 711
+      applicability_inline: false
+      type_and_model:
+      text: "~- |*4111 711 325 Rod — Hand brake pawl ............2 0-2 eee 1"
+      continuation: up to Chassis No. 20 — 041 711
+      min_conf: 273
   disagreements:
   - part_no
-  - marker
   confidence: needs checking
   confidence_reasons:
   - part_no_differs
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3160,6 +3654,19 @@ rows:
       text: 26 211 711 325 Rod ~ Hand brake pawl .... 2... ccc reece eee 1
       continuation: from Chassis No. 20 — 041 712
       min_conf: 263
+    third:
+      key: 26
+      key_prefix:
+      marker:
+      part_no: 211 711 325
+      description: Rod ~ Hand brake pawl
+      quantity: '1'
+      applicability: from Chassis No. 20— 041 712
+      applicability_inline: false
+      type_and_model:
+      text: 26 211 711 325 Rod ~ Hand brake pawl .... 2... cece eee cee 1
+      continuation: from Chassis No. 20— 041 712
+      min_conf: 263
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3177,7 +3684,7 @@ rows:
   row_order: 21
   key: 27
   key_prefix:
-  marker: "*"
+  marker:
   part_no: 111 711 329
   part_no_norm: '111711329'
   description: Spring - Pawrl rod
@@ -3224,13 +3731,23 @@ rows:
       text: '27-4 #111 711 329 Spring — Pawl rod . 2.0.20... cece eee eee 1'
       continuation:
       min_conf: 263
-  disagreements:
-  - marker
-  - key
-  confidence: needs checking
+    third:
+      key: 27
+      key_prefix:
+      marker:
+      part_no: 111711 329
+      description: Spring ~ Pawl rod -- 2.2
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 27) | 111711 329 Spring ~ Pawl rod -- 2.2... cc eee ee eee eee 1
+      continuation:
+      min_conf: 263
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
-  - key_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3248,7 +3765,7 @@ rows:
   marker:
   part_no: 211 711 331
   part_no_norm: '211711331'
-  description: Anchor pin - Srake cables
+  description: Anchor pin - Brake cables
   quantity: '1'
   applicability: from Chassis No. 614 456
   applicability_inline: false
@@ -3295,6 +3812,19 @@ rows:
       text: 28 211 711 331 Anchor pin - Brake cables ........ 0... cee enes 1
       continuation: from Chassis No. 614 456
       min_conf: 261
+    third:
+      key: 28
+      key_prefix:
+      marker:
+      part_no: 211 711 331
+      description: Anchor pin — Brake cables
+      quantity: '1'
+      applicability: from Chassis No. 614 456
+      applicability_inline: false
+      type_and_model:
+      text: 28 211 711 331 Anchor pin — Brake cables ........... 0000s eees 1
+      continuation: from Chassis No. 614 456
+      min_conf: 262
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3363,6 +3893,23 @@ rows:
         3/50 — 7/66 466 silver beige
         a/éé ~ 043 grey black
       min_conf: 262
+    third:
+      key: 29
+      key_prefix:
+      marker: "*"
+      part_no: 113 711 333 A
+      description: "| Release button — Hand brake lever"
+      quantity: '1'
+      applicability: |-
+        3/50 ~ 7/66 466 silver beige
+        8/66 - 043 grey black
+      applicability_inline: false
+      type_and_model:
+      text: 29 *113 711 333 A | Release button — Hand brake lever ............. 1
+      continuation: |-
+        3/50 ~ 7/66 466 silver beige
+        8/66 - 043 grey black
+      min_conf: 263
   disagreements:
   - applicability
   confidence: needs checking
@@ -3438,10 +3985,10 @@ rows:
   row_order: 1
   key: 30
   key_prefix:
-  marker: "*"
+  marker:
   part_no: 111 711 335
   part_no_norm: '111711335'
-  description: WHher - Hand brake lever
+  description: Washer - Hand brake lever
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -3485,11 +4032,23 @@ rows:
       text: '30 | #111711 335 Washer — Hand brake lever ............002 eee : 1'
       continuation:
       min_conf: 357
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key: 30
+      key_prefix:
+      marker:
+      part_no: 111 711335
+      description: "| Washer — Hand brake lever"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: '30 #111 711335 | Washer — Hand brake lever ............ 000 ce ee . 1'
+      continuation:
+      min_conf: 358
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3559,6 +4118,23 @@ rows:
         up to Chassis No. 20-041 711
         |
       min_conf: 366
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: '111711339'
+      description: "| Sector — Hand brake"
+      quantity: '1'
+      applicability: |-
+        up to Chassis No. 20 ~ 041 711
+        |
+      applicability_inline: false
+      type_and_model:
+      text: "~ |*111711339 | Sector — Hand brake ...........ccs cece enccnee 1"
+      continuation: |-
+        up to Chassis No. 20 ~ 041 711
+        |
+      min_conf: 366
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3626,11 +4202,23 @@ rows:
       text: '31. | #211711339 Sector —- Hand brake .............ecceeeeeeeee 1'
       continuation: from Chassis No. 20-041 712
       min_conf: 354
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key: 31
+      key_prefix:
+      marker: "*"
+      part_no: '211711339'
+      description: Sector — Hand brake
+      quantity: '1'
+      applicability: from Chassis No. 20 ~ 041 712
+      applicability_inline: false
+      type_and_model:
+      text: 31. | *211.711339 Sector — Hand brake ............ccecceeeeeees 1
+      continuation: from Chassis No. 20 ~ 041 712
+      min_conf: 367
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3645,7 +4233,7 @@ rows:
   row_order: 4
   key:
   key_prefix:
-  marker: "•"
+  marker: "*"
   part_no: 111 711 341
   part_no_norm: '111711341'
   description: Pin Hand brake lever
@@ -3695,14 +4283,23 @@ rows:
       text: "- 4111711341 | Pin — Hand brake lever .......... 00-0 cea cease 1"
       continuation: up to Chassis No. 20 - 041 711
       min_conf: 366
-  disagreements:
-  - part_no
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: '111711341'
+      description: "[| Pin — Hand brake lever"
+      quantity: '1'
+      applicability: up to Chassis No, 20-041 711
+      applicability_inline: false
+      type_and_model:
+      text: "- | *111711341 [| Pin — Hand brake lever ...........0000es - 1"
+      continuation: up to Chassis No, 20-041 711
+      min_conf: 366
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3720,7 +4317,7 @@ rows:
   marker:
   part_no: N 12 415 1
   part_no_norm: N124151
-  description: Lock·ring 15X 1 DIN 471
+  description: Lockring 15X 1 DIN 471
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -3762,6 +4359,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "- N 12 4151 Lockring 151 DIN 471 10... 0... 0 cece eee 2"
+      continuation:
+      min_conf: 365
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 124151
+      description: "| Lockring 15X1 DIN 471 2.0"
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- N 124151 | Lockring 15X1 DIN 471 2.0... . 00. cece eee ees 2"
       continuation:
       min_conf: 365
   disagreements: []
@@ -3831,6 +4441,23 @@ rows:
       text: 32 211711 341A |] Pin — Hand brake lever .......... 000. e eee eeus 1
       continuation: from Chassis No. 20 ~- 041712
       min_conf: 353
+    third:
+      key: 32
+      key_prefix:
+      marker:
+      part_no: 211 711 341A
+      description: "| Pin — Hand brake lever"
+      quantity: '1'
+      applicability: |-
+        from Chassis No. 20-041 712
+        |
+      applicability_inline: false
+      type_and_model:
+      text: 32 211 711 341A | Pin — Hand brake lever .......... cece eee eeees 1
+      continuation: |-
+        from Chassis No. 20-041 712
+        |
+      min_conf: 354
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3897,6 +4524,23 @@ rows:
       type_and_model:
       text: 33 211 711 343 Spring clip ...... cece eee ene eee eens 2
       continuation: from Chassis No. 20 ~041 712
+      min_conf: 353
+    third:
+      key: 33
+      key_prefix:
+      marker:
+      part_no: '211711343'
+      description: Spring clip
+      quantity: '2'
+      applicability: |-
+        from Chassis No. 20 ~—041 712
+        |
+      applicability_inline: false
+      type_and_model:
+      text: 33. | 211711343 Spring clip ............ Lu ceeceeecuesseeenes 2
+      continuation: |-
+        from Chassis No. 20 ~—041 712
+        |
       min_conf: 353
   disagreements: []
   confidence: readings agree
@@ -3965,6 +4609,19 @@ rows:
       text: "- 211711 345 Link ~ Hand brake ...........0 0.00 cece eee ees 1"
       continuation: up to Chassis No. 501 706
       min_conf: 364
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '214711345'
+      description: Link —Hand brake
+      quantity: '1'
+      applicability: up to Chassis No. 501 706
+      applicability_inline: false
+      type_and_model:
+      text: "~ | 214711345 Link —Hand brake ........... 02. ce cece esse eee 1"
+      continuation: up to Chassis No. 501 706
+      min_conf: 365
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4032,6 +4689,19 @@ rows:
       text: 34 211711 345A 1 Link — Hand brake ......... 0.00 cece eee ee aeee 1
       continuation: from Chassis No. 501 707
       min_conf: 355
+    third:
+      key: 34
+      key_prefix:
+      marker:
+      part_no: 211711 345A
+      description: Link — Hand brake
+      quantity: '1'
+      applicability: from Chassis No. 501 707
+      applicability_inline: false
+      type_and_model:
+      text: 34 211711 345A} Link — Hand brake ......... 0.00 eee e eee eee 1
+      continuation: from Chassis No. 501 707
+      min_conf: 355
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4052,7 +4722,7 @@ rows:
   marker:
   part_no: 211 711 347
   part_no_norm: '211711347'
-  description: Pin - Hand brake ~ink
+  description: Pin - Hand brake link
   quantity:
   - '1'
   - '1'
@@ -4126,6 +4796,25 @@ rows:
         up to Chassis No. 614 455 1
         from Chassis No. 215 098 337 1 M 36
       min_conf: 354
+    third:
+      key: 35
+      key_prefix:
+      marker:
+      part_no: 211 711 347
+      description: Pin ~ Hand brake link 1.0.0
+      quantity:
+      - '1'
+      - '1'
+      applicability: |-
+        up to Chassis No. 614 455
+        from Chassis No. 215 098 337
+      applicability_inline: false
+      type_and_model: M 36
+      text: 35 211 711 347 Pin ~ Hand brake link 1.0.0... 0c ee cee eee ee eee
+      continuation: |-
+        up to Chassis No. 614 455 1
+        from Chassis No. 215 098 337 1 M 36
+      min_conf: 354
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4188,6 +4877,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 36 N 12 458 1 Circlip 10 DIN 9045 2.0... .. cee eee ee cee ene 2
+      continuation:
+      min_conf: 354
+    third:
+      key: 36
+      key_prefix:
+      marker:
+      part_no: N 12 458 1
+      description: Circlip 10 DIN 9045 2.0
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 36 N 12 458 1 Circlip 10 DIN 9045 2.0... ccc eee cee eee 2
       continuation:
       min_conf: 354
   disagreements: []
@@ -4277,6 +4979,25 @@ rows:
         from Chassis No. 20 ~041 712 up to 614 455 1
         from Chassis No. 215 098 337 1 M 36
       min_conf: 74
+    third:
+      key: 37
+      key_prefix:
+      marker:
+      part_no: 211 711 391
+      description: Compensating lever
+      quantity:
+      - '1'
+      - '1'
+      applicability: |-
+        from Chassis No. 20 —041 712 up to 614 455
+        from Chassis No. 215 098 337
+      applicability_inline: false
+      type_and_model: M 36
+      text: 37 211 711 391 Compensating lever ......... 06sec se eee ee neees
+      continuation: |-
+        from Chassis No. 20 —041 712 up to 614 455 1 |
+        from Chassis No. 215 098 337 1 M 36
+      min_conf: 353
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4377,12 +5098,29 @@ rows:
         from Chassis No. 20 041 712 up to 614 455 1
         from Chassis No. 215 098 337 1 M 36
       min_conf: 354
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 38
+      key_prefix:
+      marker:
+      part_no: N 13 279 1
+      description: Bolt 10X23x19 DIN 1434 — Compensating lever
+      quantity:
+      - '1'
+      - '1'
+      applicability: |-
+        from Chassis No. 20 —041 712 up to 614 455
+        from Chassis No. 215 098 337
+      applicability_inline: false
+      type_and_model: M 36
+      text: 38 N 13 279 1 Bolt 10X23x19 DIN 1434 — Compensating lever
+      continuation: |-
+        from Chassis No. 20 —041 712 up to 614 455 1
+        from Chassis No. 215 098 337 1 M 36
+      min_conf: 354
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4444,6 +5182,19 @@ rows:
       text: 39 N 11 5271 Washer A 10.5 DIN 125 galvanized ..... sa eeees 1
       continuation:
       min_conf: 353
+    third:
+      key: 39
+      key_prefix:
+      marker:
+      part_no: N 11527 1
+      description: Washer A 10,5 DIN 125 galvanized
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 39 N 11527 1 Washer A 10,5 DIN 125 galvanized ..... sae enes 1
+      continuation:
+      min_conf: 354
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4508,6 +5259,19 @@ rows:
       text: 40 N 12 5301 Cotter pin 3X15 DIN 94 1.1... cece 1
       continuation:
       min_conf: 350
+    third:
+      key: 40
+      key_prefix:
+      marker:
+      part_no: N 12 5301
+      description: Cotter pin 3X15 DIN 94 .
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 40 N 12 5301 Cotter pin 3X15 DIN 94 . 20... ec c eee eee 1
+      continuation:
+      min_conf: 351
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4571,6 +5335,19 @@ rows:
       type_and_model:
       text: "~ 211 711 399 Link — Hand brake lever .......... 00.00 0cee00 1"
       continuation: up to Chassis No. 20 ~041 711
+      min_conf: 362
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 711 399
+      description: Link — Hand brake lever
+      quantity: '1'
+      applicability: up to Chassis No. 20 — 041 711
+      applicability_inline: false
+      type_and_model:
+      text: _ 211 711 399 Link — Hand brake lever ...........000eecceeee 1
+      continuation: up to Chassis No. 20 — 041 711
       min_conf: 362
   disagreements: []
   confidence: readings agree
@@ -4636,6 +5413,19 @@ rows:
       text: "- N 11 5651 Washer 15 DIN 433 2.0... .. 0. cece cee een 2"
       continuation:
       min_conf: 362
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 11 5651
+      description: Washer 15 DIN 433
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "= N 11 5651 Washer 15 DIN 433 ..... 0.0... cee cece eens 2"
+      continuation:
+      min_conf: 346
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4656,7 +5446,7 @@ rows:
   marker:
   part_no: N 12 415 1
   part_no_norm: N124151
-  description: Loc:kring 15X 1 DIN 471
+  description: Lockring 15X 1 DIN 471
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -4700,6 +5490,19 @@ rows:
       text: om N 124151 Lockring 15%1 DIN 471 2.0... cee ee eee dees 2
       continuation:
       min_conf: 360
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 124151
+      description: Lockring 15X1 DIN 471
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: wwe N 124151 Lockring 15X1 DIN 471 ............... eaceeees 2
+      continuation:
+      min_conf: 362
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4777,6 +5580,23 @@ rows:
         from Chassis No. 614 456
         5/60 - 041 black
       min_conf: 256
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 863 341
+      description: Rubber boot — Hand brake lever
+      quantity: '1'
+      applicability: |-
+        from Chassis No. 614 456
+        5/60 - 041 black
+      applicability_inline: false
+      type_and_model:
+      text: Af 211 863 341 Rubber boot — Hand brake lever .............. 1
+      continuation: |-
+        from Chassis No. 614 456
+        5/60 - 041 black
+      min_conf: 257
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -4845,6 +5665,19 @@ rows:
       text: 42 211 711 411 Grommet — Brake cable ..............2.000005- 2
       continuation: from Chassis No. 614 456
       min_conf: 259
+    third:
+      key: 42
+      key_prefix:
+      marker:
+      part_no: 211 711 411
+      description: Grommet — Brake cable
+      quantity: '2'
+      applicability: from Chassis No. 614 456
+      applicability_inline: false
+      type_and_model:
+      text: 42 211 711 411 Grommet — Brake cable ..............2-005000- 2
+      continuation: from Chassis No. 614 456
+      min_conf: 259
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4910,6 +5743,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "- | *241 711 505 Cable — Choke control {length 3348 mm) ....... 1"
+      continuation: up to Chassis No. 20 — 041 711
+      min_conf: 269
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 241 711505
+      description: Cable — Choke control {length 3348 mm}
+      quantity: '1'
+      applicability: up to Chassis No. 20 — 041 711
+      applicability_inline: false
+      type_and_model:
+      text: "- | *241 711505 Cable — Choke control {length 3348 mm} ....... 1"
       continuation: up to Chassis No. 20 — 041 711
       min_conf: 269
   disagreements: []
@@ -4992,6 +5838,23 @@ rows:
         (length: 3380 mm)
         from Chassis No. 20-041 712 up to 614 455
       min_conf: 259
+    third:
+      key: 43
+      key_prefix:
+      marker:
+      part_no: 211 711505B
+      description: "| Cable — Choke control (Bowden)"
+      quantity: '1'
+      applicability: |-
+        (length: 3380 mm)
+        from Chassis No. 20-041 712 up to 614 455
+      applicability_inline: false
+      type_and_model:
+      text: 43 211 711505B | Cable — Choke control (Bowden) ............. 1
+      continuation: |-
+        (length: 3380 mm)
+        from Chassis No. 20-041 712 up to 614 455
+      min_conf: 259
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5065,6 +5928,21 @@ rows:
       text: "- | *111 941 541 Knob black — Choke control cable ............. 1 211-216, 231-238,"
       continuation: up to Chassis No. 614 455 261-274
       min_conf: 268
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 111 941 541
+      description: Knob black — Choke control cable
+      quantity: '1'
+      applicability: up to Chassis No. 614 455
+      applicability_inline: false
+      type_and_model: |-
+        211-216, 231-238,
+        261-274
+      text: "— | *111 941 541 Knob black — Choke control cable ............. 1 211-216, 231-238,"
+      continuation: up to Chassis No. 614 455 261-274
+      min_conf: 268
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5089,7 +5967,7 @@ rows:
   quantity: '1'
   applicability: |-
     up to Chassis No. 614 455
-    3/50 - 5160 567 ivory
+    3/50 - 5/60 567 ivory
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -5142,11 +6020,27 @@ rows:
         up to Chassis No. 614 455
         3/50 - 5/60 567 ivory
       min_conf: 259
-  disagreements:
-  - applicability
+    third:
+      key: 44
+      key_prefix:
+      marker: "*"
+      part_no: 113 941 541
+      description: Knob — Choke control cable
+      quantity: '1'
+      applicability: |-
+        up to Chassis No. 614 455
+        3/50 - 5/60 567 ivory
+      applicability_inline: false
+      type_and_model: 221-228, 241, 244 _
+      text: 44 | *113 941 541 Knob — Choke control cable ................... 1 221-228, 241, 244 _
+      continuation: |-
+        up to Chassis No. 614 455
+        3/50 - 5/60 567 ivory
+      min_conf: 259
+  disagreements: []
   confidence: needs checking
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   - colour_date_lines
   status: unverified
   reviewed_by:
@@ -5212,14 +6106,23 @@ rows:
       text: 45 | 111711 5314 Sleeve — Choke control cable ................. 1
       continuation: up fo Chassis No. 20-041 711
       min_conf: 257
-  disagreements:
-  - part_no
-  - marker
-  confidence: needs checking
+    third:
+      key: 45
+      key_prefix:
+      marker: "*"
+      part_no: 111711 531
+      description: Sleeve — Choke control cable
+      quantity: '1'
+      applicability: up to Chassis No. 20-041 711
+      applicability_inline: false
+      type_and_model:
+      text: 45 | *111711 531 Sleeve — Choke control cable ................. 1
+      continuation: up to Chassis No. 20-041 711
+      min_conf: 258
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5281,6 +6184,19 @@ rows:
       text: 46 | *111 711 535 Grommet — Choke control cable ............... 1
       continuation: "(through partition)"
       min_conf: 257
+    third:
+      key: 46
+      key_prefix:
+      marker: "*"
+      part_no: 111 711 535
+      description: Grommet — Choke control cable
+      quantity: '1'
+      applicability: "(through partition)"
+      applicability_inline: false
+      type_and_model:
+      text: 46 | *111 711 535 Grommet — Choke control cable ............... 1
+      continuation: "(through partition)"
+      min_conf: 258
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5345,6 +6261,19 @@ rows:
       text: "- 271 711 603 Cable, heating control ~ Warm air distributor ... 1 271-274"
       continuation:
       min_conf: 267
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 271 711 603
+      description: Cable, heating control — Warm air distributor
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 271 711 603 Cable, heating control — Warm air distributor ... | 1 271-274"
+      continuation:
+      min_conf: 268
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5365,7 +6294,7 @@ rows:
   marker:
   part_no: 211 711 607
   part_no_norm: '211711607'
-  description: Cable - Heating control (length 2978/2963 mm.) ..
+  description: Cable - Heating control (length 2978/2963 mm.)
   quantity: '1'
   applicability: up to Chassis No. 20 - 014 684
   applicability_inline: false
@@ -5412,6 +6341,19 @@ rows:
       text: "- 211 711 607 Cable — Heating control (length 2978/2963 mm.) . . 1"
       continuation: up to Chassis No. 20 — 014 684
       min_conf: 267
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 711 607
+      description: Cable — Heating control {length 2978/2963 mm.) ..
+      quantity: '1'
+      applicability: up to Chassis No. 20 — 014 684
+      applicability_inline: false
+      type_and_model:
+      text: "- 211 711 607 Cable — Heating control {length 2978/2963 mm.) .. 1"
+      continuation: up to Chassis No. 20 — 014 684
+      min_conf: 267
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5432,7 +6374,7 @@ rows:
   marker:
   part_no: 211 711 607 A
   part_no_norm: 211711607A
-  description: Cable - Heating control (length 2891 /2887 mm.) ..
+  description: Cable - Heating control (length 2891 /2887 mm.)
   quantity: '1'
   applicability: up to Chassis No. 20 - 014 684
   applicability_inline: false
@@ -5478,6 +6420,19 @@ rows:
       type_and_model:
       text: "- 211 711607 A | Cable — Heating control (length 2891/2887 mm.) .. 1"
       continuation: up to Chassis No. 20— 014 684
+      min_conf: 267
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 711607 A
+      description: "| Cable - Heating control (length 2891/2887 mm.) .."
+      quantity: '1'
+      applicability: up to Chassis No. 20 — 014 684
+      applicability_inline: false
+      type_and_model:
+      text: "- 211 711607 A | Cable - Heating control (length 2891/2887 mm.) .. 1"
+      continuation: up to Chassis No. 20 — 014 684
       min_conf: 267
   disagreements: []
   confidence: readings agree
@@ -5544,6 +6499,19 @@ rows:
       applicability_inline: false
       type_and_model: "—"
       text: "- | *111711 611 Knob — Heating control cable (black) ............ 1"
+      continuation: up to Chassis No. 20 — 014 684 —
+      min_conf: 269
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 111 711 611
+      description: Knob — Heating control cable (black)
+      quantity: '1'
+      applicability: up to Chassis No. 20 — 014 684
+      applicability_inline: false
+      type_and_model: "—"
+      text: "- | *111 711 611 Knob — Heating control cable (black) ............ 1"
       continuation: up to Chassis No. 20 — 014 684 —
       min_conf: 269
   disagreements: []
@@ -5616,6 +6584,19 @@ rows:
       text: "- 211711 629A | Cable — Heating control (length 5735 mm) ...... 1"
       continuation: from Chassis No. 20 — 014 685 up to 20-117 901
       min_conf: 267
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 711 629A
+      description: "| Cable — Heating control (length 5735 mm)"
+      quantity: '1'
+      applicability: from Chassis No. 20— 014 685 up to 20-117 901
+      applicability_inline: false
+      type_and_model:
+      text: "-~ 211 711 629A | Cable — Heating control (length 5735 mm) ...... 1"
+      continuation: from Chassis No. 20— 014 685 up to 20-117 901
+      min_conf: 265
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5682,6 +6663,19 @@ rows:
       type_and_model:
       text: 47 211 711629B | Cable — Heating control (length 5715 mm) .....- 1
       continuation: from Chassis No. 20— 117 902
+      min_conf: 262
+    third:
+      key: 47
+      key_prefix:
+      marker:
+      part_no: 211 711629B
+      description: "| Cable — Heating control (length 5715 mm)"
+      quantity: '1'
+      applicability: from Chassis No. 20 ~ 117 902
+      applicability_inline: false
+      type_and_model:
+      text: 47 211 711629B | Cable — Heating control (length 5715 mm) ....-- 1
+      continuation: from Chassis No. 20 ~ 117 902
       min_conf: 262
   disagreements: []
   confidence: readings agree
@@ -5765,6 +6759,19 @@ rows:
         1/52 - 7/66 466 silver beige
         8/66 ~ 043 grey black
       min_conf: 256
+    third:
+      key: 48
+      key_prefix:
+      marker: "*"
+      part_no: 113 711 623 A
+      description: "| Knob — Heating control cable"
+      quantity: '1'
+      applicability: from Chassis No. 20 — 014 685
+      applicability_inline: false
+      type_and_model:
+      text: 48 | *113 711 623 A | Knob — Heating control cable ................. 1
+      continuation: from Chassis No. 20 — 014 685
+      min_conf: 256
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -5830,6 +6837,19 @@ rows:
       text: 49 N 13 328 1 Pin 3X20 DIN 1481 .......... 0.0... ce ee eee ee 1
       continuation:
       min_conf: 257
+    third:
+      key: 49
+      key_prefix:
+      marker:
+      part_no: N 13 3281
+      description: Pin 3X20 DIN 1481
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 49 N 13 3281 Pin 3X20 DIN 1481 .......... 0... cece ee ee 1
+      continuation:
+      min_conf: 257
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5850,7 +6870,7 @@ rows:
   marker: "*"
   part_no: 111 711 655 A
   part_no_norm: 111711655A
-  description: Bolt - Heating conf.rOil c11ble
+  description: Bolt - Heating control cable
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -5894,6 +6914,19 @@ rows:
       text: "- |*111711655A | Bolt —- Heating control cable .............00e0es 1"
       continuation:
       min_conf: 266
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 006 1
+      description: "- 1*111711655A | Bolt — Heating control cable"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 1*111711655A | Bolt — Heating control cable ...............006- 1"
+      continuation:
+      min_conf: 267
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5914,7 +6947,7 @@ rows:
   marker: "*"
   part_no: 111 711 671 A
   part_no_norm: 111711671A
-  description: Spindle - He11ting control c11ble
+  description: Spindle - Heating control cable
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -5956,6 +6989,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 50 |*111711671A | Spindle — Heating control cable ................ 1
+      continuation:
+      min_conf: 258
+    third:
+      key: 50
+      key_prefix:
+      marker: "*"
+      part_no: 111711671A
+      description: "| Spindle — Heating control cable"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 50 | *111711671A | Spindle — Heating control cable ................ 1
       continuation:
       min_conf: 258
   disagreements: []
@@ -6022,14 +7068,23 @@ rows:
       text: '51 | #4111711 675 Cap — Heating control cable ..............545- 1'
       continuation:
       min_conf: 362
-  disagreements:
-  - part_no
-  - marker
-  confidence: needs checking
+    third:
+      key: 51
+      key_prefix:
+      marker: "*"
+      part_no: 111 711 675
+      description: Cap ~ Heating control cable
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 51 | *111 711 675 Cap ~ Heating control cable ...............0.. 1
+      continuation:
+      min_conf: 363
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6044,7 +7099,7 @@ rows:
   row_order: 2
   key: 52
   key_prefix:
-  marker: "•"
+  marker:
   part_no: 111 711 677
   part_no_norm: '111711677'
   description: Spring washer
@@ -6091,11 +7146,23 @@ rows:
       text: 52 | ¥111 711 677 Spring washer .......... 0c ccc cece eee e noes 1
       continuation:
       min_conf: 366
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key: 52
+      key_prefix:
+      marker:
+      part_no: 111 711 677
+      description: Spring washer
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 52 | ¥111 711 677 Spring washer ........ 00. cece eee eee ee eee eee 1
+      continuation:
+      min_conf: 366
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6113,7 +7180,7 @@ rows:
   marker: "*"
   part_no: 111 711 681
   part_no_norm: '111711681'
-  description: C1evis - Heating control cable
+  description: Clevis - Heating control cable
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -6157,11 +7224,23 @@ rows:
       text: 53 | 111 711 681 Clevis —- Heating control cable ..............-+. 1
       continuation:
       min_conf: 366
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key: 53
+      key_prefix:
+      marker: "*"
+      part_no: 111 711 681
+      description: Clevis — Heating control cable
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 53 | *111 711 681 Clevis — Heating control cable ..............-6. 1
+      continuation:
+      min_conf: 366
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6179,7 +7258,7 @@ rows:
   marker:
   part_no: N 13 216 1
   part_no_norm: N132161
-  description: Dowel ipin 4 X 14 DIN
+  description: Dowel pin 4 X 14 DIN
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -6223,6 +7302,19 @@ rows:
       text: 54 N 13 216 1 Dowel pin 4X14 DIN 7 2.0.0... ee eee 1
       continuation:
       min_conf: 367
+    third:
+      key: 54
+      key_prefix:
+      marker:
+      part_no: N 13 216 1
+      description: Dowel pin 4X14 DIN 7 220
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 54 N 13 216 1 Dowel pin 4X14 DIN 7 220... cc eee 1
+      continuation:
+      min_conf: 367
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6243,7 +7335,7 @@ rows:
   marker: "•"
   part_no: 111 711 691
   part_no_norm: '111711691'
-  description: Grommet • • « «
+  description: Grommet
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -6287,6 +7379,19 @@ rows:
       text: 55 *111 711 691 Grommet ..... 0.0... ce ccc c eee eect eee nee 2
       continuation:
       min_conf: 367
+    third:
+      key: 55
+      key_prefix:
+      marker: "*"
+      part_no: 111 711 691
+      description: Grommet
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 55 | *111 711 691 Grommet ....... 60.00. e cence eee ene teen eeee 2
+      continuation:
+      min_conf: 368
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6349,6 +7454,19 @@ rows:
       applicability_inline: false
       type_and_model: 211-244, 271-274
       text: 56 211711 705 Bowden cable — Fuel tap (length 2765 mm) ..... 1 211-244, 271-274
+      continuation:
+      min_conf: 369
+    third:
+      key: 56
+      key_prefix:
+      marker:
+      part_no: 211 711 705
+      description: Bowden cable — Fuel tap (length 2765 mm)
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 211-244, 271-274
+      text: 56 211 711 705 Bowden cable — Fuel tap (length 2765 mm) ..... 1 211-244, 271-274
       continuation:
       min_conf: 369
   disagreements: []
@@ -6417,6 +7535,19 @@ rows:
       text: "- 211711705A | Bowden cable — Fuel tap (length 2815 mm) ..... 1 M 183, M 184"
       continuation:
       min_conf: 379
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211711 705A
+      description: "| Bowden cable ~ Fuel tap (length 2815 mm)"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: M 183, M 184
+      text: "- 211711 705A | Bowden cable ~ Fuel tap (length 2815 mm) ..... { M 183, M 184"
+      continuation:
+      min_conf: 380
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6481,6 +7612,19 @@ rows:
       text: "~ 261 711 705 Bowden cable — Fuel tap (length 2180 mm) ..... 1 261-264"
       continuation:
       min_conf: 380
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 261 711 705
+      description: Bowden cable — Fuel tap (length 2180 mm)
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 261-264
+      text: _ 261 711 705 Bowden cable — Fuel tap (length 2180 mm) ..... 1 261-264
+      continuation:
+      min_conf: 380
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6501,7 +7645,7 @@ rows:
   marker:
   part_no: 211 711 725
   part_no_norm: '211711725'
-  description: Ca,p - 1Bowden c-,ble
+  description: Cap - Bowden cable
   quantity: '1'
   applicability: |-
     . C >.
@@ -6567,6 +7711,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 57 211 711725 Cap — Bowden cable 2.2.0... 2. cece ce eee 1
+      continuation:
+      min_conf: 370
+    third:
+      key: 57
+      key_prefix:
+      marker:
+      part_no: 211 711725
+      description: Cap — Bowden cable
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 57 211 711725 Cap — Bowden cable ............. eee e eee e eee 1
       continuation:
       min_conf: 370
   disagreements: []

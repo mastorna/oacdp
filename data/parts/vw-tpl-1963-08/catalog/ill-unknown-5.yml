@@ -4,7 +4,7 @@
 edition:
   id: vw-tpl-1963-08
   title: VW Transporter Parts List 1960-1967 (August 1963)
-  source_file: August 1963 VW Transporter Parts List 1960-1967.pdf
+  source_file: August_1963_VW_Transporter_Parts_List_1960-1967.pdf
   source_sha256: 9ca023e3b7704c381f4f8f21fe8c02e9d993d4c519952de89595786fa95611a9
 illustration:
   number:
@@ -18,9 +18,9 @@ illustration:
     - 334
     - 335
 conventions:
-  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4). No AI or person reading.'
+  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4; third = tesseract 5 on the page enlarged 1.5 times, used only to break ties). No AI or person reading.'
   part_no: the chosen reading's part number with the book's usual spacing ("211 609 237 C") when its shape is recognised, otherwise as read; each reading's raw text is in readings
-  confidence: '"readings agree" or "needs checking"; computed only from the two machine readings and the part-number shape rules'
+  confidence: '"readings agree" or "needs checking"; computed only from the machine readings and the part-number shape rules. Where the two main readings differ and the third reads a field as one of them, two of three agree and that value is used (reason third_reading_decided)'
   cross_edition: 'Main Group 6 only: whether the part number also appears in tesseract''s reading of the site''s 1958-67 scans. Not found does not mean wrong.'
   position: 'suggested: a keyed row starts a position; following rows without a key join it'
   status: unverified until a person confirms or corrects the row
@@ -210,7 +210,7 @@ rows:
   marker:
   part_no: 111 501 131
   part_no_norm: '111501131'
-  description: ". Gaskef0.20 mm - Rear oxle tube retainer"
+  description: Gasket0.20 mm - Rear axle tube retainer
   quantity: "×"
   applicability: "' up fo Chassis No. 217 102 7~> '"
   applicability_inline: false
@@ -276,7 +276,7 @@ rows:
   marker:
   part_no: 111 504 131 A
   part_no_norm: 111504131A
-  description: Gasket 0.20.mm — Rear axle tubs retainer ;
+  description: so~ 131 A Gasket 0.20 mm
   quantity: "×"
   applicability: |-
     from Chassis No. 217 102 705
@@ -406,7 +406,7 @@ rows:
   marker:
   part_no: 111 50113
   part_no_norm: '11150113'
-  description: ", . Gasket 0.10 mm - Rear axte·tube 104'. retainer"
+  description: "\"Gasket 0. 10: ‘mm — Rear axle: tube retainer"
   quantity: "×"
   applicability: |-
     · up to Ch_assis No. 217 102
@@ -552,7 +552,7 @@ rows:
   marker:
   part_no: 501 141B
   part_no_norm: 501141B
-  description: "© “Retaiior = Rear axle fube"
+  description: "“Retaiior = Rear axle fube"
   quantity:
   applicability:
   applicability_inline: false
@@ -607,7 +607,7 @@ rows:
   marker:
   part_no: 149 501 139
   part_no_norm: '149501139'
-  description: Seal — Retainér ..
+  description: Seal — Retainer
   quantity: '2'
   applicability: ". , .. - ·., ."
   applicability_inline: false
@@ -729,7 +729,7 @@ rows:
   marker:
   part_no: 111 501 143
   part_no_norm: '111501143'
-  description: Retainer\- :Rear .axle tube (undersize)
+  description: Retainer\- Rear .axle tube (undersize)
   quantity:
   - "×"
   - '2'
@@ -806,7 +806,7 @@ rows:
   marker:
   part_no: 111 01 153 A
   part_no_norm: 11101153A
-  description: ". Dust sleeve"
+  description: Dust sleeve
   quantity: "×"
   applicability: "· up to Chassis No. 738 500"
   applicability_inline: false
@@ -933,7 +933,7 @@ rows:
   marker:
   part_no: N 11 251 1
   part_no_norm: N112511
-  description: "· Strew. but:fon ·h~ad AM 4X 18 DIN"
+  description: Strew. but:fon ·h~ad AM 4X 18 DIN
   quantity:
   - '12'
   - '24'
@@ -1059,7 +1059,7 @@ rows:
   marker:
   part_no: ''
   part_no_norm: ''
-  description: Nut, hex •. M 4 t>IN 9.34 91,1tvanized
+  description: Nut, hex •. M 4 t>IN 9.34 galvanized
   quantity: '12'
   applicability: '1'
   applicability_inline: false
@@ -1126,7 +1126,7 @@ rows:
   marker:
   part_no: 444 501 187
   part_no_norm: '444501187'
-  description: ae 8 Strip ee Dust — Hose sleeve ‘connection 1 1501151/153 5-103 A/B mm dia, —
+  description: ae 8 Strip ee Dust — Hose sleeve ‘connection 1 1501151/153 5-103 A/B mm dia,
   quantity:
   applicability:
   applicability_inline: false
@@ -1319,7 +1319,7 @@ rows:
   marker:
   part_no: 501 t59
   part_no_norm: 501T59
-  description: "~ : Strip"
+  description: Strip
   quantity:
   applicability: "' Dushte~e ' ' ' \\, . ' 1 /· ~ f 1 SOH ' 51/153 A/B .."
   applicability_inline: false
@@ -1435,7 +1435,7 @@ rows:
   marker:
   part_no: 111 598 021
   part_no_norm: '111598021'
-  description: Rear axle dust sleeve with securing palfs
+  description: Rear axle dust sleeve with securing parts
   quantity:
   applicability: |-
     up to Chassis No. 738 500
@@ -1559,6 +1559,19 @@ rows:
       text: 111501153A = Boot oe. eeesecseeeeeeeatereeereee ens
       continuation:
       min_conf: 460
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111501 153A
+      description: Boot. .seeisscaveseceuseseseeeveeseuen
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 111501 153A Boot. .seeisscaveseceuseseseeeveeseuen
+      continuation:
+      min_conf: 405
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -1580,7 +1593,7 @@ rows:
   marker:
   part_no: 111 501 157 B
   part_no_norm: 111501157B
-  description: Strip - Hose connection 85 - 103 mm dia. .
+  description: Strip - Hose connection 85 - 103 mm dia.
   quantity:
   applicability:
   applicability_inline: false
@@ -1624,6 +1637,19 @@ rows:
       text: 111 501 157 B Strip — Hose connection 85 — 103 mm dia.
       continuation:
       min_conf: 373
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111501157B
+      description: "= Strip — Hose connection 85~ 103 mm dia"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 111501157B = Strip — Hose connection 85~ 103 mm dia. ..
+      continuation:
+      min_conf: 459
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -1689,6 +1715,19 @@ rows:
       text: 1115011598 Strip ~ Hose connection 44~—64 mm dia.
       continuation:
       min_conf: 458
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 501 159 BO
+      description: Strip ~ Hose connection 44—64 mm dia
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 111 501 159 BO Strip ~ Hose connection 44—64 mm dia. ..
+      continuation:
+      min_conf: 372
   disagreements:
   - part_no
   confidence: needs checking
@@ -1757,6 +1796,19 @@ rows:
       text: N 110042 © Nut, hex. M4 ...c.ccccecceceeseeeeees
       continuation:
       min_conf: 404
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 110042
+      description: "© Nut, hex. M4"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 110042 © Nut, hex. M4 ......ccceceeceeeeeeee ees
+      continuation:
+      min_conf: 406
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -1822,6 +1874,19 @@ rows:
       text: N 11 251 1 Screw, button head AM 4X18 ..........
       continuation:
       min_conf: 405
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 11251 1
+      description: Screw, button head AM 4X18
+      quantity:
+      applicability: N
+      applicability_inline: false
+      type_and_model:
+      text: 11251 1 Screw, button head AM 4X18 ...........
+      continuation: N
+      min_conf: 463
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -1887,6 +1952,19 @@ rows:
       text: N 11 6641 Washer 4.1 0... ccc ccc nec eeceeccenares
       continuation:
       min_conf: 402
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 11 6641
+      description: Washer 4.1 Cd wetactesnecveooesseosasoases
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 11 6641 Washer 4.1 Cd wetactesnecveooesseosasoases
+      continuation:
+      min_conf: 403
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -1965,6 +2043,23 @@ rows:
         from Chassis No. 738 501
         comprising:
       min_conf: 410
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111598021 A
+      description: Rear axle dusf sleeve with securing parts
+      quantity:
+      applicability: |-
+        | from Chassis No. 738 501
+        comprising:
+      applicability_inline: false
+      type_and_model:
+      text: 111598021 A Rear axle dusf sleeve with securing parts
+      continuation: |-
+        | from Chassis No. 738 501
+        comprising:
+      min_conf: 442
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -2030,6 +2125,19 @@ rows:
       text: 111 501 153 B Boot 22... cece cece cece eee ee renee
       continuation:
       min_conf: 373
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111501153B
+      description: Boot oo
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 111501153B Boot oo... eee eee eee c cee eee e ee eeee
+      continuation:
+      min_conf: 464
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -2095,12 +2203,23 @@ rows:
       text: 111 501 1578 Strip - Hose connection 85 ~ 103 mm dia,
       continuation:
       min_conf: 373
-  disagreements:
-  - part_no
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111501157B
+      description: Strip — Hose connection 85-103 mm dia. .
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 111501157B Strip — Hose connection 85-103 mm dia. .
+      continuation:
+      min_conf: 458
+  disagreements: []
   confidence: needs checking
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   - sp_set_layout
   status: unverified
   reviewed_by:
@@ -2119,7 +2238,7 @@ rows:
   marker:
   part_no: 111 501 159 B
   part_no_norm: 111501159B
-  description: Strip - Hose connection 44 - 64 mm dia. .
+  description: Strip - Hose connection 44 - 64 mm dia.
   quantity:
   applicability: "|"
   applicability_inline: false
@@ -2163,6 +2282,19 @@ rows:
       text: 111501 159B Strip - Hose connection 44-64 mm dia.
       continuation: "|"
       min_conf: 406
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111501 159 B
+      description: "‘Strip — Hose connection 44 ~64 mm dia,"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 111.501 159 B ‘Strip — Hose connection 44 ~64 mm dia,
+      continuation:
+      min_conf: 400
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -2228,6 +2360,19 @@ rows:
       text: N 11 0042 Nut, hex, M4... ccc cee eee eee eee
       continuation:
       min_conf: 403
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 110062
+      description: Nut, hex. M4 cece cece eens eeeeeees
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 110062 Nut, hex. M4 cece cece eens eeeeeees
+      continuation:
+      min_conf: 400
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -2293,6 +2438,19 @@ rows:
       text: N 112511 Screw, bufton head AM 4X18 ..........
       continuation:
       min_conf: 406
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 112511
+      description: Screw, buffon head AM 4X18
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 112511 Screw, buffon head AM 4X18 ..........
+      continuation:
+      min_conf: 407
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -2358,6 +2516,19 @@ rows:
       text: N 116641 9 Washer 4... ..cc ccc ccceeeeececee ees
       continuation:
       min_conf: 405
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 116661 9
+      description: Washer Qf
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 116661 9 Washer Qf .....c ccc eceeeeeceece sees
+      continuation:
+      min_conf: 405
   disagreements:
   - part_no
   confidence: needs checking
@@ -2382,7 +2553,7 @@ rows:
   marker:
   part_no: 111 598 041
   part_no_norm: '111598041'
-  description: 1 set of hose connetllon strips for dust sleeves 111 501153
+  description: 1 set of hose connection strips for dust sleeves 111 501153
   quantity:
   applicability: 'comprising:'
   applicability_inline: false
@@ -2426,6 +2597,19 @@ rows:
       text: 111 598 041 = 1 set of hose connection strips for dust sleeves 111 501 153 A/B
       continuation: 'comprising:'
       min_conf: 374
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111598041'
+      description: 1 set of hose connection strips for dust sleeves
+      quantity:
+      applicability: 'comprising:'
+      applicability_inline: false
+      type_and_model:
+      text: 111598041 1 set of hose connection strips for dust sleeves 153 A/B
+      continuation: 'comprising:'
+      min_conf: 442
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -2447,7 +2631,7 @@ rows:
   marker:
   part_no: 111 501 157 B
   part_no_norm: 111501157B
-  description: Strip - Hose connection 85-103 mni dia
+  description: Strip — Hose connection 85-103 mm dia,
   quantity:
   applicability:
   applicability_inline: false
@@ -2491,6 +2675,19 @@ rows:
       text: 111 501 157 B Strip — Hose connection 85-103 mm dia, .
       continuation:
       min_conf: 372
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 501157B
+      description: Strip - Hose connection 85-103 mm dia,
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 111 501157B Strip - Hose connection 85-103 mm dia,
+      continuation:
+      min_conf: 373
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -2512,7 +2709,7 @@ rows:
   marker:
   part_no: 111 501 159 B
   part_no_norm: 111501159B
-  description: Strip - Hose connection 44--64 mm dia .
+  description: Strip - Hose connection 44--64 mm dia
   quantity:
   applicability:
   applicability_inline: false
@@ -2556,6 +2753,19 @@ rows:
       text: 111 501 159 B Strip — Hose connection 44-64 mm dia.
       continuation:
       min_conf: 371
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111501159B
+      description: "= Strip — Hose connection 44-64 mm dia. ."
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 111501159B = Strip — Hose connection 44-64 mm dia. .
+      continuation:
+      min_conf: 459
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -2619,6 +2829,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: N 110042 Nut, hex. M4 .....ecceeeeeaeeeue ees
+      continuation:
+      min_conf: 403
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 110042
+      description: Nut, hex. M4
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 110042 Nut, hex. M4 ...cccccesesseceusees
       continuation:
       min_conf: 403
   disagreements: []
@@ -2686,6 +2909,19 @@ rows:
       text: "-N 11 2511 Screw, button head AM 4X18 ......."
       continuation:
       min_conf: 397
+    third:
+      key: 11
+      key_prefix:
+      marker:
+      part_no: '2511'
+      description: Screw, button head AM 4X18
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N11 2511 Screw, button head AM 4X18 .......
+      continuation:
+      min_conf: 420
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -2751,6 +2987,19 @@ rows:
       text: N 11 6641 Washer 4.10 ......00se cece ee eeeeee
       continuation:
       min_conf: 401
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 116641
+      description: "© Washer 4.1"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 116641 © Washer 4.1 .......0.0eceeeeeeeeeee
+      continuation:
+      min_conf: 403
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -2820,6 +3069,23 @@ rows:
       text: 211598 051 1 set of gaskets for 1 rear wheel
       continuation: |-
         fromm Chassis No. 1 144 282
+        comprising:
+      min_conf: 408
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211598 051
+      description: 1 set of gaskets for 1 rear wheel
+      quantity:
+      applicability: |-
+        from Chassis No. 1 144 282
+        comprising:
+      applicability_inline: false
+      type_and_model:
+      text: 211598 051 1 set of gaskets for 1 rear wheel
+      continuation: |-
+        from Chassis No. 1 144 282
         comprising:
       min_conf: 408
   disagreements: []
@@ -2943,6 +3209,19 @@ rows:
       text: 111 501 296 Gasket between ball bearing and spacer
       continuation:
       min_conf: 373
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 501 296
+      description: Gasket between ball bearing and spacer .
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 111 501 296 Gasket between ball bearing and spacer .
+      continuation:
+      min_conf: 374
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -3008,6 +3287,19 @@ rows:
       text: 111 501 315 Oil seal — Rear wheel bearing (outer) ...
       continuation:
       min_conf: 372
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 501 315
+      description: Oil seal — Rear wheel bearing {outer)
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 111 501 315 Oil seal — Rear wheel bearing {outer) .....
+      continuation:
+      min_conf: 375
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -3073,6 +3365,19 @@ rows:
       text: 211 501 315 Gasket - Bearing cover ................
       continuation:
       min_conf: 371
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 501 315
+      description: "— Gasket ~ Bearing cover"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211 501 315 — Gasket ~ Bearing cover ................
+      continuation:
+      min_conf: 371
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -3136,6 +3441,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 211 501 303 Spacer, Outer oo. cece cece cece ee eeeees
+      continuation:
+      min_conf: 371
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 501 303
+      description: Spacer, Pt
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211 501 303 Spacer, Pt
       continuation:
       min_conf: 371
   disagreements: []
@@ -3213,6 +3531,23 @@ rows:
         up to Chassis No. 20 - 117 901
         comprising:
       min_conf: 284
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 598 051
+      description: 1 set of gaskets for 1 rear wheel
+      quantity:
+      applicability: |-
+        up to Chassis No. 20 - 117 901
+        comprising:
+      applicability_inline: false
+      type_and_model:
+      text: 111 598 051 1 set of gaskets for 1 rear wheel
+      continuation: |-
+        up to Chassis No. 20 - 117 901
+        comprising:
+      min_conf: 284
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3275,6 +3610,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 111 501 286 Washer between spacer and rear wheel bearing ..............s00000005 1
+      continuation:
+      min_conf: 283
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 501 286
+      description: Washer between spacer and rear wheel bearing Levcesecdeneuenensreaes
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 111 501 286 Washer between spacer and rear wheel bearing Levcesecdeneuenensreaes 1
       continuation:
       min_conf: 283
   disagreements: []
@@ -3341,6 +3689,19 @@ rows:
       text: 111 501 291 Gasket — Bearing cover ...... 6... c cece cece ence cece renee teee eens 1
       continuation:
       min_conf: 281
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 114 501 294
+      description: Gasket — Bearing cover
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 114 501 294 Gasket — Bearing cover ..........cccaceceeeeeeesaceeusuresesesevers 4
+      continuation:
+      min_conf: 281
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3403,6 +3764,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 111 501 296 Gasket between ball bearing and spacer ........--seccees cee tereenace 1
+      continuation:
+      min_conf: 280
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 501296
+      description: "= Gasket between ball bearing and spacer"
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 111 501296 = Gasket between ball bearing and spacer ........... 0. cece cence en ece 4
       continuation:
       min_conf: 280
   disagreements: []
@@ -3469,11 +3843,23 @@ rows:
       text: 411501 303 A Spacer — Rear wheel bearing, oufer ........ 0. cee se cece eee ccc s etna 1
       continuation:
       min_conf: 314
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 114501 303 A
+      description: Spacer — Rear wheel bearing, outer
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 114.501 303 A Spacer — Rear wheel bearing, outer ........csscsececcsececeeeeuces 1
+      continuation:
+      min_conf: 292
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - part_no_confirmed_elsewhere
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3535,11 +3921,23 @@ rows:
       text: 114 501 315 Oil seal — Rear wheel bearing (outer) ..........0..cecceeeceeeeeeae ens 1
       continuation:
       min_conf: 278
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 114 504 315
+      description: Oil seal — Rear wheel bearing (outer)
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "“114 504 315 Oil seal — Rear wheel bearing (outer) ..........ccccccececeesceeence 1"
+      continuation:
+      min_conf: 270
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - part_no_confirmed_elsewhere
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3601,6 +3999,19 @@ rows:
       text: N 12 545 1 Cotter pin 5X45 Lo ccc cc eee eee cee ren eee ete e ee en een n en eeneens 1
       continuation: "."
       min_conf: 311
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 12 545 1
+      description: Cotter pin 545 oF FR He FE HHRHR ET eT HR HE HOH HES SESE HEH HEH EE HSE He He eH HO HEHEHE Ee OHH
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 12 545 1 Cotter pin 545 oF FR He FE HHRHR ET eT HR HE HOH HES SESE HEH HEH EE HSE He He eH HO HEHEHE Ee OHH 1
+      continuation:
+      min_conf: 303
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3681,6 +4092,23 @@ rows:
         from Chassis No. 20 — 117 902 up to 1 144 281
         comprising:
       min_conf: 273
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 311 598 051
+      description: 1 set of gaskets for rear wheel
+      quantity:
+      applicability: |-
+        | from Chassis No. 20 ~ 117 902 up to 1 144 281
+        comprising:
+      applicability_inline: false
+      type_and_model:
+      text: 311 598 051 1 set of gaskets for rear wheel
+      continuation: |-
+        | from Chassis No. 20 ~ 117 902 up to 1 144 281
+        comprising:
+      min_conf: 273
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3745,6 +4173,19 @@ rows:
       text: 111 501 286 Washer between spacer and rear wheel bearing ............0eeeeeeeeee 1
       continuation:
       min_conf: 278
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 501 286
+      description: Washer between spacer and rear wheel bearing
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ". 111 501 286 Washer between spacer and rear wheel bearing ..........0c0eeeeeeeeee 1"
+      continuation:
+      min_conf: 193
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3807,6 +4248,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 111 501 291 Gasket — Bearing Cover 2.0... ccc cece cee cee e renee eet ete nennes 1
+      continuation:
+      min_conf: 278
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 501 291
+      description: Gasket — Bearing cover
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 111 501 291 Gasket — Bearing cover ...6..ccsccceceeseeseseceececerereseeeeeees 1
       continuation:
       min_conf: 278
   disagreements: []
@@ -3873,6 +4327,19 @@ rows:
       text: 111501296 © Gasket between ball bearing and spacer ........... 0. cc ccc c eee e eee eee 1
       continuation:
       min_conf: 347
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111501296'
+      description: Gasket between ball bearing and spacer
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 111501296. Gasket between ball bearing and spacer .......... +++. seeeee eee eee sees 1
+      continuation:
+      min_conf: 385
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3937,6 +4404,19 @@ rows:
       text: 111 501 303A Spacer — Rear wheel bearing outer ...........0scssusseeere ven eeeees 1
       continuation:
       min_conf: 278
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 501 303A
+      description: Spacer — Rear wheel bearing outer
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 111 501 303A Spacer — Rear wheel bearing outer ........:...scseeeeeeeee beweeeees 1
+      continuation:
+      min_conf: 274
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3999,6 +4479,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 111 501 315 Oil seal - Rear wheel bearing (outer) . 22... 0... cece eee cece eee nes 1
+      continuation:
+      min_conf: 276
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 501 315
+      description: Oil seal — Rear wheel bearing (outer)
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 111 501 315 Oil seal — Rear wheel bearing (outer) ...........0cceceeeeeeeeeeeeeaees 1
       continuation:
       min_conf: 276
   disagreements: []
@@ -4065,6 +4558,19 @@ rows:
       text: 211 501 315 Gasket — Bearing cover 0.6... ccc ccc erect reece ener ee bene ee ees 2
       continuation: Ne
       min_conf: 275
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 501 315
+      description: Gasket — Bearing cover
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: Ne
+      text: 211 501 315 Gasket — Bearing cover .... 0... cece cee eee ee ee tere eee n ne eeees 2
+      continuation: Ne
+      min_conf: 276
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4129,6 +4635,19 @@ rows:
       text: ". 211 501 321 Ol thrower . 0. ce cece eee een thee teeta eee ersten ees 1"
       continuation:
       min_conf: 229
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 501 321
+      description: Oil thrower
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211 501 321 Oil thrower ......cccccpeccccccccccuucuuecuucuteuceeuevneurnerntns 1
+      continuation:
+      min_conf: 264
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4149,7 +4668,7 @@ rows:
   marker:
   part_no: N 12 545 1
   part_no_norm: N125451
-  description: Cotler pin 5X45
+  description: Cotter pin 5X45
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -4193,6 +4712,19 @@ rows:
       text: N 12 545 1 Cotter pin 5X45 oo. ec cee n eee ewe e eee eee eneeues 1
       continuation:
       min_conf: 307
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 125451
+      description: Coffer pin 5X45
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 125451 Coffer pin 5X45 ..... 00. ccccecccccsececneseeececescceseeeuesttenas 1
+      continuation:
+      min_conf: 308
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4213,7 +4745,7 @@ rows:
   marker:
   part_no: 111 598 081
   part_no_norm: '111598081'
-  description: 1 set of dlfferenflal pinions
+  description: 1 set of differential pinions
   quantity: '2'
   applicability: |-
     001 blue
@@ -4289,14 +4821,39 @@ rows:
         comprising:
         Side gear - Differential... 2.0.0.0. cece cece ee eee tebe teen eeenes 2
       min_conf: 276
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 598 081
+      description: 1 set of differential pinions
+      quantity:
+      - '2'
+      - '2'
+      applicability: |-
+        001 blue
+        003 pink
+        up to Chassis No. 469 505
+        comprising:
+        Side gear — Differential ....... 0... cece ce ce tee tenet nt eneeee
+        Pinion — Differential nee eee eee ener eee eee eens een et teneee
+      applicability_inline: false
+      type_and_model:
+      text: 111 598 081 1 set of differential pinions
+      continuation: |-
+        001 blue
+        003 pink
+        up to Chassis No. 469 505
+        comprising:
+        Side gear — Differential ....... 0... cece ce ce tee tenet nt eneeee 2
+        Pinion — Differential nee eee eee ener eee eee eens een et teneee 2
+      min_conf: 276
   disagreements:
-  - part_no
   - applicability
   confidence: needs checking
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
   - applicability_differs
+  - third_reading_decided
   - colour_date_lines
   status: unverified
   reviewed_by:

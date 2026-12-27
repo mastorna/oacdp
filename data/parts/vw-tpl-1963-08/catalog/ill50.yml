@@ -4,7 +4,7 @@
 edition:
   id: vw-tpl-1963-08
   title: VW Transporter Parts List 1960-1967 (August 1963)
-  source_file: August 1963 VW Transporter Parts List 1960-1967.pdf
+  source_file: August_1963_VW_Transporter_Parts_List_1960-1967.pdf
   source_sha256: 9ca023e3b7704c381f4f8f21fe8c02e9d993d4c519952de89595786fa95611a9
 illustration:
   number: '50'
@@ -21,11 +21,10 @@ illustration:
     - 586
     - 587
     - 588
-    - 591
 conventions:
-  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4). No AI or person reading.'
+  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4; third = tesseract 5 on the page enlarged 1.5 times, used only to break ties). No AI or person reading.'
   part_no: the chosen reading's part number with the book's usual spacing ("211 609 237 C") when its shape is recognised, otherwise as read; each reading's raw text is in readings
-  confidence: '"readings agree" or "needs checking"; computed only from the two machine readings and the part-number shape rules'
+  confidence: '"readings agree" or "needs checking"; computed only from the machine readings and the part-number shape rules. Where the two main readings differ and the third reads a field as one of them, two of three agree and that value is used (reason third_reading_decided)'
   cross_edition: 'Main Group 6 only: whether the part number also appears in tesseract''s reading of the site''s 1958-67 scans. Not found does not mean wrong.'
   position: 'suggested: a keyed row starts a position; following rows without a key join it'
   status: unverified until a person confirms or corrects the row
@@ -69,14 +68,6 @@ pages:
     pdf_text:
     tesseract: Typ 2 20/67
     footer: Typ 2 20/67
-  stamp_status: unverified
-- pdf_page: 591
-  printed_page: 9-20
-  revision_stamp:
-  stamp_readings:
-    pdf_text:
-    tesseract:
-    footer:
   stamp_status: unverified
 callouts: []
 positions:
@@ -351,12 +342,23 @@ rows:
       text: 1 -B19.905105 Coll (Bosch) 0.0... 0... eeccecececececeee sues 1
       continuation:
       min_conf: 375
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 1
+      key_prefix:
+      marker:
+      part_no: 311 905 105
+      description: Coll (Bosch) Seer ee ee ee ee wee eee eae eens
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 1 311 905 105 Coll (Bosch) Seer ee ee ee ee wee eee eae eens 1
+      continuation:
+      min_conf: 375
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -418,6 +420,19 @@ rows:
       text: "- 111905105H Coil 6 V (Bosch, marked blue) ............ eae 1"
       continuation:
       min_conf: 376
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111905105H
+      description: Coil 6 V (Bosch, marked blue)
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: _ 111905105H Coil 6 V (Bosch, marked blue) ................ 1
+      continuation:
+      min_conf: 377
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -480,6 +495,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 2 111 905 429 Cap (rubber) ~ Coil 2.0.0.2... eee 1
+      continuation:
+      min_conf: 377
+    third:
+      key: 2
+      key_prefix:
+      marker:
+      part_no: 111 905 429
+      description: Cap (rubber) — Coil
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 2 111 905 429 Cap (rubber) — Coil ............ 2c cece eee 1
       continuation:
       min_conf: 377
   disagreements: []
@@ -546,14 +574,23 @@ rows:
       text: 3 ~ N11 6952 Washer 6.1 galvanized ...................0005 2
       continuation:
       min_conf: 374
-  disagreements:
-  - part_no
-  - key
-  confidence: needs checking
+    third:
+      key: 3
+      key_prefix:
+      marker:
+      part_no: N116952
+      description: Washer 6.1 galvanized
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 3 ~ N116952 Washer 6.1 galvanized ................6...05- 2
+      continuation:
+      min_conf: 375
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  - key_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -621,6 +658,23 @@ rows:
         \
         |
       min_conf: 375
+    third:
+      key: 4
+      key_prefix:
+      marker:
+      part_no: N 102101
+      description: Bolt, hex. head M 6X10 DIN 933 galvanized
+      quantity: '2'
+      applicability: |-
+        NL
+        .
+      applicability_inline: false
+      type_and_model:
+      text: 4 N 102101 Bolt, hex. head M 6X10 DIN 933 galvanized .... 2
+      continuation: |-
+        NL
+        .
+      min_conf: 375
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -683,6 +737,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: '5 211 905 205 F Distributor (screened) ..........0.: 0c eee eras 1'
+      continuation:
+      min_conf: 376
+    third:
+      key: 5
+      key_prefix:
+      marker:
+      part_no: 211905205F
+      description: Distributor (screened)
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 5 211905205F Distributor (screened) ...........00e0ceeeeeeee 1
       continuation:
       min_conf: 376
   disagreements: []
@@ -749,6 +816,19 @@ rows:
       text: ZV/VIJR 4 BR 25/1
       continuation:
       min_conf: 873
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: ZVVIJR 4 BR
+      description: 25/1
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ZV/VIJR 4 BR 25/1
+      continuation:
+      min_conf: 874
   disagreements:
   - part_no
   confidence: needs checking
@@ -816,6 +896,19 @@ rows:
       text: "~ 111 905 207 Distributor cap with cover ............ eee cece ee 1"
       continuation:
       min_conf: 375
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111905207'
+      description: Distributor cap with cover
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 111905207 Distributor cap with cover ........ 6... eee es 1"
+      continuation:
+      min_conf: 375
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -868,6 +961,19 @@ rows:
       continuation:
       min_conf: 831
     tesseract:
+      key: 4
+      key_prefix:
+      marker:
+      part_no: '383'
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: for distributor VE 4 BRS 383
+      continuation:
+      min_conf: 832
+    third:
       key: 4
       key_prefix:
       marker:
@@ -946,6 +1052,19 @@ rows:
       text: "- 111905207 A = Distributor cap oo... cece tee ee ee eee 1"
       continuation:
       min_conf: 374
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111905207 A
+      description: "= Distributor cap"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 111905207 A = Distributor cap... 2... eee ee eee ewes 1"
+      continuation:
+      min_conf: 374
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1010,6 +1129,19 @@ rows:
       text: for distributor VE 4 BRS 383
       continuation: "(for use with 111 905 225 A only)"
       min_conf: 830
+    third:
+      key: 4
+      key_prefix:
+      marker:
+      part_no: '383'
+      description:
+      quantity:
+      applicability: "(for use with 111 905 225 A only)"
+      applicability_inline: false
+      type_and_model:
+      text: for distributor VE 4 BRS 383
+      continuation: "(for use with 111 905 225 A only)"
+      min_conf: 827
   disagreements:
   - part_no
   confidence: needs checking
@@ -1076,6 +1208,19 @@ rows:
       text: 6 111905207 B Distributor cap for distributors ................. 1
       continuation:
       min_conf: 373
+    third:
+      key: 6
+      key_prefix:
+      marker:
+      part_no: 111 905207 B
+      description: "= Distributor cap for distributors"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: ";"
+      text: 6 111 905207 B = Distributor cap for distributors ................. 1 ;
+      continuation:
+      min_conf: 374
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1096,7 +1241,7 @@ rows:
   marker:
   part_no: ZVNJ 4 BR 81
   part_no_norm: ZVNJ4BR81
-  description: ZVNJR 4 BR 8/1;
+  description: ZV/VJR 4 BR 8/1;
   quantity:
   applicability:
   applicability_inline: false
@@ -1140,6 +1285,19 @@ rows:
       text: ZV/VJ 4 BR 8/1; ZV/VJR 4 BR 8/1;
       continuation:
       min_conf: 859
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: ZVVJ 4 BR 81
+      description: ZV/VIR 4 BR 8/1;
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ZV/VJ 4 BR 8/1; ZV/VIR 4 BR 8/1;
+      continuation:
+      min_conf: 859
   disagreements:
   - part_no
   confidence: needs checking
@@ -1163,7 +1321,7 @@ rows:
   marker:
   part_no: ZVVJR 4 BR 251
   part_no_norm: ZVVJR4BR251
-  description:
+  description: 25/1
   quantity:
   applicability:
   applicability_inline: false
@@ -1205,6 +1363,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: ZV/VJR 4 BR 25/1
+      continuation:
+      min_conf: 873
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: ZVVJIR 4 BR
+      description: 25/1
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ZV/VJIR 4 BR 25/1
       continuation:
       min_conf: 873
   disagreements:
@@ -1273,6 +1444,19 @@ rows:
       text: "- 211 905 207 Distributor cap ......... been cere eeeenes se aeeee 1"
       continuation:
       min_conf: 373
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 905 207
+      description: Distributor cap
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 211 905 207 Distributor cap ... 66. ce cc cece eee eee eees 1"
+      continuation:
+      min_conf: 373
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1325,6 +1509,19 @@ rows:
       continuation:
       min_conf: 827
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 905 205 B
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: for distributor 211 905 205 B
+      continuation:
+      min_conf: 828
+    third:
       key:
       key_prefix:
       marker:
@@ -1401,6 +1598,19 @@ rows:
       text: 7 111 905 211 Spring clip — Centrifugal weights — Distributors .. 2
       continuation:
       min_conf: 372
+    third:
+      key: 7
+      key_prefix:
+      marker:
+      part_no: 111 905 211
+      description: Spring clip — Centrifugal weights — Distributors
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 7 111 905 211 Spring clip — Centrifugal weights — Distributors .. 2
+      continuation:
+      min_conf: 372
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1465,11 +1675,23 @@ rows:
       text: Nae VE 4 BRS 383; ZV/VJ 4 BR 8/1;
       continuation:
       min_conf: 109
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 4
+      key_prefix:
+      marker:
+      part_no: 383 ZVVJ 4 BR
+      description: 8/1;
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: "| _"
+      text: "\\ | _ VE 4 BRS 383; ZV/VJ 4 BR 8/1; | _"
+      continuation:
+      min_conf: 90
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1529,6 +1751,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: ZV/NSIR 4 BR 8/1; ZV/VIR 4 BR 25/1
+      continuation:
+      min_conf: 872
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: ZVVIJR 4 BR
+      description: 8/1; ZV/VJIR 4 BR 25/1
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: oe
+      text: ZV/VIJR 4 BR 8/1; ZV/VJIR 4 BR 25/1 | oe
       continuation:
       min_conf: 872
   disagreements:
@@ -1598,6 +1833,19 @@ rows:
       text: 8 111 905 213 Damping plate for distributors ..............065 1
       continuation:
       min_conf: 372
+    third:
+      key: 8
+      key_prefix:
+      marker:
+      part_no: 111 905 213
+      description: Damping plate for distributors
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 8 111 905 213 Damping plate for distributors ...............6. 1
+      continuation:
+      min_conf: 372
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1618,7 +1866,7 @@ rows:
   marker:
   part_no: ZVVJ 4 BR 81
   part_no_norm: ZVVJ4BR81
-  description: ZVNJR 4 BR 8/1;
+  description: ZV/VJR 4 BR 8/1;
   quantity:
   applicability:
   applicability_inline: false
@@ -1662,11 +1910,23 @@ rows:
       text: ZV/VJ 4 BR 8/1; ZV/VJR 4 BR 8/1;
       continuation:
       min_conf: 858
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: ZVVJ 4 BR 81
+      description: ZV/VIR 4 BR 8/1;
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ZV/VJ 4 BR 8/1; ZV/VIR 4 BR 8/1;
+      continuation:
+      min_conf: 858
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1726,6 +1986,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: ZV/VIR 4 BR 25/1
+      continuation:
+      min_conf: 870
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: ZVVJR 4 BR 251
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ZV/VJR 4 BR 25/1
       continuation:
       min_conf: 870
   disagreements:
@@ -1795,6 +2068,19 @@ rows:
       text: 9 111 905 217 Distributor shaft for distributors ..........-....-- 1
       continuation:
       min_conf: 370
+    third:
+      key: 9
+      key_prefix:
+      marker:
+      part_no: 111 905 217
+      description: Distributor shaft for distributors
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 9 111 905 217 Distributor shaft for distributors ................. 1
+      continuation:
+      min_conf: 370
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1815,7 +2101,7 @@ rows:
   marker:
   part_no: ZVNJ 4 BR 81
   part_no_norm: ZVNJ4BR81
-  description: ZVNJR 4 BR 8/1;
+  description: ZV/VJR 4 BR 8/1;
   quantity:
   applicability:
   applicability_inline: false
@@ -1857,6 +2143,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: ZV/NVJ 4 BR 8/1; ZV/VJR 4 BR 8/1;
+      continuation:
+      min_conf: 858
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: ZVVJ 4 BR 81
+      description: ZV/VJR 4 BR 8/1;
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ZV/VJ 4 BR 8/1; ZV/VJR 4 BR 8/1;
       continuation:
       min_conf: 858
   disagreements:
@@ -1926,6 +2225,19 @@ rows:
       text: ZV/VIR 4 BR 25/1
       continuation:
       min_conf: 869
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: ZVVJR 4 BR 251
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ZV/VJR 4 BR 25/1
+      continuation:
+      min_conf: 869
   disagreements:
   - part_no
   confidence: needs checking
@@ -1993,6 +2305,19 @@ rows:
       text: 10 211 905 219 Distributor cam for distributors ..........0.6000 1
       continuation:
       min_conf: 362
+    third:
+      key: 10
+      key_prefix:
+      marker:
+      part_no: 211 905 219
+      description: Distributor cam for distributors
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 10 211 905 219 Distributor cam for distributors ..........6. cece 1
+      continuation:
+      min_conf: 362
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2013,7 +2338,7 @@ rows:
   marker:
   part_no: ZVNJ 4 BR 81
   part_no_norm: ZVNJ4BR81
-  description: ZVNJR 4 BR 8/1;
+  description: ZV/VJR 4 BR 8/1;
   quantity:
   applicability:
   applicability_inline: false
@@ -2055,6 +2380,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: ZV/VJ 4 BR 8/1; ZV/VJR 4 BR 8/1;
+      continuation:
+      min_conf: 857
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: ZVVJ 4 BR 81
+      description: ZV/VIR 4 BR 8/1;
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ZV/VJ 4 BR 8/1; ZV/VIR 4 BR 8/1;
       continuation:
       min_conf: 857
   disagreements:
@@ -2124,6 +2462,19 @@ rows:
       text: ZV/VIJR 4 BR 25/1
       continuation:
       min_conf: 869
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: ZVVJR 4 BR 251
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ZV/VJR 4 BR 25/1
+      continuation:
+      min_conf: 869
   disagreements:
   - part_no
   confidence: needs checking
@@ -2191,6 +2542,19 @@ rows:
       text: 11 111 905221 A = Carbon brush with spring — Distributors ......... 1
       continuation:
       min_conf: 358
+    third:
+      key: 11
+      key_prefix:
+      marker:
+      part_no: 111 905 221 A
+      description: "= Carbon brush with spring — Distributors"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 11 111 905 221 A = Carbon brush with spring — Distributors ......... 1
+      continuation:
+      min_conf: 358
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2255,6 +2619,19 @@ rows:
       text: VE 4 BRS 383; ZV/VJ 4 BR 8/1;
       continuation:
       min_conf: 827
+    third:
+      key: 4
+      key_prefix:
+      marker:
+      part_no: 383 ZVVJ 4 BR
+      description: 8/1;
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: VE 4 BRS 383; ZV/VJ 4 BR 8/1;
+      continuation:
+      min_conf: 827
   disagreements:
   - part_no
   confidence: needs checking
@@ -2278,7 +2655,7 @@ rows:
   marker:
   part_no: ZVVJR 4 BR 81
   part_no_norm: ZVVJR4BR81
-  description: ZVNJR 4 BR 25/1
+  description: ZV/VJR 4 BR 25/1
   quantity:
   applicability:
   applicability_inline: false
@@ -2322,11 +2699,23 @@ rows:
       text: ZV/VJR 4 BR 8/1; ZV/VJR 4 BR 25/1
       continuation:
       min_conf: 870
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: ZVVJR 4 BR 81
+      description: ZV/VJR 4 BR 25/1
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ZV/VJR 4 BR 8/1; ZV/VJR 4 BR 25/1
+      continuation:
+      min_conf: 870
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2386,6 +2775,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 12 111 905 223 Safety screen — Distributors
+      continuation:
+      min_conf: 274
+    third:
+      key: 12
+      key_prefix:
+      marker:
+      part_no: '111905223'
+      description: Safety screen — Distributors
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 12 111905223 Safety screen — Distributors ............0.0000. 0 1
       continuation:
       min_conf: 274
   disagreements: []
@@ -2452,6 +2854,19 @@ rows:
       text: VE 4 BRS 383; ZV/VJ 4 BR 8/1;
       continuation:
       min_conf: 741
+    third:
+      key: 4
+      key_prefix:
+      marker:
+      part_no: 383 ZVVJ 4 BR
+      description: 8/1;
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: VE 4 BRS 383; ZV/VJ 4 BR 8/1;
+      continuation:
+      min_conf: 742
   disagreements:
   - part_no
   confidence: needs checking
@@ -2519,6 +2934,19 @@ rows:
       text: ZV/VJR 4 BR 8/1; ZV/VJIR 4 BR 25/1
       continuation:
       min_conf: 784
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: ZVVJR 4 BR 81
+      description: ZV/VIR 4 BR 25/1
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ZV/VJR 4 BR 8/1; ZV/VIR 4 BR 25/1
+      continuation:
+      min_conf: 785
   disagreements:
   - part_no
   confidence: needs checking
@@ -2586,6 +3014,19 @@ rows:
       text: "- 111 905 225 Rotor — Distributor VE 4 BRS 383"
       continuation:
       min_conf: 282
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 905 225
+      description: Rotor -— Distributor VE 4 BRS 383
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 111 905 225 Rotor -— Distributor VE 4 BRS 383 ............ . 1"
+      continuation:
+      min_conf: 282
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2648,6 +3089,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "- ~ 111905225A = Rotor (screened) — Distributor VE 4 BRS 383"
+      continuation: "(for use with 111 905 207 A only)"
+      min_conf: 281
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111905225A
+      description: "= Rotor (screened) — Distributor VE 4 BRS 383"
+      quantity: '1'
+      applicability: "(for use with 111 905 207 A only)"
+      applicability_inline: false
+      type_and_model:
+      text: "- 111905225A = Rotor (screened) — Distributor VE 4 BRS 383 ..... 1"
       continuation: "(for use with 111 905 207 A only)"
       min_conf: 281
   disagreements: []
@@ -2714,6 +3168,19 @@ rows:
       text: "- 111.905225B —_Rofor — Distributors"
       continuation:
       min_conf: 282
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 905 225 B
+      description: Rotor — Distributors
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 111 905 225 B Rotor — Distributors .......... wee eee eee eens 1"
+      continuation:
+      min_conf: 282
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2734,7 +3201,7 @@ rows:
   marker:
   part_no: ZVVJ 4 BR 81
   part_no_norm: ZVVJ4BR81
-  description: ZVNJR 4 BR 8/1;
+  description: ZV/VJR 4 BR 8/1;
   quantity:
   applicability:
   applicability_inline: false
@@ -2778,11 +3245,23 @@ rows:
       text: ZV/VJ 4 BR 8/1; ZV/VJR 4 BR 8/1;
       continuation:
       min_conf: 772
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: ZVVJ 4 BR 81
+      description: ZV/VJR 4 BR 8/1;
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ZV/VJ 4 BR 8/1; ZV/VJR 4 BR 8/1;
+      continuation:
+      min_conf: 773
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2844,6 +3323,19 @@ rows:
       text: ZV/NIR 4 BR 25/1
       continuation:
       min_conf: 782
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: ZVVIR 4 BR 251
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ZV/VIR 4 BR 25/1
+      continuation:
+      min_conf: 783
   disagreements:
   - part_no
   confidence: needs checking
@@ -2911,6 +3403,19 @@ rows:
       text: 13 111 905 225C Rotor (screened) for distributors
       continuation:
       min_conf: 270
+    third:
+      key: 13
+      key_prefix:
+      marker:
+      part_no: 111 905225C
+      description: Rotor (screened) for distributors
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: "~"
+      text: 13 111. 905225C Rotor (screened) for distributors .......... teeee 1 ~
+      continuation:
+      min_conf: 268
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2977,6 +3482,21 @@ rows:
       text: ZV/VJR 4 BR 8/1; ZV/VIR 4 BR 25/1 a
       continuation: "."
       min_conf: 782
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: ZVVJR 4 BR 81
+      description: 'ZV/VIR 4 BR 25/1 :'
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: |-
+        | a
+        |
+      text: 'ZV/VJR 4 BR 8/1; ZV/VIR 4 BR 25/1 : | a'
+      continuation: "|"
+      min_conf: 783
   disagreements:
   - part_no
   confidence: needs checking
@@ -3044,6 +3564,19 @@ rows:
       text: "- 211 905 225 Rotor — Distributor 211 905 205 B"
       continuation:
       min_conf: 279
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 905 225
+      description: Rotor — Distributor 211905 205B
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 211 905 225 Rotor — Distributor 211905 205B .............. 1"
+      continuation:
+      min_conf: 279
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3107,6 +3640,19 @@ rows:
       type_and_model:
       text: 14 111 905 227 Contact breaker plate with distributor contacts ... 1
       continuation: for distributors
+      min_conf: 271
+    third:
+      key: 14
+      key_prefix:
+      marker:
+      part_no: 111 905 227
+      description: Contact breaker plate with distributor contacts
+      quantity: '1'
+      applicability: "| for distributors |"
+      applicability_inline: false
+      type_and_model:
+      text: 14 111 905 227 Contact breaker plate with distributor contacts ... 1
+      continuation: "| for distributors |"
       min_conf: 271
   disagreements: []
   confidence: readings agree
@@ -3172,11 +3718,23 @@ rows:
       text: VE 4 BRS 383; ZV/VJ 4 BR 8/1;
       continuation:
       min_conf: 739
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 4
+      key_prefix:
+      marker:
+      part_no: 383 ZVVJ 4 BR
+      description: 8/1; |
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: VE 4 BRS 383; ZV/VJ 4 BR 8/1; |
+      continuation:
+      min_conf: 739
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3238,6 +3796,19 @@ rows:
       text: ZV/VIR 4 BR 8/1; ZV/VIJR 4 BR 25/1
       continuation:
       min_conf: 780
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: ZVVJR 4 BR 81
+      description: ZV/VIR 4 BR 25/1
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ZV/VJR 4 BR 8/1; ZV/VIR 4 BR 25/1
+      continuation:
+      min_conf: 781
   disagreements:
   - part_no
   confidence: needs checking
@@ -3305,11 +3876,23 @@ rows:
       text: 45 111 905 231 Shim 0.2 mm for contact breaker arm — Distributors x
       continuation:
       min_conf: 266
-  disagreements:
-  - key
-  confidence: needs checking
+    third:
+      key: 15
+      key_prefix:
+      marker:
+      part_no: 111 905 231
+      description: Shim 0.2 mm for contact breaker arm — Distributors
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 15 111 905 231 Shim 0.2 mm for contact breaker arm — Distributors x
+      continuation:
+      min_conf: 266
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - key_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3359,6 +3942,19 @@ rows:
       continuation:
       min_conf: 739
     tesseract:
+      key: 4
+      key_prefix:
+      marker:
+      part_no: 383 ZVVJ 4 BR
+      description: 8/1;
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: VE 4 BRS 383; ZV/VJ 4 BR 8/1;
+      continuation:
+      min_conf: 739
+    third:
       key: 4
       key_prefix:
       marker:
@@ -3438,6 +4034,19 @@ rows:
       text: ZV/VIR 4 BR 8/1; ZV/VJR 4 BR 25/1
       continuation:
       min_conf: 780
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: ZVVJR 4 BR 81
+      description: ZV/VIR 4 BR 25/1
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ZV/VJR 4 BR 8/1; ZV/VIR 4 BR 25/1
+      continuation:
+      min_conf: 781
   disagreements:
   - part_no
   confidence: needs checking
@@ -3505,6 +4114,19 @@ rows:
       text: "- 211 905 231 Insulating disc — Contact breaker arm .........."
       continuation:
       min_conf: 278
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 905 231
+      description: Insulating disc — Contact breaker arm
+      quantity: '1'
+      applicability: "|"
+      applicability_inline: false
+      type_and_model:
+      text: "- 211 905 231 Insulating disc — Contact breaker arm .......... 1"
+      continuation: "|"
+      min_conf: 278
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3525,7 +4147,7 @@ rows:
   marker:
   part_no: 211 905 205 B
   part_no_norm: 211905205B
-  description:
+  description: ''
   quantity:
   applicability:
   applicability_inline: false
@@ -3569,6 +4191,19 @@ rows:
       text: for distributor 211905 205 B
       continuation:
       min_conf: 737
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211905 205 B
+      description: "|"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: _
+      text: "| for distributor 211905 205 B |"
+      continuation: _
+      min_conf: 433
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3633,6 +4268,19 @@ rows:
       text: 16 111998051 1 set of breaker points for distributors ...........
       continuation:
       min_conf: 269
+    third:
+      key: 16
+      key_prefix:
+      marker:
+      part_no: '111998051'
+      description: 1. set of breaker points for distributors
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: "|"
+      text: 16 111998051 1. set of breaker points for distributors ........... 1
+      continuation: "|"
+      min_conf: 270
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3697,11 +4345,23 @@ rows:
       text: VE 4 BRS 383; ZV/VJ 4 BR 8/1; —
       continuation:
       min_conf: 738
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 4
+      key_prefix:
+      marker:
+      part_no: 383 ZVVJ 4 BR
+      description: 8/1;
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: "—"
+      text: "| VE 4 BRS 383; ZV/VJ 4 BR 8/1; —"
+      continuation:
+      min_conf: 260
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3763,6 +4423,19 @@ rows:
       text: ZV/VIR 4 BR 8/1; ZV/VJR 4 BR 25/1
       continuation:
       min_conf: 780
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: ZVVJR 4 BR 81
+      description: ZV/VJR 4 BR 25/1
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: "|"
+      text: ZV/VJR 4 BR 8/1; ZV/VJR 4 BR 25/1 |
+      continuation:
+      min_conf: 781
   disagreements:
   - part_no
   confidence: needs checking
@@ -3830,6 +4503,19 @@ rows:
       text: 17 111 905 237 A Tension spring for distributors .................-
       continuation:
       min_conf: 269
+    third:
+      key: 17
+      key_prefix:
+      marker:
+      part_no: '111905237'
+      description: Tension spring for distributors
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 17 > 111905237 Tension spring for distributors .................. 2
+      continuation:
+      min_conf: 243
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3850,7 +4536,7 @@ rows:
   marker:
   part_no: ZVNJ 4 BR 81
   part_no_norm: ZVNJ4BR81
-  description: ZVNJR 4 BR 8/1
+  description: ZV/VJR 4 BR 8/1
   quantity:
   applicability:
   applicability_inline: false
@@ -3892,6 +4578,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: ZV/VJ 4 BR 8/1; ZV/VJR 4 BR 8/1
+      continuation:
+      min_conf: 768
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: ZVVJ 4 BR 81
+      description: ZV/VIR 4 BR 8/1
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ZV/VJ 4 BR 8/1; ZV/VIR 4 BR 8/1
       continuation:
       min_conf: 768
   disagreements:
@@ -3961,6 +4660,19 @@ rows:
       text: 18 111 905 241 C Sealing disc — Distributors ................006-
       continuation:
       min_conf: 269
+    third:
+      key: 18
+      key_prefix:
+      marker:
+      part_no: 111905241C
+      description: Sealing disc — Distributors
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 18 111905241C Sealing disc — Distributors ..........-..s00000. 1
+      continuation:
+      min_conf: 269
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4023,6 +4735,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: ZV/VJ 4 BR 8/1; ZV/VJR 4 BR 8/1;
+      continuation:
+      min_conf: 767
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: ZVVJ 4 BR 81
+      description: ZV/VIR 4 BR 8/1;
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ZVVJ 4 BR 8/1; ZV/VIR 4 BR 8/1;
       continuation:
       min_conf: 767
   disagreements:
@@ -4092,6 +4817,19 @@ rows:
       text: ZV/VIR 4 BR 25/1
       continuation:
       min_conf: 779
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: ZVNIR 4 BR 251
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ZVNIR 4 BR 25/1
+      continuation:
+      min_conf: 779
   disagreements:
   - part_no
   confidence: needs checking
@@ -4115,7 +4853,7 @@ rows:
   marker:
   part_no: 211 905 241
   part_no_norm: '211905241'
-  description: Sealing disc - Distributo.r 211 905 205 B
+  description: Sealing disc - Distributor 211 905 205 B
   quantity:
   applicability:
   applicability_inline: false
@@ -4159,6 +4897,19 @@ rows:
       text: "~ 211 905 241 Sealing disc — Distributor 211 905 205B ........."
       continuation:
       min_conf: 279
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 905 241
+      description: Sealing disc — Distributor 211905205B
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "~ 211 905 241 Sealing disc — Distributor 211905205B ......... 1"
+      continuation:
+      min_conf: 279
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4179,7 +4930,7 @@ rows:
   marker:
   part_no: 111 905 243
   part_no_norm: '111905243'
-  description: Lockiring fo.r dog - Distributors
+  description: Lockring for dog - Distributors
   quantity:
   applicability:
   applicability_inline: false
@@ -4221,6 +4972,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 19 111 905 243 Lockring for dog — Distributors
+      continuation:
+      min_conf: 268
+    third:
+      key: 19
+      key_prefix:
+      marker:
+      part_no: '111905243'
+      description: "—Lockring for dog — Distributors"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 19 111905243 —Lockring for dog — Distributors .............0..0 1
       continuation:
       min_conf: 268
   disagreements: []
@@ -4275,6 +5039,19 @@ rows:
       continuation:
       min_conf: 404
     tesseract:
+      key: 4
+      key_prefix:
+      marker:
+      part_no: 383 ZVVJ 4 BR
+      description: 8/1;
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: VE 4 BRS 383; ZV/VJ 4 BR 8/1;
+      continuation:
+      min_conf: 737
+    third:
       key: 4
       key_prefix:
       marker:
@@ -4354,6 +5131,19 @@ rows:
       text: ZV/VIR 4 BR 8/1; ZV/VIJR 4 BR 25/1
       continuation:
       min_conf: 779
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: ZVVIR 4 BR 81
+      description: ZV/VIR 4 BR 25/1
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ZV/VIR 4. BR 8/1; ZV/VIR 4 BR 25/1
+      continuation:
+      min_conf: 779
   disagreements:
   - part_no
   confidence: needs checking
@@ -4421,6 +5211,19 @@ rows:
       text: 20 *111 905 245 Pin ~ Dog 2... ccc ccc cnet eee nar aeee 1
       continuation:
       min_conf: 345
+    third:
+      key: 20
+      key_prefix:
+      marker:
+      part_no: 111 905 245
+      description: Pin ~ Dog 2.0
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: '20 «| #111 905 245 Pin ~ Dog 2.0... 0. cece eee eter eens 1'
+      continuation:
+      min_conf: 345
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4485,6 +5288,19 @@ rows:
       text: for distributors VE 4 BRS 383; ZV/V! 4 BR 8/1;
       continuation:
       min_conf: 814
+    third:
+      key: 4
+      key_prefix:
+      marker:
+      part_no: 383 ZVVJ 4 BR
+      description: 8/1;
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 'for distributors VE 4 BRS 383: ZV/VJ 4 BR 8/1;'
+      continuation:
+      min_conf: 814
   disagreements:
   - part_no
   confidence: needs checking
@@ -4540,6 +5356,19 @@ rows:
       continuation:
       min_conf: 852
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: ZVVIR 4 BR 81
+      description: ZV/VIR 4 BR 25/1
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 'ZV/VIR 4 BR 8/1: ZV/VIR 4 BR 25/1'
+      continuation:
+      min_conf: 852
+    third:
       key:
       key_prefix:
       marker:
@@ -4619,6 +5448,19 @@ rows:
       text: 21 *111 905 247 Driving dog ...... 0... e cee ee cee sees 1
       continuation:
       min_conf: 341
+    third:
+      key: 21
+      key_prefix:
+      marker:
+      part_no: 111 905 247
+      description: Driving dog
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: '21 #111 905 247 Driving dog ..... 0... . ce eee en eens 1'
+      continuation:
+      min_conf: 341
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4681,6 +5523,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: for distributors VE 4 BRS 383; ZV/VJ 4 BR 8/1;
+      continuation:
+      min_conf: 814
+    third:
+      key: 4
+      key_prefix:
+      marker:
+      part_no: 383 ZVV 4 BR
+      description: 8/1;
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: for distributors VE 4 BRS 383; ZV/V! 4 BR 8/1;
       continuation:
       min_conf: 814
   disagreements:
@@ -4749,11 +5604,23 @@ rows:
       text: ZV/VJR 4 BR 8/1; ZV/VIJR 4 BR 25/1
       continuation:
       min_conf: 851
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: ZVVJR 4 BR 81
+      description: "; ZV/NVIR 4 BR 25/1"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ZV/VJR 4 BR 8/1 ; ZV/NVIR 4 BR 25/1
+      continuation:
+      min_conf: 851
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4813,6 +5680,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 22 *111 905 249 Distance washer ~ Dog .........2. 20.000 e cues 1
+      continuation:
+      min_conf: 343
+    third:
+      key: 22
+      key_prefix:
+      marker:
+      part_no: 111 905 249
+      description: Distance washer ~ Dog
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 22 ¥111 905 249 Distance washer ~ Dog ........... 2.24000 e eee 1
       continuation:
       min_conf: 343
   disagreements: []
@@ -4879,11 +5759,23 @@ rows:
       text: for distributors VE 4 BRS 383; ZV/VJ 4 BR 8/1;
       continuation:
       min_conf: 812
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 4
+      key_prefix:
+      marker:
+      part_no: 383 ZVVJ 4 BR
+      description: 8/1;
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: for distributors VE 4 BRS 383; ZV/VJ 4 BR 8/1;
+      continuation:
+      min_conf: 813
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4945,11 +5837,23 @@ rows:
       text: ZV/VJR 4 BR 8/1; ZV/VJR 4 BR 25/1
       continuation:
       min_conf: 850
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: ZVVJR 4 BR 81
+      description: ZV/VIR 4 BR 25/1
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ZV/VJR 4 BR 8/1; ZV/VIR 4 BR 25/1
+      continuation:
+      min_conf: 850
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5011,11 +5915,23 @@ rows:
       text: "- | #211 905 249 Distance washer ~ Dog .......... 0.00 e ec ee ence 1"
       continuation:
       min_conf: 352
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 211 905 249
+      description: Distance washer ~ Dog
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- | *211 905 249 Distance washer ~ Dog .......... 00.0 eeeeeses 1"
+      continuation:
+      min_conf: 352
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5065,6 +5981,19 @@ rows:
       continuation:
       min_conf: 808
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211905 205 B
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: for distributor 211905 205 B
+      continuation:
+      min_conf: 809
+    third:
       key:
       key_prefix:
       marker:
@@ -5141,6 +6070,19 @@ rows:
       text: "- N 13 2171 Dowel pin 4% 20 DIN 7 ... 00... cece eee 1"
       continuation: LL
       min_conf: 350
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 13 2171
+      description: Dowel pin 4X20 DIN
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: ":"
+      text: 'a - N 13 2171 Dowel pin 4X20 DIN 7 ....... 0... 0. ce eee eee 1 :'
+      continuation:
+      min_conf: 100
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5205,11 +6147,25 @@ rows:
       text: "~ —|*111 905 254 Retainer — Distributor ......0....... 0c cece nee eee 1"
       continuation: from Engine No. 3 399 999
       min_conf: 350
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 111 905 251
+      description: Retainer — Distributor
+      quantity: '1'
+      applicability: from Engine No. 3 399 999
+      applicability_inline: false
+      type_and_model: |-
+        a
+        iN
+      text: "— | *111 905 251 Retainer — Distributor ........... 0.00. c cua e eee 1 a"
+      continuation: from Engine No. 3 399 999 iN
+      min_conf: 350
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5270,6 +6226,21 @@ rows:
       type_and_model:
       text: 14/65) = 23 *113 905 251 A | Retainer — Distributor ........... cece eee eee 1
       continuation: from Engine No. 3 400 000
+      min_conf: 220
+    third:
+      key: 23
+      key_prefix:
+      marker:
+      part_no: 113905 251 A
+      description: Retainer — Distributor
+      quantity: '1'
+      applicability: from Engine No. 3 400 000
+      applicability_inline: false
+      type_and_model: |-
+        Oe
+        ea
+      text: '14/65) = 23 #113905 251 A Retainer — Distributor ... 0.0... 0... cee eee 1 Oe'
+      continuation: from Engine No. 3 400 000 ea
       min_conf: 220
   disagreements: []
   confidence: readings agree
@@ -5335,11 +6306,23 @@ rows:
       text: 24 N 16 346 2 Bolt, hex. head M 6X30 DIN 931 .............. 1
       continuation:
       min_conf: 342
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 24
+      key_prefix:
+      marker:
+      part_no: N 103462
+      description: "| Bolt, hex. head M 6X30 DIN 931"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: "\"ie"
+      text: 24 N 103462 | Bolt, hex. head M 6X30 DIN 931 ............. 1 "ie
+      continuation:
+      min_conf: 342
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5399,6 +6382,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 25 N 110062 | Nut, hex. M 6 DIN 934 galvanized .............. 1
+      continuation:
+      min_conf: 340
+    third:
+      key: 25
+      key_prefix:
+      marker:
+      part_no: N 110062
+      description: "} Nut, hex. M 6 DIN 934 galvanized"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 25 N 110062 } Nut, hex. M 6 DIN 934 galvanized .............. 1
       continuation:
       min_conf: 340
   disagreements: []
@@ -5465,6 +6461,19 @@ rows:
       text: 26 *111 905 255 Shim plate on shaft ....... 00.002 cee eee 2
       continuation: for distributors ZV/VJ 4 BR 8/1; ZV/VJR 4 BR 8/1;
       min_conf: 341
+    third:
+      key: 26
+      key_prefix:
+      marker: "*"
+      part_no: 111 905 255
+      description: Shim plate om shaft
+      quantity: '2'
+      applicability: for distributors ZV/VJ 4 BR 8/1; ZV/VJR 4 BR 8/1;
+      applicability_inline: false
+      type_and_model:
+      text: 26 *111 905 255 Shim plate om shaft ....... 0.0. cee cc ees 2
+      continuation: for distributors ZV/VJ 4 BR 8/1; ZV/VJR 4 BR 8/1;
+      min_conf: 341
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5529,6 +6538,19 @@ rows:
       text: ZV/VIJR 4 BR 25/1
       continuation:
       min_conf: 848
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: ZVVJR 4 BR 251
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ZV/VJR 4 BR 25/1
+      continuation:
+      min_conf: 848
   disagreements:
   - part_no
   confidence: needs checking
@@ -5549,7 +6571,7 @@ rows:
   row_order: 19
   key: 27
   key_prefix:
-  marker: "*"
+  marker:
   part_no: 111 905 257
   part_no_norm: '111905257'
   description: Shim plate (0.3 mm) on cam
@@ -5596,11 +6618,23 @@ rows:
       text: 'Ke 27‘ | #111 905 257 Shim plate (0.3 mm) on cam ...............005. x'
       continuation:
       min_conf: 98
-  disagreements:
-  - marker
-  confidence: needs checking
+    third:
+      key: 27
+      key_prefix:
+      marker:
+      part_no: 111 905 257
+      description: Shim plate (0.3 mm) on cam
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 'Ko 27 #111 905 257 Shim plate (0.3 mm) on cam ..............0008- 4'
+      continuation:
+      min_conf: 98
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - marker_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5662,11 +6696,23 @@ rows:
       text: for distributors VE 4 BRS 383; ZV/VJ 4 BR 8/1;
       continuation:
       min_conf: 806
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 4
+      key_prefix:
+      marker:
+      part_no: 383 ZVVJ 4 BR
+      description: 8/1;
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: for disfributors VE 4 BRS 383; ZV/VJ 4 BR 8/1;
+      continuation:
+      min_conf: 806
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5732,6 +6778,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: ZV/VJR 4 BR 8/1; ZV/VIR 4 BR 25/1
+      continuation:
+      min_conf: 846
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: ZVVIJR 4 BR
+      description: 8/1; ZV/VJR 4 BR 25/1
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ZV/VIJR 4 BR 8/1; ZV/VJR 4 BR 25/1
       continuation:
       min_conf: 846
   disagreements:
@@ -5800,6 +6859,19 @@ rows:
       text: Bi 28 | *111 905 259 Fibre shim on cam ....... 20.0.2 ccc eee cece eens 1
       continuation: zg for distributors ZV/VJ 4 BR 8/1; ZV/VJR 4 BR 8/1;
       min_conf: 89
+    third:
+      key: 28
+      key_prefix:
+      marker:
+      part_no: 111 905 259
+      description: Fibre shim on cam
+      quantity: '1'
+      applicability: Pa for distributors ZV/VJ 4 BR 8/1; ZV/VJR 4 BR 8/1;
+      applicability_inline: false
+      type_and_model:
+      text: "& 28 | #111 905 259 Fibre shim on cam ........ 0.000. cece ee eens 1"
+      continuation: Pa for distributors ZV/VJ 4 BR 8/1; ZV/VJR 4 BR 8/1;
+      min_conf: 92
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5868,6 +6940,23 @@ rows:
         ~
         §
       min_conf: 844
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: ZVVJR 4 BR 251
+      description:
+      quantity:
+      applicability: |-
+        PY
+        &
+      applicability_inline: false
+      type_and_model:
+      text: ZV/VJR 4 BR 25/1
+      continuation: |-
+        PY
+        &
+      min_conf: 844
   disagreements:
   - part_no
   confidence: needs checking
@@ -5894,11 +6983,8 @@ rows:
   description: Sealing ring - Distributor
   quantity: '1'
   applicability: |-
-    oi
-    Cl
-    .5
-    '<>
-    a,
+    .
+    :
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -5954,11 +7040,27 @@ rows:
         «
         3
       min_conf: 92
-  disagreements:
-  - applicability
-  confidence: needs checking
+    third:
+      key: 1
+      key_prefix:
+      marker: "*"
+      part_no: 111 905 261
+      description: Sealing ring — Distributor
+      quantity: '1'
+      applicability: |-
+        .
+        :
+      applicability_inline: false
+      type_and_model:
+      text: E 29-1. *111 905 261 Sealing ring — Distributor ........ 20... 0. eee ee 1
+      continuation: |-
+        .
+        :
+      min_conf: 92
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6020,6 +7122,19 @@ rows:
       text: "= 30 *111 905 265 Spring — Retainer for distribufor cap ............ 2"
       continuation: a for distributors VE 4 BRS 383; ZV/VJ 4 BR 8/1;
       min_conf: 89
+    third:
+      key: 30
+      key_prefix:
+      marker: "*"
+      part_no: 111 905 265
+      description: Spring — Retainer for distributor cap
+      quantity: '2'
+      applicability: a for distributors VE 4 BRS 383; ZV/VJ 4BR 8/1;
+      applicability_inline: false
+      type_and_model:
+      text: "= 30 *111 905 265 Spring — Retainer for distributor cap ............ 2"
+      continuation: a for distributors VE 4 BRS 383; ZV/VJ 4BR 8/1;
+      min_conf: 90
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6084,11 +7199,23 @@ rows:
       text: ZV/VJR 4 BR 8/1; ZV/VJR 4 BR 25/1
       continuation:
       min_conf: 844
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: ZVVJR 4 BR 81
+      description: ZV/VJR 4 BR 25/1
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ZV/VJR 4 BR 8/1; ZV/VJR 4 BR 25/1
+      continuation:
+      min_conf: 844
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6148,6 +7275,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "~ *111 905 269 Clip — Retainer spring mounting ............... {"
+      continuation:
+      min_conf: 348
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 111 905 269
+      description: Clip — Retainer spring mounting
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "— |*111 905 269 Clip — Retainer spring mounting ............... 1"
       continuation:
       min_conf: 348
   disagreements: []
@@ -6212,6 +7352,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 'for distributors VE 4 BRS 383; ZV/VJ 4 BR 8/1:'
+      continuation:
+      min_conf: 805
+    third:
+      key: 4
+      key_prefix:
+      marker:
+      part_no: 383 ZVVJ 4 BR
+      description: 8/1;
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: for distributors VE 4 BRS 383; ZV/VJ 4 BR 8/1;
       continuation:
       min_conf: 805
   disagreements:
@@ -6280,6 +7433,19 @@ rows:
       text: ZV/VIR 4 BR 8/1; ZV/VIR 4 BR 25/1
       continuation:
       min_conf: 843
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: ZVVIJR 4 BR
+      description: 8/1; ZV/VIR 4 BR 25/1
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ZV/VIJR 4 BR 8/1; ZV/VIR 4 BR 25/1
+      continuation:
+      min_conf: 844
   disagreements:
   - part_no
   confidence: needs checking
@@ -6347,6 +7513,19 @@ rows:
       text: 31 *111 905 270 Clip (with lug) ~ Retainer spring mounting ...... 1
       continuation:
       min_conf: 264
+    third:
+      key: 1
+      key_prefix:
+      marker: "*"
+      part_no: 111 905 270
+      description: Clip (with lug) — Retainer spring mounting
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 31. 1. *111 905 270 Clip (with lug) — Retainer spring mounting ...... 1
+      continuation:
+      min_conf: 264
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6411,11 +7590,23 @@ rows:
       text: for distributors VE 4 BRS 383; ZV/VJ 4 BR 8/1;
       continuation:
       min_conf: 735
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 4
+      key_prefix:
+      marker:
+      part_no: 383 ZVVJ 4 BR
+      description: 8/1;
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: for distributors VE 4 BRS 383; ZV/VJ 4 BR 8/1;
+      continuation:
+      min_conf: 735
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6475,6 +7666,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: ZV/VIR 4 BR 8/1; ZV/VJR 4 BR 25/1
+      continuation:
+      min_conf: 775
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: ZVVIJR 4 BR
+      description: 8/1; ZV/VIR 4 BR 25/1
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ZV/VIJR 4 BR 8/1; ZV/VIR 4 BR 25/1
       continuation:
       min_conf: 775
   disagreements:
@@ -6544,6 +7748,19 @@ rows:
       text: 32 N 12 004 1 Lock washer B 4 DIN 127 .........0 00.00 ccc aee 2
       continuation:
       min_conf: 266
+    third:
+      key: 32
+      key_prefix:
+      marker:
+      part_no: N 12 0064 1
+      description: Lock washer B 4 DIN 127 . 2.2.0
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 32 N 12 0064 1 Lock washer B 4 DIN 127 . 2.2.0... cee 2
+      continuation:
+      min_conf: 267
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6564,7 +7781,7 @@ rows:
   marker:
   part_no: N 10 703 2
   part_no_norm: N107032
-  description: Screw, cheese head AM 4X8 DIN 84 g11lv11nized
+  description: Screw, cheese head AM 4X8 DIN 84 galvanized
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -6606,6 +7823,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 33 N 10 703 2 Screw, cheese head AM 4X8 DIN 84 galvanized 2
+      continuation:
+      min_conf: 264
+    third:
+      key: 33
+      key_prefix:
+      marker:
+      part_no: N 10 703 2
+      description: Screw, cheese head AM 4X8 DIN 84 galvanized |
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 33 N 10 703 2 Screw, cheese head AM 4X8 DIN 84 galvanized | 2
       continuation:
       min_conf: 264
   disagreements: []
@@ -6660,6 +7890,19 @@ rows:
       continuation:
       min_conf: 266
     tesseract:
+      key: 34
+      key_prefix:
+      marker: "*"
+      part_no: 111 905 273
+      description: Insulation washer for condenser connection
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 34 *111 905 273 Insulation washer for condenser connection ..... 2
+      continuation:
+      min_conf: 266
+    third:
       key: 34
       key_prefix:
       marker: "*"
@@ -6736,11 +7979,23 @@ rows:
       text: for distributors VE 4 BRS 383; ZV/VJ 4 BR 8/1;
       continuation:
       min_conf: 733
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 4
+      key_prefix:
+      marker:
+      part_no: 383 ZVVJ 4 BR
+      description: 8/1;
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: for distributors VE 4 BRS 383; ZV/VJ 4 BR 8/1;
+      continuation:
+      min_conf: 734
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6790,6 +8045,19 @@ rows:
       continuation:
       min_conf: 773
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: ZVVIR 4 BR 81
+      description: ZV/VIR 4 BR 25/1
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ZV/VIR 4 BR 8/1; ZV/VIR 4 BR 25/1
+      continuation:
+      min_conf: 773
+    third:
       key:
       key_prefix:
       marker:
@@ -6869,6 +8137,19 @@ rows:
       text: 35 N 10 262 1 Screw, hex. head M 4X20 DIN 933 galvanized ... 1
       continuation:
       min_conf: 264
+    third:
+      key: 35
+      key_prefix:
+      marker:
+      part_no: N 10 262 1
+      description: Screw, hex. head M 4X20 DIN 933 galvanized
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 35 N 10 262 1 Screw, hex. head M 4X20 DIN 933 galvanized ... 1
+      continuation:
+      min_conf: 265
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6931,6 +8212,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 36 N 11 5551 Washer 4.3 DIN 433 0.0.0.0... 0.000 cee eens 4
+      continuation:
+      min_conf: 264
+    third:
+      key: 36
+      key_prefix:
+      marker:
+      part_no: N 11 5551
+      description: Washer 4.3 DIN 433
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 36 N 11 5551 Washer 4.3 DIN 433 ..... Lee eee enn e eee Laas 4
       continuation:
       min_conf: 264
   disagreements: []
@@ -6997,6 +8291,19 @@ rows:
       text: 37 N 12 004 1 Lock washer B 4 DIN 127 ............... 0.00005 2
       continuation:
       min_conf: 263
+    third:
+      key: 37
+      key_prefix:
+      marker:
+      part_no: N 120041
+      description: "| Lock washer B 4 DIN 127"
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 37 -N 120041 | Lock washer B 4 DIN 127 .......0-.-.00.. 00 ee | 2
+      continuation:
+      min_conf: 263
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7061,6 +8368,19 @@ rows:
       text: 38 N 11 004 2 Nut, hex. M 4 DIN 934 galvanized .............. 2
       continuation:
       min_conf: 262
+    third:
+      key: 38
+      key_prefix:
+      marker:
+      part_no: N 110042
+      description: "| Nut, hex. M 4 DIN 934 galvanized"
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 38 N 110042 | Nut, hex. M 4 DIN 934 galvanized ........ sees 2
+      continuation:
+      min_conf: 263
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7123,6 +8443,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "- *111 905 295 Condenser — Distributors ...........0..0 0 ee eee 1"
+      continuation:
+      min_conf: 271
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 111 905 295
+      description: Condenser — Distributors
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- *111 905 295 Condenser — Distributors .................000- 1"
       continuation:
       min_conf: 271
   disagreements: []
@@ -7189,11 +8522,23 @@ rows:
       text: "’ VE 4 BRS 383; ZV/VJ 4 BR 8/1"
       continuation:
       min_conf: 275
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 4
+      key_prefix:
+      marker:
+      part_no: 383 ZVVJ 4 BR
+      description: 8/1
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: VE 4 BRS 383; ZV/VJ 4 BR 8/1
+      continuation:
+      min_conf: 729
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - bad_shape
+  - all_three_readings_alike
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -7253,6 +8598,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: ZV/VIR 4 BR 8/1; ZV/VIR 4 BR 25/1
+      continuation:
+      min_conf: 773
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: ZVNJR 4 BR 81
+      description: ZV/VJR 4 BR 25/1
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 'ZV/NJR 4 BR 8/1: ZV/VJR 4 BR 25/1'
       continuation:
       min_conf: 773
   disagreements:
@@ -7322,6 +8680,19 @@ rows:
       text: "~ ¥*211 905 295 Condenser — Distributor 211905 205B .......... 1"
       continuation:
       min_conf: 270
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 211 905 295
+      description: Condenser — Distributor 211905 205B
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- *211 905 295 Condenser — Distributor 211905 205B ....... _ 1"
+      continuation:
+      min_conf: 271
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7386,6 +8757,19 @@ rows:
       text: 39 *113 905 295 Condenser — Distributor ............0 00 0c cece 1
       continuation:
       min_conf: 263
+    third:
+      key: 39
+      key_prefix:
+      marker: "*"
+      part_no: 113 905 295
+      description: Condenser — Distributor
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 39 *113 905 295 Condenser — Distributor ............. hacen 1
+      continuation:
+      min_conf: 263
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7406,7 +8790,7 @@ rows:
   marker:
   part_no: ZV V JR 4 BR 25i1
   part_no_norm: ZVVJR4BR25I1
-  description:
+  description: 25/1
   quantity:
   applicability:
   applicability_inline: false
@@ -7448,6 +8832,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: ZV/VIR 4 BR 25/1
+      continuation:
+      min_conf: 774
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: ZVVIJR 4 BR
+      description: 25/1
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ZV/VIJR 4 BR 25/1
       continuation:
       min_conf: 774
   disagreements:
@@ -7517,6 +8914,19 @@ rows:
       text: 40 N 10 695 1 Screw, cheese head AM 4X6 DIN 84 galvanized 1
       continuation:
       min_conf: 263
+    third:
+      key: 40
+      key_prefix:
+      marker:
+      part_no: N 106951
+      description: "| Screw, cheese head AM 4X6 DIN 84 galvanized |"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: "—"
+      text: 40 N 106951 | Screw, cheese head AM 4X6 DIN 84 galvanized | 1 —
+      continuation:
+      min_conf: 263
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7581,6 +8991,19 @@ rows:
       text: 41 N 12 004 1 Lock washer B 4 DIN 127 ...............002055 1
       continuation:
       min_conf: 259
+    third:
+      key: 41
+      key_prefix:
+      marker:
+      part_no: N 12 004 1
+      description: Lock washer B 4 DIN 127
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 41 N 12 004 1 Lock washer B 4 DIN 127 ..................0.. 1
+      continuation:
+      min_conf: 259
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7601,7 +9024,7 @@ rows:
   marker:
   part_no: N 17 801 1
   part_no_norm: N178011
-  description: Sparking plug t7S (Bosch)
+  description: Sparking plug 175 (Bosch)
   quantity: '4'
   applicability:
   applicability_inline: false
@@ -7643,6 +9066,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 42 N 17 8011 Sparking plug 175 (Bosch) ..................-. 4
+      continuation:
+      min_conf: 261
+    third:
+      key: 42
+      key_prefix:
+      marker:
+      part_no: N 17 8011
+      description: Sparking plug 175 (Bosch)
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 42 N 17 8011 Sparking plug 175 (Bosch) ...........-.. bees 4
       continuation:
       min_conf: 261
   disagreements: []
@@ -7709,6 +9145,19 @@ rows:
       text: "- N 17 802 1 Sparking plug 175 (Beru) ............-....-25- 4"
       continuation:
       min_conf: 269
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 17 802 1
+      description: Sparking plug 175 (Beru)
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "~ N 17 802 1 Sparking plug 175 (Beru) ..... Lecce tee ee eeee 4"
+      continuation:
+      min_conf: 270
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7771,6 +9220,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 43 N 18 382 1 Ignition cable ......... 0... ee cee eee *
+      continuation:
+      min_conf: 258
+    third:
+      key: 43
+      key_prefix:
+      marker:
+      part_no: N 18 382 1
+      description: Ignition cable
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 43 N 18 382 1 Ignition cable ......... eee eee eee eee eee *
       continuation:
       min_conf: 258
   disagreements: []
@@ -7837,6 +9299,19 @@ rows:
       text: "~ N 18 387 1 Resistor ype ignition cable ......... teens eeee *"
       continuation:
       min_conf: 267
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 18 387 1
+      description: Resistor type ignition cable
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- N 18 387 1 Resistor type ignition cable .................45-"
+      continuation:
+      min_conf: 267
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7901,6 +9376,19 @@ rows:
       text: 44 | *113 905 421 Cable — Coil to distributor ..........- e000 0 20> 1
       continuation:
       min_conf: 260
+    third:
+      key: 113
+      key_prefix:
+      marker:
+      part_no: 905 421
+      description: Cable — Coil to distribufor
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: '44 1*113 905 421 Cable — Coil to distribufor ..........- 2.05605: - 1'
+      continuation:
+      min_conf: 260
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7921,7 +9409,7 @@ rows:
   marker:
   part_no: 111 905 427
   part_no_norm: '111905427'
-  description: Connector Ignition c11ble
+  description: Connector Ignition cable
   quantity: '6'
   applicability:
   applicability_inline: false
@@ -7963,6 +9451,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "‘45 111 905 427 Connector — Ignition cable ....."
+      continuation:
+      min_conf: 366
+    third:
+      key: 45
+      key_prefix:
+      marker:
+      part_no: 111 905 427
+      description: Connector — Ignition cable
+      quantity: '6'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "‘45 111 905 427 Connector — Ignition cable .................04 6"
       continuation:
       min_conf: 366
   disagreements: []
@@ -8017,6 +9518,19 @@ rows:
       continuation:
       min_conf: 574
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111905427A
+      description: Connector — Resistor type ignition cable
+      quantity: '6'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 111905427A Connector — Resistor type ignition cable ........ 6"
+      continuation:
+      min_conf: 381
+    third:
       key:
       key_prefix:
       marker:
@@ -8093,6 +9607,19 @@ rows:
       text: 46 111 905 429 Cap (rubber) — Distributor .............000085 5
       continuation:
       min_conf: 366
+    third:
+      key: 46
+      key_prefix:
+      marker:
+      part_no: '111905429'
+      description: "= Cap (rubber) ~ Distributor"
+      quantity: '5'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 46 111905429 = Cap (rubber) ~ Distributor ............-..2.22. 5
+      continuation:
+      min_conf: 367
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8155,6 +9682,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 47 111 905 445 Connector — Sparking plug
+      continuation:
+      min_conf: 368
+    third:
+      key: 47
+      key_prefix:
+      marker:
+      part_no: 111 905 445
+      description: Connector — Sparking plug
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 47 111 905 445 Connector — Sparking plug ................-6- 4
       continuation:
       min_conf: 368
   disagreements: []
@@ -8221,6 +9761,19 @@ rows:
       text: "- 111905 445A Spark plug connector—Resistor type ignition cable 4"
       continuation:
       min_conf: 382
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 905445A
+      description: Spark plug connector—Resistor type ignition cable
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 111 905445A Spark plug connector—Resistor type ignition cable 4"
+      continuation:
+      min_conf: 382
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8283,6 +9836,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 48 111 905 449 Rubber cap - Sparking plug ..... . be eeeee 4
+      continuation:
+      min_conf: 370
+    third:
+      key: 48
+      key_prefix:
+      marker:
+      part_no: '111905449'
+      description: "© Rubber cap - Sparking plug"
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: '48 111905449 © Rubber cap - Sparking plug ...............45: 4'
       continuation:
       min_conf: 370
   disagreements: []
@@ -8349,6 +9915,23 @@ rows:
       text: 49 311 905 451 Holder for ignition cable ............00 00000 3
       continuation: eee . .
       min_conf: 369
+    third:
+      key: 49
+      key_prefix:
+      marker:
+      part_no: 311 905 451
+      description: Holder for ignition cable
+      quantity: '3'
+      applicability: |-
+        |
+        Sea * . :
+      applicability_inline: false
+      type_and_model:
+      text: 49 311 905 451 Holder for ignition cable ............2 see eee 3
+      continuation: |-
+        |
+        Sea * . : .
+      min_conf: 369
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8413,6 +9996,19 @@ rows:
       text: 50 111 905 471 Clamp, front. - Conduit ...........ccceeeeeeeee 2
       continuation:
       min_conf: 369
+    third:
+      key: 50
+      key_prefix:
+      marker:
+      part_no: 111 905 471
+      description: Clamp, front ~ Conduit
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 50 111 905 471 Clamp, front ~ Conduit ...........c cece eee cece 2
+      continuation:
+      min_conf: 370
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8477,6 +10073,19 @@ rows:
       text: 51 111 905 475 Clamp, rear — Conduit ....................5- . 2
       continuation:
       min_conf: 367
+    third:
+      key: 51
+      key_prefix:
+      marker:
+      part_no: '111905475'
+      description: Clamp, rear — Conduit
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 51 111905475 Clamp, rear — Conduit ..... Leeveeees Leceuensee 2
+      continuation:
+      min_conf: 367
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8529,6 +10138,19 @@ rows:
       continuation: galvanized
       min_conf: 371
     tesseract:
+      key: 52
+      key_prefix:
+      marker:
+      part_no: N 13 968 1
+      description: Tapping screw, fillister head B 4.816 DIN 7981
+      quantity: '2'
+      applicability: galvanized
+      applicability_inline: false
+      type_and_model:
+      text: 52 N 13 968 1 Tapping screw, fillister head B 4.816 DIN 7981 2
+      continuation: galvanized
+      min_conf: 371
+    third:
       key: 52
       key_prefix:
       marker:
@@ -8608,6 +10230,19 @@ rows:
       text: "- 111 905 801 ignition lock with keys ............ 0000 cece eee 1"
       continuation: up to Chassis No. 20-117 901
       min_conf: 378
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 905 801
+      description: "| Ignition lock with keys"
+      quantity: '1'
+      applicability: up to Chassis No. 20 — 117 901
+      applicability_inline: false
+      type_and_model:
+      text: "- 111 905 801 | Ignition lock with keys ........... 0. eee ee eens 1"
+      continuation: up to Chassis No. 20 — 117 901
+      min_conf: 378
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8675,6 +10310,23 @@ rows:
       text: 53 211905811 C —ignition/sfarter lock with keys ..........:20005. 1
       continuation: from Chassis No. 20 ~ 117 902
       min_conf: 367
+    third:
+      key: 53
+      key_prefix:
+      marker:
+      part_no: 211 905811 C
+      description: "—Ignition/sfarter lock with keys"
+      quantity: '1'
+      applicability: |-
+        |
+        | from Chassis No. 20 ~— 117 902
+      applicability_inline: false
+      type_and_model:
+      text: 53 211 905811 C —Ignition/sfarter lock with keys ...........0c000- 1
+      continuation: |-
+        |
+        | from Chassis No. 20 ~— 117 902
+      min_conf: 367
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8739,6 +10391,19 @@ rows:
       text: "- 111 905 815 Bakelite coupling ~ Ignition lock 111 905 801 .... 1."
       continuation:
       min_conf: 379
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '111905815'
+      description: Bakelite coupling ~ Ignition lock 111905801
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 111905815 Bakelite coupling ~ Ignition lock 111905801 .... 1."
+      continuation:
+      min_conf: 379
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8759,7 +10424,7 @@ rows:
   marker:
   part_no: 111 905 817
   part_no_norm: '111905817'
-  description: Spring - Ignition lock ff 1 905 801
+  description: Spring ~ Ignition lock 111 905 801
   quantity: '1'
   applicability: QL
   applicability_inline: false
@@ -8802,6 +10467,19 @@ rows:
       type_and_model:
       text: "- 111 905 817 Spring — Ignition lock 111 905801 ....... bees . 1"
       continuation: QL
+      min_conf: 379
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 905 817
+      description: Spring ~ Ignition lock 111 905 801
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 111 905 817 Spring ~ Ignition lock 111 905 801 ....... beens 1"
+      continuation:
       min_conf: 379
   disagreements: []
   confidence: readings agree
@@ -8865,6 +10543,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "- 111 905 819 Contact piece — Ignition lock 111905801 ....... 1"
+      continuation:
+      min_conf: 378
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 905 819
+      description: Contact piece — Ignition lock 111905 801
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 111 905 819 Contact piece — Ignition lock 111905 801 ....... 1"
       continuation:
       min_conf: 378
   disagreements: []
@@ -8931,6 +10622,19 @@ rows:
       text: 54 111 837 219A Key — Ignition (specify key number) ............ 2
       continuation:
       min_conf: 367
+    third:
+      key: 54
+      key_prefix:
+      marker:
+      part_no: 111837 219A
+      description: Key — Ignition (specify key number)
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 54 111837 219A Key — Ignition (specify key number) ............ 2
+      continuation:
+      min_conf: 367
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8995,6 +10699,19 @@ rows:
       text: 55 N 10 8101 Screw, fillister head AM 5X6 DIN 85............ 1
       continuation:
       min_conf: 367
+    third:
+      key: 55
+      key_prefix:
+      marker:
+      part_no: N 108101
+      description: Screw, fillister head AM 5X6 DIN
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 55 N 108101 Screw, fillister head AM 5X6 DIN 85............ 1
+      continuation:
+      min_conf: 368
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9060,6 +10777,19 @@ rows:
       text: "- 211 905851E Steering/ignition lack less lock cylinder see 1 M 56"
       continuation:
       min_conf: 378
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211905 851E
+      description: Steering/ignition lock less lock cylinder
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: M 56
+      text: "- 211905 851E Steering/ignition lock less lock cylinder ......... 1 M 56"
+      continuation:
+      min_conf: 378
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9080,7 +10810,7 @@ rows:
   marker:
   part_no: 211 905 853
   part_no_norm: '211905853'
-  description: Lock cylinder with keys -
+  description: Lock cylinder with keys
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -9123,6 +10853,19 @@ rows:
       applicability_inline: false
       type_and_model: M 56
       text: "~ 211 905 853 Lock cylinder with keys ~ 0.0.2... 0. see eae 1 M 56"
+      continuation:
+      min_conf: 382
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 905853
+      description: Lock cylinder with keys —
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: M 56
+      text: "~ 211 905853 Lock cylinder with keys — ...... 0... sec e ee eneee 1 M 56"
       continuation:
       min_conf: 382
   disagreements: []
@@ -9177,6 +10920,19 @@ rows:
       continuation:
       min_conf: 883
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 905 851 E
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Steering ignition lock 211 905 851 E
+      continuation:
+      min_conf: 883
+    third:
       key:
       key_prefix:
       marker:
@@ -9253,11 +11009,23 @@ rows:
       text: "- 111921149A = Spring washer .........6.c. cc ee cece eee aeeeves 1"
       continuation:
       min_conf: 378
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111821149A
+      description: "= Spring washer"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 111821149A = Spring washer .........0ccsee ee ee everseeeveee 1"
+      continuation:
+      min_conf: 378
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9275,7 +11043,7 @@ rows:
   marker:
   part_no: N 10 237 1
   part_no_norm: N102371
-  description: Bolt, hex. head M BX 12 DIN 933
+  description: Bolt, hex. head M 8X12 DIN 933
   quantity:
   applicability:
   applicability_inline: false
@@ -9319,64 +11087,22 @@ rows:
       text: "© ~ N 102371 — Bolt, hex. head M 8X12 DIN 933"
       continuation:
       min_conf: 17
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '50'
-  cross_edition: not_available
-- id: ill50-9-20-01
-  edition: vw-tpl-1963-08
-  printed_page: 9-20
-  pdf_page: 591
-  row_order: 1
-  key:
-  key_prefix:
-  marker:
-  part_no: 56 45 41 46 48
-  part_no_norm: '5645414648'
-  description: 47 42 21:20
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: "| | =a ="
-  position: ill50-k55
-  position_status: suggested
-  bbox_px:
-  - 708
-  - 2824
-  - 4820
-  - 2987
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-    tesseract:
+    third:
       key:
       key_prefix:
       marker:
-      part_no: 56 45 41 46 48
-      description: 47 42 21:20
-      quantity:
+      part_no: N 102371
+      description: Bolt, hex. head M 8X12 DIN 933
+      quantity: '1'
       applicability:
       applicability_inline: false
-      type_and_model: "| | =a ="
-      text: 56 45 41 46 48 47 42 21:20 71 | | =a =
+      type_and_model:
+      text: é ~ N 102371 Bolt, hex. head M 8X12 DIN 933 ..........00008 1
       continuation:
-      min_conf: 759
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - only_tesseract
-  - bad_shape
+      min_conf: 17
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:

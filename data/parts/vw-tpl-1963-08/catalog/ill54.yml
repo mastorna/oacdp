@@ -4,7 +4,7 @@
 edition:
   id: vw-tpl-1963-08
   title: VW Transporter Parts List 1960-1967 (August 1963)
-  source_file: August 1963 VW Transporter Parts List 1960-1967.pdf
+  source_file: August_1963_VW_Transporter_Parts_List_1960-1967.pdf
   source_sha256: 9ca023e3b7704c381f4f8f21fe8c02e9d993d4c519952de89595786fa95611a9
 illustration:
   number: '54'
@@ -24,9 +24,9 @@ illustration:
     - 628
     - 629
 conventions:
-  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4). No AI or person reading.'
+  made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4; third = tesseract 5 on the page enlarged 1.5 times, used only to break ties). No AI or person reading.'
   part_no: the chosen reading's part number with the book's usual spacing ("211 609 237 C") when its shape is recognised, otherwise as read; each reading's raw text is in readings
-  confidence: '"readings agree" or "needs checking"; computed only from the two machine readings and the part-number shape rules'
+  confidence: '"readings agree" or "needs checking"; computed only from the machine readings and the part-number shape rules. Where the two main readings differ and the third reads a field as one of them, two of three agree and that value is used (reason third_reading_decided)'
   cross_edition: 'Main Group 6 only: whether the part number also appears in tesseract''s reading of the site''s 1958-67 scans. Not found does not mean wrong.'
   position: 'suggested: a keyed row starts a position; following rows without a key join it'
   status: unverified until a person confirms or corrects the row
@@ -237,9 +237,9 @@ positions:
   label: Key 42
   key: 42
   status: suggested
-- id: ill54-k43
-  label: Key 43
-  key: 43
+- id: ill54-k72
+  label: Key 72
+  key: 72
   status: suggested
 - id: ill54-k44
   label: Key 44
@@ -252,6 +252,10 @@ positions:
 - id: ill54-k46
   label: Key 46
   key: 46
+  status: suggested
+- id: ill54-k47
+  label: Key 47
+  key: 47
   status: suggested
 - id: ill54-k48
   label: Key 48
@@ -300,7 +304,7 @@ rows:
   marker:
   part_no: 211 943 111
   part_no_norm: '211943111'
-  description: Housing - Ucence plate llght
+  description: Housing - Licence plate light
   quantity: '1'
   applicability: |-
     (for Germany only)
@@ -356,6 +360,23 @@ rows:
       continuation: |-
         (for Germany only)
         up to Chassis No. 20 — 117 901
+      min_conf: 379
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 943 111
+      description: Housing -- Licence plate lighf
+      quantity: '1'
+      applicability: |-
+        (for Germany only)
+        up to Chassis No. 20 — 117 904
+      applicability_inline: false
+      type_and_model:
+      text: "- 211 943 111 Housing -- Licence plate lighf .................. 1"
+      continuation: |-
+        (for Germany only)
+        up to Chassis No. 20 — 117 904
       min_conf: 379
   disagreements: []
   confidence: readings agree
@@ -427,6 +448,19 @@ rows:
       text: "~ 211945315A — Lens — Licence plate light .............020s000- 1"
       continuation: from Chassis No. 20-041 712 up to 351 735
       min_conf: 377
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211945315A
+      description: Lens — Licence plate light
+      quantity: '1'
+      applicability: from Chassis No. 20 —-041 712 up to 351 735
+      applicability_inline: false
+      type_and_model:
+      text: _ 211945315A Lens — Licence plate light .............6---005- 1
+      continuation: from Chassis No. 20 —-041 712 up to 351 735
+      min_conf: 377
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -494,11 +528,23 @@ rows:
       text: 1 211943121 — Lens ~ Licence plate light ...... becca eee eeeee 1
       continuation: from Chassis No. 351 736
       min_conf: 372
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 1
+      key_prefix:
+      marker:
+      part_no: 211943121 C
+      description: "— Lens — Licence plate light"
+      quantity: '1'
+      applicability: from Chassis No. 351 736
+      applicability_inline: false
+      type_and_model:
+      text: 1 211943121 C — Lens — Licence plate light ..................45. 1
+      continuation: from Chassis No. 351 736
+      min_conf: 373
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -565,6 +611,19 @@ rows:
       type_and_model:
       text: 2 N 113672 Tapping screw, cheese head B 3.59.5 DIN 7971 2
       continuation: galvanized
+      min_conf: 374
+    third:
+      key: 2
+      key_prefix:
+      marker:
+      part_no: N 113672
+      description: Tapping screw, cheese head B 3.5%9.5 DIN 7971
+      quantity: '2'
+      applicability: galvanized |
+      applicability_inline: false
+      type_and_model:
+      text: 2 N 113672 Tapping screw, cheese head B 3.5%9.5 DIN 7971 2
+      continuation: galvanized |
       min_conf: 374
   disagreements: []
   confidence: readings agree
@@ -633,6 +692,19 @@ rows:
       text: "— ~ 211 943131B Packing (for Germany only) ..........--..-.26- 1"
       continuation: "; up to Chassis No. 20 - 117 901"
       min_conf: 106
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 943131B
+      description: Packing (for Germany only)
+      quantity: '1'
+      applicability: up to Chassis No. 20 -- 117 901
+      applicability_inline: false
+      type_and_model:
+      text: "— ~ 211 943131B Packing (for Germany only) .................-- 1"
+      continuation: up to Chassis No. 20 -- 117 901
+      min_conf: 106
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -695,6 +767,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 3 211 943131 C = Gasket — Licence plate light (for USA only) ..... 1
+      continuation:
+      min_conf: 371
+    third:
+      key: 3
+      key_prefix:
+      marker:
+      part_no: 211 943131 C
+      description: Gasket — Licence plate light (for USA only)
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 3 211 943131 C Gasket — Licence plate light (for USA only) ..... 1
       continuation:
       min_conf: 371
   disagreements: []
@@ -764,11 +849,23 @@ rows:
       text: "— 214.943 145 Base plate up to Chassis No. 20-041 711 ....... 1"
       continuation: "(for Germany only)"
       min_conf: 371
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 943 145
+      description: Base plate
+      quantity: '1'
+      applicability: up to Chassis No. 20 ~041 711 bevenes
+      applicability_inline: true
+      type_and_model:
+      text: "- 211 943 145 Base plate up to Chassis No. 20 ~041 711 bevenes 1"
+      continuation: "(for Germany only)"
+      min_conf: 371
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -831,6 +928,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "° - 211 943 161 Bulb holder ~ Licence plate light (for USA only) 1"
+      continuation: up to Chassis No. 351 735
+      min_conf: 127
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 943 161
+      description: Bulb holder — Licence plate light (for USA only)
+      quantity: '1'
+      applicability: up to Chassis No. 351 735
+      applicability_inline: false
+      type_and_model:
+      text: "° - 211 943 161 Bulb holder — Licence plate light (for USA only) 1"
       continuation: up to Chassis No. 351 735
       min_conf: 127
   disagreements: []
@@ -910,6 +1020,23 @@ rows:
         (for Germany only)
         up to Chassis No. 20 ~ 117 901
       min_conf: 368
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 943161 A
+      description: Bulb holder — Licence plate light
+      quantity: '1'
+      applicability: |-
+        (for Germany only)
+        up to Chassis No. 20 ~ 117 904
+      applicability_inline: false
+      type_and_model:
+      text: "- 211 943161 A Bulb holder — Licence plate light ............... 1"
+      continuation: |-
+        (for Germany only)
+        up to Chassis No. 20 ~ 117 904
+      min_conf: 368
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -981,6 +1108,23 @@ rows:
         trom Chassis No. 351 736
         —
       min_conf: 366
+    third:
+      key: 4
+      key_prefix:
+      marker:
+      part_no: 211943161 C
+      description: Bulb holder — Licence plate light
+      quantity: '1'
+      applicability: |-
+        from Chassis No. 351 736
+        —
+      applicability_inline: false
+      type_and_model:
+      text: 4 211943161 C Bulb holder — Licence plate light .............. 1
+      continuation: |-
+        from Chassis No. 351 736
+        —
+      min_conf: 366
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1045,6 +1189,19 @@ rows:
       text: "- N 177191 Bulb G 6 V 10 W DIN 72 601 ...............-. 1"
       continuation:
       min_conf: 365
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N177191
+      description: Bulb G 6 V 10 W DIN 72601
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- N177191 Bulb G 6 V 10 W DIN 72601 ...............-. 1"
+      continuation:
+      min_conf: 366
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1109,6 +1266,19 @@ rows:
       text: 5 N 17 719 2 Bulb G 12 V 10 W DIN 72 601 ................ . 1
       continuation:
       min_conf: 365
+    third:
+      key: 5
+      key_prefix:
+      marker:
+      part_no: N 17 719 2
+      description: Bulb G 12 V 10 W DIN 72 601
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 5 N 17 719 2 Bulb G 12 V 10 W DIN 72 601 ................. 1
+      continuation:
+      min_conf: 365
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1129,7 +1299,7 @@ rows:
   marker:
   part_no: N 12 121 2
   part_no_norm: N121212
-  description: Shake-proof washer A 4.3 DIN 6797 galvanized •.
+  description: Shake-proof washer A 4.3 DIN 6797 galvanized
   quantity: '2'
   applicability: ":"
   applicability_inline: false
@@ -1172,6 +1342,19 @@ rows:
       type_and_model:
       text: "~ N121212 Shake-proof washer A 4.3 DIN 6797 galvanized .. 2"
       continuation: ":"
+      min_conf: 365
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N121212
+      description: Shake-proof washer A 4.3 DIN 6797 galvanized
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "~ N121212 Shake-proof washer A 4.3 DIN 6797 galvanized .. 2"
+      continuation:
       min_conf: 365
   disagreements: []
   confidence: readings agree
@@ -1250,6 +1433,23 @@ rows:
         (for Germany only)
         up to Chassis No. 20-117 901
       min_conf: 363
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 111721
+      description: Wing nut M4 DIN 315
+      quantity: '2'
+      applicability: |-
+        (for Germany only)
+        up to Chassis No. 20 — 117 901
+      applicability_inline: false
+      type_and_model:
+      text: "- N 111721 Wing nut M4 DIN 315.................-0eeeee 2"
+      continuation: |-
+        (for Germany only)
+        up to Chassis No. 20 — 117 901
+      min_conf: 363
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1313,6 +1513,19 @@ rows:
       type_and_model:
       text: 6 211 943165B Rubber cap ~ License plate light ..... betes eeees 1
       continuation: "(for USA only)"
+      min_conf: 362
+    third:
+      key: 6
+      key_prefix:
+      marker:
+      part_no: 211 943165B
+      description: Rubber cap ~ License plate light
+      quantity: '1'
+      applicability: 7 (for USA only)
+      applicability_inline: false
+      type_and_model:
+      text: 6 211 943165B Rubber cap ~ License plate light ............... 1
+      continuation: 7 (for USA only)
       min_conf: 362
   disagreements: []
   confidence: readings agree
@@ -1388,12 +1601,27 @@ rows:
         (for Germany only)
         up to Chassis No. 20 ~ 117 901
       min_conf: 362
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 261829577 A
+      description: Rubber buffer
+      quantity: '2'
+      applicability: |-
+        (for Germany only)
+        up to Chassis No. 20 ~ 117 901
+      applicability_inline: false
+      type_and_model: 261-264
+      text: "- 261829577 A Rubber buffer .......... cece ee cee cence 2 =. 261-264"
+      continuation: |-
+        (for Germany only)
+        up to Chassis No. 20 ~ 117 901
+      min_conf: 362
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1468,6 +1696,23 @@ rows:
         {for Germany only)
         up to Chassis No. 20 — 117 901
       min_conf: 278
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 107241
+      description: Screw, cheese head AM 5X40 DIN 84 galvanized
+      quantity: '2'
+      applicability: |-
+        (for Germany only)
+        up to Chassis No. 20 — 117 901
+      applicability_inline: false
+      type_and_model: 261-264
+      text: "- N 107241 Screw, cheese head AM 5X40 DIN 84 galvanized 2 261-264"
+      continuation: |-
+        (for Germany only)
+        up to Chassis No. 20 — 117 901
+      min_conf: 278
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1530,6 +1775,19 @@ rows:
       applicability_inline: false
       type_and_model: 271-274
       text: '7 271: 943311 Light — Red cross (Greek cross) ...........00005 «14 271-274'
+      continuation:
+      min_conf: 277
+    third:
+      key: 7
+      key_prefix:
+      marker:
+      part_no: 271 943 311
+      description: Light — Red cross (Greek cross)
+      quantity: '14'
+      applicability:
+      applicability_inline: false
+      type_and_model: 271-274
+      text: '7 271: 943 311 Light — Red cross (Greek cross) ...........00022 14 271-274'
       continuation:
       min_conf: 277
   disagreements: []
@@ -1596,6 +1854,19 @@ rows:
       text: "- 271 943 311A —_ Light ~ Red Cross (Maltese cross) .............. 1 271-274"
       continuation:
       min_conf: 277
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 271 943 311A
+      description: "—_ Light — Red Cross (Maltese cross)"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 271-274
+      text: "- 271 943 311A —_ Light — Red Cross (Maltese cross) .............. 1 271-274"
+      continuation:
+      min_conf: 278
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1648,6 +1919,19 @@ rows:
       continuation:
       min_conf: 402
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 271 943 315
+      description: Lens — Red cross light (Greek cross)
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 271-274
+      text: "- 271 943 315 Lens — Red cross light (Greek cross) ........... 1 271-274"
+      continuation:
+      min_conf: 277
+    third:
       key:
       key_prefix:
       marker:
@@ -1724,6 +2008,19 @@ rows:
       text: "- 271 943 315A —_ Lens — Red cross light (Maltese cross) .......... 1 271~274"
       continuation:
       min_conf: 277
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 271 943 315A
+      description: "—_ Lens — Red cross fight (Maltese cross)"
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model: 271-274
+      text: "- 271 943 315A —_ Lens — Red cross fight (Maltese cross) .......... 4 271-274"
+      continuation:
+      min_conf: 278
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1790,11 +2087,23 @@ rows:
       text: "~ N 17 731 4 Bulb R 6 V 18 W DIN 72601 ...........00...2. 1 271—274 o"
       continuation: "~"
       min_conf: 276
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 17 731 1
+      description: Bulb R 6 V 18 W DIN 72601
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 271~274 ~,
+      text: "- N 17 731 1 Bulb R 6 V 18 W DIN 72601 ...........-.. 00 ae 1 271~274 ~,"
+      continuation:
+      min_conf: 276
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1856,6 +2165,19 @@ rows:
       text: "- N 17.731 2 Bulb R 12 V 18 W DIN 72401 ................. 1 271-274"
       continuation: "|"
       min_conf: 275
+    third:
+      key: 18
+      key_prefix:
+      marker:
+      part_no: '7260100000'
+      description:
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: NDT ~
+      text: ". N17.7312 Bulb R12V 18 WDIN 72601-00000... 1 NDT ~"
+      continuation:
+      min_conf: 246
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1918,6 +2240,19 @@ rows:
       applicability_inline: false
       type_and_model: 271-274
       text: 8 21 943 321 Ferrule — Red cross light sree eteees beceeenece 1 271-274
+      continuation:
+      min_conf: 276
+    third:
+      key: 21
+      key_prefix:
+      marker:
+      part_no: 943 321
+      description: Ferrule — Red cross light
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 271~274
+      text: a 21 943 321 Ferrule — Red cross light ...... vente Lecseeseee 1 271~274
       continuation:
       min_conf: 276
   disagreements:
@@ -1987,6 +2322,19 @@ rows:
       text: "~. 271 943 337 Bulb socket -- Red cross light ...........--0e0ee 1 271~274"
       continuation:
       min_conf: 286
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 271 943 937
+      description: Buib socket ~ Red cross light
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 271~274
+      text: om 271 943 937 Buib socket ~ Red cross light ................6. 1 271~274
+      continuation:
+      min_conf: 231
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2062,6 +2410,23 @@ rows:
         (for Austria only)
         up fo Chassis No. 216 190 000 -
       min_conf: 274
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 943 381
+      description: Change-over relay 6 V — License plate light veneer
+      quantity: '1'
+      applicability: |-
+        (for Austria only) :
+        up to Chassis No. 216 190 000 -
+      applicability_inline: false
+      type_and_model: M 30
+      text: _ 111 943 381 Change-over relay 6 V — License plate light veneer 1 M 30
+      continuation: |-
+        (for Austria only) :
+        up to Chassis No. 216 190 000 -
+      min_conf: 250
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2126,6 +2491,23 @@ rows:
       type_and_model:
       text: "- . 111943 383 Change-over relay 12 V — License plate light ... 1 M 30"
       continuation: ": (for Austria only)"
+      min_conf: 274
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111943 383
+      description: Change-over relay 12 V — License plate light
+      quantity: '1'
+      applicability: |-
+        |
+        (for Austria only)
+      applicability_inline: false
+      type_and_model: M 30
+      text: "- | 111943 383 Change-over relay 12 V — License plate light ... 1 M 30"
+      continuation: |-
+        |
+        (for Austria only)
       min_conf: 274
   disagreements: []
   confidence: readings agree
@@ -2195,6 +2577,19 @@ rows:
       text: M 620 and from Chassis No. 217 000 001
       continuation:
       min_conf: 728
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '620'
+      description: and
+      quantity:
+      applicability: from Chassis No. 217 000 001
+      applicability_inline: true
+      type_and_model:
+      text: M 620 and from Chassis No. 217 000 001
+      continuation:
+      min_conf: 729
   disagreements:
   - part_no
   confidence: needs checking
@@ -2262,6 +2657,19 @@ rows:
       text: 261 945061 A Socket 7 pole 1 M208
       continuation:
       min_conf: 480
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 261945061A
+      description: Socket7 pole
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: M208
+      text: 261945061A Socket7 pole ........... ccc eee eeeeccseeesees = 64) M208
+      continuation:
+      min_conf: 568
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2327,6 +2735,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 9 211945071 A Tail light Pe ee ee er er)
+      continuation: up to Chassis No. 351 735
+      min_conf: 355
+    third:
+      key: 9
+      key_prefix:
+      marker:
+      part_no: 221945071A
+      description: Taillight
+      quantity: '2'
+      applicability: up to Chassis No. 351 735
+      applicability_inline: false
+      type_and_model:
+      text: 9 221945071A Taillight ...........cccecceeeccceecceuevceene 2
       continuation: up to Chassis No. 351 735
       min_conf: 355
   disagreements: []
@@ -2403,6 +2824,19 @@ rows:
         S, from Chassis No. 351 736 up to 802 985
         :
       min_conf: 2
+    third:
+      key: 10
+      key_prefix:
+      marker:
+      part_no: 211945 117
+      description: 7 Rim for combination stop/tail light ee
+      quantity:
+      applicability: from Chassis No. 351 736 up to 802 985
+      applicability_inline: false
+      type_and_model:
+      text: 10 211.945 117 7 Rim for combination stop/tail light ee
+      continuation: from Chassis No. 351 736 up to 802 985
+      min_conf: 345
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2481,6 +2915,23 @@ rows:
         , (for USA only)
         from Chassis No. 802 986
       min_conf: 339
+    third:
+      key: 41
+      key_prefix:
+      marker:
+      part_no: 241945117B
+      description: ". Rim for combination | stop/tail light"
+      quantity: '2'
+      applicability: |-
+        (for USA only)
+        from Chassis No. 802 986
+      applicability_inline: false
+      type_and_model: M24 '
+      text: "“41 —-241.945117B . Rim for combination | stop/tail light ............. 2 M24 '"
+      continuation: |-
+        (for USA only)
+        from Chassis No. 802 986
+      min_conf: 334
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2545,6 +2996,19 @@ rows:
       text: 12-211. 945185A — Screw for rims 211 945 117/B ..... 2... cece eee . 4
       continuation:
       min_conf: 419
+    third:
+      key: 12
+      key_prefix:
+      marker:
+      part_no: 241945185A
+      description: "= Screw for rims 211945 117/B"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 12 241.945185A = Screw for rims 211945 117/B ...........000eeee A
+      continuation:
+      min_conf: 360
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2609,12 +3073,23 @@ rows:
       text: 13211945191 Gasket (rubber) — Tail light 211945071A ...... 2
       continuation:
       min_conf: 484
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 13
+      key_prefix:
+      marker:
+      part_no: '211945191'
+      description: Gasket (rubber) — Tail light 211945071A
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 13 211945191 Gasket (rubber) — Tail light 211945071A ...... 2
+      continuation:
+      min_conf: 347
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2674,6 +3149,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: 14 211 945 195 Mounting bracket — Tail light 211 945071A .... 2
+      continuation:
+      min_conf: 346
+    third:
+      key: 14
+      key_prefix:
+      marker:
+      part_no: '211945195'
+      description: Mounting bracket — Tail light 211945071A
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 14 211945195 Mounting bracket — Tail light 211945071A .... 2
       continuation:
       min_conf: 346
   disagreements: []
@@ -2740,6 +3228,19 @@ rows:
       text: 15 N107221 Screw, cheese head AM 5X35 DIN 84..... eee A
       continuation:
       min_conf: 363
+    third:
+      key: 15
+      key_prefix:
+      marker:
+      part_no: N 107224
+      description: Screw, cheese head AM 5X35 DIN
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 15 N 107224 Screw, cheese head AM 5X35 DIN 84.......... 4
+      continuation:
+      min_conf: 363
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2804,6 +3305,19 @@ rows:
       text: 16 N177181 Bulb G6V 5W DIN 72608 ...............000e 2
       continuation:
       min_conf: 346
+    third:
+      key: 16
+      key_prefix:
+      marker:
+      part_no: N177181
+      description: Bulb G6V SWDIN 72601
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 16 N177181 Bulb G6V SWDIN 72601 ......... es ceeeeeee 2
+      continuation:
+      min_conf: 345
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2870,6 +3384,19 @@ rows:
       type_and_model:
       text: 17 211 945237B = Reflector for combination stop/tail light ........ 2
       continuation: up to Chassis No. 802 985
+      min_conf: 347
+    third:
+      key: 17
+      key_prefix:
+      marker:
+      part_no: 211 945 237 B
+      description: Reflector for combination stop/tail light
+      quantity: '2'
+      applicability: "| up to Chassis No. 802 985"
+      applicability_inline: false
+      type_and_model:
+      text: 17 211 945 237 B Reflector for combination stop/tail light ........ 2
+      continuation: "| up to Chassis No. 802 985"
       min_conf: 347
   disagreements: []
   confidence: readings agree
@@ -2940,6 +3467,19 @@ rows:
         (for USA only)
         _
       min_conf: 346
+    third:
+      key: 18
+      key_prefix:
+      marker:
+      part_no: 211945237G
+      description: Reflector for combination stop/tail light
+      quantity: '2'
+      applicability: "(for USA only) |"
+      applicability_inline: false
+      type_and_model: M2
+      text: 18 211.945237G__ Reflector for combination stop/tail light .......... 2 M2
+      continuation: "(for USA only) |"
+      min_conf: 346
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3007,6 +3547,24 @@ rows:
       text: 19 211 945 237 F Reflector for combination stop/tail light ......... 2
       continuation: from Chassis No. 802 986 .
       min_conf: 346
+    third:
+      key: 19
+      key_prefix:
+      marker:
+      part_no: 211 945 237F
+      description: "— Reflector for combination stop/tail light Le eeeeeee"
+      quantity: '2'
+      applicability: "| : from Chassis No. 802 986"
+      applicability_inline: false
+      type_and_model: |-
+        ee
+        a
+        |
+      text: 19 211 945 237F — Reflector for combination stop/tail light Le eeeeeee 2 ee
+      continuation: |-
+        | : from Chassis No. 802 986 a
+        |
+      min_conf: 350
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3080,6 +3638,19 @@ rows:
       text: 20 211 945241 A Lens for combination stop/tail light ............. 2
       continuation: "- . up to Chassis No. 802 985"
       min_conf: 345
+    third:
+      key: 20
+      key_prefix:
+      marker:
+      part_no: '241945241'
+      description: "—_ Lens for combination stop/tail light"
+      quantity: '2'
+      applicability: up to Chassis No. 802 985
+      applicability_inline: false
+      type_and_model:
+      text: 20. 241945241 —_ Lens for combination stop/tail light .............. 2
+      continuation: up to Chassis No. 802 985
+      min_conf: 346
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3157,6 +3728,23 @@ rows:
         (for Belgium only)
         up to Chassis No. 802 985
       min_conf: 116
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211945241B
+      description: Lens for combination stop/tail light
+      quantity: '2'
+      applicability: |-
+        | (for Belgium only)
+        up to Chassis No. 802 985
+      applicability_inline: false
+      type_and_model:
+      text: "~ 211945241B Lens for combination stop/tail light.............. 2"
+      continuation: |-
+        | (for Belgium only)
+        up to Chassis No. 802 985
+      min_conf: 360
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3221,6 +3809,19 @@ rows:
       type_and_model: M24
       text: 21 211945241 C Lens for combination stop/tail light ............. 2 M24
       continuation: "(for USA only)"
+      min_conf: 342
+    third:
+      key: 21
+      key_prefix:
+      marker:
+      part_no: 211945241 C
+      description: Lens for combination stop/tail light
+      quantity: '2'
+      applicability: "| (for USA only) |"
+      applicability_inline: false
+      type_and_model: M264
+      text: 21. 211945241 C Lens for combination stop/tail light .............. 2 M264
+      continuation: "| (for USA only) |"
       min_conf: 342
   disagreements: []
   confidence: readings agree
@@ -3295,6 +3896,19 @@ rows:
         from Chassis No. 802 986
         ;,
       min_conf: 345
+    third:
+      key: 22
+      key_prefix:
+      marker:
+      part_no: 211945241D
+      description: "—_ Lens for combination stop/tail light"
+      quantity: '2'
+      applicability: ". ;, from Chassis No. 802 986"
+      applicability_inline: false
+      type_and_model:
+      text: 22 211945241D —_ Lens for combination stop/tail light ............. 2 -
+      continuation: ". ;, from Chassis No. 802 986"
+      min_conf: 345
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3359,6 +3973,19 @@ rows:
       text: ", 2B N 141181 Screw, fillister head AM 4X28 DIN 7985 ......."
       continuation:
       min_conf: 178
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N141181
+      description: Screw, fillister head AM 4X28 DIN 7985
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 2B N141181 Screw, fillister head AM 4X28 DIN 7985 ....... 4
+      continuation:
+      min_conf: 269
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3426,6 +4053,19 @@ rows:
       text: 211 945 245 Dual seal for combination stop/tail light
       continuation: up to Chassis No. 802 985
       min_conf: 480
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211945245'
+      description: Dual seal for combination stop/tail light
+      quantity: '2'
+      applicability: "| up to Chassis No. 802 985"
+      applicability_inline: false
+      type_and_model:
+      text: 2A 211945245 Dual seal for combination stop/tail light ........ 2
+      continuation: "| up to Chassis No. 802 985"
+      min_conf: 343
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3491,6 +4131,21 @@ rows:
       text: 25 211 945 245 A Dual seal for combination stop/tail light
       continuation: "(for USA only)"
       min_conf: 344
+    third:
+      key: 25
+      key_prefix:
+      marker:
+      part_no: 211 945 245 A
+      description: Dual seal for combination stop/tail light |
+      quantity: '2'
+      applicability: "(for USA only) :"
+      applicability_inline: false
+      type_and_model: |-
+        M24
+        r
+      text: 25-211 945 245 A Dual seal for combination stop/tail light | .........- 2 M24
+      continuation: "(for USA only) : r"
+      min_conf: 416
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3558,12 +4213,27 @@ rows:
       text: 211945245B Dual seal for combination stop/tail light ........ 2
       continuation: from Chassis No. 802 986
       min_conf: 512
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 26
+      key_prefix:
+      marker:
+      part_no: 211945 245B
+      description: Dual seal for combination stop/tail light
+      quantity: '2'
+      applicability: |-
+        | from Chassis No. 802 986
+        WN
+      applicability_inline: false
+      type_and_model:
+      text: 26 211945 245B Dual seal for combination stop/tail light ........ 2
+      continuation: |-
+        | from Chassis No. 802 986
+        WN
+      min_conf: 268
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3625,6 +4295,19 @@ rows:
       text: "- N 17 737 1 Bulb S 6 V 5/18 W DIN 72601 ........-00 eee 2"
       continuation: for. combination stop/tail light
       min_conf: 300
+    third:
+      key: 17
+      key_prefix:
+      marker:
+      part_no: '7371'
+      description: Bulb S 6 V 5/18 W DIN 72601
+      quantity: '2'
+      applicability: _ for. combination stop/tail light
+      applicability_inline: false
+      type_and_model:
+      text: "= 17 7371 Bulb S 6 V 5/18 W DIN 72601 ........ cc eee ees 2"
+      continuation: _ for. combination stop/tail light
+      min_conf: 292
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3704,6 +4387,23 @@ rows:
         for combination stop/tail light
         up to Chassis No. 216 190 000
       min_conf: 299
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N177372
+      description: Bulb S12 V 5/18 WDIN 72601
+      quantity: '2'
+      applicability: |-
+        for combination stop/tail light
+        up to Chassis No. 216 190 000
+      applicability_inline: false
+      type_and_model:
+      text: "- —-N177372 Bulb S12 V 5/18 WDIN 72601 ................ | 2 M620"
+      continuation: |-
+        for combination stop/tail light
+        up to Chassis No. 216 190 000
+      min_conf: 300
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3772,6 +4472,19 @@ rows:
       text: 27 N177382 = Bulb SL 12 V 5/21 W DIN 72 601 ............... 2
       continuation: from Chassis No. 217 000 001
       min_conf: 290
+    third:
+      key: 17
+      key_prefix:
+      marker:
+      part_no: '7382'
+      description: Bulb SL 12 V 5/21 W DIN 72 601
+      quantity: '2'
+      applicability: from Chassis No. 217 000 001 —
+      applicability_inline: false
+      type_and_model:
+      text: 27 N17 7382 Bulb SL 12 V 5/21 W DIN 72 601 ............... 2
+      continuation: from Chassis No. 217 000 001 —
+      min_conf: 290
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3836,6 +4549,19 @@ rows:
       text: "- N 17 7311 Bulb R 6 V 18 W DIN 72601 ............-..... 2"
       continuation: for combination stop/tail light
       min_conf: 298
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 177311
+      description: Bulb R 6 V 18 W DIN 72601
+      quantity: '2'
+      applicability: oo for combination stop/tail light
+      applicability_inline: false
+      type_and_model:
+      text: "= N 177311 Bulb R 6 V 18 W DIN 72601 ............-..... 2"
+      continuation: oo for combination stop/tail light
+      min_conf: 284
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3919,6 +4645,23 @@ rows:
         up fo Chassis No. 216 190 000
         .
       min_conf: 227
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 177312
+      description: BulbR 12V 18 WDIN 72601
+      quantity: '2'
+      applicability: |-
+        ; for combination stop/tail light
+        up to Chassis No. 216 190 000
+      applicability_inline: false
+      type_and_model: "—"
+      text: lo N 177312 BulbR 12V 18 WDIN 72601 ...........0.0008 2 M620 —
+      continuation: |-
+        ; for combination stop/tail light
+        up to Chassis No. 216 190 000
+      min_conf: 266
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3939,7 +4682,7 @@ rows:
   marker:
   part_no: N 17 732 2
   part_no_norm: N177322
-  description: ". Bulb RL 12 V 21 W DIN 72 601"
+  description: Bulb RL 12 V 21 W DIN 72 601
   quantity: '2'
   applicability: |-
     for combination stop/tail light
@@ -3993,6 +4736,23 @@ rows:
         . . for combination stop/tail light
         from Chassis No. 217 000001
       min_conf: 253
+    third:
+      key: 28
+      key_prefix:
+      marker:
+      part_no: '177322'
+      description: Bulb RL12V21 WDIN 72601
+      quantity: '2'
+      applicability: |-
+        7 os for combination stop/tail light
+        from Chassis No. 217 000 001
+      applicability_inline: false
+      type_and_model:
+      text: 28 = sN 177322 Bulb RL12V21 WDIN 72601 ..........0:.0005 | 2
+      continuation: |-
+        7 os for combination stop/tail light
+        from Chassis No. 217 000 001
+      min_conf: 245
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4057,6 +4817,19 @@ rows:
       text: "“99 N 185002 Reflector ...... 00... cceecescseeeeseeeeesenee 2"
       continuation: ";"
       min_conf: 286
+    third:
+      key: 18
+      key_prefix:
+      marker:
+      part_no: '5002'
+      description: "| Reflector oo"
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 29 N18 5002 | Reflector oo... ccc leccsaceessceseeeeeeeeeeee 2
+      continuation:
+      min_conf: 271
   disagreements:
   - key
   confidence: needs checking
@@ -4123,6 +4896,19 @@ rows:
       text: "= 30 211 945 309 Housing — Stop and licence plate fight ......... 1"
       continuation:
       min_conf: 209
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 300211 a 945
+      description: 309 - | Housing — Stop and licence plate light
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 300-211. a 945 309 - | Housing — Stop and licence plate light ......... | 1
+      continuation:
+      min_conf: 339
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4175,6 +4961,19 @@ rows:
       text: a up fo“Chassis No. 351 735
       continuation:
       min_conf: 263
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '351735'
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: a up fo°Chassis No. 351735
+      continuation:
+      min_conf: 261
   disagreements:
   - part_no
   confidence: needs checking
@@ -4245,6 +5044,21 @@ rows:
       text: _ 211 945 309A = Housing ~ Stop and licence plate light ......... 1
       continuation: "(for USA only) up to Chassis No. 351 735"
       min_conf: 280
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211945309 A
+      description: Housing — Stop and licence plate lighf
+      quantity: '1'
+      applicability: Zz | = (for USA only) up to Chassis No. 351735
+      applicability_inline: false
+      type_and_model:
+      text: "= 211945309 A Housing — Stop and licence plate lighf ......... 1"
+      continuation: |-
+        .
+        Zz | = (for USA only) up to Chassis No. 351735
+      min_conf: 289
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4312,6 +5126,19 @@ rows:
       text: "- 211945315 Lens — Licence plate light .............-.0000, 1"
       continuation: up to Chassis No. 20-041 711
       min_conf: 293
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 945 315
+      description: Lens — Licence plate light
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "~ 211 945 315 Lens — Licence plate light ................5206, 1"
+      continuation:
+      min_conf: 294
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4332,7 +5159,7 @@ rows:
   marker:
   part_no: 211 945 315 A
   part_no_norm: 211945315A
-  description: Lens - Liceryce plate light
+  description: Lens - Licence plate light
   quantity: '1'
   applicability: from Chassis No. 20- 041 712 up to 351 735
   applicability_inline: false
@@ -4382,6 +5209,19 @@ rows:
       text: 31 211945315A Lens — Licence plate light ...........0cceeeeeee 1
       continuation: from Chassis No. 20-041 712 up to 351 735 a
       min_conf: 287
+    third:
+      key: 34
+      key_prefix:
+      marker:
+      part_no: 211945315A
+      description: oe Lens _ — Licence plate light
+      quantity: '1'
+      applicability: "- from Chassis No. 20— 041 712 up to 351 735 |"
+      applicability_inline: false
+      type_and_model: "- SS,"
+      text: vo, 34 211945315A oe Lens _ — Licence plate light ...........¢....0008. 1
+      continuation: "- from Chassis No. 20— 041 712 up to 351 735 | | - SS,"
+      min_conf: 246
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4444,6 +5284,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: N 11 9542 Screw, countersunk raised head AM 4X12 DIN 91 2
+      continuation: high-polish galvanized
+      min_conf: 448
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 11 9542
+      description: Screw, countersunk raised head AM 4X12 DIN 91.2
+      quantity:
+      applicability: high-polish galvanized
+      applicability_inline: false
+      type_and_model:
+      text: N 11 9542 Screw, countersunk raised head AM 4X12 DIN 91.2
       continuation: high-polish galvanized
       min_conf: 448
   disagreements: []
@@ -4510,6 +5363,19 @@ rows:
       text: 33 N 11 5551 Washer 4.3 DIN 433 2.0... 0.66. cece eee eee 2
       continuation:
       min_conf: 281
+    third:
+      key: 33
+      key_prefix:
+      marker:
+      part_no: N 115551
+      description: Washer 4.3 DIN 433
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 33 N 115551 Washer 4.3 DIN 433 .........6.ceceeeeeeeeeeee 2
+      continuation:
+      min_conf: 260
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4528,8 +5394,8 @@ rows:
   key: 34
   key_prefix:
   marker:
-  part_no: N 11 004 2
-  part_no_norm: N110042
+  part_no: N 14 004 2
+  part_no_norm: N140042
   description: Nut, hex. M 4 DIN 934 galvanized
   quantity: '2'
   applicability:
@@ -4574,11 +5440,23 @@ rows:
       text: 34 N 140042 = Nut, hex. M 4 DIN 934 galvanized ...........45. 2
       continuation:
       min_conf: 282
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 34
+      key_prefix:
+      marker:
+      part_no: N140042
+      description: Nut, hex. M 4 DIN 934 galvanized Loceaveenneens
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 34 N140042 Nut, hex. M 4 DIN 934 galvanized Loceaveenneens 2
+      continuation:
+      min_conf: 282
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4643,6 +5521,21 @@ rows:
       text: "- 211 945 317 Frame ~ Licence plate light ...........0..000... 1"
       continuation: up to Chassis No. 20 —'041 711
       min_conf: 291
+    third:
+      key: 4
+      key_prefix:
+      marker:
+      part_no: '294945317'
+      description: Frame — Licence plate light
+      quantity: '1'
+      applicability: up to Chassis No. 20 —041 711
+      applicability_inline: false
+      type_and_model: |-
+        | oe
+        :
+      text: 4 | 294945317 Frame — Licence plate light ............0ceeeeee 1 | oe
+      continuation: 'up to Chassis No. 20 —041 711 :'
+      min_conf: 270
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4714,6 +5607,21 @@ rows:
       text: 35 211 945 321 - Seal — Stop light lens .............. 0. eee eee 1 2
       continuation: up to Chassis No. 351 735 . .
       min_conf: 281
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211945321'
+      description: "| . Seal — Stop light lens"
+      quantity: '4'
+      applicability: up to Chassis No, 351 735
+      applicability_inline: false
+      type_and_model: |-
+        co _
+        a
+      text: 211945321 | . Seal — Stop light lens ...........ceeceeueeeeeee 4 co _
+      continuation: up to Chassis No, 351 735 a
+      min_conf: 483
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4781,6 +5689,19 @@ rows:
       text: "“36 0 -211.945 323 Packing ......ecscceecccceesccccevecsesuenes 1"
       continuation: up to Chassis No. 351 735 .
       min_conf: 272
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '36241945323'
+      description: "| Packing"
+      quantity: '1'
+      applicability: up to Chassis No. 351 735
+      applicability_inline: false
+      type_and_model: _ , oe
+      text: '36241945323) | Packing: .......ceccceeeceeeseereeeeceeseenes 1 _ , oe'
+      continuation: up to Chassis No. 351 735
+      min_conf: 246
   disagreements:
   - key
   confidence: needs checking
@@ -4850,6 +5771,19 @@ rows:
       text: 211 945 327 Threaded piale up fo Chassis No. 351735 ......
       continuation:
       min_conf: 501
+    third:
+      key: 37
+      key_prefix:
+      marker:
+      part_no: 211 945 327
+      description: Threaded plale up fo Chassis No. 351 735 oo
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ": 37 211 945 327 Threaded plale up fo Chassis No. 351 735 oo..."
+      continuation:
+      min_conf: 18
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4914,12 +5848,23 @@ rows:
       text: 38 N 10 885 1 Screw, fillister head M 4X102 DIN 922 ....... 2
       continuation: "‘ galvanized"
       min_conf: 368
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 38
+      key_prefix:
+      marker:
+      part_no: N 10 885 1
+      description: Screw, fillister head M 4X102 DIN 922
+      quantity: '2'
+      applicability: ". , galvanized"
+      applicability_inline: false
+      type_and_model:
+      text: "‘ 38 N 10 885 1 Screw, fillister head M 4X102 DIN 922 .,..... 2"
+      continuation: ". , galvanized"
+      min_conf: 62
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4984,6 +5929,19 @@ rows:
       text: 39 -241.945331A Lens ~ Stop light (red) ............ccccenneeeee 1
       continuation: up fo Chassis No. 351 735
       min_conf: 368
+    third:
+      key: 39
+      key_prefix:
+      marker:
+      part_no: 241965331A
+      description: Lens ~ Stop light (red) 2.0.2.2
+      quantity: '1'
+      applicability: up to Chassis No. 351 735
+      applicability_inline: false
+      type_and_model:
+      text: 39 -241.965331A Lens ~ Stop light (red) 2.0.2.2... 0. cccecceeees 1
+      continuation: up to Chassis No. 351 735
+      min_conf: 368
   disagreements:
   - part_no
   confidence: needs checking
@@ -5007,7 +5965,7 @@ rows:
   part_no: 211 945 335
   part_no_norm: '211945335'
   description: Frame ~ Stop light lens
-  quantity: '4'
+  quantity: '1'
   applicability: up to Chassis No, 351 735
   applicability_inline: false
   chassis_from:
@@ -5050,16 +6008,23 @@ rows:
       text: 40 211945335 Frame ~ Stop light lens .............c00eeeeaes 4
       continuation: up to Chassis No, 351 735
       min_conf: 367
-  disagreements:
-  - part_no
-  - key
-  - quantity
-  confidence: needs checking
+    third:
+      key: 40
+      key_prefix:
+      marker:
+      part_no: '211945335'
+      description: Frame ~ Stop light lens
+      quantity: '1'
+      applicability: up to Chassis No. 351 735
+      applicability_inline: false
+      type_and_model:
+      text: 40 211945335 Frame ~ Stop light lens ...........-...0000000e 1
+      continuation: up to Chassis No. 351 735
+      min_conf: 367
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  - key_differs
-  - qty_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5123,11 +6088,23 @@ rows:
       text: 41 — N119551 Screw, countersunk raised head AM 415 DIN 91 2
       continuation: chromium plated
       min_conf: 365
-  disagreements:
-  - quantity
-  confidence: needs checking
+    third:
+      key: 41
+      key_prefix:
+      marker:
+      part_no: N119551
+      description: Screw, countersunk raised head AM 4X15 DINS1
+      quantity: '2'
+      applicability: chromium plated
+      applicability_inline: false
+      type_and_model:
+      text: 41 =N119551 Screw, countersunk raised head AM 4X15 DINS1 = 2
+      continuation: chromium plated
+      min_conf: 381
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - qty_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5189,6 +6166,19 @@ rows:
       text: 42 N177311 Bulb R 6 V 18 W DIN 72 601 — Stop light ........ 1
       continuation:
       min_conf: 368
+    third:
+      key: 42
+      key_prefix:
+      marker:
+      part_no: N177311
+      description: Bulb R 6 V 18 W DIN 72601 — Stop light
+      quantity: '10'
+      applicability:
+      applicability_inline: false
+      type_and_model: "|"
+      text: 42 N177311 Bulb R 6 V 18 W DIN 72601 — Stop light........ 10 |
+      continuation:
+      min_conf: 368
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5204,7 +6194,7 @@ rows:
   printed_page: 9-55
   pdf_page: 628
   row_order: 7
-  key: 43
+  key: 72
   key_prefix:
   marker:
   part_no: N 17 723 1
@@ -5218,7 +6208,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill54-k43
+  position: ill54-k72
   position_status: suggested
   bbox_px:
   - 318
@@ -5253,14 +6243,26 @@ rows:
       text: 43 _N177231 Bulb K 6V 10 W DIN 72 604 — Licance plale fight 1
       continuation:
       min_conf: 367
+    third:
+      key: 72
+      key_prefix:
+      marker:
+      part_no: '601'
+      description: "- Licence plate fight"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 43 _N177231 Bulb K 6 V 10 W DIN 72 601 - Licence plate fight 1
+      continuation:
+      min_conf: 367
   disagreements:
   - part_no
-  - key
   confidence: needs checking
   confidence_reasons:
   - part_no_differs
   - bad_shape
-  - key_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5322,6 +6324,19 @@ rows:
       text: Ad 113 945515C Switch — Sfop light .............ccceereeeeeeee 1
       continuation: "|"
       min_conf: 373
+    third:
+      key: 46
+      key_prefix:
+      marker:
+      part_no: '113945515'
+      description: "= Switch — Stop light"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 46 113945515 = Switch — Stop light .............0eeeeeeeeeeeee 1
+      continuation:
+      min_conf: 388
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5386,6 +6401,19 @@ rows:
       text: ". 45 211947107 A Inferior light (metal) ......-0.....22-000cceaeee"
       continuation:
       min_conf: 186
+    third:
+      key: 45
+      key_prefix:
+      marker:
+      part_no: 241 947107A
+      description: Inferior light (metal)
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 45-241. 947107A Inferior light (metal) ............c.ceeeeeseeeee
+      continuation:
+      min_conf: 446
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5448,6 +6476,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "- -N177251 Bulb L6 VS WDIN 72601 ............ceceeeee"
+      continuation:
+      min_conf: 391
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N177251
+      description: Bulb L6 VS WDIN 72601
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: "."
+      text: "- - N177251 Bulb L6 VS WDIN 72601 .........0..0 scree ."
       continuation:
       min_conf: 391
   disagreements: []
@@ -5514,6 +6555,19 @@ rows:
       text: 46 N177252 BulbL 12 V5 W DIN 72601 .........0cc0eeees
       continuation:
       min_conf: 368
+    third:
+      key: 46
+      key_prefix:
+      marker:
+      part_no: N177252
+      description: BulbL 12 V5 W DIN 72601
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 46 N177252 BulbL 12 V5 W DIN 72601 ............e0eee) X
+      continuation:
+      min_conf: 368
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5529,7 +6583,7 @@ rows:
   printed_page: 9-55
   pdf_page: 628
   row_order: 12
-  key: 7
+  key: 47
   key_prefix:
   marker:
   part_no: 211 947 125 A
@@ -5543,7 +6597,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill54-k7
+  position: ill54-k47
   position_status: suggested
   bbox_px:
   - 324
@@ -5578,11 +6632,23 @@ rows:
       text: 47. —-211.947125A Lens — Interior light 211947107/A ..........0..
       continuation:
       min_conf: 370
-  disagreements:
-  - key
-  confidence: needs checking
+    third:
+      key: 47
+      key_prefix:
+      marker:
+      part_no: 211947125A
+      description: Lens — Interior light 211947107/A
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: "|"
+      text: 47, —-.211947125A Lens — Interior light 211947107/A ..........5.. *
+      continuation: "|"
+      min_conf: 376
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - key_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5644,6 +6710,19 @@ rows:
       text: 4B N 113882 Tapping screw, cheese head 8B 4.89.5 DIN 7971 x
       continuation:
       min_conf: 360
+    third:
+      key: 48
+      key_prefix:
+      marker:
+      part_no: N 113882
+      description: Tapping screw, cheese head 8 4.89.5 DIN 7971
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "| 48 N 113882 Tapping screw, cheese head 8 4.89.5 DIN 7971 x"
+      continuation:
+      min_conf: 6
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5664,7 +6743,7 @@ rows:
   marker:
   part_no: 211 947 511
   part_no_norm: '211947511'
-  description: "= Tumbler switch — Interior light"
+  description: Tumbler switch — Interior light
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -5710,12 +6789,23 @@ rows:
       text: 49 211 947511 = Tumbler switch — Interior light .............0065 1 241-216, 231-238,
       continuation:
       min_conf: 369
-  disagreements:
-  - part_no
-  confidence: needs checking
+    third:
+      key: 49
+      key_prefix:
+      marker:
+      part_no: 211 947511
+      description: Tumbler switch — Interior light oo
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: "=. 241-216, 231-238, ;"
+      text: 49 211 947511 Tumbler switch — Interior light oo... .. ce eee eee , 1 =. 241-216, 231-238, ;
+      continuation:
+      min_conf: 369
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5733,7 +6823,7 @@ rows:
   marker:
   part_no: '271274'
   part_no_norm: '271274'
-  description: A .
+  description: A
   quantity:
   applicability:
   applicability_inline: false
@@ -5765,6 +6855,19 @@ rows:
       text: A . 271-274
       continuation:
       min_conf: 98
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '271274'
+      description: KO | |
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 271-274
+      text: KO | | 271-274
+      continuation:
+      min_conf: 122
   disagreements:
   - part_no
   confidence: needs checking
@@ -5834,6 +6937,23 @@ rows:
       text: "~ 241. 947511 B Tumbler switch ~ Interior light ...........000-66 1 -224-228, 241, 246"
       continuation: '8 :'
       min_conf: 379
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 241 947511B
+      description: Tumbler switch — Interior fight
+      quantity: '1'
+      applicability: "#"
+      applicability_inline: false
+      type_and_model: |-
+        221-228, 241, 244
+        .
+      text: "- 241 947511B Tumbler switch — Interior fight 2... .cccceneeeeee 1 221-228, 241, 244"
+      continuation: |-
+        #
+        .
+      min_conf: 379
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5896,6 +7016,19 @@ rows:
       applicability_inline: false
       type_and_model: 271-274
       text: ": - 271 947 511A = Tumbler switch 6 V — Interior light ........,.... 1 271-274"
+      continuation:
+      min_conf: 126
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 271947511A
+      description: Tumbler switch 6 V — Interior light
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: 271«274
+      text: ": - 271947511.A Tumbler switch 6 V — Interior light ........,.... 1 271«274"
       continuation:
       min_conf: 126
   disagreements: []
@@ -5962,6 +7095,19 @@ rows:
       text: "- 271 947513 Tumbler switch 12 V ~ Interior light ............ 1 271, 274"
       continuation: "~"
       min_conf: 379
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '271947513'
+      description: Tumbler switch 12 V -- Interior light
+      quantity: '1'
+      applicability: "."
+      applicability_inline: false
+      type_and_model: '274,274'
+      text: "- 271947513 Tumbler switch 12 V -- Interior light ............ 1 274,274"
+      continuation: "."
+      min_conf: 379
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5984,7 +7130,7 @@ rows:
   part_no_norm: '620'
   description: and from Chassi$ No. 217 000 001
   quantity:
-  applicability: c., . ! "
+  applicability: from Chassis No, 217 000 001
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -6026,13 +7172,27 @@ rows:
       text: ": M 620 and from Chassis No, 217 000 001"
       continuation: a
       min_conf: 128
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '620'
+      description: and
+      quantity:
+      applicability: from Chassis No, 217 000 001
+      applicability_inline: true
+      type_and_model:
+      text: ": M 620 and from Chassis No, 217 000 001"
+      continuation: |-
+        .
+        ry ,
+      min_conf: 128
   disagreements:
   - part_no
-  - applicability
   confidence: needs checking
   confidence_reasons:
   - bad_shape
-  - applicability_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6100,11 +7260,23 @@ rows:
       text: "‘c - 113947541 Knob, ivory — Tumbler switch ........ ciclesesse 4"
       continuation:
       min_conf: 128
-  disagreements:
-  - quantity
-  confidence: needs checking
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 947 541
+      description: Knob, ivory — Tumbler switch
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 113 947 541 Knob, ivory — Tumbler switch .....-..-0ebeeesee 1"
+      continuation:
+      min_conf: 381
+  disagreements: []
+  confidence: readings agree
   confidence_reasons:
-  - qty_differs
+  - third_reading_decided
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6165,6 +7337,21 @@ rows:
       type_and_model:
       text: "- 114951 111E Horn 6 V (Hella) ............. 0... cece eee eee 1"
       continuation: up to Chassis No. 216 190 000
+      min_conf: 268
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 1499511414 E
+      description: Hom 6 V (Hella)
+      quantity: '1'
+      applicability: up to Chassis No. 216 190 000
+      applicability_inline: false
+      type_and_model: |-
+        oo
+        .
+      text: "~ 1499511414 E Hom 6 V (Hella) ...........20c0cececceeeeneee 1 oo"
+      continuation: up to Chassis No. 216 190 000 .
       min_conf: 268
   disagreements:
   - part_no
@@ -6231,6 +7418,19 @@ rows:
       type_and_model:
       text: "- 111951111 H Horn 6 V (Bosch) ...... cece cc eee eee eee 1"
       continuation: up to Chassis No. 216 190 000
+      min_conf: 267
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111951111 H
+      description: "~~ Horn 6 V (Bosch)"
+      quantity: '1'
+      applicability: "| up to Chassis No. 216 190 000"
+      applicability_inline: false
+      type_and_model:
+      text: "- 111951111 H ~~ Horn 6 V (Bosch) .........-. icsececeeseeeeeee 1"
+      continuation: "| up to Chassis No. 216 190 000"
       min_conf: 267
   disagreements: []
   confidence: readings agree
@@ -6300,6 +7500,19 @@ rows:
       text: 50. 113 951113A Horn 12 V (Hella) ....cecceee cee eeeceeeeeeees 1
       continuation: from Chassis No. 217 000 001
       min_conf: 259
+    third:
+      key: 50
+      key_prefix:
+      marker:
+      part_no: 113951113A
+      description: Horn 12 V (Hella)
+      quantity: '1'
+      applicability: from Chassis No. 217 000 001
+      applicability_inline: false
+      type_and_model:
+      text: 50 113951113A Horn 12 V (Hella) ........... cee eee eee es 1
+      continuation: from Chassis No. 217 000 001
+      min_conf: 259
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6367,6 +7580,19 @@ rows:
       text: "- 211 951 185 Bracket — Horn up to Chassis No. 20-117 901 ... 1"
       continuation:
       min_conf: 267
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 951 185
+      description: Bracket —- Horn
+      quantity: '1'
+      applicability: up to Chassis No. 20-117 901
+      applicability_inline: true
+      type_and_model:
+      text: "- 211 951 185 Bracket —- Horn up to Chassis No. 20-117 901 ... 1"
+      continuation:
+      min_conf: 267
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6431,6 +7657,19 @@ rows:
       text: 51 111951195A Grommet — Horn ........... ccc ccc ence e ce eaces 2
       continuation: "~"
       min_conf: 255
+    third:
+      key: 51
+      key_prefix:
+      marker:
+      part_no: 111 951195A
+      description: Grommet — Horn
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: _
+      text: 51-111. 951195A Grommet — Horn ............ cece ec ee eee eeees 2
+      continuation: _
+      min_conf: 337
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6493,6 +7732,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "- N 200911 Grommet .........cccccecseeceeueeeeeeneeeee 1"
+      continuation:
+      min_conf: 267
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 200911
+      description: Grommet
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: _ N 200911 Grommet .........-.--.-00e- Lectececcveeeees 1
       continuation:
       min_conf: 267
   disagreements: []
@@ -6559,6 +7811,19 @@ rows:
       text: 52 'N 120082 Lock washer B 8 DIN 127 galvanized ........... 1
       continuation:
       min_conf: 259
+    third:
+      key: 52
+      key_prefix:
+      marker:
+      part_no: N 120082
+      description: Lock washer B 8 DIN 127 galvanized
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 52 'N 120082 Lock washer B 8 DIN 127 galvanized ........ ed
+      continuation:
+      min_conf: 259
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6623,6 +7888,19 @@ rows:
       text: 53 N 10 3251 Bolt, hex. head BM 8X25 DIN 931 ............. 1
       continuation:
       min_conf: 258
+    third:
+      key: 53
+      key_prefix:
+      marker:
+      part_no: N 10 3251
+      description: Bolt, hex. head BM 8X25 DIN 931
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ".» 53 N 10 3251 Bolt, hex. head BM 8X25 DIN 931 ............. 1"
+      continuation:
+      min_conf: 175
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6690,6 +7968,21 @@ rows:
       text: "- 271951 305A — Buzzer 6 V up to Chassis No. 614455 ........... 1 271-274"
       continuation:
       min_conf: 268
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 271 951 305A
+      description: "~- Buzzer 6 V"
+      quantity: '1'
+      applicability: up to Chassis No. 614455
+      applicability_inline: true
+      type_and_model:
+      text: "- 271 951 305A ~- Buzzer 6 V up to Chassis No. 614455 ........... 1 271-274"
+      continuation: |-
+        (54 271951305B Buzzer6V..............5. ieee teen nen eee wee 1271-274
+        from Chassis No. 614 456 up to 276 190 000
+      min_conf: 269
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6821,6 +8114,19 @@ rows:
       text: "- 271 951 307 Buzzer 12 Vo... cece cece cee cee teen nee eees 1 271-274"
       continuation:
       min_conf: 268
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 271951  307
+      description: Buzzer 12 V oo
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 271.951 | 307 Buzzer 12 V oo... cee eee eee Leceeeeccneeseee 1 271-2746"
+      continuation:
+      min_conf: 268
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6877,6 +8183,19 @@ rows:
       continuation:
       min_conf: 726
     tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: '620'
+      description: and
+      quantity:
+      applicability: from Chassis No. 277 000 001
+      applicability_inline: true
+      type_and_model:
+      text: M 620 and from Chassis No. 277 000 001
+      continuation:
+      min_conf: 726
+    third:
       key:
       key_prefix:
       marker:
@@ -6955,6 +8274,19 @@ rows:
       text: 55 271 951 331A Push button ~ Buzzer .........0 0... ccc cece e ees 2 271-274
       continuation: "~"
       min_conf: 260
+    third:
+      key: 55
+      key_prefix:
+      marker:
+      part_no: 271 951 331A
+      description: Push button ~ Buzzer
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 55 271 951 331A Push button ~ Buzzer ..............4-. Lee eee 2 271-274
+      continuation:
+      min_conf: 260
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7029,6 +8361,23 @@ rows:
         up to Chassis No. 20 — 117 901
         6/50 ~ 2/55 278 grey beige
       min_conf: 269
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113951501 A
+      description: Button — Horn
+      quantity: '1'
+      applicability: |-
+        up to Chassis No. 20 — 117 901
+        6/50 ~ 2/55 278 grey beige
+      applicability_inline: false
+      type_and_model: "~—"
+      text: "- 113951501 A Button — Horn... cee ce ece eee eeee eee eenecee 1 241,246 ~—"
+      continuation: |-
+        up to Chassis No. 20 — 117 901
+        6/50 ~ 2/55 278 grey beige
+      min_conf: 269
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -7097,6 +8446,19 @@ rows:
       text: 56 111951501 A = Button — Horn (black) ........ 0... 0. cece ee ee eee 1 211-238, 261-274
       continuation: from Chassis No. 20 — 117 902
       min_conf: 261
+    third:
+      key: 56
+      key_prefix:
+      marker:
+      part_no: 111951501 A
+      description: Button — Horn (black)
+      quantity: '1'
+      applicability: from Chassis No. 20 — 117 902
+      applicability_inline: false
+      type_and_model: 261-274
+      text: 56 111951501 A Button — Horn (black) ..........0.ceeeeeeeeees 1 244-238, 261-274
+      continuation: from Chassis No. 20 — 117 902
+      min_conf: 261
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7120,13 +8482,10 @@ rows:
   description: Button - Horn
   quantity: '1'
   applicability: |-
-    from Chassis No. 20 - 117 902
+    from Chassis No. 20 ~— 117 902
     3/55 - 466 silver beige
   applicability_inline: false
   chassis_from:
-    printed: 20 - 117 902
-    seq: 117902
-    format: 20-NNN NNN
   chassis_to:
   chassis_ranges:
   option_codes: []
@@ -7170,11 +8529,27 @@ rows:
       text: "- 113 951 501 B Button ~ Horn ..... beeen ener eee es 1 221-228, 241, 244"
       continuation: from Chassis No. 20 ~ 117 902
       min_conf: 270
-  disagreements:
-  - applicability
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 951 501 B
+      description: Button ~ Horn 2.0
+      quantity: '1'
+      applicability: |-
+        from Chassis No. 20 ~— 117 902
+        3/55 - 466 silver beige
+      applicability_inline: false
+      type_and_model: 221-228, 241, 244
+      text: "- 113 951 501 B Button ~ Horn 2.0... .. cee cece cece ten ene 1 221-228, 241, 244"
+      continuation: |-
+        from Chassis No. 20 ~— 117 902
+        3/55 - 466 silver beige
+      min_conf: 270
+  disagreements: []
   confidence: needs checking
   confidence_reasons:
-  - applicability_differs
+  - third_reading_decided
   - colour_date_lines
   status: unverified
   reviewed_by:
@@ -7292,6 +8667,19 @@ rows:
       text: "- N 13 072 1 Stud M'2.6X5 DIN 551 «0... ce ee cee 1"
       continuation:
       min_conf: 278
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 13 0721
+      description: Stud M 2.65 DIN 554
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- N 13 0721 Stud M 2.65 DIN 554 20... eee eee eee 1"
+      continuation:
+      min_conf: 278
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7359,6 +8747,19 @@ rows:
       text: "- 211 951 501 Button — Horn up to Chassis No. 20-117 901 .... 1 211-238, 261-274"
       continuation:
       min_conf: 271
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 951 501
+      description: ". Button — Horn"
+      quantity: '1'
+      applicability: up to Chassis No. 20~-117 901
+      applicability_inline: true
+      type_and_model: 261-274
+      text: "~ 211 951 501 . Button — Horn up to Chassis No. 20~-117 901 .... 1 211-238, 261-274"
+      continuation:
+      min_conf: 271
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7421,6 +8822,19 @@ rows:
       applicability_inline: false
       type_and_model:
       text: "- N 130751 Stud M 4X5 DIN 551 ooo... occ cece cece ee ee 1"
+      continuation:
+      min_conf: 271
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 130751
+      description: Stud M 4X5 DIN 55f oo
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "' N 130751 Stud M 4X5 DIN 55f oo... eee eee eee 1"
       continuation:
       min_conf: 271
   disagreements: []
