@@ -30,9 +30,13 @@ def check(name, root)
   pat = %r{href="((?:#{dirs.map { |d| Regexp.escape(d) }.join('|')})/[^"]+)"}
   linked = html.scan(pat).flatten.uniq
   files = scans.map { |p| p["file"] }
-  errors << "duplicate scans in data" if files.uniq.size != files.size
+  # a corrected row's original link stays a known scan of the original
+  files |= data["pages"].filter_map { |p| p["index_file"] }
+  errors << "duplicate scans in data" if scans.map { |p| p["file"] }.uniq.size != scans.size
   errors << "scans linked in the original but missing from the data: #{linked - files}" if (linked - files).any?
   errors << "pages in the data not linked in the original: #{files - linked}" if (files - linked).any?
+  fixes = data["pages"].count { |p| p["correction"] }
+  notes << "#{fixes} rows use a recorded correction (data/docs/#{name}-corrections.yml)" if fixes.positive?
 
   quick = html[%r{<legend id="quick">.*?</fieldset>}m].scan(pat).flatten
   full = html[%r{<legend id="full">.*?</fieldset>}m]
@@ -42,9 +46,12 @@ def check(name, root)
   notes << "the original's full index lists scans its quick index doesn't: #{fullscans - quick}" if (fullscans - quick).any?
 
   rows = full.scan(%r{<tr>(.*?)</tr>}m).map { |(r)| r.scan(%r{<td[^>]*>(.*?)</td>}m).flatten }.reject(&:empty?)
-  errors << "#{rows.size} full-index rows, #{data['pages'].size} rows in the data" if rows.size != data["pages"].size
-  rows.zip(data["pages"]).each_with_index do |(cells, p), i|
+  # rows added by a recorded correction (an older edition kept as a second page) aren't in the original
+  listed = data["pages"].reject { |p| p["added"] }
+  errors << "#{rows.size} full-index rows, #{listed.size} rows in the data" if rows.size != listed.size
+  rows.zip(listed).each_with_index do |(cells, p), i|
     next unless p
+    p = p.merge("file" => p["index_file"]) if p["index_file"] # corrected: compare with what the index links
     cells = [cells[0], "", cells[1]] if cells.size == 2
     want = { "file" => cells[0][/href="([^"]+)"/, 1], "label" => txt[cells[0]], "kind" => txt[cells[1]], "description" => txt[cells[2]] }
     want.each { |k, v| errors << "row #{i + 1} #{k}: original #{v.inspect}, data #{p[k].inspect}" if v != p[k] }

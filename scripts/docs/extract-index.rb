@@ -133,6 +133,25 @@ module DocIndex
     end
     groups.each { |g| g.delete("sections") if g["sections"].empty? }
     groups.each { |g| g.delete("download") unless g["download"] }
+    # Corrections where the index links the wrong scan, settled on the scans
+    # themselves (data/docs/<name>-corrections.yml). The original's link is
+    # kept in index_file, so the reader can say the index differed.
+    corr_file = File.expand_path("../../data/docs/#{name}-corrections.yml", __dir__)
+    if File.exist?(corr_file)
+      corr = YAML.load_file(corr_file)
+      (corr["corrections"] || []).each do |c|
+        row = pages.find { |p| p["label"] == c["label"] && p["file"] == c["index_file"] } or abort "#{name}: correction #{c['label']}: no row links #{c['index_file']}"
+        row.merge!("file" => c["file"], "slug" => File.basename(c["file"], ".*"), "index_file" => c["index_file"], "correction" => c["evidence"])
+      end
+      (corr["editions"] || []).each do |c|
+        i = pages.index { |p| p["label"] == c["label"] && p["file"] == c["index_file"] } or abort "#{name}: edition #{c['label']}: no row links #{c['index_file']}"
+        row = pages[i]
+        older = row.merge("file" => c["index_file"], "slug" => File.basename(c["index_file"], ".*"), "added" => true,
+                          "description" => "#{row['description']} (older edition)", "correction" => c["evidence"])
+        row.merge!("file" => c["file"], "slug" => File.basename(c["file"], ".*"), "index_file" => c["index_file"], "correction" => c["evidence"])
+        pages.insert(i + 1, older)
+      end
+    end
     # A scan of two facing pages can end one group and start the next, so the
     # original lists it twice (5867part: 021, 185 ...). The later row is kept
     # in the contents and opens the same reader page.
