@@ -41,7 +41,21 @@ module DocsReader
     def destination(dest) = File.join(dest, @dest_rel)
   end
 
+  # A build that can't show a document's page images (e.g. a preview with no
+  # image host for it) keeps the original index page instead of the reader.
+  module KeepOriginal
+    def keep_original(site, name, doc)
+      src = File.join(site.source, doc["source"].sub(%r{\Asrc/}, ""))
+      text = File.read(src)
+      front = YAML.safe_load(text[/\A---\n(.*?)\n---\n/m, 1] || "") || {}
+      pg = Page.new(site, "", "#{name}.html", { "layout" => "default" }.merge(front))
+      pg.content = text.sub(/\A---\n.*?\n---\n/m, "")
+      site.pages << pg
+    end
+  end
+
   class Generator < Jekyll::Generator
+    include KeepOriginal
     safe true
     priority :normal
 
@@ -52,10 +66,17 @@ module DocsReader
       origin = site.config["scans_base_url"] || ""
       origin = "#{origin}/" unless origin.empty? || origin.end_with?("/")
       bases = site.config["docs_images_bases"] || {}
+      skip = site.config["docs_skip"] || []
       docs.each do |name, doc|
+        if skip.include?(name)
+          keep_original(site, name, doc)
+          next
+        end
         base = bases[name] || site.config["docs_images_base"]
         listed = doc["pages"]
-        pages = listed.select { |p| p["file"] } # rows without a scan stay on the home page only
+        # rows without a scan stay on the home page only; a scan listed twice
+        # (the end of one group and the start of the next) gets one reader page
+        pages = listed.select { |p| p["file"] && !p["repeat"] }
         groups = doc["groups"]
         sizes = {}
         img_dir = local && File.join(local, name)
@@ -65,7 +86,9 @@ module DocsReader
         img_for = lambda do |slug|
           if base then "#{base.chomp("/")}/#{name}/#{slug}.webp"
           elsif img_dir && File.exist?(File.join(img_dir, "#{slug}.webp")) then "../#{name}-img/#{slug}.webp"
-          else "../#{pages.find { |x| x['slug'] == slug }['file']}" # the original scan, next to the site (oacdp.org)
+          # the archive's own scan: next to the site on oacdp.org, or at
+          # docs_images_origin (e.g. http://www.oacdp.org/ for a local build)
+          else "#{site.config['docs_images_origin'] || '../'}#{pages.find { |x| x['slug'] == slug }['file']}"
           end
         end
         by_group = pages.group_by { |p| p["group"] }
@@ -91,7 +114,7 @@ module DocsReader
             "index" => i + 1, "total" => total, "group_index" => gi + 1, "group_total" => gp.size,
             "group_pages" => gp, "img" => img_for.call(p["slug"]), "img_w" => w, "img_h" => h, "img_original" => orig_img,
             "original" => "#{origin}#{p['file']}", "download" => g["download"] && "#{origin}#{g['download']['file']}",
-            "kind_label" => doc["kind_label"]
+            "kind_label" => doc["kind_label"], "disclaimer" => doc["disclaimer"]
           }
           pg = Page.new(site, "#{name}-p", "#{p['slug']}.html", data)
           pg.content = "{% include doc-page.html %}"

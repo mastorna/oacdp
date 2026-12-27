@@ -23,6 +23,16 @@
     </nav>
   </div>
 
+  {%- if p.correction %}
+  <p class="dr-fix" role="note">{% if p.added %}Another scan of this page that the archive's index doesn't list. {% else %}The archive's index links a different scan here ({{ p.index_file | split: "/" | last | escape }}). {% endif %}Why this one: {{ p.correction | escape }}. Checked by AI against the printed page numbers, not yet by a person.</p>
+  {%- endif %}
+  {%- if page.disclaimer %}
+  <details class="dr-disclaimer dr-disclaimer-s" role="note">
+    <summary>{{ page.disclaimer.title | escape }} from the original: read before using this manual</summary>
+    {%- for para in page.disclaimer.paragraphs %}<p>{{ para }}</p>{% endfor %}
+  </details>
+  {%- endif %}
+
   <figure class="dr-figure">
     <div class="dr-tools" hidden>
       <button type="button" class="dr-btn" data-z="in" aria-label="Zoom in">+</button>
