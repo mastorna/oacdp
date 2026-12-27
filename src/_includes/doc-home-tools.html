@@ -24,7 +24,7 @@
         <dd>{{ c.roles | join: ", " | escape }}</dd>
         {%- endfor %}
       </dl>
-      {%- assign listp = doc.pages | where: "slug", doc.list.first | first %}
+      {%- assign listp = doc.pages | where: "slug", doc.list.first_scan | first %}
       <p class="dr-first"><a class="st-btn st-btn-red" href="{{ doc.name }}-p/{{ listp.slug }}.html">Open the list of drawings</a></p>
     </aside>
   </header>
