@@ -8,6 +8,9 @@
   <div>
     <span class="pp-kicker">{% if ill.group %}Main group {{ ill.group }}, {{ ill.group_title }}{% else %}Main group not read{% endif %}{% if ill.number %}. Illustration {{ ill.number }}{% endif %}</span>
     <h1>{{ ill.title | default: "Untitled illustration" }}</h1>
+    {%- if ill.title_source contains "page-headings" %}
+    <p class="pp-muted pp-title-src">Title from the {{ ill.title_source | split: ": " | last | escape }}. Read by Claude, not yet checked by a person.</p>
+    {%- endif %}
   </div>
   <div class="pp-title-side">
     <p class="pp-lede">{% if page.drawing %}Drag to move the drawing, pinch or scroll to zoom in. Pick a part to bring it into focus.{% else %}Drag to move the page, scroll or use the buttons to zoom. Pick a part to see it in focus.{% endif %}</p>

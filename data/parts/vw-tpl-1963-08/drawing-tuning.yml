@@ -8,6 +8,7 @@
 #   add_labels:  [[key, x, y]]  add a ring the machine missed, centred on (x, y)
 #   no_shape:    [key]          the machine gave this key the wrong outline
 #   shapes:      {key: [[x, y], ...]}  give the key the outline(s) under these points
+#   list_keys:   [key]          keys printed in the list that its machine reading missed
 #
 # Written by Claude from the page images, on the project owner's request
 # (demo set, 2026-12-25). Not yet confirmed by a person.
@@ -44,3 +45,10 @@ pages:
     drop_labels: [[5, 4089, 1579], [8, 3066, 2741]]
     add_labels: [[45, 4089, 1579], [48, 3066, 2741], [26, 3622, 1606], [12, 4356, 1785]]
     no_shape: [63, 69]
+  667:   # Illustration 58, Jack; Tools; Accessories. VW pasted the drawing in sideways:
+         # its callout numbers read only with the page turned 90 degrees clockwise.
+    turn: 90
+    # keys 2-7 are printed on list page PDF 669 (0-6), but the machine reading of
+    # the list missed them; read by Claude from the page image, 2026-12-26.
+    list_keys: [1, 2, 3, 4, 5, 6, 7]
+    add_labels: [[2, 1340, 1912], [3, 1972, 1920], [5, 2052, 920], [6, 2760, 1924]]

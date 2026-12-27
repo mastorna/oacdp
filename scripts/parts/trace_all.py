@@ -92,6 +92,8 @@ def main():
     for slug, number, n in jobs:
         t0 = time.time()
         keys = set(keys_of(slug, number))
+        # keys printed in the list that the machine reading of the list missed (drawing-tuning.yml)
+        keys |= set((tuning.get(n) or {}).get("list_keys", []))
         if turns.get(n) == "skip":
             keys = set()
         with tempfile.TemporaryDirectory() as td:

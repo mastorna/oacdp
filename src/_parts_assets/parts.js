@@ -390,6 +390,18 @@
       if (moved > 6) return; // that was a drag
       var t = ev.target.closest && ev.target.closest("[data-key]");
       if (!t) return;
+      // rings can overlap where numbers are printed close together: a tap on
+      // a ring picks the ring whose centre is nearest the tap, not the one drawn last
+      if (t.classList.contains("pp-dring") && svg.getScreenCTM) {
+        var m = svg.getScreenCTM().inverse(), pt = svg.createSVGPoint();
+        pt.x = ev.clientX; pt.y = ev.clientY; pt = pt.matrixTransform(m);
+        var best = null, bd = Infinity;
+        Array.prototype.forEach.call(rings, function (r) {
+          var dx = +r.getAttribute("cx") - pt.x, dy = +r.getAttribute("cy") - pt.y, rr = +r.getAttribute("r") || 0, dd = dx * dx + dy * dy;
+          if (dd <= rr * rr * 1.2 && dd < bd) { bd = dd; best = r; }
+        });
+        if (best) t = best;
+      }
       var k = t.getAttribute("data-key"), i = rowForKey(k);
       if (i >= 0) { select(i, true); return; }
       // a key on the drawing that the machine-read list is missing: light it up and say so
@@ -853,6 +865,8 @@
   if (results) {
     var slugs = {};
     try { slugs = JSON.parse($("pp-slugs").textContent); } catch (e) { slugs = {}; }
+    var sections = {};
+    try { sections = JSON.parse($("pp-sections").textContent) || {}; } catch (e) { sections = {}; }
     var status = $("pp-search-status"), qIn = $("pp-q");
     var q = new URLSearchParams(location.search).get("q") || "";
     qIn.value = q;
@@ -888,6 +902,10 @@
             var a = el("a", null, "Illustration " + r.i + (ill.title ? ": " + ill.title : ""));
             a.href = ill.slug + ".html#row-" + r.id;
             li.appendChild(a);
+          } else if (r.g && sections[r.g]) {
+            var sa = el("a", null, (/^\d$/.test(r.g) ? "Main group " + r.g + ": " : "") + sections[r.g]);
+            sa.href = "unmatched-" + r.g.toLowerCase() + ".html#row-" + r.id;
+            li.appendChild(sa);
           } else { li.appendChild(document.createTextNode("Not matched to an illustration")); }
           li.appendChild(document.createTextNode(", page " + (r.pp || "PDF " + r.pdf) + (r.c === "a" ? " (machine-read, readings agree)" : " (machine-read, needs checking)")));
           ul.appendChild(li);

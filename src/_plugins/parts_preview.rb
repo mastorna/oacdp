@@ -312,7 +312,7 @@ module PartsPreview
         group = groups.find { |g| g["id"] == i["main_group"] }
         agree = rows.count { |r| r["conf"] == "agree" }
         summary = {
-          "slug" => slug, "number" => i["number"], "title" => i["title"], "group" => i["main_group"],
+          "slug" => slug, "number" => i["number"], "title" => i["title"], "title_source" => i["title_source"], "group" => i["main_group"],
           "group_title" => group && group["title"], "rows" => rows.length, "agree" => agree,
           "drawings" => drawing.length, "lists" => i["list_pdf_pages"].length,
           "fold_out" => i["fold_out_drawing"], "source" => ai ? "ai" : "machine",
@@ -359,16 +359,28 @@ module PartsPreview
         rows = data["rows"].map { |r| PartsPreview.row_for_page(r, :machine) }
         next if rows.empty?
         slug = "unmatched-#{(g || 'x').downcase}"
-        stage_pages = rows.map { |r| r["pdf"] }.uniq.map { |n| page_info.call(n) }
+        # every list page of the group outside an illustration, read or not, in book order
+        listed = pm["pages"].select { |p| p["illustration"].nil? && p["page_type"] == "parts_list" && !p["duplicate_of"] && p["main_group"] == g }.map { |p| p["pdf_page"] }
+        stage_pages = (rows.map { |r| r["pdf"] } | listed).sort.map { |n| page_info.call(n) }
+        # the same printed page twice (two revisions, as L-3 and L-4): name each by its stamp
+        stage_pages.group_by { |sp| sp["label"] }.each_value do |same|
+          next if same.length < 2
+          same.each { |sp| st = pages[sp["pdf"]]["revision_stamp"]; sp["label"] = "#{sp['label']} (#{st ? st.sub(/\ATyp 2\s*/, '') : "PDF #{sp['pdf']}"})" }
+        end
         group = groups.find { |gg| gg["id"] == g }
-        summary = { "slug" => slug, "number" => nil, "title" => "Pages not yet matched to an illustration", "group" => g,
+        # the title the pages print (page-decisions.yml section_titles), or a plain fallback
+        section = (pm["section_titles"] || {})[g] || {}
+        summary = { "slug" => slug, "number" => nil, "title" => section["title"] || "Pages not yet matched to an illustration", "group" => g,
+                    "badge" => section["title"].to_s.include?("SP Sets") ? "SP" : (section["title"] ? g : "?"),
+                    "title_source" => section["title_source"],
                     "group_title" => group && group["title"], "rows" => rows.length, "agree" => rows.count { |r| r["conf"] == "agree" },
                     "drawings" => 0, "lists" => stage_pages.length, "source" => "machine" }
         unmatched << summary
         pg = Jekyll::PageWithoutAFile.new(site, site.source, "parts", "#{slug}.html")
         pg.data.merge!(
-          "layout" => "parts", "parts_kind" => "illustration", "title" => "#{group ? "Main group #{g}" : 'Unknown group'}: pages not yet matched",
-          "ill" => summary, "rows" => rows, "stage_pages" => stage_pages, "markers" => [], "notes" => [], "footer_pages" => [],
+          "layout" => "parts", "parts_kind" => "illustration",
+          "title" => section["title"] ? "#{group ? "Main group #{g}: " : ''}#{section['title']}" : "#{group ? "Main group #{g}" : 'Unknown group'}: pages not yet matched",
+          "ill" => summary, "rows" => rows, "stage_pages" => stage_pages, "markers" => [], "notes" => [section["note"]].compact, "footer_pages" => [],
           "positions" => {}, "groups" => groups, "edition" => edition,
           "parts_json" => PartsPreview.json("rows" => rows, "pages" => stage_pages, "markers" => [], "positions" => {}, "source" => "machine")
         )
@@ -386,7 +398,8 @@ module PartsPreview
 
       search = Jekyll::PageWithoutAFile.new(site, site.source, "parts", "search.html")
       search.data.merge!("layout" => "parts", "parts_kind" => "search", "title" => "Search parts", "groups" => groups, "edition" => edition,
-                         "slug_of" => PartsPreview.json(summaries.to_h { |s| [s["number"], { "slug" => s["slug"], "title" => s["title"] }] }))
+                         "slug_of" => PartsPreview.json(summaries.to_h { |s| [s["number"], { "slug" => s["slug"], "title" => s["title"] }] }),
+                         "section_of" => PartsPreview.json(unmatched.select { |u| u["group"] }.to_h { |u| [u["group"], u["title"]] }))
       site.pages << search
 
       # front-end files, the search index and the scans used: output only

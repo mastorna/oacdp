@@ -292,7 +292,7 @@ body.pp { margin: 0; background: var(--pp-ground); color: var(--pp-ink);
   color: #000; cursor: pointer; transition: background-color .3s var(--pp-ease); }
 .pp-seg button[aria-pressed="true"] { background: var(--pp-tan); }
 .pp-dchip { position: absolute; left: 14px; bottom: 14px; z-index: 2; pointer-events: none; }
-.pp-dstage .pp-chip { pointer-events: auto; }
+.pp-dstage .pp-chip { pointer-events: none; } /* it only shows text: taps go through to the drawing */
 a.pp-tab { text-decoration: none; }
 @media (max-width: 760px) {
   .pp-dbar { padding: 8px; }
@@ -365,3 +365,5 @@ html.pp-noscroll, html.pp-noscroll body { overflow: hidden; }
 .pp-hist-tag { font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--pp-red); }
 .pp-hist-ref { padding-left: 10px; border-left: 3px solid var(--pp-cream); margin-left: 4px; }
 .pp-hist-as { font-size: 13px; color: var(--pp-muted); flex-basis: 100%; }
+
+.pp-title-src { margin: .25rem 0 0; font-size: .85rem; }
