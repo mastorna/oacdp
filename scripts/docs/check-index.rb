@@ -24,7 +24,8 @@ def check(name, root)
   flat = html.gsub(/\s+/, " ")
   errors = []
 
-  scans = data["pages"].select { |p| p["file"] }
+  scans = data["pages"].select { |p| p["file"] && !p["repeat"] }
+  notes = []
   dirs = scans.map { |p| p["file"].split("/").first }.uniq
   pat = %r{href="((?:#{dirs.map { |d| Regexp.escape(d) }.join('|')})/[^"]+)"}
   linked = html.scan(pat).flatten.uniq
@@ -36,8 +37,9 @@ def check(name, root)
   quick = html[%r{<legend id="quick">.*?</fieldset>}m].scan(pat).flatten
   full = html[%r{<legend id="full">.*?</fieldset>}m]
   fullscans = full.scan(pat).flatten
-  errors << "quick index lists scans the full index doesn't: #{quick - fullscans}" if (quick - fullscans).any?
-  errors << "full index lists scans the quick index doesn't: #{fullscans - quick}" if (fullscans - quick).any?
+  # a difference between the original's own two indexes is reported, not a failure
+  notes << "the original's quick index lists scans its full index doesn't: #{quick - fullscans}" if (quick - fullscans).any?
+  notes << "the original's full index lists scans its quick index doesn't: #{fullscans - quick}" if (fullscans - quick).any?
 
   rows = full.scan(%r{<tr>(.*?)</tr>}m).map { |(r)| r.scan(%r{<td[^>]*>(.*?)</td>}m).flatten }.reject(&:empty?)
   errors << "#{rows.size} full-index rows, #{data['pages'].size} rows in the data" if rows.size != data["pages"].size
@@ -61,8 +63,9 @@ def check(name, root)
     errors << "download #{d['file']} not in the original" unless html.include?(%(href="#{d['file']}"))
   end
 
+  notes.each { |n| puts "#{name}: note: #{n}" }
   if errors.empty?
-    puts "#{name}: OK (#{files.size} scans, #{data['pages'].size - files.size} listed without a scan, #{data['groups'].size} groups, #{kept.uniq.size} anchors, #{data['credits'].size} credits match the original)"
+    puts "#{name}: OK (#{files.size} scans, #{data["pages"].count { |p| !p["file"] }} listed without a scan, #{data["pages"].count { |p| p["repeat"] }} listed twice, #{data['groups'].size} groups, #{kept.uniq.size} anchors, #{data['credits'].size} credits match the original)"
     true
   else
     puts errors.map { |e| "#{name}: #{e}" }

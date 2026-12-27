@@ -74,7 +74,9 @@ module DocsReader
         end
         base = bases[name] || site.config["docs_images_base"]
         listed = doc["pages"]
-        pages = listed.select { |p| p["file"] } # rows without a scan stay on the home page only
+        # rows without a scan stay on the home page only; a scan listed twice
+        # (the end of one group and the start of the next) gets one reader page
+        pages = listed.select { |p| p["file"] && !p["repeat"] }
         groups = doc["groups"]
         sizes = {}
         img_dir = local && File.join(local, name)

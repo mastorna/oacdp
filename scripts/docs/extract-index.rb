@@ -117,8 +117,15 @@ module DocIndex
     end
     groups.each { |g| g.delete("sections") if g["sections"].empty? }
     groups.each { |g| g.delete("download") unless g["download"] }
-    slugs = pages.filter_map { |p| p["slug"] }
-    abort "#{name}: two rows share a scan: #{slugs.tally.select { |_, n| n > 1 }.keys}" if slugs.uniq.size != slugs.size
+    # A scan of two facing pages can end one group and start the next, so the
+    # original lists it twice (5867part: 021, 185 ...). The later row is kept
+    # in the contents and opens the same reader page.
+    seen = {}
+    pages.each do |p|
+      next unless p["slug"]
+      p["repeat"] = true if seen[p["slug"]]
+      seen[p["slug"]] = true
+    end
 
     { "name" => name, "title" => title, "source" => "src/_docs_originals/#{name}.html",
       "kind_label" => KIND_LABEL[name], "aliases" => aliases, "intro" => first["paragraphs"],
