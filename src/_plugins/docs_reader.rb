@@ -10,7 +10,7 @@
 #                         contents in the original's structure, searchable;
 #   <name>-p/<slug>.html  one reader page per scan, with previous/next.
 #
-# Page images: `docs_images_base` (a URL, one folder per document, e.g. a
+# Page images: `docs_images_base` (a URL holding <name>/<slug>.webp, e.g. a
 # separate free Vercel project) or `docs_images_dir` (a local folder of
 # <name>/<slug>.webp, copied into the build for local preview). Without
 # either, the reader shows the original scan from the archive's own folder
@@ -59,7 +59,7 @@ module DocsReader
           sizes = JSON.parse(File.read(File.join(img_dir, "sizes.json")))
         end
         img_for = lambda do |slug|
-          if base then "#{base.chomp('/')}/#{slug}.webp"
+          if base then "#{base.chomp("/")}/#{name}/#{slug}.webp"
           elsif img_dir && File.exist?(File.join(img_dir, "#{slug}.webp")) then "../#{name}-img/#{slug}.webp"
           else "../#{pages.find { |x| x['slug'] == slug }['file']}" # the original scan, next to the site (oacdp.org)
           end
