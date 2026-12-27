@@ -652,7 +652,11 @@
         meta.appendChild(el("span", "pp-hist-same", "At this chassis number the parts books say " + parts.join(" and ") + "."));
       }
       meta.appendChild(el("span", "pp-hist-sugg", "Suggested link, not verified: " + e.evidence));
-      if (c && e.seq) meta.appendChild(el("span", "pp-fit pp-fit-info", e.seq <= c.seq ? "Before your bus" : "After your bus"));
+      if (c && e.seqs && e.seqs.length) {
+        var before = e.seqs.filter(function (x) { return x <= c.seq; }).length;
+        meta.appendChild(el("span", "pp-fit pp-fit-info", before === e.seqs.length ? "Before your bus" : before === 0 ? "After your bus" :
+          "Your bus is between this entry's chassis numbers"));
+      }
       li.appendChild(meta);
       // placed by chassis number: before the first version that starts at or after it
       var at = null;

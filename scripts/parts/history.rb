@@ -182,7 +182,7 @@ links["refinement_links"].each do |l|
     pos["refinements"] << {
       "id" => e["id"], "book" => e["book"] == "progref4061" ? "Progressive Refinements 1949–1961" : "Progressive Refinements 1962–1968",
       "page" => e["page"], "link" => reader.call(e),
-      "dates" => e["type2"].map { |t| t["date"] }.uniq, "chassis" => nums, "seq" => seqs.min, "nine" => nines.min,
+      "dates" => e["type2"].map { |t| t["date"] }.uniq, "chassis" => nums, "seq" => seqs.min, "seqs" => seqs, "nine" => nines.min,
       "about" => nums.map { |c| approx.call(c) }.compact.first,
       "heading" => e["heading"], "text" => e["text"],
       "units" => e["all_numbers"] == e["type2"].size ? e["units"] : nil,
