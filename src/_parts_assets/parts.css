@@ -367,3 +367,11 @@ html.pp-noscroll, html.pp-noscroll body { overflow: hidden; }
 .pp-hist-as { font-size: 13px; color: var(--pp-muted); flex-basis: 100%; }
 
 .pp-title-src { margin: .25rem 0 0; font-size: .85rem; }
+
+/* an illustration with several drawings: one at a time */
+.pp-dpages { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--pp-line, #ddd); }
+.pp-dpages button { font: inherit; font-size: 15px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--pp-line, #ccc); background: transparent; color: inherit; cursor: pointer; min-height: 36px; }
+.pp-dpages button[aria-pressed="true"] { background: var(--pp-ink, #222); color: #fff; border-color: var(--pp-ink, #222); }
+.pp-dpages button[aria-pressed="true"] .pp-muted { color: inherit; opacity: .8; }
+.pp-dpages button:focus-visible { outline: 3px solid var(--pp-red); outline-offset: 2px; }
+@media (max-width: 480px) { .pp-dpages > .pp-muted { display: none; } .pp-dpages { padding: 8px; } }

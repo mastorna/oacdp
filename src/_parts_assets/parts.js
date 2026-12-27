@@ -250,24 +250,36 @@
     return -1;
   }
   function initDrawing(st, D) {
-    var VW = D.vw, VH = D.vh, svg = $("pp-dsvg"), cam = $("pp-dcam"), tip = $("pp-dtip");
+    var svg = $("pp-dsvg"), cam = $("pp-dcam"), tip = $("pp-dtip");
+    // An illustration can have several drawings (two printings of a fold-out, or a
+    // drawing and its A-drawing). They sit side by side in one space; the view
+    // shows one at a time: OX is where the current one starts, VW x VH its size.
+    var P = (D.pages && D.pages.length) ? D.pages : [{ x: 0, w: D.vw, h: D.vh, pdf: D.pdf }];
+    var cur = 0, OX = P[0].x, VW = P[0].w, VH = P[0].h;
+    var pageAt = function (x) { for (var i = P.length - 1; i >= 0; i--) if (x >= P[i].x) return i; return 0; };
     var tipK = tip.querySelector(".pp-dtip-k"), tipT = tip.querySelector(".pp-dtip-t"), tipR = tip.querySelector("rect");
     var mq = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
-    var c = { s: 1, cx: VW / 2, cy: VH / 2 };
+    var c = { s: 1, cx: OX + VW / 2, cy: VH / 2 };
     var hoverKey = null, hoverEl = null, selKey = null, pts = {}, moved = 0, dragging = false;
     var parts = st.querySelectorAll(".pp-dpart"), rings = st.querySelectorAll(".pp-dring");
     // every key lights up: its own shape if it has one, else its leader line and where it meets the part
     var leaders = st.querySelectorAll(".pp-dleader"), endsEl = st.querySelectorAll(".pp-dend");
     var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
+    // a key printed on more than one drawing: the one in view first
     var labelOf = function (k) {
-      for (var i = 0; i < D.labels.length; i++) if (String(D.labels[i][0]) === String(k)) return D.labels[i];
-      return null;
+      var first = null;
+      for (var i = 0; i < D.labels.length; i++) {
+        if (String(D.labels[i][0]) !== String(k)) continue;
+        if (pageAt(D.labels[i][1]) === cur) return D.labels[i];
+        if (!first) first = D.labels[i];
+      }
+      return first;
     };
     var nameOf = function (k) { var i = rowForKey(k); return i < 0 ? "" : (data.rows[i].d || "(description not read)"); };
 
     function apply(anim) {
       cam.classList.toggle("pp-anim", !!anim && !(mq && mq.matches));
-      cam.style.transform = "translate(" + VW / 2 + "px," + VH / 2 + "px) scale(" + c.s.toFixed(4) + ") translate(" +
+      cam.style.transform = "translate(" + (OX + VW / 2) + "px," + VH / 2 + "px) scale(" + c.s.toFixed(4) + ") translate(" +
         (-c.cx).toFixed(2) + "px," + (-c.cy).toFixed(2) + "px)";
       placeTip();
     }
@@ -275,26 +287,36 @@
       s = clamp(s, 1, 6);
       var hw = VW / (2 * s), hh = VH / (2 * s);
       c.s = s;
-      c.cx = s === 1 ? VW / 2 : clamp(cx, hw, VW - hw);
+      c.cx = s === 1 ? OX + VW / 2 : clamp(cx, OX + hw, OX + VW - hw);
       c.cy = s === 1 ? VH / 2 : clamp(cy, hh, VH - hh);
       apply(anim);
     }
     // client pixels -> position in the (unzoomed) viewBox, and user units per pixel
     function toView(x, y) {
       var r = svg.getBoundingClientRect();
-      return { ux: (x - r.left) / r.width * VW, uy: (y - r.top) / r.height * VH, k: VW / r.width };
+      return { ux: OX + (x - r.left) / r.width * VW, uy: (y - r.top) / r.height * VH, k: VW / r.width };
     }
     function zoomAt(f, x, y) {
-      var s2 = clamp(c.s * f, 1, 6), u = x == null ? { ux: VW / 2, uy: VH / 2 } : toView(x, y);
-      var px = c.cx + (u.ux - VW / 2) / c.s, py = c.cy + (u.uy - VH / 2) / c.s; // drawing point under the pointer
-      setCam(s2, px - (u.ux - VW / 2) / s2, py - (u.uy - VH / 2) / s2, x == null);
+      var mx = OX + VW / 2, s2 = clamp(c.s * f, 1, 6), u = x == null ? { ux: mx, uy: VH / 2 } : toView(x, y);
+      var px = c.cx + (u.ux - mx) / c.s, py = c.cy + (u.uy - VH / 2) / c.s; // drawing point under the pointer
+      setCam(s2, px - (u.ux - mx) / s2, py - (u.uy - VH / 2) / s2, x == null);
     }
     function fly(k) {
       var b = D.boxes[String(k)], cx, cy, bw, bh;
+      // the key's place on the drawing in view, else go to the drawing that has it
+      var lk = labelOf(k);
+      var at = lk ? lk[1] : b ? b[0] : null;
+      if (at !== null && pageAt(at) !== cur) showPage(pageAt(at), false);
+      // its shape on the drawing in view (a key can have one on each drawing)
+      var pb = (D.pboxes && D.pboxes[String(k)]) || (b ? [b] : []);
+      b = null;
+      for (var q = 0; q < pb.length; q++) if (pageAt(pb[q][0]) === cur) { b = pb[q]; break; }
       if (b) { cx = (b[0] + b[2]) / 2; cy = (b[1] + b[3]) / 2; bw = b[2] - b[0]; bh = b[3] - b[1]; }
       else if (D.ends && D.ends[String(k)]) {
         // no own shape: the callout and the end of its leader line, both in view
-        var e = D.ends[String(k)][0], l2 = labelOf(k) || [k, e[0], e[1]];
+        var es = D.ends[String(k)], e = es[0];
+        for (var q2 = 0; q2 < es.length; q2++) if (pageAt(es[q2][0]) === cur) { e = es[q2]; break; }
+        var l2 = labelOf(k) || [k, e[0], e[1]];
         cx = (e[0] + l2[1]) / 2; cy = (e[1] + l2[2]) / 2;
         bw = Math.max(260, Math.abs(e[0] - l2[1]) + 120); bh = Math.max(200, Math.abs(e[1] - l2[2]) + 120);
       }
@@ -420,7 +442,7 @@
       if (ev.target !== st) return;
       if (ev.key === "+" || ev.key === "=") { zoomAt(1.5); ev.preventDefault(); }
       else if (ev.key === "-") { zoomAt(1 / 1.5); ev.preventDefault(); }
-      else if (ev.key === "0") { setCam(1, VW / 2, VH / 2, true); ev.preventDefault(); }
+      else if (ev.key === "0") { setCam(1, OX + VW / 2, VH / 2, true); ev.preventDefault(); }
       else if (ev.key.indexOf("Arrow") === 0) {
         var d = 60 * toView(0, 0).k / c.s;
         setCam(c.s, c.cx + (ev.key === "ArrowRight" ? d : ev.key === "ArrowLeft" ? -d : 0),
@@ -434,7 +456,7 @@
         if (a === "zoomin") zoomAt(1.5);
         else if (a === "zoomout") zoomAt(1 / 1.5);
         else if (a === "full") setFull(!st.classList.contains("pp-full"));
-        else setCam(1, VW / 2, VH / 2, true);
+        else setCam(1, OX + VW / 2, VH / 2, true);
       });
     });
 
@@ -468,11 +490,24 @@
       svg.classList.toggle("pp-show-scan", v === "scan");
       for (var i = 0; i < segs.length; i++) segs[i].setAttribute("aria-pressed", String(segs[i].getAttribute("data-view") === v));
       if (cap) {
-        var pg = pageImg(D.pdf);
-        cap.textContent = v === "scan" ? "Original page " + pg.label + " (PDF " + D.pdf + "), turned upright. Same position and zoom as the tracing." : capTraced;
+        var pdf = P[cur].pdf || D.pdf, pg = pageImg(pdf);
+        cap.textContent = v === "scan" ? "Original page " + pg.label + (pg.label.indexOf("PDF") === 0 ? "" : " (PDF " + pdf + ")") + ", turned upright. Same position and zoom as the tracing." : capTraced;
       }
     }
     for (var si = 0; si < segs.length; si++) segs[si].addEventListener("click", function () { setView(this.getAttribute("data-view")); });
+
+    // one drawing at a time: the view box covers only the current drawing
+    var pbtns = st.querySelectorAll("[data-dpage]");
+    function showPage(i, anim) {
+      cur = i; OX = P[i].x; VW = P[i].w; VH = P[i].h;
+      svg.setAttribute("viewBox", OX + " 0 " + VW + " " + VH);
+      svg.style.aspectRatio = VW + " / " + VH;
+      for (var b = 0; b < pbtns.length; b++) pbtns[b].setAttribute("aria-pressed", String(+pbtns[b].getAttribute("data-dpage") === i));
+      if (svg.classList.contains("pp-show-scan")) setView("scan"); // caption names the page in view
+      setCam(1, OX + VW / 2, VH / 2, anim);
+    }
+    for (var pb = 0; pb < pbtns.length; pb++) pbtns[pb].addEventListener("click", function () { showPage(+this.getAttribute("data-dpage"), false); });
+    if (P.length > 1) { $("pp-dpages").hidden = false; showPage(0, false); }
 
     svg.classList.add("pp-live");
     $("pp-dbar").hidden = false;
@@ -484,7 +519,10 @@
       select: function (k, doFly) { selKey = k === null || k === undefined ? null : String(k); paint(); if (doFly && selKey !== null) fly(selKey); },
       hover: setHover,
       has: function (k) { return !!labelOf(k) || !!D.boxes[String(k)]; },
-      showScan: function () { setView("scan"); }
+      showScan: function (pdf) {
+        for (var i = 0; i < P.length; i++) if (P[i].pdf === pdf && i !== cur) showPage(i, false);
+        setView("scan");
+      }
     };
   }
 
@@ -747,7 +785,7 @@
       a.addEventListener("click", function (ev) {
         var pdf = +a.getAttribute("data-pdf");
         ev.preventDefault();
-        if ((data.drawing.pdfs || [data.drawing.pdf]).indexOf(pdf) !== -1) drawing.showScan();
+        if ((data.drawing.pdfs || [data.drawing.pdf]).indexOf(pdf) !== -1) drawing.showScan(pdf);
         else openPageBox(pdf, pageImg(pdf).label);
       });
     });
