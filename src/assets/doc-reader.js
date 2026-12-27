@@ -15,14 +15,35 @@
     var groups = Array.prototype.slice.call(document.querySelectorAll(".dr-group"));
     var count = find.querySelector(".dr-count");
     var none = document.querySelector(".dr-none");
+    // Tools book: filter by Type 2 and by work area
+    var filters = document.querySelector(".dt-filters");
+    var t2 = document.getElementById("dt-type2");
+    var area = "";
+    if (filters) {
+      filters.hidden = false;
+      t2.addEventListener("change", function () { run(); });
+      Array.prototype.forEach.call(filters.querySelectorAll(".dt-area"), function (b) {
+        b.addEventListener("click", function () {
+          area = b.getAttribute("data-area");
+          Array.prototype.forEach.call(filters.querySelectorAll(".dt-area"), function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+          run();
+        });
+      });
+    }
+    var unit = find.getAttribute("data-unit") || "pages";
+    var counted = unit === "tools"; // count tools, not the front-matter pages
+    var total = counted ? items.filter(function (li) { return li.classList.contains("dt-tool"); }).length : items.length;
     var run = function () {
       var words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
       var shown = 0;
+      var filtering = words.length || (t2 && t2.checked) || area;
       items.forEach(function (li) {
         var t = li.getAttribute("data-text");
         var ok = words.every(function (w) { return t.indexOf(w) !== -1; });
+        if (ok && t2 && t2.checked) { var ty = li.getAttribute("data-types") || ""; ok = ty === "all" || (" " + ty + " ").indexOf(" 2 ") !== -1; }
+        if (ok && area) { var ar = li.getAttribute("data-areas") || ""; ok = ar !== "all" && ar.split("|").indexOf(area) !== -1; }
         li.hidden = !ok;
-        if (ok) shown++;
+        if (ok && (!counted || li.classList.contains("dt-tool"))) shown++;
       });
       groups.forEach(function (g) {
         var any = g.querySelector(".dr-list li:not([hidden])");
@@ -32,11 +53,12 @@
           h.hidden = !(list && list.querySelector("li:not([hidden])"));
         });
       });
-      count.textContent = words.length ? shown + " of " + items.length + " pages" : "";
-      none.hidden = !(words.length && shown === 0);
+      count.textContent = filtering ? shown + " of " + total + " " + unit : "";
+      none.hidden = !(filtering && shown === 0);
     };
     q.addEventListener("input", run);
     if (location.hash.indexOf("#q=") === 0) { q.value = decodeURIComponent(location.hash.slice(3)); run(); }
+    if (location.hash === "#type2" && t2) { t2.checked = true; run(); }
     return;
   }
 

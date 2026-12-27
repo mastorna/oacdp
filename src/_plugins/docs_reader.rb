@@ -10,7 +10,8 @@
 #                         contents in the original's structure, searchable;
 #   <name>-p/<slug>.html  one reader page per scan, with previous/next.
 #
-# Page images: `docs_images_base` (a URL holding <name>/<slug>.webp, e.g. a
+# Page images: `docs_images_bases` (per document, e.g. tools: <url>), then
+# `docs_images_base` (a URL holding <name>/<slug>.webp, e.g. a
 # separate free Vercel project) or `docs_images_dir` (a local folder of
 # <name>/<slug>.webp, copied into the build for local preview). Without
 # either, the reader shows the original scan from the archive's own folder
@@ -50,7 +51,9 @@ module DocsReader
       local = site.config["docs_images_dir"]
       origin = site.config["scans_base_url"] || ""
       origin = "#{origin}/" unless origin.empty? || origin.end_with?("/")
+      bases = site.config["docs_images_bases"] || {}
       docs.each do |name, doc|
+        base = bases[name] || site.config["docs_images_base"]
         listed = doc["pages"]
         pages = listed.select { |p| p["file"] } # rows without a scan stay on the home page only
         groups = doc["groups"]
@@ -95,6 +98,8 @@ module DocsReader
           site.pages << pg
         end
         home = site.pages.find { |x| x.url == "/#{name}.html" }
+        # a book of tools has its own home page: one entry per tool
+        home_include = doc["tools"] ? "doc-home-tools.html" : "doc-home.html"
         home_data = {
           "layout" => "site", "nav" => "library", "title" => doc["title"], "doc_home" => true,
           "scripts" => ["assets/doc-reader.js"], "doc" => doc,
@@ -102,10 +107,10 @@ module DocsReader
         }
         if home
           home.data.merge!(home_data)
-          home.content = "{% include doc-home.html %}"
+          home.content = "{% include #{home_include} %}"
         else
           hp = Page.new(site, "", "#{name}.html", home_data)
-          hp.content = "{% include doc-home.html %}"
+          hp.content = "{% include #{home_include} %}"
           site.pages << hp
         end
         # old URLs that were copies of this page now send the visitor here,

@@ -253,3 +253,19 @@ body.st { margin: 0; background: #FAFAF8; color: #111111; font: 16px/1.5 Jost, F
 .dr-box p { font-size: 16px !important; margin: 0 0 8px !important; }
 .dr-sig { color: #5B5F60; font-style: italic; }
 .dr-gone { display: flex; gap: 12px; align-items: baseline; padding: 8px 10px; color: #5B5F60; }
+
+/* ---- Tools book home (doc-home-tools.html) ---- */
+.dt-filters { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin: 6px 0 14px; }
+.dt-check { display: inline-flex; gap: 8px; align-items: center; font-weight: 600; }
+.dt-check input { width: 20px; height: 20px; }
+.dt-areas { display: flex; flex-wrap: wrap; gap: 6px; }
+.dt-area { font: inherit; font-size: 14px; padding: 5px 10px; border-radius: 999px; border: 1px solid #C9C2B4; background: transparent; cursor: pointer; }
+.dt-area[aria-pressed="true"] { background: #2B2B2B; color: #fff; border-color: #2B2B2B; }
+.dt-list .dt-tool { display: block; padding: 10px 0; }
+.dt-tool .dt-main { display: flex; gap: 12px; align-items: baseline; }
+.dt-num { min-width: 6.2em; white-space: nowrap; }
+.dt-meta, .dt-pages { margin-left: calc(6.2em + 12px); font-size: 14px; display: flex; flex-wrap: wrap; gap: 2px 14px; color: #5E5A52; }
+.dt-pages { gap: 2px 10px; margin-top: 2px; }
+.dt-pages a { min-width: 1.6em; text-align: center; }
+.dt-types { font-weight: 600; color: #2B2B2B; }
+@media (max-width: 640px) { .dt-meta, .dt-pages { margin-left: 0; } .dt-num { min-width: 5.4em; } }
