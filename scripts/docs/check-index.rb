@@ -73,5 +73,12 @@ end
 root = File.expand_path("../..", __dir__)
 names = ARGV == ["--all"] ? Dir[File.join(root, "src/_data/docs/*.yml")].map { |f| File.basename(f, ".yml") }.sort : ARGV
 abort "usage: check-index.rb NAME... | --all" if names.empty?
-ok = names.map { |n| check(n, root) }.all?
+# the Tools book has its own extractor, which checks itself against the original
+ok = names.map do |n|
+  if n == "tools"
+    system("ruby", File.join(root, "scripts/docs/extract-tools.rb"), "--check")
+  else
+    check(n, root)
+  end
+end.all?
 exit(ok ? 0 : 1)

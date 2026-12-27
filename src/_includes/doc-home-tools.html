@@ -1,0 +1,113 @@
+{%- comment -%}
+  Home page of the Tools book (src/_plugins/docs_reader.rb, data from
+  scripts/docs/extract-tools.rb). One entry per tool: its number, its name,
+  work area, edition and Types as the book prints them, and its pages.
+{%- endcomment -%}
+{%- assign doc = page.doc -%}
+{%- assign o = page.origin -%}
+<div class="st-wrap dr-home dt-home">
+  <p class="dr-crumbs"><a href="library.html">Library</a> <span aria-hidden="true">›</span> {{ doc.title | escape }}</p>
+  <header class="dr-head">
+    <div class="dr-head-text">
+      <span class="st-kicker">Scanned document · {{ doc.tools.size }} tools · {{ page.scan_count }} scans</span>
+      <h1>{{ doc.title | escape }}</h1>
+      {%- for para in doc.intro %}
+      <p{% if forloop.first %} class="dr-intro-first"{% endif %}>{{ para }}</p>
+      {%- endfor %}
+      <p class="dr-note">The text above is the archive's original introduction to this document.</p>
+    </div>
+    <aside class="dr-credits" aria-labelledby="dr-credits-h">
+      <h2 id="dr-credits-h">Credits</h2>
+      <dl>
+        {%- for c in doc.credits %}
+        <dt><a href="thanks.html">{{ c.name | escape }}</a></dt>
+        <dd>{{ c.roles | join: ", " | escape }}</dd>
+        {%- endfor %}
+      </dl>
+      <p class="dr-first"><a class="st-btn st-btn-red" href="{{ doc.name }}-p/{{ doc.list.first_scan }}.html">Open the list of drawings</a></p>
+    </aside>
+  </header>
+
+  <section class="dr-contents" id="full" aria-labelledby="dr-contents-h">
+    <div class="dr-contents-top">
+      <h2 id="dr-contents-h">Tools</h2>
+      <div class="dr-find" data-unit="tools" hidden>
+        <label for="dr-q" class="st-vh">Search the tools</label>
+        <input id="dr-q" class="st-search dr-q" type="search" placeholder="Search by name or number, e.g. brake or 759" autocomplete="off">
+        <span class="dr-count" aria-live="polite"></span>
+      </div>
+    </div>
+    <div class="dt-filters" hidden>
+      <label class="dt-check"><input type="checkbox" id="dt-type2"> For Type 2 (Transporter) only</label>
+      <div class="dt-areas" role="group" aria-label="Work area">
+        <button type="button" class="dt-area" data-area="" aria-pressed="true">All work areas</button>
+        {%- for a in doc.list.areas %}
+        <button type="button" class="dt-area" data-area="{{ a | escape }}" aria-pressed="false">{{ a | escape }}</button>
+        {%- endfor %}
+      </div>
+    </div>
+    <nav class="dr-groups" aria-label="Sections">
+      {%- for g in doc.groups %}
+      <a href="#{{ g.anchor }}">{{ g.title | escape }}</a>
+      {%- endfor %}
+      {%- if doc.unscanned.size > 0 %}<a href="#gnoscan">Listed, no scan</a>{% endif %}
+    </nav>
+    {%- for g in doc.groups %}
+    <div class="dr-group" id="{{ g.anchor }}">
+      <div class="dr-group-head">
+        <h3>{{ g.title | escape }}</h3>
+        <span class="dr-muted">{% for d in g.downloads %}<a href="{{ o }}{{ d.file }}">{{ d.label | escape }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}{% if g.downloads.size > 0 %} (on oacdp.org){% endif %}</span>
+      </div>
+      {%- if g.id == "c" %}
+      <ol class="dr-list">
+        {%- assign gp = page.pages_by_group[g.id] %}
+        {%- for p in gp %}
+        <li data-text="{{ p.description | downcase | escape }} front matter contents list" data-types="all" data-areas="all"><a href="{{ doc.name }}-p/{{ p.slug }}.html"><span class="dr-label st-num">{{ p.label | escape }}</span><span class="dr-desc">{{ p.description | escape }}</span></a></li>
+        {%- endfor %}
+      </ol>
+      {%- else %}
+      <ol class="dr-list dt-list">
+        {%- for s in g.sections %}
+        {%- assign t = doc.tools | where: "id", s.anchor | first %}
+        <li class="dt-tool" id="{{ t.id }}" data-text="{{ t.number | downcase | escape }} {{ t.number | remove: ' ' | downcase }} {{ t.name | downcase | escape }} {{ t.areas | join: ' ' | downcase | escape }}" data-types="{{ t.types | join: ' ' }}" data-areas="{{ t.areas | join: '|' | escape }}">
+          <a class="dt-main" href="{{ doc.name }}-p/{{ t.pages.first }}.html"><span class="dr-label st-num dt-num">{% if t.number_printed %}{{ t.number_printed | escape }}{% else %}{{ t.number | escape }}{% endif %}</span><span class="dr-desc">{% if t.name %}{{ t.name | escape }}{% else %}<span class="dr-muted">no name printed in the list</span>{% endif %}</span></a>
+          <div class="dt-meta">
+            {%- if t.areas %}<span>{{ t.areas | join: ", " | escape }}</span>{% endif %}
+            {%- if t.edition %}<span>Edition {{ t.edition | escape }}</span>{% endif %}
+            {%- if t.types %}<span class="dt-types">Types {{ t.types | join: ", " }}</span>{% else %}<span class="dr-muted">Types not printed</span>{% endif %}
+            {%- if t.name_source == "first page" %}<span class="dr-muted">Not in the September 1967 list; name from its first page{% if t.number_printed %} (the archive index calls it {{ t.number | escape }}){% endif %}</span>{% endif %}
+            {%- if t.types_note %}<span class="dr-muted">{{ t.types_note | escape }}</span>{% endif %}
+          </div>
+          <div class="dt-pages" aria-label="Pages of {{ t.number | escape }}">Pages
+            {%- for slug in t.pages %} <a href="{{ doc.name }}-p/{{ slug }}.html">{{ forloop.index }}</a>{% endfor %}
+          </div>
+        </li>
+        {%- endfor %}
+      </ol>
+      {%- endif %}
+    </div>
+    {%- endfor %}
+    {%- if doc.unscanned.size > 0 %}
+    <div class="dr-group" id="gnoscan">
+      <div class="dr-group-head">
+        <h3>In the September 1967 list, with no scan in the archive</h3>
+        <span class="dr-muted">{{ doc.unscanned.size }} tools</span>
+      </div>
+      <ol class="dr-list dt-list">
+        {%- for t in doc.unscanned %}
+        <li class="dt-tool" data-text="{{ t.number | downcase | escape }} {{ t.number | remove: ' ' | downcase }} {{ t.name | downcase | escape }} {{ t.areas | join: ' ' | downcase | escape }}" data-types="{{ t.types | join: ' ' }}" data-areas="{{ t.areas | join: '|' | escape }}">
+          <span class="dr-gone dt-main"><span class="dr-label st-num dt-num">{{ t.number | escape }}</span><span class="dr-desc">{{ t.name | escape }} <em class="dr-muted">(no scan in the archive)</em></span></span>
+          <div class="dt-meta"><span>{{ t.areas | join: ", " | escape }}</span>{% if t.edition %}<span>Edition {{ t.edition | escape }}</span>{% endif %}<span class="dt-types">Types {{ t.types | join: ", " }}</span></div>
+        </li>
+        {%- endfor %}
+      </ol>
+    </div>
+    {%- endif %}
+    <p class="dr-none" hidden>No tools match. Try a single word or a tool number, or clear the filters.</p>
+  </section>
+
+  <section class="dr-about-index" aria-labelledby="dr-src-h">
+    <h2 id="dr-src-h">About this index</h2>
+    <p>The tool numbers, pages and downloads are the archive's original index, unchanged. Each tool's name, work area, edition and Types come from the book's own "{{ doc.list.title }}" (as at {{ doc.list.as_at }}); tools that list doesn't include are named from their first page. These were read from the scans by AI and haven't been checked by a person yet. The Types columns are the book's own: 1, 2, 3, 122, 124 and 126; Type 2 is the Transporter. Each page opens in the reader; the original scans and downloads stay on oacdp.org.</p>
+  </section>
+</div>
