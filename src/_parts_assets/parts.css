@@ -322,16 +322,11 @@ a.pp-tab { text-decoration: none; }
 .pp-dstage.pp-full .pp-dchip { position: absolute; bottom: 16px; left: 16px; right: 16px; }
 html.pp-noscroll, html.pp-noscroll body { overflow: hidden; }
 
-/* leader lines and their end points: every key lights up, with or without its own shape */
+/* leader lines: every key lights up, with or without its own shape. The selected
+   key pulses on its numbered ring only (no marker at the leader's end). */
 .pp-dleader { fill: #111; transition: fill .25s cubic-bezier(.2,.8,.2,1), opacity .25s; }
 .pp-dsvg.pp-hovering .pp-dleader { opacity: .4; }
 .pp-dleader.pp-hov, .pp-dleader.pp-sel, .pp-dsvg.pp-hovering .pp-dleader.pp-hov { fill: #9E1B22; opacity: 1; }
-.pp-dend { fill: rgba(158,27,34,.16); stroke: #9E1B22; stroke-width: 3; opacity: 0; pointer-events: none;
-  transform-box: fill-box; transform-origin: center; transition: opacity .25s; }
-.pp-dend.pp-hov, .pp-dend.pp-sel { opacity: 1; }
-.pp-dend.pp-sel { animation: pp-endpulse 1.6s cubic-bezier(.2,.8,.2,1) infinite; }
-@keyframes pp-endpulse { 0% { transform: scale(.6); opacity: 1; } 70% { transform: scale(1.4); opacity: .15; } 100% { transform: scale(1.4); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .pp-dend.pp-sel { animation: none; } }
 
 /* combined illustration (1+A1): one card per drawing */
 .pp-chooser { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }

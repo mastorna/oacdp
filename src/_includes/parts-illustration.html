@@ -81,11 +81,6 @@
           <rect class="pp-dhit" data-key="{{ h.k }}" x="{{ h.x }}" y="{{ h.y }}" width="{{ h.w }}" height="{{ h.h }}"/>
           {%- endfor %}
         </g>
-        <g class="pp-dends" aria-hidden="true">
-          {%- for e in dw.ends %}
-          <circle class="pp-dend" data-key="{{ e.k }}" cx="{{ e.x }}" cy="{{ e.y }}" r="22"/>
-          {%- endfor %}
-        </g>
         <g class="pp-drings">
           {%- for l in dw.labels %}
           <circle class="pp-dring{% unless l.row %} pp-dring-norow{% endunless %}" data-key="{{ l.k }}" cx="{{ l.x }}" cy="{{ l.y }}" r="17"{% unless l.row %}><title>Key {{ l.k }}: not in the machine-read parts list yet</title></circle>{% else %}/>{% endunless %}
