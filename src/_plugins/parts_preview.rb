@@ -457,10 +457,18 @@ module PartsPreview
         totals["hero"] = "assets/hero/hero#{File.extname(hero)}"
       end
       site.data["parts_totals"] = totals
+      book = []
       used_scans.keys.sort.each do |n|
         src = File.join(work, format("page-%03d.png", n))
-        site.static_files << CopiedFile.new(site, src, File.join("parts", format("scans/page-%03d.png", n))) if File.exist?(src)
+        next unless File.exist?(src)
+        site.static_files << CopiedFile.new(site, src, File.join("parts", format("scans/page-%03d.png", n)))
+        book << { "pdf" => n, "label" => pages.dig(n, "printed_page") || "PDF #{n}", "img" => format("scans/page-%03d.png", n) }
       end
+      # every page with a scan, in book order: the page viewer steps through them
+      bp = Jekyll::PageWithoutAFile.new(site, site.source, "parts", "book-pages.json")
+      bp.content = JSON.generate(book)
+      bp.data["layout"] = nil
+      site.pages << bp
       Jekyll.logger.info "Parts preview:", "#{summaries.length} illustrations, #{unmatched.length} unmatched groups, #{used_scans.length} scans"
     end
   end

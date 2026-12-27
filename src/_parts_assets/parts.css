@@ -372,3 +372,13 @@ html.pp-noscroll, html.pp-noscroll body { overflow: hidden; }
 .pp-dpages button:focus-visible { outline: 3px solid var(--pp-red); outline-offset: 2px; }
 @media (max-width: 480px) { .pp-dpages > .pp-muted { display: none; } .pp-dpages { padding: 8px; } }
 .pp-akey { margin-left: 2px; font-size: 0.8em; color: var(--pp-muted); white-space: nowrap; }
+
+/* page viewer: step to the page before or after */
+.pp-lb-stage { position: relative; }
+.pp-lb-nav { position: fixed; top: 50%; z-index: 2; transform: translateY(-50%); width: 40px; height: 40px; border-radius: 50%;
+  border: 1px solid rgba(0,0,0,.15); background: rgba(255,255,255,.82); color: #222; display: flex; align-items: center;
+  justify-content: center; cursor: pointer; opacity: .55; transition: opacity .15s; }
+.pp-lb-nav:hover, .pp-lb-nav:focus-visible { opacity: 1; }
+.pp-lb-nav[disabled] { visibility: hidden; }
+/* kept at the middle of the screen, just inside the page panel (max 900px wide) */
+.pp-lb-prev { left: max(32px, calc(50% - 442px)); } .pp-lb-next { right: max(32px, calc(50% - 442px)); }

@@ -1,0 +1,40 @@
+---
+title: How the parts pages were built
+layout: site
+nav: about
+---
+<div class="st-wrap st-info">
+{% include info-nav.html here="howbuilt" %}
+<article class="st-prose">
+  <span class="st-kicker">About the archive</span>
+  <h1>How the parts pages were built</h1>
+  <p class="st-lede">The interactive parts pages are made from the scanned VW Transporter Parts List 1960–1967 (August 1963). The scan is always the authority: every part links to the page it came from.</p>
+
+  <section id="lists" aria-labelledby="lists-h">
+    <h2 id="lists-h">Parts lists</h2>
+    <p>Every line of the parts lists was first read from the scans by machine, twice: once from the PDF's own text layer and once by a second text reader (Tesseract). Where the two readings agreed, the line was kept as read.</p>
+    <p>Many pages are worn or speckled, so the machine readings often missed the key number or split a line in two. For those pages, the list was read again line by line from the scan by an AI model (Claude): key number, part number, description, quantity and type. An unclear key number was only taken when it fits the order of the keys around it. A separate check of a random sample of these lines against the scans found no errors.</p>
+    <p>A line marked <strong>Check against the page</strong> is one where the readings disagreed or the layout is unusual (colour and date lines, for example). Read those on the original page before you order. Nothing on these pages has been checked by a person yet; lines a person confirms will say <strong>Checked by a person</strong>.</p>
+  </section>
+
+  <section id="drawings" aria-labelledby="drawings-h">
+    <h2 id="drawings-h">Drawings</h2>
+    <p>Each exploded drawing was traced from its scan into lines that stay sharp as you zoom, and turned upright. The key numbers printed on the drawing were found by machine, then checked and corrected against the scan by Claude. Pressing a numbered ring opens that part's line in the list; the original scan is always one click away under <strong>Original scan</strong>.</p>
+    <p>A dashed ring is a number with no line in the list here. Pressing it says why:</p>
+    <ul>
+      <li><strong>Its list page is not in this scan of the book</strong>: the page that lists it is missing from the scan we have (for example page 1-16, and pages 1-115 to 1-120 for Illustration A18).</li>
+      <li><strong>The book's list has no line for this number</strong>: the page is there, but VW printed no line with that key (Illustration 56, key 31).</li>
+    </ul>
+  </section>
+
+  <section id="pages" aria-labelledby="pages-h">
+    <h2 id="pages-h">Titles and page numbers</h2>
+    <p>Illustration titles come from the book's contents pages or, where those give none, from the heading VW printed at the top of the page. Page numbers are the ones printed in the lower right corner of each page; where that is worn away, the page is shown by its PDF page number.</p>
+  </section>
+
+  <section id="help" aria-labelledby="help-h">
+    <h2 id="help-h">Found a mistake?</h2>
+    <p>Use <strong>Report a problem with this page</strong> on any illustration, or open an issue on <a href="https://github.com/mastorna/oacdp/issues">GitHub</a>. Say which illustration, key and part number, and what the original page shows.</p>
+  </section>
+</article>
+</div>

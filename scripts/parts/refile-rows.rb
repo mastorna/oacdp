@@ -35,6 +35,9 @@ files.each do |slug, data|
       renumbered << "#{r['id']}: #{r['printed_page'].inspect} -> #{p['printed_page']}"
       r["printed_page"] = p["printed_page"]
     end
+    # a row read from a page shared by two illustrations stays where it was put
+    # (see fix-pdf740-split.rb)
+    next if r["filed"]
     to = target_slug(p)
     moves[[slug, to]] << r unless to == slug
   end
