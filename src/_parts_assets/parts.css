@@ -382,3 +382,22 @@ html.pp-noscroll, html.pp-noscroll body { overflow: hidden; }
 .pp-lb-nav[disabled] { visibility: hidden; }
 /* kept at the middle of the screen, just inside the page panel (max 900px wide) */
 .pp-lb-prev { left: max(32px, calc(50% - 442px)); } .pp-lb-next { right: max(32px, calc(50% - 442px)); }
+
+/* which bus a page is for */
+.pp-era { display: inline-block; margin: 0 8px 4px 0; padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 600;
+  border: 1.5px solid currentColor; vertical-align: middle; }
+.pp-era-barndoor { color: #8a4b0f; background: #fbf1e4; }
+.pp-era-1955 { color: #1f4e79; background: #eaf2fa; }
+.pp-era-link { margin: 6px 0 0; font-size: 15px; }
+.pp-era-link a { font-weight: 600; }
+/* the two-bus chooser on the parts home */
+.pp-eras { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 8px 0 20px; }
+.pp-eracard { display: flex; gap: 14px; align-items: center; padding: 16px 18px; border: 1.5px solid #ddd; border-radius: 16px;
+  background: #fff; color: inherit; text-decoration: none; }
+.pp-eracard:hover, .pp-eracard:focus-visible { border-color: #b3261e; }
+.pp-eracard svg { flex: 0 0 120px; width: 120px; height: 76px; }
+.pp-eracard h2 { margin: 0 0 4px; font-size: 19px; }
+.pp-eracard p { margin: 0; font-size: 14px; color: var(--pp-muted); }
+.pp-eracard.pp-on { border-color: #1f4e79; }
+.pp-erafind { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 18px; font-size: 15px; }
+.pp-erafind input { width: 190px; height: 48px; padding: 0 14px; border: 1.5px solid #bbb; border-radius: 12px; font: inherit; font-size: 16px; }

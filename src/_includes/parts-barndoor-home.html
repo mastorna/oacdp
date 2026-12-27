@@ -1,0 +1,33 @@
+{%- comment -%} The Barndoor shelf (demo): page.book, page.toc (src/_plugins/barndoor_preview.rb). {%- endcomment -%}
+<div class="pp-title">
+  <span class="pp-era pp-era-barndoor">Barndoor · 1950–55</span>
+  <span class="pp-kicker">{{ page.edition }}</span>
+  <h1>Barndoor parts</h1>
+  <p class="pp-lede">Buses up to chassis 20-117 901. Pick a group, then a drawing (VW calls them Bildtafeln), then press a number on it.</p>
+</div>
+{% include parts-eras.html here="barndoor" %}
+<section class="pp-card pp-about" aria-label="About this book">
+  <h2>About this book</h2>
+  <ul>
+    <li>VW printed every line in German, English and French. The site shows the English; open the original page for the rest.</li>
+    <li>Instead of chassis ranges, the book lists how many of each part every type takes (Delivery Van 21, Micro Bus 22, Kombi 23, De Luxe 24, Pick up 26, Ambulance 27). Each part says which types it fits.</li>
+    <li>Part numbers are shown as printed. Where the book shortens one ("601 131") and the 1963 book lists the full number, the part says so.</li>
+    <li>Demo: only main group 6 (wheels and brakes) is in so far. <a href="{{ page.book.source_url }}">The whole book on oacdp.org</a>.</li>
+  </ul>
+</section>
+{%- for g in page.toc %}
+<section class="pp-group" id="g-{{ g.id }}" aria-labelledby="g-{{ g.id }}-h">
+  <h2 id="g-{{ g.id }}-h"><span class="pp-gnum pp-num">{{ g.id }}</span> {{ g.title }}</h2>
+  {%- if g.ills.size > 0 %}
+  <ul class="pp-ill-list">
+    {%- for s in g.ills %}
+    <li><a class="pp-ill-link" href="{{ s.slug }}.html"><span class="pp-ill-num pp-num">{{ s.number }}</span><span class="pp-ill-body">
+      <span class="pp-ill-title">Bildtafel {{ s.number }}: {{ s.title }}</span>
+      <span class="pp-ill-meta pp-num">{{ s.rows }} rows · {{ s.lists }} list pages{% if s.living %} · <b class="pp-live">interactive drawing</b>{% endif %}</span></span></a></li>
+    {%- endfor %}
+  </ul>
+  {%- else %}
+  <p class="pp-muted">Not in the demo yet.</p>
+  {%- endif %}
+</section>
+{%- endfor %}

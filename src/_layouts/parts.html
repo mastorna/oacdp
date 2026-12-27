@@ -13,8 +13,8 @@
 {% include site-head.html root="../" %}
 <link rel="stylesheet" href="assets/parts.css">
 </head>
-<body class="pp pp-kind-{{ page.parts_kind }}">
-{%- capture nav %}{% if page.parts_kind == "home" or page.parts_kind == "illustration" or page.parts_kind == "search" or page.parts_kind == "chooser" %}parts{% endif %}{% endcapture %}
+<body class="pp pp-kind-{{ page.parts_kind }}" data-era="{{ page.era | default: '1955' }}">
+{%- capture nav %}{% if page.parts_kind == "home" or page.parts_kind == "illustration" or page.parts_kind == "search" or page.parts_kind == "chooser" or page.parts_kind == "barndoor_home" %}parts{% endif %}{% endcapture %}
 {% include site-header.html root="../" nav=nav main="pp-main" %}
 
 <div class="pp-preview-note" role="note">
@@ -42,7 +42,7 @@
 <nav class="pp-wrap pp-gnav-wrap" aria-label="Main groups">
   <div class="pp-gnav">
     {%- for g in page.groups %}
-    <a href="index.html#g-{{ g.id }}" class="pp-grp{% if page.ill.group == g.id %} pp-on{% endif %}"{% if page.ill.group == g.id %} aria-current="true"{% endif %}><span class="pp-gnum pp-num">{{ g.id }}</span><span class="pp-gname">{{ g.title }}</span></a>
+    <a href="{{ page.home_url | default: 'index.html' }}#g-{{ g.id }}" class="pp-grp{% if page.ill.group == g.id %} pp-on{% endif %}"{% if page.ill.group == g.id %} aria-current="true"{% endif %}><span class="pp-gnum pp-num">{{ g.id }}</span><span class="pp-gname">{{ g.title }}</span></a>
     {%- endfor %}
   </div>
 </nav>
@@ -53,6 +53,7 @@
 {%- when "illustration" -%}{% include parts-illustration.html %}
 {%- when "search" -%}{% include parts-search.html %}
 {%- when "chooser" -%}{% include parts-chooser.html %}
+{%- when "barndoor_home" -%}{% include parts-barndoor-home.html %}
 {%- endcase %}
 </main>
 

@@ -1,0 +1,120 @@
+#!/usr/bin/env python3
+"""Turn the line-by-line page readings of the 1950–54 (Barndoor) parts list into
+catalog rows for the site.
+
+    python3 -I scripts/parts/barndoor-rows.py data/parts/vw-5054
+
+Reads BOOK/book.yml and BOOK/page-readings/bNNN.yml; writes BOOK/catalog/<slug>.yml.
+Part numbers stay as printed. Where the book prints a shortened number
+("601 131") and the August 1963 book lists exactly one full number ending the
+same way, the row says so ("listed in the 1963 book as 111 601 131"): a pointer
+to another book, never a replacement for what is printed.
+"""
+import glob, os, re, sys
+import yaml
+
+book_dir = sys.argv[1]
+REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+book = yaml.safe_load(open(os.path.join(book_dir, "book.yml")))
+cols = book["grid_columns"]
+types = book["types"]
+
+# full part numbers in the 1963 book, by their last six digits (and letter)
+later = {}
+for f in glob.glob(os.path.join(REPO, "data/parts/vw-tpl-1963-08/catalog/*.yml")):
+    for r in yaml.safe_load(open(f))["rows"]:
+        pn = (r.get("part_no") or "").lstrip("*").strip()
+        m = re.fullmatch(r"(\d{3}) (\d{3} \d{3})( ?[A-Z])?", pn)
+        if m and not r.get("hidden"):
+            later.setdefault((m.group(2) + (m.group(3) or "").replace(" ", "")).upper(), {}).setdefault(pn, (r["pdf_page"], r.get("printed_page"), r["illustration"] if isinstance(r.get("illustration"), str) else None))
+
+
+def norm(pn):
+    return re.sub(r"[^0-9A-Z]", "", pn.upper())
+
+
+def fits(qty):
+    """'all' with one quantity, or the types a part is listed for."""
+    vals = [q.strip() for q in qty]
+    if len(vals) != len(cols):
+        return None, None, f"grid has {len(vals)} cells, expected {len(cols)}"
+    filled = [v for v in vals if v not in ("", "–", "-")]
+    if not filled:
+        return "", "", None
+    if len(filled) == len(vals) and len(set(filled)) == 1:
+        return filled[0], "all types", None
+    by_type = {}
+    for c, v in zip(cols, vals):
+        if v in ("", "–", "-"):
+            continue
+        by_type.setdefault(c.split(":")[0], set()).add(v)
+    on = [f"{types[t]} ({t}): {', '.join(sorted(q))}" for t, q in by_type.items()]
+    q = filled[0] if len(set(filled)) == 1 else "varies"
+    return q, "; ".join(on), None
+
+
+for ill in book["illustrations"]:
+    rows = []
+    for page in ill["list_pages"]:
+        path = os.path.join(book_dir, "page-readings", f"b{page}.yml")
+        if not os.path.exists(path):
+            continue
+        rd = yaml.safe_load(open(path))
+        section = None
+        for i, x in enumerate(rd.get("rows", [])):
+            if "heading" in x:
+                section = x["heading"]
+                continue
+            key = (x.get("key") or "").strip()
+            key = None if key in ("", "–", "-") else key
+            pn = (x.get("part_no") or "").strip()
+            q, on, err = fits(x.get("qty") or [])
+            unsure = (x.get("unsure") or "").strip()
+            if "as required" in unsure.lower() or (not q and "nach bedarf" in unsure.lower()):
+                q, on = "as required", "all types"
+            notes = list(x.get("more") or [])
+            if x.get("remarks"):
+                notes.append("Remarks: " + x["remarks"])
+            short = re.fullmatch(r"\d{3} \d{3}( ?[a-z])?", pn)
+            also = None
+            if short:
+                hit = later.get(pn[:7] + pn[7:].replace(" ", "").upper(), {})
+                if len(hit) == 1:
+                    full, (pdf, pp, _) = next(iter(hit.items()))
+                    also = {"part_no": full, "pdf_page": pdf, "printed_page": pp}
+            row = {
+                "id": f"{ill['slug']}-p{page}-{i + 1:02d}",
+                "illustration": ill["number"],
+                "key": int(key) if key and key.isdigit() else key,
+                "key_prefix": None,
+                "part_no": pn or None,
+                "part_no_norm": norm(pn),
+                "description": x.get("english") or "",
+                "description_de": x.get("german") or "",
+                "description_fr": x.get("french") or "",
+                "quantity": q,
+                "applicability": "\n".join(([f"Fits: {on}"] if on else []) + notes) or None,
+                "types": on or None,
+                "qty_grid": x.get("qty") or [],
+                "section": section,
+                "pdf_page": page,
+                "printed_page": str(page),
+                "source": "claude_page",
+                "confidence": "needs checking" if (unsure or err) else "readings agree",
+                "confidence_reasons": (["claude_page_unsure"] if unsure else []) + (["grid_cells"] if err else []),
+                "unsure": unsure or err or None,
+                "status": "unverified",
+            }
+            if also:
+                row["listed_later_as"] = also
+                row["applicability"] = (row["applicability"] + "\n" if row["applicability"] else "") + \
+                    f"Listed in the August 1963 book as {also['part_no']} (page {also['printed_page']})"
+            rows.append(row)
+    out = os.path.join(book_dir, "catalog", f"{ill['slug']}.yml")
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    with open(out, "w") as fh:
+        fh.write(f"# {book['edition']}, Bildtafel {ill['number']}: rows from the page readings (scripts/parts/barndoor-rows.py).\n")
+        yaml.safe_dump({"edition": book["edition"], "illustration": {"number": ill["number"], "slug": ill["slug"], "title": ill["title"]},
+                        "rows": rows}, fh, allow_unicode=True, sort_keys=False, width=200)
+    print(out, len(rows), "rows,", sum(1 for r in rows if r.get("listed_later_as")), "with a 1963 number,",
+          sum(1 for r in rows if r["confidence"] != "readings agree"), "to check")

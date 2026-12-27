@@ -1,0 +1,36 @@
+# Spare Parts List, Type II 1950–1954 ("Barndoor"), as published on oacdp.org/5054part.
+# Demo slice (27 Dec 2026): main group 6, Bildtafel 20 and 21. Page numbers are
+# the book's own (printed bottom centre); they are also oacdp.org's image names.
+edition: "Spare Parts List, Type II 1950–1954 (Barndoor)"
+short: "1950–54 Barndoor parts list"
+source_url: "http://oacdp.org/5054part.html"
+# the quantity grid's columns (each page's header, Bildtafel 20–21)
+grid_columns: ["21:1", "21:3", "21:4", "21:5", "21:6", "22:1", "22:3", "22:4", "22:5", "22:8",
+               "23:1", "23:3", "23:4", "23:5", "23:7", "23:8", "24:1", "24:4", "26:1", "26:3", "26:4",
+               "27:1", "27:3", "27:4"]
+# what each type number is (page iii, "This Parts List contains spare parts for the following types")
+types:
+  "21": "Delivery Van"
+  "22": "Micro Bus"
+  "23": "Kombi"
+  "24": "Micro Bus De Luxe"
+  "26": "Pick up"
+  "27": "Ambulance"
+groups:
+  - { id: "6", title: "Road Wheels, Brakes", pages: [185, 206] }
+illustrations:
+  - number: "20"
+    slug: bt20
+    title: "Wheel disc, brakes"
+    group: "6"
+    drawing_pages: [186]
+    list_pages: [187, 188, 189, 190, 191, 192]
+    # the same job on a 1955–67 bus (Illustration in the August 1963 book)
+    later: { slug: ill32, number: "32" }
+  - number: "21"
+    slug: bt21
+    title: "Brake cylinder and lines"
+    group: "6"
+    drawing_pages: [194]
+    list_pages: [195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206]
+    later: { slug: ill33, number: "33" }

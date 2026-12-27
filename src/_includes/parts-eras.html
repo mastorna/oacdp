@@ -1,0 +1,41 @@
+{%- comment -%}
+  The two-bus chooser: Barndoor (1950 – early 1955) or 1955–67. include.here =
+  "barndoor" or "1955" marks the shelf you are on. The pictures are our own
+  line drawings of the two tell-tale features (engine lid size, roof peak).
+{%- endcomment -%}
+<div class="pp-eras" role="group" aria-label="Which bus?">
+  <a class="pp-eracard{% if include.here == 'barndoor' %} pp-on{% endif %}" href="barndoor.html"{% if include.here == 'barndoor' %} aria-current="page"{% endif %}>
+    <svg viewBox="0 0 120 76" aria-hidden="true"><g fill="none" stroke="#222" stroke-width="2.2" stroke-linejoin="round">
+      <path d="M8 58 V22 Q8 10 22 10 H104 Q112 10 112 20 V58 Z"/><path d="M84 18 H108 V46 H84 Z" stroke-width="2.6"/>
+      <path d="M14 18 H36 V32 H14 Z M42 18 H58 V32 H42 Z M62 18 H78 V32 H62 Z" stroke-width="1.6"/>
+      <circle cx="28" cy="60" r="8" fill="#fff"/><circle cx="92" cy="60" r="8" fill="#fff"/></g></svg>
+    <span><h2>Barndoor, 1950 – early 1955</h2><p>Chassis up to 20-117 901. Huge engine lid, no peak over the windscreen.</p></span>
+  </a>
+  <a class="pp-eracard{% if include.here != 'barndoor' %} pp-on{% endif %}" href="index.html"{% if include.here != 'barndoor' %} aria-current="page"{% endif %}>
+    <svg viewBox="0 0 120 76" aria-hidden="true"><g fill="none" stroke="#222" stroke-width="2.2" stroke-linejoin="round">
+      <path d="M8 58 V22 Q8 10 22 10 H104 Q112 10 112 20 V58 Z"/><path d="M4 12 Q8 6 22 6 H40" stroke-width="2.6"/>
+      <path d="M92 34 H108 V46 H92 Z" stroke-width="2.6"/>
+      <path d="M14 18 H36 V32 H14 Z M42 18 H58 V32 H42 Z M62 18 H78 V32 H62 Z" stroke-width="1.6"/>
+      <circle cx="28" cy="60" r="8" fill="#fff"/><circle cx="92" cy="60" r="8" fill="#fff"/></g></svg>
+    <span><h2>1955–1967</h2><p>Chassis from 20-117 902. Smaller engine lid, a peak over the windscreen.</p></span>
+  </a>
+</div>
+<form class="pp-erafind" id="pp-erafind" action="#" onsubmit="return false">
+  <label for="pp-erafind-in">Know your chassis number?</label>
+  <input id="pp-erafind-in" class="pp-num" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 20-104 512">
+  <button type="submit" class="pp-btn">Take me to my bus</button>
+  <span id="pp-erafind-msg" class="pp-muted" aria-live="polite"></span>
+</form>
+<script>
+(function () {
+  var f = document.getElementById("pp-erafind"), i = document.getElementById("pp-erafind-in"), m = document.getElementById("pp-erafind-msg");
+  f.addEventListener("submit", function () {
+    var t = i.value.replace(/\s/g, "").replace(/[–—]/g, "-"), n = null, x;
+    if ((x = t.match(/^20-?(\d{6})$/)) || (x = t.match(/^(\d{6,7})$/))) n = parseInt(x[1], 10);
+    else if (/^\d{9}$/.test(t)) n = 1e9;
+    if (n === null) { m.textContent = "Use the number from the M-plate, like 20-104 512 or 1 096 270."; return; }
+    try { localStorage.setItem("pp-chassis", i.value.trim()); } catch (e) { /* private mode */ }
+    location.href = n <= 117901 ? "barndoor.html" : "index.html#g-1";
+  });
+})();
+</script>

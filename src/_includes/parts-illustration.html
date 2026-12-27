@@ -6,8 +6,12 @@
 {%- assign ill = page.ill -%}
 <div class="pp-title pp-title-row">
   <div>
-    <span class="pp-kicker">{% if ill.group %}Main group {{ ill.group }}, {{ ill.group_title }}{% else %}Main group not read{% endif %}{% if ill.number %}. Illustration {{ ill.number }}{% endif %}</span>
+    <span class="pp-era pp-era-{{ page.era | default: '1955' }}">{% if page.era == "barndoor" %}Barndoor · 1950–55{% else %}1955–67{% endif %}</span>
+    <span class="pp-kicker">{% if ill.group %}Main group {{ ill.group }}, {{ ill.group_title }}{% else %}Main group not read{% endif %}{% if ill.number %}. {{ page.ill_word | default: "Illustration" }} {{ ill.number }}{% endif %}</span>
     <h1>{{ ill.title | default: "Untitled illustration" }}</h1>
+    {%- if page.other_era %}
+    <p class="pp-era-link"><a href="{{ page.other_era.href }}">{{ page.other_era.text }} →</a></p>
+    {%- endif %}
     {%- if ill.title_source contains "page-headings" %}
     {%- endif %}
   </div>
