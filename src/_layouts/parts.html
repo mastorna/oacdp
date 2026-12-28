@@ -17,13 +17,6 @@
 {%- capture nav %}{% if page.parts_kind == "home" or page.parts_kind == "illustration" or page.parts_kind == "search" or page.parts_kind == "chooser" %}parts{% endif %}{% endcapture %}
 {% include site-header.html root="../" nav=nav main="pp-main" %}
 
-<div class="pp-preview-note" role="note">
-  <div class="pp-wrap">
-    <strong>Preview.</strong> Parts data read by machine from the scans of the
-    {{ page.edition }}. Not yet checked by a person: confirm against the original page before ordering.
-  </div>
-</div>
-
 <section class="pp-band" aria-label="Your bus">
   <div class="pp-wrap pp-band-in">
     <div class="pp-band-text">
