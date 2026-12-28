@@ -71,7 +71,11 @@ module BarndoorPreview
         living = traced.empty? ? nil : PartsPreview.drawing_for(traced)
         if living
           keys = rows.map { |r| r["key"].to_s }.to_set
-          living["labels"].each { |l| l["row"] = keys.include?(l["k"]) }
+          gap = (book["not_in_scan"] || {})[i["number"]] || {}
+          living["labels"].each do |l|
+            l["row"] = keys.include?(l["k"])
+            l["gap"] = "missing_page" if !l["row"] && gap["keys"]&.include?(l["k"])
+          end
         end
         summary = { "slug" => i["slug"], "number" => i["number"], "title" => i["title"], "group" => i["group"],
                     "group_title" => groups.find { |g| g["id"] == i["group"] }&.dig("title"),
@@ -81,7 +85,8 @@ module BarndoorPreview
         summaries << summary
         lt = later_of[i["number"]]
         later = lt && site.pages.find { |p| p.dir.sub(%r{/\z}, "") == "/parts" && p.name == "#{lt['slug']}.html" }
-        notes = rows.empty? ? ["The parts list of this Bildtafel hasn't been read into the site yet. Its pages are here to read: use the page tabs or open a page."] : []
+        gap_note = ((book["not_in_scan"] || {})[i["number"]] || {})["note"]
+        notes = rows.empty? ? ["The parts list of this Bildtafel hasn't been read into the site yet. Its pages are here to read: use the page tabs or open a page."] : [gap_note].compact
         pg = Jekyll::PageWithoutAFile.new(site, site.source, "parts", "#{i['slug']}.html")
         pg.data.merge!(
           "layout" => "parts", "parts_kind" => "illustration", "title" => "Bildtafel #{i['number']}: #{i['title']} (Barndoor)",
