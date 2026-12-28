@@ -36,6 +36,10 @@ eq "AI row checked by a person", PartsPreview.row_for_page(row(nil, extra: { "st
 eq "machine row corrected by a person", PartsPreview.row_for_page(row(nil, extra: { "status" => "corrected" }), :machine)["conf"], "person"
 eq "suggested is not checked", PartsPreview.row_for_page(row(nil, extra: { "status" => "suggested" }), :ai)["conf"], "ai"
 
+r = PartsPreview.row_for_page(row(nil, extra: { "source" => "claude_page", "also_keys" => ["A 48"] }), :machine)
+eq "a row read from the page by Claude is labelled AI", r["conf"], "ai"
+eq "a second printed key travels with the row", r["ak"], ["A 48"]
+
 r = PartsPreview.row_for_page(row("up to Chassis No. 216 190 000"), :machine)
 eq "9-digit chassis is flagged as not compared", r["unparsed"], true
 

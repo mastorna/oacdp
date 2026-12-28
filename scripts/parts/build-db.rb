@@ -29,7 +29,7 @@ abort "--out must be outside the repository" if File.expand_path(opts[:out]).sta
 pm = Parts.load(opts[:map])
 files = Dir[File.join(opts[:yaml], "*.yml")].sort
 datas = files.map { |f| Parts.load(f) }
-rows = datas.flat_map { |d| d["rows"].map { |r| r.merge("_slug" => d["illustration"]["slug"]) } }
+rows = datas.flat_map { |d| d["rows"].reject { |r| r["hidden"] }.map { |r| r.merge("_slug" => d["illustration"]["slug"]) } }
 
 sql = [+"PRAGMA foreign_keys = OFF;", "BEGIN;"]
 sql << <<~DDL

@@ -34,8 +34,6 @@ illustration:
     - 56
     - 57
     - 58
-    - 65
-    - 66
 conventions:
   made_by: 'scripts/parts/catalog.rb: machine readings only (pdf_text = the PDF''s built-in OCR text layer; tesseract = tesseract 5 at native ~300 dpi, psm 4; third = tesseract 5 on the page enlarged 1.5 times, used only to break ties). No AI or person reading.'
   part_no: the chosen reading's part number with the book's usual spacing ("211 609 237 C") when its shape is recognised, otherwise as read; each reading's raw text is in readings
@@ -172,22 +170,6 @@ pages:
     tesseract:
     footer:
   stamp_status: unverified
-- pdf_page: 65
-  printed_page: 1-50a
-  revision_stamp:
-  stamp_readings:
-    pdf_text:
-    tesseract:
-    footer:
-  stamp_status: unverified
-- pdf_page: 66
-  printed_page: 1-50b
-  revision_stamp:
-  stamp_readings:
-    pdf_text:
-    tesseract:
-    footer:
-  stamp_status: unverified
 callouts: []
 positions:
 - id: ill2-k1
@@ -214,6 +196,10 @@ positions:
   label: Key 6
   key: 6
   status: suggested
+- id: ill2-k7
+  label: Key 7
+  key: 7
+  status: suggested
 - id: ill2-k8
   label: Key 8
   key: 8
@@ -222,9 +208,17 @@ positions:
   label: Key 9
   key: 9
   status: suggested
+- id: ill2-k10
+  label: Key 10
+  key: 10
+  status: suggested
 - id: ill2-k11
   label: Key 11
   key: 11
+  status: suggested
+- id: ill2-k12
+  label: Key 12
+  key: 12
   status: suggested
 - id: ill2-k13
   label: Key 13
@@ -270,6 +264,10 @@ positions:
   label: Key 23
   key: 23
   status: suggested
+- id: ill2-k24
+  label: Key 24
+  key: 24
+  status: suggested
 - id: ill2-k25
   label: Key 25
   key: 25
@@ -306,17 +304,9 @@ positions:
   label: Key 33
   key: 33
   status: suggested
-- id: ill2-k105
-  label: Key 105
-  key: 105
-  status: suggested
 - id: ill2-k34
   label: Key 34
   key: 34
-  status: suggested
-- id: ill2-k7
-  label: Key 7
-  key: 7
   status: suggested
 - id: ill2-k35
   label: Key 35
@@ -325,10 +315,6 @@ positions:
 - id: ill2-k36
   label: Key 36
   key: 36
-  status: suggested
-- id: ill2-k107
-  label: Key 107
-  key: 107
   status: suggested
 - id: ill2-k37
   label: Key 37
@@ -353,14 +339,6 @@ positions:
 - id: ill2-k42
   label: Key 42
   key: 42
-  status: suggested
-- id: ill2-k0
-  label: Key 0
-  key: 0
-  status: suggested
-- id: ill2-k43
-  label: Key 43
-  key: 43
   status: suggested
 rows:
 - id: ill2-1-29-01
@@ -1565,7 +1543,7 @@ rows:
   printed_page: 1-30
   pdf_page: 44
   row_order: 4
-  key:
+  key: 7
   key_prefix:
   marker:
   part_no: 113 105 231 B
@@ -1579,7 +1557,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 34-. 42-, 44 bhp
-  position: ill2-k6
+  position: ill2-k7
   position_status: suggested
   bbox_px:
   - 361
@@ -1627,6 +1605,14 @@ rows:
       text: 113105 231B Pinion — Distributor drive ..........e-s005 . 4 Bh, 42+, 44 bhp
       continuation: from Engine No. 5 500 001
       min_conf: 452
+    key_column:
+      key: 7
+      conf: 93.0
+      cell_px:
+      - 197
+      - 876
+      - 348
+      - 977
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1951,7 +1937,7 @@ rows:
   printed_page: 1-30
   pdf_page: 44
   row_order: 9
-  key:
+  key: 10
   key_prefix:
   marker:
   part_no: 113 105 241 A
@@ -1965,7 +1951,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill2-k9
+  position: ill2-k10
   position_status: suggested
   bbox_px:
   - 360
@@ -2013,6 +1999,14 @@ rows:
       text: "“410° 113105241. Oil thrower — Crankshaft ......3-.-0-05."
       continuation:
       min_conf: 288
+    key_column:
+      key: 10
+      conf: 96.0
+      cell_px:
+      - 197
+      - 1543
+      - 348
+      - 1644
   disagreements:
   - part_no
   confidence: needs checking
@@ -2044,7 +2038,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 25-, 30 bhp
-  position: ill2-k9
+  position: ill2-k10
   position_status: suggested
   bbox_px:
   - 361
@@ -2107,7 +2101,7 @@ rows:
   printed_page: 1-30
   pdf_page: 44
   row_order: 11
-  key: 1
+  key:
   key_prefix:
   marker:
   part_no: 113 105 245
@@ -2121,7 +2115,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 30 bhp
-  position: ill2-k1
+  position: ill2-k10
   position_status: suggested
   bbox_px:
   - 360
@@ -2175,6 +2169,13 @@ rows:
         from Engine No. 3 400000
         Oil seal 90 mm dia. - Crankshaft ...:... . . | 34-, 42-, 44 bhp
       min_conf: 477
+    key_column:
+      conf: -1
+      cell_px:
+      - 126
+      - 1843
+      - 205
+      - 1944
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2254,7 +2255,7 @@ rows:
   printed_page: 1-30
   pdf_page: 44
   row_order: 13
-  key:
+  key: 12
   key_prefix:
   marker:
   part_no: 113 105 249
@@ -2268,7 +2269,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill2-k11
+  position: ill2-k12
   position_status: suggested
   bbox_px:
   - 362
@@ -2303,6 +2304,14 @@ rows:
       text: 113 105 249 Woodruff key — Crankshaft pulley
       continuation: "."
       min_conf: 418
+    key_column:
+      key: 12
+      conf: 96.0
+      cell_px:
+      - 197
+      - 2159
+      - 348
+      - 2260
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2332,7 +2341,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: "~ bhp"
-  position: ill2-k11
+  position: ill2-k12
   position_status: suggested
   bbox_px:
   - 361
@@ -2411,7 +2420,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 30 bhp
-  position: ill2-k11
+  position: ill2-k12
   position_status: suggested
   bbox_px:
   - 361
@@ -3309,7 +3318,7 @@ rows:
   printed_page: 1-31
   pdf_page: 45
   row_order: 8
-  key: 6
+  key:
   key_prefix:
   marker:
   part_no: 908 640  34
@@ -3325,7 +3334,7 @@ rows:
   type_and_model: |-
     34 bhp
     42-, 44-bhp
-  position: ill2-k6
+  position: ill2-k15
   position_status: suggested
   bbox_px:
   - 451
@@ -3350,6 +3359,13 @@ rows:
       text: ge from Engine No. 6 908 640 = 34 bhp
       continuation: up to Engine I No. H 0.140 935 42-, 44-bhp
       min_conf: 502
+    key_column:
+      conf: -1.0
+      cell_px:
+      - 317
+      - 1386
+      - 390
+      - 1487
   disagreements:
   - part_no
   confidence: needs checking
@@ -3382,7 +3398,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 44 bhp
-  position: ill2-k6
+  position: ill2-k15
   position_status: suggested
   bbox_px:
   - 419
@@ -3909,7 +3925,7 @@ rows:
   printed_page: 1-31
   pdf_page: 45
   row_order: 16
-  key: 3
+  key:
   key_prefix:
   marker:
   part_no: 400 000
@@ -3923,7 +3939,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill2-k3
+  position: ill2-k17
   position_status: suggested
   bbox_px:
   - 512
@@ -3946,6 +3962,13 @@ rows:
       text: es from Engine No. 3 400 000
       continuation:
       min_conf: 594
+    key_column:
+      conf: -1.0
+      cell_px:
+      - 317
+      - 2372
+      - 390
+      - 2473
   disagreements:
   - part_no
   confidence: needs checking
@@ -3978,7 +4001,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 25-, 30 bhp
-  position: ill2-k3
+  position: ill2-k17
   position_status: suggested
   bbox_px:
   - 422
@@ -4058,7 +4081,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 30-, 34 bhp
-  position: ill2-k3
+  position: ill2-k17
   position_status: suggested
   bbox_px:
   - 400
@@ -4135,7 +4158,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 34-, 42-, 44 bhp
-  position: ill2-k3
+  position: ill2-k17
   position_status: suggested
   bbox_px:
   - 413
@@ -4213,7 +4236,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 25-, 30 bhp
-  position: ill2-k3
+  position: ill2-k17
   position_status: suggested
   bbox_px:
   - 422
@@ -4290,7 +4313,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 30-, 34-, 42-, 44 bhp
-  position: ill2-k3
+  position: ill2-k17
   position_status: suggested
   bbox_px:
   - 230
@@ -6061,7 +6084,7 @@ rows:
   printed_page: 1-33
   pdf_page: 47
   row_order: 6
-  key: 2
+  key: 24
   key_prefix:
   marker:
   part_no: 114 105 345
@@ -6075,7 +6098,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill2-k2
+  position: ill2-k24
   position_status: suggested
   bbox_px:
   - 306
@@ -6123,6 +6146,14 @@ rows:
       text: Uh 119- 105 315 Sealing ring — Needle bearing .............-..- 1
       continuation:
       min_conf: 318
+    key_column:
+      key: 24
+      conf: 96.0
+      cell_px:
+      - 310
+      - 1224
+      - 397
+      - 1325
   disagreements:
   - part_no
   - key
@@ -6157,7 +6188,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 25-, 30 bhp
-  position: ill2-k2
+  position: ill2-k24
   position_status: suggested
   bbox_px:
   - 324
@@ -6238,7 +6269,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 30 bhp
-  position: ill2-k2
+  position: ill2-k24
   position_status: suggested
   bbox_px:
   - 323
@@ -6315,7 +6346,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 30 bhp
-  position: ill2-k2
+  position: ill2-k24
   position_status: suggested
   bbox_px:
   - 323
@@ -6395,7 +6426,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 25-, 30 bhp
-  position: ill2-k2
+  position: ill2-k24
   position_status: suggested
   bbox_px:
   - 4
@@ -6505,7 +6536,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 30-, 34 bhp
-  position: ill2-k2
+  position: ill2-k24
   position_status: suggested
   bbox_px:
   - 61
@@ -9770,7 +9801,7 @@ rows:
   printed_page: 1-36
   pdf_page: 50
   row_order: 5
-  key: 3
+  key:
   key_prefix:
   marker:
   part_no: 399 999
@@ -9784,7 +9815,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill2-k3
+  position: ill2-k30
   position_status: suggested
   bbox_px:
   - 670
@@ -9807,6 +9838,13 @@ rows:
       text: _up to Engine No. 3 399 999°
       continuation:
       min_conf: 727
+    key_column:
+      conf: -1
+      cell_px:
+      - 240
+      - 1159
+      - 310
+      - 1258
   disagreements:
   - part_no
   confidence: needs checking
@@ -9841,7 +9879,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 30-, 34-, 42-, 44 bhp
-  position: ill2-k3
+  position: ill2-k30
   position_status: suggested
   bbox_px:
   - 213
@@ -9930,7 +9968,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 25-, 30 bhp
-  position: ill2-k3
+  position: ill2-k30
   position_status: suggested
   bbox_px:
   - 236
@@ -10028,7 +10066,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 30 bhp
-  position: ill2-k3
+  position: ill2-k30
   position_status: suggested
   bbox_px:
   - 236
@@ -10119,7 +10157,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 30-, 34-, 42-, 44 bhp
-  position: ill2-k3
+  position: ill2-k30
   position_status: suggested
   bbox_px:
   - 185
@@ -10212,7 +10250,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 25-, 30 bhp
-  position: ill2-k3
+  position: ill2-k30
   position_status: suggested
   bbox_px:
   - 235
@@ -10308,7 +10346,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 30-, 34-, 42-, 44 bhp
-  position: ill2-k3
+  position: ill2-k30
   position_status: suggested
   bbox_px:
   - 236
@@ -10403,7 +10441,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 25-, 30 bhp
-  position: ill2-k3
+  position: ill2-k30
   position_status: suggested
   bbox_px:
   - 236
@@ -10502,7 +10540,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 30 bhp
-  position: ill2-k3
+  position: ill2-k30
   position_status: suggested
   bbox_px:
   - 235
@@ -10595,7 +10633,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 30-, 34-, 42-, 44 bhp
-  position: ill2-k3
+  position: ill2-k30
   position_status: suggested
   bbox_px:
   - 199
@@ -10691,7 +10729,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 30-, 34-, 42-, 44 bhp
-  position: ill2-k3
+  position: ill2-k30
   position_status: suggested
   bbox_px:
   - 314
@@ -10784,7 +10822,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 25-, 30 bhp
-  position: ill2-k3
+  position: ill2-k30
   position_status: suggested
   bbox_px:
   - 314
@@ -10878,7 +10916,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 30 bhp
-  position: ill2-k3
+  position: ill2-k30
   position_status: suggested
   bbox_px:
   - 313
@@ -10965,7 +11003,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 30-, 34-, 42-, 44 bhp
-  position: ill2-k3
+  position: ill2-k30
   position_status: suggested
   bbox_px:
   - 289
@@ -11061,7 +11099,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 25-, 30 bhp ·
-  position: ill2-k3
+  position: ill2-k30
   position_status: suggested
   bbox_px:
   - 311
@@ -11156,7 +11194,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 30-, 34-, 42-, 44 bhp
-  position: ill2-k3
+  position: ill2-k30
   position_status: suggested
   bbox_px:
   - 310
@@ -11243,7 +11281,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 25-, 30 bhp
-  position: ill2-k3
+  position: ill2-k30
   position_status: suggested
   bbox_px:
   - 310
@@ -11790,7 +11828,7 @@ rows:
   printed_page: 1-37
   pdf_page: 51
   row_order: 14
-  key: 3
+  key:
   key_prefix:
   marker:
   part_no: 400 000
@@ -11804,7 +11842,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill2-k3
+  position: ill2-k31
   position_status: suggested
   bbox_px:
   - 740
@@ -11840,6 +11878,13 @@ rows:
       text: roe 7 from Engine No. 3 400 000
       continuation:
       min_conf: 52
+    key_column:
+      conf: -1
+      cell_px:
+      - 313
+      - 2783
+      - 386
+      - 2882
   disagreements:
   - part_no
   confidence: needs checking
@@ -11874,7 +11919,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 25-, 30 bhp
-  position: ill2-k3
+  position: ill2-k31
   position_status: suggested
   bbox_px:
   - 306
@@ -11961,7 +12006,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 30-, 34-, 42-, 44 bhp
-  position: ill2-k3
+  position: ill2-k31
   position_status: suggested
   bbox_px:
   - 236
@@ -12056,7 +12101,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 25-, 30 bhp
-  position: ill2-k3
+  position: ill2-k31
   position_status: suggested
   bbox_px:
   - 352
@@ -12159,7 +12204,7 @@ rows:
     chassis_to:
   option_codes: []
   type_and_model: 30-, 34-, 42-, 44 bhp
-  position: ill2-k3
+  position: ill2-k31
   position_status: suggested
   bbox_px:
   - 241
@@ -12267,7 +12312,7 @@ rows:
   type_and_model: |-
     34-, 42-, 44 bhp
     ,
-  position: ill2-k3
+  position: ill2-k31
   position_status: suggested
   bbox_px:
   - 242
@@ -12384,7 +12429,7 @@ rows:
     chassis_to:
   option_codes: []
   type_and_model: 25-, 30 bhp ·~
-  position: ill2-k3
+  position: ill2-k31
   position_status: suggested
   bbox_px:
   - 241
@@ -12490,7 +12535,7 @@ rows:
     chassis_to:
   option_codes: []
   type_and_model: 30-, 34-, 42-, 44 bhp
-  position: ill2-k3
+  position: ill2-k31
   position_status: suggested
   bbox_px:
   - 241
@@ -12592,7 +12637,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 25-, 30 bhp
-  position: ill2-k3
+  position: ill2-k31
   position_status: suggested
   bbox_px:
   - 242
@@ -12688,7 +12733,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 30-,:34-, 42-, 44 bhp
-  position: ill2-k3
+  position: ill2-k31
   position_status: suggested
   bbox_px:
   - 241
@@ -12796,7 +12841,7 @@ rows:
     25-, 30 bhp
     I ;· ,
     "-.-·
-  position: ill2-k3
+  position: ill2-k31
   position_status: suggested
   bbox_px:
   - 240
@@ -13039,7 +13084,7 @@ rows:
   printed_page: 1-38
   pdf_page: 52
   row_order: 12
-  key: 13
+  key:
   key_prefix:
   marker:
   part_no: 113 105 593
@@ -13055,7 +13100,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 34-, 42-, 44 bhp
-  position: ill2-k13
+  position: ill2-k32
   position_status: suggested
   bbox_px:
   - 241
@@ -13107,6 +13152,13 @@ rows:
       text: _ 113105593 Bearing No, 4, outer dia. 50.5 mm — Crankshaft .. 1 —- 30-, 34-, 42-, 44 bhp
       continuation: ": from Engine No. 3 400 000"
       min_conf: 281
+    key_column:
+      conf: -1.0
+      cell_px:
+      - 245
+      - 2540
+      - 316
+      - 2641
   disagreements: []
   confidence: readings agree
   confidence_reasons:
@@ -13139,7 +13191,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 25-, 30 bhp
-  position: ill2-k13
+  position: ill2-k32
   position_status: suggested
   bbox_px:
   - 240
@@ -13211,7 +13263,7 @@ rows:
   printed_page: 1-38
   pdf_page: 52
   row_order: 14
-  key: 3
+  key:
   key_prefix:
   marker:
   part_no: 399 999
@@ -13225,7 +13277,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill2-k3
+  position: ill2-k32
   position_status: suggested
   bbox_px:
   - 670
@@ -13261,6 +13313,13 @@ rows:
       text: _up to Engine No. 3 399 999
       continuation:
       min_conf: 729
+    key_column:
+      conf: -1
+      cell_px:
+      - 245
+      - 2796
+      - 316
+      - 2895
   disagreements:
   - part_no
   confidence: needs checking
@@ -13293,7 +13352,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 30-, 34-, 42-. 44 bhp
-  position: ill2-k3
+  position: ill2-k32
   position_status: suggested
   bbox_px:
   - 240
@@ -13365,7 +13424,7 @@ rows:
   printed_page: 1-38
   pdf_page: 52
   row_order: 16
-  key: 3
+  key:
   key_prefix:
   marker:
   part_no: 400 000
@@ -13379,7 +13438,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill2-k3
+  position: ill2-k32
   position_status: suggested
   bbox_px:
   - 686
@@ -13415,6 +13474,13 @@ rows:
       text: irom Engine No. 3 400 000
       continuation:
       min_conf: 754
+    key_column:
+      conf: -1
+      cell_px:
+      - 245
+      - 2999
+      - 316
+      - 3100
   disagreements:
   - part_no
   confidence: needs checking
@@ -13449,7 +13515,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 25-, 30 bhp
-  position: ill2-k3
+  position: ill2-k32
   position_status: suggested
   bbox_px:
   - 422
@@ -13544,7 +13610,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 30-, 34-. 42-. 44 bhp
-  position: ill2-k3
+  position: ill2-k32
   position_status: suggested
   bbox_px:
   - 421
@@ -13632,7 +13698,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 25-, 30 bhp
-  position: ill2-k3
+  position: ill2-k32
   position_status: suggested
   bbox_px:
   - 421
@@ -13730,7 +13796,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 30-, 34-, 42-, 44 bh p
-  position: ill2-k3
+  position: ill2-k32
   position_status: suggested
   bbox_px:
   - 420
@@ -13823,7 +13889,7 @@ rows:
   type_and_model: |-
     , 34+, 42-, 44 bhp
     :
-  position: ill2-k3
+  position: ill2-k32
   position_status: suggested
   bbox_px:
   - 419
@@ -13904,7 +13970,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 30-, 34-, 42-, 44 bhp
-  position: ill2-k3
+  position: ill2-k32
   position_status: suggested
   bbox_px:
   - 43
@@ -13963,7 +14029,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 25-, 30 bhp
-  position: ill2-k3
+  position: ill2-k32
   position_status: suggested
   bbox_px:
   - 419
@@ -14055,7 +14121,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 30-, 34-, 42-, 44 bhp
-  position: ill2-k3
+  position: ill2-k32
   position_status: suggested
   bbox_px:
   - 418
@@ -14148,7 +14214,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 25-, 30 bhp
-  position: ill2-k3
+  position: ill2-k32
   position_status: suggested
   bbox_px:
   - 419
@@ -14235,7 +14301,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 30-, 34-, 42-, 44 bhp
-  position: ill2-k3
+  position: ill2-k32
   position_status: suggested
   bbox_px:
   - 417
@@ -14325,7 +14391,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 25-, 30 bhp
-  position: ill2-k3
+  position: ill2-k32
   position_status: suggested
   bbox_px:
   - 416
@@ -14542,7 +14608,7 @@ rows:
   printed_page: 1-39
   pdf_page: 53
   row_order: 14
-  key: 105
+  key:
   key_prefix:
   marker:
   part_no: 113 105 707
@@ -14556,7 +14622,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 30-, 34-, 42-, 44 bhp
-  position: ill2-k105
+  position: ill2-k33
   position_status: suggested
   bbox_px:
   - 414
@@ -14604,6 +14670,13 @@ rows:
       text: 113 105 707 Bearing shell (0.25 mm u.s.) — Connecting rod . — 30-, 34-, 42-, 44 bhp
       continuation: from Engine No, 3 400 000
       min_conf: 472
+    key_column:
+      conf: -1.0
+      cell_px:
+      - 310
+      - 2783
+      - 383
+      - 2884
   disagreements: []
   confidence: readings agree
   confidence_reasons:
@@ -14634,7 +14707,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 25-, 30 bhp
-  position: ill2-k105
+  position: ill2-k33
   position_status: suggested
   bbox_px:
   - 414
@@ -14711,7 +14784,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 30-, 34-, 42-, 44 bhp
-  position: ill2-k105
+  position: ill2-k33
   position_status: suggested
   bbox_px:
   - 264
@@ -14788,7 +14861,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 25-, 30 bhp
-  position: ill2-k105
+  position: ill2-k33
   position_status: suggested
   bbox_px:
   - 264
@@ -14868,7 +14941,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 30-, 34-, 42-, 44 bhp
-  position: ill2-k105
+  position: ill2-k33
   position_status: suggested
   bbox_px:
   - 263
@@ -14945,7 +15018,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 25-, 30 bhp
-  position: ill2-k105
+  position: ill2-k33
   position_status: suggested
   bbox_px:
   - 263
@@ -15025,7 +15098,7 @@ rows:
     30-, 34-, 42-, 44 bhp
     -,
     '-··
-  position: ill2-k105
+  position: ill2-k33
   position_status: suggested
   bbox_px:
   - 260
@@ -15123,7 +15196,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 25 bhp
-  position: ill2-k105
+  position: ill2-k33
   position_status: suggested
   bbox_px:
   - 261
@@ -15845,7 +15918,7 @@ rows:
   printed_page: 1-41
   pdf_page: 55
   row_order: 2
-  key: 7
+  key:
   key_prefix:
   marker:
   part_no: '003'
@@ -15859,7 +15932,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: a ang
-  position: ill2-k7
+  position: ill2-k34
   position_status: suggested
   bbox_px:
   - 54
@@ -15882,6 +15955,13 @@ rows:
       text: 7 a oo 003 pink ; _ a ang
       continuation:
       min_conf: 90
+    key_column:
+      conf: -1
+      cell_px:
+      - 310
+      - 547
+      - 381
+      - 648
   disagreements:
   - part_no
   confidence: needs checking
@@ -15900,7 +15980,7 @@ rows:
   printed_page: 1-41
   pdf_page: 55
   row_order: 3
-  key: 7
+  key:
   key_prefix:
   marker:
   part_no: '002'
@@ -15914,7 +15994,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill2-k7
+  position: ill2-k34
   position_status: suggested
   bbox_px:
   - 41
@@ -15937,6 +16017,13 @@ rows:
       text: 7 - 002 green , oe
       continuation:
       min_conf: 84
+    key_column:
+      conf: -1
+      cell_px:
+      - 310
+      - 589
+      - 381
+      - 690
   disagreements:
   - part_no
   confidence: needs checking
@@ -15969,7 +16056,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill2-k7
+  position: ill2-k34
   position_status: suggested
   bbox_px:
   - 0
@@ -16026,7 +16113,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 30 bhp
-  position: ill2-k7
+  position: ill2-k34
   position_status: suggested
   bbox_px:
   - 46
@@ -16126,7 +16213,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 30 bhp
-  position: ill2-k7
+  position: ill2-k34
   position_status: suggested
   bbox_px:
   - 308
@@ -16198,7 +16285,7 @@ rows:
   printed_page: 1-41
   pdf_page: 55
   row_order: 7
-  key: 3
+  key:
   key_prefix:
   marker:
   part_no: 400 000
@@ -16214,7 +16301,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill2-k3
+  position: ill2-k34
   position_status: suggested
   bbox_px:
   - 74
@@ -16241,6 +16328,13 @@ rows:
         oe : woe, 001 blue
         aa
       min_conf: 110
+    key_column:
+      conf: -1.0
+      cell_px:
+      - 310
+      - 1156
+      - 381
+      - 1257
   disagreements:
   - part_no
   confidence: needs checking
@@ -16259,7 +16353,7 @@ rows:
   printed_page: 1-41
   pdf_page: 55
   row_order: 8
-  key: 7
+  key:
   key_prefix:
   marker:
   part_no: '003'
@@ -16273,7 +16367,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill2-k7
+  position: ill2-k34
   position_status: suggested
   bbox_px:
   - 42
@@ -16296,6 +16390,13 @@ rows:
       text: NL 7 -, 003 pink ' me
       continuation:
       min_conf: 106
+    key_column:
+      conf: -1
+      cell_px:
+      - 310
+      - 1243
+      - 381
+      - 1344
   disagreements:
   - part_no
   confidence: needs checking
@@ -16314,7 +16415,7 @@ rows:
   printed_page: 1-41
   pdf_page: 55
   row_order: 9
-  key: 2
+  key:
   key_prefix:
   marker:
   part_no: '002'
@@ -16328,7 +16429,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill2-k2
+  position: ill2-k34
   position_status: suggested
   bbox_px:
   - 97
@@ -16351,6 +16452,13 @@ rows:
       text: 'oe “2° 002 green : ot'
       continuation:
       min_conf: 154
+    key_column:
+      conf: -1
+      cell_px:
+      - 310
+      - 1283
+      - 381
+      - 1384
   disagreements:
   - part_no
   confidence: needs checking
@@ -16386,7 +16494,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 34 bhp
-  position: ill2-k2
+  position: ill2-k34
   position_status: suggested
   bbox_px:
   - 307
@@ -16475,7 +16583,7 @@ rows:
   printed_page: 1-41
   pdf_page: 55
   row_order: 11
-  key: 7
+  key:
   key_prefix:
   marker:
   part_no: 113 107 111 R
@@ -16492,7 +16600,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 34 bhp
-  position: ill2-k7
+  position: ill2-k34
   position_status: suggested
   bbox_px:
   - 0
@@ -16562,6 +16670,13 @@ rows:
         ee So _ 002 = a Oo
         green
       min_conf: 55
+    key_column:
+      conf: 0.0
+      cell_px:
+      - 310
+      - 1670
+      - 381
+      - 1771
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -16597,7 +16712,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 30 bhp
-  position: ill2-k7
+  position: ill2-k34
   position_status: suggested
   bbox_px:
   - 305
@@ -16711,7 +16826,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 30 bhp
-  position: ill2-k7
+  position: ill2-k34
   position_status: suggested
   bbox_px:
   - 17
@@ -16812,7 +16927,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 34 bhp
-  position: ill2-k7
+  position: ill2-k34
   position_status: suggested
   bbox_px:
   - 302
@@ -16906,7 +17021,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 30 bhp
-  position: ill2-k7
+  position: ill2-k34
   position_status: suggested
   bbox_px:
   - 137
@@ -17013,7 +17128,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 30bhp
-  position: ill2-k7
+  position: ill2-k34
   position_status: suggested
   bbox_px:
   - 266
@@ -17089,126 +17204,16 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
-- id: ill2-1-42-02
-  edition: vw-tpl-1963-08
-  printed_page: 1-42
-  pdf_page: 56
-  row_order: 2
-  key: 2
-  key_prefix:
-  marker:
-  part_no: '001'
-  part_no_norm: '001'
-  description: nom | Engine blue No. 3 400 000
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: oo
-  position: ill2-k2
-  position_status: suggested
-  bbox_px:
-  - 252
-  - 497
-  - 2413
-  - 635
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-    tesseract:
-      key: 2
-      key_prefix:
-      marker:
-      part_no: '001'
-      description: nom | Engine blue No. 3 400 000
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model: oo
-      text: ". ot Soyo 2. . 001 nom | Engine blue No. 3 400 000 oo"
-      continuation:
-      min_conf: 289
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - only_tesseract
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: '2'
-  cross_edition: not_available
-- id: ill2-1-42-03
-  edition: vw-tpl-1963-08
-  printed_page: 1-42
-  pdf_page: 56
-  row_order: 3
-  key:
-  key_prefix:
-  marker:
-  part_no: 002 003
-  part_no_norm: '002003'
-  description: pink green
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill2-k2
-  position_status: suggested
-  bbox_px:
-  - 436
-  - 542
-  - 2413
-  - 727
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 002 003
-      description: pink green
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: oe “. * 002. 003 pink green
-      continuation:
-      min_conf: 499
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - only_tesseract
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: '2'
-  cross_edition: not_available
 - id: ill2-1-42-04
   edition: vw-tpl-1963-08
   printed_page: 1-42
   pdf_page: 56
-  row_order: 4
+  row_order: 2
   key:
   key_prefix:
   marker:
-  part_no: 113 107 119
-  part_no_norm: '113107119'
+  part_no: 113 107 119 P
+  part_no_norm: 113107119P
   description: 'P: Piston 78 mm dia. (oversize)'
   quantity: '4'
   applicability: |-
@@ -17222,7 +17227,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 34 bhp
-  position: ill2-k2
+  position: ill2-k34
   position_status: suggested
   bbox_px:
   - 243
@@ -17290,6 +17295,17 @@ rows:
         002 green
         ‘
       min_conf: 433
+    claude_page:
+      key: "–"
+      part_no: 113 107 119 P
+      description: Piston 78 mm dia. (oversize)
+      more:
+      - 001 blue
+      - 003 pink
+      - 002 green
+      quantity: '4'
+      type_and_model: 34 bhp
+      unsure: ''
   disagreements: []
   confidence: needs checking
   confidence_reasons:
@@ -17302,11 +17318,12 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-42-05
   edition: vw-tpl-1963-08
   printed_page: 1-42
   pdf_page: 56
-  row_order: 5
+  row_order: 3
   key:
   key_prefix:
   marker:
@@ -17321,7 +17338,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 25 bhp
-  position: ill2-k2
+  position: ill2-k34
   position_status: suggested
   bbox_px:
   - 266
@@ -17383,7 +17400,7 @@ rows:
   edition: vw-tpl-1963-08
   printed_page: 1-42
   pdf_page: 56
-  row_order: 6
+  row_order: 4
   key: 35
   key_prefix:
   marker:
@@ -17460,7 +17477,7 @@ rows:
   edition: vw-tpl-1963-08
   printed_page: 1-42
   pdf_page: 56
-  row_order: 7
+  row_order: 5
   key: 36
   key_prefix:
   marker:
@@ -17525,6 +17542,21 @@ rows:
       text: 341107301 Piston ring 83 mm dia. (standard size) ..
       continuation: "®"
       min_conf: 493
+    key_column:
+      conf: -1
+      cell_px:
+      - 126
+      - 1187
+      - 198
+      - 1288
+    claude_page:
+      key: '36'
+      part_no: 341 107 301
+      description: Piston ring 83 mm dia. (standard size)
+      more: []
+      quantity: '8'
+      type_and_model: 42 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons:
@@ -17536,11 +17568,12 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-42-08
   edition: vw-tpl-1963-08
   printed_page: 1-42
   pdf_page: 56
-  row_order: 8
+  row_order: 6
   key:
   key_prefix:
   marker:
@@ -17617,8 +17650,8 @@ rows:
   edition: vw-tpl-1963-08
   printed_page: 1-42
   pdf_page: 56
-  row_order: 9
-  key: 31
+  row_order: 7
+  key:
   key_prefix:
   marker:
   part_no: 311 107 305 C
@@ -17632,7 +17665,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 44 bhp
-  position: ill2-k31
+  position: ill2-k36
   position_status: suggested
   bbox_px:
   - 363
@@ -17680,6 +17713,13 @@ rows:
       text: 314 107 305C | Piston ring. upper 83.5 mm dia. (oversize) .
       continuation: "(341 107 305 7 | Piston ring 83.5 mm dia. (oversize) newei"
       min_conf: 425
+    key_column:
+      conf: -1
+      cell_px:
+      - 126
+      - 1426
+      - 198
+      - 1527
   disagreements: []
   confidence: readings agree
   confidence_reasons:
@@ -17695,7 +17735,7 @@ rows:
   edition: vw-tpl-1963-08
   printed_page: 1-42
   pdf_page: 56
-  row_order: 10
+  row_order: 8
   key:
   key_prefix:
   marker:
@@ -17710,7 +17750,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 42 bhp
-  position: ill2-k31
+  position: ill2-k36
   position_status: suggested
   bbox_px:
   - 199
@@ -17759,7 +17799,7 @@ rows:
   edition: vw-tpl-1963-08
   printed_page: 1-42
   pdf_page: 56
-  row_order: 11
+  row_order: 9
   key:
   key_prefix:
   marker:
@@ -17774,7 +17814,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 25 bhp
-  position: ill2-k31
+  position: ill2-k36
   position_status: suggested
   bbox_px:
   - 347
@@ -17841,12 +17881,12 @@ rows:
   edition: vw-tpl-1963-08
   printed_page: 1-42
   pdf_page: 56
-  row_order: 12
-  key: 3
+  row_order: 10
+  key:
   key_prefix:
   marker:
-  part_no: 3111P7309C
-  part_no_norm: 3111P7309C
+  part_no: 311 107 309 C
+  part_no_norm: 311107309C
   description: Piston ring upper 84 mm dia. (oversize)
   quantity: '4'
   applicability:
@@ -17856,7 +17896,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 44 bhp
-  position: ill2-k3
+  position: ill2-k36
   position_status: suggested
   bbox_px:
   - 267
@@ -17904,6 +17944,21 @@ rows:
       text: 311-107-309 Cc 7 Piston:ting upper 84 mm dia. (oversize)
       continuation:
       min_conf: 499
+    key_column:
+      conf: -1.0
+      cell_px:
+      - 126
+      - 1767
+      - 198
+      - 1868
+    claude_page:
+      key: "–"
+      part_no: 311 107 309 C
+      description: Piston ring upper 84 mm dia. (oversize)
+      more: []
+      quantity: '4'
+      type_and_model: 44 bhp
+      unsure: ''
   disagreements:
   - part_no
   confidence: needs checking
@@ -17917,11 +17972,12 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-42-13
   edition: vw-tpl-1963-08
   printed_page: 1-42
   pdf_page: 56
-  row_order: 13
+  row_order: 11
   key:
   key_prefix:
   marker:
@@ -17936,7 +17992,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 42 bhp
-  position: ill2-k3
+  position: ill2-k36
   position_status: suggested
   bbox_px:
   - 209
@@ -17999,7 +18055,7 @@ rows:
   edition: vw-tpl-1963-08
   printed_page: 1-42
   pdf_page: 56
-  row_order: 14
+  row_order: 12
   key:
   key_prefix:
   marker:
@@ -18016,7 +18072,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 25 bhp
-  position: ill2-k3
+  position: ill2-k36
   position_status: suggested
   bbox_px:
   - 257
@@ -18087,7 +18143,7 @@ rows:
   edition: vw-tpl-1963-08
   printed_page: 1-42
   pdf_page: 56
-  row_order: 15
+  row_order: 13
   key:
   key_prefix:
   marker:
@@ -18104,7 +18160,7 @@ rows:
   type_and_model: |-
     44 bhp
     -_,
-  position: ill2-k3
+  position: ill2-k36
   position_status: suggested
   bbox_px:
   - 267
@@ -18177,7 +18233,7 @@ rows:
   edition: vw-tpl-1963-08
   printed_page: 1-42
   pdf_page: 56
-  row_order: 16
+  row_order: 14
   key:
   key_prefix:
   marker:
@@ -18192,7 +18248,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 25 bhp
-  position: ill2-k3
+  position: ill2-k36
   position_status: suggested
   bbox_px:
   - 248
@@ -18251,18 +18307,18 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
-- id: ill2-1-42-17
+- id: ill2-1-42-c15
   edition: vw-tpl-1963-08
   printed_page: 1-42
   pdf_page: 56
-  row_order: 17
-  key: 107
+  row_order: 15
+  key:
   key_prefix:
   marker:
-  part_no: '315'
-  part_no_norm: '315'
+  part_no: 311 107 315
+  part_no_norm: '311107315'
   description: Piston ring lower 83.5 mm dia. (oversize)
-  quantity:
+  quantity: '4'
   applicability:
   applicability_inline: false
   chassis_from:
@@ -18270,62 +18326,23 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 44 bhp
-  position: ill2-k107
+  position: ill2-k36
   position_status: suggested
   bbox_px:
-  - 233
-  - 2450
-  - 2413
-  - 2574
-  bbox_source: tesseract
+  bbox_source:
   readings:
-    pdf_text:
-      key: 107
-      key_prefix:
-      marker:
-      part_no: '315'
-      description: Piston ring lower.83.5 mm aia. (oveBize)
-      quantity:
-      applicability:
-      applicability_inline: false
+    claude_page:
+      key: "–"
+      part_no: 311 107 315
+      description: Piston ring lower 83.5 mm dia. (oversize)
+      more: []
+      quantity: '4'
       type_and_model: 44 bhp
-      text: 3_11107 315 Piston ring lower.83.5 mm aia. (oveBize) .•...... ·4 44 bhp
-      continuation:
-      min_conf: 470
-    tesseract:
-      key: 3
-      key_prefix:
-      marker:
-      part_no: '107315'
-      description: "- Piston ring lower 83.5 mm dia. (oversize) ceuerers"
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model: 64bhp
-      text: m3 107315. - Piston ring lower 83.5 mm dia. (oversize) ceuerers (4 ° 64bhp
-      continuation:
-      min_conf: 360
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: 107 315
-      description: Piston ring lower 83.5 mm dia. (oversize) .
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: att 107 315. Piston ring lower 83.5 mm dia. (oversize) .
-      continuation:
-      min_conf: 426
-  disagreements:
-  - part_no
-  - key
+      unsure: ''
+  disagreements: []
   confidence: needs checking
   confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  - key_differs
+  - claude_page_only
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -18333,11 +18350,12 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-42-18
   edition: vw-tpl-1963-08
   printed_page: 1-42
   pdf_page: 56
-  row_order: 18
+  row_order: 16
   key:
   key_prefix:
   marker:
@@ -18352,7 +18370,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 25 bhp
-  position: ill2-k107
+  position: ill2-k36
   position_status: suggested
   bbox_px:
   - 225
@@ -18416,7 +18434,7 @@ rows:
   edition: vw-tpl-1963-08
   printed_page: 1-42
   pdf_page: 56
-  row_order: 19
+  row_order: 17
   key:
   key_prefix:
   marker:
@@ -18431,7 +18449,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 44 bhp
-  position: ill2-k107
+  position: ill2-k36
   position_status: suggested
   bbox_px:
   - 268
@@ -18499,7 +18517,7 @@ rows:
   edition: vw-tpl-1963-08
   printed_page: 1-42
   pdf_page: 56
-  row_order: 20
+  row_order: 18
   key:
   key_prefix:
   marker:
@@ -18514,7 +18532,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 25 bhp
-  position: ill2-k107
+  position: ill2-k36
   position_status: suggested
   bbox_px:
   - 268
@@ -18577,8 +18595,8 @@ rows:
   edition: vw-tpl-1963-08
   printed_page: 1-42
   pdf_page: 56
-  row_order: 21
-  key: 11
+  row_order: 19
+  key:
   key_prefix:
   marker:
   part_no: 111 107 325
@@ -18592,7 +18610,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 25_bhp
-  position: ill2-k11
+  position: ill2-k36
   position_status: suggested
   bbox_px:
   - 269
@@ -18640,6 +18658,13 @@ rows:
       text: "| 111.107 325 — Scraper ring 75.5 mm dia, (oversize) ve"
       continuation:
       min_conf: 388
+    key_column:
+      conf: -1.0
+      cell_px:
+      - 126
+      - 2967
+      - 198
+      - 3068
   disagreements: []
   confidence: readings agree
   confidence_reasons:
@@ -18651,6 +18676,208 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+- id: ill2-1-42-02
+  edition: vw-tpl-1963-08
+  printed_page: 1-42
+  pdf_page: 56
+  row_order: 20
+  key: 2
+  key_prefix:
+  marker:
+  part_no: '001'
+  part_no_norm: '001'
+  description: nom | Engine blue No. 3 400 000
+  quantity:
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model: oo
+  position: ill2-k2
+  position_status: suggested
+  bbox_px:
+  - 252
+  - 497
+  - 2413
+  - 635
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+    tesseract:
+      key: 2
+      key_prefix:
+      marker:
+      part_no: '001'
+      description: nom | Engine blue No. 3 400 000
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: oo
+      text: ". ot Soyo 2. . 001 nom | Engine blue No. 3 400 000 oo"
+      continuation:
+      min_conf: 289
+  disagreements:
+  - part_no
+  confidence: needs checking
+  confidence_reasons:
+  - only_tesseract
+  - bad_shape
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '1'
+  illustration: '2'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
+- id: ill2-1-42-03
+  edition: vw-tpl-1963-08
+  printed_page: 1-42
+  pdf_page: 56
+  row_order: 21
+  key:
+  key_prefix:
+  marker:
+  part_no: 002 003
+  part_no_norm: '002003'
+  description: pink green
+  quantity:
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill2-k2
+  position_status: suggested
+  bbox_px:
+  - 436
+  - 542
+  - 2413
+  - 727
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 002 003
+      description: pink green
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: oe “. * 002. 003 pink green
+      continuation:
+      min_conf: 499
+  disagreements:
+  - part_no
+  confidence: needs checking
+  confidence_reasons:
+  - only_tesseract
+  - bad_shape
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '1'
+  illustration: '2'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
+- id: ill2-1-42-17
+  edition: vw-tpl-1963-08
+  printed_page: 1-42
+  pdf_page: 56
+  row_order: 22
+  key:
+  key_prefix:
+  marker:
+  part_no: '315'
+  part_no_norm: '315'
+  description: Piston ring lower 83.5 mm dia. (oversize)
+  quantity:
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model: 44 bhp
+  position: ill2-k2
+  position_status: suggested
+  bbox_px:
+  - 233
+  - 2450
+  - 2413
+  - 2574
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key: 107
+      key_prefix:
+      marker:
+      part_no: '315'
+      description: Piston ring lower.83.5 mm aia. (oveBize)
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 44 bhp
+      text: 3_11107 315 Piston ring lower.83.5 mm aia. (oveBize) .•...... ·4 44 bhp
+      continuation:
+      min_conf: 470
+    tesseract:
+      key: 3
+      key_prefix:
+      marker:
+      part_no: '107315'
+      description: "- Piston ring lower 83.5 mm dia. (oversize) ceuerers"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 64bhp
+      text: m3 107315. - Piston ring lower 83.5 mm dia. (oversize) ceuerers (4 ° 64bhp
+      continuation:
+      min_conf: 360
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 107 315
+      description: Piston ring lower 83.5 mm dia. (oversize) .
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: att 107 315. Piston ring lower 83.5 mm dia. (oversize) .
+      continuation:
+      min_conf: 426
+    key_column:
+      conf: -1
+      cell_px:
+      - 126
+      - 2444
+      - 198
+      - 2545
+  disagreements:
+  - part_no
+  - key
+  confidence: needs checking
+  confidence_reasons:
+  - part_no_differs
+  - bad_shape
+  - key_differs
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '1'
+  illustration: '2'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill2-1-43-01
   edition: vw-tpl-1963-08
   printed_page: 1-43
@@ -18670,7 +18897,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 2s bhR
-  position: ill2-k11
+  position: ill2-k2
   position_status: suggested
   bbox_px:
   - 437
@@ -19052,67 +19279,12 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
-- id: ill2-1-43-06
+- id: ill2-1-43-07
   edition: vw-tpl-1963-08
   printed_page: 1-43
   pdf_page: 57
   row_order: 6
   key:
-  key_prefix:
-  marker:
-  part_no: 703 230
-  part_no_norm: '703230'
-  description:
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill2-k38
-  position_status: suggested
-  bbox_px:
-  - 771
-  - 1071
-  - 2421
-  - 1167
-  bbox_source: pdf_text
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 703 230
-      description:
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: tip to Engine No. HO 703 230
-      continuation:
-      min_conf: 823
-    tesseract:
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - only_text_layer
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: '2'
-  cross_edition: not_available
-- id: ill2-1-43-07
-  edition: vw-tpl-1963-08
-  printed_page: 1-43
-  pdf_page: 57
-  row_order: 7
-  key: 11
   key_prefix:
   marker:
   part_no: 111 107 351 A
@@ -19126,7 +19298,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 30-, 34 bhp
-  position: ill2-k11
+  position: ill2-k38
   position_status: suggested
   bbox_px:
   - 427
@@ -19174,6 +19346,13 @@ rows:
       text: 111107351 A Piston ring 77 mm dia. (standard size) .......... 8 304,34 bhp.
       continuation:
       min_conf: 583
+    key_column:
+      conf: -1.0
+      cell_px:
+      - 328
+      - 1164
+      - 400
+      - 1265
   disagreements: []
   confidence: readings agree
   confidence_reasons:
@@ -19189,7 +19368,7 @@ rows:
   edition: vw-tpl-1963-08
   printed_page: 1-43
   pdf_page: 57
-  row_order: 8
+  row_order: 7
   key:
   key_prefix:
   marker:
@@ -19204,7 +19383,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 30-; 34 bhp
-  position: ill2-k11
+  position: ill2-k38
   position_status: suggested
   bbox_px:
   - 435
@@ -19266,12 +19445,12 @@ rows:
   edition: vw-tpl-1963-08
   printed_page: 1-43
   pdf_page: 57
-  row_order: 9
+  row_order: 8
   key:
   key_prefix:
   marker:
-  part_no: 111 107 359
-  part_no_norm: '111107359'
+  part_no: 111 107 359 C
+  part_no_norm: 111107359C
   description: Piston ring 78 mm dia. {oversize)
   quantity: '8'
   applicability:
@@ -19281,7 +19460,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 30-, 34 bhp
-  position: ill2-k11
+  position: ill2-k38
   position_status: suggested
   bbox_px:
   - 435
@@ -19329,6 +19508,14 @@ rows:
       text: 111107359 Piston ring 78 mm dia. (oversize) .... heeee -. 30-, 34 bhp
       continuation:
       min_conf: 560
+    claude_page:
+      key: "–"
+      part_no: 111 107 359 C
+      description: Piston ring 78 mm dia. (oversize)
+      more: []
+      quantity: '8'
+      type_and_model: 30-, 34 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons:
@@ -19340,11 +19527,12 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-43-10
   edition: vw-tpl-1963-08
   printed_page: 1-43
   pdf_page: 57
-  row_order: 10
+  row_order: 9
   key: 39
   key_prefix:
   marker:
@@ -19430,7 +19618,7 @@ rows:
   edition: vw-tpl-1963-08
   printed_page: 1-43
   pdf_page: 57
-  row_order: 11
+  row_order: 10
   key:
   key_prefix:
   marker:
@@ -19516,7 +19704,7 @@ rows:
   edition: vw-tpl-1963-08
   printed_page: 1-43
   pdf_page: 57
-  row_order: 12
+  row_order: 11
   key:
   key_prefix:
   marker:
@@ -19608,7 +19796,7 @@ rows:
   edition: vw-tpl-1963-08
   printed_page: 1-43
   pdf_page: 57
-  row_order: 13
+  row_order: 12
   key:
   key_prefix:
   marker:
@@ -19685,7 +19873,7 @@ rows:
   edition: vw-tpl-1963-08
   printed_page: 1-43
   pdf_page: 57
-  row_order: 14
+  row_order: 13
   key: 40
   key_prefix:
   marker:
@@ -19777,7 +19965,7 @@ rows:
   edition: vw-tpl-1963-08
   printed_page: 1-43
   pdf_page: 57
-  row_order: 15
+  row_order: 14
   key:
   key_prefix:
   marker:
@@ -19854,7 +20042,7 @@ rows:
   edition: vw-tpl-1963-08
   printed_page: 1-43
   pdf_page: 57
-  row_order: 16
+  row_order: 15
   key:
   key_prefix:
   marker:
@@ -19940,7 +20128,7 @@ rows:
   edition: vw-tpl-1963-08
   printed_page: 1-43
   pdf_page: 57
-  row_order: 17
+  row_order: 16
   key:
   key_prefix:
   marker:
@@ -20017,7 +20205,7 @@ rows:
   edition: vw-tpl-1963-08
   printed_page: 1-43
   pdf_page: 57
-  row_order: 18
+  row_order: 17
   key:
   key_prefix:
   marker:
@@ -20106,6 +20294,62 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+- id: ill2-1-43-06
+  edition: vw-tpl-1963-08
+  printed_page: 1-43
+  pdf_page: 57
+  row_order: 18
+  key:
+  key_prefix:
+  marker:
+  part_no: 703 230
+  part_no_norm: '703230'
+  description:
+  quantity:
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill2-k40
+  position_status: suggested
+  bbox_px:
+  - 771
+  - 1071
+  - 2421
+  - 1167
+  bbox_source: pdf_text
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 703 230
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: tip to Engine No. HO 703 230
+      continuation:
+      min_conf: 823
+    tesseract:
+  disagreements:
+  - part_no
+  confidence: needs checking
+  confidence_reasons:
+  - only_text_layer
+  - bad_shape
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '1'
+  illustration: '2'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill2-1-44-01
   edition: vw-tpl-1963-08
   printed_page: 1-44
@@ -20176,81 +20420,11 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
-- id: ill2-1-44-02
-  edition: vw-tpl-1963-08
-  printed_page: 1-44
-  pdf_page: 58
-  row_order: 2
-  key:
-  key_prefix:
-  marker:
-  part_no: 314 107 414
-  part_no_norm: '314107414'
-  description: Piston pin Celeilen es leceeelbevvestlodee.
-  quantity: '4'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: A bbbhp a
-  position: ill2-k40
-  position_status: suggested
-  bbox_px:
-  - 354
-  - 551
-  - 2486
-  - 676
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 314107 414
-      description: Piston pin Celeilen es leceeelbevvestlodee.
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model: A bbbhp a
-      text: 314107 414 Piston pin Celeilen es leceeelbevvestlodee. 4 A bbbhp a
-      continuation:
-      min_conf: 443
-    third:
-      key: 11
-      key_prefix:
-      marker:
-      part_no: 107 411
-      description: Piston pin . Selec, cee, Sceccteedieee
-      quantity:
-      applicability: |-
-        i
-        |
-      applicability_inline: false
-      type_and_model: bp
-      text: ": a 11 107 411 Piston pin . Selec, cee, Sceccteedieee he AD bp"
-      continuation: |-
-        i
-        |
-      min_conf: 174
-  disagreements: []
-  confidence: needs checking
-  confidence_reasons:
-  - only_tesseract
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: '2'
-  cross_edition: not_available
 - id: ill2-1-44-03
   edition: vw-tpl-1963-08
   printed_page: 1-44
   pdf_page: 58
-  row_order: 3
+  row_order: 2
   key: 41
   key_prefix:
   marker:
@@ -20313,6 +20487,21 @@ rows:
       text: "| _ : a 107 414 . Piston: pin aladdevesvessslarevreentevestees 4 . 25+, 30+, 34 bhp"
       continuation:
       min_conf: 191
+    key_column:
+      conf: -1.0
+      cell_px:
+      - 247
+      - 411
+      - 316
+      - 512
+    claude_page:
+      key: '41'
+      part_no: 311 107 411
+      description: Piston pin
+      more: []
+      quantity: '4'
+      type_and_model: 42-, 44 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons:
@@ -20324,11 +20513,12 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-44-04
   edition: vw-tpl-1963-08
   printed_page: 1-44
   pdf_page: 58
-  row_order: 4
+  row_order: 3
   key:
   key_prefix:
   marker:
@@ -20407,7 +20597,7 @@ rows:
   edition: vw-tpl-1963-08
   printed_page: 1-44
   pdf_page: 58
-  row_order: 5
+  row_order: 4
   key:
   key_prefix:
   marker:
@@ -20484,7 +20674,7 @@ rows:
   edition: vw-tpl-1963-08
   printed_page: 1-44
   pdf_page: 58
-  row_order: 6
+  row_order: 5
   key:
   key_prefix:
   marker:
@@ -20568,7 +20758,7 @@ rows:
   edition: vw-tpl-1963-08
   printed_page: 1-44
   pdf_page: 58
-  row_order: 7
+  row_order: 6
   key: 42
   key_prefix:
   marker:
@@ -20641,1172 +20831,32 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
-- id: ill2-1-50a-01
+- id: ill2-1-44-02
   edition: vw-tpl-1963-08
-  printed_page: 1-50a
-  pdf_page: 65
-  row_order: 1
-  key: 35
-  key_prefix:
-  marker:
-  part_no: 311 107 101 M
-  part_no_norm: 311107101M
-  description: Piston. 63 mm dla
-  quantity: '4'
-  applicability: |-
-    001 blue
-    003 pink
-    002 green
-    (use piston ring 311 107 .301 C/J,11
-    up to Engine No.164 420)
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill2-k35
-  position_status: suggested
-  bbox_px:
-  - 446
-  - 615
-  - 2421
-  - 932
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 35
-      key_prefix:
-      marker:
-      part_no: 311107101 M
-      description: Plston.13 ·mm dla
-      quantity: '4'
-      applicability: |-
-        001 blue
-        003 pink
-        002 green
-        (use piston ring 311 107 .301 C/J,11
-        up to Engine No.164 420)
-      applicability_inline: false
-      type_and_model:
-      text: 35 311107101 M Plston.13 ·mm dla . ................... , , .... , .. 4
-      continuation: |-
-        001 blue
-        003 pink
-        002 green
-        (use piston ring 311 107 .301 C/J,11
-        up to Engine No.164 420)
-      min_conf: 366
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311107101 M
-      description: "= Piston. 63 mm dla"
-      quantity:
-      applicability: |-
-        00f blue
-        003 pink
-        002. green
-        (use piston ring 311 107 301 C/311
-        up to Engine No. 164 420)
-      applicability_inline: false
-      type_and_model:
-      text: 311107101 M = Piston. 63 mm dla. .. eee esaneneeeeeeees .
-      continuation: |-
-        00f blue
-        003 pink
-        002. green
-        (use piston ring 311 107 301 C/311
-        up to Engine No. 164 420)
-      min_conf: 594
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: '311107101'
-      description: a M= = Piston. 83 mm dla. —
-      quantity:
-      applicability: |-
-        001 blue
-        003 pink
-      applicability_inline: false
-      type_and_model:
-      text: 311107101 a M= = Piston. 83 mm dla. — .... 2... cece Oo eens
-      continuation: |-
-        001 blue
-        003 pink
-      min_conf: 599
-  disagreements:
-  - applicability
-  confidence: needs checking
-  confidence_reasons:
-  - applicability_differs
-  - colour_date_lines
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: '2'
-  cross_edition: not_available
-- id: ill2-1-50a-02
-  edition: vw-tpl-1963-08
-  printed_page: 1-50a
-  pdf_page: 65
-  row_order: 2
-  key:
-  key_prefix:
-  marker:
-  part_no: 311 107 101 Q
-  part_no_norm: 311107101Q
-  description: Piston 83 mm dia. {recessed piston)
-  quantity: '4'
-  applicability: |-
-    003 pink |
-    002 green:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes:
-  - M240
-  type_and_model: M240
-  position: ill2-k35
-  position_status: suggested
-  bbox_px:
-  - 445
-  - 918
-  - 2421
-  - 1155
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311107101 Q
-      description: Piston 83 mm diet. (recessed piston)
-      quantity: '4'
-      applicability: |-
-        001 blue
-        003 pink
-        002 green
-      applicability_inline: false
-      type_and_model: M240
-      text: 311107101 Q Piston 83 mm diet. (recessed piston) •.......••... 4 M240
-      continuation: |-
-        001 blue
-        003 pink
-        002 green
-      min_conf: 567
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311107 101 Q
-      description: "- Piston 83 mm dia. {recessed piston)"
-      quantity:
-      applicability: |-
-        003 blue -pink
-        002 green.
-      applicability_inline: false
-      type_and_model:
-      text: 311107 101 Q - Piston 83 mm dia. {recessed piston) ......0..0.55
-      continuation: |-
-        003 blue -pink
-        002 green.
-      min_conf: 536
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311107  101 Q
-      description: "- “Piston 83 . blue mm dia. (recessed piston). ete e ee ee ewes"
-      quantity:
-      applicability: |-
-        003 pink |
-        002 green:
-      applicability_inline: false
-      type_and_model:
-      text: 311107 | 101 Q - “Piston 83 . blue mm dia. (recessed piston). ete e ee ee ewes
-      continuation: |-
-        003 pink |
-        002 green:
-      min_conf: 536
-  disagreements: []
-  confidence: needs checking
-  confidence_reasons:
-  - third_reading_decided
-  - colour_date_lines
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: '2'
-  cross_edition: not_available
-- id: ill2-1-50a-03
-  edition: vw-tpl-1963-08
-  printed_page: 1-50a
-  pdf_page: 65
-  row_order: 3
-  key:
-  key_prefix:
-  marker:
-  part_no: 311 107 105 M
-  part_no_norm: 311107105M
-  description: Piston 83.5 mm dia.
-  quantity: '4'
-  applicability: |-
-    001 blue
-    003 pink
-    002 green
-    (use piston r-ing 311107 305 C/315
-    up to. Engine No. 164 420) .
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill2-k35
-  position_status: suggested
-  bbox_px:
-  - 444
-  - 1137
-  - 2421
-  - 1462
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311 107 105 M
-      description: Piston 83.5 mm diet
-      quantity: '4'
-      applicability: |-
-        001 blue
-        003 pink
-        002 green
-        (use piston r-ing 311107 305 C/315
-        up to. Engine No. 164 420) .
-      applicability_inline: false
-      type_and_model:
-      text: 311 .107 105 M Piston 83.5 mm diet, .... " ............... ·• ................. 4
-      continuation: |-
-        001 blue
-        003 pink
-        002 green
-        (use piston r-ing 311107 305 C/315
-        up to. Engine No. 164 420) .
-      min_conf: 499
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311107105M
-      description: "— Piston 83.5 mm dia."
-      quantity:
-      applicability: |-
-        .001 blue
-        003 pink
-        002 green c/3t
-        (use piston ring 311107 305 i]
-        up to Engine No. 164 420) -
-      applicability_inline: false
-      type_and_model:
-      text: 311107105M — Piston 83.5 mm dia.
-      continuation: |-
-        .001 blue
-        003 pink
-        002 green c/3t
-        (use piston ring 311107 305 i]
-        up to Engine No. 164 420) -
-      min_conf: 590
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311107105M
-      description: "= Piston 83.5 mm dia. eevee . eee ee ewer -_ ete enenees"
-      quantity:
-      applicability: |-
-        001 blue
-        003 pink
-        7
-        002 green | |
-        (use piston ring 311 107 305 orey) 5
-        up to Engine No, 164 420) | a
-      applicability_inline: false
-      type_and_model:
-      text: 311107105M = Piston 83.5 mm dia. eevee . eee ee ewer -_ ete enenees
-      continuation: |-
-        001 blue
-        003 pink
-        7
-        002 green | |
-        (use piston ring 311 107 305 orey) 5
-        up to Engine No, 164 420) | a
-      min_conf: 590
-  disagreements:
-  - applicability
-  confidence: needs checking
-  confidence_reasons:
-  - applicability_differs
-  - colour_date_lines
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: '2'
-  cross_edition: not_available
-- id: ill2-1-50a-04
-  edition: vw-tpl-1963-08
-  printed_page: 1-50a
-  pdf_page: 65
-  row_order: 4
-  key:
-  key_prefix:
-  marker:
-  part_no: 311 107 109 M
-  part_no_norm: 311107109M
-  description: Piston 84 · mm diet
-  quantity: '4'
-  applicability: |-
-    001 blue
-    003 pink
-    002 green.
-    (use piston ring 311 107 309 C/319
-    up to Engine No. 164 420)
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill2-k35
-  position_status: suggested
-  bbox_px:
-  - 445
-  - 1444
-  - 2421
-  - 1759
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311107109 M
-      description: ". Piston 84 · mm diet"
-      quantity: '4'
-      applicability: |-
-        001 blue
-        003 pink
-        002 green.
-        (use piston ring 311 107 309 C/319
-        up to Engine No. 164 420)
-      applicability_inline: false
-      type_and_model:
-      text: 3.11107109 M . Piston 84 · mm diet . ............................. 4
-      continuation: |-
-        001 blue
-        003 pink
-        002 green.
-        (use piston ring 311 107 309 C/319
-        up to Engine No. 164 420)
-      min_conf: 569
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311107109M
-      description: ". Piston 84°'mm dia"
-      quantity:
-      applicability: |-
-        001 blue
-        003 pink
-        002 green.
-        (use piston ring 311 107 309 C/319
-        up to.Engine Ne. 164 420)
-      applicability_inline: false
-      type_and_model:
-      text: 311107109M . Piston 84°'mm dia. ......
-      continuation: |-
-        001 blue
-        003 pink
-        002 green.
-        (use piston ring 311 107 309 C/319
-        up to.Engine Ne. 164 420)
-      min_conf: 591
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311107 109M
-      description: ". Piston 84'mm dia. beeen eee ebeneeenees"
-      quantity:
-      applicability: |-
-        001 blue
-        003 pink
-        (use 002 piston gréen ring 311 107 309 C/319
-        up to Engine No. 164 420)
-      applicability_inline: false
-      type_and_model:
-      text: 311107 109M . Piston 84'mm dia. beeen eee ebeneeenees
-      continuation: |-
-        001 blue
-        003 pink
-        (use 002 piston gréen ring 311 107 309 C/319
-        up to Engine No. 164 420)
-      min_conf: 536
-  disagreements: []
-  confidence: needs checking
-  confidence_reasons:
-  - colour_date_lines
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: '2'
-  cross_edition: not_available
-- id: ill2-1-50a-05
-  edition: vw-tpl-1963-08
-  printed_page: 1-50a
-  pdf_page: 65
-  row_order: 5
-  key: 36
-  key_prefix:
-  marker:
-  part_no: 311 107 301 A
-  part_no_norm: 311107301A
-  description: Piston ring 83 mm dia
-  quantity: '8'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill2-k36
-  position_status: suggested
-  bbox_px:
-  - 445
-  - 1735
-  - 2421
-  - 1845
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 36
-      key_prefix:
-      marker:
-      part_no: 311107 301 A
-      description: Piston ring 83 mm diet
-      quantity: '8'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 36 311107 301 A Piston ring 83 mm diet . ........................ 8
-      continuation:
-      min_conf: 366
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311107301A
-      description: Piston ring 83 mm dia
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 311107301A Piston ring 83 mm dia. .........-.- beveeeees
-      continuation:
-      min_conf: 591
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311107301A
-      description: Piston ring B38 mm dia
-      quantity:
-      applicability: "."
-      applicability_inline: false
-      type_and_model:
-      text: 311107301A Piston ring B38 mm dia. .............
-      continuation: "."
-      min_conf: 591
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: '2'
-  cross_edition: not_available
-- id: ill2-1-50a-06
-  edition: vw-tpl-1963-08
-  printed_page: 1-50a
-  pdf_page: 65
-  row_order: 6
-  key: 1
-  key_prefix:
-  marker:
-  part_no: 100 000
-  part_no_norm: '100000'
-  description:
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill2-k1
-  position_status: suggested
-  bbox_px:
-  - 587
-  - 1793
-  - 2421
-  - 1894
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 1
-      key_prefix:
-      marker:
-      part_no: 100 000
-      description:
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: "!f P to Engine No. 1 100 000"
-      continuation:
-      min_conf: 821
-    tesseract:
-      key: 1
-      key_prefix:
-      marker:
-      part_no: 100 000
-      description:
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: an up to Engine No. 1 100 000
-      continuation:
-      min_conf: 672
-    third:
-      key: 1
-      key_prefix:
-      marker:
-      part_no: 100 000
-      description:
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: ee up to Engine | No. 1 100 000
-      continuation:
-      min_conf: 645
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons:
-  - all_three_readings_alike
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: '2'
-  cross_edition: not_available
-- id: ill2-1-50a-07
-  edition: vw-tpl-1963-08
-  printed_page: 1-50a
-  pdf_page: 65
+  printed_page: 1-44
+  pdf_page: 58
   row_order: 7
-  key: 37
+  key:
   key_prefix:
   marker:
-  part_no: 311 107 301 C
-  part_no_norm: 311107301C
-  description: Ring ~ Piston (upper, 83 mm dia.)
+  part_no: 314 107 414
+  part_no_norm: '314107414'
+  description: Piston pin Celeilen es leceeelbevvestlodee.
   quantity: '4'
-  applicability: from Engine No. H O 000 0011
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill2-k37
-  position_status: suggested
-  bbox_px:
-  - 444
-  - 1871
-  - 2421
-  - 2058
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 37
-      key_prefix:
-      marker:
-      part_no: 311107 301 C
-      description: Ring - Pis tor, (upper, 83 mm dio.)
-      quantity: '4'
-      applicability: from Engine No. H O 000 0011
-      applicability_inline: false
-      type_and_model:
-      text: 37 311107 301 C Ring - Pis tor, (upper, 83 mm dio.) ...........•.. 4
-      continuation: from Engine No. H O 000 0011
-      min_conf: 364
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311107 301C
-      description: Ring ~ Piston (upper, 83 mm dia.) |
-      quantity:
-      applicability: from Engine No. HO 000 or
-      applicability_inline: false
-      type_and_model:
-      text: 311107 301-C. Ring ~ Piston (upper, 83 mm dia.) | ....
-      continuation: from Engine No. HO 000 or
-      min_conf: 535
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311107 301C
-      description: "= Ring ~ Piston (upper, 83 mm n dia.) ae"
-      quantity:
-      applicability: 7 from Engine No. HO 000 OO
-      applicability_inline: false
-      type_and_model:
-      text: 311.107 301C. = Ring ~ Piston (upper, 83 mm n dia.) ae
-      continuation: 7 from Engine No. HO 000 OO
-      min_conf: 535
-  disagreements:
-  - applicability
-  confidence: needs checking
-  confidence_reasons:
-  - applicability_differs
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: '2'
-  cross_edition: not_available
-- id: ill2-1-50a-08
-  edition: vw-tpl-1963-08
-  printed_page: 1-50a
-  pdf_page: 65
-  row_order: 8
-  key:
-  key_prefix:
-  marker:
-  part_no: 341 107 305
-  part_no_norm: '341107305'
-  description: Piston ring 83.5 mm dia. 100.000
-  quantity: '8'
-  applicability: up to Engine No. 1100 000
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill2-k37
-  position_status: suggested
-  bbox_px:
-  - 442
-  - 2017
-  - 2421
-  - 2162
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 341107 305
-      description: Piston ring 83.5 mm diet
-      quantity: '8'
-      applicability: up to Engine No. 1100 000
-      applicability_inline: false
-      type_and_model:
-      text: 341107 305 Piston ring 83.5 mm diet, .•• , ......•••.•... '· .••. '8
-      continuation: up to Engine No. 1100 000
-      min_conf: 533
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: '341107305'
-      description: Piston ring 83.5 mm dia
-      quantity:
-      applicability: up-to Engine No. 1 100 000 ,
-      applicability_inline: false
-      type_and_model:
-      text: 341107305 Piston ring 83.5 mm dia, ...........:.
-      continuation: up-to Engine No. 1 100 000 ,
-      min_conf: 567
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: '341107305'
-      description: Piston ring 83.5 mm dia. 100.000
-      quantity:
-      applicability: Bo up- to Engine No. 1
-      applicability_inline: false
-      type_and_model:
-      text: 341107305 Piston ring 83.5 mm dia. 100.000 .....-.....
-      continuation: Bo up- to Engine No. 1
-      min_conf: 567
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: '2'
-  cross_edition: not_available
-- id: ill2-1-50a-09
-  edition: vw-tpl-1963-08
-  printed_page: 1-50a
-  pdf_page: 65
-  row_order: 9
-  key:
-  key_prefix:
-  marker:
-  part_no: 311 107 305 C
-  part_no_norm: 311107305C
-  description: Ring — Piston (upper, 83.5 mm dia.)
-  quantity: '4'
-  applicability: from Engine No. H O 000 001•
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill2-k37
-  position_status: suggested
-  bbox_px:
-  - 421
-  - 2138
-  - 2421
-  - 2294
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311107 305 C
-      description: Ring - Piston (uppel', 83.5 mm diet.)
-      quantity: '4'
-      applicability: from Engine No. H O 000 001•
-      applicability_inline: false
-      type_and_model:
-      text: 311107 305 C Ring - Piston (uppel', 83.5 mm diet.) ........... ; . 4
-      continuation: from Engine No. H O 000 001•
-      min_conf: 534
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311107305C
-      description: "— Ring — Piston (upper, 83.5 mm dia.)"
-      quantity:
-      applicability: 'from Engine No. H 0 000 001:'
-      applicability_inline: false
-      type_and_model:
-      text: "-311107305C — Ring — Piston (upper, 83.5 mm dia.) ..."
-      continuation: 'from Engine No. H 0 000 001:'
-      min_conf: 575
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: 344 107 305
-      description: ". C ; Ring from — Piston Engine (upper, No. H 0.000 83.5 mm 001: die.) ."
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: '344 107 305 . C ; Ring from — Piston Engine (upper, No. H 0.000 83.5 mm 001: die.) .'
-      continuation:
-      min_conf: 487
-  disagreements:
-  - applicability
-  confidence: needs checking
-  confidence_reasons:
-  - applicability_differs
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: '2'
-  cross_edition: not_available
-- id: ill2-1-50a-10
-  edition: vw-tpl-1963-08
-  printed_page: 1-50a
-  pdf_page: 65
-  row_order: 10
-  key:
-  key_prefix:
-  marker:
-  part_no: 341 107 309
-  part_no_norm: '341107309'
-  description: "——Piston ring 84 mm"
-  quantity: '8'
-  applicability: up to Engine No. 1 100 000
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill2-k37
-  position_status: suggested
-  bbox_px:
-  - 441
-  - 2278
-  - 2421
-  - 2440
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 341107 309
-      description: Piston ring 84 mm dio
-      quantity: '8'
-      applicability: up to Engine No. 1 100 000
-      applicability_inline: false
-      type_and_model:
-      text: 341107 309 Piston ring 84 mm dio . ........ .' ............... 8
-      continuation: up to Engine No. 1 100 000
-      min_conf: 532
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: '341107309'
-      description: Piston ring 84 mmdiia
-      quantity:
-      applicability: up to Engine No. 1 100 000.
-      applicability_inline: false
-      type_and_model:
-      text: 341107309 Piston ring 84 mmdiia. ........0.0...
-      continuation: up to Engine No. 1 100 000.
-      min_conf: 566
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: '341107309'
-      description: "——Piston ring 84 mma"
-      quantity:
-      applicability: up to Engine No. 1 100000
-      applicability_inline: false
-      type_and_model:
-      text: 341107309 ——Piston ring 84 mma. ...........-
-      continuation: up to Engine No. 1 100000
-      min_conf: 556
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: '2'
-  cross_edition: not_available
-- id: ill2-1-50a-11
-  edition: vw-tpl-1963-08
-  printed_page: 1-50a
-  pdf_page: 65
-  row_order: 11
-  key:
-  key_prefix:
-  marker:
-  part_no: 311 107 309 C
-  part_no_norm: 311107309C
-  description: Ring — Piston (upper, 84 mm dia.)
-  quantity: '4'
-  applicability: from Engine No. H O 000 001•
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill2-k37
-  position_status: suggested
-  bbox_px:
-  - 441
-  - 2416
-  - 2421
-  - 2592
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311107 309 C
-      description: Ring - Pisf9n (upper, 84 mm diet.)
-      quantity: '4'
-      applicability: from Engine No. H O 000 001•
-      applicability_inline: false
-      type_and_model:
-      text: 311107 309 C Ring - Pisf9n (upper, 84 mm diet.) ................ 4
-      continuation: from Engine No. H O 000 001•
-      min_conf: 531
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: '311107309'
-      description: Ring — Piston (dpper, 84 mm dia.)
-      quantity:
-      applicability: 'from Engine No. H 0 000 001:'
-      applicability_inline: false
-      type_and_model:
-      text: 311107309 Ring — Piston (dpper, 84 mm dia.) ....
-      continuation: 'from Engine No. H 0 000 001:'
-      min_conf: 584
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311107309C
-      description: Ring — Piston (upper, 84 mm dia.) ..
-      quantity:
-      applicability: "«from Engine No. HO 900 001:"
-      applicability_inline: false
-      type_and_model:
-      text: "- 311107309C Ring — Piston (upper, 84 mm dia.) .."
-      continuation: "«from Engine No. HO 900 001:"
-      min_conf: 432
-  disagreements:
-  - applicability
-  confidence: needs checking
-  confidence_reasons:
-  - applicability_differs
-  - third_reading_decided
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: '2'
-  cross_edition: not_available
-- id: ill2-1-50a-12
-  edition: vw-tpl-1963-08
-  printed_page: 1-50a
-  pdf_page: 65
-  row_order: 12
-  key:
-  key_prefix:
-  marker:
-  part_no: 311 107 311
-  part_no_norm: '311107311'
-  description: Ring - Piston {lower, 83 mm dia.)
-  quantity: '4'
-  applicability: from Engine No. HO 000 001 up to H O 703 230
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill2-k37
-  position_status: suggested
-  bbox_px:
-  - 440
-  - 2544
-  - 2421
-  - 2726
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311107 311
-      description: Ring - Piston (lower, 63 mm diet,}
-      quantity: '4'
-      applicability: from Engine No. HO 000 001 up to H O 703 230
-      applicability_inline: false
-      type_and_model:
-      text: 311107 311· Ring - Piston (lower, 63 mm diet,} .................. 4
-      continuation: from Engine No. HO 000 001 up to H O 703 230
-      min_conf: 530
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311107 314
-      description: Ring - Piston {lower, 83 mm dia.)
-      quantity:
-      applicability: from Engine No. H 0 000 001 up to H 0703 230
-      applicability_inline: false
-      type_and_model:
-      text: 311107 314. Ring - Piston {lower, 83 mm dia.)...........5.
-      continuation: from Engine No. H 0 000 001 up to H 0703 230
-      min_conf: 530
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: 341107 314
-      description: "| = Ring — Piston (lower, 83 mm dia.)"
-      quantity:
-      applicability: from Engine No. H0 000 901 up to H 0703 230
-      applicability_inline: false
-      type_and_model:
-      text: 341.107 314 | = Ring — Piston (lower, 83 mm dia.)... beeen eeee es
-      continuation: from Engine No. H0 000 901 up to H 0703 230
-      min_conf: 527
-  disagreements:
-  - part_no
-  - applicability
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - applicability_differs
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: '2'
-  cross_edition: not_available
-- id: ill2-1-50a-13
-  edition: vw-tpl-1963-08
-  printed_page: 1-50a
-  pdf_page: 65
-  row_order: 13
-  key:
-  key_prefix:
-  marker:
-  part_no: 311 107 315
-  part_no_norm: '311107315'
-  description: "-Ring- piston (lower, 83.5 mm dia.)"
-  quantity: '4'
-  applicability: from Engine No. H O 000 001 up to H O 703 230
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill2-k37
-  position_status: suggested
-  bbox_px:
-  - 439
-  - 2687
-  - 2421
-  - 2859
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311107 315
-      description: Ring - piston (lower, 83.5 mm diet,)
-      quantity: '4'
-      applicability: from Engine No. H O 000 001 up to H O 703 230
-      applicability_inline: false
-      type_and_model:
-      text: 311107 315 Ring - piston (lower, 83.5 mm diet,) .......••.•••• 4
-      continuation: from Engine No. H O 000 001 up to H O 703 230
-      min_conf: 530
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: '311107315'
-      description: Ring — piston (lower, 83.5 mm dia.) ebb e ee eeeneee
-      quantity:
-      applicability: ": from Engine No. HO 000 001 up to H 0 703 230"
-      applicability_inline: false
-      type_and_model:
-      text: 311107315 Ring — piston (lower, 83.5 mm dia.) ebb e ee eeeneee
-      continuation: ": from Engine No. HO 000 001 up to H 0 703 230"
-      min_conf: 564
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: '311107315'
-      description: _ -Ring- piston (lower, 83.5 mm dia.)
-      quantity:
-      applicability: "- from Engine No. H 0 000 001 up fo H0 703 230"
-      applicability_inline: false
-      type_and_model:
-      text: 311107315" _ -Ring- piston (lower, 83.5 mm dia.) ........0000s
-      continuation: "- from Engine No. H 0 000 001 up fo H0 703 230"
-      min_conf: 499
-  disagreements:
-  - applicability
-  confidence: needs checking
-  confidence_reasons:
-  - applicability_differs
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: '2'
-  cross_edition: not_available
-- id: ill2-1-50a-14
-  edition: vw-tpl-1963-08
-  printed_page: 1-50a
-  pdf_page: 65
-  row_order: 14
-  key:
-  key_prefix:
-  marker:
-  part_no: 311 107 319
-  part_no_norm: '311107319'
-  description: Ring from ~ Piston Engine (lower, No. H 84 0 000 mm 001 dia.) up . to H 0. 703 230
-  quantity:
   applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model:
-  position: ill2-k37
+  type_and_model: A bbbhp a
+  position: ill2-k42
   position_status: suggested
   bbox_px:
-  - 414
-  - 2814
-  - 2421
-  - 3002
+  - 354
+  - 551
+  - 2486
+  - 676
   bbox_source: tesseract
   readings:
     pdf_text:
@@ -21814,468 +20864,36 @@ rows:
       key:
       key_prefix:
       marker:
-      part_no: '311107319'
-      description: Ring from ~ Piston Engine (lower, No. H 84 0 000 mm 001 dia.) up . to H 0. 703 230
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: ". 311107319. Ring from ~ Piston Engine (lower, No. H 84 0 000 mm 001 dia.) up . to H 0. 703 230"
-      continuation:
-      min_conf: 445
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: '311107319'
-      description: Ring ~ Piston (lower, 84mm dia.)
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 311107319 Ring ~ Piston (lower, 84mm dia.) ........-.00-
-      continuation:
-      min_conf: 566
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons:
-  - two_of_three_readings
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: '2'
-  cross_edition: not_available
-- id: ill2-1-50a-15
-  edition: vw-tpl-1963-08
-  printed_page: 1-50a
-  pdf_page: 65
-  row_order: 15
-  key:
-  key_prefix:
-  marker:
-  part_no: 311 107 319
-  part_no_norm: '311107319'
-  description: Ring
-  quantity: '4'
-  applicability: from Engine No. HO 000 001 up to H 0703 2~0
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill2-k37
-  position_status: suggested
-  bbox_px:
-  - 413
-  - 2842
-  - 2421
-  - 2974
-  bbox_source: pdf_text
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311107 319
-      description: Ring
-      quantity: '4'
-      applicability: from Engine No. HO 000 001 up to H 0703 2~0
-      applicability_inline: false
-      type_and_model:
-      text: ". 311107 319 Ring :... Piston (lower, 84 mm diet.) ............... 4"
-      continuation: from Engine No. HO 000 001 up to H 0703 2~0
-      min_conf: 448
-    tesseract:
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: '311107319'
-      description: Ring ~ Piston (lower, 84mm dia.)
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 311107319 Ring ~ Piston (lower, 84mm dia.) ........-.00-
-      continuation:
-      min_conf: 566
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons:
-  - two_of_three_readings
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: '2'
-  cross_edition: not_available
-- id: ill2-1-50a-16
-  edition: vw-tpl-1963-08
-  printed_page: 1-50a
-  pdf_page: 65
-  row_order: 16
-  key: 38
-  key_prefix:
-  marker:
-  part_no: 311 107 331 A
-  part_no_norm: 311107331A
-  description: Scraper ring 83 mm dia
-  quantity: '4'
-  applicability: up to Engine No. H 0 703 230
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill2-k38
-  position_status: suggested
-  bbox_px:
-  - 439
-  - 2951
-  - 2421
-  - 3113
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 38
-      key_prefix:
-      marker:
-      part_no: 311107 331 A
-      description: Scraper ring 83 mm diet
-      quantity: '4'
-      applicability: up to Engine No, H O 703 230
-      applicability_inline: false
-      type_and_model:
-      text: 38 311107 331 A Scraper ring 83 mm diet . ....... , ............... 4
-      continuation: up to Engine No, H O 703 230
-      min_conf: 361
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311 107331A
-      description: Scraper ring 83 mm dia. sone eee tneee
-      quantity:
-      applicability: up to Engine No. H 0 703 230
-      applicability_inline: false
-      type_and_model:
-      text: 311 107331A Scraper ring 83 mm dia. sone eee tneee
-      continuation: up to Engine No. H 0 703 230
-      min_conf: 494
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311107331 A
-      description: Scraper ring 83 mm dia
-      quantity:
-      applicability: up to Engine No. H 0 703 230
-      applicability_inline: false
-      type_and_model:
-      text: 311107331 A Scraper ring 83 mm dia. ........0 000s eee eeenees
-      continuation: up to Engine No. H 0 703 230
-      min_conf: 550
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: '2'
-  cross_edition: not_available
-- id: ill2-1-50b-01
-  edition: vw-tpl-1963-08
-  printed_page: 1-50b
-  pdf_page: 66
-  row_order: 1
-  key: 39
-  key_prefix:
-  marker:
-  part_no: 311 107 333 A
-  part_no_norm: 311107333A
-  description: Expander spring
-  quantity: '4'
-  applicability: "| up to Engine No. H 0 703 230 os"
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill2-k39
-  position_status: suggested
-  bbox_px:
-  - 336
-  - 457
-  - 2422
-  - 615
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 39
-      key_prefix:
-      marker:
-      part_no: 311107 333 A
-      description: Expander spring
-      quantity: '4'
-      applicability: up to Engine No. H O 703 230
-      applicability_inline: false
-      type_and_model:
-      text: 39 311107 333 A Expander spring .........•...•.....••.•.•••.. 4
-      continuation: up to Engine No. H O 703 230
-      min_conf: 256
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311107 333 A
-      description: Expander spring
-      quantity: '4'
-      applicability: "- up to Engine No. H 0 703 230 ;"
-      applicability_inline: false
-      type_and_model:
-      text: 311107 333 A Expander spring ....sccscscccccacceeeceaeeces 4
-      continuation: "- up to Engine No. H 0 703 230 ;"
-      min_conf: 426
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: 39 s311107333A
-      description: Expander spring
-      quantity: '4'
-      applicability: "| up to Engine No. H 0 703 230 os"
-      applicability_inline: false
-      type_and_model:
-      text: 39 =—s-311107333A Expander spring ..........0ececcececeeseceees 4
-      continuation: "| up to Engine No. H 0 703 230 os"
-      min_conf: 256
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: '2'
-  cross_edition: not_available
-- id: ill2-1-50b-02
-  edition: vw-tpl-1963-08
-  printed_page: 1-50b
-  pdf_page: 66
-  row_order: 2
-  key:
-  key_prefix:
-  marker:
-  part_no: 311 107 335
-  part_no_norm: '311107335'
-  description: Scraper ring 83.5 mm dia
-  quantity: '4'
-  applicability: up to Engine No. H 0 703 230 _—
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill2-k39
-  position_status: suggested
-  bbox_px:
-  - 226
-  - 593
-  - 2422
-  - 750
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311107 335
-      description: Scraper ring 83.5 mm dia
-      quantity: '4'
-      applicability: up to Engine No. H O 703 230
-      applicability_inline: false
-      type_and_model:
-      text: 311107 335 Scraper ring 83.5 mm dia .............•.•...... 4
-      continuation: up to Engine No. H O 703 230
-      min_conf: 426
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: '311107335'
-      description: Scraper ring 83.5 mm dia
-      quantity:
-      applicability: up to Engine No. H 0 703 230
-      applicability_inline: false
-      type_and_model:
-      text: "~ 311107335 Scraper ring 83.5 mm dia. ........c.cecseeeeees 4 ."
-      continuation: up to Engine No. H 0 703 230
-      min_conf: 265
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: '3411107335'
-      description: Scraper ring 83.5 mm dia. coceecestunereatsenee
-      quantity:
-      - '4'
-      - '7'
-      applicability: up to Engine No. H 0 703 230 _—
-      applicability_inline: false
-      type_and_model: |-
-        Cs ;
-        | can
-      text: "- 3411107335. Scraper ring 83.5 mm dia. coceecestunereatsenee 4 7 Cs ;"
-      continuation: up to Engine No. H 0 703 230 _— | can
-      min_conf: 265
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: '2'
-  cross_edition: not_available
-- id: ill2-1-50b-03
-  edition: vw-tpl-1963-08
-  printed_page: 1-50b
-  pdf_page: 66
-  row_order: 3
-  key:
-  key_prefix:
-  marker:
-  part_no: 311 107 339
-  part_no_norm: '311107339'
-  description: Scraper ring 84 mm dia
-  quantity: '4'
-  applicability: up lo Engine No. H O 703 230
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill2-k39
-  position_status: suggested
-  bbox_px:
-  - 208
-  - 735
-  - 2422
-  - 843
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311107 339
-      description: Scraper ring 84 mm dia
-      quantity: '4'
-      applicability: up lo Engine No. H O 703 230
-      applicability_inline: false
-      type_and_model:
-      text: 311107 339 Scraper ring 84 mm dia. . ..........•.••..•.•.•. 4
-      continuation: up lo Engine No. H O 703 230
-      min_conf: 425
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: '311107339'
-      description: Scraper ring B4mm dia
+      part_no: 314107 414
+      description: Piston pin Celeilen es leceeelbevvestlodee.
       quantity: '4'
       applicability:
       applicability_inline: false
-      type_and_model:
-      text: "“= 311107339 Scraper ring B4mm dia. .........ceeeeeenenenee 4"
+      type_and_model: A bbbhp a
+      text: 314107 414 Piston pin Celeilen es leceeelbevvestlodee. 4 A bbbhp a
       continuation:
-      min_conf: 257
+      min_conf: 443
     third:
-      key:
+      key: 11
       key_prefix:
       marker:
-      part_no: 311 107 339
-      description: Scraper ring 84mm dia
-      quantity: '4'
-      applicability: up to Engine No. H 0 703.230 .
-      applicability_inline: false
-      type_and_model:
-      text: "- 311 107 339 Scraper ring 84mm dia. ....... 0.0 cece eee eens 4"
-      continuation: up to Engine No. H 0 703.230 .
-      min_conf: 256
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: '2'
-  cross_edition: not_available
-- id: ill2-1-50b-04
-  edition: vw-tpl-1963-08
-  printed_page: 1-50b
-  pdf_page: 66
-  row_order: 4
-  key: 0
-  key_prefix:
-  marker:
-  part_no: 703 230
-  part_no_norm: '703230'
-  description:
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill2-k0
-  position_status: suggested
-  bbox_px:
-  - 221
-  - 791
-  - 2422
-  - 886
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-    tesseract:
-      key: 0
-      key_prefix:
-      marker:
-      part_no: 703 230
-      description:
+      part_no: 107 411
+      description: Piston pin . Selec, cee, Sceccteedieee
       quantity:
-      applicability:
+      applicability: |-
+        i
+        |
       applicability_inline: false
-      type_and_model:
-      text: ae up to Engine No. H 0 703 230
-      continuation:
-      min_conf: 283
-  disagreements:
-  - part_no
+      type_and_model: bp
+      text: ": a 11 107 411 Piston pin . Selec, cee, Sceccteedieee he AD bp"
+      continuation: |-
+        i
+        |
+      min_conf: 174
+  disagreements: []
   confidence: needs checking
   confidence_reasons:
   - only_tesseract
-  - bad_shape
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -22283,755 +20901,4 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
-- id: ill2-1-50b-05
-  edition: vw-tpl-1963-08
-  printed_page: 1-50b
-  pdf_page: 66
-  row_order: 5
-  key: 40
-  key_prefix:
-  marker:
-  part_no: 311 107 361 A
-  part_no_norm: 311107361A
-  description: Ring - Piston
-  quantity: '4'
-  applicability: |-
-    ee (lower, 83 mm dia., narrow-face contact)
-    from Engine No. H 0703 231
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: os
-  position: ill2-k40
-  position_status: suggested
-  bbox_px:
-  - 184
-  - 863
-  - 2468
-  - 1064
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 40
-      key_prefix:
-      marker:
-      part_no: 311107 361 A
-      description: Ring - Piston
-      quantity: '4'
-      applicability: |-
-        (lower, 83 mm dia., narrow-face contact)
-        from Engine No. H O 703 231
-      applicability_inline: false
-      type_and_model:
-      text: "• 40 311107 361 A Ring - Piston ...•...............•.....•...•. 4"
-      continuation: |-
-        (lower, 83 mm dia., narrow-face contact)
-        from Engine No. H O 703 231
-      min_conf: 220
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311107361 A
-      description: Ring — Piston
-      quantity:
-      applicability: |-
-        : : (lower, 83 mm dia., narrow-face contact)
-        from Engine No. H 0703 231
-      applicability_inline: false
-      type_and_model: os
-      text: AO 311107361 A Ring — Piston ..........0ccceceeceeeeeeeeee os
-      continuation: |-
-        : : (lower, 83 mm dia., narrow-face contact)
-        from Engine No. H 0703 231
-      min_conf: 245
-    third:
-      key: 40
-      key_prefix:
-      marker:
-      part_no: 311107361 A
-      description: Ring — Piston
-      quantity:
-      applicability: |-
-        ee (lower, 83 mm dia., narrow-face contact)
-        from Engine No. H 0703 231
-      applicability_inline: false
-      type_and_model:
-      text: 40 311107361 A Ring — Piston ...........ccceeeeeeeseeeneeees A
-      continuation: |-
-        ee (lower, 83 mm dia., narrow-face contact)
-        from Engine No. H 0703 231
-      min_conf: 246
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: '2'
-  cross_edition: not_available
-- id: ill2-1-50b-06
-  edition: vw-tpl-1963-08
-  printed_page: 1-50b
-  pdf_page: 66
-  row_order: 6
-  key:
-  key_prefix:
-  marker:
-  part_no: 311 107 365 A
-  part_no_norm: 311107365A
-  description: Ring - Piston
-  quantity: '4'
-  applicability: |-
-    ,(lower, 83.5 mm dia., narrow-face contact)
-    from Engine No.HO 703 231
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: |-
-    a
-    vom,
-  position: ill2-k40
-  position_status: suggested
-  bbox_px:
-  - 224
-  - 1059
-  - 2485
-  - 1256
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311 107 365 A
-      description: Ring - Piston
-      quantity: '4'
-      applicability: |-
-        ,(lower, 83.5 mm dia., narrow-face contact)
-        from Engine No.HO 703 231
-      applicability_inline: false
-      type_and_model:
-      text: 311 107 365, A Ring - Piston . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
-      continuation: |-
-        ,(lower, 83.5 mm dia., narrow-face contact)
-        from Engine No.HO 703 231
-      min_conf: 392
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311107365A
-      description: Ring — Piston
-      quantity: '6'
-      applicability: |-
-        {lower, 83.5 mm dia., narrow-face contact)
-        from Engine No. H 0 703 231
-      applicability_inline: false
-      type_and_model: |-
-        a
-        vom,
-      text: "~ 311107365.A Ring — Piston .......cccsccceeceeceeteetenees 6 a"
-      continuation: |-
-        {lower, 83.5 mm dia., narrow-face contact)
-        from Engine No. H 0 703 231
-        vom,
-      min_conf: 265
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: 391107365A
-      description: Ring ~ Piston
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: "~ 391107365,A Ring ~ Piston ..... 0c ccc c cece eee ees eeeeeees 4"
-      continuation:
-      min_conf: 265
-  disagreements:
-  - applicability
-  confidence: needs checking
-  confidence_reasons:
-  - applicability_differs
-  - third_reading_decided
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: '2'
-  cross_edition: not_available
-- id: ill2-1-50b-07
-  edition: vw-tpl-1963-08
-  printed_page: 1-50b
-  pdf_page: 66
-  row_order: 7
-  key:
-  key_prefix:
-  marker:
-  part_no: 311 107 369 A
-  part_no_norm: 311107369A
-  description: Ring - Piston
-  quantity: '4'
-  applicability: |-
-    (lower, 84 mm dia., narrow-face contact)
-    from Engine No. HO 703 231
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: w
-  position: ill2-k40
-  position_status: suggested
-  bbox_px:
-  - 223
-  - 1227
-  - 2422
-  - 1426
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311107 369 A
-      description: Ring - Piston
-      quantity: '4'
-      applicability: |-
-        (lower, 84 mm dia., narrow-face contact)
-        from Engine No. HO 703 231
-      applicability_inline: false
-      type_and_model:
-      text: 311107 369 A Ring - Piston ...... ; ..••.•.................. 4
-      continuation: |-
-        (lower, 84 mm dia., narrow-face contact)
-        from Engine No. HO 703 231
-      min_conf: 426
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311107369A
-      description: "— Ring—Piston"
-      quantity:
-      applicability: |-
-        (lower, 84 mm dia., narrow-face contact) .
-        from Engine No. H 0 703 231
-      applicability_inline: false
-      type_and_model: w
-      text: "= -311107369A_ — Ring—Piston.......c...ecceceeeeeeseeeeseees w"
-      continuation: |-
-        (lower, 84 mm dia., narrow-face contact) .
-        from Engine No. H 0 703 231
-      min_conf: 264
-  disagreements:
-  - applicability
-  confidence: needs checking
-  confidence_reasons:
-  - applicability_differs
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: '2'
-  cross_edition: not_available
-- id: ill2-1-50b-08
-  edition: vw-tpl-1963-08
-  printed_page: 1-50b
-  pdf_page: 66
-  row_order: 8
-  key: 41
-  key_prefix:
-  marker:
-  part_no: 311 107 371
-  part_no_norm: '311107371'
-  description: Scraper ring 83 mm dia. with coil spring
-  quantity: '4'
-  applicability: from Engine No. H 0 703 231
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill2-k41
-  position_status: suggested
-  bbox_px:
-  - 205
-  - 1429
-  - 2422
-  - 1562
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 41
-      key_prefix:
-      marker:
-      part_no: 311107 371
-      description: Scraper ring 83 mm dia. with coil spring
-      quantity: '4'
-      applicability: from Engine No. H O 703 231
-      applicability_inline: false
-      type_and_model:
-      text: 41 311107 371 Scraper ring 83 mm dia. with coil spring ...... . 4
-      continuation: from Engine No. H O 703 231
-      min_conf: 251
-    tesseract:
-      key: 41
-      key_prefix:
-      marker:
-      part_no: 311107 374
-      description: Scraper ring 83 mm dia. with coil spring
-      quantity: '4'
-      applicability: from Engine No. H 0 703 231
-      applicability_inline: false
-      type_and_model:
-      text: 41. 311.107 374 Scraper ring 83 mm dia. with coil spring ....... 4
-      continuation: from Engine No. H 0 703 231
-      min_conf: 286
-    third:
-      key: 41
-      key_prefix:
-      marker:
-      part_no: '311107371'
-      description: "= Scraper ring 83 mm dia. with coil spring"
-      quantity: '4'
-      applicability: from Engine No. H 0 703 231
-      applicability_inline: false
-      type_and_model:
-      text: 41. 311107371 = Scraper ring 83 mm dia. with coil spring ....... 4
-      continuation: from Engine No. H 0 703 231
-      min_conf: 252
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: '2'
-  cross_edition: not_available
-- id: ill2-1-50b-09
-  edition: vw-tpl-1963-08
-  printed_page: 1-50b
-  pdf_page: 66
-  row_order: 9
-  key:
-  key_prefix:
-  marker:
-  part_no: 311 107 375
-  part_no_norm: '311107375'
-  description: Scraper ring 83.5 mm dia. with coil spring
-  quantity: '4'
-  applicability: |-
-    .
-    . from Engine No. H0 703 231 —
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: |-
-    4
-    oo
-  position: ill2-k41
-  position_status: suggested
-  bbox_px:
-  - 200
-  - 1551
-  - 2488
-  - 1698
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311107 375
-      description: Scraper ring 83.5 mm dia. with coil spring
-      quantity: '4'
-      applicability: from Engine No. HO 703 231
-      applicability_inline: false
-      type_and_model:
-      text: 311107 375 Scraper ring 83.5 mm dia. with coil spring ..... . 4
-      continuation: from Engine No. HO 703 231
-      min_conf: 426
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: '311107375'
-      description: Scraper ring 83.5 mm dia. with coil spring
-      quantity:
-      applicability: from Engine No. H 0 703 231
-      applicability_inline: false
-      type_and_model: |-
-        4
-        oo
-      text: "“= 311107375 Scraper ring 83.5 mm dia. with coil spring ...... A 4"
-      continuation: from Engine No. H 0 703 231 oo
-      min_conf: 255
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: 341107 375
-      description: Scraper ring 83.5 mm dia. with coil spring
-      quantity: '4'
-      applicability: |-
-        .
-        . from Engine No. H0 703 231 —
-      applicability_inline: false
-      type_and_model:
-      text: "- 341.107 375 Scraper ring 83.5 mm dia. with coil spring ...... 4"
-      continuation: |-
-        .
-        . from Engine No. H0 703 231 —
-      min_conf: 262
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: '2'
-  cross_edition: not_available
-- id: ill2-1-50b-10
-  edition: vw-tpl-1963-08
-  printed_page: 1-50b
-  pdf_page: 66
-  row_order: 10
-  key:
-  key_prefix:
-  marker:
-  part_no: 311 107 379
-  part_no_norm: '311107379'
-  description: Scraper ring 84 mm dia. with coil spring
-  quantity: '4'
-  applicability: from Engine No, HO 703 231
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill2-k41
-  position_status: suggested
-  bbox_px:
-  - 223
-  - 1689
-  - 2422
-  - 1847
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311107 379
-      description: Scraper ring 84 mm dia. with coil spring
-      quantity: '4'
-      applicability: from Engine No, HO 703 231
-      applicability_inline: false
-      type_and_model:
-      text: 311107 379 Scraper ring 84 mm dia. with coil spring ....... . 4
-      continuation: from Engine No, HO 703 231
-      min_conf: 425
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311 107 379
-      description: Scraper ring 84 mm dia, with coil spring
-      quantity: '4'
-      applicability: from Engine No. H 0 703 231
-      applicability_inline: false
-      type_and_model:
-      text: "- 311 107 379 Scraper ring 84 mm dia, with coil spring ........ 4"
-      continuation: from Engine No. H 0 703 231
-      min_conf: 264
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311  107  379
-      description: _ Scraper ring 84 mm dia, with coil spring
-      quantity: '4'
-      applicability: |-
-        from Engine No. H 0 703 231 |
-        (Ad 311107411 ee
-        | 044 black | _
-        084 white oe
-      applicability_inline: false
-      type_and_model: |-
-        : | _
-        ——
-      text: ": | - 311 | 107 —— 379 _ Scraper ring 84 mm dia, with coil spring ........ 4"
-      continuation: |-
-        from Engine No. H 0 703 231 |
-        (Ad 311107411 ee : | _
-        | 044 black | _ ——
-        084 white oe
-      min_conf: 236
-  disagreements:
-  - applicability
-  confidence: needs checking
-  confidence_reasons:
-  - applicability_differs
-  - colour_date_lines
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: '2'
-  cross_edition: not_available
-- id: ill2-1-50b-11
-  edition: vw-tpl-1963-08
-  printed_page: 1-50b
-  pdf_page: 66
-  row_order: 11
-  key: 42
-  key_prefix:
-  marker:
-  part_no: 311 107 411
-  part_no_norm: '311107411'
-  description: Piston pin
-  quantity: '4'
-  applicability: |-
-    041 black
-    084 white
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: ";"
-  position: ill2-k42
-  position_status: suggested
-  bbox_px:
-  - 205
-  - 1835
-  - 2493
-  - 2022
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 42
-      key_prefix:
-      marker:
-      part_no: 311107 411
-      description: Piston pin
-      quantity: '4'
-      applicability: |-
-        041 black
-        084 white
-      applicability_inline: false
-      type_and_model:
-      text: 42 311107 411 Piston pin .........................•........ 4
-      continuation: |-
-        041 black
-        084 white
-      min_conf: 254
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 42311107 411
-      description: Piston pin
-      quantity:
-      applicability: |-
-        041 black
-        084 white
-      applicability_inline: false
-      type_and_model: ";"
-      text: 42311107 411 Piston pin 0... 0. cece cece eens cee ceeeeeeee A
-      continuation: |-
-        041 black ;
-        084 white
-      min_conf: 391
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  - colour_date_lines
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: '2'
-  cross_edition: not_available
-- id: ill2-1-50b-12
-  edition: vw-tpl-1963-08
-  printed_page: 1-50b
-  pdf_page: 66
-  row_order: 12
-  key:
-  key_prefix:
-  marker:
-  part_no: 311 107 431
-  part_no_norm: '311107431'
-  description: Piston pin (oversize, marked green)
-  quantity: "×"
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill2-k42
-  position_status: suggested
-  bbox_px:
-  - 184
-  - 2015
-  - 2422
-  - 2136
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311107 431
-      description: Piston pin (oversize, marked green)
-      quantity: "×"
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 311107 431 Piston pin (oversize, marked green) X
-      continuation:
-      min_conf: 424
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 107 431
-      description: Piston pin (oversize, marked green)
-      quantity: "×"
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: cM 107 431 Piston pin (oversize, marked green) ............ . x
-      continuation:
-      min_conf: 314
-    third:
-      key: 7
-      key_prefix:
-      marker:
-      part_no: 319107 431
-      description: Piston pin (oversize, marked green)
-      quantity: "×"
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 7 ~ 319.107 431 Piston pin (oversize, marked green) ............ X
-      continuation:
-      min_conf: 218
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons:
-  - part_no_confirmed_elsewhere
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: '2'
-  cross_edition: not_available
-- id: ill2-1-50b-13
-  edition: vw-tpl-1963-08
-  printed_page: 1-50b
-  pdf_page: 66
-  row_order: 13
-  key: 43
-  key_prefix:
-  marker:
-  part_no: N 12 276 1
-  part_no_norm: N122761
-  description: "—_Lockring A 22 DIN 73123 - Piston pin"
-  quantity: '8'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: ms
-  position: ill2-k43
-  position_status: suggested
-  bbox_px:
-  - 166
-  - 2120
-  - 2451
-  - 2237
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: N 122761
-      description: ", Lock.ring A 22 DIN 73 f 23 - Piston pin"
-      quantity: '8'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: N 122761 , Lock.ring A 22 DIN 73 f 23 - Piston pin ......... . 8
-      continuation:
-      min_conf: 422
-    tesseract:
-      key: 43
-      key_prefix:
-      marker:
-      part_no: N 122761
-      description: "—_Lockring A 22 DIN 73123 - Piston pin"
-      quantity: '8'
-      applicability:
-      applicability_inline: false
-      type_and_model: ms
-      text: 43 > -N 122761 —_Lockring A 22 DIN 73123 - Piston pin.......... 8 ms
-      continuation:
-      min_conf: 258
-    third:
-      key: 43
-      key_prefix:
-      marker:
-      part_no: N 122761
-      description: "—_Lockring A 22 DIN 73123 — Piston pin"
-      quantity: '8'
-      applicability:
-      applicability_inline: false
-      type_and_model: a
-      text: "“43 - ~—N 122761 —_Lockring A 22 DIN 73123 — Piston pin.......... 8 a"
-      continuation:
-      min_conf: 247
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: '2'
-  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
