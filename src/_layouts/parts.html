@@ -16,14 +16,6 @@
 <body class="pp pp-kind-{{ page.parts_kind }}" data-era="{{ page.era | default: '1955' }}" data-later-home="{{ page.later_home | default: 'index.html' }}">
 {%- capture nav %}{% if page.parts_kind == "home" or page.parts_kind == "illustration" or page.parts_kind == "search" or page.parts_kind == "chooser" or page.parts_kind == "barndoor_home" or page.parts_kind == "eras" %}parts{% endif %}{% endcapture %}
 {% include site-header.html root="../" nav=nav main="pp-main" %}
-
-<div class="pp-preview-note" role="note">
-  <div class="pp-wrap">
-    <strong>Preview.</strong> Parts data read by machine from the scans of the
-    {{ page.edition }}. Not yet checked by a person: confirm against the original page before ordering.
-  </div>
-</div>
-
 <section class="pp-band" aria-label="Your bus">
   <div class="pp-wrap pp-band-in">
     <div class="pp-band-text">
@@ -42,7 +34,11 @@
 <nav class="pp-wrap pp-gnav-wrap" aria-label="Main groups">
   <div class="pp-gnav">
     {%- for g in page.groups %}
-    <a href="{{ page.home_url | default: 'index.html' }}#g-{{ g.id }}" class="pp-grp{% if page.ill.group == g.id %} pp-on{% endif %}"{% if page.ill.group == g.id %} aria-current="true"{% endif %}><span class="pp-gnum pp-num">{{ g.id }}</span><span class="pp-gname">{{ g.title }}</span></a>
+    {%- if g.absent %}
+    <span class="pp-grp pp-grp-absent" title="{{ g.absent }}"><span class="pp-gnum pp-num">{{ g.id }}</span><span class="pp-gname">{{ g.title }}</span></span>
+    {%- continue %}
+    {%- endif %}
+    <a href="{% if g.href %}{{ g.href }}{% else %}{{ page.home_url | default: 'index.html' }}#g-{{ g.id }}{% endif %}" class="pp-grp{% if page.ill.group == g.id %} pp-on{% endif %}"{% if page.ill.group == g.id %} aria-current="true"{% endif %}><span class="pp-gnum pp-num">{{ g.id }}</span><span class="pp-gname">{{ g.title }}</span></a>
     {%- endfor %}
   </div>
 </nav>
@@ -58,12 +54,7 @@
 {%- endcase %}
 </main>
 
-<footer class="pp-footer">
-  <div class="pp-wrap pp-footer-in">
-    <span>Parts data read from the scans of the {{ page.edition }}; not yet checked by a person. <a href="../how-built.html">How these pages were built</a></span>
-    <span>Not affiliated with Volkswagen AG. Names are used for identification only.</span>
-  </div>
-</footer>
+{% include site-footer.html root="../" %}
 {%- if page.parts_json %}
 <script type="application/json" id="pp-data">{{ page.parts_json }}</script>
 {%- endif %}

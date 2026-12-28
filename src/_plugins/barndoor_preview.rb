@@ -27,8 +27,16 @@ module BarndoorPreview
       book = PartsPreview.load_yaml(File.join(book_dir, "book.yml"))
       edition = book["edition"]
       parts_home = site.pages.find { |p| p.dir.sub(%r{/\z}, "") == "/parts" && p.name == "index.html" }
-      # the Barndoor book has main groups 1–9 and 0 (its standard parts and SP sets are an addendum)
-      groups = ((parts_home&.data || {})["groups"] || []).select { |g| g["id"].to_s.match?(/\A\d\z/) }
+      # The same group menu as the 1955–67 shelf. The Barndoor book has main groups
+      # 1–9 and 0; its standard parts and SP sets are one addendum; it has no
+      # lacquers (L) or special models (S) sections.
+      groups = ((parts_home&.data || {})["groups"] || []).map do |g|
+        case g["id"].to_s
+        when /\A\d\z/ then g
+        when "ST", "SP" then g.merge("href" => "bd-addendum.html")
+        else g.merge("absent" => "Not in the 1950–54 book")
+        end
+      end
 
       listing = PartsPreview.load_yaml(File.join(book_dir, "pages.yml"))
       bpages = listing["pages"]
@@ -125,7 +133,7 @@ module BarndoorPreview
       home.data.merge!(
         "layout" => "parts", "parts_kind" => "barndoor_home", "title" => "Barndoor parts (1950–55)", "era" => "barndoor",
         "home_url" => "barndoor.html", "groups" => groups, "edition" => edition, "book" => book,
-        "toc" => groups.map { |g| { "id" => g["id"], "title" => g["title"], "ills" => summaries.select { |s| s["group"] == g["id"] } } },
+        "toc" => groups.reject { |g| g["href"] || g["absent"] }.map { |g| { "id" => g["id"], "title" => g["title"], "ills" => summaries.select { |s| s["group"] == g["id"] } } },
         "extra" => extra_links
       )
       site.pages << home

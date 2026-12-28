@@ -6,15 +6,6 @@
   <p class="pp-shelf-switch"><a href="{{ page.later_home }}">1955–67 instead →</a></p>
   <p class="pp-lede">Buses up to chassis 20-117 901. Pick a group, then a drawing (VW calls them Bildtafeln), then press a number on it.</p>
 </div>
-<section class="pp-card pp-about" aria-label="About this book">
-  <h2>About this book</h2>
-  <ul>
-    <li>VW printed every line in German, English and French. The site shows the English; open the original page for the rest.</li>
-    <li>Instead of chassis ranges, the book lists how many of each part every type takes (Delivery Van 21, Micro Bus 22, Kombi 23, De Luxe 24, Pick up 26, Ambulance 27). Each part says which types it fits.</li>
-    <li>Part numbers are shown as printed. Where the book shortens one ("601 131") and the 1963 book lists the full number, the part says so.</li>
-    <li>Every page of the book is here to read. So far only Bildtafel 20 and 21 (wheels and brakes) have interactive drawings and parts lists; the rest follow group by group. <a href="{{ page.book.source_url }}">The book on oacdp.org</a>.</li>
-  </ul>
-</section>
 {%- for g in page.toc %}
 <section class="pp-group" id="g-{{ g.id }}" aria-labelledby="g-{{ g.id }}-h">
   <h2 id="g-{{ g.id }}-h"><span class="pp-gnum pp-num">{{ g.id }}</span> {{ g.title }}</h2>
