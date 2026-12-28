@@ -12,7 +12,7 @@
     <li>VW printed every line in German, English and French. The site shows the English; open the original page for the rest.</li>
     <li>Instead of chassis ranges, the book lists how many of each part every type takes (Delivery Van 21, Micro Bus 22, Kombi 23, De Luxe 24, Pick up 26, Ambulance 27). Each part says which types it fits.</li>
     <li>Part numbers are shown as printed. Where the book shortens one ("601 131") and the 1963 book lists the full number, the part says so.</li>
-    <li>Demo: only main group 6 (wheels and brakes) is in so far. <a href="{{ page.book.source_url }}">The whole book on oacdp.org</a>.</li>
+    <li>Every page of the book is here to read. So far only Bildtafel 20 and 21 (wheels and brakes) have interactive drawings and parts lists; the rest follow group by group. <a href="{{ page.book.source_url }}">The book on oacdp.org</a>.</li>
   </ul>
 </section>
 {%- for g in page.toc %}
@@ -23,7 +23,7 @@
     {%- for s in g.ills %}
     <li><a class="pp-ill-link" href="{{ s.slug }}.html"><span class="pp-ill-num pp-num">{{ s.number }}</span><span class="pp-ill-body">
       <span class="pp-ill-title">Bildtafel {{ s.number }}: {{ s.title }}</span>
-      <span class="pp-ill-meta pp-num">{{ s.rows }} rows · {{ s.lists }} list pages{% if s.living %} · <b class="pp-live">interactive drawing</b>{% endif %}</span></span></a></li>
+      <span class="pp-ill-meta pp-num">{% if s.rows > 0 %}{{ s.rows }} rows · {% endif %}{{ s.drawings | plus: s.lists }} pages{% if s.living %} · <b class="pp-live">interactive drawing</b>{% else %} to read{% endif %}</span></span></a></li>
     {%- endfor %}
   </ul>
   {%- else %}
@@ -31,3 +31,13 @@
   {%- endif %}
 </section>
 {%- endfor %}
+{%- if page.extra.size > 0 %}
+<section class="pp-group" id="g-more" aria-labelledby="g-more-h">
+  <h2 id="g-more-h">More pages</h2>
+  <ul class="pp-ill-list">
+    {%- for s in page.extra %}
+    <li><a class="pp-ill-link pp-ill-unmatched" href="{{ s.slug }}.html"><span class="pp-ill-num">…</span><span class="pp-ill-body"><span class="pp-ill-title">{{ s.title }}</span><span class="pp-ill-meta pp-num">{{ s.lists }} pages to read</span></span></a></li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endif %}

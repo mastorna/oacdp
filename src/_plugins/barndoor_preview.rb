@@ -22,7 +22,7 @@ module BarndoorPreview
       repo = File.expand_path("..", site.source)
       path = ->(k) { File.expand_path(cfg.fetch(k), repo) }
       book_dir = path.call("book_dir")
-      scans = path.call("scans_dir")
+      scans = path.call("scans_dir")  # page-KEY.png, the cleaned web copies
       drawings = path.call("drawings_dir")
       book = PartsPreview.load_yaml(File.join(book_dir, "book.yml"))
       edition = book["edition"]
@@ -30,17 +30,23 @@ module BarndoorPreview
       # the Barndoor book has main groups 1–9 and 0 (its standard parts and SP sets are an addendum)
       groups = ((parts_home&.data || {})["groups"] || []).select { |g| g["id"].to_s.match?(/\A\d\z/) }
 
-      size_of = {}
+      listing = PartsPreview.load_yaml(File.join(book_dir, "pages.yml"))
+      bpages = listing["pages"]
+      by_n = bpages.to_h { |p| [p["pdf"], p] }
+      ext = cfg["scan_ext"] || "png"
+      img_of = ->(p) { "#{cfg['scans_base'] || 'scans/'}bd-#{p['key']}.#{ext}" }
       page_info = lambda do |n|
-        f = File.join(scans, format("page-%03d.jpg", n))
-        raise "Barndoor scan missing: #{f}" unless File.exist?(f)
-        size_of[n] ||= jpeg_size(f)
-        { "pdf" => n, "label" => n.to_s, "type" => nil, "w" => size_of[n][0], "h" => size_of[n][1], "img" => format("scans/bd-%03d.jpg", n) }
+        p = by_n.fetch(n) { raise "Barndoor page #{n} not in pages.yml" }
+        { "pdf" => n, "label" => p["label"], "type" => p["type"] == "diagram" ? "drawing" : p["type"], "w" => p["w"], "h" => p["h"], "img" => img_of.call(p) }
       end
+      fixes = book["title_fixes"] || {}
+      later_of = book["later"] || {}
 
       summaries = []
-      book["illustrations"].each do |i|
-        data = PartsPreview.load_yaml(File.join(book_dir, "catalog", "#{i['slug']}.yml"))
+      listing["illustrations"].each do |i|
+        i = i.merge("title" => fixes[i["number"]] || i["title"])
+        cat = File.join(book_dir, "catalog", "#{i['slug']}.yml")
+        data = File.exist?(cat) ? PartsPreview.load_yaml(cat) : { "rows" => [] }
         rows = data["rows"].map do |r|
           pr = PartsPreview.row_for_page(r, :machine)
           # read line by line from the page; only a doubtful reading gets a tag
@@ -53,12 +59,13 @@ module BarndoorPreview
           pr
         end
         stage_pages = (i["drawing_pages"] + i["list_pages"]).map { |n| page_info.call(n) }
-        traced = i["drawing_pages"].filter_map do |n|
+        traced = rows.empty? ? [] : i["drawing_pages"].filter_map do |n|
           f = File.join(drawings, format("pdf-%03d.json", n))
           next unless File.exist?(f)
           j = JSON.parse(File.read(f))
           dp = page_info.call(n)
-          { "json" => j, "frame" => j["frame"], "img_w" => j["img_px"][0], "img_h" => j["img_px"][1],
+          raise "#{f}: traced from #{j['img_px'].inspect}, pages.yml says #{[dp['w'], dp['h']].inspect}" unless j["img_px"] == [dp["w"], dp["h"]]
+          { "json" => j, "frame" => j["frame"], "img_w" => dp["w"], "img_h" => dp["h"],
             "scan" => { "img" => dp["img"], "pdf" => n, "label" => dp["label"] } }
         end
         living = traced.empty? ? nil : PartsPreview.drawing_for(traced)
@@ -72,40 +79,62 @@ module BarndoorPreview
                     "source" => "machine", "living" => living && "tuned",
                     "rings" => living ? living["labels"].map { |l| l["k"] }.uniq.length : 0, "shapes" => living ? living["parts"].length : 0 }
         summaries << summary
-        later = i["later"] && site.pages.find { |p| p.dir.sub(%r{/\z}, "") == "/parts" && p.name == "#{i['later']['slug']}.html" }
+        lt = later_of[i["number"]]
+        later = lt && site.pages.find { |p| p.dir.sub(%r{/\z}, "") == "/parts" && p.name == "#{lt['slug']}.html" }
+        notes = rows.empty? ? ["The parts list of this Bildtafel hasn't been read into the site yet. Its pages are here to read: use the page tabs or open a page."] : []
         pg = Jekyll::PageWithoutAFile.new(site, site.source, "parts", "#{i['slug']}.html")
         pg.data.merge!(
           "layout" => "parts", "parts_kind" => "illustration", "title" => "Bildtafel #{i['number']}: #{i['title']} (Barndoor)",
           "era" => "barndoor", "home_url" => "barndoor.html", "ill_word" => "Bildtafel",
           "ill" => summary, "rows" => rows, "stage_pages" => stage_pages, "markers" => [], "drawing" => living,
-          "notes" => [], "footer_pages" => [], "positions" => {}, "groups" => groups, "edition" => edition,
-          "other_era" => later && { "href" => "#{i['later']['slug']}.html", "text" => "The same job on a 1955–67 bus: Illustration #{i['later']['number']}" },
+          "notes" => notes, "footer_pages" => [], "positions" => {}, "groups" => groups, "edition" => edition,
+          "other_era" => later && { "href" => "#{lt['slug']}.html", "text" => "The same job on a 1955–67 bus: Illustration #{lt['number']}" },
           "parts_json" => PartsPreview.json("rows" => rows, "pages" => stage_pages, "markers" => [], "positions" => {},
                                             "source" => "machine", "drawing" => living && living["js"], "era" => "barndoor",
                                             "book" => book["short"], "book_pages" => "barndoor-pages.json")
         )
         site.pages << pg
-        # and back from the 1963 page
-        if later
-          later.data["other_era"] = { "href" => "#{i['slug']}.html", "text" => "The same job on a Barndoor (1950–55): Bildtafel #{i['number']}" }
-        end
+        later.data["other_era"] = { "href" => "#{i['slug']}.html", "text" => "The same job on a Barndoor (1950–55): Bildtafel #{i['number']}" } if later
+      end
+
+      # pages outside the Bildtafeln: the front pages and the standard parts / SP sets addendum
+      extra = { "front" => ["bd-front", "Front pages: types covered, ordering parts, groups"],
+                "addendum" => ["bd-addendum", "Addendum: standard parts and SP sets"] }
+      extra_links = []
+      extra.each do |grp, (slug, title)|
+        ps = bpages.select { |p| p["group"] == grp }
+        next if ps.empty?
+        stage = ps.map { |p| page_info.call(p["pdf"]) }
+        sm = { "slug" => slug, "number" => nil, "title" => title, "group" => nil, "rows" => 0, "drawings" => 0, "lists" => ps.length, "source" => "machine" }
+        extra_links << sm
+        pg = Jekyll::PageWithoutAFile.new(site, site.source, "parts", "#{slug}.html")
+        pg.data.merge!("layout" => "parts", "parts_kind" => "illustration", "title" => "#{title} (Barndoor)", "era" => "barndoor",
+                       "home_url" => "barndoor.html", "ill" => sm, "rows" => [], "stage_pages" => stage, "markers" => [], "notes" => [],
+                       "footer_pages" => [], "positions" => {}, "groups" => groups, "edition" => edition,
+                       "parts_json" => PartsPreview.json("rows" => [], "pages" => stage, "markers" => [], "positions" => {}, "source" => "machine",
+                                                         "era" => "barndoor", "book" => book["short"], "book_pages" => "barndoor-pages.json"))
+        site.pages << pg
       end
 
       home = Jekyll::PageWithoutAFile.new(site, site.source, "parts", "barndoor.html")
       home.data.merge!(
         "layout" => "parts", "parts_kind" => "barndoor_home", "title" => "Barndoor parts (1950–55)", "era" => "barndoor",
         "home_url" => "barndoor.html", "groups" => groups, "edition" => edition, "book" => book,
-        "toc" => groups.map { |g| { "id" => g["id"], "title" => g["title"], "ills" => summaries.select { |s| s["group"] == g["id"] } } }
+        "toc" => groups.map { |g| { "id" => g["id"], "title" => g["title"], "ills" => summaries.select { |s| s["group"] == g["id"] } } },
+        "extra" => extra_links
       )
       site.pages << home
 
-      all = book["groups"].flat_map { |g| (g["pages"][0]..g["pages"][1]).to_a }.select { |n| File.exist?(File.join(scans, format("page-%03d.jpg", n))) }
       bp = Jekyll::PageWithoutAFile.new(site, site.source, "parts", "barndoor-pages.json")
-      bp.content = JSON.generate(all.map { |n| { "pdf" => n, "label" => n.to_s, "img" => format("scans/bd-%03d.jpg", n) } })
+      bp.content = JSON.generate(bpages.map { |p| { "pdf" => p["pdf"], "label" => p["label"], "img" => img_of.call(p) } })
       bp.data["layout"] = nil
       site.pages << bp
-      all.each do |n|
-        site.static_files << PartsPreview::CopiedFile.new(site, File.join(scans, format("page-%03d.jpg", n)), format("parts/scans/bd-%03d.jpg", n))
+      unless cfg["scans_base"]
+        bpages.each do |p|
+          f = File.join(scans, "page-#{p['key']}.#{ext}")
+          raise "Barndoor scan missing: #{f}" unless File.exist?(f)
+          site.static_files << PartsPreview::CopiedFile.new(site, f, "parts/scans/bd-#{p['key']}.#{ext}")
+        end
       end
       # The Parts page becomes the two-bus chooser; the 1963 book's home moves to
       # bus-1955-67.html, and every 1963 page's group links follow it.
@@ -128,23 +157,7 @@ module BarndoorPreview
         raise "barndoor.era_images.#{k}: #{f.inspect} not found" unless f && File.exist?(f)
         site.static_files << PartsPreview::CopiedFile.new(site, f, "parts/assets/era-#{k}#{File.extname(f)}")
       end
-      Jekyll.logger.info "Barndoor preview:", "#{summaries.length} Bildtafeln, #{all.length} pages"
-    end
-
-    # width and height from a JPEG's SOF marker (no image library needed)
-    def jpeg_size(f)
-      File.open(f, "rb") do |io|
-        raise "#{f}: not a JPEG" unless io.read(2) == "\xFF\xD8".b
-        loop do
-          marker = io.read(2) or raise "#{f}: no size found"
-          len = io.read(2).unpack1("n")
-          if (0xC0..0xCF).cover?(marker.bytes[1]) && ![0xC4, 0xC8, 0xCC].include?(marker.bytes[1])
-            h, w = io.read(5).unpack("xnn")
-            return [w, h]
-          end
-          io.seek(len - 2, IO::SEEK_CUR)
-        end
-      end
+      Jekyll.logger.info "Barndoor preview:", "#{summaries.length} Bildtafeln, #{bpages.length} pages"
     end
   end
 end

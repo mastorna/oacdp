@@ -228,7 +228,8 @@ module PartsPreview
       used_scans = {}
       scan_url = lambda do |n|
         used_scans[n] = true
-        format("scans/page-%03d.png", n)
+        # scans_base: load the page images from a site that already hosts them (keeps an upload small)
+        format("#{cfg['scans_base'] || 'scans/'}page-%03d.png", n)
       end
       page_info = lambda do |n|
         p = pages[n]
@@ -463,8 +464,8 @@ module PartsPreview
       used_scans.keys.sort.each do |n|
         src = File.join(work, format("page-%03d.png", n))
         next unless File.exist?(src)
-        site.static_files << CopiedFile.new(site, src, File.join("parts", format("scans/page-%03d.png", n)))
-        book << { "pdf" => n, "label" => pages.dig(n, "printed_page") || "PDF #{n}", "img" => format("scans/page-%03d.png", n) }
+        site.static_files << CopiedFile.new(site, src, File.join("parts", format("scans/page-%03d.png", n))) unless cfg["scans_base"]
+        book << { "pdf" => n, "label" => pages.dig(n, "printed_page") || "PDF #{n}", "img" => scan_url.call(n) }
       end
       # every page with a scan, in book order: the page viewer steps through them
       bp = Jekyll::PageWithoutAFile.new(site, site.source, "parts", "book-pages.json")

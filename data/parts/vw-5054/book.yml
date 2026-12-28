@@ -16,21 +16,11 @@ types:
   "24": "Micro Bus De Luxe"
   "26": "Pick up"
   "27": "Ambulance"
-groups:
-  - { id: "6", title: "Road Wheels, Brakes", pages: [185, 206] }
-illustrations:
-  - number: "20"
-    slug: bt20
-    title: "Wheel disc, brakes"
-    group: "6"
-    drawing_pages: [186]
-    list_pages: [187, 188, 189, 190, 191, 192]
-    # the same job on a 1955–67 bus (Illustration in the August 1963 book)
-    later: { slug: ill32, number: "32" }
-  - number: "21"
-    slug: bt21
-    title: "Brake cylinder and lines"
-    group: "6"
-    drawing_pages: [194]
-    list_pages: [195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206]
-    later: { slug: ill33, number: "33" }
+# The page list (every page, its Bildtafel, title and size) is generated into
+# pages.yml by scripts/parts/barndoor-book.py. Below: what is added by hand.
+title_fixes:
+  "29": "Moulding and protecting strips, handgrabs"
+# the same job on a 1955–67 bus (Illustration in the August 1963 book), by Bildtafel
+later:
+  "20": { slug: ill32, number: "32" }
+  "21": { slug: ill33, number: "33" }

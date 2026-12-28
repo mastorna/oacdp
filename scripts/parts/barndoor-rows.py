@@ -53,7 +53,7 @@ def fits(qty):
     return q, "; ".join(on), None
 
 
-for ill in book["illustrations"]:
+for ill in yaml.safe_load(open(os.path.join(book_dir, "pages.yml")))["illustrations"]:
     rows = []
     for page in ill["list_pages"]:
         path = os.path.join(book_dir, "page-readings", f"b{page}.yml")
@@ -110,11 +110,13 @@ for ill in book["illustrations"]:
                 row["applicability"] = (row["applicability"] + "\n" if row["applicability"] else "") + \
                     f"Listed in the August 1963 book as {also['part_no']} (page {also['printed_page']})"
             rows.append(row)
+    if not rows:
+        continue  # not read line by line yet
     out = os.path.join(book_dir, "catalog", f"{ill['slug']}.yml")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, "w") as fh:
         fh.write(f"# {book['edition']}, Bildtafel {ill['number']}: rows from the page readings (scripts/parts/barndoor-rows.py).\n")
-        yaml.safe_dump({"edition": book["edition"], "illustration": {"number": ill["number"], "slug": ill["slug"], "title": ill["title"]},
+        yaml.safe_dump({"edition": book["edition"], "illustration": {"number": ill["number"], "slug": ill["slug"], "title": book.get("title_fixes", {}).get(ill["number"], ill["title"])},
                         "rows": rows}, fh, allow_unicode=True, sort_keys=False, width=200)
     print(out, len(rows), "rows,", sum(1 for r in rows if r.get("listed_later_as")), "with a 1963 number,",
           sum(1 for r in rows if r["confidence"] != "readings agree"), "to check")
