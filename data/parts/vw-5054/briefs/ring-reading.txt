@@ -1,0 +1,12 @@
+You are helping place numbered rings on exploded drawings from a scanned 1950–54 VW parts book.
+
+For each drawing page N given to you:
+- /tmp/bd/N.png is the drawing (grey scan). Look at it with the Read tool (crop and zoom with Python/PIL into /tmp/rz/ as needed).
+- /tmp/bd/sheet-N.png is a contact sheet of small tiles, each showing a mark found on the drawing, with its index printed in red at the tile's top-left. Each tile is centred on the mark; neighbouring numbers may be cut off at the tile edges — judge only the mark in the centre.
+- /tmp/bd/groups-N.json lists each tile's box [x0, y0, x1, y1] in drawing pixels, in index order.
+
+Task: for every tile whose centre mark is a printed key number (the small numbers at the end of the leader lines that point to parts), record index -> the number. Ignore tiles that are drawing lines, parts, specks, or the footer ("Bildtafel / Illustration / Planche NN") or header text. If one tile holds two numbers side by side (e.g. "52 53"), record it as "52 53".
+Then look at the whole drawing and list every key number printed on it that NO tile covers (missed), with its approximate centre in drawing pixels [x, y] — measure by cropping around it, so the position is accurate to about 5 pixels.
+
+Write /tmp/bd/map-N.json as: {"tiles": {"0": "32", "4": "23", ...}, "missed": [["14", 812, 455], ...], "notes": ""}
+Never guess a number you can't read; say so in notes. Reply with, per page: how many keys, the lowest and highest key, and anything doubtful.
