@@ -31,7 +31,8 @@ lines.each_with_index do |(k, pn, desc, q), i|
                  "type_and_model" => nil, "position" => nil, "position_status" => "suggested", "bbox_px" => nil, "bbox_source" => nil,
                  "readings" => { "claude_page" => reading }, "disagreements" => [], "confidence" => "needs checking",
                  "confidence_reasons" => ["claude_page_only"], "status" => "unverified", "reviewed_by" => nil, "reviewed_at" => nil,
-                 "corrections" => [], "source" => "claude_page")
+                 "corrections" => [], "source" => "claude_page",
+                 "filed" => "top of PDF 740 belongs to Illustration 62 (Driver's seat as swivel seat)")
   r.delete("hidden"); r.delete("also_keys")
   Parts.derive!(r)
   d62["rows"] << r

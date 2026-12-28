@@ -541,14 +541,12 @@
     qty_differs: "the quantity was read differently", applicability_differs: "the chassis/engine range was read differently",
     sp_set_layout: "SP-set page layout", colour_date_lines: "colour or date lines that need a person"
   };
-  var CONF_LABELS = { person: "Checked by a person", agree: "Machine-read, readings agree",
-    check: "Machine-read, needs checking", ai: "Read by AI, not yet checked" };
+  var CONF_LABELS = { person: "Checked by a person", agree: "", check: "Check against the page", ai: "" };
   function confText(r) {
     if (r.conf === "person") return "A person has checked this row against the page.";
-    if (r.conf === "ai") return "AI reading of the page; not yet checked by a person.";
-    if (r.conf === "agree") return "Both machine readings agree; not yet checked by a person.";
+    if (r.conf === "ai" || r.conf === "agree") return "Not yet checked by a person: compare with the original page before ordering.";
     var why = (r.why || []).map(function (w) { return REASONS[w] || w; });
-    return "Needs checking: " + (why.length ? why.join("; ") : "the readings differ") + ".";
+    return "Check against the page: " + (why.length ? why.join("; ") : "the readings differ") + ".";
   }
   function pageImg(pdf) {
     for (var i = 0; i < data.pages.length; i++) if (data.pages[i].pdf === pdf) return data.pages[i];
@@ -567,7 +565,8 @@
     var f = fitOf(r, chassis);
     if (f) { var fb = el("span"); setBadge(fb, f); badges.appendChild(fb); }
     (r.oc || []).forEach(function (o) { badges.appendChild(el("span", "pp-fit pp-fit-info", "Option " + o)); });
-    badges.appendChild(el("span", "pp-conf pp-conf-" + r.conf, CONF_LABELS[r.conf] || CONF_LABELS.check));
+    var lab = r.conf in CONF_LABELS ? CONF_LABELS[r.conf] : CONF_LABELS.check;
+    if (lab) badges.appendChild(el("span", "pp-conf pp-conf-" + r.conf, lab));
     $("pp-part-q").textContent = r.q || "–";
     $("pp-part-tm").textContent = r.tm || "–";
     $("pp-part-a").textContent = r.a || "No limit printed";
@@ -735,6 +734,15 @@
       rows[k].setAttribute("aria-pressed", String(on));
     }
     renderCard(i);
+    // bring the row into view inside the parts list (the list scrolls on its own,
+    // so the drawing stays where it is)
+    var rowOn = document.querySelector('.pp-row[data-i="' + i + '"]'), box = rowOn && rowOn.closest(".pp-table-scroll");
+    if (box && box.scrollHeight > box.clientHeight) {
+      var rb = rowOn.getBoundingClientRect(), bb = box.getBoundingClientRect();
+      if (rb.top < bb.top + 40 || rb.bottom > bb.bottom) box.scrollTo({ top: box.scrollTop + (rb.top - bb.top) - box.clientHeight / 2 + rb.height / 2, behavior: "smooth" });
+    } else if (rowOn && focusDrawing === true && rowOn.getBoundingClientRect().bottom < 0) {
+      rowOn.scrollIntoView({ block: "nearest" });
+    }
     var r = data.rows[i];
     try { history.replaceState(null, "", "#row-" + r.id); } catch (e) { /* file:// or sandbox */ }
     if (drawing) drawing.select(r.key, focusDrawing);
@@ -771,14 +779,43 @@
 
   /* ---- lightbox ------------------------------------------------------------------- */
   var lb = $("pp-lightbox"), lastFocus = null;
+  // the pages to step through: every scanned page of the book (book-pages.json),
+  // or this illustration's own pages when that list can't be loaded
+  var book = null, lbPdf = null;
+  function bookPages() {
+    if (book) return Promise.resolve(book);
+    return fetch("book-pages.json").then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (j) { book = j; return book; })
+      .catch(function () { book = data.pages.slice().sort(function (a, b) { return a.pdf - b.pdf; }); return book; });
+  }
+  function navState() {
+    var prev = $("pp-lightbox-prev"), next = $("pp-lightbox-next");
+    if (!prev) return;
+    var at = book ? book.findIndex(function (p) { return p.pdf === lbPdf; }) : -1;
+    prev.disabled = !(at > 0); next.disabled = !(at >= 0 && at < book.length - 1);
+  }
+  function showPageBox(pg) {
+    lbPdf = pg.pdf;
+    var inner = lb.querySelector(".pp-lightbox-in"); if (inner) inner.scrollTop = 0;
+    $("pp-lightbox-img").src = pg.img;
+    $("pp-lightbox-img").alt = "Original page " + pg.label;
+    $("pp-lightbox-t").textContent = "Page " + pg.label + " (PDF " + pg.pdf + "), August 1963 parts list";
+    navState();
+  }
+  function stepPage(d) {
+    bookPages().then(function (b) {
+      var at = b.findIndex(function (p) { return p.pdf === lbPdf; });
+      if (at < 0 || !b[at + d]) return;
+      showPageBox(b[at + d]);
+    });
+  }
   function openPageBox(pdf, label) {
     var pg = pageImg(pdf);
-    $("pp-lightbox-img").src = pg.img;
-    $("pp-lightbox-img").alt = "Original page " + label;
-    $("pp-lightbox-t").textContent = "Page " + label + " (PDF " + pdf + "), August 1963 parts list";
+    showPageBox({ pdf: pdf, img: pg.img, label: label });
     lastFocus = document.activeElement;
     lb.hidden = false;
     $("pp-lightbox-close").focus();
+    bookPages().then(navState);
   }
   function openLightbox() {
     if (selected === null || !lb) return;
@@ -803,7 +840,24 @@
     $("pp-part-open").addEventListener("click", openLightbox);
     $("pp-lightbox-close").addEventListener("click", closeLightbox);
     lb.addEventListener("click", function (ev) { if (ev.target === lb) closeLightbox(); });
-    document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") closeLightbox(); });
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape") closeLightbox();
+      if (lb.hidden) return;
+      if (ev.key === "ArrowLeft") stepPage(-1);
+      if (ev.key === "ArrowRight") stepPage(1);
+    });
+    if ($("pp-lightbox-prev")) {
+      $("pp-lightbox-prev").addEventListener("click", function () { stepPage(-1); });
+      $("pp-lightbox-next").addEventListener("click", function () { stepPage(1); });
+      // swipe on a phone
+      var sx = null;
+      $("pp-lightbox-img").addEventListener("touchstart", function (ev) { sx = ev.touches.length === 1 ? ev.touches[0].clientX : null; }, { passive: true });
+      $("pp-lightbox-img").addEventListener("touchend", function (ev) {
+        if (sx === null) return;
+        var dx = ev.changedTouches[0].clientX - sx; sx = null;
+        if (Math.abs(dx) > 50) stepPage(dx < 0 ? 1 : -1);
+      });
+    }
   }
 
   /* ---- "report a problem" (needs scripts/parts/preview-server.rb) ------------------- */
@@ -952,7 +1006,7 @@
             sa.href = "unmatched-" + r.g.toLowerCase() + ".html#row-" + r.id;
             li.appendChild(sa);
           } else { li.appendChild(document.createTextNode("Not matched to an illustration")); }
-          li.appendChild(document.createTextNode(", page " + (r.pp || "PDF " + r.pdf) + (r.c === "a" ? " (machine-read, readings agree)" : " (machine-read, needs checking)")));
+          li.appendChild(document.createTextNode(", page " + (r.pp || "PDF " + r.pdf) + (r.c === "a" ? "" : " (check against the page)")));
           ul.appendChild(li);
         });
         box.appendChild(el("div", "pp-muted", "Found in " + Object.keys(seen).length + " place" + (Object.keys(seen).length > 1 ? "s" : "") + ":"));

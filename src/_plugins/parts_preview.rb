@@ -232,7 +232,9 @@ module PartsPreview
       end
       page_info = lambda do |n|
         p = pages[n]
-        { "pdf" => n, "label" => p["printed_page"] || "PDF #{n}", "type" => p["page_type"],
+        # a drawing that prints no page number (PDF 106, the Illustration 7 fold-out) is named for what it is
+        unnumbered = p["page_type"] == "drawing" ? (p["fold_out"] ? "Fold-out drawing" : "Drawing") : "PDF #{n}"
+        { "pdf" => n, "label" => p["printed_page"] || unnumbered, "type" => p["page_type"],
           "fold_out" => p["fold_out"], "w" => p["image_px"][0], "h" => p["image_px"][1],
           "img" => scan_url.call(n) }
       end
@@ -457,10 +459,18 @@ module PartsPreview
         totals["hero"] = "assets/hero/hero#{File.extname(hero)}"
       end
       site.data["parts_totals"] = totals
+      book = []
       used_scans.keys.sort.each do |n|
         src = File.join(work, format("page-%03d.png", n))
-        site.static_files << CopiedFile.new(site, src, File.join("parts", format("scans/page-%03d.png", n))) if File.exist?(src)
+        next unless File.exist?(src)
+        site.static_files << CopiedFile.new(site, src, File.join("parts", format("scans/page-%03d.png", n)))
+        book << { "pdf" => n, "label" => pages.dig(n, "printed_page") || "PDF #{n}", "img" => format("scans/page-%03d.png", n) }
       end
+      # every page with a scan, in book order: the page viewer steps through them
+      bp = Jekyll::PageWithoutAFile.new(site, site.source, "parts", "book-pages.json")
+      bp.content = JSON.generate(book)
+      bp.data["layout"] = nil
+      site.pages << bp
       Jekyll.logger.info "Parts preview:", "#{summaries.length} illustrations, #{unmatched.length} unmatched groups, #{used_scans.length} scans"
     end
   end

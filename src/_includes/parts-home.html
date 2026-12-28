@@ -2,17 +2,15 @@
 <div class="pp-title">
   <span class="pp-kicker">{{ page.edition }}</span>
   <h1>Parts</h1>
-  <p class="pp-lede">{{ page.totals.ills }} illustrations and {{ page.totals.rows }} part rows, read by machine from the scanned book.
-    {{ page.totals.agree }} rows were read the same way by two independent readings; the rest need checking.</p>
+  <p class="pp-lede">{{ page.totals.ills }} illustrations and {{ page.totals.rows }} part rows from the scanned book. Pick a group, then an illustration, then press a number on the drawing.</p>
 </div>
 
 <section class="pp-card pp-about" aria-label="About this data">
   <h2>About this data</h2>
   <ul>
-    <li>Every row was read from the scans by two machine readings (the PDF's text layer and tesseract). <strong>Machine-read, readings agree</strong> means both read it the same way; <strong>Machine-read, needs checking</strong> means they differ or the layout is unusual. Rows a person has confirmed say <strong>Checked by a person</strong>.</li>
-    <li>Illustration 32 (Hydraulic brakes) was read by AI from the pages (<strong>Read by AI, not yet checked</strong>), with key numbers placed on the drawing.</li>
-    <li>Titles come from the book's own contents pages or, where those give none, from the heading VW printed at the top of the page. Page numbers that could not be read are shown as PDF page numbers.</li>
-    <li>Always confirm against the original page, which every part links to.</li>
+    <li>Every part links to the original page it came from. Confirm against that page before ordering: nothing here has been checked by a person yet.</li>
+    <li>Lines marked <strong>Check against the page</strong> were hard to read (worn print, colour and date lines).</li>
+    <li><a href="../how-built.html">How these pages were built</a>.</li>
   </ul>
 </section>
 
@@ -27,7 +25,7 @@
         <span class="pp-ill-num pp-num">{{ s.number }}</span>
         <span class="pp-ill-body">
           <span class="pp-ill-title">{{ s.title | default: "Untitled illustration" }}</span>
-          <span class="pp-ill-meta pp-num">{{ s.rows }} rows{% if s.rows > 0 %} · {{ s.agree | times: 100 | divided_by: s.rows }}% readings agree{% endif %} · {% if s.drawings > 0 %}{{ s.drawings }} drawing page{% if s.drawings > 1 %}s{% endif %}{% if s.fold_out %} (fold-out){% endif %}{% else %}no drawing page found{% endif %}{% if s.source == "ai" %} · read by AI, not yet checked{% endif %}{% if s.living %} · <b class="pp-live">interactive drawing{% if s.living == "tuned" or s.living == "hand" %}, checked{% endif %}</b>{% endif %}</span>
+          <span class="pp-ill-meta pp-num">{{ s.rows }} rows · {% if s.drawings > 0 %}{{ s.drawings }} drawing page{% if s.drawings > 1 %}s{% endif %}{% if s.fold_out %} (fold-out){% endif %}{% else %}no drawing page found{% endif %}{% if s.living %} · <b class="pp-live">interactive drawing{% if s.living == "tuned" or s.living == "hand" %}, checked{% endif %}</b>{% endif %}</span>
         </span>
       </a>
     </li>
