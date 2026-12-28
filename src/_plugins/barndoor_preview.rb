@@ -107,8 +107,27 @@ module BarndoorPreview
       all.each do |n|
         site.static_files << PartsPreview::CopiedFile.new(site, File.join(scans, format("page-%03d.jpg", n)), format("parts/scans/bd-%03d.jpg", n))
       end
-      # the 1963 parts home shows the two-bus chooser
-      parts_home.data["eras"] = true if parts_home
+      # The Parts page becomes the two-bus chooser; the 1963 book's home moves to
+      # bus-1955-67.html, and every 1963 page's group links follow it.
+      later_home = "bus-1955-67.html"
+      if parts_home
+        shelf = Jekyll::PageWithoutAFile.new(site, site.source, "parts", later_home)
+        shelf.data.merge!(parts_home.data.merge("eras" => true, "title" => "1955–1967 parts", "later_home" => later_home))
+        site.pages << shelf
+        parts_home.data.replace("layout" => "parts", "parts_kind" => "eras", "title" => "Parts", "later_home" => later_home,
+                                "groups" => parts_home.data["groups"], "edition" => "VW Type 2 parts lists, 1950–1967")
+      end
+      site.pages.each do |p|
+        next unless p.data["layout"] == "parts" && p.dir.sub(%r{/\z}, "") == "/parts"
+        p.data["later_home"] = later_home
+        p.data["home_url"] ||= later_home unless p.data["era"] == "barndoor"
+      end
+      imgs = cfg["era_images"] || {}
+      %w[barndoor later].each do |k|
+        f = imgs[k] && File.expand_path(imgs[k], repo)
+        raise "barndoor.era_images.#{k}: #{f.inspect} not found" unless f && File.exist?(f)
+        site.static_files << PartsPreview::CopiedFile.new(site, f, "parts/assets/era-#{k}#{File.extname(f)}")
+      end
       Jekyll.logger.info "Barndoor preview:", "#{summaries.length} Bildtafeln, #{all.length} pages"
     end
 

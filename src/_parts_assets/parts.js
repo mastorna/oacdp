@@ -67,7 +67,7 @@
         chassisMsg.className = "pp-fit pp-fit-info";
         chassisMsg.textContent = barndoor ? "That's a Barndoor chassis (up to 20-117 901). " : "That chassis is a 1955–67 bus (from 20-117 902). ";
         var go = document.createElement("a");
-        go.href = barndoor ? "barndoor.html" : "index.html";
+        go.href = barndoor ? "barndoor.html" : (document.body.getAttribute("data-later-home") || "index.html");
         go.textContent = barndoor ? "See Barndoor parts" : "See 1955–67 parts";
         chassisMsg.appendChild(go);
       } else if (era === "barndoor" && c.seq !== undefined) {

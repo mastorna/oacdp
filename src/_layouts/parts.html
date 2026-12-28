@@ -13,8 +13,8 @@
 {% include site-head.html root="../" %}
 <link rel="stylesheet" href="assets/parts.css">
 </head>
-<body class="pp pp-kind-{{ page.parts_kind }}" data-era="{{ page.era | default: '1955' }}">
-{%- capture nav %}{% if page.parts_kind == "home" or page.parts_kind == "illustration" or page.parts_kind == "search" or page.parts_kind == "chooser" or page.parts_kind == "barndoor_home" %}parts{% endif %}{% endcapture %}
+<body class="pp pp-kind-{{ page.parts_kind }}" data-era="{{ page.era | default: '1955' }}" data-later-home="{{ page.later_home | default: 'index.html' }}">
+{%- capture nav %}{% if page.parts_kind == "home" or page.parts_kind == "illustration" or page.parts_kind == "search" or page.parts_kind == "chooser" or page.parts_kind == "barndoor_home" or page.parts_kind == "eras" %}parts{% endif %}{% endcapture %}
 {% include site-header.html root="../" nav=nav main="pp-main" %}
 
 <div class="pp-preview-note" role="note">
@@ -54,6 +54,7 @@
 {%- when "search" -%}{% include parts-search.html %}
 {%- when "chooser" -%}{% include parts-chooser.html %}
 {%- when "barndoor_home" -%}{% include parts-barndoor-home.html %}
+{%- when "eras" -%}{% include parts-eras.html %}
 {%- endcase %}
 </main>
 
