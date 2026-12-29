@@ -1,18 +1,12 @@
 {%- comment -%} Parts preview: table of contents (page.toc from the page map). {%- endcomment -%}
 <div class="pp-title">
+  {%- if page.eras %}<span class="pp-era pp-era-1955">1955–67</span>{% endif %}
   <span class="pp-kicker">{{ page.edition }}</span>
-  <h1>Parts</h1>
+  <h1>{% if page.eras %}1955–1967 parts{% else %}Parts{% endif %}</h1>
+  {%- if page.eras %}<p class="pp-shelf-switch"><a href="barndoor.html">Barndoor (1950–55) instead →</a></p>{% endif %}
   <p class="pp-lede">{{ page.totals.ills }} illustrations and {{ page.totals.rows }} part rows from the scanned book. Pick a group, then an illustration, then press a number on the drawing.</p>
 </div>
 
-<section class="pp-card pp-about" aria-label="About this data">
-  <h2>About this data</h2>
-  <ul>
-    <li>Every part links to the original page it came from. Confirm against that page before ordering: nothing here has been checked by a person yet.</li>
-    <li>Lines marked <strong>Check against the page</strong> were hard to read (worn print, colour and date lines).</li>
-    <li><a href="../how-built.html">How these pages were built</a>.</li>
-  </ul>
-</section>
 
 {%- for g in page.toc %}
 {%- if g.ills.size > 0 or g.unmatched.size > 0 %}

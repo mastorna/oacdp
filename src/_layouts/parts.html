@@ -13,10 +13,9 @@
 {% include site-head.html root="../" %}
 <link rel="stylesheet" href="assets/parts.css">
 </head>
-<body class="pp pp-kind-{{ page.parts_kind }}">
-{%- capture nav %}{% if page.parts_kind == "home" or page.parts_kind == "illustration" or page.parts_kind == "search" or page.parts_kind == "chooser" %}parts{% endif %}{% endcapture %}
+<body class="pp pp-kind-{{ page.parts_kind }}"{% if site.data.parts_later_home %} data-era="{{ page.era | default: '1955' }}" data-later-home="{{ site.data.parts_later_home }}"{% endif %}>
+{%- capture nav %}{% if page.parts_kind == "home" or page.parts_kind == "illustration" or page.parts_kind == "search" or page.parts_kind == "chooser" or page.parts_kind == "barndoor_home" or page.parts_kind == "eras" %}parts{% endif %}{% endcapture %}
 {% include site-header.html root="../" nav=nav main="pp-main" %}
-
 <section class="pp-band" aria-label="Your bus">
   <div class="pp-wrap pp-band-in">
     <div class="pp-band-text">
@@ -35,7 +34,11 @@
 <nav class="pp-wrap pp-gnav-wrap" aria-label="Main groups">
   <div class="pp-gnav">
     {%- for g in page.groups %}
-    <a href="index.html#g-{{ g.id }}" class="pp-grp{% if page.ill.group == g.id %} pp-on{% endif %}"{% if page.ill.group == g.id %} aria-current="true"{% endif %}><span class="pp-gnum pp-num">{{ g.id }}</span><span class="pp-gname">{{ g.title }}</span></a>
+    {%- if g.absent %}
+    <span class="pp-grp pp-grp-absent" title="{{ g.absent }}"><span class="pp-gnum pp-num">{{ g.id }}</span><span class="pp-gname">{{ g.title }}</span></span>
+    {%- continue %}
+    {%- endif %}
+    <a href="{% if g.href %}{{ g.href }}{% else %}{{ page.home_url | default: 'index.html' }}#g-{{ g.id }}{% endif %}" class="pp-grp{% if page.ill.group == g.id %} pp-on{% endif %}"{% if page.ill.group == g.id %} aria-current="true"{% endif %}><span class="pp-gnum pp-num">{{ g.id }}</span><span class="pp-gname">{{ g.title }}</span></a>
     {%- endfor %}
   </div>
 </nav>
@@ -46,15 +49,12 @@
 {%- when "illustration" -%}{% include parts-illustration.html %}
 {%- when "search" -%}{% include parts-search.html %}
 {%- when "chooser" -%}{% include parts-chooser.html %}
+{%- when "barndoor_home" -%}{% include parts-barndoor-home.html %}
+{%- when "eras" -%}{% include parts-eras.html %}
 {%- endcase %}
 </main>
 
-<footer class="pp-footer">
-  <div class="pp-wrap pp-footer-in">
-    <span>Parts data read from the scans of the {{ page.edition }}; not yet checked by a person. <a href="../how-built.html">How these pages were built</a></span>
-    <span>Not affiliated with Volkswagen AG. Names are used for identification only.</span>
-  </div>
-</footer>
+{% include site-footer.html root="../" %}
 {%- if page.parts_json %}
 <script type="application/json" id="pp-data">{{ page.parts_json }}</script>
 {%- endif %}

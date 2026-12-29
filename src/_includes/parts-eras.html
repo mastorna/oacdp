@@ -1,0 +1,35 @@
+{%- comment -%}
+  The two-bus chooser (the Parts page when the Barndoor shelf is built):
+  Barndoor (1950 – early 1955) or 1955–67. Pictures from Lincoln (27 Dec),
+  copied in at build time from the barndoor.era_images config (not in git).
+  Each bus's main groups sit under its card, beside the card's link.
+{%- endcomment -%}
+<h1 class="pp-sr">Parts: choose your bus</h1>
+<div class="pp-eras" role="group" aria-label="Which bus?">
+  <div class="pp-era-col">
+  <a class="pp-eracard" href="barndoor.html">
+    <img src="assets/era-barndoor.png" alt="" width="486" height="273">
+    <span><span class="pp-eracard-h">Barndoor</span><span class="pp-eracard-y">1950 – early 1955</span><span class="pp-eracard-c">Chassis up to 20-117 901</span></span>
+  </a>
+  <nav class="pp-eragroups" aria-label="Barndoor main groups">
+    <ul>
+      {%- for g in page.era_groups.barndoor %}
+      <li><a href="{{ g.href }}"><span class="pp-eragroups-n pp-num">{{ g.id }}</span> {{ g.title }}</a></li>
+      {%- endfor %}
+    </ul>
+  </nav>
+  </div>
+  <div class="pp-era-col">
+  <a class="pp-eracard" href="{{ page.later_home }}">
+    <img src="assets/era-later.png" alt="" width="486" height="279">
+    <span><span class="pp-eracard-h">1955–1967</span><span class="pp-eracard-y">From March 1955</span><span class="pp-eracard-c">Chassis from 20-117 902</span></span>
+  </a>
+  <nav class="pp-eragroups" aria-label="1955–1967 main groups">
+    <ul>
+      {%- for g in page.era_groups.later %}
+      <li><a href="{{ g.href }}"><span class="pp-eragroups-n pp-num">{{ g.id }}</span> {{ g.title }}</a></li>
+      {%- endfor %}
+    </ul>
+  </nav>
+  </div>
+</div>

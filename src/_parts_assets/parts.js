@@ -31,6 +31,7 @@
   }
   function fitOf(row, c) {
     if (!c || c.seq === undefined) return null;
+    if (row.types) return { cls: "info", msg: "By type: see the part" };
     if (row.unparsed) return { cls: "info", msg: "Check the printed range" };
     var bounded = row.ranges.filter(function (r) { return r.f !== null || r.t !== null; });
     if (!bounded.length) {
@@ -60,6 +61,18 @@
       else if (c.nine) setBadge(chassisMsg, { cls: "info", msg: "9-digit chassis numbers (1964 on) are not compared yet" });
       else if (c.bad) setBadge(chassisMsg, { cls: "info", msg: "Use 20-NNN NNN or a 6- or 7-digit number" });
       else setBadge(chassisMsg, { cls: "yes", msg: "Showing fit for chassis " + chassisIn.value.trim() });
+      // Barndoors run up to chassis 20-117 901; from 20-117 902 the book is the 1955–67 one
+      var barndoor = c.seq !== undefined && c.seq <= 117901, era = (data && data.era) || (document.body.getAttribute("data-era") || "");
+      if (c.seq !== undefined && era && (barndoor ? era !== "barndoor" : era === "barndoor")) {
+        chassisMsg.className = "pp-fit pp-fit-info";
+        chassisMsg.textContent = barndoor ? "That's a Barndoor chassis (up to 20-117 901). " : "That chassis is a 1955–67 bus (from 20-117 902). ";
+        var go = document.createElement("a");
+        go.href = barndoor ? "barndoor.html" : (document.body.getAttribute("data-later-home") || "index.html");
+        go.textContent = barndoor ? "See Barndoor parts" : "See 1955–67 parts";
+        chassisMsg.appendChild(go);
+      } else if (era === "barndoor" && c.seq !== undefined) {
+        setBadge(chassisMsg, { cls: "info", msg: "Barndoor parts are listed by type (the M-plate's 211, 221 …), shown on each part" });
+      }
     }
     if (data) {
       var rows = document.querySelectorAll(".pp-row[data-i]");
@@ -589,7 +602,8 @@
     var pg = pageImg(r.pdf);
     $("pp-part-img").src = pg.img;
     $("pp-part-img").alt = "Page " + (r.pp || "PDF " + r.pdf);
-    $("pp-part-src").textContent = "Source: page " + (r.pp || "PDF " + r.pdf) + " (PDF " + r.pdf + "), August 1963 parts list";
+    $("pp-part-src").textContent = data.book ? "Source: page " + (r.pp || r.pdf) + ", " + data.book
+      : "Source: page " + (r.pp || "PDF " + r.pdf) + " (PDF " + r.pdf + "), August 1963 parts list";
     $("pp-part-conf").textContent = confText(r) + " Confirm against the original before ordering.";
     $("pp-chip-k").textContent = r.key !== null && r.key !== undefined ? "Key " + r.key : "No key";
     $("pp-chip-t").textContent = r.d || "(description not read)";
@@ -784,7 +798,7 @@
   var book = null, lbPdf = null;
   function bookPages() {
     if (book) return Promise.resolve(book);
-    return fetch("book-pages.json").then(function (r) { if (!r.ok) throw 0; return r.json(); })
+    return fetch(data.book_pages || "book-pages.json").then(function (r) { if (!r.ok) throw 0; return r.json(); })
       .then(function (j) { book = j; return book; })
       .catch(function () { book = data.pages.slice().sort(function (a, b) { return a.pdf - b.pdf; }); return book; });
   }
@@ -799,7 +813,8 @@
     var inner = lb.querySelector(".pp-lightbox-in"); if (inner) inner.scrollTop = 0;
     $("pp-lightbox-img").src = pg.img;
     $("pp-lightbox-img").alt = "Original page " + pg.label;
-    $("pp-lightbox-t").textContent = "Page " + pg.label + " (PDF " + pg.pdf + "), August 1963 parts list";
+    $("pp-lightbox-t").textContent = data.book ? "Page " + pg.label + ", " + data.book
+      : "Page " + pg.label + " (PDF " + pg.pdf + "), August 1963 parts list";
     navState();
   }
   function stepPage(d) {

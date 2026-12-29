@@ -1,0 +1,34 @@
+{%- comment -%} The Barndoor shelf (demo): page.book, page.toc (src/_plugins/barndoor_preview.rb). {%- endcomment -%}
+<div class="pp-title">
+  <span class="pp-era pp-era-barndoor">Barndoor · 1950–55</span>
+  <span class="pp-kicker">{{ page.edition }}</span>
+  <h1>Barndoor parts</h1>
+  <p class="pp-shelf-switch"><a href="{{ page.later_home }}">1955–67 instead →</a></p>
+  <p class="pp-lede">Buses up to chassis 20-117 901. Pick a group, then a drawing (VW calls them Bildtafeln), then press a number on it.</p>
+</div>
+{%- for g in page.toc %}
+<section class="pp-group" id="g-{{ g.id }}" aria-labelledby="g-{{ g.id }}-h">
+  <h2 id="g-{{ g.id }}-h"><span class="pp-gnum pp-num">{{ g.id }}</span> {{ g.title }}</h2>
+  {%- if g.ills.size > 0 %}
+  <ul class="pp-ill-list">
+    {%- for s in g.ills %}
+    <li><a class="pp-ill-link" href="{{ s.slug }}.html"><span class="pp-ill-num pp-num">{{ s.number }}</span><span class="pp-ill-body">
+      <span class="pp-ill-title">Bildtafel {{ s.number }}: {{ s.title }}</span>
+      <span class="pp-ill-meta pp-num">{% if s.rows > 0 %}{{ s.rows }} rows · {% endif %}{{ s.drawings | plus: s.lists }} pages{% if s.living %} · <b class="pp-live">interactive drawing</b>{% else %} to read{% endif %}</span></span></a></li>
+    {%- endfor %}
+  </ul>
+  {%- else %}
+  <p class="pp-muted">Not in the demo yet.</p>
+  {%- endif %}
+</section>
+{%- endfor %}
+{%- if page.extra.size > 0 %}
+<section class="pp-group" id="g-more" aria-labelledby="g-more-h">
+  <h2 id="g-more-h">More pages</h2>
+  <ul class="pp-ill-list">
+    {%- for s in page.extra %}
+    <li><a class="pp-ill-link pp-ill-unmatched" href="{{ s.slug }}.html"><span class="pp-ill-num">…</span><span class="pp-ill-body"><span class="pp-ill-title">{{ s.title }}</span><span class="pp-ill-meta pp-num">{{ s.lists }} pages to read</span></span></a></li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endif %}

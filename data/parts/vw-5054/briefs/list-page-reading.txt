@@ -1,0 +1,28 @@
+You are transcribing pages of a scanned 1950–54 Volkswagen Type 2 ("Barndoor") Spare Parts List, exactly as printed. Accuracy matters more than speed: this data drives a site where owners order parts.
+
+Each page is cut into two overlapping halves: /tmp/bd/img/bNNN-1.png (top) and bNNN-2.png (bottom), NNN = the page number. Look at both with the Read tool; zoom on anything unclear by cropping with Python/PIL into your own folder under /tmp/bdz/. A row seen in both halves is listed once.
+
+The table has: Bild-Nr./Key-No. | Ersatzteile-Nr./Part-No. | Benennung/Description/Désignation (each line printed in German, then English, then French) | a grid "Stück pro Typ / Qty. per Type" with 25 columns | Bemerkungen/Remarks.
+The grid's columns, left to right, are these sub-types: 21:1 21:3 21:4 21:5 21:6 | 22:1 22:3 22:4 22:5 22:8 | 23:1 23:3 23:4 23:5 23:7 23:8 | 24:1 24:4 | 26:1 26:3 26:4 | 27:1 27:3 27:4  (check the page's own header: that list has 24 columns; if a page differs, say so and use the page's columns).
+
+Transcribe EVERY row top to bottom, including headings printed in the description column (e.g. "HYDRAULIC BRAKES"), rows keyed "–", and rows with no part number.
+
+Write /tmp/bd/out/bNNN.yml for each page, in this exact shape:
+
+page: 188                      # the page number printed at the bottom centre
+bildtafel: "20"                # the number after "Bildtafel / Illustration / Planche" bottom left
+grid_columns: ["21:1","21:3", ...]   # the columns as the page prints them
+rows:
+  - key: "6"                   # as printed; "–" for a dash; "" if empty
+    part_no: "211 609 105 b"   # EXACTLY as printed, including a shortened number like "605 115" — never add the missing digits; keep the letter's case
+    german: "Bremsträger, vorn links"
+    english: "Back plate – Front brake, left"
+    french: "Plateau de frein avant gauche"
+    more: []                   # any further English lines (sizes, "for ..."), one string each
+    qty: ["1","1", ...]        # one string per grid column in order; "" for an empty cell
+    remarks: ""                # Remarks column, as printed
+    unsure: ""                 # which field you could not read clearly, and why
+  - heading: "HYDRAULIC BRAKES"   # English line of a heading
+
+Rules: never guess; never fill a part number from the line above; copy numbers exactly. Write nothing except these YAML files.
+Reply with: page, bildtafel, row count, keys in order, and every unsure field.
