@@ -163,6 +163,21 @@ tesseract adds, one wrong letter where the readings disagree) is replaced
 by the matching word of the book or of another reading. Every value still
 comes from a reading of the page; nothing is typed in.
 
+### Library page images
+
+The document readers (`src/_plugins/docs_reader.rb`) show web copies of the
+scans, which are not in this repository. `scripts/docs/web-images.py` makes
+them from the archive's own files, without cropping, cleaning or resizing:
+
+	# needs python3 with pillow and pyyaml, plus pdfimages (poppler)
+	python3 scripts/docs/web-images.py ba4 FOLDER_OF_SCANS OUT
+	python3 scripts/docs/web-images.py wog69 wog69.pdf OUT
+	python3 scripts/docs/web-images.py so42 so42.pdf OUT --pairs   # two images per scan
+
+Host `OUT/<name>/` anywhere that serves https and point the build at it, per
+document, with `docs_images_bases`; `docs_images_dir: OUT` gives the build the
+image sizes. A document listed in `docs_skip` keeps its original index page.
+
 ### Parts catalog and the new site shell
 
 Since December 2026 the site has a new home page (`src/index.html`), a

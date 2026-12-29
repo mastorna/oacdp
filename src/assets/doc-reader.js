@@ -114,24 +114,35 @@
     var r = stage.getBoundingClientRect(), n = nat();
     s = Math.min(r.width, n.w > n.h ? 2000 : 980) / n.w; minS = Math.min(s, r.height / n.h) * 0.8; x = 0; y = 0; apply();
   };
-  var start = read;
+  // on a phone a two-page scan as wide as the screen is too small to read:
+  // there the Read button shows the left page, then the right page
+  var readBtn = tools.querySelector('[data-z="read"]'), side = "";
+  var spread = function () { var n = nat(); return stage.getBoundingClientRect().width < 600 && n.w > 1.3 * n.h; };
+  var label = function () { readBtn.textContent = !spread() ? "Read" : side === "left" ? "Read right" : "Read left"; };
+  var readPage = function () {
+    if (!spread()) { side = ""; read(); label(); return; }
+    side = side === "left" ? "right" : "left";
+    s = 2 * stage.getBoundingClientRect().width / nat().w;
+    x = side === "left" ? 0 : -Infinity; y = 0; apply(); label();
+  };
+  var start = function () { read(); label(); };
   if (img.complete) start(); else img.addEventListener("load", start);
-  window.addEventListener("resize", apply);
+  window.addEventListener("resize", function () { apply(); label(); });
 
   tools.addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;
     var z = b.getAttribute("data-z");
     if (z === "in") zoomBy(1.25);
     else if (z === "out") zoomBy(0.8);
-    else if (z === "fit") fit();
-    else if (z === "read") read();
+    else if (z === "fit") { side = ""; fit(); label(); }
+    else if (z === "read") readPage();
     else if (z === "width") width();
     else if (z === "full") {
       var on = figure.classList.toggle("dr-full");
       b.setAttribute("aria-pressed", on ? "true" : "false");
       b.textContent = on ? "Close full screen" : "Full screen";
       document.body.classList.toggle("dr-noscroll", on);
-      setTimeout(fit, 0);
+      setTimeout(function () { side = ""; fit(); label(); }, 0);
     }
   });
   stage.addEventListener("wheel", function (e) {

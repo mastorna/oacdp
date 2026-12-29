@@ -48,7 +48,7 @@
       <p class="dr-missing">This copy of the site has no web image of this page. <a href="{{ page.original }}">Open the original scan on oacdp.org</a>.</p>
       {%- endif %}
     </div>
-    <figcaption class="dr-cap">{% if page.img_original %}The archive's original scan.{% else %}Web copy of the archive's scan, made smaller for the screen; nothing on the page was changed.{% endif %} <a href="{{ page.original }}">Original full-size scan</a>{% if page.download %} · <a href="{{ page.download }}">this group's download</a>{% endif %} (on oacdp.org).</figcaption>
+    <figcaption class="dr-cap">{% if page.img_original %}The archive's original scan.{% else %}Web copy of the archive's scan; nothing on the page was changed.{% endif %} <a href="{{ page.original }}">Original full-size scan</a>{% if page.download %} · <a href="{{ page.download }}">this group's download</a>{% endif %} (on oacdp.org).</figcaption>
   </figure>
 
   {%- capture strip %}{% if page.section %}{{ g.title }}: {{ page.section.title }}{% else %}{{ g.title }}{% endif %}{% endcapture %}
