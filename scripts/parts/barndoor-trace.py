@@ -8,16 +8,20 @@ SCANS_DIR holds the original page images from oacdp.org (NNN.png / NNN.jpg).
 OUT_DIR gets pdf-NNN.json per drawing (outside git). The ring positions come from
 BOOK/rings.yml: for each drawing page, [key, x, y] in the original image's pixels,
 read by Claude from the page (the book's digits differ from the 1963 book's, so
-the 1963 digit shapes can't find them). The scan's grey background is evened out
+the 1963 digit shapes can't find them). A page's optional `edge: N` is for a drawing
+that runs right up to the paper's edge: only the outer N pixels are blanked, instead
+of treating what touches the edge as scanner shadow. The scan's grey background is evened out
 before tracing; the original is never changed.
 """
-import glob, json, os, sys
+import functools, glob, json, os, sys
 import cv2
 import numpy as np
 import yaml
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import trace_drawing as T  # noqa: E402
+
+drawing_box = T.drawing_box
 
 book, scans, out = sys.argv[1:4]
 only = {int(x) for x in sys.argv[4:]}
@@ -37,6 +41,11 @@ for n, spec in sorted(rings.items()):
     bg = cv2.resize(cv2.GaussianBlur(cv2.resize(g, None, fx=.25, fy=.25), (0, 0), 12), (g.shape[1], g.shape[0]))
     norm = cv2.divide(g, bg, scale=255)
     bw = np.where(norm < 150, 0, 255).astype("uint8")
+    edge = spec.get("edge")
+    if edge:
+        bw[:edge] = bw[-edge:] = 255
+        bw[:, :edge] = bw[:, -edge:] = 255
+    T.drawing_box = functools.partial(drawing_box, edge=edge or 40)
     k, lab, st, _ = cv2.connectedComponentsWithStats(255 - bw, 8)
     keep = np.zeros(k, bool)
     keep[1:] = st[1:, cv2.CC_STAT_AREA] >= 6
