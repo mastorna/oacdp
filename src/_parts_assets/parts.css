@@ -224,8 +224,15 @@ body.pp { margin: 0; background: var(--pp-ground); color: var(--pp-ink);
 @media (max-width: 760px) {
   .pp-wrap { padding-left: 16px; padding-right: 16px; }
   .pp h1 { font-size: 26px; }
-  .pp-row { grid-template-columns: 40px minmax(0, 1fr) 44px; }
-  .pp-row .pp-c-pn, .pp-row .pp-c-fit { grid-column: 2 / span 2; }
+  /* part number and quantity on the first line; description, then fit, across the full width under them */
+  .pp-row { grid-template-columns: 40px minmax(0, 1fr) minmax(44px, max-content); gap: 4px 14px; }
+  .pp-row > * { grid-row: 1; }
+  .pp-row .pp-c-pn { grid-column: 2; }
+  .pp-row .pp-c-d + .pp-num { grid-column: 3; text-align: right; }
+  .pp-row .pp-c-d { grid-column: 2 / span 2; grid-row: 2; overflow-wrap: anywhere; }
+  .pp-row .pp-c-fit { grid-column: 2 / span 2; grid-row: 3; }
+  .pp-row .pp-fit-none { display: none; }
+  .pp-row-h > :nth-child(4) { text-align: right; }
   .pp-row-h .pp-c-pn, .pp-row-h .pp-c-fit { display: none; }
   .pp-part { position: static; max-width: none; }
   .pp-stage { height: 60vh; }
