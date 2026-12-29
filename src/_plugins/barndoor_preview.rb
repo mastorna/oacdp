@@ -156,7 +156,15 @@ module BarndoorPreview
         shelf = Jekyll::PageWithoutAFile.new(site, site.source, "parts", later_home)
         shelf.data.merge!(parts_home.data.merge("eras" => true, "title" => "1955–1967 parts", "later_home" => later_home))
         site.pages << shelf
-        parts_home.data.replace("layout" => "parts", "parts_kind" => "eras", "title" => "Parts", "later_home" => later_home,
+        # each bus's main groups, listed under its card: only groups its shelf has a section for
+        links = lambda do |toc, page|
+          toc.select { |g| g["ills"].any? || g["unmatched"]&.any? }.map { |g| { "id" => g["id"], "title" => g["title"], "href" => "#{page}#g-#{g['id']}" } }
+        end
+        addendum = extra_links.any? { |e| e["slug"] == "bd-addendum" } ? groups.select { |g| g["href"] }.map { |g| g.slice("id", "title", "href") } : []
+        era_groups = { "barndoor" => links.call(home.data["toc"], "barndoor.html") + addendum, "later" => links.call(shelf.data["toc"], later_home) }
+        # the homepage's 1955–67 links skip the chooser
+        site.data["parts_later_home"] = later_home
+        parts_home.data.replace("layout" => "parts", "parts_kind" => "eras", "title" => "Parts", "later_home" => later_home, "era_groups" => era_groups,
                                 "groups" => parts_home.data["groups"], "edition" => "VW Type 2 parts lists, 1950–1967")
       end
       site.pages.each do |p|

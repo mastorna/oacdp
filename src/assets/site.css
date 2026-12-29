@@ -52,6 +52,8 @@ body.st { margin: 0; background: #FAFAF8; color: #111111; font: 16px/1.5 Jost, F
 .st-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
 /* system strip */
+.st-systems-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin: 0 0 10px; font-size: 16px; }
+.st-systems-h a { font-size: 14px; }
 .st-systems { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 4px; border-top: 1px solid #E4E6E6; border-bottom: 1px solid #E4E6E6; padding: 6px 0; }
 .st-sys { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 12px 14px 16px; border-radius: 10px; text-decoration: none; transition: background-color .25s ease; }
 .st-sys::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 6px; height: 3px; border-radius: 2px; background: #9E1B22; transform: scaleX(0); transform-origin: left; transition: transform .4s cubic-bezier(.2,.8,.2,1); }

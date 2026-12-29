@@ -13,7 +13,7 @@
 {% include site-head.html root="../" %}
 <link rel="stylesheet" href="assets/parts.css">
 </head>
-<body class="pp pp-kind-{{ page.parts_kind }}" data-era="{{ page.era | default: '1955' }}" data-later-home="{{ page.later_home | default: 'index.html' }}">
+<body class="pp pp-kind-{{ page.parts_kind }}"{% if site.data.parts_later_home %} data-era="{{ page.era | default: '1955' }}" data-later-home="{{ site.data.parts_later_home }}"{% endif %}>
 {%- capture nav %}{% if page.parts_kind == "home" or page.parts_kind == "illustration" or page.parts_kind == "search" or page.parts_kind == "chooser" or page.parts_kind == "barndoor_home" or page.parts_kind == "eras" %}parts{% endif %}{% endcapture %}
 {% include site-header.html root="../" nav=nav main="pp-main" %}
 <section class="pp-band" aria-label="Your bus">

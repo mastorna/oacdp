@@ -36,8 +36,6 @@ body.pp { margin: 0; background: var(--pp-ground); color: var(--pp-ink);
 .pp-search-form { margin: 0; }
 .pp-search { font: inherit; font-size: 16px; height: 44px; padding: 0 16px; border: 1px solid var(--pp-line);
   border-radius: 999px; width: 100%; max-width: 320px; background: #fff; }
-.pp-preview-note { background: var(--pp-cream); border-bottom: 1px solid var(--pp-line2); font-size: 14px; }
-.pp-preview-note .pp-wrap { padding-top: 8px; padding-bottom: 8px; }
 
 /* "Your bus" band */
 /* Every gradient stop keeps Pearl White text at 4.9:1 or better. */
@@ -371,6 +369,7 @@ html.pp-noscroll, html.pp-noscroll body { overflow: hidden; }
 .pp-dpages button[aria-pressed="true"] .pp-muted { color: inherit; opacity: .8; }
 .pp-dpages button:focus-visible { outline: 3px solid var(--pp-red); outline-offset: 2px; }
 @media (max-width: 480px) { .pp-dpages > .pp-muted { display: none; } .pp-dpages { padding: 8px; } }
+
 .pp-akey { margin-left: 2px; font-size: 0.8em; color: var(--pp-muted); white-space: nowrap; }
 
 /* page viewer: step to the page before or after */
@@ -400,6 +399,11 @@ html.pp-noscroll, html.pp-noscroll body { overflow: hidden; }
 .pp-eracard-h { display: block; font-size: 26px; font-weight: 600; }
 .pp-eracard-y { display: block; font-size: 17px; margin-top: 2px; }
 .pp-eracard-c { display: block; font-size: 14px; color: var(--pp-muted); margin-top: 4px; }
+.pp-era-col { min-width: 0; }
+.pp-eragroups ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0 16px; }
+.pp-eragroups a { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 8px; border-radius: 8px; color: inherit; text-decoration: none; font-size: 16px; line-height: 1.25; }
+.pp-eragroups a:hover { background: #F1EFEA; text-decoration: underline; }
+.pp-eragroups-n { flex: 0 0 28px; font-size: 20px; font-weight: 300; text-align: center; }
 .pp-kind-eras .pp-preview-note, .pp-kind-eras .pp-band, .pp-kind-eras .pp-gnav-wrap { display: none; }
 .pp-shelf-switch { margin: 4px 0 0; font-size: 15px; }
 .pp-grp-absent { opacity: .4; cursor: default; }
@@ -407,3 +411,4 @@ html.pp-noscroll, html.pp-noscroll body { overflow: hidden; }
 /* the site footer keeps its own colours on parts pages */
 .pp .st-footer a, .pp .st-footer a:hover { color: #ECE9DF; }
 .pp .st-footer p { color: #ECE9DF; }
+.pp-table-note { margin: -4px 0 0; padding: 0 20px 12px; font-size: 14px; }
