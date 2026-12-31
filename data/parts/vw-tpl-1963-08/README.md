@@ -19,5 +19,5 @@ Related, elsewhere in the repository:
 - `src/_data/parts/vw-tpl-1963-08/ill32.yml`: Illustration 32 with the AI reading and callouts.
 
 This folder is outside `src/`, so the site build does not load it. Page images,
-raw OCR output, the SQLite file and the JSON search index are not committed; they
+raw OCR output and the SQLite file are not committed; they
 are rebuilt (see README "Parts data").

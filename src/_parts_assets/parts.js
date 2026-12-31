@@ -1,5 +1,5 @@
 /* Parts preview: drawing stage (drag, zoom, rotate, page tabs, key markers),
-   part selection and card, chassis fit ("Your bus"), lightbox, search.
+   part selection and card, chassis fit ("Your bus"), lightbox. Search: search.js.
    Plain JavaScript, no dependencies. Pages list their parts without it. */
 (function () {
   "use strict";
@@ -972,74 +972,6 @@
     });
     var origRender = renderCard;
     renderCard = function (i) { origRender(i); markReported(); };
-  }
-
-  /* ---- search page ------------------------------------------------------------------ */
-  var results = $("pp-results");
-  if (results) {
-    var slugs = {};
-    try { slugs = JSON.parse($("pp-slugs").textContent); } catch (e) { slugs = {}; }
-    var sections = {};
-    try { sections = JSON.parse($("pp-sections").textContent) || {}; } catch (e) { sections = {}; }
-    var status = $("pp-search-status"), qIn = $("pp-q");
-    var q = new URLSearchParams(location.search).get("q") || "";
-    qIn.value = q;
-    var index = null;
-    var run = function () {
-      var query = qIn.value.trim();
-      results.textContent = "";
-      if (!query) { status.textContent = "Type a part number or a word from the description."; return; }
-      var qn = query.replace(/\s+/g, "").toUpperCase();
-      var isNumber = /^[N*]?\d/.test(qn) && (qn.match(/\d/g) || []).length >= 3;
-      var words = query.toLowerCase().split(/\s+/).filter(Boolean);
-      var hits = index.rows.filter(function (r) {
-        if (isNumber) return r.n && r.n.indexOf(qn.replace(/^\*/, "")) !== -1;
-        var d = (r.d || "").toLowerCase();
-        return words.every(function (w) { return d.indexOf(w) !== -1; });
-      });
-      var groups = {}, order = [];
-      hits.forEach(function (r) { var k = r.n || r.p; if (!groups[k]) { groups[k] = []; order.push(k); } groups[k].push(r); });
-      if (isNumber) order.sort(function (a, b) { return (a.indexOf(qn) === 0 ? 0 : 1) - (b.indexOf(qn) === 0 ? 0 : 1) || (a < b ? -1 : 1); });
-      status.textContent = hits.length ? hits.length + " rows, " + order.length + " part numbers" + (order.length > 150 ? " (showing the first 150)" : "") + "." : "No rows found. Machine readings can misread a digit: try fewer digits.";
-      order.slice(0, 150).forEach(function (k) {
-        var rs = groups[k], box = el("div", "pp-result");
-        box.appendChild(el("div", "pp-result-pn pp-num", rs[0].p));
-        box.appendChild(el("div", "pp-muted", rs[0].d || ""));
-        var ul = el("ul"), seen = {};
-        rs.forEach(function (r) {
-          var ill = r.i && slugs[r.i];
-          var key = (r.i || "?") + "|" + r.pdf;
-          if (seen[key]) return;
-          seen[key] = true;
-          var li = el("li");
-          if (ill) {
-            var a = el("a", null, "Illustration " + r.i + (ill.title ? ": " + ill.title : ""));
-            a.href = ill.slug + ".html#row-" + r.id;
-            li.appendChild(a);
-          } else if (r.g && sections[r.g]) {
-            var sa = el("a", null, (/^\d$/.test(r.g) ? "Main group " + r.g + ": " : "") + sections[r.g]);
-            sa.href = "unmatched-" + r.g.toLowerCase() + ".html#row-" + r.id;
-            li.appendChild(sa);
-          } else { li.appendChild(document.createTextNode("Not matched to an illustration")); }
-          li.appendChild(document.createTextNode(", page " + (r.pp || "PDF " + r.pdf) + (r.c === "a" ? "" : " (check against the page)")));
-          ul.appendChild(li);
-        });
-        box.appendChild(el("div", "pp-muted", "Found in " + Object.keys(seen).length + " place" + (Object.keys(seen).length > 1 ? "s" : "") + ":"));
-        box.appendChild(ul);
-        results.appendChild(box);
-      });
-    };
-    status.textContent = "Loading the index…";
-    fetch("search-index.json").then(function (r) { return r.json(); }).then(function (j) {
-      index = j;
-      status.textContent = "";
-      run();
-      $("pp-search-form").addEventListener("submit", function (ev) {
-        ev.preventDefault();
-        try { history.replaceState(null, "", "?q=" + encodeURIComponent(qIn.value.trim())); } catch (e) { /* ignore */ }
-        run();
-      });
-    }).catch(function () { status.textContent = "Could not load the search index."; });
   }
 
   if (chassisIn) applyChassis();

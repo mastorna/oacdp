@@ -16,6 +16,9 @@
 <body class="pp pp-kind-{{ page.parts_kind }}"{% if site.data.parts_later_home %} data-era="{{ page.era | default: '1955' }}" data-later-home="{{ site.data.parts_later_home }}"{% endif %}>
 {%- capture nav %}{% if page.parts_kind == "home" or page.parts_kind == "illustration" or page.parts_kind == "search" or page.parts_kind == "chooser" or page.parts_kind == "barndoor_home" or page.parts_kind == "eras" %}parts{% endif %}{% endcapture %}
 {% include site-header.html root="../" nav=nav main="pp-main" %}
+{%- comment -%} The search page puts its results first: "Your bus" comes after them, and
+  the main-group menu (one shelf's) is left out. {%- endcomment -%}
+{%- capture band %}
 <section class="pp-band" aria-label="Your bus">
   <div class="pp-wrap pp-band-in">
     <div class="pp-band-text">
@@ -30,6 +33,9 @@
     <span id="pp-chassis-msg" class="pp-fit pp-fit-info" aria-live="polite">Enter a chassis number to see which parts fit</span>
   </div>
 </section>
+{%- endcapture %}
+{%- unless page.parts_kind == "search" %}
+{{ band }}
 
 <nav class="pp-wrap pp-gnav-wrap" aria-label="Main groups">
   <div class="pp-gnav">
@@ -42,6 +48,7 @@
     {%- endfor %}
   </div>
 </nav>
+{%- endunless %}
 
 <main id="pp-main" class="pp-wrap pp-main">
 {%- case page.parts_kind -%}
@@ -53,15 +60,17 @@
 {%- when "eras" -%}{% include parts-eras.html %}
 {%- endcase %}
 </main>
+{%- if page.parts_kind == "search" %}
+{{ band }}
+{%- endif %}
 
 {% include site-footer.html root="../" %}
 {%- if page.parts_json %}
 <script type="application/json" id="pp-data">{{ page.parts_json }}</script>
 {%- endif %}
-{%- if page.slug_of %}
-<script type="application/json" id="pp-slugs">{{ page.slug_of }}</script>
-<script type="application/json" id="pp-sections">{{ page.section_of }}</script>
-{%- endif %}
 <script src="assets/parts.js"></script>
+{%- if page.parts_kind == "search" %}
+<script src="assets/search.js"></script>
+{%- endif %}
 </body>
 </html>

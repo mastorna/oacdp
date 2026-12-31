@@ -62,8 +62,8 @@ keep_files:
   - zips
 
 # Parts catalog (src/_plugins/parts_preview.rb), part of every build since
-# 2026-12-25. Data comes from the repo; the page images, search index and
-# homepage picture are generated or kept outside git (see README, "Parts
+# 2026-12-25. Data comes from the repo; the page images and
+# homepage picture are kept outside git (see README, "Parts
 # data"). When they are missing the pages still build, without them.
 parts_preview: true
 parts_preview_paths:
@@ -76,6 +76,5 @@ parts_preview_paths:
     scale: 0.5
   yaml_dir: data/parts/vw-tpl-1963-08/catalog
   work_dir: ../oacdp-notes/data-catalog/work
-  search_index: ../oacdp-notes/data-catalog/search-index.json
   hero_image: ../oacdp-notes/site-assets/hero.webp
   drawings_dir: ../oacdp-notes/data-catalog/drawings

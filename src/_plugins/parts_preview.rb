@@ -6,7 +6,7 @@
 #   parts/index.html          table of contents (main groups -> illustrations)
 #   parts/<slug>.html         one page per illustration (e.g. parts/ill32.html)
 #   parts/unmatched-<g>.html  list pages not yet matched to an illustration
-#   parts/search.html         part-number search (loads parts/search-index.json)
+#   parts/search.html         part-number and name search (index: parts_search.rb)
 #   parts/assets/*            CSS/JS from src/_parts_assets/
 #   parts/scans/page-NNN.png  the scan images used (copied into the output only)
 #
@@ -433,20 +433,12 @@ module PartsPreview
       site.pages << home
 
       search = Jekyll::PageWithoutAFile.new(site, site.source, "parts", "search.html")
-      search.data.merge!("layout" => "parts", "parts_kind" => "search", "title" => "Search parts", "groups" => groups, "edition" => edition,
-                         "slug_of" => PartsPreview.json(summaries.to_h { |s| [s["number"], { "slug" => s["slug"], "title" => s["title"] }] }),
-                         "section_of" => PartsPreview.json(unmatched.select { |u| u["group"] }.to_h { |u| [u["group"], u["title"]] }))
+      search.data.merge!("layout" => "parts", "parts_kind" => "search", "title" => "Search parts", "groups" => groups, "edition" => edition)
       site.pages << search
 
-      # front-end files, the search index and the scans used: output only
+      # front-end files and the scans used: output only
       Dir[File.join(site.source, "_parts_assets", "*")].each do |f|
         site.static_files << CopiedFile.new(site, f, File.join("parts", "assets", File.basename(f)))
-      end
-      si = path.call("search_index")
-      if File.exist?(si)
-        site.static_files << CopiedFile.new(site, si, "parts/search-index.json")
-      else
-        Jekyll.logger.warn "Parts:", "no search index at #{si}; search will be empty (build it with scripts/parts/build-db.rb)"
       end
       # homepage data: one entry per main group, totals, and the hero picture (kept out of git)
       site.data["parts_groups"] = groups.map do |g|

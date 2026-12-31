@@ -2,16 +2,15 @@
 # Build outputs from the YAML files (which stay the source of truth):
 #   OUT/catalog.sql        plain SQL (CREATE + INSERT)
 #   OUT/catalog.db         loaded from catalog.sql with the sqlite3 command
-#   OUT/search-index.json  compact rows + table of contents for a future site search
-# Both are generated and never edited or committed.
+# Both are generated and never edited or committed. The site doesn't need them:
+# its search index is made during the build (src/_plugins/parts_search.rb).
 #
 #   ruby scripts/parts/build-db.rb --yaml DIR --page-map page-map.yml --out OUTDIR
 #
 # Ruby standard library only; the database is loaded by the `sqlite3` command
-# (already installed). Without it, only catalog.sql and the JSON are written.
+# (already installed). Without it, only catalog.sql is written.
 
 require "optparse"
-require "json"
 require "open3"
 require_relative "lib/parts"
 require_relative "lib/sql"
@@ -103,26 +102,3 @@ if s.success?
 else
   warn "sqlite3 failed (catalog.sql is still written): #{e}"
 end
-
-# ---- JSON search index ------------------------------------------------------------
-toc = pm["main_groups"].map do |g|
-  ills = pm["illustrations"].select { |i| i["main_group"] == g["id"] }
-  { "main_group" => g["id"], "title" => g["title"],
-    "illustrations" => ills.map { |i| { "number" => i["number"], "slug" => i["slug"], "title" => i["title"],
-                                        "drawing_pdf_pages" => i["drawing_pdf_pages"], "list_pdf_pages" => i["list_pdf_pages"],
-                                        "notes" => i["notes"], "footer_says_this_illustration" => i["footer_says_this_illustration"] }.compact } }
-end
-index = {
-  "edition" => pm["edition"]["id"], "generated_from" => "YAML files by scripts/parts/build-db.rb; machine readings only, unverified",
-  "fields" => { "id" => "row id", "p" => "part number", "n" => "normalised part number", "d" => "description",
-                "g" => "main group", "i" => "illustration", "pp" => "printed page", "pdf" => "PDF page",
-                "c" => "confidence: a = readings agree, n = needs checking" },
-  "toc" => toc,
-  "pages" => pm["pages"].map { |p| [p["pdf_page"], p["printed_page"], p["main_group"], p["illustration"], p["page_type"]] },
-  "rows" => rows.map do |r|
-    { "id" => r["id"], "p" => r["part_no"], "n" => r["part_no_norm"], "d" => r["description"], "g" => r["main_group"],
-      "i" => r["illustration"], "pp" => r["printed_page"], "pdf" => r["pdf_page"], "c" => r["confidence"] == "readings agree" ? "a" : "n" }
-  end
-}
-File.write(File.join(out, "search-index.json"), JSON.generate(index))
-puts "wrote #{File.join(out, 'search-index.json')}: #{index['rows'].length} rows, #{(File.size(File.join(out, 'search-index.json')) / 1024.0 / 1024).round(1)} MB"
