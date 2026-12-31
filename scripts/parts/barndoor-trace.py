@@ -107,7 +107,7 @@ for n, spec in sorted(rings.items()):
     tmp = os.path.join(out, f"bw-{n:03d}.png")
     cv2.imwrite(tmp, bw)
     tune = {"turn": 0, "add_labels": spec["labels"], "drop_labels": spec.get("drop", []), "no_shape": spec.get("no_shape", []),
-            "digit_ink": 12}  # a printed "1" has about 35 pixels here
+            "digit_ink": 6}  # a printed "1" has about 35 pixels here, and fewer on page 2, a smaller scan
     # keys {"none"}: no automatic digit search; every ring comes from rings.yml
     res = T.trace(tmp, n, {"none"}, tm, 0, tune)
     os.remove(tmp)
