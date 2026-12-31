@@ -41,6 +41,11 @@ LIMIT = /\A(?:\(?(?:from|up to|only|use|see|for|make)\b|M ?\d|\d{3}\b|\d{1,2}\/\
 def name_and_lines(desc, more)
   d = desc.to_s.strip
   rest = more.map(&:strip).reject(&:empty?)
+  # "Clamp half up to Chassis No. 20 – 117 901": a limit printed on the name line
+  if (m = d.match(/\A(\S.*?)\s+((?:from|up to) (?:Chassis|Engine) No\. .+)\z/)) && !m[1].match?(/\(|[–-]\z/)
+    d = m[1]
+    rest.unshift(m[2])
+  end
   while (l = rest.first)
     goes_on = d.match?(/[–,-]\z/) || (!l.match?(LIMIT) && l.match?(/\A(?:DIN\b|galvanized|(?:chromium|zinc|cadmium|nickel) plated|high polish|and\b|with\b|\([^)]*\)\z)/))
     break if !goes_on || l.match?(/(?:Chassis|Engine|Axle) No/)
