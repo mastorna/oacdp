@@ -56,7 +56,18 @@ nav: about
 
   <section id="history" aria-labelledby="history-h">
     <h2 id="history-h">History of a part</h2>
+    {%- if site.data.parts_history %}
+    <p>{{ site.data.parts_history.text }} parts lines show how the part changed over the years: the numbers VW's two parts books give it, with the chassis or engine limit printed for each. A script puts the numbers together, by these rules:</p>
+    <ul>
+      <li><strong>In one book:</strong> the same name on the same drawing, and one number's limit ends where the next one's begins ("up to Chassis No. 20-117 901", then "from 20-117 902"), or the number is the same apart from its letter.</li>
+      <li><strong>Between the books:</strong> the same name on the matching drawing, and the same number apart from its first digits or letter.</li>
+      <li><strong>Suggested link:</strong> only the name matches, because VW gave the part a new number. Claude read through these and held back the doubtful ones. Nobody else has checked them.</li>
+    </ul>
+    <p>Left and right, right-hand drive, models and option codes keep parts apart. When a name fits more than one part, no history is shown. So a part without one may still have changed.</p>
+    <p>The brakes have more: Claude put their history together by hand, with a third parts book and the changes VW recorded in its Progressive Refinements.</p>
+    {%- else %}
     <p>Some brake parts show how they changed over the years, put together by Claude from the parts books and VW's Progressive Refinements. Where the books share no part number, the link is marked <strong>Suggested link</strong> and the evidence is shown. These links have not been checked by anyone else.</p>
+    {%- endif %}
   </section>
 
   <section id="pages" aria-labelledby="pages-h">

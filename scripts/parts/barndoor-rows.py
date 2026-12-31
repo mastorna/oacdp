@@ -5,28 +5,16 @@ catalog rows for the site.
     python3 -I scripts/parts/barndoor-rows.py data/parts/vw-5054
 
 Reads BOOK/book.yml and BOOK/page-readings/bNNN.yml; writes BOOK/catalog/<slug>.yml.
-Part numbers stay as printed. Where the book prints a shortened number
-("601 131") and the August 1963 book lists exactly one full number ending the
-same way, the row says so ("listed in the 1963 book as 111 601 131"): a pointer
-to another book, never a replacement for what is printed.
+Part numbers stay as printed. The full 1963 number of a shortened one ("601 131")
+is added by the site build, which also compares the names (src/_plugins/parts_history.rb).
 """
-import glob, os, re, sys
+import os, re, sys
 import yaml
 
 book_dir = sys.argv[1]
-REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 book = yaml.safe_load(open(os.path.join(book_dir, "book.yml")))
 cols = book["grid_columns"]
 types = book["types"]
-
-# full part numbers in the 1963 book, by their last six digits (and letter)
-later = {}
-for f in glob.glob(os.path.join(REPO, "data/parts/vw-tpl-1963-08/catalog/*.yml")):
-    for r in yaml.safe_load(open(f))["rows"]:
-        pn = (r.get("part_no") or "").lstrip("*").strip()
-        m = re.fullmatch(r"(\d{3}) (\d{3} \d{3})( ?[A-Z])?", pn)
-        if m and not r.get("hidden"):
-            later.setdefault((m.group(2) + (m.group(3) or "").replace(" ", "")).upper(), {}).setdefault(pn, (r["pdf_page"], r.get("printed_page"), r["illustration"] if isinstance(r.get("illustration"), str) else None))
 
 
 def norm(pn):
@@ -103,13 +91,6 @@ for ill in listing:
             notes = list(x.get("more") or [])
             if x.get("remarks"):
                 notes.append("Remarks: " + x["remarks"])
-            short = re.fullmatch(r"\d{3} \d{3}( ?[a-z])?", pn)
-            also = None
-            if short:
-                hit = later.get(pn[:7] + pn[7:].replace(" ", "").upper(), {})
-                if len(hit) == 1:
-                    full, (pdf, pp, _) = next(iter(hit.items()))
-                    also = {"part_no": full, "pdf_page": pdf, "printed_page": pp}
             row = {
                 "id": f"{ill['slug']}-p{page}-{i + 1:02d}",
                 "illustration": ill["number"],
@@ -133,10 +114,6 @@ for ill in listing:
                 "unsure": unsure or err or None,
                 "status": "unverified",
             }
-            if also:
-                row["listed_later_as"] = also
-                row["applicability"] = (row["applicability"] + "\n" if row["applicability"] else "") + \
-                    f"Listed in the August 1963 book as {also['part_no']} (page {also['printed_page']})"
             rows.append(row)
     if not rows:
         continue  # not read line by line yet
@@ -146,5 +123,4 @@ for ill in listing:
         fh.write(f"# {book['edition']}, Bildtafel {ill['number']}: rows from the page readings (scripts/parts/barndoor-rows.py).\n")
         yaml.safe_dump({"edition": book["edition"], "illustration": {"number": ill["number"], "slug": ill["slug"], "title": book.get("title_fixes", {}).get(ill["number"], ill["title"])},
                         "rows": rows}, fh, allow_unicode=True, sort_keys=False, width=200)
-    print(out, len(rows), "rows,", sum(1 for r in rows if r.get("listed_later_as")), "with a 1963 number,",
-          sum(1 for r in rows if r["confidence"] != "readings agree"), "to check")
+    print(out, len(rows), "rows,", sum(1 for r in rows if r["confidence"] != "readings agree"), "to check")

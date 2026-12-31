@@ -29,7 +29,7 @@ ok("letter that isn't in the books: says so", find("211 501 615 Z").note !== "" 
 r = find("601 131"); ok("short number found, with its one full number", r.hits[0].pn === "601 131" && r.hits[0].full.join() === "111 601 131", pns(r));
 r = find("111 601 131"); ok("short number also found by the full one, after it", pns(r).join() === "111 601 131,601 131", pns(r));
 var several = ix.groups.filter(function (g) { return g.full.length > 1; }), one = ix.groups.filter(function (g) { return g.full.length === 1; });
-ok("short numbers with several candidates: listed, none picked", several.length > 50 && several.every(function (g) {
+ok("short numbers with several candidates: listed, none picked", several.length > 30 && several.every(function (g) {
   return g.alias === null && g.full.every(function (f) { return find(f).hits.indexOf(g) < 0; });
 }), several.length);
 ok("short numbers with one candidate: found by it", one.length > 100 && one.every(function (g) { return find(g.full[0]).hits.indexOf(g) >= 0; }), one.length);

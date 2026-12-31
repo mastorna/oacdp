@@ -13,6 +13,8 @@
 # Trailing empty fields are left out. `buses` is which bus the printed line is
 # for: "b" Barndoor (up to chassis 20-117 901), "l" 1955–67, "bl" both. The
 # 1963 book also lists parts that end at 20-117 901: those are "b".
+require_relative "parts_history"
+
 module PartsSearch
   LAST_BARNDOOR = 117_901
   MODEL = /(?<!M )(?<!M)\b2[1-8]\d\b/ # not the option code "M 220"
@@ -71,30 +73,18 @@ module PartsSearch
     out.join("; ")
   end
 
-  # "601 131" in the 1950–54 book -> the 1963 numbers with the same last part.
-  def endings(rows)
-    rows.each_with_object({}) do |pn, h|
-      m = pn.to_s.match(/\A\d{3} (\d{3} \d{3})(?: ?([A-Z]))?\z/) or next
-      list = (h["#{m[1].delete(' ')}#{m[2]}"] ||= [])
-      list << pn unless list.include?(pn)
-    end
-  end
-
-  def short_key(part_no)
-    m = part_no.to_s.match(/\A(\d{3} \d{3})(?: ?([A-Za-z]))?\z/)
-    m && "#{m[1].delete(' ')}#{m[2].to_s.upcase}"
-  end
-
   # the scan of every traced drawing; one shared by two pages comes twice
   def pages_with_drawing(site)
     site.pages.select { |p| p.data["parts_kind"] == "illustration" && p.data["drawing"] }.flat_map { |p| p.data["drawing"]["scans"].map { |s| s["img"] } }
   end
 
-  def index(pages, models)
-    full = endings(pages.reject { |p| p["book"] == "b" }.flat_map { |p| p["rows"].map { |r| r["pn"] } })
+  # A number printed short in the 1950–54 book carries the full 1963 numbers with
+  # the same ending that are the same part by name (parts_history.rb).
+  def index(pages, models, same_part = {})
+    full = PartsHistory.endings(pages.reject { |p| p["book"] == "b" }.flat_map { |p| p["rows"] })
     rows = pages.each_with_index.flat_map do |p, i|
       p["rows"].map do |r|
-        nums = p["book"] == "b" && (k = short_key(r["pn"])) ? full[k].to_a.sort : []
+        nums = p["book"] == "b" ? PartsHistory.later_numbers(r["pn"], r["d"], full, same_part).keys.sort : []
         a = [r["id"], r["pn"].to_s, one_line(r["d"]), i, r["key"].to_s, r["pp"] || "PDF #{r['pdf']}",
              r["conf"] == "check" ? 1 : 0, buses(r, p["book"]), fit(r, p["book"], models), nums]
         a.pop while a.last.respond_to?(:empty?) && a.last.empty?
@@ -116,7 +106,8 @@ module PartsSearch
         { "slug" => ill["slug"], "label" => label, "title" => ill["title"], "rows" => p.data["rows"],
           "book" => p.data["era"] == "barndoor" ? "b" : "l" }
       end
-      idx = PartsSearch.index(pages, site.data["models"] || [])
+      links = File.expand_path("../data/parts/history/links.yml", site.source)
+      idx = PartsSearch.index(pages, site.data["models"] || [], File.exist?(links) ? PartsPreview.load_yaml(links)["same_part"] : {})
       pg = Jekyll::PageWithoutAFile.new(site, site.source, "parts", "search-index.json")
       pg.content = JSON.generate(idx)
       pg.data["layout"] = nil
