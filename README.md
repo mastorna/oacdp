@@ -37,3 +37,6 @@ Added 30 Dec 2026 (after Chat 5):
   compares the keys with the lists.
 - expand-readings.py takes a tenth field, `note` ("AR" = "as required" across the grid).
 - scripts/demo/live_fetch.py now fetches only the 546 files the build needs (6 minutes).
+
+Added 31 Dec 2026 (Chat 8):
+- scripts/chat8/page-check.py: opens the main pages of /home/claude/work/site-demo at 1280 and 390 px, reports script errors, overflow and part-card labels, and saves screenshots.
