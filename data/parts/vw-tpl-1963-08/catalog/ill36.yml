@@ -307,10 +307,10 @@ rows:
   row_order: 1
   key: 1
   key_prefix:
-  marker:
-  part_no: 111 711 105
-  part_no_norm: '111711105'
-  description: Ball housing - Gearshift lever
+  marker: "*"
+  part_no: 211 711 105
+  part_no_norm: '211711105'
+  description: Ball housing – Gearshift lever
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -367,12 +367,17 @@ rows:
       text: 1 "211711 105 Ball housing — Gearshift lever .................. 1
       continuation:
       min_conf: 381
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - third_reading_decided
+    claude_page:
+      key: '1'
+      part_no: "*211 711 105"
+      description: Ball housing – Gearshift lever
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -380,6 +385,7 @@ rows:
   main_group: '7'
   illustration: '36'
   cross_edition: not_available
+  source: claude_page
 - id: ill36-7-21-02
   edition: vw-tpl-1963-08
   printed_page: 7-21
@@ -390,11 +396,11 @@ rows:
   marker: "*"
   part_no: 111 711 115 A
   part_no_norm: 111711115A
-  description: Rubber boot - Gearshift lever
+  description: Rubber boot – Gearshift lever
   quantity: '1'
   applicability: |-
-    3/50 ~ 469 anthracite ~ 75, 76, 77, 80, 81, 83, 94
-    5/65 ~ 043 grey black - 70, 71, 72
+    3/50 – 469 anthracite – 75, 76, 77, 80, 81, 83, 94
+    8/65 – 043 grey black – 70, 71, 72
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -457,10 +463,19 @@ rows:
         3/50 - 469 anthracite ~ 75, 76, 77, 80, 81, 83, 94
         8/65 ~ 043 grey black - 70, 71, 72
       min_conf: 385
+    claude_page:
+      key: '2'
+      part_no: "*111 711 115 A"
+      description: Rubber boot – Gearshift lever
+      more:
+      - 3/50 – 469 anthracite – 75, 76, 77, 80, 81, 83, 94
+      - 8/65 – 043 grey black – 70, 71, 72
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
-  confidence: needs checking
-  confidence_reasons:
-  - colour_date_lines
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -468,128 +483,12 @@ rows:
   main_group: '7'
   illustration: '36'
   cross_edition: not_available
-- id: ill36-7-21-03
-  edition: vw-tpl-1963-08
-  printed_page: 7-21
-  pdf_page: 390
-  row_order: 3
-  key:
-  key_prefix:
-  marker:
-  part_no: '469'
-  part_no_norm: '469'
-  description: anthracite - 75, 76, 77, 00, s1, 03,
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill36-k2
-  position_status: suggested
-  bbox_px:
-  - 494
-  - 730
-  - 2405
-  - 815
-  bbox_source: pdf_text
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: '469'
-      description: anthracite - 75, 76, 77, 00, s1, 03,
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: a1so _ 469 anthracite - 75, 76, 77, 00, s1, 03, 94
-      continuation:
-      min_conf: 547
-    tesseract:
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - only_text_layer
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '7'
-  illustration: '36'
-  cross_edition: not_available
-- id: ill36-7-21-04
-  edition: vw-tpl-1963-08
-  printed_page: 7-21
-  pdf_page: 390
-  row_order: 4
-  key:
-  key_prefix:
-  marker:
-  part_no: '043'
-  part_no_norm: '043'
-  description: grey black - 70, n,
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill36-k2
-  position_status: suggested
-  bbox_px:
-  - 494
-  - 775
-  - 2405
-  - 862
-  bbox_source: pdf_text
-  readings:
-    pdf_text:
-      key: 65
-      key_prefix:
-      marker:
-      part_no: '043'
-      description: grey black - 70, n,
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: a/65 043 grey black - 70, n, 72
-      continuation:
-      min_conf: 547
-    tesseract:
-    key_column:
-      conf: -1
-      cell_px:
-      - 350
-      - 769
-      - 417
-      - 868
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - only_text_layer
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '7'
-  illustration: '36'
-  cross_edition: not_available
+  source: claude_page
 - id: ill36-7-21-05
   edition: vw-tpl-1963-08
   printed_page: 7-21
   pdf_page: 390
-  row_order: 5
+  row_order: 3
   key:
   key_prefix:
   marker:
@@ -659,10 +558,18 @@ rows:
         —
         up to Chassis No. 501 706
       min_conf: 384
+    claude_page:
+      key: "–"
+      part_no: 211 711 121
+      description: Gearshift lever
+      more:
+      - up to Chassis No. 501 706
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -670,11 +577,12 @@ rows:
   main_group: '7'
   illustration: '36'
   cross_edition: not_available
+  source: claude_page
 - id: ill36-7-21-06
   edition: vw-tpl-1963-08
   printed_page: 7-21
   pdf_page: 390
-  row_order: 6
+  row_order: 4
   key: 3
   key_prefix:
   marker:
@@ -744,6 +652,15 @@ rows:
       text: 3 211711121 A |} Gearshift lever 2.0.2.0... 00. cece ee ee cee eens 1
       continuation: from Chassis No. 501 707 up to 216 028 111
       min_conf: 383
+    claude_page:
+      key: '3'
+      part_no: 211 711 121 A
+      description: Gearshift lever
+      more:
+      - from Chassis No. 501 707 up to 216 028 111
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -754,11 +671,12 @@ rows:
   main_group: '7'
   illustration: '36'
   cross_edition: not_available
+  source: claude_page
 - id: ill36-7-21-07
   edition: vw-tpl-1963-08
   printed_page: 7-21
   pdf_page: 390
-  row_order: 7
+  row_order: 5
   key: 4
   key_prefix:
   marker:
@@ -825,6 +743,15 @@ rows:
       text: 4 211 7111218 | Gearshift lever 2.2.0.0... 0... cee cece re eee 1
       continuation: from Chassis No. 216 028 112
       min_conf: 387
+    claude_page:
+      key: '4'
+      part_no: 211 711 121 B
+      description: Gearshift lever
+      more:
+      - from Chassis No. 216 028 112
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -835,21 +762,22 @@ rows:
   main_group: '7'
   illustration: '36'
   cross_edition: not_available
+  source: claude_page
 - id: ill36-7-21-08
   edition: vw-tpl-1963-08
   printed_page: 7-21
   pdf_page: 390
-  row_order: 8
+  row_order: 6
   key: 5
   key_prefix:
-  marker:
+  marker: "*"
   part_no: 113 711 141
   part_no_norm: '113711141'
-  description: Knob Gearshift lever
+  description: Knob – Gearshift lever
   quantity: '1'
   applicability: |-
-    3/50 - 7/66 | 466 silver beige
-    8/66 ~ 043 grey black
+    3/50 – 7/66 466 silver beige
+    8/66 – 043 grey black
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -912,11 +840,19 @@ rows:
         3/50 - 7/66 466 silver beige
         8/66 - 043 grey black
       min_conf: 384
+    claude_page:
+      key: '5'
+      part_no: "*113 711 141"
+      description: Knob – Gearshift lever
+      more:
+      - 3/50 – 7/66 466 silver beige
+      - 8/66 – 043 grey black
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
-  confidence: needs checking
-  confidence_reasons:
-  - third_reading_decided
-  - colour_date_lines
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -924,134 +860,18 @@ rows:
   main_group: '7'
   illustration: '36'
   cross_edition: not_available
-- id: ill36-7-21-09
-  edition: vw-tpl-1963-08
-  printed_page: 7-21
-  pdf_page: 390
-  row_order: 9
-  key:
-  key_prefix:
-  marker:
-  part_no: '466'
-  part_no_norm: '466'
-  description: silver beige
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill36-k5
-  position_status: suggested
-  bbox_px:
-  - 494
-  - 1343
-  - 2405
-  - 1428
-  bbox_source: pdf_text
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: '466'
-      description: silver beige
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 3/50 7/66 466 silver beige
-      continuation:
-      min_conf: 548
-    tesseract:
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - only_text_layer
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '7'
-  illustration: '36'
-  cross_edition: not_available
-- id: ill36-7-21-10
-  edition: vw-tpl-1963-08
-  printed_page: 7-21
-  pdf_page: 390
-  row_order: 10
-  key:
-  key_prefix:
-  marker:
-  part_no: '043'
-  part_no_norm: '043'
-  description: grey black
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill36-k5
-  position_status: suggested
-  bbox_px:
-  - 494
-  - 1387
-  - 2405
-  - 1472
-  bbox_source: pdf_text
-  readings:
-    pdf_text:
-      key: 66
-      key_prefix:
-      marker:
-      part_no: '043'
-      description: grey black
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: B/66 043 grey black
-      continuation:
-      min_conf: 547
-    tesseract:
-    key_column:
-      conf: -1
-      cell_px:
-      - 350
-      - 1381
-      - 417
-      - 1478
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - only_text_layer
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '7'
-  illustration: '36'
-  cross_edition: not_available
+  source: claude_page
 - id: ill36-7-21-11
   edition: vw-tpl-1963-08
   printed_page: 7-21
   pdf_page: 390
-  row_order: 11
+  row_order: 7
   key: 6
   key_prefix:
   marker: "*"
   part_no: 211 711 145 A
   part_no_norm: 211711145A
-  description: Spring Gearshift lever
+  description: Spring – Gearshift lever
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -1108,6 +928,14 @@ rows:
       text: 6 |*211711145A | Spring — Gearshift lever .......... 02. cee eee eee 1
       continuation:
       min_conf: 384
+    claude_page:
+      key: '6'
+      part_no: "*211 711 145 A"
+      description: Spring – Gearshift lever
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1118,17 +946,18 @@ rows:
   main_group: '7'
   illustration: '36'
   cross_edition: not_available
+  source: claude_page
 - id: ill36-7-21-12
   edition: vw-tpl-1963-08
   printed_page: 7-21
   pdf_page: 390
-  row_order: 12
+  row_order: 8
   key: 7
   key_prefix:
-  marker:
+  marker: "*"
   part_no: 211 711 149
   part_no_norm: '211711149'
-  description: Stop - Gearshift lever
+  description: Stop – Gearshift lever
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -1185,10 +1014,17 @@ rows:
       text: 7 4*211.711 149 Stop — Gearshift lever 2.0... 0... eee eee eee 1.
       continuation:
       min_conf: 383
+    claude_page:
+      key: '7'
+      part_no: "*211 711 149"
+      description: Stop – Gearshift lever
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1196,17 +1032,18 @@ rows:
   main_group: '7'
   illustration: '36'
   cross_edition: not_available
+  source: claude_page
 - id: ill36-7-21-13
   edition: vw-tpl-1963-08
   printed_page: 7-21
   pdf_page: 390
-  row_order: 13
+  row_order: 9
   key: 8
   key_prefix:
   marker:
   part_no: N 10 242 5
   part_no_norm: N102425
-  description: Bolt, hex. head, M 8 X 25 DIN 933 galvanized
+  description: Bolt, hex. head, M 8×25 DIN 933 galvanized
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -1263,6 +1100,14 @@ rows:
       text: 8 N 102425 Bolt, hex. head, M 8X25 DIN 933 galvanized .... 2
       continuation:
       min_conf: 383
+    claude_page:
+      key: '8'
+      part_no: N 10 242 5
+      description: Bolt, hex. head, M 8×25 DIN 933 galvanized
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1273,17 +1118,18 @@ rows:
   main_group: '7'
   illustration: '36'
   cross_edition: not_available
+  source: claude_page
 - id: ill36-7-21-14
   edition: vw-tpl-1963-08
   printed_page: 7-21
   pdf_page: 390
-  row_order: 14
+  row_order: 10
   key: 9
   key_prefix:
   marker:
   part_no: N 12 241 2
   part_no_norm: N122412
-  description: Spring washer B 8 X 15 DIN 137 galvanized
+  description: Spring washer B 8×15 DIN 137 galvanized
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -1340,6 +1186,14 @@ rows:
       text: 9 N 122412 | Spring washer B 8X15 DIN 137 galvanized ...... 2
       continuation:
       min_conf: 384
+    claude_page:
+      key: '9'
+      part_no: N 12 241 2
+      description: Spring washer B 8×15 DIN 137 galvanized
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1350,11 +1204,12 @@ rows:
   main_group: '7'
   illustration: '36'
   cross_edition: not_available
+  source: claude_page
 - id: ill36-7-21-15
   edition: vw-tpl-1963-08
   printed_page: 7-21
   pdf_page: 390
-  row_order: 15
+  row_order: 11
   key: 10
   key_prefix:
   marker:
@@ -1417,6 +1272,14 @@ rows:
       text: 10 N 116542 | Washer 9.5 galvanized ......... 00.0... eae 2
       continuation:
       min_conf: 377
+    claude_page:
+      key: '10'
+      part_no: N 11 654 2
+      description: Washer 9.5 galvanized
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1427,17 +1290,18 @@ rows:
   main_group: '7'
   illustration: '36'
   cross_edition: not_available
+  source: claude_page
 - id: ill36-7-21-16
   edition: vw-tpl-1963-08
   printed_page: 7-21
   pdf_page: 390
-  row_order: 16
+  row_order: 12
   key:
   key_prefix:
   marker:
   part_no: 211 711 155
   part_no_norm: '211711155'
-  description: Rod - Gearshift, front
+  description: Rod – Gearshift, front
   quantity: '1'
   applicability: up to Chassis No. 501 706
   applicability_inline: false
@@ -1497,6 +1361,15 @@ rows:
       text: "- 211 711155 Rod — Gearshift, front... 0.0.0... ee ees 1"
       continuation: up to Chassis No. 501 706
       min_conf: 384
+    claude_page:
+      key: "–"
+      part_no: 211 711 155
+      description: Rod – Gearshift, front
+      more:
+      - up to Chassis No. 501 706
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1507,17 +1380,18 @@ rows:
   main_group: '7'
   illustration: '36'
   cross_edition: not_available
+  source: claude_page
 - id: ill36-7-21-17
   edition: vw-tpl-1963-08
   printed_page: 7-21
   pdf_page: 390
-  row_order: 17
+  row_order: 13
   key:
   key_prefix:
   marker:
   part_no: 214 711 155
   part_no_norm: '214711155'
-  description: Rod - Gearshift, front
+  description: Rod – Gearshift, front
   quantity: '1'
   applicability: from Chassis No. 501 707 up to 835 087
   applicability_inline: false
@@ -1580,6 +1454,15 @@ rows:
       text: "- 214711155 Rod — Gearshift, front ... 2.0... 00. ce cee cence 1"
       continuation: from Chassis No. 501 707 up to 835 087
       min_conf: 382
+    claude_page:
+      key: "–"
+      part_no: 214 711 155
+      description: Rod – Gearshift, front
+      more:
+      - from Chassis No. 501 707 up to 835 087
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1590,17 +1473,18 @@ rows:
   main_group: '7'
   illustration: '36'
   cross_edition: not_available
+  source: claude_page
 - id: ill36-7-21-18
   edition: vw-tpl-1963-08
   printed_page: 7-21
   pdf_page: 390
-  row_order: 18
+  row_order: 14
   key: 11
   key_prefix:
   marker:
   part_no: 211 711 155 B
   part_no_norm: 211711155B
-  description: Rod - Gearshift, front
+  description: Rod – Gearshift, front
   quantity: '1'
   applicability: from Chassis No. 835 088 up to 216 028 111
   applicability_inline: false
@@ -1664,12 +1548,18 @@ rows:
       text: 11 211 7111558 Rod — Gearshift, front... 0.0.0.0... 2 cee eee eee 1
       continuation: from Chassis No. 835 088 up to 216 028 111
       min_conf: 374
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - bad_shape
+    claude_page:
+      key: '11'
+      part_no: 211 711 155 B
+      description: Rod – Gearshift, front
+      more:
+      - from Chassis No. 835 088 up to 216 028 111
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1677,17 +1567,18 @@ rows:
   main_group: '7'
   illustration: '36'
   cross_edition: not_available
+  source: claude_page
 - id: ill36-7-21-19
   edition: vw-tpl-1963-08
   printed_page: 7-21
   pdf_page: 390
-  row_order: 19
+  row_order: 15
   key: 12
   key_prefix:
   marker:
   part_no: 211 711 155 C
   part_no_norm: 211711155C
-  description: Rod - Gearshift, front
+  description: Rod – Gearshift, front
   quantity: '1'
   applicability: from Chassis No. 216 028 112
   applicability_inline: false
@@ -1748,6 +1639,15 @@ rows:
       text: 12 211 711155 C Rod — Gearshift, front... 6.0... 00. c sce ee eee 1
       continuation: from Chassis No. 216 028 112
       min_conf: 374
+    claude_page:
+      key: '12'
+      part_no: 211 711 155 C
+      description: Rod – Gearshift, front
+      more:
+      - from Chassis No. 216 028 112
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1758,11 +1658,12 @@ rows:
   main_group: '7'
   illustration: '36'
   cross_edition: not_available
+  source: claude_page
 - id: ill36-7-21-20
   edition: vw-tpl-1963-08
   printed_page: 7-21
   pdf_page: 390
-  row_order: 20
+  row_order: 16
   key: 13
   key_prefix:
   marker:
@@ -1828,6 +1729,15 @@ rows:
       text: 13 211711167A 1 Sealing sleeve for transmission shift rod, rear .... 1
       continuation: from Chassis No. 306 726
       min_conf: 376
+    claude_page:
+      key: '13'
+      part_no: 211 711 167 A
+      description: Sealing sleeve for transmission shift rod, rear
+      more:
+      - from Chassis No. 306 726
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1838,17 +1748,18 @@ rows:
   main_group: '7'
   illustration: '36'
   cross_edition: not_available
+  source: claude_page
 - id: ill36-7-21-21
   edition: vw-tpl-1963-08
   printed_page: 7-21
   pdf_page: 390
-  row_order: 21
+  row_order: 17
   key:
   key_prefix:
   marker:
   part_no: 211 711 169
   part_no_norm: '211711169'
-  description: Coupling, front - Gearshift rod
+  description: Coupling, front – Gearshift rod
   quantity: '1'
   applicability: up to Chassis No. 835 087
   applicability_inline: false
@@ -1908,6 +1819,15 @@ rows:
       text: "~ 211 711 169 Coupling, front — Gearshift rod ............... 1"
       continuation: up to Chassis No. 835 087
       min_conf: 383
+    claude_page:
+      key: "–"
+      part_no: 211 711 169
+      description: Coupling, front – Gearshift rod
+      more:
+      - up to Chassis No. 835 087
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1918,22 +1838,23 @@ rows:
   main_group: '7'
   illustration: '36'
   cross_edition: not_available
+  source: claude_page
 - id: ill36-7-21-22
   edition: vw-tpl-1963-08
   printed_page: 7-21
   pdf_page: 390
-  row_order: 22
+  row_order: 18
   key: 14
   key_prefix:
   marker:
   part_no: 211 711 169 A
   part_no_norm: 211711169A
-  description: Coupling - Gearshift rod
+  description: Coupling – Gearshift rod
   quantity: '1'
-  applicability: from Chassis No. 835088
+  applicability: from Chassis No. 835 088
   applicability_inline: false
   chassis_from:
-    printed: '835088'
+    printed: 835 088
     seq: 835088
     format: 6-digit
   chassis_to:
@@ -1992,10 +1913,18 @@ rows:
       text: 14 211711 169A Coupling — Gearshift TOU oo. cae eee eee 1
       continuation: from Chassis No. 835088
       min_conf: 379
+    claude_page:
+      key: '14'
+      part_no: 211 711 169 A
+      description: Coupling – Gearshift rod
+      more:
+      - from Chassis No. 835 088
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2003,23 +1932,24 @@ rows:
   main_group: '7'
   illustration: '36'
   cross_edition: not_available
+  source: claude_page
 - id: ill36-7-21-23
   edition: vw-tpl-1963-08
   printed_page: 7-21
   pdf_page: 390
-  row_order: 23
+  row_order: 19
   key:
   key_prefix:
   marker:
   part_no: 214 711 171
   part_no_norm: '214711171'
-  description: Rod - Gearshift, rear
+  description: Rod – Gearshift, rear
   quantity: '1'
-  applicability: up to Chassis No. 835087..
-  applicability_inline: true
+  applicability: up to Chassis No. 835 087
+  applicability_inline: false
   chassis_from:
   chassis_to:
-    printed: '835087'
+    printed: 835 087
     seq: 835087
     format: 6-digit
   chassis_ranges:
@@ -2073,10 +2003,18 @@ rows:
       text: "~ 214711 171 Rod — Gearshift, rear up to Chassis No. 835087.. | 1"
       continuation:
       min_conf: 384
+    claude_page:
+      key: "–"
+      part_no: 214 711 171
+      description: Rod – Gearshift, rear
+      more:
+      - up to Chassis No. 835 087
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2084,6 +2022,245 @@ rows:
   main_group: '7'
   illustration: '36'
   cross_edition: not_available
+  source: claude_page
+- id: ill36-7-21-03
+  edition: vw-tpl-1963-08
+  printed_page: 7-21
+  pdf_page: 390
+  row_order: 20
+  key:
+  key_prefix:
+  marker:
+  part_no: '469'
+  part_no_norm: '469'
+  description: anthracite - 75, 76, 77, 00, s1, 03,
+  quantity:
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill36-k14
+  position_status: suggested
+  bbox_px:
+  - 494
+  - 730
+  - 2405
+  - 815
+  bbox_source: pdf_text
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: '469'
+      description: anthracite - 75, 76, 77, 00, s1, 03,
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: a1so _ 469 anthracite - 75, 76, 77, 00, s1, 03, 94
+      continuation:
+      min_conf: 547
+    tesseract:
+  disagreements:
+  - part_no
+  confidence: needs checking
+  confidence_reasons:
+  - only_text_layer
+  - bad_shape
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '7'
+  illustration: '36'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
+- id: ill36-7-21-04
+  edition: vw-tpl-1963-08
+  printed_page: 7-21
+  pdf_page: 390
+  row_order: 21
+  key:
+  key_prefix:
+  marker:
+  part_no: '043'
+  part_no_norm: '043'
+  description: grey black - 70, n,
+  quantity:
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill36-k14
+  position_status: suggested
+  bbox_px:
+  - 494
+  - 775
+  - 2405
+  - 862
+  bbox_source: pdf_text
+  readings:
+    pdf_text:
+      key: 65
+      key_prefix:
+      marker:
+      part_no: '043'
+      description: grey black - 70, n,
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: a/65 043 grey black - 70, n, 72
+      continuation:
+      min_conf: 547
+    tesseract:
+    key_column:
+      conf: -1
+      cell_px:
+      - 350
+      - 769
+      - 417
+      - 868
+  disagreements:
+  - part_no
+  confidence: needs checking
+  confidence_reasons:
+  - only_text_layer
+  - bad_shape
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '7'
+  illustration: '36'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
+- id: ill36-7-21-09
+  edition: vw-tpl-1963-08
+  printed_page: 7-21
+  pdf_page: 390
+  row_order: 22
+  key:
+  key_prefix:
+  marker:
+  part_no: '466'
+  part_no_norm: '466'
+  description: silver beige
+  quantity:
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill36-k14
+  position_status: suggested
+  bbox_px:
+  - 494
+  - 1343
+  - 2405
+  - 1428
+  bbox_source: pdf_text
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: '466'
+      description: silver beige
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 3/50 7/66 466 silver beige
+      continuation:
+      min_conf: 548
+    tesseract:
+  disagreements:
+  - part_no
+  confidence: needs checking
+  confidence_reasons:
+  - only_text_layer
+  - bad_shape
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '7'
+  illustration: '36'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
+- id: ill36-7-21-10
+  edition: vw-tpl-1963-08
+  printed_page: 7-21
+  pdf_page: 390
+  row_order: 23
+  key:
+  key_prefix:
+  marker:
+  part_no: '043'
+  part_no_norm: '043'
+  description: grey black
+  quantity:
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill36-k14
+  position_status: suggested
+  bbox_px:
+  - 494
+  - 1387
+  - 2405
+  - 1472
+  bbox_source: pdf_text
+  readings:
+    pdf_text:
+      key: 66
+      key_prefix:
+      marker:
+      part_no: '043'
+      description: grey black
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: B/66 043 grey black
+      continuation:
+      min_conf: 547
+    tesseract:
+    key_column:
+      conf: -1
+      cell_px:
+      - 350
+      - 1381
+      - 417
+      - 1478
+  disagreements:
+  - part_no
+  confidence: needs checking
+  confidence_reasons:
+  - only_text_layer
+  - bad_shape
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '7'
+  illustration: '36'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill36-7-22-01
   edition: vw-tpl-1963-08
   printed_page: 7-22
@@ -4935,11 +5112,23 @@ rows:
     .., 2
   applicability_inline: false
   chassis_from:
-    printed: 20 - 041 712
-    seq: 41712
-    format: 20-NNN NNN
   chassis_to:
   chassis_ranges:
+  - text: from Chassis No. 20 - 041 712 up lo 614 455
+    quantity: '1'
+    chassis_from:
+      printed: 20 - 041 712
+      seq: 41712
+      format: 20-NNN NNN
+    chassis_to:
+  - text: from Chassis No. 215 098 337
+    quantity: '1'
+    chassis_from:
+      printed: 215 098 337
+      seq:
+      format: 9-digit
+      note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
+    chassis_to:
   option_codes:
   - M 36
   type_and_model: M 36

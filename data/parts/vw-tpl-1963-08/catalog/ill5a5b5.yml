@@ -527,9 +527,8 @@ rows:
       type_and_model: 211-274
       unsure: ''
   disagreements: []
-  confidence: needs checking
-  confidence_reasons:
-  - claude_page_only
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -554,9 +553,6 @@ rows:
   applicability_inline: false
   chassis_from:
   chassis_to:
-    printed: 3 580 000
-    seq: 3580000
-    format: 7-digit
   chassis_ranges:
   option_codes: []
   type_and_model: 211-274
@@ -575,9 +571,8 @@ rows:
       type_and_model: 211-274
       unsure: ''
   disagreements: []
-  confidence: needs checking
-  confidence_reasons:
-  - claude_page_only
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -602,9 +597,6 @@ rows:
   applicability_inline: false
   chassis_from:
   chassis_to:
-    printed: 8 964 971
-    seq: 8964971
-    format: 7-digit
   chassis_ranges:
   option_codes: []
   type_and_model: 211-274
@@ -623,9 +615,8 @@ rows:
       type_and_model: 211-274
       unsure: ''
   disagreements: []
-  confidence: needs checking
-  confidence_reasons:
-  - claude_page_only
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -652,14 +643,13 @@ rows:
   applicability_inline: false
   chassis_from:
   chassis_to:
-    printed: 713 767
-    seq: 713767
-    format: 6-digit
   chassis_ranges:
   option_codes:
   - M 215
   - M 216
-  type_and_model: 'M 215: 211-216, 231-238, 261-264 M 216: 211-274 | 211-274'
+  type_and_model: |-
+    M 215: 211-216, 231-238, 261-264 M 216: 211-274
+    211-274
   position:
   position_status: suggested
   bbox_px:
@@ -676,9 +666,8 @@ rows:
       type_and_model: 'M 215: 211-216, 231-238, 261-264 M 216: 211-274 | 211-274'
       unsure: ''
   disagreements: []
-  confidence: needs checking
-  confidence_reasons:
-  - claude_page_only
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -721,9 +710,8 @@ rows:
       type_and_model: 211-274
       unsure: ''
   disagreements: []
-  confidence: needs checking
-  confidence_reasons:
-  - claude_page_only
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -742,7 +730,7 @@ rows:
   marker:
   part_no: 113 119 025 B
   part_no_norm: 113119025B
-  description: Housing - Fan
+  description: Housing – Fan
   quantity:
   - '1'
   - '1'
@@ -753,17 +741,6 @@ rows:
   chassis_from:
   chassis_to:
   chassis_ranges:
-  - text: from Engine No. 7 336 420 up to 8 785 397
-    quantity: '1'
-    chassis_from:
-    chassis_to:
-      printed: 8 785 397
-      seq: 8785397
-      format: 7-digit
-  - text: up to Engine No. 627 598
-    quantity: '1'
-    chassis_from:
-    chassis_to:
   option_codes: []
   type_and_model: |-
     34 bhp
@@ -841,6 +818,16 @@ rows:
         from Engine No. 7 336 420 up to 8 785 397 1 _ 34 bhp
         up to Engine No. 627 598 . 1 42 bhp
       min_conf: 353
+    claude_page:
+      key: A 1
+      part_no: 113 119 025 B
+      description: Housing – Fan
+      more:
+      - from Engine No. 7 336 420 up to 8 785 397
+      - up to Engine No. 627 598
+      quantity: 1 | 1
+      type_and_model: 34 bhp | 42 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -851,6 +838,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-65-04
   edition: vw-tpl-1963-08
   printed_page: 1-65
@@ -861,9 +849,9 @@ rows:
   marker:
   part_no: 113 119 025 C
   part_no_norm: 113119025C
-  description: Housing - Fan
+  description: Housing – Fan
   quantity: '1'
-  applicability: "‘up to Engine No, 7 336 419"
+  applicability: up to Engine No. 7 336 419
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -918,10 +906,18 @@ rows:
       text: 1 113 119.025C Housing - Fan ......c.cceeeececeesedeveeees 1 255, 306, 34 bhp
       continuation: "‘up to Engine No, 7 336 419"
       min_conf: 347
+    claude_page:
+      key: '1'
+      part_no: 113 119 025 C
+      description: Housing – Fan
+      more:
+      - up to Engine No. 7 336 419
+      quantity: '1'
+      type_and_model: 25-, 30-, 34 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -929,6 +925,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-65-05
   edition: vw-tpl-1963-08
   printed_page: 1-65
@@ -939,7 +936,7 @@ rows:
   marker:
   part_no: 113 119 025 E
   part_no_norm: 113119025E
-  description: Housing - Fan
+  description: Housing – Fan
   quantity:
   - '1'
   - '1'
@@ -948,6 +945,7 @@ rows:
     (only together with 113 129 895)
     from Engine No. 627 579
     (up to Engine No. 1 100 000
+    only together with 113 129 895)
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -1042,10 +1040,22 @@ rows:
         |
         | (up to Engine No. 1100000 — | :
       min_conf: 340
+    claude_page:
+      key: B 1
+      part_no: 113 119 025 E
+      description: Housing – Fan
+      more:
+      - from Engine No. 8 785 398
+      - "(only together with 113 129 895)"
+      - from Engine No. 627 579
+      - "(up to Engine No. 1 100 000"
+      - only together with 113 129 895)
+      quantity: 1 | 1
+      type_and_model: 34 bhp | 42-, 44 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1053,6 +1063,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-65-07
   edition: vw-tpl-1963-08
   printed_page: 1-65
@@ -1152,7 +1163,7 @@ rows:
   marker:
   part_no: N 10 710 1
   part_no_norm: N107101
-  description: Screw, cheese head AM 6X10 DIN 84 galvanized
+  description: Screw, cheese head AM 6×10 DIN 84 galvanized
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -1241,15 +1252,12 @@ rows:
   marker:
   part_no: N 20 022 1
   part_no_norm: N200221
-  description: Plug - Choke cable hole
+  description: Plug – Choke cable hole
   quantity: "×"
   applicability: from Engine No. 3 400 000 up to 7 336 419
   applicability_inline: false
   chassis_from:
   chassis_to:
-    printed: 7 336 419
-    seq: 7336419
-    format: 7-digit
   chassis_ranges:
   option_codes: []
   type_and_model: 30-, 34 bhp
@@ -1301,10 +1309,18 @@ rows:
       text: 4 N 200221 Plug ~ Choke cable hole ........c.-0eceeceeeee & 30-, 34 bhp
       continuation: from Engine No. 3 400 000 up to 7 336 419
       min_conf: 351
+    claude_page:
+      key: '4'
+      part_no: N 20 022 1
+      description: Plug – Choke cable hole
+      more:
+      - from Engine No. 3 400 000 up to 7 336 419
+      quantity: x
+      type_and_model: 30-, 34 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1312,6 +1328,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-65-10
   edition: vw-tpl-1963-08
   printed_page: 1-65
@@ -1324,13 +1341,13 @@ rows:
   part_no_norm: '113119031'
   description: Fan
   quantity: '1'
-  applicability: up lo Engine No. 6 914 250
+  applicability: up to Engine No. 6 914 250
   applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: 25-. 30-, 34 bhp
+  type_and_model: 25-, 30-, 34 bhp
   position: ill5a5b5-k4
   position_status: suggested
   bbox_px:
@@ -1379,12 +1396,18 @@ rows:
       text: "— | 193119031 Fan to occ Engine ceccecc No. 6 eee 14 euseeesevecseeeecereecs 250. | Be 4: 25s, 305, | 34 bhp |"
       continuation: up
       min_conf: 352
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - bad_shape
+    claude_page:
+      key: "–"
+      part_no: 113 119 031
+      description: Fan
+      more:
+      - up to Engine No. 6 914 250
+      quantity: '1'
+      type_and_model: 25-, 30-, 34 bhp
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1392,6 +1415,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-65-11
   edition: vw-tpl-1963-08
   printed_page: 1-65
@@ -1569,9 +1593,6 @@ rows:
   applicability_inline: false
   chassis_from:
   chassis_to:
-    printed: 1 100 000
-    seq: 1100000
-    format: 7-digit
   chassis_ranges:
   option_codes:
   - M 216
@@ -1735,17 +1756,15 @@ rows:
   marker:
   part_no: 131 119 031
   part_no_norm: '131119031'
-  description: Fan cece ccecccccccccccecccceurenncencevnneees
-  quantity:
-  - '1'
-  - '44'
+  description: Fan
+  quantity: '1'
   applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: bhp
+  type_and_model: 44 bhp
   position: ill5a5b5-kb4
   position_status: suggested
   bbox_px:
@@ -1793,9 +1812,8 @@ rows:
       type_and_model: 44 bhp
       unsure: ''
   disagreements: []
-  confidence: needs checking
-  confidence_reasons:
-  - only_tesseract
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1814,8 +1832,8 @@ rows:
   marker:
   part_no: 111 119 123 A
   part_no_norm: 111119123A
-  description: Hub - Fan
-  quantity:
+  description: Hub – Fan
+  quantity: '1'
   applicability:
   applicability_inline: false
   chassis_from:
@@ -1993,7 +2011,7 @@ rows:
   part_no: 111 119 135
   part_no_norm: '111119135'
   description: Spring washer
-  quantity: '14'
+  quantity: '1'
   applicability:
   applicability_inline: false
   chassis_from:
@@ -2085,7 +2103,7 @@ rows:
   marker:
   part_no: 111 119 141 A
   part_no_norm: 111119141A
-  description: Nut, special - Fan
+  description: Nut, special – Fan
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -2174,7 +2192,7 @@ rows:
   marker:
   part_no: 111 119 151 A
   part_no_norm: 111119151A
-  description: Bracket - Thermostat
+  description: Bracket – Thermostat
   quantity: '1'
   applicability: up to Engine No. 3 399 999
   applicability_inline: false
@@ -2182,7 +2200,7 @@ rows:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: 25·, 30 bhp
+  type_and_model: 25-, 30 bhp
   position: ill5a5b5-k9
   position_status: suggested
   bbox_px:
@@ -2233,6 +2251,15 @@ rows:
       text: _ 111119151 A . Bracket — Thermostat ........ 00.0.0 cee ee eeucs 4 25-, 30 bhp .
       continuation: up to Engine No. 3 399 999 |
       min_conf: 296
+    claude_page:
+      key: "–"
+      part_no: 111 119 151 A
+      description: Bracket – Thermostat
+      more:
+      - up to Engine No. 3 399 999
+      quantity: '1'
+      type_and_model: 25-, 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2243,6 +2270,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-66-08
   edition: vw-tpl-1963-08
   printed_page: 1-66
@@ -2253,8 +2281,8 @@ rows:
   marker:
   part_no: 113 119 151 B
   part_no_norm: 113119151B
-  description: "·Bracket - Thermostat"
-  quantity:
+  description: Bracket – Thermostat
+  quantity: '1'
   applicability: from Engine No. 3 400 000
   applicability_inline: false
   chassis_from:
@@ -2324,11 +2352,9 @@ rows:
       quantity: '1'
       type_and_model: 30-, 34-, 42-, 44 bhp
       unsure: ''
-  disagreements:
-  - applicability
-  confidence: needs checking
-  confidence_reasons:
-  - applicability_differs
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2415,6 +2441,15 @@ rows:
         |
         | up fo Engine No. 6 120 730 |
       min_conf: 294
+    claude_page:
+      key: "–"
+      part_no: 111 119 159
+      description: Thermostat
+      more:
+      - up to Engine No. 6 120 730
+      quantity: '1'
+      type_and_model: 25-, 30-, 34 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2425,6 +2460,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-66-10
   edition: vw-tpl-1963-08
   printed_page: 1-66
@@ -2436,14 +2472,14 @@ rows:
   part_no: 111 119 159 A
   part_no_norm: 111119159A
   description: Thermostat
-  quantity:
-  applicability: from Engine No. 6120 731
+  quantity: '1'
+  applicability: from Engine No. 6 120 731
   applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: 34-, ·42-, 44 bhp
+  type_and_model: 34-, 42-, 44 bhp
   position: ill5a5b5-k11
   position_status: suggested
   bbox_px:
@@ -2529,7 +2565,7 @@ rows:
   part_no_norm: N116542
   description: Washer 9.5 galvanized
   quantity: '1'
-  applicability: ";"
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -2616,7 +2652,7 @@ rows:
   marker:
   part_no: N 10 238 3
   part_no_norm: N102383
-  description: Bolt, hex. head M 8 X 15 DIN 933 galvanized
+  description: Bolt, hex. head M 8×15 DIN 933 galvanized
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -2706,7 +2742,7 @@ rows:
   part_no: 111 119 163
   part_no_norm: '111119163'
   description: Connecting rod
-  quantity:
+  quantity: '1'
   applicability: up to Engine No. 3 399 999
   applicability_inline: false
   chassis_from:
@@ -2762,6 +2798,15 @@ rows:
       text: "= 111119 163 Connecting rod ........ eee eects e eee 1 25-, 30 bhp"
       continuation: up to Engine No. 3 399 999
       min_conf: 281
+    claude_page:
+      key: "–"
+      part_no: 111 119 163
+      description: Connecting rod
+      more:
+      - up to Engine No. 3 399 999
+      quantity: '1'
+      type_and_model: 25-, 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2772,6 +2817,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-66-14
   edition: vw-tpl-1963-08
   printed_page: 1-66
@@ -2783,16 +2829,11 @@ rows:
   part_no: 113 119 163
   part_no_norm: '113119163'
   description: Connecting rod
-  quantity:
-  - '1'
-  - '30'
+  quantity: '1'
   applicability: from Engine No. 3 400 000 up to 8 785 397
   applicability_inline: false
   chassis_from:
   chassis_to:
-    printed: 8 785 397
-    seq: 8785397
-    format: 7-digit
   chassis_ranges:
   option_codes: []
   type_and_model: 30-, 34 bhp
@@ -2856,6 +2897,15 @@ rows:
         from Engine No. 3 400000 up to 8 785 397
         Ne
       min_conf: 303
+    claude_page:
+      key: '14'
+      part_no: 113 119 163
+      description: Connecting rod
+      more:
+      - from Engine No. 3 400 000 up to 8 785 397
+      quantity: '1'
+      type_and_model: 30-, 34 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2866,6 +2916,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-66-15
   edition: vw-tpl-1963-08
   printed_page: 1-66
@@ -2877,10 +2928,8 @@ rows:
   part_no: 113 119 163 A
   part_no_norm: 113119163A
   description: Connecting rod
-  quantity:
-  - '1'
-  - '34'
-  applicability: from Engine No, 8 785 398 '
+  quantity: '1'
+  applicability: from Engine No. 8 785 398
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -2937,6 +2986,15 @@ rows:
       text: "= 143119163A Connecting rod ......... cc ccc eeeeeeeeeegecee . 4 34bhp"
       continuation: from Engine No. 8 785 398
       min_conf: 281
+    claude_page:
+      key: "–"
+      part_no: 113 119 163 A
+      description: Connecting rod
+      more:
+      - from Engine No. 8 785 398
+      quantity: '1'
+      type_and_model: 34 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2947,6 +3005,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-66-16
   edition: vw-tpl-1963-08
   printed_page: 1-66
@@ -2958,9 +3017,7 @@ rows:
   part_no: 211 119 163
   part_no_norm: '211119163'
   description: Connecting rod
-  quantity:
-  - '1'
-  - '42'
+  quantity: '1'
   applicability: up to Engine No. 627 578
   applicability_inline: false
   chassis_from:
@@ -3020,6 +3077,15 @@ rows:
       text: A13 = 211 119 163 Connecting rod ..... 0... cece eee cee eens 1 42 bhp
       continuation: up fo Engine No. 627 578
       min_conf: 283
+    claude_page:
+      key: A 13
+      part_no: 211 119 163
+      description: Connecting rod
+      more:
+      - up to Engine No. 627 578
+      quantity: '1'
+      type_and_model: 42 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3030,6 +3096,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-66-17
   edition: vw-tpl-1963-08
   printed_page: 1-66
@@ -3099,6 +3166,15 @@ rows:
       text: B13 211119163 A Connecting rod ........ ccc cece cece ee een eee 1 42-, 44 bhp
       continuation: from Engine No, 627 579 .
       min_conf: 283
+    claude_page:
+      key: B 13
+      part_no: 211 119 163 A
+      description: Connecting rod
+      more:
+      - from Engine No. 627 579
+      quantity: '1'
+      type_and_model: 42-, 44 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3109,6 +3185,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-66-18
   edition: vw-tpl-1963-08
   printed_page: 1-66
@@ -3119,11 +3196,10 @@ rows:
   marker:
   part_no: 111 119 167 A
   part_no_norm: 111119167A
-  description: Rod - Throttle ring support (length 250 mm)
+  description: Rod – Throttle ring support (length 250 mm)
   quantity:
   - '1'
   - '1'
-  - '42'
   applicability: |-
     up to Engine No. 8 785 397
     up to Engine No. 627 578
@@ -3245,9 +3321,7 @@ rows:
   description: Spring washer B 8 DIN 137 galvanized
   quantity:
   - '1'
-  - '25'
   - '1'
-  - '42'
   applicability: |-
     up to Engine No. 8 785 397
     up to Engine No. 627 578
@@ -3257,7 +3331,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: |-
-    25-. 30-, 34 bhp
+    25-, 30-, 34 bhp
     42 bhp
   position: ill5a5b5-k16
   position_status: suggested
@@ -3334,11 +3408,9 @@ rows:
       quantity: 1 | 1
       type_and_model: 25-, 30-, 34 bhp | 42 bhp
       unsure: 'layout: two quantity/type lines; 1 / 25-, 30-, 34 bhp on ''up to Engine No. 8 785 397'', 1 / 42 bhp on ''up to Engine No. 627 578''; joined with '' | '''
-  disagreements:
-  - applicability
-  confidence: needs checking
-  confidence_reasons:
-  - applicability_differs
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3424,14 +3496,6 @@ rows:
   chassis_from:
   chassis_to:
   chassis_ranges:
-  - text: up to Engine No. 8 785 397
-    quantity: '1'
-    chassis_from:
-    chassis_to:
-  - text: up to Engine No. 627 578
-    quantity: '1'
-    chassis_from:
-    chassis_to:
   option_codes: []
   type_and_model: |-
     25-, 30-, 34 bhp
@@ -3548,14 +3612,6 @@ rows:
   chassis_from:
   chassis_to:
   chassis_ranges:
-  - text: up to Engine No. 8 785 397
-    quantity: '1'
-    chassis_from:
-    chassis_to:
-  - text: up to Engine No. 627 578
-    quantity: '1'
-    chassis_from:
-    chassis_to:
   option_codes: []
   type_and_model: |-
     25-, 30-, 34 bhp
@@ -3664,7 +3720,7 @@ rows:
   marker:
   part_no: 111 119 189
   part_no_norm: '111119189'
-  description: Plug - Throttle ring
+  description: Plug – Throttle ring
   quantity:
   - '1'
   - '1'
@@ -3675,14 +3731,6 @@ rows:
   chassis_from:
   chassis_to:
   chassis_ranges:
-  - text: up to Engine No. 8 785 397
-    quantity: '1'
-    chassis_from:
-    chassis_to:
-  - text: up to Engine No. 627 578
-    quantity: '1'
-    chassis_from:
-    chassis_to:
   option_codes: []
   type_and_model: |-
     25-, 30-, 34 bhp
@@ -3796,7 +3844,6 @@ rows:
   applicability: |-
     up to Engine No. 8 785 397
     up to Engine No. 627 578
-    ~L, . . \__
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -3906,14 +3953,13 @@ rows:
   marker:
   part_no: N 10 210 1
   part_no_norm: N102101
-  description: Bolt, hex. head M 6 X 10 DIN 933 galvanized
+  description: Bolt, hex. head M 6×10 DIN 933 galvanized
   quantity:
   - '2'
   - '2'
   applicability: |-
     up to Engine No. 8 785 397
     up to Engine No. 627 578
-    K
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -4022,7 +4068,7 @@ rows:
   marker:
   part_no: 111 119 175 A
   part_no_norm: 111119175A
-  description: Shaft ~ Throttle ring control (length 173 mm)
+  description: Shaft – Throttle ring control (length 173 mm)
   quantity:
   - '1'
   - '1'
@@ -4033,14 +4079,6 @@ rows:
   chassis_from:
   chassis_to:
   chassis_ranges:
-  - text: up to Engine No. 8 785 397
-    quantity: '1'
-    chassis_from:
-    chassis_to:
-  - text: up to Engine No. 627 578
-    quantity: '1'
-    chassis_from:
-    chassis_to:
   option_codes: []
   type_and_model: |-
     25-, 30-, 34 bhp
@@ -4149,7 +4187,6 @@ rows:
   applicability: |-
     up to Engine No. 8 785 397
     up to Engine No. 627 578
-    I'
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -4262,7 +4299,7 @@ rows:
   marker:
   part_no: 111 119 183 A
   part_no_norm: 111119183A
-  description: Lever - Operating shaft
+  description: Lever – Operating shaft
   quantity:
   - '1'
   - '1'
@@ -4273,17 +4310,9 @@ rows:
   chassis_from:
   chassis_to:
   chassis_ranges:
-  - text: up to Engine No. 8 785 397
-    quantity: '1'
-    chassis_from:
-    chassis_to:
-  - text: up to Engine No. 627 578
-    quantity: '1'
-    chassis_from:
-    chassis_to:
   option_codes: []
   type_and_model: |-
-    25-, 30-. 34 bhp
+    25-, 30-, 34 bhp
     42 bhp
   position: ill5a5b5-k24
   position_status: suggested
@@ -4386,25 +4415,17 @@ rows:
   marker:
   part_no: N 10 342 1
   part_no_norm: N103421
-  description: Bolt, hex. head M 6 X20 DIN 931
+  description: Bolt, hex. head M 6×20 DIN 931
   quantity:
   - '1'
   - '1'
   applicability: |-
     up to Engine No. 8 785 397
-    ~ up to Engine No. 627 578
+    up to Engine No. 627 578
   applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
-  - text: up to Engine No. 8 785 397
-    quantity: '1'
-    chassis_from:
-    chassis_to:
-  - text: "~ up to Engine No. 627 578"
-    quantity: '1'
-    chassis_from:
-    chassis_to:
   option_codes: []
   type_and_model: |-
     25-, 30-, 34 bhp
@@ -4523,14 +4544,6 @@ rows:
   chassis_from:
   chassis_to:
   chassis_ranges:
-  - text: up to Engine No. 8 785 397
-    quantity: '1'
-    chassis_from:
-    chassis_to:
-  - text: up to Engine No. 627 578
-    quantity: '1'
-    chassis_from:
-    chassis_to:
   option_codes: []
   type_and_model: |-
     25-, 30-, 34 bhp
@@ -4647,14 +4660,6 @@ rows:
   chassis_from:
   chassis_to:
   chassis_ranges:
-  - text: up to Engine No. 8 785 397
-    quantity: '1'
-    chassis_from:
-    chassis_to:
-  - text: up to Engine No. 627 578
-    quantity: '1'
-    chassis_from:
-    chassis_to:
   option_codes: []
   type_and_model: |-
     25-, 30-, 34 bhp
@@ -4764,6 +4769,8 @@ rows:
   part_no_norm: N124371
   description: Lock washer 7 DIN 6799
   quantity:
+  - '1'
+  - '1'
   applicability: |-
     up to Engine No. 8 785 397
     up to Engine No. 627 578
@@ -4885,14 +4892,6 @@ rows:
   chassis_from:
   chassis_to:
   chassis_ranges:
-  - text: from Engine No. 8 785 398
-    quantity: '1'
-    chassis_from:
-    chassis_to:
-  - text: from Engine No. 627 579
-    quantity: '1'
-    chassis_from:
-    chassis_to:
   option_codes: []
   type_and_model: |-
     34 bhp
@@ -4965,6 +4964,16 @@ rows:
         a from Engine No. 8 785 398 34 bhp
         from Engine No. 627 579 42-, 44 bhp
       min_conf: 315
+    claude_page:
+      key: B 14
+      part_no: 113 119 209
+      description: Cooling air regulator, left
+      more:
+      - 'from Engine No. 8 785 398 [qty: 1] [type: 34 bhp]'
+      - 'from Engine No. 627 579 [qty: 1] [type: 42-, 44 bhp]'
+      quantity: ''
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4975,6 +4984,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-68-01
   edition: vw-tpl-1963-08
   printed_page: 1-68
@@ -4991,19 +5001,11 @@ rows:
   - '1'
   applicability: |-
     from Engine No. 8 785 398
-    . from Engine No. 627 579
+    from Engine No. 627 579
   applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
-  - text: from Engine No. 8 785 398
-    quantity: '1'
-    chassis_from:
-    chassis_to:
-  - text: ". from Engine No. 627 579"
-    quantity: '1'
-    chassis_from:
-    chassis_to:
   option_codes: []
   type_and_model: |-
     34 bhp
@@ -5093,6 +5095,16 @@ rows:
         , ‘from Engine No. 8 785 398 - 2 34 bhp
         from Engine No. 627 579 oe 2 42-, 44 bhp
       min_conf: 184
+    claude_page:
+      key: B 15
+      part_no: 113 119 210
+      description: Cooling air regulator, right
+      more:
+      - from Engine No. 8 785 398
+      - from Engine No. 627 579
+      quantity: 1 / 1
+      type_and_model: 34 bhp / 42-, 44 bhp
+      unsure: 'layout: qty and type_model printed on each ''more'' line; given here in line order, separated by '' / '''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5103,6 +5115,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-68-02
   edition: vw-tpl-1963-08
   printed_page: 1-68
@@ -5113,7 +5126,7 @@ rows:
   marker:
   part_no: N 20 022 1
   part_no_norm: N200221
-  description: Plug A BX1
+  description: Plug A 8×1
   quantity:
   - '2'
   - '2'
@@ -5124,14 +5137,6 @@ rows:
   chassis_from:
   chassis_to:
   chassis_ranges:
-  - text: from Engine No. 8 785 398
-    quantity: '2'
-    chassis_from:
-    chassis_to:
-  - text: from Engine No. 627 579
-    quantity: '2'
-    chassis_from:
-    chassis_to:
   option_codes: []
   type_and_model: |-
     34 bhp
@@ -5187,6 +5192,16 @@ rows:
         a ‘from Engine No. 8 785 398 - 2 34 bhp
         from Engine No. 627 579 2 42-, 44. bhp
       min_conf: 297
+    claude_page:
+      key: B 16
+      part_no: N 20 022 1
+      description: Plug A 8×1
+      more:
+      - from Engine No. 8 785 398
+      - from Engine No. 627 579
+      quantity: 2 / 2
+      type_and_model: 34 bhp / 42-, 44 bhp
+      unsure: 'layout: qty and type_model printed on each ''more'' line; given here in line order, separated by '' / '''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5197,6 +5212,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-68-03
   edition: vw-tpl-1963-08
   printed_page: 1-68
@@ -5218,14 +5234,6 @@ rows:
   chassis_from:
   chassis_to:
   chassis_ranges:
-  - text: from Engine No. 8 785 398
-    quantity: '8'
-    chassis_from:
-    chassis_to:
-  - text: from Engine No. 627 579
-    quantity: '8'
-    chassis_from:
-    chassis_to:
   option_codes: []
   type_and_model: |-
     34 bhp
@@ -5302,6 +5310,16 @@ rows:
         from Engine No. 8 785 398 os B 34 bhp
         from Engine No. 627 579 oe | 8 42-, 44 bhp
       min_conf: 271
+    claude_page:
+      key: B 17
+      part_no: N 11 652 1
+      description: Washer 7 galvanized
+      more:
+      - from Engine No. 8 785 398
+      - from Engine No. 627 579
+      quantity: 8 / 8
+      type_and_model: 34 bhp / 42-, 44 bhp
+      unsure: 'layout: qty and type_model printed on each ''more'' line; given here in line order, separated by '' / '''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5312,6 +5330,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-68-04
   edition: vw-tpl-1963-08
   printed_page: 1-68
@@ -5322,25 +5341,17 @@ rows:
   marker:
   part_no: N 10 714 1
   part_no_norm: N107141
-  description: Screw, cheese head AM 6X12 DIN
+  description: Screw, cheese head AM 6×12 DIN 84
   quantity:
   - '8'
   - '8'
   applicability: |-
-    from Engine No. 8 785 398 —
-    from Engine No. 627 579°
+    from Engine No. 8 785 398
+    from Engine No. 627 579
   applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
-  - text: from Engine No. 8 785 398 —
-    quantity: '8'
-    chassis_from:
-    chassis_to:
-  - text: from Engine No. 627 579°
-    quantity: '8'
-    chassis_from:
-    chassis_to:
   option_codes: []
   type_and_model: |-
     34 bhp
@@ -5424,10 +5435,19 @@ rows:
       - 1027
       - 359
       - 1128
+    claude_page:
+      key: B 18
+      part_no: N 10 714 1
+      description: Screw, cheese head AM 6×12 DIN 84
+      more:
+      - from Engine No. 8 785 398
+      - from Engine No. 627 579
+      quantity: 8 / 8
+      type_and_model: 34 bhp / 42-, 44 bhp
+      unsure: 'layout: qty and type_model printed on each ''more'' line; given here in line order, separated by '' / '''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5435,6 +5455,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-68-05
   edition: vw-tpl-1963-08
   printed_page: 1-68
@@ -5450,23 +5471,14 @@ rows:
   - '1'
   - '1'
   applicability: |-
-    ; trom Engine No. 8 785 398
+    from Engine No. 8 785 398
     from Engine No. 627 579
   applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
-  - text: "; trom Engine No. 8 785 398"
-    quantity: '1'
-    chassis_from:
-    chassis_to:
-  - text: from Engine No. 627 579
-    quantity: '1'
-    chassis_from:
-    chassis_to:
   option_codes: []
   type_and_model: |-
-    —_
     34 bhp
     42-, 44 bhp
   position: ill5a5b5-kb19
@@ -5526,6 +5538,16 @@ rows:
       text: B19 ©N115222 Washer A 4.3 DIN 125 galvanized ............. | _
       continuation:
       min_conf: 292
+    claude_page:
+      key: B 19
+      part_no: N 11 522 2
+      description: Washer A 4.3 DIN 125 galvanized
+      more:
+      - from Engine No. 8 785 398
+      - from Engine No. 627 579
+      quantity: 1 / 1
+      type_and_model: 34 bhp / 42-, 44 bhp
+      unsure: 'layout: qty and type_model printed on each ''more'' line; given here in line order, separated by '' / '''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5536,6 +5558,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-68-07
   edition: vw-tpl-1963-08
   printed_page: 1-68
@@ -5549,7 +5572,7 @@ rows:
   description: External-tooth lock washer
   quantity:
   - '1'
-  - '4'
+  - '1'
   applicability: |-
     from Engine No. 8 785 398
     from Engine No. 627 579
@@ -5557,14 +5580,6 @@ rows:
   chassis_from:
   chassis_to:
   chassis_ranges:
-  - text: from Engine No. 8 785 398
-    quantity: '1'
-    chassis_from:
-    chassis_to:
-  - text: from Engine No. 627 579
-    quantity: '4'
-    chassis_from:
-    chassis_to:
   option_codes: []
   type_and_model: |-
     34 bhp
@@ -5640,6 +5655,16 @@ rows:
         ; from Engine No. 8 785 398 — : 1. 34 bhp »
         from Engine No, 627 579 __- - 41 42-, 44 bhp
       min_conf: 303
+    claude_page:
+      key: B 20
+      part_no: 113 119 249
+      description: External-tooth lock washer
+      more:
+      - from Engine No. 8 785 398
+      - from Engine No. 627 579
+      quantity: 1 / 1
+      type_and_model: 34 bhp / 42-, 44 bhp
+      unsure: 'layout: qty and type_model printed on each ''more'' line; given here in line order, separated by '' / '''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5650,6 +5675,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-68-08
   edition: vw-tpl-1963-08
   printed_page: 1-68
@@ -5660,7 +5686,7 @@ rows:
   marker:
   part_no: 131 119 259
   part_no_norm: '131119259'
-  description: Cover, inner - Fan
+  description: Cover, inner – Fan
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -5717,6 +5743,14 @@ rows:
       text: B21 131119259 Cover, inner — Fan ...........cceeeeecesevgeee 1. b&b bhp
       continuation:
       min_conf: 301
+    claude_page:
+      key: B 21
+      part_no: 131 119 259
+      description: Cover, inner – Fan
+      more: []
+      quantity: '1'
+      type_and_model: 44 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5727,6 +5761,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-68-09
   edition: vw-tpl-1963-08
   printed_page: 1-68
@@ -5737,7 +5772,7 @@ rows:
   marker:
   part_no: 113 119 261 B
   part_no_norm: 113119261B
-  description: Cover - Fan
+  description: Cover – Fan
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -5827,7 +5862,7 @@ rows:
   marker:
   part_no: 131 119 261
   part_no_norm: '131119261'
-  description: Cover, outer - Fan
+  description: Cover, outer – Fan
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -5884,6 +5919,14 @@ rows:
       text: "- B22 131119 261 Cover, outer — Fan... 0... 0. 0c ee eee ee 1 44 bhp |"
       continuation:
       min_conf: 213
+    claude_page:
+      key: B 22
+      part_no: 131 119 261
+      description: Cover, outer – Fan
+      more: []
+      quantity: '1'
+      type_and_model: 44 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5894,6 +5937,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-68-11
   edition: vw-tpl-1963-08
   printed_page: 1-68
@@ -5904,7 +5948,7 @@ rows:
   marker:
   part_no: 111 119 271
   part_no_norm: '111119271'
-  description: Reinforcement flange - Fan cover
+  description: Reinforcement flange – Fan cover
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -5992,16 +6036,9 @@ rows:
   marker:
   part_no: 131 119 271
   part_no_norm: '131119271'
-  description: Reinforcement flange - Fan cover
+  description: Reinforcement flange – Fan cover
   quantity: '1'
-  applicability: |-
-    —
-    -
-    :
-    “
-    ;
-    :
-    .
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -6072,6 +6109,14 @@ rows:
       text: B 23 131119271 Reinforcement flange — Fan cover . eeueeeeenes 1 44 bhp
       continuation: "="
       min_conf: 274
+    claude_page:
+      key: B 23
+      part_no: 131 119 271
+      description: Reinforcement flange – Fan cover
+      more: []
+      quantity: '1'
+      type_and_model: 44 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6082,6 +6127,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-68-13
   edition: vw-tpl-1963-08
   printed_page: 1-68
@@ -6092,7 +6138,7 @@ rows:
   marker:
   part_no: N 10 210 1
   part_no_norm: N102101
-  description: Bolt, hex. head M 6X 10 DIN 933 galvanized
+  description: Bolt, hex. head M 6×10 DIN 933 galvanized
   quantity: '4'
   applicability:
   applicability_inline: false
@@ -6272,7 +6318,7 @@ rows:
   marker:
   part_no: 113 119 279
   part_no_norm: '113119279'
-  description: Return spring - Connecting rod
+  description: Return spring – Connecting rod
   quantity:
   - '1'
   - '1'
@@ -6283,14 +6329,6 @@ rows:
   chassis_from:
   chassis_to:
   chassis_ranges:
-  - text: from Engine No. 8 785 398
-    quantity: '1'
-    chassis_from:
-    chassis_to:
-  - text: from Engine No. 627 579
-    quantity: '1'
-    chassis_from:
-    chassis_to:
   option_codes: []
   type_and_model: |-
     34 bhp
@@ -6364,6 +6402,16 @@ rows:
         | _ from Engine No, 8 785 398 1-34 bhp
         . from Engine No. 627 579 1. 42-, 44 bhp
       min_conf: 294
+    claude_page:
+      key: B 26
+      part_no: 113 119 279
+      description: Return spring – Connecting rod
+      more:
+      - from Engine No. 8 785 398
+      - from Engine No. 627 579
+      quantity: 1 / 1
+      type_and_model: 34 bhp / 42-, 44 bhp
+      unsure: 'layout: qty and type_model printed on each ''more'' line; given here in line order, separated by '' / '''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6374,6 +6422,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-68-16
   edition: vw-tpl-1963-08
   printed_page: 1-68
@@ -6384,7 +6433,7 @@ rows:
   marker:
   part_no: 113 119 289
   part_no_norm: '113119289'
-  description: Connecting rod - Cooling air regulator
+  description: Connecting rod – Cooling air regulator
   quantity:
   - '1'
   - '1'
@@ -6395,14 +6444,6 @@ rows:
   chassis_from:
   chassis_to:
   chassis_ranges:
-  - text: from Engine No. 8 785 398
-    quantity: '1'
-    chassis_from:
-    chassis_to:
-  - text: from Engine No. 627 579
-    quantity: '1'
-    chassis_from:
-    chassis_to:
   option_codes: []
   type_and_model: |-
     34 bhp
@@ -6469,6 +6510,16 @@ rows:
       text: B27 113119289 Connecting rod -- Cooling air regulator ........
       continuation:
       min_conf: 286
+    claude_page:
+      key: B 27
+      part_no: 113 119 289
+      description: Connecting rod – Cooling air regulator
+      more:
+      - from Engine No. 8 785 398
+      - from Engine No. 627 579
+      quantity: 1 / 1
+      type_and_model: 34 bhp / 42-, 44 bhp
+      unsure: 'layout: qty and type_model printed on each ''more'' line; given here in line order, separated by '' / '''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6479,6 +6530,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-68-17
   edition: vw-tpl-1963-08
   printed_page: 1-68
@@ -6495,19 +6547,11 @@ rows:
   - '8'
   applicability: |-
     from Engine No. 8 785 398
-    from Engine No, 627 579
+    from Engine No. 627 579
   applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
-  - text: from Engine No. 8 785 398
-    quantity: '8'
-    chassis_from:
-    chassis_to:
-  - text: from Engine No, 627 579
-    quantity: '8'
-    chassis_from:
-    chassis_to:
   option_codes: []
   type_and_model: |-
     34 bhp
@@ -6584,6 +6628,16 @@ rows:
         a from Engine No. 8 785 398 ee 8 34 bhp
         from Engine No. 627 579 4 oe 8 42-,44 bhp
       min_conf: 318
+    claude_page:
+      key: B 28
+      part_no: N 11 557 1
+      description: Washer 6.4 DIN 433
+      more:
+      - from Engine No. 8 785 398
+      - from Engine No. 627 579
+      quantity: 8 / 8
+      type_and_model: 34 bhp / 42-, 44 bhp
+      unsure: 'layout: qty and type_model printed on each ''more'' line; given here in line order, separated by '' / '''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6594,6 +6648,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-68-06
   edition: vw-tpl-1963-08
   printed_page: 1-68
@@ -6686,7 +6741,7 @@ rows:
   marker:
   part_no: 211 721 617
   part_no_norm: '211721617'
-  description: Spring - Connecting rod
+  description: Spring – Connecting rod
   quantity:
   - '4'
   - '4'
@@ -6697,18 +6752,8 @@ rows:
   chassis_from:
   chassis_to:
   chassis_ranges:
-  - text: from Engine No. 8 785 398
-    quantity: '4'
-    chassis_from:
-    chassis_to:
-  - text: from Engine No. 627 579
-    quantity: '4'
-    chassis_from:
-    chassis_to:
   option_codes: []
-  type_and_model: |-
-    34 bhp
-    . 42-, 44 bhp
+  type_and_model: 34 bhp; 42-, 44 bhp
   position: ill5a5b5-kb29
   position_status: suggested
   bbox_px:
@@ -6779,6 +6824,16 @@ rows:
         from Engine No. 8 785 398 | 4 -34bhp
         from Engine No.627579 A . 42-, 44 bhp
       min_conf: 341
+    claude_page:
+      key: B 29
+      part_no: 211 721 617
+      description: Spring – Connecting rod
+      more:
+      - from Engine No. 8 785 398
+      - from Engine No. 627 579
+      quantity: 4; 4
+      type_and_model: 34 bhp; 42-, 44 bhp
+      unsure: 'layout: qty and type are printed on the two sub-lines, not the first line: ''from Engine No. 8 785 398'' = 4, 34 bhp; ''from Engine No. 627 579'' = 4, 42-, 44 bhp'
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6789,6 +6844,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-69-02
   edition: vw-tpl-1963-08
   printed_page: 1-69
@@ -6799,9 +6855,9 @@ rows:
   marker:
   part_no: 111 119 303 B
   part_no_norm: 111119303B
-  description: Cover plate - Cylinder left
+  description: Cover plate – Cylinder left
   quantity: '1'
-  applicability: up lo Engine No. 3 399 999
+  applicability: up to Engine No. 3 399 999
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -6856,6 +6912,15 @@ rows:
       text: "- 111119303B Cover plate - Cylinder left .........0...50.... 1-25, 30 bhp"
       continuation: up to Engine No. 3 399 999
       min_conf: 346
+    claude_page:
+      key: "–"
+      part_no: 111 119 303 B
+      description: Cover plate – Cylinder left
+      more:
+      - up to Engine No. 3 399 999
+      quantity: '1'
+      type_and_model: 25-, 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6866,6 +6931,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-69-03
   edition: vw-tpl-1963-08
   printed_page: 1-69
@@ -6876,15 +6942,12 @@ rows:
   marker:
   part_no: 113 119 303 A
   part_no_norm: 113119303A
-  description: Cover plate - Cylinder left
+  description: Cover plate – Cylinder left
   quantity: '1'
   applicability: from Engine No. 3 400 000 up to 8 785 397
   applicability_inline: false
   chassis_from:
   chassis_to:
-    printed: 8 785 397
-    seq: 8785397
-    format: 7-digit
   chassis_ranges:
   option_codes: []
   type_and_model: 30-, 34 bhp
@@ -6936,6 +6999,15 @@ rows:
       text: 33. 113119 303A. Cover plate ~ Cylinder left ................... 1 30,34 bhp
       continuation: ". from Engine No. 3 400 000 up to 8 785 397"
       min_conf: 336
+    claude_page:
+      key: '33'
+      part_no: 113 119 303 A
+      description: Cover plate – Cylinder left
+      more:
+      - from Engine No. 3 400 000 up to 8 785 397
+      quantity: '1'
+      type_and_model: 30-, 34 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6946,6 +7018,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-69-04
   edition: vw-tpl-1963-08
   printed_page: 1-69
@@ -6956,7 +7029,7 @@ rows:
   marker:
   part_no: 113 119 303 B
   part_no_norm: 113119303B
-  description: Cover plate - Cylinder left
+  description: Cover plate – Cylinder left
   quantity: '1'
   applicability: from Engine No. 8 785 398
   applicability_inline: false
@@ -7017,6 +7090,15 @@ rows:
         |
         - from Engine No. 8 785 398 oe a
       min_conf: 346
+    claude_page:
+      key: "–"
+      part_no: 113 119 303 B
+      description: Cover plate – Cylinder left
+      more:
+      - from Engine No. 8 785 398
+      quantity: '1'
+      type_and_model: 34 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7027,6 +7109,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-69-05
   edition: vw-tpl-1963-08
   printed_page: 1-69
@@ -7037,7 +7120,7 @@ rows:
   marker:
   part_no: 211 119 303
   part_no_norm: '211119303'
-  description: Cover plate - Cylinder left
+  description: Cover plate – Cylinder left
   quantity: '1'
   applicability: up to Engine No. 627 578
   applicability_inline: false
@@ -7094,6 +7177,15 @@ rows:
       text: A32 211119303 —° Cover plate — Cylinder left .........:......22, 1 42 bhp
       continuation: up to Engine No. 627 578
       min_conf: 336
+    claude_page:
+      key: A 32
+      part_no: 211 119 303
+      description: Cover plate – Cylinder left
+      more:
+      - up to Engine No. 627 578
+      quantity: '1'
+      type_and_model: 42 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7104,6 +7196,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-69-06
   edition: vw-tpl-1963-08
   printed_page: 1-69
@@ -7114,7 +7207,7 @@ rows:
   marker:
   part_no: 211 119 303 B
   part_no_norm: 211119303B
-  description: Cover plate - Cylinder left
+  description: Cover plate – Cylinder left
   quantity: '1'
   applicability: from Engine No. 627 479
   applicability_inline: false
@@ -7175,6 +7268,15 @@ rows:
         from Engine No. 627 479
         -
       min_conf: 101
+    claude_page:
+      key: B 30
+      part_no: 211 119 303 B
+      description: Cover plate – Cylinder left
+      more:
+      - from Engine No. 627 479
+      quantity: '1'
+      type_and_model: 42-, 44 bhp
+      unsure: 'more: clearly printed ''627 479'' (other rows use 627 578/627 579); transcribed as printed, possible misprint in source'
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7185,6 +7287,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-69-07
   edition: vw-tpl-1963-08
   printed_page: 1-69
@@ -7195,9 +7298,9 @@ rows:
   marker:
   part_no: 111 119 304 B
   part_no_norm: 111119304B
-  description: Cover plate Cylinder right
+  description: Cover plate – Cylinder right
   quantity: '1'
-  applicability: up lo Engine No. 3 399 999
+  applicability: up to Engine No. 3 399 999
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -7256,6 +7359,15 @@ rows:
         |
         up to Engine No. 3 399 999 |
       min_conf: 345
+    claude_page:
+      key: "–"
+      part_no: 111 119 304 B
+      description: Cover plate – Cylinder right
+      more:
+      - up to Engine No. 3 399 999
+      quantity: '1'
+      type_and_model: 25-, 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7266,6 +7378,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-69-08
   edition: vw-tpl-1963-08
   printed_page: 1-69
@@ -7276,15 +7389,12 @@ rows:
   marker:
   part_no: 113 119 304 C
   part_no_norm: 113119304C
-  description: Cover plate -- Cylinder right
+  description: Cover plate – Cylinder right
   quantity: '1'
   applicability: from Engine No. 3 400 000 up to 8 785 397
   applicability_inline: false
   chassis_from:
   chassis_to:
-    printed: 8 785 397
-    seq: 8785397
-    format: 7-digit
   chassis_ranges:
   option_codes: []
   type_and_model: 30-, 34 bhp
@@ -7347,8 +7457,7 @@ rows:
       unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -7369,13 +7478,10 @@ rows:
   part_no_norm: N200071
   description: Plug A 21.5
   quantity: '1'
-  applicability: from Engine No .. 5 870 191 up to 8 785 397
+  applicability: from Engine No. 5 870 191 up to 8 785 397
   applicability_inline: false
   chassis_from:
   chassis_to:
-    printed: 8 785 397
-    seq: 8785397
-    format: 7-digit
   chassis_ranges:
   option_codes: []
   type_and_model: 34 bhp
@@ -7427,10 +7533,18 @@ rows:
       text: "- N 200071 Plug A 21.5, ze eae re | 34 bhp"
       continuation: from Engine No. 5 870 191 up to 8 785 397
       min_conf: 344
+    claude_page:
+      key: "–"
+      part_no: N 20 007 1
+      description: Plug A 21.5
+      more:
+      - from Engine No. 5 870 191 up to 8 785 397
+      quantity: '1'
+      type_and_model: 34 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -7438,6 +7552,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-69-10
   edition: vw-tpl-1963-08
   printed_page: 1-69
@@ -7448,7 +7563,7 @@ rows:
   marker:
   part_no: 113 119 304 D
   part_no_norm: 113119304D
-  description: Cover plate - Cylinder right
+  description: Cover plate – Cylinder right
   quantity: '1'
   applicability: from Engine No. 8 785 398
   applicability_inline: false
@@ -7505,6 +7620,15 @@ rows:
       text: es ~ - 113119304D Cover plate — Cylinder right).................. 1 34 bhp
       continuation:
       min_conf: 52
+    claude_page:
+      key: "–"
+      part_no: 113 119 304 D
+      description: Cover plate – Cylinder right
+      more:
+      - from Engine No. 8 785 398
+      quantity: '1'
+      type_and_model: 34 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7515,6 +7639,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-69-11
   edition: vw-tpl-1963-08
   printed_page: 1-69
@@ -7525,7 +7650,7 @@ rows:
   marker:
   part_no: 211 119 304
   part_no_norm: '211119304'
-  description: Cover plate - Cylinder right
+  description: Cover plate – Cylinder right
   quantity: '1'
   applicability: up to Engine No. 627 578
   applicability_inline: false
@@ -7586,6 +7711,15 @@ rows:
       text: "— 211.119 304 Cover plate — Cylinder right .................. 1. 42 bhp"
       continuation: up to Engine No. 627 578
       min_conf: 344
+    claude_page:
+      key: "–"
+      part_no: 211 119 304
+      description: Cover plate – Cylinder right
+      more:
+      - up to Engine No. 627 578
+      quantity: '1'
+      type_and_model: 42 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7596,6 +7730,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-69-12
   edition: vw-tpl-1963-08
   printed_page: 1-69
@@ -7606,7 +7741,7 @@ rows:
   marker:
   part_no: 211 119 304 B
   part_no_norm: 211119304B
-  description: Cover plate - Cylinder right
+  description: Cover plate – Cylinder right
   quantity: '1'
   applicability: from Engine No. 627 579
   applicability_inline: false
@@ -7671,6 +7806,15 @@ rows:
         oe
         | from Engine No. 627 579 —
       min_conf: 344
+    claude_page:
+      key: "–"
+      part_no: 211 119 304 B
+      description: Cover plate – Cylinder right
+      more:
+      - from Engine No. 627 579
+      quantity: '1'
+      type_and_model: 42-, 44 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7681,6 +7825,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-69-14
   edition: vw-tpl-1963-08
   printed_page: 1-69
@@ -7748,6 +7893,14 @@ rows:
       text: 34. 113119583 Captive nut M 6 for cylinder cover plate ........ 2
       continuation:
       min_conf: 338
+    claude_page:
+      key: '34'
+      part_no: 113 119 583
+      description: Captive nut M 6 for cylinder cover plate
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7758,6 +7911,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-69-15
   edition: vw-tpl-1963-08
   printed_page: 1-69
@@ -7857,7 +8011,7 @@ rows:
   marker:
   part_no: N 10 710 1
   part_no_norm: N107101
-  description: Screw, cheese head AM 6X10 DIN 84 galvanized
+  description: Screw, cheese head AM 6×10 DIN 84 galvanized
   quantity: '12'
   applicability:
   applicability_inline: false
@@ -8003,6 +8157,15 @@ rows:
       text: "- 111119317. Deflector, left and right ...........ce0cc0eeeeee . . 2 25-, 30 bhp"
       continuation:
       min_conf: 346
+    claude_page:
+      key: "–"
+      part_no: 111 119 317
+      description: Deflector, left and right
+      more:
+      - up to Engine No. 3 399 999
+      quantity: '2'
+      type_and_model: 25-, 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8013,6 +8176,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-69-18
   edition: vw-tpl-1963-08
   printed_page: 1-69
@@ -8082,6 +8246,15 @@ rows:
       text: 37. «113119317 Deflector, left and right .............00e00c0008 2 30-, 34 bhp
       continuation: from Engine No. 3 400.000 -
       min_conf: 342
+    claude_page:
+      key: '37'
+      part_no: 113 119 317
+      description: Deflector, left and right
+      more:
+      - from Engine No. 3 400 000
+      quantity: '2'
+      type_and_model: 30-, 34 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8092,6 +8265,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-69-19
   edition: vw-tpl-1963-08
   printed_page: 1-69
@@ -8246,15 +8420,12 @@ rows:
   marker:
   part_no: 113 119 319
   part_no_norm: '113119319'
-  description: Protection plate - Cylinder cover plate
+  description: Protection plate – Cylinder cover plate
   quantity: '2'
   applicability: from Engine No. 3 400 000 up to 7 336 419
   applicability_inline: false
   chassis_from:
   chassis_to:
-    printed: 7 336 419
-    seq: 7336419
-    format: 7-digit
   chassis_ranges:
   option_codes: []
   type_and_model: 30-, 34 bhp
@@ -8308,6 +8479,15 @@ rows:
         .
         from Engine No, 3 400 000 up to 7 336 419 |
       min_conf: 299
+    claude_page:
+      key: "–"
+      part_no: 113 119 319
+      description: Protection plate – Cylinder cover plate
+      more:
+      - from Engine No. 3 400 000 up to 7 336 419
+      quantity: '2'
+      type_and_model: 30-, 34 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8318,6 +8498,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-70-02
   edition: vw-tpl-1963-08
   printed_page: 1-70
@@ -8385,6 +8566,15 @@ rows:
       text: "- 111119350 | Heater channel, lower, front, right ............. 1 a 34 bhp"
       continuation: from Engine No. 7 336 420
       min_conf: 295
+    claude_page:
+      key: "–"
+      part_no: 111 119 350
+      description: Heater channel, lower, front, right
+      more:
+      - from Engine No. 7 336 420
+      quantity: '1'
+      type_and_model: 34 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8395,6 +8585,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-70-03
   edition: vw-tpl-1963-08
   printed_page: 1-70
@@ -8413,7 +8604,7 @@ rows:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: 42-. 44 bhp
+  type_and_model: 42-, 44 bhp
   position: ill5a5b5-kb34
   position_status: suggested
   bbox_px:
@@ -8462,6 +8653,14 @@ rows:
       text: B34 113119350 -. Heater thannel, lower, front, right ............. 1 42-, 44 bhp
       continuation:
       min_conf: 287
+    claude_page:
+      key: B 34
+      part_no: 113 119 350
+      description: Heater channel, lower, front, right
+      more: []
+      quantity: '1'
+      type_and_model: 42-, 44 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8472,6 +8671,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-70-04
   edition: vw-tpl-1963-08
   printed_page: 1-70
@@ -8539,10 +8739,18 @@ rows:
       text: "- 111119351 Heater up to channel, Engine No. lower, 3 399 left 999 with shutter, front | | | 25-, 30 bhp"
       continuation:
       min_conf: 296
+    claude_page:
+      key: "–"
+      part_no: 111 119 351
+      description: Heater channel, lower, left with shutter, front
+      more:
+      - up to Engine No. 3 399 999
+      quantity: '1'
+      type_and_model: 25-, 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -8550,6 +8758,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-70-05
   edition: vw-tpl-1963-08
   printed_page: 1-70
@@ -8568,9 +8777,7 @@ rows:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: |-
-    25-, 30 bhp
-    --·-..._
+  type_and_model: 25-, 30 bhp
   position: ill5a5b5-k38
   position_status: suggested
   bbox_px:
@@ -8636,6 +8843,15 @@ rows:
         1 a
         =
       min_conf: 222
+    claude_page:
+      key: '38'
+      part_no: 111 119 351 C
+      description: Heater channel, lower, left
+      more:
+      - up to Engine No. 3 399 999
+      quantity: '1'
+      type_and_model: 25-, 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8646,6 +8862,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-70-06
   edition: vw-tpl-1963-08
   printed_page: 1-70
@@ -8658,16 +8875,13 @@ rows:
   part_no_norm: '113119351'
   description: Heater channel, lower, left
   quantity: '1'
-  applicability: from Engine No. 3 400000 up to 7 336 419
+  applicability: from Engine No. 3 400 000 up to 7 336 419
   applicability_inline: false
   chassis_from:
   chassis_to:
-    printed: 7 336 419
-    seq: 7336419
-    format: 7-digit
   chassis_ranges:
   option_codes: []
-  type_and_model: 30-, 34 bhp ~
+  type_and_model: 30-, 34 bhp
   position: ill5a5b5-k39
   position_status: suggested
   bbox_px:
@@ -8722,6 +8936,15 @@ rows:
         .
         a from Engine No. 3 400 000 up to 7 336 419 oo
       min_conf: 283
+    claude_page:
+      key: '39'
+      part_no: 113 119 351
+      description: Heater channel, lower, left
+      more:
+      - from Engine No. 3 400 000 up to 7 336 419
+      quantity: '1'
+      type_and_model: 30-, 34 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8732,6 +8955,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-70-07
   edition: vw-tpl-1963-08
   printed_page: 1-70
@@ -8750,9 +8974,7 @@ rows:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: |-
-    42-, 44 bhp I
-    ' '
+  type_and_model: 42-, 44 bhp
   position: ill5a5b5-ka36
   position_status: suggested
   bbox_px:
@@ -8813,8 +9035,7 @@ rows:
       unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -8892,10 +9113,18 @@ rows:
       text: "- 111 119 352 Heater channel, lower, right with shutter, front ; wee 1 —25-, . 30 bhp"
       continuation:
       min_conf: 295
+    claude_page:
+      key: "–"
+      part_no: 111 119 352
+      description: Heater channel, lower, right with shutter, front
+      more:
+      - up to Engine No. 3 399 999
+      quantity: '1'
+      type_and_model: 25-, 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -8903,6 +9132,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-70-09
   edition: vw-tpl-1963-08
   printed_page: 1-70
@@ -8974,6 +9204,15 @@ rows:
       text: "= 111119352D Heater channel, lower, right ...............22. 1 . 25+, 30 bhp"
       continuation: ". up to Engine No. 3 399 999 ."
       min_conf: 282
+    claude_page:
+      key: "–"
+      part_no: 111 119 352 D
+      description: Heater channel, lower, right
+      more:
+      - up to Engine No. 3 399 999
+      quantity: '1'
+      type_and_model: 25-, 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8984,6 +9223,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-70-10
   edition: vw-tpl-1963-08
   printed_page: 1-70
@@ -9051,6 +9291,15 @@ rows:
       text: "-. 111119352G Heater channel, lower, rear, right ............... 1 34 bhp"
       continuation: from Engine No. 7 336 420
       min_conf: 306
+    claude_page:
+      key: "–"
+      part_no: 111 119 352 G
+      description: Heater channel, lower, rear, right
+      more:
+      - from Engine No. 7 336 420
+      quantity: '1'
+      type_and_model: 34 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9061,6 +9310,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-70-11
   edition: vw-tpl-1963-08
   printed_page: 1-70
@@ -9073,19 +9323,13 @@ rows:
   part_no_norm: '113119352'
   description: Heater channel, lower, right
   quantity: '1'
-  applicability: from Engine No. 3 400000 up to 7 336 419
+  applicability: from Engine No. 3 400 000 up to 7 336 419
   applicability_inline: false
   chassis_from:
   chassis_to:
-    printed: 7 336 419
-    seq: 7336419
-    format: 7-digit
   chassis_ranges:
   option_codes: []
-  type_and_model: |-
-    30-, 34 bhp
-    .,.
-    , __ ..-,
+  type_and_model: 30-, 34 bhp
   position: ill5a5b5-ka36
   position_status: suggested
   bbox_px:
@@ -9148,6 +9392,15 @@ rows:
         from Engine No. 3 400 000 up to 7 336 419 . oo -
         |
       min_conf: 288
+    claude_page:
+      key: "–"
+      part_no: 113 119 352
+      description: Heater channel, lower, right
+      more:
+      - from Engine No. 3 400 000 up to 7 336 419
+      quantity: '1'
+      type_and_model: 30-, 34 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9158,6 +9411,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-70-12
   edition: vw-tpl-1963-08
   printed_page: 1-70
@@ -9225,6 +9479,14 @@ rows:
       text: B36 9113119352 C = Heater channel, lower, rear, right . . veceeeecnnees 1 42-, 44 bhp .
       continuation:
       min_conf: 287
+    claude_page:
+      key: B 36
+      part_no: 113 119 352 C
+      description: Heater channel, lower, rear, right
+      more: []
+      quantity: '1'
+      type_and_model: 42-, 44 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9235,6 +9497,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-70-13
   edition: vw-tpl-1963-08
   printed_page: 1-70
@@ -9302,6 +9565,15 @@ rows:
       text: "= ° 113119357A Air deflector plate, rear, left .........0.....-.. 1 34 bhp"
       continuation: from Engine No. 7 336 420
       min_conf: 288
+    claude_page:
+      key: "–"
+      part_no: 113 119 357 A
+      description: Air deflector plate, rear, left
+      more:
+      - from Engine No. 7 336 420
+      quantity: '1'
+      type_and_model: 34 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9312,6 +9584,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-70-14
   edition: vw-tpl-1963-08
   printed_page: 1-70
@@ -9379,6 +9652,14 @@ rows:
       text: A37 = (211 119 357 Air deflector plate, rear, left .................. 1 42 bhp
       continuation: "*"
       min_conf: 285
+    claude_page:
+      key: A 37
+      part_no: 211 119 357
+      description: Air deflector plate, rear, left
+      more: []
+      quantity: '1'
+      type_and_model: 42 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9389,6 +9670,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-70-15
   edition: vw-tpl-1963-08
   printed_page: 1-70
@@ -9458,6 +9740,14 @@ rows:
       text: B37 -211119357A Air deflector plate, rear, left .........0:00000. 0 4 44 bhp
       continuation:
       min_conf: 260
+    claude_page:
+      key: B 37
+      part_no: 211 119 357 A
+      description: Air deflector plate, rear, left
+      more: []
+      quantity: '1'
+      type_and_model: 44 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9468,6 +9758,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-70-16
   edition: vw-tpl-1963-08
   printed_page: 1-70
@@ -9535,6 +9826,15 @@ rows:
       text: "= 113119358 Air deflector plate, rear, right ........--....052 501 34 bhp"
       continuation: "| from Engine No. 7 336420"
       min_conf: 284
+    claude_page:
+      key: "–"
+      part_no: 113 119 358
+      description: Air deflector plate, rear, right
+      more:
+      - from Engine No. 7 336 420
+      quantity: '1'
+      type_and_model: 34 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9545,6 +9845,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-70-17
   edition: vw-tpl-1963-08
   printed_page: 1-70
@@ -9612,10 +9913,17 @@ rows:
       text: "~ 211119358 Air deflector plate, rear, right.............2.... 1. 42 bhp"
       continuation:
       min_conf: 293
+    claude_page:
+      key: "–"
+      part_no: 211 119 358
+      description: Air deflector plate, rear, right
+      more: []
+      quantity: '1'
+      type_and_model: 42 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9623,6 +9931,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-71-01
   edition: vw-tpl-1963-08
   printed_page: 1-71
@@ -9635,9 +9944,7 @@ rows:
   part_no_norm: 211119358A
   description: Air deflector plate, rear, right
   quantity: '1'
-  applicability: |-
-    up to Engine No. H 0 150 202
-    “
+  applicability: up to Engine No. H 0 150 202
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -9704,10 +10011,18 @@ rows:
         up to Engine No. H 0 150 202 .
         “
       min_conf: 546
+    claude_page:
+      key: "–"
+      part_no: 211 119 358 A
+      description: Air deflector plate, rear, right
+      more:
+      - up to Engine No. H 0 150 202
+      quantity: '1'
+      type_and_model: 44 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9715,6 +10030,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-71-02
   edition: vw-tpl-1963-08
   printed_page: 1-71
@@ -9727,9 +10043,7 @@ rows:
   part_no_norm: '131119358'
   description: Air deflector plate, rear, right
   quantity: '1'
-  applicability: |-
-    from Engine No. H 0 150 203
-    4
+  applicability: from Engine No. H 0 150 203
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -9792,10 +10106,18 @@ rows:
         from Engine No. H 0 150 203
         4
       min_conf: 476
+    claude_page:
+      key: "–"
+      part_no: 131 119 358
+      description: Air deflector plate, rear, right
+      more:
+      - from Engine No. H 0 150 203
+      quantity: '1'
+      type_and_model: 44 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9803,6 +10125,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-71-03
   edition: vw-tpl-1963-08
   printed_page: 1-71
@@ -9815,10 +10138,7 @@ rows:
   part_no_norm: N116521
   description: Washer 7 galvanized
   quantity: '8'
-  applicability: |-
-    from Engine No. 7 336 420
-    [;
-    ~'
+  applicability: from Engine No. 7 336 420
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -9911,7 +10231,7 @@ rows:
   marker:
   part_no: N 10 710 1
   part_no_norm: N107101
-  description: Screw, cheese head AM 6X 10 DIN 84 galvanized
+  description: Screw, cheese head AM 6×10 DIN 84 galvanized
   quantity: '8'
   applicability: from Engine No. 7 336 420
   applicability_inline: false
@@ -10000,9 +10320,9 @@ rows:
   marker:
   part_no: 111 119 385 B
   part_no_norm: 111119385B
-  description: Control flap, rear, left
+  description: Control flap, rear, left – Heater channel, lower 111 119 351 B
   quantity: '1'
-  applicability:
+  applicability: up to Engine No. 3 399 999
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -10057,6 +10377,16 @@ rows:
       text: 111 119 385B Control flap, rear, left— .............-..22008 25-, 30 bhp
       continuation:
       min_conf: 474
+    claude_page:
+      key: "–"
+      part_no: 111 119 385 B
+      description: Control flap, rear, left –
+      more:
+      - Heater channel, lower 111 119 351 B
+      - up to Engine No. 3 399 999
+      quantity: '1'
+      type_and_model: 25-, 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10067,6 +10397,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-71-07
   edition: vw-tpl-1963-08
   printed_page: 1-71
@@ -10077,9 +10408,9 @@ rows:
   marker:
   part_no: 111 119 385 C
   part_no_norm: 111119385C
-  description: Control flap, rear, left
+  description: Control flap, rear, left – Heater channel, lower 111 119 351 C
   quantity: '1'
-  applicability:
+  applicability: up to Engine No. 3 399 999
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -10134,10 +10465,19 @@ rows:
       text: 111119385C Control flap, rear, left—...............06. | 25-, 30 bhp
       continuation:
       min_conf: 563
+    claude_page:
+      key: '40'
+      part_no: 111 119 385 C
+      description: Control flap, rear, left –
+      more:
+      - Heater channel, lower 111 119 351 C
+      - up to Engine No. 3 399 999
+      quantity: '1'
+      type_and_model: 25-, 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -10145,6 +10485,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-71-09
   edition: vw-tpl-1963-08
   printed_page: 1-71
@@ -10161,9 +10502,6 @@ rows:
   applicability_inline: false
   chassis_from:
   chassis_to:
-    printed: 7 336 419
-    seq: 7336419
-    format: 7-digit
   chassis_ranges:
   option_codes: []
   type_and_model: 30-, 34 bhp
@@ -10215,6 +10553,15 @@ rows:
       text: 113 119 385 Control flap, rear, leff—.............0.085 | 30-, 34 bhp
       continuation: from Engine No. 3 400 000 up to 7 336 419
       min_conf: 477
+    claude_page:
+      key: '41'
+      part_no: 113 119 385
+      description: Control flap, rear, left –
+      more:
+      - from Engine No. 3 400 000 up to 7 336 419
+      quantity: '1'
+      type_and_model: 30-, 34 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10225,6 +10572,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-71-10
   edition: vw-tpl-1963-08
   printed_page: 1-71
@@ -10235,9 +10583,9 @@ rows:
   marker:
   part_no: 111 119 386 B
   part_no_norm: 111119386B
-  description: Control flap, rear, right
+  description: Control flap, rear, right – Heater channel, lower 111 119 352 B/C
   quantity: '1'
-  applicability:
+  applicability: up to Engine No. 3 399 999
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -10292,6 +10640,16 @@ rows:
       text: 111.119 386B = Control flap, rear, right — ...........0000 5 25-, 30 bhp
       continuation:
       min_conf: 511
+    claude_page:
+      key: "–"
+      part_no: 111 119 386 B
+      description: Control flap, rear, right –
+      more:
+      - Heater channel, lower 111 119 352 B/C
+      - up to Engine No. 3 399 999
+      quantity: '1'
+      type_and_model: 25-, 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10302,6 +10660,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-71-12
   edition: vw-tpl-1963-08
   printed_page: 1-71
@@ -10312,9 +10671,9 @@ rows:
   marker:
   part_no: 111 119 386 C
   part_no_norm: 111119386C
-  description: Control flap, rear, right
+  description: Control flap, rear, right – Heater channel, lower 111 119 352 D
   quantity: '1'
-  applicability:
+  applicability: up to Engine No. 3 399 999
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -10369,6 +10728,16 @@ rows:
       text: 111119386 C Control flap, rear, right — ..... eee eee ee eee 7 25-, 30 bhp
       continuation:
       min_conf: 563
+    claude_page:
+      key: "–"
+      part_no: 111 119 386 C
+      description: Control flap, rear, right –
+      more:
+      - Heater channel, lower 111 119 352 D
+      - up to Engine No. 3 399 999
+      quantity: '1'
+      type_and_model: 25-, 30 bhp
+      unsure: 'more[0]: a speck between ''channel,'' and ''lower'' looks like a stray mark, read as a space'
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10379,6 +10748,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-71-14
   edition: vw-tpl-1963-08
   printed_page: 1-71
@@ -10391,13 +10761,10 @@ rows:
   part_no_norm: '113119386'
   description: Control flap, rear, right
   quantity: '1'
-  applicability: from Engine No. 3 400000 up to 7 336 419
+  applicability: from Engine No. 3 400 000 up to 7 336 419
   applicability_inline: false
   chassis_from:
   chassis_to:
-    printed: 7 336 419
-    seq: 7336419
-    format: 7-digit
   chassis_ranges:
   option_codes: []
   type_and_model: 30-, 34 bhp
@@ -10449,11 +10816,18 @@ rows:
       text: 113119386 Control flap, rear, right - .............0-- | 30-, 34 bhp
       continuation: from Engine No. 3 400 000 up to 7 336 419
       min_conf: 544
-  disagreements:
-  - quantity
-  confidence: needs checking
-  confidence_reasons:
-  - qty_differs
+    claude_page:
+      key: "–"
+      part_no: 113 119 386
+      description: Control flap, rear, right –
+      more:
+      - from Engine No. 3 400 000 up to 7 336 419
+      quantity: '1'
+      type_and_model: 30-, 34 bhp
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -10461,6 +10835,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-71-15
   edition: vw-tpl-1963-08
   printed_page: 1-71
@@ -10471,15 +10846,15 @@ rows:
   marker:
   part_no: N 20 022 1
   part_no_norm: N200221
-  description: Plug A 8X1
+  description: Plug A 8×1
   quantity: '2'
-  applicability: "~ up to Engine No. 7 336 419"
+  applicability: up to Engine No. 7 336 419
   applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: 25-, 30-, 34 bh p
+  type_and_model: 25-, 30-, 34 bhp
   position: ill5a5b5-k42
   position_status: suggested
   bbox_px:
@@ -10528,6 +10903,15 @@ rows:
       text: N 200221 9 Plug A 8X1 oe. ccc ccc eee nena es ; 25-, 30-, 34 bhp
       continuation:
       min_conf: 506
+    claude_page:
+      key: '42'
+      part_no: N 20 022 1
+      description: Plug A 8×1
+      more:
+      - up to Engine No. 7 336 419
+      quantity: '2'
+      type_and_model: 25-, 30-, 34 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10538,6 +10922,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-71-16
   edition: vw-tpl-1963-08
   printed_page: 1-71
@@ -10548,10 +10933,8 @@ rows:
   marker:
   part_no: 111 119 517
   part_no_norm: '111119517'
-  description: Cover plate - Engine (front)
-  quantity:
-  - '0'
-  - '1'
+  description: Cover plate – Engine (front)
+  quantity: '1'
   applicability: up to Engine No. 3 399 999
   applicability_inline: false
   chassis_from:
@@ -10609,6 +10992,15 @@ rows:
       text: 111119517 Cover plate — Engine (front) .........-.e.eeec- 25-, 30 bhp
       continuation: up to Engine No. 3 399 999 ;
       min_conf: 543
+    claude_page:
+      key: "–"
+      part_no: 111 119 517
+      description: Cover plate – Engine (front)
+      more:
+      - up to Engine No. 3 399 999
+      quantity: '1'
+      type_and_model: 25-, 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10619,6 +11011,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-71-17
   edition: vw-tpl-1963-08
   printed_page: 1-71
@@ -10629,7 +11022,7 @@ rows:
   marker:
   part_no: 113 119 517 B
   part_no_norm: 113119517B
-  description: Cover plate - Engine (front)
+  description: Cover plate – Engine (front)
   quantity: '1'
   applicability: from Engine No. 3 400 000
   applicability_inline: false
@@ -10686,6 +11079,15 @@ rows:
       text: '43: 113119 517B Cover plate — Engine (front) ................5. 1 30-, 34 bhp'
       continuation: _ from Engine No. 3 400 000
       min_conf: 338
+    claude_page:
+      key: '43'
+      part_no: 113 119 517 B
+      description: Cover plate – Engine (front)
+      more:
+      - from Engine No. 3 400 000
+      quantity: '1'
+      type_and_model: 30-, 34 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10696,6 +11098,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-71-18
   edition: vw-tpl-1963-08
   printed_page: 1-71
@@ -10706,11 +11109,12 @@ rows:
   marker:
   part_no: 211 119 517 B
   part_no_norm: 211119517B
-  description: Cover plate - Engine (front)
-  quantity:
+  description: Cover plate – Engine (front)
+  quantity: '1'
   applicability: |-
-    (up to Engine No. H 0 150 202.
+    (up to Engine No. H 0 150 202
     the 38 mm dia. hole must be sealed
+    with 113 119 581)
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -10790,8 +11194,7 @@ rows:
       unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -11298,7 +11701,7 @@ rows:
   marker:
   part_no: N 10 710 1
   part_no_norm: N107101
-  description: Screw, cheese head AM 6 X 10 DIN 84 galvanized
+  description: Screw, cheese head AM 6×10 DIN 84 galvanized
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -11387,7 +11790,7 @@ rows:
   marker:
   part_no: N 20 092 1
   part_no_norm: N200921
-  description: Grommet Accelerator cable conduit
+  description: Grommet – Accelerator cable conduit
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -11444,6 +11847,14 @@ rows:
       text: B43 N 200921. Grommet ~ Accelerator cable conduit Leceeeees 2 42-, 44 bhp
       continuation:
       min_conf: 296
+    claude_page:
+      key: B 43
+      part_no: N 20 092 1
+      description: Grommet – Accelerator cable conduit
+      more: []
+      quantity: '2'
+      type_and_model: 42-, 44 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -11454,6 +11865,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-72-04
   edition: vw-tpl-1963-08
   printed_page: 1-72
@@ -11464,7 +11876,7 @@ rows:
   marker:
   part_no: 111 119 523 A
   part_no_norm: 111119523A
-  description: Cover plate - Engine (rear)
+  description: Cover plate – Engine (rear)
   quantity: '1'
   applicability: up to Engine No. 3 399 999
   applicability_inline: false
@@ -11521,6 +11933,15 @@ rows:
       text: "~ 111119523A Cover plate — Engine (rear) ..............0065. 1 25-, 30 bhp"
       continuation: "| up to Engine No. 3 399 999"
       min_conf: 292
+    claude_page:
+      key: "–"
+      part_no: 111 119 523 A
+      description: Cover plate – Engine (rear)
+      more:
+      - up to Engine No. 3 399 999
+      quantity: '1'
+      type_and_model: 25-, 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -11531,6 +11952,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-72-05
   edition: vw-tpl-1963-08
   printed_page: 1-72
@@ -11541,10 +11963,8 @@ rows:
   marker:
   part_no: 113 119 523 A
   part_no_norm: 113119523A
-  description: Cover plate - Engine (rear)
-  quantity:
-  - '1'
-  - '34'
+  description: Cover plate – Engine (rear)
+  quantity: '1'
   applicability: from Engine No. 7 336 420
   applicability_inline: false
   chassis_from:
@@ -11604,10 +12024,18 @@ rows:
       text: "- 113119523A Cover plate — Engine (rear) ......5..0....-.05. 1 34 bhp"
       continuation: ". from Engine No. 7 336 420 . |"
       min_conf: 292
+    claude_page:
+      key: "–"
+      part_no: 113 119 523 A
+      description: Cover plate – Engine (rear)
+      more:
+      - from Engine No. 7 336 420
+      quantity: '1'
+      type_and_model: 34 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -11615,6 +12043,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-72-06
   edition: vw-tpl-1963-08
   printed_page: 1-72
@@ -11625,7 +12054,7 @@ rows:
   marker:
   part_no: 113 119 523 C
   part_no_norm: 113119523C
-  description: Cover plate - Engine (rear)
+  description: Cover plate – Engine (rear)
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -11692,12 +12121,9 @@ rows:
       quantity: '1'
       type_and_model: 42 bhp
       unsure: ''
-  disagreements:
-  - quantity
-  confidence: needs checking
-  confidence_reasons:
-  - qty_differs
-  - third_reading_decided
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -11716,14 +12142,12 @@ rows:
   marker:
   part_no: 113 119 523 F
   part_no_norm: 113119523F
-  description: Cover plate - Engine (rear)
-  quantity:
-  - '1'
-  - '44'
+  description: Cover plate – Engine (rear)
+  quantity: '1'
   applicability: |-
-    |
-    | (from Engine No. H 0 150 203
+    (from Engine No. H 0 150 203
     the 38 mm dia. hole must be sealed
+    with 113 119 581)
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -11800,10 +12224,20 @@ rows:
         | (from Engine No. H 0 150 203 a
         the 38 mm dia. hole must be sealed
       min_conf: 272
+    claude_page:
+      key: B 44
+      part_no: 113 119 523 F
+      description: Cover plate – Engine (rear)
+      more:
+      - "(from Engine No. H 0 150 203"
+      - the 38 mm dia. hole must be sealed
+      - with 113 119 581)
+      quantity: '1'
+      type_and_model: 44 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -11811,6 +12245,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-72-09
   edition: vw-tpl-1963-08
   printed_page: 1-72
@@ -11821,22 +12256,28 @@ rows:
   marker:
   part_no: 113 119 527 C
   part_no_norm: 113119527C
-  description: Cover plate - Engine (rear
+  description: Cover plate – Engine (rear)
   quantity:
   - '1'
-  - '30'
   - '1'
-  - '34'
   applicability: |-
     from Chassis No. 520 045
     up to Engine No. 7 336 419
   applicability_inline: false
   chassis_from:
-    printed: 520 045
-    seq: 520045
-    format: 6-digit
   chassis_to:
   chassis_ranges:
+  - text: from Chassis No. 520 045
+    quantity: '1'
+    chassis_from:
+      printed: 520 045
+      seq: 520045
+      format: 6-digit
+    chassis_to:
+  - text: up to Engine No. 7 336 419
+    quantity: '1'
+    chassis_from:
+    chassis_to:
   option_codes: []
   type_and_model: |-
     30 bhp
@@ -11915,10 +12356,19 @@ rows:
         . from Chassis No. 520 045 oe 1 30 bhp —
         up fo Engine No. 7 336 419 1 34 bhp
       min_conf: 290
+    claude_page:
+      key: '46'
+      part_no: 113 119 527 C
+      description: Cover plate – Engine (rear)
+      more:
+      - 'from Chassis No. 520 045 [qty: 1] [type: 30 bhp]'
+      - 'up to Engine No. 7 336 419 [qty: 1] [type: 34 bhp]'
+      quantity: ''
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -11926,6 +12376,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-72-10
   edition: vw-tpl-1963-08
   printed_page: 1-72
@@ -11936,28 +12387,18 @@ rows:
   marker:
   part_no: 211 119 527
   part_no_norm: '211119527'
-  description: Cover plate - Engine (rear)
-  quantity:
-  - '1'
-  - '30'
+  description: Cover plate – Engine (rear)
+  quantity: '1'
   applicability: |-
     from Engine No. 3 400 000
     up to Chassis No. 520 044
   applicability_inline: false
   chassis_from:
   chassis_to:
+    printed: 520 044
+    seq: 520044
+    format: 6-digit
   chassis_ranges:
-  - text: from Engine No. 3 400 000
-    quantity: '1'
-    chassis_from:
-    chassis_to:
-  - text: up to Chassis No. 520 044
-    quantity: '30'
-    chassis_from:
-    chassis_to:
-      printed: 520 044
-      seq: 520044
-      format: 6-digit
   option_codes: []
   type_and_model: 30 bhp
   position: ill5a5b5-k46
@@ -12026,10 +12467,19 @@ rows:
         . from Engine No. 3 400 000
         up to Chassis No. 520 044
       min_conf: 292
+    claude_page:
+      key: "–"
+      part_no: 211 119 527
+      description: Cover plate – Engine (rear)
+      more:
+      - from Engine No. 3 400 000
+      - up to Chassis No. 520 044
+      quantity: '1'
+      type_and_model: 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -12037,6 +12487,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-72-11
   edition: vw-tpl-1963-08
   printed_page: 1-72
@@ -12047,7 +12498,7 @@ rows:
   marker:
   part_no: N 11 652 1
   part_no_norm: N116521
-  description: Washer· 7 galvanized
+  description: Washer 7 galvanized
   quantity: '5'
   applicability:
   applicability_inline: false
@@ -12136,7 +12587,7 @@ rows:
   marker:
   part_no: N 10 710 1
   part_no_norm: N107101
-  description: Screw, cheese head AM 6 X 10 DIN 84 galvanized
+  description: Screw, cheese head AM 6×10 DIN 84 galvanized
   quantity: '5'
   applicability:
   applicability_inline: false
@@ -12282,6 +12733,15 @@ rows:
       text: "- 111119533B Cover plate below crankshaft pulley ........... { 25-, 30 bhp"
       continuation: up to Engine No. 3 399 999
       min_conf: 292
+    claude_page:
+      key: "–"
+      part_no: 111 119 533 B
+      description: Cover plate below crankshaft pulley
+      more:
+      - up to Engine No. 3 399 999
+      quantity: '1'
+      type_and_model: 25-, 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -12292,6 +12752,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-72-14
   edition: vw-tpl-1963-08
   printed_page: 1-72
@@ -12304,15 +12765,13 @@ rows:
   part_no_norm: 113119533G
   description: Cover plate below crankshaft pulley
   quantity: '1'
-  applicability: i from Engine No. 3 400 000
+  applicability: from Engine No. 3 400 000
   applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: |-
-    30-, 34-, 42-, 44 bhp Ne
-    .
+  type_and_model: 30-, 34-, 42-, 44 bhp
   position: ill5a5b5-k49
   position_status: suggested
   bbox_px:
@@ -12376,8 +12835,7 @@ rows:
       unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -12488,7 +12946,7 @@ rows:
   marker:
   part_no: N 10 710 1
   part_no_norm: N107101
-  description: Screw, cheese head AM 6 X 10 DIN 84 galvanized
+  description: Screw, cheese head AM 6×10 DIN 84 galvanized
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -12577,12 +13035,10 @@ rows:
   marker:
   part_no: 211 119 549
   part_no_norm: '211119549'
-  description: Clip - Pre-heating connecting pipe
+  description: Clip – Pre-heating connecting pipe
   quantity:
   - '1'
-  - '34'
   - '1'
-  - '42'
   applicability: |-
     from Engine No. 7 999 652
     from Engine No. 302 631
@@ -12660,12 +13116,19 @@ rows:
       text: "-A49 211119549 Clip — Pre-heating connecting pipe .........--."
       continuation:
       min_conf: 274
-  disagreements:
-  - applicability
-  confidence: needs checking
-  confidence_reasons:
-  - applicability_differs
-  - third_reading_decided
+    claude_page:
+      key: A 49
+      part_no: 211 119 549
+      description: Clip – Pre-heating connecting pipe
+      more:
+      - 'from Engine No. 7 999 652 [qty: 1] [type: 34 bhp]'
+      - 'from Engine No. 302 631 [qty: 1] [type: 42 bhp]'
+      quantity: ''
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -12673,6 +13136,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-72-18
   edition: vw-tpl-1963-08
   printed_page: 1-72
@@ -12683,9 +13147,9 @@ rows:
   marker:
   part_no: 211 119 551
   part_no_norm: '211119551'
-  description: Cover plate Crankshaft pulley
+  description: Cover plate – Crankshaft pulley
   quantity: '1'
-  applicability: from Engine No. 1 336 420
+  applicability: from Engine No. 7 336 420
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -13078,7 +13542,7 @@ rows:
   marker:
   part_no: N 10 710 1
   part_no_norm: N107101
-  description: Screw, cheese head AM 6X 10 DIN 84 galvanized
+  description: Screw, cheese head AM 6×10 DIN 84 galvanized
   quantity: '3'
   applicability: from Engine No. 7 336 420
   applicability_inline: false
@@ -13167,7 +13631,7 @@ rows:
   marker:
   part_no: 111 119 567
   part_no_norm: '111119567'
-  description: Cover plate - Pump
+  description: Cover plate – Pump
   quantity: '1'
   applicability: up to Engine No. 3 399 999
   applicability_inline: false
@@ -13224,6 +13688,15 @@ rows:
       text: ". ~ . 111119567 Cover plate — PUMP ......ccceeeceeeseeeeeess . 1 25+, 30 bhp"
       continuation: up to Engine No. 3 399.999 an
       min_conf: 323
+    claude_page:
+      key: "–"
+      part_no: 111 119 567
+      description: Cover plate – Pump
+      more:
+      - up to Engine No. 3 399 999
+      quantity: '1'
+      type_and_model: 25-, 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -13234,6 +13707,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-73-03
   edition: vw-tpl-1963-08
   printed_page: 1-73
@@ -13301,6 +13775,15 @@ rows:
       text: "- . N11 6521 Washer up to Engine 7 galvanized No. 3 399 cevveeeeeenentenennees 999. a 4 25-, 30 bhp"
       continuation:
       min_conf: 341
+    claude_page:
+      key: "–"
+      part_no: N 11 652 1
+      description: Washer 7 galvanized
+      more:
+      - up to Engine No. 3 399 999
+      quantity: '1'
+      type_and_model: 25-, 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -13311,6 +13794,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-73-04
   edition: vw-tpl-1963-08
   printed_page: 1-73
@@ -13321,7 +13805,7 @@ rows:
   marker:
   part_no: N 10 710 1
   part_no_norm: N107101
-  description: Screw, cheese head AM 6 X 10 DIN 84 galvanized
+  description: Screw, cheese head AM 6×10 DIN 84 galvanized
   quantity: '1'
   applicability: up to Engine No. 3 399 999
   applicability_inline: false
@@ -13378,6 +13862,15 @@ rows:
       text: "- =N107101_ Screw, cheese head AM 6X10 DIN 84 galvanized 1 | | 25-, . 30 . bhp"
       continuation: up fo Engine No. 3 399 999
       min_conf: 341
+    claude_page:
+      key: "–"
+      part_no: N 10 710 1
+      description: Screw, cheese head AM 6×10 DIN 84 galvanized
+      more:
+      - up to Engine No. 3 399 999
+      quantity: '1'
+      type_and_model: 25-, 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -13388,6 +13881,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-73-05
   edition: vw-tpl-1963-08
   printed_page: 1-73
@@ -13398,7 +13892,7 @@ rows:
   marker:
   part_no: 113 119 571
   part_no_norm: '113119571'
-  description: Grommet - Pre-heating pipe
+  description: Grommet – Pre-heating pipe
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -13487,7 +13981,7 @@ rows:
   marker:
   part_no: 113 119 577
   part_no_norm: '113119577'
-  description: Protection plate - Pre-heating pipe left
+  description: Protection plate – Pre-heating pipe left
   quantity: '1'
   applicability: from Engine No. 7 336 420
   applicability_inline: false
@@ -13544,6 +14038,15 @@ rows:
       text: _ _ | 113 119 577 © - Protection plate — Pre-heating pipe left ..... veee 1 34 bhp
       continuation:
       min_conf: 314
+    claude_page:
+      key: "–"
+      part_no: 113 119 577
+      description: Protection plate – Pre-heating pipe left
+      more:
+      - from Engine No. 7 336 420
+      quantity: '1'
+      type_and_model: 34 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -13554,6 +14057,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-73-08
   edition: vw-tpl-1963-08
   printed_page: 1-73
@@ -13564,7 +14068,7 @@ rows:
   marker:
   part_no: 211 119 577
   part_no_norm: '211119577'
-  description: Protection plate - Pre-heating pipe left
+  description: Protection plate – Pre-heating pipe left
   quantity: '1'
   applicability: from Engine No. 7 336 420
   applicability_inline: false
@@ -13653,7 +14157,7 @@ rows:
   marker:
   part_no: 113 119 578
   part_no_norm: '113119578'
-  description: Protection plate - Pre-heating pipe right
+  description: Protection plate – Pre-heating pipe right
   quantity: '1'
   applicability: from Engine No. 7 336 420
   applicability_inline: false
@@ -13710,6 +14214,15 @@ rows:
       text: "- - 113 119 578 . Protection plate = Pre-heating 7 420 pipe right. see tee . 1 34 bhp"
       continuation: from Engine No. 336
       min_conf: 341
+    claude_page:
+      key: "–"
+      part_no: 113 119 578
+      description: Protection plate – Pre-heating pipe right
+      more:
+      - from Engine No. 7 336 420
+      quantity: '1'
+      type_and_model: 34 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -13720,6 +14233,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-73-10
   edition: vw-tpl-1963-08
   printed_page: 1-73
@@ -13730,7 +14244,7 @@ rows:
   marker:
   part_no: 211 119 578
   part_no_norm: '211119578'
-  description: Protection plate - Pre-heating pipe right
+  description: Protection plate – Pre-heating pipe right
   quantity: '1'
   applicability: from Engine No. 7 336 420
   applicability_inline: false
@@ -13787,6 +14301,15 @@ rows:
       text: "- 211.119 578 . Protection from Engine plate No. — Pre-heating 7 336 420 pipe right veveeeee ; 400 2s, bb bhp ."
       continuation:
       min_conf: 340
+    claude_page:
+      key: "–"
+      part_no: 211 119 578
+      description: Protection plate – Pre-heating pipe right
+      more:
+      - from Engine No. 7 336 420
+      quantity: '1'
+      type_and_model: 42-, 44 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -13797,6 +14320,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-73-11
   edition: vw-tpl-1963-08
   printed_page: 1-73
@@ -13875,8 +14399,7 @@ rows:
       unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -13897,7 +14420,7 @@ rows:
   marker:
   part_no: N 10 710 1
   part_no_norm: N107101
-  description: Screw, cheese head AM 6X 10 DIN 84 galvanized
+  description: Screw, cheese head AM 6×10 DIN 84 galvanized
   quantity: '6'
   applicability: from Engine No. 7 336 420
   applicability_inline: false
@@ -13986,7 +14509,7 @@ rows:
   marker:
   part_no: 113 119 581
   part_no_norm: '113119581'
-  description: Plug 38 - Engine cover plate front
+  description: Plug 38 – Engine cover plate front
   quantity:
   - '1'
   - '1'
@@ -13994,23 +14517,11 @@ rows:
   applicability: |-
     from Engine No. 3 400 000
     from Engine No. 7 336 420
-    up to Engine No. HO 150 202
+    up to Engine No. H 0 150 202
   applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
-  - text: from Engine No. 3 400 000
-    quantity: '1'
-    chassis_from:
-    chassis_to:
-  - text: from Engine No. 7 336 420
-    quantity: '1'
-    chassis_from:
-    chassis_to:
-  - text: up to Engine No. HO 150 202
-    quantity: '1'
-    chassis_from:
-    chassis_to:
   option_codes:
   - M 155
   type_and_model: |-
@@ -14086,11 +14597,20 @@ rows:
       text: 7 ae Nae ; - 113 119 581 Plug 38 — Engine cover plate front ............. | ee
       continuation:
       min_conf: 16
-  disagreements:
-  - applicability
-  confidence: needs checking
-  confidence_reasons:
-  - applicability_differs
+    claude_page:
+      key: "–"
+      part_no: 113 119 581
+      description: Plug 38 – Engine cover plate front
+      more:
+      - from Engine No. 3 400 000
+      - from Engine No. 7 336 420
+      - up to Engine No. H 0 150 202
+      quantity: 1 / 1 / 1
+      type_and_model: 'M 155: 30 bhp / 34 bhp / 42-, 44 bhp'
+      unsure: 'layout: qty and type_model printed on each ''more'' line; given here in line order, separated by '' / '''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -14098,6 +14618,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-73-14
   edition: vw-tpl-1963-08
   printed_page: 1-73
@@ -14108,7 +14629,7 @@ rows:
   marker:
   part_no: 113 119 581
   part_no_norm: '113119581'
-  description: Plug 38 - Engine cover plate rear
+  description: Plug 38 – Engine cover plate rear
   quantity: '1'
   applicability: from Engine No. H 0 150 203
   applicability_inline: false
@@ -14165,10 +14686,18 @@ rows:
       text: "— 113119581 | Plug 38 ~ Engine cover plate rear ... _ Liveeees 1 44 bhp"
       continuation: from Engine No. H 0 150 203
       min_conf: 338
+    claude_page:
+      key: "–"
+      part_no: 113 119 581
+      description: Plug 38 – Engine cover plate rear
+      more:
+      - from Engine No. H 0 150 203
+      quantity: '1'
+      type_and_model: 44 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -14176,6 +14705,7 @@ rows:
   main_group: '1'
   illustration: 5+A5+B5
   cross_edition: not_available
+  source: claude_page
 - id: ill5a5b5-1-73-15
   edition: vw-tpl-1963-08
   printed_page: 1-73
@@ -14186,9 +14716,9 @@ rows:
   marker:
   part_no: 113 119 585 A
   part_no_norm: 113119585A
-  description: Grommet - Fan housing to heat exchanger hose
+  description: Grommet – Fan housing to heat exchanger hose
   quantity: '2'
-  applicability: from Engine No. 7 336420
+  applicability: from Engine No. 7 336 420
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -14275,7 +14805,7 @@ rows:
   marker:
   part_no: 113 119 597
   part_no_norm: '113119597'
-  description: Half-round gasket, rear - Pre-heating pipe
+  description: Half-round gasket, rear – Pre-heating pipe
   quantity: '2'
   applicability: from Engine No. 7 336 420
   applicability_inline: false
@@ -14283,7 +14813,7 @@ rows:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: 34-1 42-, 44 bhp
+  type_and_model: 34-, 42-, 44 bhp
   position: ill5a5b5-ka58
   position_status: suggested
   bbox_px:
@@ -14364,7 +14894,7 @@ rows:
   marker:
   part_no: 113 119 599
   part_no_norm: '113119599'
-  description: Half-round gasket, front - Pre-heating pipe
+  description: Half-round gasket, front – Pre-heating pipe
   quantity: '2'
   applicability: from Engine No. 7 336 420
   applicability_inline: false

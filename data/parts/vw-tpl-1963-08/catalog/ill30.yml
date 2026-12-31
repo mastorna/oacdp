@@ -409,12 +409,15 @@ rows:
   marker:
   part_no: 211 501 105
   part_no_norm: '211501105'
-  description: f~be
+  description: Tube – Rear axle
   quantity: '2'
-  applicability: ":up to Cha~sis · No. 20,..,-117 901 ·"
+  applicability: up to Chassis No. 20 – 117 901
   applicability_inline: false
   chassis_from:
   chassis_to:
+    printed: 20 – 117 901
+    seq: 117901
+    format: 20-NNN NNN
   chassis_ranges:
   option_codes: []
   type_and_model:
@@ -441,10 +444,18 @@ rows:
       continuation: ":up to Cha~sis · No. 20,..,-117 901 ·"
       min_conf: 490
     tesseract:
+    claude_page:
+      key: "–"
+      part_no: 211 501 105
+      description: Tube – Rear axle
+      more:
+      - up to Chassis No. 20 – 117 901
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
-  confidence: needs checking
-  confidence_reasons:
-  - only_text_layer
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -452,6 +463,7 @@ rows:
   main_group: '5'
   illustration: '30'
   cross_edition: not_available
+  source: claude_page
 - id: ill30-5-6-02
   edition: vw-tpl-1963-08
   printed_page: 5-5
@@ -462,11 +474,14 @@ rows:
   marker:
   part_no: 211 501 107 A
   part_no_norm: 211501107A
-  description: Tube
+  description: Tube – Rear axle
   quantity: '2'
-  applicability: from. Chas~. Mo. 20- 117 902
+  applicability: from Chassis No. 20 – 117 902
   applicability_inline: false
   chassis_from:
+    printed: 20 – 117 902
+    seq: 117902
+    format: 20-NNN NNN
   chassis_to:
   chassis_ranges:
   option_codes: []
@@ -506,12 +521,18 @@ rows:
       text: ", 211 501 wh! 107 A ‘Tube : from, = Chassis’ Rear ala No. bah 20- naa 117 leben 902 cacseaces: °"
       continuation:
       min_conf: 472
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - bad_shape
+    claude_page:
+      key: '1'
+      part_no: 211 501 107 A
+      description: Tube – Rear axle
+      more:
+      - from Chassis No. 20 – 117 902
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -519,6 +540,7 @@ rows:
   main_group: '5'
   illustration: '30'
   cross_edition: not_available
+  source: claude_page
 - id: ill30-5-6-03
   edition: vw-tpl-1963-08
   printed_page: 5-5
@@ -529,12 +551,16 @@ rows:
   marker:
   part_no: 111 501 131
   part_no_norm: '111501131'
-  description: Gasket0.20 mm - Rear axle tube retainer
+  description: Gasket 0.20 mm – Rear axle tube retainer
   quantity: "×"
-  applicability: "' up fo Chassis No. 217 102 7~> '"
+  applicability: up to Chassis No. 217 102 704
   applicability_inline: false
   chassis_from:
   chassis_to:
+    printed: 217 102 704
+    seq:
+    format: 9-digit
+    note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
   chassis_ranges:
   option_codes: []
   type_and_model:
@@ -573,11 +599,18 @@ rows:
       text: '114 501 131 * Gasket up: ‘fo 0.20 Chassis mm No, — Rear 217 axle 102 704: titbe retainer ao'
       continuation:
       min_conf: 493
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
+    claude_page:
+      key: "–"
+      part_no: 111 501 131
+      description: Gasket 0.20 mm – Rear axle tube retainer
+      more:
+      - up to Chassis No. 217 102 704
+      quantity: x
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -585,6 +618,7 @@ rows:
   main_group: '5'
   illustration: '30'
   cross_edition: not_available
+  source: claude_page
 - id: ill30-5-6-04
   edition: vw-tpl-1963-08
   printed_page: 5-5
@@ -595,11 +629,9 @@ rows:
   marker:
   part_no: 111 501 131 A
   part_no_norm: 111501131A
-  description: so~ 131 A Gasket 0.20 mm
+  description: Gasket 0.20 mm – Rear axle tube retainer
   quantity: "×"
-  applicability: |-
-    from Chassis No. 217 102 705
-    . ' .
+  applicability: from Chassis No. 217 102 705
   applicability_inline: false
   chassis_from:
     printed: 217 102 705
@@ -658,12 +690,9 @@ rows:
       quantity: x
       type_and_model: ''
       unsure: ''
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -682,14 +711,16 @@ rows:
   marker:
   part_no: 111 501 133
   part_no_norm: '111501133'
-  description: "\"Gasket 0. 10: ‘mm — Rear axle: tube retainer"
+  description: Gasket 0.10 mm – Rear axle tube retainer
   quantity: "×"
-  applicability: |-
-    · up to Ch_assis No. 217 102
-    ' .
+  applicability: up to Chassis No. 217 102 704
   applicability_inline: false
   chassis_from:
   chassis_to:
+    printed: 217 102 704
+    seq:
+    format: 9-digit
+    note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
   chassis_ranges:
   option_codes: []
   type_and_model:
@@ -741,14 +772,9 @@ rows:
       quantity: x
       type_and_model: ''
       unsure: ''
-  disagreements:
-  - part_no
-  - applicability
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  - applicability_differs
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -767,11 +793,15 @@ rows:
   marker:
   part_no: 111 501 133 A
   part_no_norm: 111501133A
-  description: Gasket 0.10 mm - Rear axle tub.e retainer
+  description: Gasket 0.10 mm – Rear axle tube retainer
   quantity: "×"
-  applicability: "• I, ' • fro~ :ChaS'sisNo. 2f? 102 705 ·"
+  applicability: from Chassis No. 217 102 705
   applicability_inline: false
   chassis_from:
+    printed: 217 102 705
+    seq:
+    format: 9-digit
+    note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
   chassis_to:
   chassis_ranges:
   option_codes: []
@@ -827,16 +857,9 @@ rows:
       quantity: x
       type_and_model: ''
       unsure: ''
-  disagreements:
-  - part_no
-  - key
-  - applicability
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  - key_differs
-  - applicability_differs
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -855,8 +878,8 @@ rows:
   marker:
   part_no: 111 501 141 B
   part_no_norm: 111501141B
-  description: "“Retaiior = Rear axle fube"
-  quantity:
+  description: Retainer – Rear axle tube
+  quantity: '2'
   applicability:
   applicability_inline: false
   chassis_from:
@@ -902,12 +925,9 @@ rows:
       quantity: '2'
       type_and_model: ''
       unsure: ''
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - only_tesseract
-  - bad_shape
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -926,9 +946,9 @@ rows:
   marker:
   part_no: 111 501 139
   part_no_norm: '111501139'
-  description: Seal — Retainer
+  description: Seal – Retainer
   quantity: '2'
-  applicability: ". , .. - ·., ."
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -986,12 +1006,9 @@ rows:
       quantity: '2'
       type_and_model: ''
       unsure: ''
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1010,9 +1027,9 @@ rows:
   marker:
   part_no: 111 501 143
   part_no_norm: '111501143'
-  description: fat
-  quantity: '2'
-  applicability: ". ."
+  description: Retainer – Rear axle tube (undersize)
+  quantity: "×"
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -1050,12 +1067,9 @@ rows:
       quantity: x
       type_and_model: ''
       unsure: ''
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - only_text_layer
-  - bad_shape
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1074,11 +1088,9 @@ rows:
   marker:
   part_no: 111 501 151
   part_no_norm: '111501151'
-  description: Retainer\- Rear .axle tube (undersize)
-  quantity:
-  - "×"
-  - '2'
-  applicability: 5 Dust s!•ve"."' 1 R~ axle tube .................
+  description: Dust sleeve – Rear axle tube
+  quantity: '2'
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -1136,12 +1148,9 @@ rows:
       quantity: '2'
       type_and_model: ''
       unsure: ''
-  disagreements:
-  - applicability
-  confidence: needs checking
-  confidence_reasons:
-  - applicability_differs
-  - colour_date_lines
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1160,9 +1169,9 @@ rows:
   marker:
   part_no: 111 501 153 A
   part_no_norm: 111501153A
-  description: Dust sleeve
+  description: Dust sleeve – Rear axle tube (split type)
   quantity: "×"
-  applicability: "· up to Chassis No. 738 500"
+  applicability: up to Chassis No. 738 500
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -1204,12 +1213,9 @@ rows:
       quantity: x
       type_and_model: ''
       unsure: ''
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - only_text_layer
-  - bad_shape
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1228,11 +1234,14 @@ rows:
   marker:
   part_no: 111 501 153 B
   part_no_norm: 111501153B
-  description: 'B.: Dust sleeve. = Rear No: 738 axle tube (split type)'
+  description: Dust sleeve – Rear axle tube (split type)
   quantity: "×"
-  applicability: 4 ‘Sere, rom ‘Chass bution s head KM 501 4x18 DIN 86 ..
+  applicability: from Chassis No. 738 501
   applicability_inline: false
   chassis_from:
+    printed: 738 501
+    seq: 738501
+    format: 6-digit
   chassis_to:
   chassis_ranges:
   option_codes: []
@@ -1281,14 +1290,9 @@ rows:
       quantity: x
       type_and_model: ''
       unsure: ''
-  disagreements:
-  - part_no
-  - applicability
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  - applicability_differs
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1307,25 +1311,13 @@ rows:
   marker:
   part_no: N 11 251 1
   part_no_norm: N112511
-  description: Strew. but:fon ·h~ad AM 4X 18 DIN
-  quantity:
-  - '12'
-  - '24'
-  applicability: |-
-    • , I '
-    ,.Washer 4.1 · · .. ·. · .. :: . ........ ·.' .......•... . ·: ...
+  description: Screw, button head AM 4×18 DIN 86
+  quantity: '12'
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
-  - text: "• , I '"
-    quantity: '12'
-    chassis_from:
-    chassis_to:
-  - text: ",.Washer 4.1 · · .. ·. · .. :: . ........ ·.' .......•... . ·: ..."
-    quantity: '24'
-    chassis_from:
-    chassis_to:
   option_codes: []
   type_and_model:
   position: ill30-k5
@@ -1357,10 +1349,17 @@ rows:
         ,.Washer 4.1 · · .. ·. · .. :: . ........ ·.' .......•... . ·: ... . 24
       min_conf: 522
     tesseract:
+    claude_page:
+      key: "–"
+      part_no: N 11 251 1
+      description: Screw, button head AM 4×18 DIN 86
+      more: []
+      quantity: '12'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
-  confidence: needs checking
-  confidence_reasons:
-  - only_text_layer
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1368,6 +1367,7 @@ rows:
   main_group: '5'
   illustration: '30'
   cross_edition: not_available
+  source: claude_page
 - id: ill30-5-6-15
   edition: vw-tpl-1963-08
   printed_page: 5-5
@@ -1378,8 +1378,8 @@ rows:
   marker:
   part_no: N 11 664 1
   part_no_norm: N116641
-  description: "“Washer AA - elect was . 7 ay “ 7 yids soe"
-  quantity:
+  description: Washer 4.1
+  quantity: '24'
   applicability:
   applicability_inline: false
   chassis_from:
@@ -1425,12 +1425,9 @@ rows:
       quantity: '24'
       type_and_model: ''
       unsure: ''
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - only_tesseract
-  - bad_shape
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1472,9 +1469,8 @@ rows:
       type_and_model: ''
       unsure: ''
   disagreements: []
-  confidence: needs checking
-  confidence_reasons:
-  - claude_page_only
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1493,7 +1489,7 @@ rows:
   marker:
   part_no: 111 501 157 B
   part_no_norm: 111501157B
-  description: ne 159 Bo “Strip” i Hose cdpriaction A468 mm diay-
+  description: Strip – Hose connection 85–103 mm dia. – Dust sleeve 111 501 151/153 A/B
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -1554,12 +1550,9 @@ rows:
       quantity: '2'
       type_and_model: ''
       unsure: ''
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1578,9 +1571,9 @@ rows:
   marker:
   part_no: 111 501 159 B
   part_no_norm: 111501159B
-  description: Strip
-  quantity:
-  applicability: "' Dushte~e ' ' ' \\, . ' 1 /· ~ f 1 SOH ' 51/153 A/B .."
+  description: Strip – Hose connection 44–64 mm dia. – Dust sleeve 111 501 151/153 A/B
+  quantity: '2'
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -1627,12 +1620,9 @@ rows:
       quantity: '2'
       type_and_model: ''
       unsure: ''
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - only_text_layer
-  - bad_shape
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1651,14 +1641,15 @@ rows:
   marker:
   part_no: 211 501 163
   part_no_norm: '211501163'
-  description: B•~ring .h0~$infj :- Axle shaff
+  description: Bearing housing – Axle shaft
   quantity: '2'
-  applicability: |-
-    up to Ch«ssi~,· 20 -117 90t . · ·
-    \ .
+  applicability: up to Chassis No. 20 – 117 901
   applicability_inline: false
   chassis_from:
   chassis_to:
+    printed: 20 – 117 901
+    seq: 117901
+    format: 20-NNN NNN
   chassis_ranges:
   option_codes: []
   type_and_model:
@@ -1698,12 +1689,9 @@ rows:
       quantity: '2'
       type_and_model: ''
       unsure: ''
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - only_text_layer
-  - bad_shape
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2002,9 +1990,8 @@ rows:
       type_and_model: ''
       unsure: ''
   disagreements: []
-  confidence: needs checking
-  confidence_reasons:
-  - claude_page_only
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2046,9 +2033,8 @@ rows:
       type_and_model: ''
       unsure: ''
   disagreements: []
-  confidence: needs checking
-  confidence_reasons:
-  - claude_page_only
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2067,25 +2053,13 @@ rows:
   marker:
   part_no: N 11 010 2
   part_no_norm: N110102
-  description: Nut, hex, M 10 DIN 934 galvanized wees
-  quantity:
-  - '4'
-  - '8'
-  applicability: |-
-    · lockpleie for screw 211 SOl 181 ••• , ••••••••••
-    . ' '
+  description: Nut, hex. M 10 DIN 934 galvanized
+  quantity: '4'
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
-  - text: "· lockpleie for screw 211 SOl 181 ••• , ••••••••••"
-    quantity: '4'
-    chassis_from:
-    chassis_to:
-  - text: ". ' '"
-    quantity: '8'
-    chassis_from:
-    chassis_to:
   option_codes: []
   type_and_model:
   position: ill30-k7
@@ -2139,8 +2113,7 @@ rows:
       unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - part_no_confirmed_elsewhere
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2182,9 +2155,8 @@ rows:
       type_and_model: ''
       unsure: ''
   disagreements: []
-  confidence: needs checking
-  confidence_reasons:
-  - claude_page_only
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2203,15 +2175,13 @@ rows:
   marker:
   part_no: 211 501 179
   part_no_norm: '211501179'
-  description: e,:ake lini!!. retainer
+  description: Brake line retainer
   quantity: '2'
-  applicability: |-
-    · up to Chassis No. 20 - 117 901 ·
-    " ,' a: '
+  applicability: up to Chassis No. 20 – 117 901
   applicability_inline: false
   chassis_from:
   chassis_to:
-    printed: 20 - 117 901
+    printed: 20 – 117 901
     seq: 117901
     format: 20-NNN NNN
   chassis_ranges:
@@ -2260,12 +2230,9 @@ rows:
       quantity: '2'
       type_and_model: ''
       unsure: 'key: dash is overprinted by scan noise (looks like ''+''); read as ''–'''
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - only_text_layer
-  - bad_shape
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2284,12 +2251,15 @@ rows:
   marker:
   part_no: 211 501 181
   part_no_norm: '211501181'
-  description: Solt -. Spring plate mounting
+  description: Bolt – Spring plate mounting
   quantity: '8'
-  applicability: "· up to Chass Is No. 20 - 117 901"
+  applicability: up to Chassis No. 20 – 117 901
   applicability_inline: false
   chassis_from:
   chassis_to:
+    printed: 20 – 117 901
+    seq: 117901
+    format: 20-NNN NNN
   chassis_ranges:
   option_codes: []
   type_and_model:
@@ -2325,12 +2295,9 @@ rows:
       quantity: '8'
       type_and_model: ''
       unsure: ''
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - only_text_layer
-  - bad_shape
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2349,33 +2316,15 @@ rows:
   marker:
   part_no: N 11 020 2
   part_no_norm: N110202
-  description: Nut, hex; M'·12X 1.5 DIN 934
-  quantity:
-  - '8'
-  - '2'
-  - '2'
-  - '2'
-  applicability: |-
-    Rubber ·slop o,n rea~ axle .tube . ;. , •.•.• , •..•••..
-    M 215 itio:I from Chassis No. 215 036 6S1
-    · !{ear axle ·sh a.ff ........... ; .•... ·· : ..••• .-•.••..•
-    · 003 pink · '
-    002 green ,
-    (see Workshop· Bulletin)
-    ' '
-    Nut, slotted -- Rear axle.gear shaft ..•..• , , .. , ••. ·
-    up'fo Chas~is No. 1 144 281'
-    'r - ....
+  description: Nut, hex. M 12×1.5 DIN 934
+  quantity: '8'
+  applicability:
   applicability_inline: false
   chassis_from:
-    printed: 215 036
-    seq: 215036
-    format: 6-digit
   chassis_to:
   chassis_ranges:
-  option_codes:
-  - M 215
-  type_and_model: 211-268. v
+  option_codes: []
+  type_and_model:
   position: ill30-k7
   position_status: suggested
   bbox_px:
@@ -2447,15 +2396,17 @@ rows:
         Nut, slotted — Rear axle gear shaft ;
         ‘up ‘to Chassis No. 1 144 281
       min_conf: 699
-  disagreements:
-  - part_no
-  - applicability
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  - applicability_differs
-  - colour_date_lines
+    claude_page:
+      key: "–"
+      part_no: N 11 020 2
+      description: Nut, hex. M 12×1.5 DIN 934
+      more: []
+      quantity: '8'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2463,6 +2414,7 @@ rows:
   main_group: '5'
   illustration: '30'
   cross_edition: not_available
+  source: claude_page
 - id: ill30-5-6-c08
   edition: vw-tpl-1963-08
   printed_page: 5-6
@@ -2502,9 +2454,8 @@ rows:
       type_and_model: 211-268
       unsure: ''
   disagreements: []
-  confidence: needs checking
-  confidence_reasons:
-  - claude_page_only
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2552,9 +2503,8 @@ rows:
       type_and_model: ''
       unsure: ''
   disagreements: []
-  confidence: needs checking
-  confidence_reasons:
-  - claude_page_only
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2600,9 +2550,8 @@ rows:
       type_and_model: ''
       unsure: ''
   disagreements: []
-  confidence: needs checking
-  confidence_reasons:
-  - claude_page_only
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2621,17 +2570,19 @@ rows:
   marker:
   part_no: 311 501 221
   part_no_norm: '311501221'
-  description: Nut; slotted - Rear axle gear shaft
+  description: Nut, slotted – Rear axle gear shaft
   quantity: '2'
-  applicability: |-
-    up to Chassis No. 1144 281
-    ' . . . .
+  applicability: up to Chassis No. 1 144 281
   applicability_inline: false
   chassis_from:
   chassis_to:
+    printed: 1 144 281
+    seq: 1144281
+    format: 7-digit
   chassis_ranges:
-  option_codes: []
-  type_and_model: '216'
+  option_codes:
+  - M 216
+  type_and_model: M 216
   position: ill30-k9
   position_status: suggested
   bbox_px:
@@ -2671,11 +2622,18 @@ rows:
       text: _ 314 501 221, Nut, slotted — Rear axle gear shaft .
       continuation:
       min_conf: 338
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
+    claude_page:
+      key: "–"
+      part_no: 311 501 221
+      description: Nut, slotted – Rear axle gear shaft
+      more:
+      - up to Chassis No. 1 144 281
+      quantity: '2'
+      type_and_model: M 216
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2683,6 +2641,7 @@ rows:
   main_group: '5'
   illustration: '30'
   cross_edition: not_available
+  source: claude_page
 - id: ill30-5-7-10
   edition: vw-tpl-1963-08
   printed_page: 5-6
@@ -2693,12 +2652,9 @@ rows:
   marker:
   part_no: N 12 545 1
   part_no_norm: N125451
-  description: Cotter pin 5 X4$ DIN
+  description: Cotter pin 5×45 DIN 94
   quantity: '2'
-  applicability: |-
-    Nu},- s lqtted - Re~ r. axle gear shaft ............. .
-    from Chass is No. 1 144 282
-    . .
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -2754,14 +2710,9 @@ rows:
       quantity: '2'
       type_and_model: ''
       unsure: ''
-  disagreements:
-  - part_no
-  - applicability
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  - applicability_differs
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2807,9 +2758,8 @@ rows:
       type_and_model: ''
       unsure: ''
   disagreements: []
-  confidence: needs checking
-  confidence_reasons:
-  - claude_page_only
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2828,7 +2778,7 @@ rows:
   marker:
   part_no: N 12 548 1
   part_no_norm: N125481
-  description: C~tter pin 5 X 55 DIN
+  description: Cotter pin 5×55 DIN 94
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -2880,12 +2830,9 @@ rows:
       quantity: '2'
       type_and_model: ''
       unsure: ''
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2904,12 +2851,15 @@ rows:
   marker:
   part_no: 211 501 235
   part_no_norm: '211501235'
-  description: Housing
+  description: Housing – Reduction gear, left
   quantity: '1'
-  applicability: up to. Chas$is No; 20 ;..;·117 901
+  applicability: up to Chassis No. 20 – 117 901
   applicability_inline: false
   chassis_from:
   chassis_to:
+    printed: 20 – 117 901
+    seq: 117901
+    format: 20-NNN NNN
   chassis_ranges:
   option_codes: []
   type_and_model:
@@ -2955,11 +2905,18 @@ rows:
       - 2241
       - 201
       - 2342
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
+    claude_page:
+      key: "–"
+      part_no: 211 501 235
+      description: Housing – Reduction gear, left
+      more:
+      - up to Chassis No. 20 – 117 901
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2967,6 +2924,7 @@ rows:
   main_group: '5'
   illustration: '30'
   cross_edition: not_available
+  source: claude_page
 - id: ill30-5-7-14
   edition: vw-tpl-1963-08
   printed_page: 5-6
@@ -2977,19 +2935,15 @@ rows:
   marker:
   part_no: 211 501 236
   part_no_norm: '211501236'
-  description: Housing - Reduction gear, right
-  quantity:
-  - '1'
-  - '1'
-  - '1'
-  - '1'
-  - '1'
-  applicability: |-
-    So
-    wn _ up to Chassis: No. 20 ~ 117 90t
+  description: Housing – Reduction gear, right
+  quantity: '1'
+  applicability: up to Chassis No. 20 – 117 901
   applicability_inline: false
   chassis_from:
   chassis_to:
+    printed: 20 – 117 901
+    seq: 117901
+    format: 20-NNN NNN
   chassis_ranges:
   option_codes: []
   type_and_model:
@@ -3066,16 +3020,9 @@ rows:
       quantity: '1'
       type_and_model: ''
       unsure: ''
-  disagreements:
-  - part_no
-  - key
-  - applicability
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  - key_differs
-  - applicability_differs
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3094,12 +3041,18 @@ rows:
   marker:
   part_no: 211 501 237 A
   part_no_norm: 211501237A
-  description: Housing - Reduction gear, Teh. eine eves
-  quantity:
-  applicability:
+  description: Housing – Reduction gear, left
+  quantity: '1'
+  applicability: from Chassis No. 20 – 117 902 up to 1 144 281
   applicability_inline: false
   chassis_from:
+    printed: 20 – 117 902
+    seq: 117902
+    format: 20-NNN NNN
   chassis_to:
+    printed: 1 144 281
+    seq: 1144281
+    format: 7-digit
   chassis_ranges:
   option_codes: []
   type_and_model:
@@ -3136,9 +3089,8 @@ rows:
       type_and_model: ''
       unsure: ''
   disagreements: []
-  confidence: needs checking
-  confidence_reasons:
-  - only_tesseract
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3185,9 +3137,8 @@ rows:
       type_and_model: ''
       unsure: ''
   disagreements: []
-  confidence: needs checking
-  confidence_reasons:
-  - claude_page_only
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3236,9 +3187,8 @@ rows:
       type_and_model: ''
       unsure: ''
   disagreements: []
-  confidence: needs checking
-  confidence_reasons:
-  - claude_page_only
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3285,9 +3235,8 @@ rows:
       type_and_model: ''
       unsure: ''
   disagreements: []
-  confidence: needs checking
-  confidence_reasons:
-  - claude_page_only
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3800,7 +3749,7 @@ rows:
   marker:
   part_no: N 13 220 1
   part_no_norm: N132201
-  description: Dowel pin 10X20 DIN
+  description: Dowel pin 10×20 DIN 7
   quantity: '4'
   applicability:
   applicability_inline: false
@@ -3857,6 +3806,14 @@ rows:
       text: 13 N 132201 Dowel pin 10X20 DIN 7 ....... 2... seer eens 4
       continuation:
       min_conf: 381
+    claude_page:
+      key: '13'
+      part_no: N 13 220 1
+      description: Dowel pin 10×20 DIN 7
+      more: []
+      quantity: '4'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3867,6 +3824,7 @@ rows:
   main_group: '5'
   illustration: '30'
   cross_edition: not_available
+  source: claude_page
 - id: ill30-5-8-02
   edition: vw-tpl-1963-08
   printed_page: 5-7
@@ -3877,12 +3835,12 @@ rows:
   marker:
   part_no: N 12 803 1
   part_no_norm: N128031
-  description: Dowel pin - Self-locking 10X50 DIN 1472
+  description: Dowel pin – Self-locking 10×50 DIN 1472
   quantity: '2'
-  applicability: from Chassis No. 20 - 117 902
+  applicability: from Chassis No. 20 – 117 902
   applicability_inline: false
   chassis_from:
-    printed: 20 - 117 902
+    printed: 20 – 117 902
     seq: 117902
     format: 20-NNN NNN
   chassis_to:
@@ -3937,6 +3895,15 @@ rows:
       text: 14 N 128031 Dowel pin — Self-locking 10X50 DIN 1472 ...... 2
       continuation: from Chassis No. 20 -- 117 902
       min_conf: 382
+    claude_page:
+      key: '14'
+      part_no: N 12 803 1
+      description: Dowel pin – Self-locking 10×50 DIN 1472
+      more:
+      - from Chassis No. 20 – 117 902
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3947,6 +3914,7 @@ rows:
   main_group: '5'
   illustration: '30'
   cross_edition: not_available
+  source: claude_page
 - id: ill30-5-8-03
   edition: vw-tpl-1963-08
   printed_page: 5-7
@@ -3957,13 +3925,13 @@ rows:
   marker:
   part_no: N 10 455 1
   part_no_norm: N104551
-  description: Bolt, hex. head BM 10X55 DIN 931
+  description: Bolt, hex. head BM 10×55 DIN 931
   quantity: '2'
-  applicability: up to Chassis No. 20 - 117 901
+  applicability: up to Chassis No. 20 – 117 901
   applicability_inline: false
   chassis_from:
   chassis_to:
-    printed: 20 - 117 901
+    printed: 20 – 117 901
     seq: 117901
     format: 20-NNN NNN
   chassis_ranges:
@@ -4017,6 +3985,15 @@ rows:
       text: "- N 104551 Bolt, hex. head BM 10X55 DIN 931 ...... rr | |"
       continuation: up to Chassis No. 20 - 117 901 |
       min_conf: 394
+    claude_page:
+      key: "–"
+      part_no: N 10 455 1
+      description: Bolt, hex. head BM 10×55 DIN 931
+      more:
+      - up to Chassis No. 20 – 117 901
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4027,6 +4004,7 @@ rows:
   main_group: '5'
   illustration: '30'
   cross_edition: not_available
+  source: claude_page
 - id: ill30-5-8-04
   edition: vw-tpl-1963-08
   printed_page: 5-7
@@ -4094,6 +4072,14 @@ rows:
       text: "~ N 120102 Lock washer B10 DIN 127 galvanized .......... 2"
       continuation:
       min_conf: 392
+    claude_page:
+      key: "–"
+      part_no: N 12 010 2
+      description: Lock washer B 10 DIN 127 galvanized
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4104,6 +4090,7 @@ rows:
   main_group: '5'
   illustration: '30'
   cross_edition: not_available
+  source: claude_page
 - id: ill30-5-8-05
   edition: vw-tpl-1963-08
   printed_page: 5-7
@@ -4171,6 +4158,14 @@ rows:
       text: "~ —N110102 Nut, hex. M10 DIN 934 galvanized ............ 2"
       continuation:
       min_conf: 391
+    claude_page:
+      key: "–"
+      part_no: N 11 010 2
+      description: Nut, hex. M 10 DIN 934 galvanized
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4181,6 +4176,7 @@ rows:
   main_group: '5'
   illustration: '30'
   cross_edition: not_available
+  source: claude_page
 - id: ill30-5-8-06
   edition: vw-tpl-1963-08
   printed_page: 5-7
@@ -4191,12 +4187,12 @@ rows:
   marker:
   part_no: 211 501 241 A
   part_no_norm: 211501241A
-  description: Cover - Reduction gear housing
+  description: Cover – Reduction gear housing
   quantity: '2'
-  applicability: "| from Chassis No. 20 — 117 902 up to 1 144 281"
+  applicability: from Chassis No. 20 – 117 902 up to 1 144 281
   applicability_inline: false
   chassis_from:
-    printed: 20 — 117 902
+    printed: 20 – 117 902
     seq: 117902
     format: 20-NNN NNN
   chassis_to:
@@ -4205,7 +4201,7 @@ rows:
     format: 7-digit
   chassis_ranges:
   option_codes: []
-  type_and_model: v
+  type_and_model:
   position: ill30-k14
   position_status: suggested
   bbox_px:
@@ -4258,10 +4254,18 @@ rows:
         | from Chassis No. 20 — 117 902 up to 1 144 281
         ‘
       min_conf: 394
+    claude_page:
+      key: "–"
+      part_no: 211 501 241 A
+      description: Cover – Reduction gear housing
+      more:
+      - from Chassis No. 20 – 117 902 up to 1 144 281
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4269,6 +4273,7 @@ rows:
   main_group: '5'
   illustration: '30'
   cross_edition: not_available
+  source: claude_page
 - id: ill30-5-8-07
   edition: vw-tpl-1963-08
   printed_page: 5-7
@@ -4279,7 +4284,7 @@ rows:
   marker:
   part_no: 211 501 241 E
   part_no_norm: 211501241E
-  description: Cover - Reduction gear housing
+  description: Cover – Reduction gear housing
   quantity: '2'
   applicability: M 216 and from Chassis No. 1 144 282
   applicability_inline: false
@@ -4340,6 +4345,15 @@ rows:
       text: NN. | 15 211 501 241E Cover , - Reduction - gear housing ,; .............. 2
       continuation:
       min_conf: 84
+    claude_page:
+      key: '15'
+      part_no: 211 501 241 E
+      description: Cover – Reduction gear housing
+      more:
+      - M 216 and from Chassis No. 1 144 282
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4350,6 +4364,7 @@ rows:
   main_group: '5'
   illustration: '30'
   cross_edition: not_available
+  source: claude_page
 - id: ill30-5-8-08
   edition: vw-tpl-1963-08
   printed_page: 5-7
@@ -4360,7 +4375,7 @@ rows:
   marker:
   part_no: 211 501 245
   part_no_norm: '211501245'
-  description: Stud M 10X32
+  description: Stud M 10×32
   quantity: '4'
   applicability: M 216 and from Chassis No. 1 144 282
   applicability_inline: false
@@ -4421,13 +4436,18 @@ rows:
       text: 16211501245 = Stud M 10X32 0.0... ee eee cececceeaeeeeenenee
       continuation: M 216 and from Chassis No. 1 144 282
       min_conf: 521
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  - third_reading_decided
+    claude_page:
+      key: '16'
+      part_no: 211 501 245
+      description: Stud M 10×32
+      more:
+      - M 216 and from Chassis No. 1 144 282
+      quantity: '4'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4435,6 +4455,7 @@ rows:
   main_group: '5'
   illustration: '30'
   cross_edition: not_available
+  source: claude_page
 - id: ill30-5-8-09
   edition: vw-tpl-1963-08
   printed_page: 5-7
@@ -4445,7 +4466,7 @@ rows:
   marker:
   part_no: N 13 214 1
   part_no_norm: N132141
-  description: Dowel pin 8 m 6X18 DIN 1434
+  description: Dowel pin 8 m 6×18 DIN 1434
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -4502,6 +4523,14 @@ rows:
       text: 17 N 132141 Dowel pin 8 m 6X18 DIN 1434 ............. ve 2.
       continuation:
       min_conf: 383
+    claude_page:
+      key: '17'
+      part_no: N 13 214 1
+      description: Dowel pin 8 m 6×18 DIN 1434
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4512,6 +4541,7 @@ rows:
   main_group: '5'
   illustration: '30'
   cross_edition: not_available
+  source: claude_page
 - id: ill30-5-8-10
   edition: vw-tpl-1963-08
   printed_page: 5-7
@@ -4522,7 +4552,7 @@ rows:
   marker:
   part_no: 211 501 249
   part_no_norm: '211501249'
-  description: Sealing cover - Reduction gear housing
+  description: Sealing cover – Reduction gear housing
   quantity: '2'
   applicability: M 216 and from Chassis No. 1 144 282
   applicability_inline: false
@@ -4583,6 +4613,15 @@ rows:
       text: 18 211 501 249 Sealing cover - Reduction gear housing ........ 2
       continuation: M216 and from Chassis No. 1 144 282
       min_conf: 380
+    claude_page:
+      key: '18'
+      part_no: 211 501 249
+      description: Sealing cover – Reduction gear housing
+      more:
+      - M 216 and from Chassis No. 1 144 282
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4593,6 +4632,7 @@ rows:
   main_group: '5'
   illustration: '30'
   cross_edition: not_available
+  source: claude_page
 - id: ill30-5-8-11
   edition: vw-tpl-1963-08
   printed_page: 5-7
@@ -4603,15 +4643,18 @@ rows:
   marker:
   part_no: 211 501 251
   part_no_norm: '211501251'
-  description: Cover - Reduction gear housing
+  description: Cover – Reduction gear housing
   quantity: '2'
-  applicability: up. to Chassis No. 20 117 901
+  applicability: up to Chassis No. 20 – 117 901
   applicability_inline: false
   chassis_from:
   chassis_to:
+    printed: 20 – 117 901
+    seq: 117901
+    format: 20-NNN NNN
   chassis_ranges:
   option_codes: []
-  type_and_model: "."
+  type_and_model:
   position: ill30-k18
   position_status: suggested
   bbox_px:
@@ -4664,10 +4707,18 @@ rows:
         ~ up to Chassis No, 20— 117 901 | .
         |
       min_conf: 389
+    claude_page:
+      key: "–"
+      part_no: 211 501 251
+      description: Cover – Reduction gear housing
+      more:
+      - up to Chassis No. 20 – 117 901
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4675,6 +4726,7 @@ rows:
   main_group: '5'
   illustration: '30'
   cross_edition: not_available
+  source: claude_page
 - id: ill30-5-8-12
   edition: vw-tpl-1963-08
   printed_page: 5-7
@@ -4685,7 +4737,7 @@ rows:
   marker:
   part_no: N 14 463 2
   part_no_norm: N144632
-  description: Stud BM 8 8X31
+  description: Stud BM 8 B×31
   quantity: '6'
   applicability:
   applicability_inline: false
@@ -4742,6 +4794,14 @@ rows:
       text: "- N 144632 Stud BM 8BX31 ...... beeen eee Leeeeeceeee OF"
       continuation:
       min_conf: 390
+    claude_page:
+      key: "–"
+      part_no: N 14 463 2
+      description: Stud BM 8 B×31
+      more: []
+      quantity: '6'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4752,6 +4812,7 @@ rows:
   main_group: '5'
   illustration: '30'
   cross_edition: not_available
+  source: claude_page
 - id: ill30-5-8-13
   edition: vw-tpl-1963-08
   printed_page: 5-7
@@ -4819,6 +4880,14 @@ rows:
       text: 19° N120102 Lock washer B 10 DIN 127 galvanized .......... 4
       continuation:
       min_conf: 391
+    claude_page:
+      key: '19'
+      part_no: N 12 010 2
+      description: Lock washer B 10 DIN 127 galvanized
+      more: []
+      quantity: '4'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4829,6 +4898,7 @@ rows:
   main_group: '5'
   illustration: '30'
   cross_edition: not_available
+  source: claude_page
 - id: ill30-5-8-14
   edition: vw-tpl-1963-08
   printed_page: 5-7
@@ -4896,6 +4966,14 @@ rows:
       text: QL 20 N 11.0104 Nut, hex. M 10 DIN 934 galvanized ..... ceeeeee 4
       continuation:
       min_conf: 102
+    claude_page:
+      key: '20'
+      part_no: N 11 010 4
+      description: Nut, hex. M 10 DIN 934 galvanized
+      more: []
+      quantity: '4'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4906,6 +4984,7 @@ rows:
   main_group: '5'
   illustration: '30'
   cross_edition: not_available
+  source: claude_page
 - id: ill30-5-8-15
   edition: vw-tpl-1963-08
   printed_page: 5-7
@@ -4916,7 +4995,7 @@ rows:
   marker:
   part_no: 211 501 261 A
   part_no_norm: 211501261A
-  description: Gear - Rear axle shalt (18 teeth)
+  description: Gear – Rear axle shaft (18 teeth)
   quantity: '2'
   applicability: |-
     up to Chassis No. 215 036 650
@@ -4993,6 +5072,16 @@ rows:
         up to Chassis No, 215 036 650
         (up to Chassis No. 469 505 use 211 501 267 B)
       min_conf: 389
+    claude_page:
+      key: "–"
+      part_no: 211 501 261 A
+      description: Gear – Rear axle shaft (18 teeth)
+      more:
+      - up to Chassis No. 215 036 650
+      - "(up to Chassis No. 469 505 use 211 501 267 B)"
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5003,6 +5092,7 @@ rows:
   main_group: '5'
   illustration: '30'
   cross_edition: not_available
+  source: claude_page
 - id: ill30-5-8-16
   edition: vw-tpl-1963-08
   printed_page: 5-7
@@ -5013,32 +5103,40 @@ rows:
   marker:
   part_no: 211 501 261 A
   part_no_norm: 211501261A
-  description: Gear - Rear axle shalt (18 teeth)
+  description: Gear – Rear axle shaft (18 teeth) (modified ratio for mountainous districts)
   quantity:
   - '2'
   - '2'
   applicability: |-
-    (modified ratio for mountainous districts)
     up to Chassis No. 215 036 650
     from Chassis No. 215 036 651
   applicability_inline: false
   chassis_from:
-    printed: 215 036 651
-    seq:
-    format: 9-digit
-    note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
   chassis_to:
-    printed: 215 036 650
-    seq:
-    format: 9-digit
-    note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
   chassis_ranges:
+  - text: up to Chassis No. 215 036 650
+    quantity: '2'
+    chassis_from:
+    chassis_to:
+      printed: 215 036 650
+      seq:
+      format: 9-digit
+      note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
+  - text: from Chassis No. 215 036 651
+    quantity: '2'
+    chassis_from:
+      printed: 215 036 651
+      seq:
+      format: 9-digit
+      note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
+    chassis_to:
   option_codes:
+  - M 92
+  - M 215
   - M 216
-  - M92
   type_and_model: |-
-    92/M .215, M 216
-    M92.
+    M 92/M 215, M 216
+    M 92
   position: ill30-k20
   position_status: suggested
   bbox_px:
@@ -5119,6 +5217,17 @@ rows:
         up fo Chassis No. 215 036 650 2 M92/M 215,M 216 7
         from Chassis No. 215 036 651 2 M92. 2
       min_conf: 373
+    claude_page:
+      key: "–"
+      part_no: 211 501 261 A
+      description: Gear – Rear axle shaft (18 teeth)
+      more:
+      - "(modified ratio for mountainous districts)"
+      - up to Chassis No. 215 036 650
+      - from Chassis No. 215 036 651
+      quantity: 2 | 2
+      type_and_model: M 92/M 215, M 216 | M 92
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5129,6 +5238,7 @@ rows:
   main_group: '5'
   illustration: '30'
   cross_edition: not_available
+  source: claude_page
 - id: ill30-5-8-17
   edition: vw-tpl-1963-08
   printed_page: 5-7
@@ -5139,21 +5249,22 @@ rows:
   marker:
   part_no: 211 501 261 B
   part_no_norm: 211501261B
-  description: Gear-Rear axle shaft (16 teeth)
+  description: Gear – Rear axle shaft (16 teeth) (modified ratio for mountainous districts)
   quantity: '2'
-  applicability: |-
-    ' (modified ratio for mountainous districts)
-    from Chassis No. 20-117 902 up to 1222 025
+  applicability: from Chassis No. 20 – 117 902 up to 1 222 025
   applicability_inline: false
   chassis_from:
-    printed: 20-117 902
+    printed: 20 – 117 902
     seq: 117902
     format: 20-NNN NNN
   chassis_to:
+    printed: 1 222 025
+    seq: 1222025
+    format: 7-digit
   chassis_ranges:
   option_codes:
-  - M92
-  type_and_model: M92
+  - M 92
+  type_and_model: M 92
   position: ill30-k20
   position_status: suggested
   bbox_px:
@@ -5218,10 +5329,19 @@ rows:
         ' (modified ratio for mountainous districts) ~
         from Chassis No. 20-117 902 up to 1222 025
       min_conf: 388
+    claude_page:
+      key: "–"
+      part_no: 211 501 261 B
+      description: Gear – Rear axle shaft (16 teeth)
+      more:
+      - "(modified ratio for mountainous districts)"
+      - from Chassis No. 20 – 117 902 up to 1 222 025
+      quantity: '2'
+      type_and_model: M 92
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5229,6 +5349,7 @@ rows:
   main_group: '5'
   illustration: '30'
   cross_edition: not_available
+  source: claude_page
 - id: ill30-5-8-18
   edition: vw-tpl-1963-08
   printed_page: 5-7
@@ -5239,28 +5360,37 @@ rows:
   marker:
   part_no: 211 501 261 C
   part_no_norm: 211501261C
-  description: Gear - Rear axle shalt (19 teeth)
+  description: Gear – Rear axle shaft (19 teeth)
   quantity:
   - '2'
   - '2'
   applicability: |-
-    up to Chassis No, 215 036 650
-    from Chassis ' No. 215 036 . 651
+    up to Chassis No. 215 036 650
+    from Chassis No. 215 036 651
   applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
-  - text: up to Chassis No, 215 036 650
+  - text: up to Chassis No. 215 036 650
     quantity: '2'
     chassis_from:
     chassis_to:
-  - text: from Chassis ' No. 215 036 . 651
+      printed: 215 036 650
+      seq:
+      format: 9-digit
+      note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
+  - text: from Chassis No. 215 036 651
     quantity: '2'
     chassis_from:
+      printed: 215 036 651
+      seq:
+      format: 9-digit
+      note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
     chassis_to:
   option_codes:
-  - M216
-  type_and_model: 215, M216
+  - M 215
+  - M 216
+  type_and_model: M 215, M 216
   position: ill30-k21
   position_status: suggested
   bbox_px:
@@ -5317,6 +5447,16 @@ rows:
       text: ": 24 . -211501261C = Gear _up to Rear Chassis axle No, shalt 215 (19 036 650 teeth) ............0. | 2 M215,M216 |"
       continuation: from Chassis No. 215 036 651 ;
       min_conf: 347
+    claude_page:
+      key: '21'
+      part_no: 211 501 261 C
+      description: Gear – Rear axle shaft (19 teeth)
+      more:
+      - up to Chassis No. 215 036 650
+      - from Chassis No. 215 036 651
+      quantity: 2 | 2
+      type_and_model: M 215, M 216
+      unsure: 'layout: two quantity lines (2 on ''up to Chassis No. 215 036 650'', 2 on ''from Chassis No. 215 036 651''); type ''M 215, M 216'' printed only on the first line, second line has no type'
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5327,6 +5467,7 @@ rows:
   main_group: '5'
   illustration: '30'
   cross_edition: not_available
+  source: claude_page
 - id: ill30-5-8-19
   edition: vw-tpl-1963-08
   printed_page: 5-7
@@ -6377,15 +6518,27 @@ rows:
     from Chassis No. 215 036 651
   applicability_inline: false
   chassis_from:
-    printed: 1 144 282
-    seq: 1144282
-    format: 7-digit
   chassis_to:
-    printed: 215 036 650
-    seq:
-    format: 9-digit
-    note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
   chassis_ranges:
+  - text: from Chassis No. 1 144 282 up to 215 036 650
+    quantity: '2'
+    chassis_from:
+      printed: 1 144 282
+      seq: 1144282
+      format: 7-digit
+    chassis_to:
+      printed: 215 036 650
+      seq:
+      format: 9-digit
+      note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
+  - text: from Chassis No. 215 036 651
+    quantity: '2'
+    chassis_from:
+      printed: 215 036 651
+      seq:
+      format: 9-digit
+      note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
+    chassis_to:
   option_codes:
   - M 215
   - M 216
@@ -8882,10 +9035,10 @@ rows:
   row_order: 1
   key: 40
   key_prefix:
-  marker:
+  marker: "*"
   part_no: 111 501 315
   part_no_norm: '111501315'
-  description: Oil seal - Rear wheel bearing (outer)
+  description: Oil seal – Rear wheel bearing (outer)
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -8942,10 +9095,17 @@ rows:
       text: '40 “111 501 315 Oil seal — Rear wheel bearing (outer) .......... 2 : &'
       continuation:
       min_conf: 285
+    claude_page:
+      key: '40'
+      part_no: "*111 501 315"
+      description: Oil seal – Rear wheel bearing (outer)
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -8953,6 +9113,7 @@ rows:
   main_group: '5'
   illustration: '30'
   cross_edition: not_available
+  source: claude_page
 - id: ill30-5-10-02
   edition: vw-tpl-1963-08
   printed_page: 5-10
@@ -8965,18 +9126,16 @@ rows:
   part_no_norm: '211501321'
   description: Oil thrower
   quantity: '2'
-  applicability: |-
-    - up to Chassis No.1144281 =
-    |
+  applicability: up to Chassis No. 1 144 281
   applicability_inline: false
   chassis_from:
   chassis_to:
-    printed: '1144281'
+    printed: 1 144 281
     seq: 1144281
     format: 7-digit
   chassis_ranges:
   option_codes: []
-  type_and_model: ","
+  type_and_model:
   position: ill30-k40
   position_status: suggested
   bbox_px:
@@ -9032,10 +9191,18 @@ rows:
         |
         ,
       min_conf: 295
+    claude_page:
+      key: "–"
+      part_no: 211 501 321
+      description: Oil thrower
+      more:
+      - up to Chassis No. 1 144 281
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9043,6 +9210,7 @@ rows:
   main_group: '5'
   illustration: '30'
   cross_edition: not_available
+  source: claude_page
 - id: ill30-5-10-03
   edition: vw-tpl-1963-08
   printed_page: 5-10
@@ -9053,7 +9221,7 @@ rows:
   marker:
   part_no: 211 501 321 A
   part_no_norm: 211501321A
-  description: OIi thrower
+  description: Oil thrower
   quantity: '2'
   applicability: up to Chassis No. 1 144 281
   applicability_inline: false
@@ -9063,8 +9231,9 @@ rows:
     seq: 1144281
     format: 7-digit
   chassis_ranges:
-  option_codes: []
-  type_and_model: '216'
+  option_codes:
+  - M 216
+  type_and_model: M 216
   position: ill30-k40
   position_status: suggested
   bbox_px:
@@ -9117,6 +9286,15 @@ rows:
         up to Chassis No. 1 144 281
         |
       min_conf: 292
+    claude_page:
+      key: "–"
+      part_no: 211 501 321 A
+      description: Oil thrower
+      more:
+      - up to Chassis No. 1 144 281
+      quantity: '2'
+      type_and_model: M 216
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9127,6 +9305,7 @@ rows:
   main_group: '5'
   illustration: '30'
   cross_edition: not_available
+  source: claude_page
 - id: ill30-5-10-04
   edition: vw-tpl-1963-08
   printed_page: 5-10
@@ -9194,6 +9373,14 @@ rows:
       text: 41 -N122311 Spring washer A 10 DIN 137 .................. 8
       continuation: "="
       min_conf: 282
+    claude_page:
+      key: '41'
+      part_no: N 12 231 1
+      description: Spring washer A 10 DIN 137
+      more: []
+      quantity: '8'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9204,6 +9391,7 @@ rows:
   main_group: '5'
   illustration: '30'
   cross_edition: not_available
+  source: claude_page
 - id: ill30-5-10-05
   edition: vw-tpl-1963-08
   printed_page: 5-10
@@ -9214,7 +9402,7 @@ rows:
   marker: "*"
   part_no: 111 501 325
   part_no_norm: '111501325'
-  description: Screw - Bearing cover
+  description: Screw – Bearing cover
   quantity: '8'
   applicability:
   applicability_inline: false
@@ -9271,10 +9459,17 @@ rows:
       text: A2 = =*111 501 325 Screw — Bearing Cover... eee eeeeeceeeeseeee 8 .
       continuation:
       min_conf: 285
+    claude_page:
+      key: '42'
+      part_no: "*111 501 325"
+      description: Screw – Bearing cover
+      more: []
+      quantity: '8'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9282,6 +9477,7 @@ rows:
   main_group: '5'
   illustration: '30'
   cross_edition: not_available
+  source: claude_page
 - id: ill30-5-10-06
   edition: vw-tpl-1963-08
   printed_page: 5-10
@@ -9294,9 +9490,7 @@ rows:
   part_no_norm: '211501505'
   description: Buffer support on rear axle tube
   quantity: '2'
-  applicability: |-
-    M 215 and from Chassis No. 215 036 651
-    |
+  applicability: M 215 and from Chassis No. 215 036 651
   applicability_inline: false
   chassis_from:
     printed: 215 036 651
@@ -9307,7 +9501,7 @@ rows:
   chassis_ranges:
   option_codes:
   - M 215
-  type_and_model: "‘"
+  type_and_model:
   position: ill30-k43
   position_status: suggested
   bbox_px:
@@ -9369,12 +9563,9 @@ rows:
       quantity: '2'
       type_and_model: ''
       unsure: ''
-  disagreements:
-  - key
-  confidence: needs checking
-  confidence_reasons:
-  - key_differs
-  - third_reading_decided
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9393,7 +9584,7 @@ rows:
   marker:
   part_no: N 10 105 1
   part_no_norm: N101051
-  description: Bolt, hex. head M 8 X 1 X 8 DIN 961
+  description: Bolt, hex. head M 8×1×8 DIN 961
   quantity: '4'
   applicability: M 215 and from Chassis No. 215 036 651
   applicability_inline: false
@@ -9455,6 +9646,15 @@ rows:
       text: 'th N 101051 Bolt, hex. head M8X1X8DIN 961 .............0 4 :'
       continuation:
       min_conf: 285
+    claude_page:
+      key: '44'
+      part_no: N 10 105 1
+      description: Bolt, hex. head M 8×1×8 DIN 961
+      more:
+      - M 215 and from Chassis No. 215 036 651
+      quantity: '4'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9465,6 +9665,7 @@ rows:
   main_group: '5'
   illustration: '30'
   cross_edition: not_available
+  source: claude_page
 - id: ill30-5-10-08
   edition: vw-tpl-1963-08
   printed_page: 5-10
@@ -9475,7 +9676,7 @@ rows:
   marker:
   part_no: 211 501 517 T
   part_no_norm: 211501517T
-  description: lockplate - Buffer support
+  description: Lockplate – Buffer support
   quantity: '2'
   applicability: M 215 and from Chassis No. 215 036 651
   applicability_inline: false
@@ -9488,7 +9689,7 @@ rows:
   chassis_ranges:
   option_codes:
   - M 215
-  type_and_model: "~ ."
+  type_and_model:
   position: ill30-k45
   position_status: suggested
   bbox_px:
@@ -9545,10 +9746,18 @@ rows:
         M 215 and from Chassis No. 215 036 651
         ae
       min_conf: 263
+    claude_page:
+      key: '45'
+      part_no: 211 501 517 T
+      description: Lockplate – Buffer support
+      more:
+      - M 215 and from Chassis No. 215 036 651
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9556,6 +9765,7 @@ rows:
   main_group: '5'
   illustration: '30'
   cross_edition: not_available
+  source: claude_page
 - id: ill30-5-10-09
   edition: vw-tpl-1963-08
   printed_page: 5-10
@@ -9568,11 +9778,11 @@ rows:
   part_no_norm: '211501615'
   description: Brake drum, rear
   quantity: '2'
-  applicability: up to Chassis No. 20-117 901
+  applicability: up to Chassis No. 20 – 117 901
   applicability_inline: false
   chassis_from:
   chassis_to:
-    printed: 20-117 901
+    printed: 20 – 117 901
     seq: 117901
     format: 20-NNN NNN
   chassis_ranges:
@@ -9628,6 +9838,15 @@ rows:
       text: "~ —-:244. 501 645 Brake drum, rear ...........cceccccecccceeecee 2 |"
       continuation: up fo Chassis No. 20 — 117 901 | |
       min_conf: 295
+    claude_page:
+      key: "–"
+      part_no: 211 501 615
+      description: Brake drum, rear
+      more:
+      - up to Chassis No. 20 – 117 901
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9638,6 +9857,7 @@ rows:
   main_group: '5'
   illustration: '30'
   cross_edition: not_available
+  source: claude_page
 - id: ill30-5-10-10
   edition: vw-tpl-1963-08
   printed_page: 5-10
@@ -9650,9 +9870,12 @@ rows:
   part_no_norm: 211501615A
   description: Brake drum, rear
   quantity: '2'
-  applicability: from Chassis No. 20-1'17 902 up to 1 144 281
+  applicability: from Chassis No. 20 – 117 902 up to 1 144 281
   applicability_inline: false
   chassis_from:
+    printed: 20 – 117 902
+    seq: 117902
+    format: 20-NNN NNN
   chassis_to:
     printed: 1 144 281
     seq: 1144281
@@ -9708,11 +9931,18 @@ rows:
       text: "~ 241 501615 Brake drum, rear .............cceceee seen nees 2"
       continuation: from Chassis No. 20— 117 902 up to 1 144 281
       min_conf: 303
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
+    claude_page:
+      key: "–"
+      part_no: 211 501 615 A
+      description: Brake drum, rear
+      more:
+      - from Chassis No. 20 – 117 902 up to 1 144 281
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9720,6 +9950,7 @@ rows:
   main_group: '5'
   illustration: '30'
   cross_edition: not_available
+  source: claude_page
 - id: ill30-5-10-11
   edition: vw-tpl-1963-08
   printed_page: 5-10
@@ -9740,8 +9971,9 @@ rows:
     seq: 1144281
     format: 7-digit
   chassis_ranges:
-  option_codes: []
-  type_and_model: '216'
+  option_codes:
+  - M 216
+  type_and_model: M 216
   position: ill30-k45
   position_status: suggested
   bbox_px:
@@ -9790,6 +10022,15 @@ rows:
       text: "- 211501615D = Brake drum, 1 | 2 M 216"
       continuation: up to Chassis No. 1 144 281
       min_conf: 294
+    claude_page:
+      key: "–"
+      part_no: 211 501 615 D
+      description: Brake drum, rear
+      more:
+      - up to Chassis No. 1 144 281
+      quantity: '2'
+      type_and_model: M 216
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9800,6 +10041,7 @@ rows:
   main_group: '5'
   illustration: '30'
   cross_edition: not_available
+  source: claude_page
 - id: ill30-5-10-12
   edition: vw-tpl-1963-08
   printed_page: 5-10
@@ -9874,10 +10116,18 @@ rows:
         from Chassis No. 1 144 282
         Oil
       min_conf: 284
+    claude_page:
+      key: '46'
+      part_no: 211 501 615 E
+      description: Brake drum, rear
+      more:
+      - from Chassis No. 1 144 282
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9885,6 +10135,7 @@ rows:
   main_group: '5'
   illustration: '30'
   cross_edition: not_available
+  source: claude_page
 - id: ill30-5-10-13
   edition: vw-tpl-1963-08
   printed_page: 5-10
@@ -9895,13 +10146,13 @@ rows:
   marker:
   part_no: 211 501 631
   part_no_norm: '211501631'
-  description: Oil deflector - Brake drum
+  description: Oil deflector – Brake drum
   quantity: '2'
-  applicability: up to Chassis No. 20 - 137 737
+  applicability: up to Chassis No. 20 – 137 737
   applicability_inline: false
   chassis_from:
   chassis_to:
-    printed: 20 - 137 737
+    printed: 20 – 137 737
     seq: 137737
     format: 20-NNN NNN
   chassis_ranges:
@@ -9959,6 +10210,15 @@ rows:
       text: "- 211501631 deflector — Brake drum .........s.eccceeeee 2 | | ns"
       continuation: up fo Chassis No. 20 - 137 737
       min_conf: 294
+    claude_page:
+      key: "–"
+      part_no: 211 501 631
+      description: Oil deflector – Brake drum
+      more:
+      - up to Chassis No. 20 – 137 737
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9969,6 +10229,7 @@ rows:
   main_group: '5'
   illustration: '30'
   cross_edition: not_available
+  source: claude_page
 - id: ill30-5-10-14
   edition: vw-tpl-1963-08
   printed_page: 5-10
@@ -9981,18 +10242,16 @@ rows:
   part_no_norm: '211511111'
   description: Torsion bar, rear, lenght 553 mm
   quantity: '2'
-  applicability: up to Chassis No. 20 - 117 901
+  applicability: up to Chassis No. 20 – 117 901
   applicability_inline: false
   chassis_from:
   chassis_to:
-    printed: 20 - 117 901
+    printed: 20 – 117 901
     seq: 117901
     format: 20-NNN NNN
   chassis_ranges:
   option_codes: []
-  type_and_model: |-
-    '•
-    '---"
+  type_and_model:
   position: ill30-k46
   position_status: suggested
   bbox_px:
@@ -10051,6 +10310,15 @@ rows:
         a up to Chassis No. 20 — 117 901
         co , - , Nw
       min_conf: 293
+    claude_page:
+      key: "–"
+      part_no: 211 511 111
+      description: Torsion bar, rear, lenght 553 mm
+      more:
+      - up to Chassis No. 20 – 117 901
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10061,6 +10329,7 @@ rows:
   main_group: '5'
   illustration: '30'
   cross_edition: not_available
+  source: claude_page
 - id: ill30-5-10-15
   edition: vw-tpl-1963-08
   printed_page: 5-10
@@ -10073,10 +10342,10 @@ rows:
   part_no_norm: '211511113'
   description: Torsion bar, rear, length 590 mm
   quantity: '2'
-  applicability: Oo , _ from Chassis No. 20 — 117 902
+  applicability: from Chassis No. 20 – 117 902
   applicability_inline: false
   chassis_from:
-    printed: 20 — 117 902
+    printed: 20 – 117 902
     seq: 117902
     format: 20-NNN NNN
   chassis_to:
@@ -10135,13 +10404,18 @@ rows:
       text: 47241511113 Torsion bar, rear, length 590mm ........0e00.6. 2 241-268
       continuation: Oo , _ from Chassis No. 20 — 117 902 .
       min_conf: 413
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  - third_reading_decided
+    claude_page:
+      key: '47'
+      part_no: 211 511 113
+      description: Torsion bar, rear, length 590 mm
+      more:
+      - from Chassis No. 20 – 117 902
+      quantity: '2'
+      type_and_model: 211-268
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -10149,6 +10423,7 @@ rows:
   main_group: '5'
   illustration: '30'
   cross_edition: not_available
+  source: claude_page
 - id: ill30-5-10-16
   edition: vw-tpl-1963-08
   printed_page: 5-10
@@ -10167,8 +10442,8 @@ rows:
   chassis_to:
   chassis_ranges:
   option_codes:
-  - M140
-  type_and_model: M140
+  - M 140
+  type_and_model: M 140
   position: ill30-k47
   position_status: suggested
   bbox_px:
@@ -10217,6 +10492,14 @@ rows:
       text: "“= 294511143 A Torsion bar, rear .........eccccccccccceeaceees 92 M440 |"
       continuation:
       min_conf: 296
+    claude_page:
+      key: "–"
+      part_no: 211 511 113 A
+      description: Torsion bar, rear
+      more: []
+      quantity: '2'
+      type_and_model: M 140
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10227,6 +10510,7 @@ rows:
   main_group: '5'
   illustration: '30'
   cross_edition: not_available
+  source: claude_page
 - id: ill30-5-10-17
   edition: vw-tpl-1963-08
   printed_page: 5-10
@@ -10237,7 +10521,7 @@ rows:
   marker:
   part_no: 271 511 113
   part_no_norm: '271511113'
-  description: Torsion bar, rear, 26 mm dia
+  description: Torsion bar, rear, 26 mm dia.
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -10298,6 +10582,14 @@ rows:
       text: '7 271 511 113 Torsion bar, rear, 26mm dia. .....:.....6.0% . . 2 271-274 | :'
       continuation: "|"
       min_conf: 293
+    claude_page:
+      key: "–"
+      part_no: 271 511 113
+      description: Torsion bar, rear, 26 mm dia.
+      more: []
+      quantity: '2'
+      type_and_model: 271-274
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10308,6 +10600,7 @@ rows:
   main_group: '5'
   illustration: '30'
   cross_edition: not_available
+  source: claude_page
 - id: ill30-5-10-18
   edition: vw-tpl-1963-08
   printed_page: 5-10
@@ -10320,11 +10613,11 @@ rows:
   part_no_norm: '211511205'
   description: Spring plate, rear
   quantity: '2'
-  applicability: up to Chassis No. 20 - 117 901 ..
-  applicability_inline: true
+  applicability: up to Chassis No. 20 – 117 901
+  applicability_inline: false
   chassis_from:
   chassis_to:
-    printed: 20 - 117 901
+    printed: 20 – 117 901
     seq: 117901
     format: 20-NNN NNN
   chassis_ranges:
@@ -10378,6 +10671,14 @@ rows:
       text: "- 241511205 Spring plate, rear up to Chassis No. 20—117901.. 2 “"
       continuation:
       min_conf: 300
+    claude_page:
+      key: "–"
+      part_no: 211 511 205
+      description: Spring plate, rear up to Chassis No. 20 – 117 901
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10388,6 +10689,7 @@ rows:
   main_group: '5'
   illustration: '30'
   cross_edition: not_available
+  source: claude_page
 - id: ill30-5-10-19
   edition: vw-tpl-1963-08
   printed_page: 5-10
@@ -10400,9 +10702,12 @@ rows:
   part_no_norm: 211511205A
   description: Spring plate, rear
   quantity: '2'
-  applicability: from· Chassis No. 20 - 117 902
+  applicability: from Chassis No. 20 – 117 902
   applicability_inline: false
   chassis_from:
+    printed: 20 – 117 902
+    seq: 117902
+    format: 20-NNN NNN
   chassis_to:
   chassis_ranges:
   option_codes: []
@@ -10455,6 +10760,15 @@ rows:
       text: iB 211511 205A Spring plate, rear ..... 6... cece cece reece eens 2 .
       continuation:
       min_conf: 287
+    claude_page:
+      key: '48'
+      part_no: 211 511 205 A
+      description: Spring plate, rear
+      more:
+      - from Chassis No. 20 – 117 902
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10465,6 +10779,7 @@ rows:
   main_group: '5'
   illustration: '30'
   cross_edition: not_available
+  source: claude_page
 - id: ill30-5-10-20
   edition: vw-tpl-1963-08
   printed_page: 5-10
@@ -10475,7 +10790,7 @@ rows:
   marker:
   part_no: 211 511 225
   part_no_norm: '211511225'
-  description: Cover - Spring plate hub
+  description: Cover – Spring plate hub
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -10542,8 +10857,7 @@ rows:
       unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -10562,7 +10876,7 @@ rows:
   marker:
   part_no: N 10 252 4
   part_no_norm: N102524
-  description: Bolt, hex. head M 10X20 K DIN 933
+  description: Bolt, hex. head M 10×20 K DIN 933
   quantity: '8'
   applicability:
   applicability_inline: false
@@ -10570,7 +10884,7 @@ rows:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: ", 7"
+  type_and_model:
   position: ill30-k50
   position_status: suggested
   bbox_px:
@@ -10619,6 +10933,14 @@ rows:
       text: 50, N 102524 Bolt, hex. head M 10X20 K DIN 933............ 8 | oe
       continuation:
       min_conf: 272
+    claude_page:
+      key: '50'
+      part_no: N 10 252 4
+      description: Bolt, hex. head M 10×20 K DIN 933
+      more: []
+      quantity: '8'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10629,6 +10951,7 @@ rows:
   main_group: '5'
   illustration: '30'
   cross_edition: not_available
+  source: claude_page
 - id: ill30-5-10-22
   edition: vw-tpl-1963-08
   printed_page: 5-10
@@ -10694,8 +11017,7 @@ rows:
       unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - two_of_three_readings
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -10714,7 +11036,7 @@ rows:
   marker:
   part_no: 211 511 245
   part_no_norm: '211511245'
-  description: Rubber bush - Spring plate hub
+  description: Rubber bush – Spring plate hub
   quantity: '4'
   applicability:
   applicability_inline: false
@@ -10771,6 +11093,14 @@ rows:
       text: 52211511 245 Rubber bush — Spring plete hub ................ 4
       continuation:
       min_conf: 387
+    claude_page:
+      key: '52'
+      part_no: 211 511 245
+      description: Rubber bush – Spring plate hub
+      more: []
+      quantity: '4'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10781,6 +11111,7 @@ rows:
   main_group: '5'
   illustration: '30'
   cross_edition: not_available
+  source: claude_page
 - id: ill30-5-10-23
   edition: vw-tpl-1963-08
   printed_page: 5-10

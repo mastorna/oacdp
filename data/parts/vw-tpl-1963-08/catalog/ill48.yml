@@ -148,10 +148,6 @@ positions:
   label: Key 58
   key: 58
   status: suggested
-- id: ill48-k65
-  label: Key 65
-  key: 65
-  status: suggested
 rows:
 - id: ill48-8-129-01
   edition: vw-tpl-1963-08
@@ -165,7 +161,7 @@ rows:
   part_no_norm: 271887021B
   description: Portable seat with backrest and head support
   quantity: '1'
-  applicability: 8/58 - 009 grey 58 - 80, 94
+  applicability: 8/58 – 009 grey 58 – 80, 94
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -220,12 +216,18 @@ rows:
       text: 1 271 887 021 8B| Portable seat with backrest and head support .... 1 271
       continuation: 8/58 - 009 grey 58 - 20, 94
       min_conf: 351
-  disagreements:
-  - applicability
-  confidence: needs checking
-  confidence_reasons:
-  - applicability_differs
-  - colour_date_lines
+    claude_page:
+      key: '1'
+      part_no: 271 887 021 B
+      description: Portable seat with backrest and head support
+      more:
+      - 8/58 – 009 grey 58 – 80, 94
+      quantity: '1'
+      type_and_model: '271'
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -233,6 +235,7 @@ rows:
   main_group: '8'
   illustration: '48'
   cross_edition: not_available
+  source: claude_page
 - id: ill48-8-129-02
   edition: vw-tpl-1963-08
   printed_page: 8-129
@@ -243,7 +246,7 @@ rows:
   marker:
   part_no: 271 887 159 A
   part_no_norm: 271887159A
-  description: End piece - Portable seal handle
+  description: End piece – Portable seat handle
   quantity: '6'
   applicability:
   applicability_inline: false
@@ -300,10 +303,17 @@ rows:
       text: 2 271 887159 A | End piece ~— Portable seat handle ............... 6 271-274
       continuation:
       min_conf: 357
+    claude_page:
+      key: '2'
+      part_no: 271 887 159 A
+      description: End piece – Portable seat handle
+      more: []
+      quantity: '6'
+      type_and_model: 271-274
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -311,6 +321,7 @@ rows:
   main_group: '8'
   illustration: '48'
   cross_edition: not_available
+  source: claude_page
 - id: ill48-8-129-03
   edition: vw-tpl-1963-08
   printed_page: 8-129
@@ -323,7 +334,7 @@ rows:
   part_no_norm: 271887051B
   description: Folding seat with backrest
   quantity: '1'
-  applicability: 8/58 ~ 009 grey 58 ~ so, 94
+  applicability: 8/58 – 009 grey 58 – 80, 94
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -378,10 +389,18 @@ rows:
       text: 3 271 887051 B | Folding seat with backrest ................-000. 1 271-274
       continuation: 8/58 - 009 grey 58 ~ 30, 94
       min_conf: 353
+    claude_page:
+      key: '3'
+      part_no: 271 887 051 B
+      description: Folding seat with backrest
+      more:
+      - 8/58 – 009 grey 58 – 80, 94
+      quantity: '1'
+      type_and_model: 271-274
+      unsure: ''
   disagreements: []
-  confidence: needs checking
-  confidence_reasons:
-  - colour_date_lines
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -389,7 +408,8 @@ rows:
   main_group: '8'
   illustration: '48'
   cross_edition: not_available
-- id: ill48-8-129-04
+  source: claude_page
+- id: ill48-8-129-05
   edition: vw-tpl-1963-08
   printed_page: 8-129
   pdf_page: 554
@@ -397,72 +417,23 @@ rows:
   key:
   key_prefix:
   marker:
-  part_no: '009'
-  part_no_norm: '009'
-  description: grey 58 - 80,
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill48-k3
-  position_status: suggested
-  bbox_px:
-  - 463
-  - 964
-  - 2422
-  - 1048
-  bbox_source: pdf_text
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: '009'
-      description: grey 58 - 80,
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 8/58 009 grey 58 - 80, 94
-      continuation:
-      min_conf: 518
-    tesseract:
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - only_text_layer
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '8'
-  illustration: '48'
-  cross_edition: not_available
-- id: ill48-8-129-05
-  edition: vw-tpl-1963-08
-  printed_page: 8-129
-  pdf_page: 554
-  row_order: 5
-  key:
-  key_prefix:
-  marker:
   part_no: 271 887 065 A
   part_no_norm: 271887065A
-  description: Emergency seal
+  description: Emergency seat
   quantity: '1'
-  applicability: from Chassis No. 511 713 up lo 276 026 336
+  applicability: |-
+    from Chassis No. 511 713 up to 276 026 336
+    8/58 – 10/65 009 grey 58 – 80, 94
   applicability_inline: false
   chassis_from:
     printed: 511 713
     seq: 511713
     format: 6-digit
   chassis_to:
+    printed: 276 026 336
+    seq:
+    format: 9-digit
+    note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
   chassis_ranges:
   option_codes: []
   type_and_model: 271-274
@@ -518,10 +489,19 @@ rows:
         from Chassis No. 511 713 up to 276 026 336
         8/58 ~ 10/65 - 009 grey 58 ~ 50, 9
       min_conf: 354
+    claude_page:
+      key: "–"
+      part_no: 271 887 065 A
+      description: Emergency seat
+      more:
+      - from Chassis No. 511 713 up to 276 026 336
+      - 8/58 – 10/65 009 grey 58 – 80, 94
+      quantity: '1'
+      type_and_model: 271-274
+      unsure: ''
   disagreements: []
-  confidence: needs checking
-  confidence_reasons:
-  - colour_date_lines
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -529,94 +509,48 @@ rows:
   main_group: '8'
   illustration: '48'
   cross_edition: not_available
-- id: ill48-8-129-06
-  edition: vw-tpl-1963-08
-  printed_page: 8-129
-  pdf_page: 554
-  row_order: 6
-  key:
-  key_prefix:
-  marker:
-  part_no: 10165 009
-  part_no_norm: '10165009'
-  description: grey 58 - 80,
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill48-k3
-  position_status: suggested
-  bbox_px:
-  - 465
-  - 1153
-  - 2422
-  - 1239
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 10165 009
-      description: grey 58 - 80,
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 8/58 10165 009 grey 58 - 80, 94
-      continuation:
-      min_conf: 519
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: '009'
-      description: grey 58 ~ so,
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 8/58 10/85 009 grey 58 ~ so, 94
-      continuation:
-      min_conf: 519
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '8'
-  illustration: '48'
-  cross_edition: not_available
+  source: claude_page
 - id: ill48-8-129-07
   edition: vw-tpl-1963-08
   printed_page: 8-129
   pdf_page: 554
-  row_order: 7
+  row_order: 5
   key: 4
   key_prefix:
   marker:
   part_no: 271 887 065 B
   part_no_norm: 271887065B
-  description: Emergency seal
+  description: Emergency seat
   quantity: '1'
-  applicability: from Chassis No. 276 026 337
+  applicability: |-
+    from Chassis No. 276 026 337
+    11/65 – 009 grey 58 – 80, 94
+    For installation in vehicles from Chassis No. 511 713 up to 276 026 336 the following parts are additionally required:
+    271 887 673 A Bracket, left
+    271 887 674 A Bracket, right
   applicability_inline: false
   chassis_from:
-    printed: 276 026 337
-    seq:
-    format: 9-digit
-    note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
   chassis_to:
   chassis_ranges:
+  - text: from Chassis No. 276 026 337
+    quantity: '1'
+    chassis_from:
+      printed: 276 026 337
+      seq:
+      format: 9-digit
+      note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
+    chassis_to:
+  - text: 'For installation in vehicles from Chassis No. 511 713 up to 276 026 336 the following parts are additionally required:'
+    quantity: '1'
+    chassis_from:
+      printed: 511 713
+      seq: 511713
+      format: 6-digit
+    chassis_to:
+      printed: 276 026 336
+      seq:
+      format: 9-digit
+      note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
   option_codes: []
   type_and_model: 271-274
   position: ill48-k4
@@ -687,157 +621,19 @@ rows:
         from Chassis No. 511 713 up to 276 026 336
         the following parts are additionally required:
       min_conf: 352
-  disagreements:
-  - applicability
-  confidence: needs checking
-  confidence_reasons:
-  - applicability_differs
-  - colour_date_lines
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '8'
-  illustration: '48'
-  cross_edition: not_available
-- id: ill48-8-129-08
-  edition: vw-tpl-1963-08
-  printed_page: 8-129
-  pdf_page: 554
-  row_order: 8
-  key:
-  key_prefix:
-  marker:
-  part_no: 11165  009
-  part_no_norm: '11165009'
-  description: grey 58 - 80,
-  quantity:
-  applicability: |-
-    For installation in vehicles
-    from Chassis No. 511 713 up to 276 026 336
-    the following parts are additionally required:
-  applicability_inline: false
-  chassis_from:
-    printed: 511 713
-    seq: 511713
-    format: 6-digit
-  chassis_to:
-    printed: 276 026 336
-    seq:
-    format: 9-digit
-    note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill48-k4
-  position_status: suggested
-  bbox_px:
-  - 451
-  - 1348
-  - 2422
-  - 1566
-  bbox_source: pdf_text
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 11165  009
-      description: grey 58 - 80,
-      quantity:
-      applicability: |-
-        For installation in vehicles
-        from Chassis No. 511 713 up to 276 026 336
-        the following parts are additionally required:
-      applicability_inline: false
-      type_and_model:
-      text: 11165 - 009 grey 58 - 80, 94
-      continuation: |-
-        For installation in vehicles
-        from Chassis No. 511 713 up to 276 026 336
-        the following parts are additionally required:
-      min_conf: 512
-    tesseract:
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - only_text_layer
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '8'
-  illustration: '48'
-  cross_edition: not_available
-- id: ill48-8-129-09
-  edition: vw-tpl-1963-08
-  printed_page: 8-129
-  pdf_page: 554
-  row_order: 9
-  key:
-  key_prefix:
-  marker:
-  part_no: 271 887 673 A
-  part_no_norm: 271887673A
-  description: Bracket, left
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill48-k4
-  position_status: suggested
-  bbox_px:
-  - 759
-  - 1530
-  - 2422
-  - 1615
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 271 887 673 A
-      description: Bracket, left
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 271 887 673 A Bracket, left
-      continuation:
-      min_conf: 816
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 271 887 673A
-      description: Bracket, left
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 271 887 673A Bracket, left
-      continuation:
-      min_conf: 816
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: 271 887 673
-      description: A_ Bracket, left
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 271 887 673 A_ Bracket, left
-      continuation:
-      min_conf: 816
+    claude_page:
+      key: '4'
+      part_no: 271 887 065 B
+      description: Emergency seat
+      more:
+      - from Chassis No. 276 026 337
+      - 11/65 – 009 grey 58 – 80, 94
+      - 'For installation in vehicles from Chassis No. 511 713 up to 276 026 336 the following parts are additionally required:'
+      - 271 887 673 A Bracket, left
+      - 271 887 674 A Bracket, right
+      quantity: '1'
+      type_and_model: 271-274
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -848,94 +644,18 @@ rows:
   main_group: '8'
   illustration: '48'
   cross_edition: not_available
-- id: ill48-8-129-10
-  edition: vw-tpl-1963-08
-  printed_page: 8-129
-  pdf_page: 554
-  row_order: 10
-  key:
-  key_prefix:
-  marker:
-  part_no: 271 887 674 A
-  part_no_norm: 271887674A
-  description: Bracket, right
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill48-k4
-  position_status: suggested
-  bbox_px:
-  - 760
-  - 1574
-  - 2422
-  - 1662
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 271887674 A
-      description: Bracket, right
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 271887674 A Bracket, right
-      continuation:
-      min_conf: 890
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 271 887 674A
-      description: Bracket, right
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 271 887 674A Bracket, right
-      continuation:
-      min_conf: 816
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: 271 887 674A
-      description: Bracket, right
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 271 887 674A Bracket, right
-      continuation:
-      min_conf: 816
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '8'
-  illustration: '48'
-  cross_edition: not_available
+  source: claude_page
 - id: ill48-8-129-11
   edition: vw-tpl-1963-08
   printed_page: 8-129
   pdf_page: 554
-  row_order: 11
+  row_order: 6
   key:
   key_prefix:
   marker:
   part_no: 271 887 245
   part_no_norm: '271887245'
-  description: Roller 18 mm dia. Portable seat
+  description: Roller 18 mm dia. – Portable seat
   quantity: '4'
   applicability: up to Chassis No. 493 000
   applicability_inline: false
@@ -995,6 +715,15 @@ rows:
       text: "~ 271 887 245 Roller 18 mm dia. -- Portable seat .............. 4 271-274"
       continuation: up to Chassis No, 493 000
       min_conf: 353
+    claude_page:
+      key: "–"
+      part_no: 271 887 245
+      description: Roller 18 mm dia. – Portable seat
+      more:
+      - up to Chassis No. 493 000
+      quantity: '4'
+      type_and_model: 271-274
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1005,17 +734,18 @@ rows:
   main_group: '8'
   illustration: '48'
   cross_edition: not_available
+  source: claude_page
 - id: ill48-8-129-12
   edition: vw-tpl-1963-08
   printed_page: 8-129
   pdf_page: 554
-  row_order: 12
+  row_order: 7
   key: 5
   key_prefix:
   marker:
   part_no: 111 881 251
   part_no_norm: '111881251'
-  description: Knob for ·locking lever
+  description: Knob for locking lever
   quantity: '1'
   applicability: 466 silver beige
   applicability_inline: false
@@ -1072,10 +802,18 @@ rows:
       text: 5 111 881 251 Knob for locking lever ............02.ee eee 1 271-274
       continuation: A466 silver beige
       min_conf: 352
+    claude_page:
+      key: '5'
+      part_no: 111 881 251
+      description: Knob for locking lever
+      more:
+      - 466 silver beige
+      quantity: '1'
+      type_and_model: 271-274
+      unsure: ''
   disagreements: []
-  confidence: needs checking
-  confidence_reasons:
-  - colour_date_lines
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1083,17 +821,18 @@ rows:
   main_group: '8'
   illustration: '48'
   cross_edition: not_available
+  source: claude_page
 - id: ill48-8-129-13
   edition: vw-tpl-1963-08
   printed_page: 8-129
   pdf_page: 554
-  row_order: 13
+  row_order: 8
   key:
   key_prefix:
   marker:
   part_no: 113 881 247
   part_no_norm: '113881247'
-  description: Retainer - Knob 111 881 251
+  description: Retainer – Knob 111 881 251
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -1150,6 +889,14 @@ rows:
       text: "~_ 113 881 247 Refainer — Knob 111 881 251 .................. 1 271-274"
       continuation:
       min_conf: 351
+    claude_page:
+      key: "–"
+      part_no: 113 881 247
+      description: Retainer – Knob 111 881 251
+      more: []
+      quantity: '1'
+      type_and_model: 271-274
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1160,19 +907,20 @@ rows:
   main_group: '8'
   illustration: '48'
   cross_edition: not_available
+  source: claude_page
 - id: ill48-8-129-14
   edition: vw-tpl-1963-08
   printed_page: 8-129
   pdf_page: 554
-  row_order: 14
+  row_order: 9
   key: 6
   key_prefix:
   marker:
   part_no: 271 887 661 A
   part_no_norm: 271887661A
-  description: Backrest Emergency seat
+  description: Backrest – Emergency seat
   quantity: '1'
-  applicability:
+  applicability: 8/58 – 009 grey 58 – 80, 94
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -1227,10 +975,18 @@ rows:
       text: 6 271 887 661A | Backrest - Emergency seat .......... ccc ce nees 71 271-274
       continuation: 8/58 - 009 grey 58 - a0, 14
       min_conf: 353
+    claude_page:
+      key: '6'
+      part_no: 271 887 661 A
+      description: Backrest – Emergency seat
+      more:
+      - 8/58 – 009 grey 58 – 80, 94
+      quantity: '1'
+      type_and_model: 271-274
+      unsure: ''
   disagreements: []
-  confidence: needs checking
-  confidence_reasons:
-  - colour_date_lines
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1238,84 +994,18 @@ rows:
   main_group: '8'
   illustration: '48'
   cross_edition: not_available
-- id: ill48-8-129-15
-  edition: vw-tpl-1963-08
-  printed_page: 8-129
-  pdf_page: 554
-  row_order: 15
-  key:
-  key_prefix:
-  marker:
-  part_no: 8158  009
-  part_no_norm: '8158009'
-  description: grey 58 - so.
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill48-k6
-  position_status: suggested
-  bbox_px:
-  - 463
-  - 2124
-  - 2422
-  - 2209
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 8158  009
-      description: grey 58 - so.
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 8158 - 009 grey 58 - so. 94
-      continuation:
-      min_conf: 517
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: '009'
-      description: grey 58 - a0,
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 8/58 009 grey 58 - a0, 94
-      continuation:
-      min_conf: 517
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '8'
-  illustration: '48'
-  cross_edition: not_available
+  source: claude_page
 - id: ill48-8-129-16
   edition: vw-tpl-1963-08
   printed_page: 8-129
   pdf_page: 554
-  row_order: 16
+  row_order: 10
   key:
   key_prefix:
   marker:
   part_no: 271 887 673
   part_no_norm: '271887673'
-  description: Bracket, left - Emergency seat 271 887 065 A
+  description: Bracket, left – Emergency seat 271 887 065 A
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -1372,6 +1062,14 @@ rows:
       text: _ 271 887 673 Bracket, left - Emergency seat 271 887 065A ..... 1 271-274
       continuation:
       min_conf: 354
+    claude_page:
+      key: "–"
+      part_no: 271 887 673
+      description: Bracket, left – Emergency seat 271 887 065 A
+      more: []
+      quantity: '1'
+      type_and_model: 271-274
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1382,17 +1080,18 @@ rows:
   main_group: '8'
   illustration: '48'
   cross_edition: not_available
+  source: claude_page
 - id: ill48-8-129-17
   edition: vw-tpl-1963-08
   printed_page: 8-129
   pdf_page: 554
-  row_order: 17
+  row_order: 11
   key:
   key_prefix:
   marker:
   part_no: 271 887 673 A
   part_no_norm: 271887673A
-  description: Bracket, left - Emergency seat 271 887 065 B
+  description: Bracket, left – Emergency seat 271 887 065 B
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -1449,6 +1148,14 @@ rows:
       text: "- 271 887673 A | Bracket, left - Emergency seat 271 887 065B ..... 1 271-274"
       continuation:
       min_conf: 354
+    claude_page:
+      key: "–"
+      part_no: 271 887 673 A
+      description: Bracket, left – Emergency seat 271 887 065 B
+      more: []
+      quantity: '1'
+      type_and_model: 271-274
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1459,17 +1166,18 @@ rows:
   main_group: '8'
   illustration: '48'
   cross_edition: not_available
+  source: claude_page
 - id: ill48-8-129-18
   edition: vw-tpl-1963-08
   printed_page: 8-129
   pdf_page: 554
-  row_order: 18
+  row_order: 12
   key:
   key_prefix:
   marker:
   part_no: 271 887 674
   part_no_norm: '271887674'
-  description: Bracket, right - Emergency seat 271 887 065 A
+  description: Bracket, right – Emergency seat 271 887 065 A
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -1526,6 +1234,14 @@ rows:
       text: "- 271 887 674 Bracket, right - Emergency seat 271 887 065A .... 1 271-274"
       continuation:
       min_conf: 352
+    claude_page:
+      key: "–"
+      part_no: 271 887 674
+      description: Bracket, right – Emergency seat 271 887 065 A
+      more: []
+      quantity: '1'
+      type_and_model: 271-274
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1536,21 +1252,20 @@ rows:
   main_group: '8'
   illustration: '48'
   cross_edition: not_available
+  source: claude_page
 - id: ill48-8-129-19
   edition: vw-tpl-1963-08
   printed_page: 8-129
   pdf_page: 554
-  row_order: 19
+  row_order: 13
   key: 7
   key_prefix:
   marker:
   part_no: 271 887 674 A
   part_no_norm: 271887674A
-  description: Bracket, right - Emergency seat 271 887 065 B
+  description: Bracket, right – Emergency seat 271 887 065 B
   quantity: '1'
-  applicability: |-
-    ' E "
-    oi
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -1609,6 +1324,14 @@ rows:
       text: 7 271 887 674A | Bracket, right — Emergency seat 271 887065B.... 1 271-274
       continuation:
       min_conf: 353
+    claude_page:
+      key: '7'
+      part_no: 271 887 674 A
+      description: Bracket, right – Emergency seat 271 887 065 B
+      more: []
+      quantity: '1'
+      type_and_model: 271-274
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1619,11 +1342,12 @@ rows:
   main_group: '8'
   illustration: '48'
   cross_edition: not_available
+  source: claude_page
 - id: ill48-8-129-20
   edition: vw-tpl-1963-08
   printed_page: 8-129
   pdf_page: 554
-  row_order: 20
+  row_order: 14
   key: 8
   key_prefix:
   marker:
@@ -1631,7 +1355,7 @@ rows:
   part_no_norm: '271887675'
   description: Securing plate
   quantity: '2'
-  applicability: ",, .5 ."
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -1686,6 +1410,14 @@ rows:
       text: 8 271 887 675 Securing plate ........ ccc ee cece tenet e eee 2 271-274
       continuation:
       min_conf: 352
+    claude_page:
+      key: '8'
+      part_no: 271 887 675
+      description: Securing plate
+      more: []
+      quantity: '2'
+      type_and_model: 271-274
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1696,11 +1428,12 @@ rows:
   main_group: '8'
   illustration: '48'
   cross_edition: not_available
+  source: claude_page
 - id: ill48-8-129-21
   edition: vw-tpl-1963-08
   printed_page: 8-129
   pdf_page: 554
-  row_order: 21
+  row_order: 15
   key:
   key_prefix:
   marker:
@@ -1708,7 +1441,7 @@ rows:
   part_no_norm: '271887679'
   description: Reinforcement, left
   quantity: '1'
-  applicability: it
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -1763,6 +1496,14 @@ rows:
       text: _ 271 887 679 Reinforcement, left ............ 0. ce cencecswees 1 271-274
       continuation:
       min_conf: 353
+    claude_page:
+      key: "–"
+      part_no: 271 887 679
+      description: Reinforcement, left
+      more: []
+      quantity: '1'
+      type_and_model: 271-274
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1773,11 +1514,12 @@ rows:
   main_group: '8'
   illustration: '48'
   cross_edition: not_available
+  source: claude_page
 - id: ill48-8-129-22
   edition: vw-tpl-1963-08
   printed_page: 8-129
   pdf_page: 554
-  row_order: 22
+  row_order: 16
   key: 9
   key_prefix:
   marker:
@@ -1840,6 +1582,14 @@ rows:
       text: 9 271 887 680 Reinforcement, right ......... 0.2.00 ceee cee eeee 1 271-274
       continuation:
       min_conf: 354
+    claude_page:
+      key: '9'
+      part_no: 271 887 680
+      description: Reinforcement, right
+      more: []
+      quantity: '1'
+      type_and_model: 271-274
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1850,17 +1600,18 @@ rows:
   main_group: '8'
   illustration: '48'
   cross_edition: not_available
+  source: claude_page
 - id: ill48-8-129-23
   edition: vw-tpl-1963-08
   printed_page: 8-129
   pdf_page: 554
-  row_order: 23
+  row_order: 17
   key: 10
   key_prefix:
   marker:
   part_no: N 10 242 5
   part_no_norm: N102425
-  description: Bolt, hex. head M 8X25 DIN 933 galvanized
+  description: Bolt, hex. head M 8×25 DIN 933 galvanized
   quantity: '4'
   applicability:
   applicability_inline: false
@@ -1917,6 +1668,14 @@ rows:
       text: 10 N 102425 Bolt, hex. head M 8X 25 DIN 933 galvanized ..... 4 271-274
       continuation:
       min_conf: 346
+    claude_page:
+      key: '10'
+      part_no: N 10 242 5
+      description: Bolt, hex. head M 8×25 DIN 933 galvanized
+      more: []
+      quantity: '4'
+      type_and_model: 271-274
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1927,17 +1686,18 @@ rows:
   main_group: '8'
   illustration: '48'
   cross_edition: not_available
+  source: claude_page
 - id: ill48-8-129-24
   edition: vw-tpl-1963-08
   printed_page: 8-129
   pdf_page: 554
-  row_order: 24
+  row_order: 18
   key: 11
   key_prefix:
   marker:
   part_no: N 12 241 2
   part_no_norm: N122412
-  description: Spring washer B 8 X 15 DIN 137 galvanized
+  description: Spring washer B 8×15 DIN 137 galvanized
   quantity: '4'
   applicability:
   applicability_inline: false
@@ -1994,6 +1754,14 @@ rows:
       text: 11 N 12 241 2 Spring washer B 8X15 DIN 137 galvanized ...... 4 271-274
       continuation:
       min_conf: 342
+    claude_page:
+      key: '11'
+      part_no: N 12 241 2
+      description: Spring washer B 8×15 DIN 137 galvanized
+      more: []
+      quantity: '4'
+      type_and_model: 271-274
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2004,6 +1772,427 @@ rows:
   main_group: '8'
   illustration: '48'
   cross_edition: not_available
+  source: claude_page
+- id: ill48-8-129-04
+  edition: vw-tpl-1963-08
+  printed_page: 8-129
+  pdf_page: 554
+  row_order: 19
+  key:
+  key_prefix:
+  marker:
+  part_no: '009'
+  part_no_norm: '009'
+  description: grey 58 - 80,
+  quantity:
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill48-k11
+  position_status: suggested
+  bbox_px:
+  - 463
+  - 964
+  - 2422
+  - 1048
+  bbox_source: pdf_text
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: '009'
+      description: grey 58 - 80,
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 8/58 009 grey 58 - 80, 94
+      continuation:
+      min_conf: 518
+    tesseract:
+  disagreements:
+  - part_no
+  confidence: needs checking
+  confidence_reasons:
+  - only_text_layer
+  - bad_shape
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '48'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
+- id: ill48-8-129-06
+  edition: vw-tpl-1963-08
+  printed_page: 8-129
+  pdf_page: 554
+  row_order: 20
+  key:
+  key_prefix:
+  marker:
+  part_no: 10165 009
+  part_no_norm: '10165009'
+  description: grey 58 - 80,
+  quantity:
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill48-k11
+  position_status: suggested
+  bbox_px:
+  - 465
+  - 1153
+  - 2422
+  - 1239
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 10165 009
+      description: grey 58 - 80,
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 8/58 10165 009 grey 58 - 80, 94
+      continuation:
+      min_conf: 519
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: '009'
+      description: grey 58 ~ so,
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 8/58 10/85 009 grey 58 ~ so, 94
+      continuation:
+      min_conf: 519
+  disagreements:
+  - part_no
+  confidence: needs checking
+  confidence_reasons:
+  - part_no_differs
+  - bad_shape
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '48'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
+- id: ill48-8-129-08
+  edition: vw-tpl-1963-08
+  printed_page: 8-129
+  pdf_page: 554
+  row_order: 21
+  key:
+  key_prefix:
+  marker:
+  part_no: 11165  009
+  part_no_norm: '11165009'
+  description: grey 58 - 80,
+  quantity:
+  applicability: |-
+    For installation in vehicles
+    from Chassis No. 511 713 up to 276 026 336
+    the following parts are additionally required:
+  applicability_inline: false
+  chassis_from:
+    printed: 511 713
+    seq: 511713
+    format: 6-digit
+  chassis_to:
+    printed: 276 026 336
+    seq:
+    format: 9-digit
+    note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill48-k11
+  position_status: suggested
+  bbox_px:
+  - 451
+  - 1348
+  - 2422
+  - 1566
+  bbox_source: pdf_text
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 11165  009
+      description: grey 58 - 80,
+      quantity:
+      applicability: |-
+        For installation in vehicles
+        from Chassis No. 511 713 up to 276 026 336
+        the following parts are additionally required:
+      applicability_inline: false
+      type_and_model:
+      text: 11165 - 009 grey 58 - 80, 94
+      continuation: |-
+        For installation in vehicles
+        from Chassis No. 511 713 up to 276 026 336
+        the following parts are additionally required:
+      min_conf: 512
+    tesseract:
+  disagreements:
+  - part_no
+  confidence: needs checking
+  confidence_reasons:
+  - only_text_layer
+  - bad_shape
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '48'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
+- id: ill48-8-129-09
+  edition: vw-tpl-1963-08
+  printed_page: 8-129
+  pdf_page: 554
+  row_order: 22
+  key:
+  key_prefix:
+  marker:
+  part_no: 271 887 673 A
+  part_no_norm: 271887673A
+  description: Bracket, left
+  quantity:
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill48-k11
+  position_status: suggested
+  bbox_px:
+  - 759
+  - 1530
+  - 2422
+  - 1615
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 271 887 673 A
+      description: Bracket, left
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 271 887 673 A Bracket, left
+      continuation:
+      min_conf: 816
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 271 887 673A
+      description: Bracket, left
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 271 887 673A Bracket, left
+      continuation:
+      min_conf: 816
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 271 887 673
+      description: A_ Bracket, left
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 271 887 673 A_ Bracket, left
+      continuation:
+      min_conf: 816
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '48'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
+- id: ill48-8-129-10
+  edition: vw-tpl-1963-08
+  printed_page: 8-129
+  pdf_page: 554
+  row_order: 23
+  key:
+  key_prefix:
+  marker:
+  part_no: 271 887 674 A
+  part_no_norm: 271887674A
+  description: Bracket, right
+  quantity:
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill48-k11
+  position_status: suggested
+  bbox_px:
+  - 760
+  - 1574
+  - 2422
+  - 1662
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 271887674 A
+      description: Bracket, right
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 271887674 A Bracket, right
+      continuation:
+      min_conf: 890
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 271 887 674A
+      description: Bracket, right
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 271 887 674A Bracket, right
+      continuation:
+      min_conf: 816
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 271 887 674A
+      description: Bracket, right
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 271 887 674A Bracket, right
+      continuation:
+      min_conf: 816
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '48'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
+- id: ill48-8-129-15
+  edition: vw-tpl-1963-08
+  printed_page: 8-129
+  pdf_page: 554
+  row_order: 24
+  key:
+  key_prefix:
+  marker:
+  part_no: 8158  009
+  part_no_norm: '8158009'
+  description: grey 58 - so.
+  quantity:
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill48-k11
+  position_status: suggested
+  bbox_px:
+  - 463
+  - 2124
+  - 2422
+  - 2209
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 8158  009
+      description: grey 58 - so.
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 8158 - 009 grey 58 - so. 94
+      continuation:
+      min_conf: 517
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: '009'
+      description: grey 58 - a0,
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 8/58 009 grey 58 - a0, 94
+      continuation:
+      min_conf: 517
+  disagreements:
+  - part_no
+  confidence: needs checking
+  confidence_reasons:
+  - part_no_differs
+  - bad_shape
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '48'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill48-8-130-01
   edition: vw-tpl-1963-08
   printed_page: 8-130
@@ -2466,11 +2655,326 @@ rows:
   main_group: '8'
   illustration: '48'
   cross_edition: not_available
-- id: ill48-8-131-01
+- id: ill48-8-131-r01
   edition: vw-tpl-1963-08
   printed_page: 8-131
   pdf_page: 556
   row_order: 1
+  key:
+  key_prefix:
+  marker:
+  part_no: H 108 10
+  part_no_norm: H10810
+  description: 'Head lining: beige – 76, 77'
+  quantity: 1 length
+  applicability: 3/53 – 7/58
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill48-k15
+  position_status: suggested
+  bbox_px:
+  bbox_source:
+  readings:
+    claude_page:
+      key: ''
+      part_no: H 108 10
+      description: 'Head lining: beige – 76, 77'
+      more:
+      - 3/53 – 7/58
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '48'
+  cross_edition: not_available
+  source: claude_page
+- id: ill48-8-131-r02
+  edition: vw-tpl-1963-08
+  printed_page: 8-131
+  pdf_page: 556
+  row_order: 2
+  key:
+  key_prefix:
+  marker:
+  part_no: H 110 16
+  part_no_norm: H11016
+  description: 'Head lining: brown-beige'
+  quantity: 1 length
+  applicability: 6/51 – 2/55
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill48-k15
+  position_status: suggested
+  bbox_px:
+  bbox_source:
+  readings:
+    claude_page:
+      key: ''
+      part_no: H 110 16
+      description: 'Head lining: brown-beige'
+      more:
+      - 6/51 – 2/55
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '48'
+  cross_edition: not_available
+  source: claude_page
+- id: ill48-8-131-r03
+  edition: vw-tpl-1963-08
+  printed_page: 8-131
+  pdf_page: 556
+  row_order: 3
+  key:
+  key_prefix:
+  marker:
+  part_no: H 123 10
+  part_no_norm: H12310
+  description: 'Head lining: light beige – 76'
+  quantity: 1 length
+  applicability: 8/58 – 3/61
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill48-k15
+  position_status: suggested
+  bbox_px:
+  bbox_source:
+  readings:
+    claude_page:
+      key: ''
+      part_no: H 123 10
+      description: 'Head lining: light beige – 76'
+      more:
+      - 8/58 – 3/61
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '48'
+  cross_edition: not_available
+  source: claude_page
+- id: ill48-8-131-r04
+  edition: vw-tpl-1963-08
+  printed_page: 8-131
+  pdf_page: 556
+  row_order: 4
+  key:
+  key_prefix:
+  marker:
+  part_no: H 124 10
+  part_no_norm: H12410
+  description: 'Head lining: light grey – 77'
+  quantity: 1 length
+  applicability: 8/58 – 3/61
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill48-k15
+  position_status: suggested
+  bbox_px:
+  bbox_source:
+  readings:
+    claude_page:
+      key: ''
+      part_no: H 124 10
+      description: 'Head lining: light grey – 77'
+      more:
+      - 8/58 – 3/61
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '48'
+  cross_edition: not_available
+  source: claude_page
+- id: ill48-8-131-04
+  edition: vw-tpl-1963-08
+  printed_page: 8-131
+  pdf_page: 556
+  row_order: 5
+  key:
+  key_prefix:
+  marker:
+  part_no: H 125 10
+  part_no_norm: H12510
+  description: 'Head lining: ice blue – 81'
+  quantity: 1 length
+  applicability: 4/61 – 7/64
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill48-k15
+  position_status: suggested
+  bbox_px:
+  - 322
+  - 2944
+  - 2422
+  - 3041
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 125 10
+      description: ic@ blue wa)
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: al61 = 7/64 H 125 10 ic@ blue wa) 2... ee eee eee eee eee ee eee ee enee 1 length
+      continuation:
+      min_conf: 375
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 125 10
+      description: ic@ bluG~
+      quantity:
+      - '1'
+      - '1'
+      applicability: 4/61 - 7/64 -H126 10 Silver beige = 75,00 1.1... esc cence ee eeaenevcneaaas
+      applicability_inline: false
+      type_and_model: a
+      text: A[61 ~ 7/84 H 125 10 ic@ bluG~ 81... eee cece pee ee eee eeneneeee 1 length a
+      continuation: 4/61 - 7/64 -H126 10 Silver beige = 75,00 1.1... esc cence ee eeaenevcneaaas 1 length
+      min_conf: 375
+    claude_page:
+      key: ''
+      part_no: H 125 10
+      description: 'Head lining: ice blue – 81'
+      more:
+      - 4/61 – 7/64
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '48'
+  cross_edition: not_available
+  source: claude_page
+- id: ill48-8-131-05
+  edition: vw-tpl-1963-08
+  printed_page: 8-131
+  pdf_page: 556
+  row_order: 6
+  key:
+  key_prefix:
+  marker:
+  part_no: H 126 10
+  part_no_norm: H12610
+  description: 'Head lining: silver beige – 75, 80'
+  quantity: 1 length
+  applicability: 4/61 – 7/64
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill48-k15
+  position_status: suggested
+  bbox_px:
+  - 323
+  - 3022
+  - 2422
+  - 3121
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 126 10
+      description: silver beige = 75,00 1.00
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: A161 ~ 7/64 H 126 10 silver beige = 75,00 1.00... csc cece eee e ease ee enenaes 1 length
+      continuation:
+      min_conf: 375
+    claude_page:
+      key: ''
+      part_no: H 126 10
+      description: 'Head lining: silver beige – 75, 80'
+      more:
+      - 4/61 – 7/64
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '48'
+  cross_edition: not_available
+  source: claude_page
+- id: ill48-8-131-01
+  edition: vw-tpl-1963-08
+  printed_page: 8-131
+  pdf_page: 556
+  row_order: 7
   key:
   key_prefix:
   marker:
@@ -2548,11 +3052,12 @@ rows:
   main_group: '8'
   illustration: '48'
   cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill48-8-131-02
   edition: vw-tpl-1963-08
   printed_page: 8-131
   pdf_page: 556
-  row_order: 2
+  row_order: 8
   key:
   key_prefix:
   marker:
@@ -2635,11 +3140,12 @@ rows:
   main_group: '8'
   illustration: '48'
   cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill48-8-131-03
   edition: vw-tpl-1963-08
   printed_page: 8-131
   pdf_page: 556
-  row_order: 3
+  row_order: 9
   key:
   key_prefix:
   marker:
@@ -2741,137 +3247,1793 @@ rows:
   main_group: '8'
   illustration: '48'
   cross_edition: not_available
-- id: ill48-8-131-04
-  edition: vw-tpl-1963-08
-  printed_page: 8-131
-  pdf_page: 556
-  row_order: 4
-  key:
-  key_prefix:
-  marker:
-  part_no: 125 10
-  part_no_norm: '12510'
-  description: ic@ blue
-  quantity: '1'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill48-k15
-  position_status: suggested
-  bbox_px:
-  - 322
-  - 2944
-  - 2422
-  - 3041
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 125 10
-      description: ic@ blue wa)
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: al61 = 7/64 H 125 10 ic@ blue wa) 2... ee eee eee eee eee ee eee ee enee 1 length
-      continuation:
-      min_conf: 375
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: 125 10
-      description: ic@ bluG~
-      quantity:
-      - '1'
-      - '1'
-      applicability: 4/61 - 7/64 -H126 10 Silver beige = 75,00 1.1... esc cence ee eeaenevcneaaas
-      applicability_inline: false
-      type_and_model: a
-      text: A[61 ~ 7/84 H 125 10 ic@ bluG~ 81... eee cece pee ee eee eeneneeee 1 length a
-      continuation: 4/61 - 7/64 -H126 10 Silver beige = 75,00 1.1... esc cence ee eeaenevcneaaas 1 length
-      min_conf: 375
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - only_tesseract
-  - bad_shape
-  - colour_date_lines
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '8'
-  illustration: '48'
-  cross_edition: not_available
-- id: ill48-8-131-05
-  edition: vw-tpl-1963-08
-  printed_page: 8-131
-  pdf_page: 556
-  row_order: 5
-  key:
-  key_prefix:
-  marker:
-  part_no: 126 10
-  part_no_norm: '12610'
-  description: silver beige = 75,00 1.00
-  quantity: '1'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill48-k15
-  position_status: suggested
-  bbox_px:
-  - 323
-  - 3022
-  - 2422
-  - 3121
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 126 10
-      description: silver beige = 75,00 1.00
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: A161 ~ 7/64 H 126 10 silver beige = 75,00 1.00... csc cece eee e ease ee enenaes 1 length
-      continuation:
-      min_conf: 375
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - only_tesseract
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '8'
-  illustration: '48'
-  cross_edition: not_available
-- id: ill48-8-132-01
+  hidden: no such line on the page (page reading by Claude)
+- id: ill48-8-132-r01
   edition: vw-tpl-1963-08
   printed_page: 8-132
   pdf_page: 557
   row_order: 1
+  key:
+  key_prefix:
+  marker:
+  part_no: K 107 13
+  part_no_norm: K10713
+  description: 'Upholstery leatherette: black'
+  quantity: 1 length
+  applicability: 3/50 – 7/58
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill48-k15
+  position_status: suggested
+  bbox_px:
+  bbox_source:
+  readings:
+    claude_page:
+      key: ''
+      part_no: K 107 13
+      description: 'Upholstery leatherette: black'
+      more:
+      - 3/50 – 7/58
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '48'
+  cross_edition: not_available
+  source: claude_page
+- id: ill48-8-132-r02
+  edition: vw-tpl-1963-08
+  printed_page: 8-132
+  pdf_page: 557
+  row_order: 2
+  key:
+  key_prefix:
+  marker:
+  part_no: K 110 13
+  part_no_norm: K11013
+  description: 'Upholstery leatherette: beige'
+  quantity: 1 length
+  applicability: 3/50 – 2/55
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill48-k15
+  position_status: suggested
+  bbox_px:
+  bbox_source:
+  readings:
+    claude_page:
+      key: ''
+      part_no: K 110 13
+      description: 'Upholstery leatherette: beige'
+      more:
+      - 3/50 – 2/55
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '48'
+  cross_edition: not_available
+  source: claude_page
+- id: ill48-8-132-r03
+  edition: vw-tpl-1963-08
+  printed_page: 8-132
+  pdf_page: 557
+  row_order: 3
+  key:
+  key_prefix:
+  marker:
+  part_no: K 146 13
+  part_no_norm: K14613
+  description: 'Upholstery leatherette: light brown – 76'
+  quantity: 1 length
+  applicability: 3/55 – 7/58
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill48-k15
+  position_status: suggested
+  bbox_px:
+  bbox_source:
+  readings:
+    claude_page:
+      key: ''
+      part_no: K 146 13
+      description: 'Upholstery leatherette: light brown – 76'
+      more:
+      - 3/55 – 7/58
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '48'
+  cross_edition: not_available
+  source: claude_page
+- id: ill48-8-132-r04
+  edition: vw-tpl-1963-08
+  printed_page: 8-132
+  pdf_page: 557
+  row_order: 4
+  key:
+  key_prefix:
+  marker:
+  part_no: K 147 13
+  part_no_norm: K14713
+  description: 'Upholstery leatherette: soft green – 77'
+  quantity: 1 length
+  applicability: 3/55 – 7/58
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill48-k15
+  position_status: suggested
+  bbox_px:
+  bbox_source:
+  readings:
+    claude_page:
+      key: ''
+      part_no: K 147 13
+      description: 'Upholstery leatherette: soft green – 77'
+      more:
+      - 3/55 – 7/58
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '48'
+  cross_edition: not_available
+  source: claude_page
+- id: ill48-8-132-r05
+  edition: vw-tpl-1963-08
+  printed_page: 8-132
+  pdf_page: 557
+  row_order: 5
+  key:
+  key_prefix:
+  marker:
+  part_no: K 148 13
+  part_no_norm: K14813
+  description: 'Upholstery leatherette: light green – 77'
+  quantity: 1 length
+  applicability: 3/55 – 7/58
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill48-k15
+  position_status: suggested
+  bbox_px:
+  bbox_source:
+  readings:
+    claude_page:
+      key: ''
+      part_no: K 148 13
+      description: 'Upholstery leatherette: light green – 77'
+      more:
+      - 3/55 – 7/58
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '48'
+  cross_edition: not_available
+  source: claude_page
+- id: ill48-8-132-r06
+  edition: vw-tpl-1963-08
+  printed_page: 8-132
+  pdf_page: 557
+  row_order: 6
+  key:
+  key_prefix:
+  marker:
+  part_no: K 149 13
+  part_no_norm: K14913
+  description: 'Upholstery leatherette: light beige – 76'
+  quantity: 1 length
+  applicability: 3/55 – 7/58
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill48-k15
+  position_status: suggested
+  bbox_px:
+  bbox_source:
+  readings:
+    claude_page:
+      key: ''
+      part_no: K 149 13
+      description: 'Upholstery leatherette: light beige – 76'
+      more:
+      - 3/55 – 7/58
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '48'
+  cross_edition: not_available
+  source: claude_page
+- id: ill48-8-132-r07
+  edition: vw-tpl-1963-08
+  printed_page: 8-132
+  pdf_page: 557
+  row_order: 7
+  key:
+  key_prefix:
+  marker:
+  part_no: K 206 13
+  part_no_norm: K20613
+  description: 'Upholstery leatherette: dark grey – 77'
+  quantity: 1 length
+  applicability: 8/58 – 2/61
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill48-k15
+  position_status: suggested
+  bbox_px:
+  bbox_source:
+  readings:
+    claude_page:
+      key: ''
+      part_no: K 206 13
+      description: 'Upholstery leatherette: dark grey – 77'
+      more:
+      - 8/58 – 2/61
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '48'
+  cross_edition: not_available
+  source: claude_page
+- id: ill48-8-132-06
+  edition: vw-tpl-1963-08
+  printed_page: 8-132
+  pdf_page: 557
+  row_order: 8
+  key:
+  key_prefix:
+  marker:
+  part_no: K 208 13
+  part_no_norm: K20813
+  description: 'Upholstery leatherette: caramel-brown – 76'
+  quantity: 1 length
+  applicability: 8/58 – 2/61
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill48-k15
+  position_status: suggested
+  bbox_px:
+  - 222
+  - 1087
+  - 2413
+  - 1173
+  bbox_source: pdf_text
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 8158 261 K 20813
+      description: ca,ramel-brown -
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 8158 2/61 K 20813 ca,ramel-brown - 76 •••••••••••••••••••••••••••••• 1 length
+      continuation:
+      min_conf: 275
+    tesseract:
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 208 13
+      description: caramel-brown - 7s cece e canteen erence eee e anes
+      quantity:
+      - '1'
+      - '1'
+      applicability: 8/58 ~ 2/61 K 303 13 blue-grey =77 0... ccc cece ttt eee tenn eet eene
+      applicability_inline: false
+      type_and_model:
+      text: a/5B ~ 2/6) K 208 13 caramel-brown - 7s cece e canteen erence eee e anes 1 length
+      continuation: 8/58 ~ 2/61 K 303 13 blue-grey =77 0... ccc cece ttt eee tenn eet eene 1 length
+      min_conf: 274
+    claude_page:
+      key: ''
+      part_no: K 208 13
+      description: 'Upholstery leatherette: caramel-brown – 76'
+      more:
+      - 8/58 – 2/61
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '48'
+  cross_edition: not_available
+  source: claude_page
+- id: ill48-8-132-r09
+  edition: vw-tpl-1963-08
+  printed_page: 8-132
+  pdf_page: 557
+  row_order: 9
+  key:
+  key_prefix:
+  marker:
+  part_no: K 303 13
+  part_no_norm: K30313
+  description: 'Upholstery leatherette: blue-grey – 77'
+  quantity: 1 length
+  applicability: 8/58 – 2/61
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill48-k15
+  position_status: suggested
+  bbox_px:
+  bbox_source:
+  readings:
+    claude_page:
+      key: ''
+      part_no: K 303 13
+      description: 'Upholstery leatherette: blue-grey – 77'
+      more:
+      - 8/58 – 2/61
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '48'
+  cross_edition: not_available
+  source: claude_page
+- id: ill48-8-132-r10
+  edition: vw-tpl-1963-08
+  printed_page: 8-132
+  pdf_page: 557
+  row_order: 10
+  key:
+  key_prefix:
+  marker:
+  part_no: K 357 13
+  part_no_norm: K35713
+  description: 'Upholstery leatherette: silver beige – 75'
+  quantity: 1 length
+  applicability: 3/61 – 7/63
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill48-k15
+  position_status: suggested
+  bbox_px:
+  bbox_source:
+  readings:
+    claude_page:
+      key: ''
+      part_no: K 357 13
+      description: 'Upholstery leatherette: silver beige – 75'
+      more:
+      - 3/61 – 7/63
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '48'
+  cross_edition: not_available
+  source: claude_page
+- id: ill48-8-132-09
+  edition: vw-tpl-1963-08
+  printed_page: 8-132
+  pdf_page: 557
+  row_order: 11
+  key:
+  key_prefix:
+  marker:
+  part_no: K 358 13
+  part_no_norm: K35813
+  description: 'Upholstery leatherette: soft beige – 76'
+  quantity: 1 length
+  applicability: 8/58 – 2/61
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill48-k15
+  position_status: suggested
+  bbox_px:
+  - 222
+  - 1313
+  - 2413
+  - 1401
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 8158 261 K 35813
+      description: soft beige -
+      quantity:
+      - '1'
+      - '1'
+      applicability: 3/61 - 7/64 K49513 amazon - 81 ••••••••••••••••••••••••••••••••••••
+      applicability_inline: false
+      type_and_model:
+      text: 8158 2/61 K 35813 soft beige - 76 ••••••••••••••••••••••••••••••.••• 1 length
+      continuation: 3/61 - 7/64 K49513 amazon - 81 •••••••••••••••••••••••••••••••••••• 1 length
+      min_conf: 275
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 358 13
+      description: soft beige -~76
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 1 length
+      text: a/58 - 2/61 K 358 13 soft beige -~76 20... eee cee eee eee eee e eee 1 length
+      continuation:
+      min_conf: 276
+    third:
+      key: 58
+      key_prefix:
+      marker:
+      part_no: 358 13
+      description: soft beige =
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 58 - 2/61 K 358 13 soft beige = 76 2... cece cee eee eee ete eens 1 length
+      continuation:
+      min_conf: 276
+    claude_page:
+      key: ''
+      part_no: K 358 13
+      description: 'Upholstery leatherette: soft beige – 76'
+      more:
+      - 8/58 – 2/61
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '48'
+  cross_edition: not_available
+  source: claude_page
+- id: ill48-8-132-10
+  edition: vw-tpl-1963-08
+  printed_page: 8-132
+  pdf_page: 557
+  row_order: 12
+  key:
+  key_prefix:
+  marker:
+  part_no: K 495 13
+  part_no_norm: K49513
+  description: 'Upholstery leatherette: amazon – 81'
+  quantity: 1 length
+  applicability: 3/61 – 7/64
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill48-k15
+  position_status: suggested
+  bbox_px:
+  - 222
+  - 1392
+  - 2413
+  - 1480
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 495 13 AMAZON
+      description: "~B1 oe cece ence eee eee"
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 1 length
+      text: a/ét ~ 7/64 K 495 13 AMAZON ~B1 oe cece ence eee eee ene ee en eeeee 1 length
+      continuation:
+      min_conf: 274
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 495 13 AMAZON
+      description: "~B1 oo cece eee eee eee e nee ee eenes"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 9/61 = 7/64 K 495 13 AMAZON ~B1 oo cece eee eee eee e nee ee eenes 1 length
+      continuation:
+      min_conf: 274
+    claude_page:
+      key: ''
+      part_no: K 495 13
+      description: 'Upholstery leatherette: amazon – 81'
+      more:
+      - 3/61 – 7/64
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '48'
+  cross_edition: not_available
+  source: claude_page
+- id: ill48-8-132-11
+  edition: vw-tpl-1963-08
+  printed_page: 8-132
+  pdf_page: 557
+  row_order: 13
+  key:
+  key_prefix:
+  marker:
+  part_no: K 378 13
+  part_no_norm: K37813
+  description: 'Upholstery leatherette: basalt grey – 80'
+  quantity: 1 length
+  applicability: 3/61 – 7/64
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill48-k15
+  position_status: suggested
+  bbox_px:
+  - 220
+  - 1466
+  - 2413
+  - 1554
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 378 13
+      description: basalt grey - eo
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 3/61 7/64 K 378 13 basalt grey - eo •••••...••••••.•.•.••.•.••••....•• 1 length
+      continuation:
+      min_conf: 273
+    tesseract:
+      key: 61
+      key_prefix:
+      marker:
+      part_no: 378 13
+      description: basalt grey =
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: ae 1 length
+      text: "¥61 ~ 7/64 K 378 13 basalt grey = 80 0... cece cece tere eee eee ae 1 length"
+      continuation:
+      min_conf: 273
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 378 13
+      description: ". basalt grey ="
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: V1 - 7/64 K 378 13 . basalt grey = 00 ...........ccseeseeeeeeeevenee sees 1 length
+      continuation:
+      min_conf: 273
+    claude_page:
+      key: ''
+      part_no: K 378 13
+      description: 'Upholstery leatherette: basalt grey – 80'
+      more:
+      - 3/61 – 7/64
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '48'
+  cross_edition: not_available
+  source: claude_page
+- id: ill48-8-132-r14
+  edition: vw-tpl-1963-08
+  printed_page: 8-132
+  pdf_page: 557
+  row_order: 14
+  key:
+  key_prefix:
+  marker:
+  part_no: K 390 13
+  part_no_norm: K39013
+  description: 'Upholstery leatherette: silver beige 62 – 75'
+  quantity: 1 length
+  applicability: 3/61 – 7/63
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill48-k15
+  position_status: suggested
+  bbox_px:
+  bbox_source:
+  readings:
+    claude_page:
+      key: ''
+      part_no: K 390 13
+      description: 'Upholstery leatherette: silver beige 62 – 75'
+      more:
+      - 3/61 – 7/63
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '48'
+  cross_edition: not_available
+  source: claude_page
+- id: ill48-8-132-r15
+  edition: vw-tpl-1963-08
+  printed_page: 8-132
+  pdf_page: 557
+  row_order: 15
+  key:
+  key_prefix:
+  marker:
+  part_no: BPB 000 130 009
+  part_no_norm: BPB000130009
+  description: 'Upholstery leatherette: grey 58 – 80, 94'
+  quantity: 1 length
+  applicability: 8/58 –
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill48-k15
+  position_status: suggested
+  bbox_px:
+  bbox_source:
+  readings:
+    claude_page:
+      key: ''
+      part_no: BPB 000 130 009
+      description: 'Upholstery leatherette: grey 58 – 80, 94'
+      more:
+      - 8/58 –
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '48'
+  cross_edition: not_available
+  source: claude_page
+- id: ill48-8-132-r16
+  edition: vw-tpl-1963-08
+  printed_page: 8-132
+  pdf_page: 557
+  row_order: 16
+  key:
+  key_prefix:
+  marker:
+  part_no: BPL 000 130 528
+  part_no_norm: BPL000130528
+  description: 'Upholstery leatherette: grey – 83'
+  quantity: 1 length
+  applicability: 8/64 –
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill48-k15
+  position_status: suggested
+  bbox_px:
+  bbox_source:
+  readings:
+    claude_page:
+      key: ''
+      part_no: BPL 000 130 528
+      description: 'Upholstery leatherette: grey – 83'
+      more:
+      - 8/64 –
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '48'
+  cross_edition: not_available
+  source: claude_page
+- id: ill48-8-132-14
+  edition: vw-tpl-1963-08
+  printed_page: 8-132
+  pdf_page: 557
+  row_order: 17
+  key:
+  key_prefix:
+  marker:
+  part_no: BPF 000 142 379
+  part_no_norm: BPF000142379
+  description: 'Upholstery leatherette: mesh grey (air-permeable) – 83'
+  quantity: 1 length
+  applicability: 8/64 –
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill48-k15
+  position_status: suggested
+  bbox_px:
+  - 221
+  - 1772
+  - 2413
+  - 1861
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 000 130 528
+      description: grey - BJ
+      quantity:
+      - '1'
+      - '1'
+      applicability: 8/64 - BPF 000 142 379 mesh grey (air-permeable) - BJ ••••••••••••••••••••
+      applicability_inline: false
+      type_and_model:
+      text: Bl64 - B PL 000 130 528 grey - BJ ••••••••••••••••••••••••••• , , •••••••••• 1 length
+      continuation: 8/64 - BPF 000 142 379 mesh grey (air-permeable) - BJ •••••••••••••••••••• 1 length
+      min_conf: 274
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 000 142 379
+      description: mesh grey (air-permeable) ~63
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 1 length
+      text: B64 - BPF 000 142 379 mesh grey (air-permeable) ~63 ........2..0. 00000 1 length
+      continuation:
+      min_conf: 275
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 000 142 379
+      description: mesh grey (air-permeable) -
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: B64 - BPF 000 142 379 mesh grey (air-permeable) - 63 ........-0. 0.0.00 ee 1 length
+      continuation:
+      min_conf: 275
+    claude_page:
+      key: ''
+      part_no: BPF 000 142 379
+      description: 'Upholstery leatherette: mesh grey (air-permeable) – 83'
+      more:
+      - 8/64 –
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '48'
+  cross_edition: not_available
+  source: claude_page
+- id: ill48-8-132-15
+  edition: vw-tpl-1963-08
+  printed_page: 8-132
+  pdf_page: 557
+  row_order: 18
+  key:
+  key_prefix:
+  marker:
+  part_no: BBX 000 130 691
+  part_no_norm: BBX000130691
+  description: 'Upholstery leatherette: platinum silver – 70'
+  quantity: 1 length
+  applicability: 8/65 –
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill48-k15
+  position_status: suggested
+  bbox_px:
+  - 220
+  - 1848
+  - 2413
+  - 2017
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 8165  BBX 000
+      description: 130 691 platinum silver -
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 8165 - BBX 000 130 691 platinum silver - 70 ••••••••••••••••••••••••••••.• 1 length
+      continuation:
+      min_conf: 275
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 000 130 691
+      description: platinum silver=70 2.2
+      quantity:
+      applicability: 8/65 ~ BBX 000 130 642 Stee] 72 ce eee eee
+      applicability_inline: false
+      type_and_model: |-
+        1 length
+        1 length
+      text: B65 ~ BBX 000 130 691 platinum silver=70 2.2... cece cee ee cee eee teens 1 length
+      continuation: 8/65 ~ BBX 000 130 642 Stee] 72 ce eee eee nen eee anes 1 length
+      min_conf: 275
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 000 130 691
+      description: platinum silver=70
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: a/65 - BBX 000 130 691 platinum silver=70 ...... ec cece eee eee eee ees 1 length
+      continuation:
+      min_conf: 272
+    claude_page:
+      key: ''
+      part_no: BBX 000 130 691
+      description: 'Upholstery leatherette: platinum silver – 70'
+      more:
+      - 8/65 –
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '48'
+  cross_edition: not_available
+  source: claude_page
+- id: ill48-8-132-r19
+  edition: vw-tpl-1963-08
+  printed_page: 8-132
+  pdf_page: 557
+  row_order: 19
+  key:
+  key_prefix:
+  marker:
+  part_no: BBX 000 130 642
+  part_no_norm: BBX000130642
+  description: 'Upholstery leatherette: steel – 72'
+  quantity: 1 length
+  applicability: 8/65 –
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill48-k15
+  position_status: suggested
+  bbox_px:
+  bbox_source:
+  readings:
+    claude_page:
+      key: ''
+      part_no: BBX 000 130 642
+      description: 'Upholstery leatherette: steel – 72'
+      more:
+      - 8/65 –
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '48'
+  cross_edition: not_available
+  source: claude_page
+- id: ill48-8-132-17
+  edition: vw-tpl-1963-08
+  printed_page: 8-132
+  pdf_page: 557
+  row_order: 20
+  key:
+  key_prefix:
+  marker:
+  part_no: BPS 000 163 988
+  part_no_norm: BPS000163988
+  description: 'Upholstery leatherette: aeropapyrus white (air-permeable) – 72'
+  quantity: 1 length
+  applicability: 8/65 –
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill48-k15
+  position_status: suggested
+  bbox_px:
+  - 220
+  - 2006
+  - 2413
+  - 2114
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 000 163 988
+      description: aeropapyrus white (air-permeable) -72
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: |-
+        1 fength
+        .
+      text: B65 ~ BPS 000 163 988 aeropapyrus white (air-permeable) -72 ............. 1 fength
+      continuation: "."
+      min_conf: 274
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 000 163 988
+      description: aeropapyrus white (air-permeable) -72
+      quantity: '1'
+      applicability: "|"
+      applicability_inline: false
+      type_and_model:
+      text: B/65 ~ BPS 000 163 988 aeropapyrus white (air-permeable) -72 ............-. 1 tength
+      continuation: "|"
+      min_conf: 273
+    claude_page:
+      key: ''
+      part_no: BPS 000 163 988
+      description: 'Upholstery leatherette: aeropapyrus white (air-permeable) – 72'
+      more:
+      - 8/65 –
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '48'
+  cross_edition: not_available
+  source: claude_page
+- id: ill48-8-132-r21
+  edition: vw-tpl-1963-08
+  printed_page: 8-132
+  pdf_page: 557
+  row_order: 21
+  key:
+  key_prefix:
+  marker:
+  part_no: BPS 000 163 989
+  part_no_norm: BPS000163989
+  description: 'Upholstery leatherette: aerobalearic (air-permeable) – 71'
+  quantity: 1 length
+  applicability: 8/65 –
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill48-k15
+  position_status: suggested
+  bbox_px:
+  bbox_source:
+  readings:
+    claude_page:
+      key: ''
+      part_no: BPS 000 163 989
+      description: 'Upholstery leatherette: aerobalearic (air-permeable) – 71'
+      more:
+      - 8/65 –
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '48'
+  cross_edition: not_available
+  source: claude_page
+- id: ill48-8-132-19
+  edition: vw-tpl-1963-08
+  printed_page: 8-132
+  pdf_page: 557
+  row_order: 22
+  key:
+  key_prefix:
+  marker:
+  part_no: BPF 000 163 990
+  part_no_norm: BPF000163990
+  description: 'Upholstery leatherette: mesh platinum (air-permeable) – 70'
+  quantity: 1 length
+  applicability: 8/65 –
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill48-k15
+  position_status: suggested
+  bbox_px:
+  - 218
+  - 2151
+  - 2413
+  - 2613
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 000 130 661
+      description: sienna beige -
+      quantity:
+      - '1'
+      - '1'
+      - '1'
+      applicability: |-
+        Headlining leathereHe
+        3/50 - 2/55 K11013B beige ...•.....•.....••••..•...••.•••.•.•...•..
+        3/55 - 7/58 K 14613 B light brown - 76 • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • •
+      applicability_inline: false
+      type_and_model:
+      text: 8/65 BPX 000 130 661 sienna beige - 71 •••••••••••••••••••••••••••••••• 1 length
+      continuation: |-
+        Headlining leathereHe
+        3/50 - 2/55 K11013B beige ...•.....•.....••••..•...••.•••.•.•...•.. 1 length
+        3/55 - 7/58 K 14613 B light brown - 76 • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • 1 length
+      min_conf: 274
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 000 163 990
+      description: mesh platinum (air-permeable)~70
+      quantity:
+      applicability: |-
+        8/65 ~ BPX 000 130 461 sienna beige -71 .......... 2. e eee
+        Headlining leatherette
+        3/50 - 2/55 K11013B beige ..... cc sere eee stk e eee e eee
+        3/55 - 7/58 K 146 13 B light brown -76 0.0... ee ccc cer eee
+      applicability_inline: false
+      type_and_model: |-
+        1 length
+        1 length —
+        1 length
+        ees 1 length
+      text: 8/65 BPF 000 163 990 mesh platinum (air-permeable)~70 .......+..00s eee 1 length
+      continuation: |-
+        8/65 ~ BPX 000 130 461 sienna beige -71 .......... 2. e eee eee eee 1 length —
+        Headlining leatherette
+        3/50 - 2/55 K11013B beige ..... cc sere eee stk e eee e eee eee eeseeaes 1 length
+        3/55 - 7/58 K 146 13 B light brown -76 0.0... ee ccc cer eee ee nett en ees 1 length
+      min_conf: 274
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 000 163 990
+      description: mesh platinum (air-permeable) ~
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: B/é5 - BPF 000 163 990 mesh platinum (air-permeable) ~ 70 .......6. 0.0 e eee 1 length
+      continuation:
+      min_conf: 273
+    claude_page:
+      key: ''
+      part_no: BPF 000 163 990
+      description: 'Upholstery leatherette: mesh platinum (air-permeable) – 70'
+      more:
+      - 8/65 –
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '48'
+  cross_edition: not_available
+  source: claude_page
+- id: ill48-8-132-r23
+  edition: vw-tpl-1963-08
+  printed_page: 8-132
+  pdf_page: 557
+  row_order: 23
+  key:
+  key_prefix:
+  marker:
+  part_no: BPX 000 130 661
+  part_no_norm: BPX000130661
+  description: 'Upholstery leatherette: sienna beige – 71'
+  quantity: 1 length
+  applicability: 8/65 –
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill48-k15
+  position_status: suggested
+  bbox_px:
+  bbox_source:
+  readings:
+    claude_page:
+      key: ''
+      part_no: BPX 000 130 661
+      description: 'Upholstery leatherette: sienna beige – 71'
+      more:
+      - 8/65 –
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '48'
+  cross_edition: not_available
+  source: claude_page
+- id: ill48-8-132-r24
+  edition: vw-tpl-1963-08
+  printed_page: 8-132
+  pdf_page: 557
+  row_order: 24
+  key:
+  key_prefix:
+  marker:
+  part_no: K 110 13 B
+  part_no_norm: K11013B
+  description: 'Headlining leatherette: beige'
+  quantity: 1 length
+  applicability: 3/50 – 2/55
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill48-k15
+  position_status: suggested
+  bbox_px:
+  bbox_source:
+  readings:
+    claude_page:
+      key: ''
+      part_no: K 110 13 B
+      description: 'Headlining leatherette: beige'
+      more:
+      - 3/50 – 2/55
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '48'
+  cross_edition: not_available
+  source: claude_page
+- id: ill48-8-132-r25
+  edition: vw-tpl-1963-08
+  printed_page: 8-132
+  pdf_page: 557
+  row_order: 25
+  key:
+  key_prefix:
+  marker:
+  part_no: K 146 13 B
+  part_no_norm: K14613B
+  description: 'Headlining leatherette: light brown – 76'
+  quantity: 1 length
+  applicability: 3/55 – 7/58
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill48-k15
+  position_status: suggested
+  bbox_px:
+  bbox_source:
+  readings:
+    claude_page:
+      key: ''
+      part_no: K 146 13 B
+      description: 'Headlining leatherette: light brown – 76'
+      more:
+      - 3/55 – 7/58
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '48'
+  cross_edition: not_available
+  source: claude_page
+- id: ill48-8-132-r26
+  edition: vw-tpl-1963-08
+  printed_page: 8-132
+  pdf_page: 557
+  row_order: 26
+  key:
+  key_prefix:
+  marker:
+  part_no: K 147 13 B
+  part_no_norm: K14713B
+  description: 'Headlining leatherette: soft green – 77'
+  quantity: 1 length
+  applicability: 3/55 – 7/58
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill48-k15
+  position_status: suggested
+  bbox_px:
+  bbox_source:
+  readings:
+    claude_page:
+      key: ''
+      part_no: K 147 13 B
+      description: 'Headlining leatherette: soft green – 77'
+      more:
+      - 3/55 – 7/58
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '48'
+  cross_edition: not_available
+  source: claude_page
+- id: ill48-8-132-r27
+  edition: vw-tpl-1963-08
+  printed_page: 8-132
+  pdf_page: 557
+  row_order: 27
+  key:
+  key_prefix:
+  marker:
+  part_no: K 325 02 B
+  part_no_norm: K32502B
+  description: 'Headlining leatherette: caramel-brown – 76'
+  quantity: 1 length
+  applicability: 8/58 – 2/61
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill48-k15
+  position_status: suggested
+  bbox_px:
+  bbox_source:
+  readings:
+    claude_page:
+      key: ''
+      part_no: K 325 02 B
+      description: 'Headlining leatherette: caramel-brown – 76'
+      more:
+      - 8/58 – 2/61
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '48'
+  cross_edition: not_available
+  source: claude_page
+- id: ill48-8-132-22
+  edition: vw-tpl-1963-08
+  printed_page: 8-132
+  pdf_page: 557
+  row_order: 28
+  key:
+  key_prefix:
+  marker:
+  part_no: K 326 13 B
+  part_no_norm: K32613B
+  description: 'Headlining leatherette: soft beige – 76'
+  quantity: 1 length
+  applicability: 8/58 – 2/61
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill48-k15
+  position_status: suggested
+  bbox_px:
+  - 221
+  - 2756
+  - 2413
+  - 2853
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 326 13B
+      description: soft beige
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 1 length
+      text: B58 - 2/61 K 326 13B soft beige 76 2... cece ccc cece cence een enes 1 length
+      continuation:
+      min_conf: 274
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 261 K 326 13B
+      description: "- soft beige ~ 7 bec cccuveeuees cece cnet teen cence"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: B/5B - 261 K 326 13B - soft beige ~ 7 bec cccuveeuees cece cnet teen cence 1 length
+      continuation:
+      min_conf: 288
+    claude_page:
+      key: ''
+      part_no: K 326 13 B
+      description: 'Headlining leatherette: soft beige – 76'
+      more:
+      - 8/58 – 2/61
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '48'
+  cross_edition: not_available
+  source: claude_page
+- id: ill48-8-132-23
+  edition: vw-tpl-1963-08
+  printed_page: 8-132
+  pdf_page: 557
+  row_order: 29
+  key:
+  key_prefix:
+  marker:
+  part_no: K 327 13 B
+  part_no_norm: K32713B
+  description: 'Headlining leatherette: caramel-brown – 76'
+  quantity: 1 length
+  applicability: 8/58 – 2/61
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill48-k15
+  position_status: suggested
+  bbox_px:
+  - 220
+  - 2840
+  - 2413
+  - 3017
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 8158  261 K 32713
+      description: B caramel-brown -
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 8158 - 2/61 K 32713 B caramel-brown - 76 •••••••••••••••••••••••••••••• 1 length
+      continuation:
+      min_conf: 274
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 261 K 327 13B
+      description: caramel-brown =76
+      quantity:
+      applicability: 8/58 ~ 2/61 K 328028 _ dark grey 77 10... cece cece neces eee
+      applicability_inline: false
+      type_and_model: |-
+        1 length
+        1 length
+      text: ase 261 K 327 13B caramel-brown =76 .....2-202002 cae ee eee e ee ene 1 length
+      continuation: 8/58 ~ 2/61 K 328028 _ dark grey 77 10... cece cece neces eee renee eeens 1 length
+      min_conf: 287
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 261 K32713B
+      description: caramel-brown =
+      quantity:
+      - '1'
+      - '1'
+      applicability: 8/58 - 2/61 K 328028 © dark grey 77 6... cece cece nee n eee eneneees
+      applicability_inline: false
+      type_and_model:
+      text: 'wse- 261 K32713B caramel-brown = 76 0... ence cee eee e nent cere: 1 length'
+      continuation: 8/58 - 2/61 K 328028 © dark grey 77 6... cece cece nee n eee eneneees 1 length
+      min_conf: 287
+    claude_page:
+      key: ''
+      part_no: K 327 13 B
+      description: 'Headlining leatherette: caramel-brown – 76'
+      more:
+      - 8/58 – 2/61
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '48'
+  cross_edition: not_available
+  source: claude_page
+- id: ill48-8-132-r30
+  edition: vw-tpl-1963-08
+  printed_page: 8-132
+  pdf_page: 557
+  row_order: 30
+  key:
+  key_prefix:
+  marker:
+  part_no: K 328 02 B
+  part_no_norm: K32802B
+  description: 'Headlining leatherette: dark grey – 77'
+  quantity: 1 length
+  applicability: 8/58 – 2/61
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill48-k15
+  position_status: suggested
+  bbox_px:
+  bbox_source:
+  readings:
+    claude_page:
+      key: ''
+      part_no: K 328 02 B
+      description: 'Headlining leatherette: dark grey – 77'
+      more:
+      - 8/58 – 2/61
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '48'
+  cross_edition: not_available
+  source: claude_page
+- id: ill48-8-132-r31
+  edition: vw-tpl-1963-08
+  printed_page: 8-132
+  pdf_page: 557
+  row_order: 31
+  key:
+  key_prefix:
+  marker:
+  part_no: K 329 13 B
+  part_no_norm: K32913B
+  description: 'Headlining leatherette: blue-grey – 77'
+  quantity: 1 length
+  applicability: 8/58 – 2/61
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill48-k15
+  position_status: suggested
+  bbox_px:
+  bbox_source:
+  readings:
+    claude_page:
+      key: ''
+      part_no: K 329 13 B
+      description: 'Headlining leatherette: blue-grey – 77'
+      more:
+      - 8/58 – 2/61
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '48'
+  cross_edition: not_available
+  source: claude_page
+- id: ill48-8-132-01
+  edition: vw-tpl-1963-08
+  printed_page: 8-132
+  pdf_page: 557
+  row_order: 32
   key:
   key_prefix:
   marker:
@@ -2942,11 +5104,12 @@ rows:
   main_group: '8'
   illustration: '48'
   cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill48-8-132-02
   edition: vw-tpl-1963-08
   printed_page: 8-132
   pdf_page: 557
-  row_order: 2
+  row_order: 33
   key:
   key_prefix:
   marker:
@@ -3030,11 +5193,12 @@ rows:
   main_group: '8'
   illustration: '48'
   cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill48-8-132-03
   edition: vw-tpl-1963-08
   printed_page: 8-132
   pdf_page: 557
-  row_order: 3
+  row_order: 34
   key:
   key_prefix:
   marker:
@@ -3102,11 +5266,12 @@ rows:
   main_group: '8'
   illustration: '48'
   cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill48-8-132-04
   edition: vw-tpl-1963-08
   printed_page: 8-132
   pdf_page: 557
-  row_order: 4
+  row_order: 35
   key:
   key_prefix:
   marker:
@@ -3157,11 +5322,12 @@ rows:
   main_group: '8'
   illustration: '48'
   cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill48-8-132-05
   edition: vw-tpl-1963-08
   printed_page: 8-132
   pdf_page: 557
-  row_order: 5
+  row_order: 36
   key:
   key_prefix:
   marker:
@@ -3260,82 +5426,12 @@ rows:
   main_group: '8'
   illustration: '48'
   cross_edition: not_available
-- id: ill48-8-132-06
-  edition: vw-tpl-1963-08
-  printed_page: 8-132
-  pdf_page: 557
-  row_order: 6
-  key:
-  key_prefix:
-  marker:
-  part_no: 8158 261 K 20813
-  part_no_norm: 8158261K20813
-  description: ca,ramel-brown
-  quantity: '1'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill48-k15
-  position_status: suggested
-  bbox_px:
-  - 222
-  - 1087
-  - 2413
-  - 1173
-  bbox_source: pdf_text
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 8158 261 K 20813
-      description: ca,ramel-brown -
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 8158 2/61 K 20813 ca,ramel-brown - 76 •••••••••••••••••••••••••••••• 1 length
-      continuation:
-      min_conf: 275
-    tesseract:
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: 208 13
-      description: caramel-brown - 7s cece e canteen erence eee e anes
-      quantity:
-      - '1'
-      - '1'
-      applicability: 8/58 ~ 2/61 K 303 13 blue-grey =77 0... ccc cece ttt eee tenn eet eene
-      applicability_inline: false
-      type_and_model:
-      text: a/5B ~ 2/6) K 208 13 caramel-brown - 7s cece e canteen erence eee e anes 1 length
-      continuation: 8/58 ~ 2/61 K 303 13 blue-grey =77 0... ccc cece ttt eee tenn eet eene 1 length
-      min_conf: 274
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - only_text_layer
-  - bad_shape
-  - colour_date_lines
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '8'
-  illustration: '48'
-  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill48-8-132-07
   edition: vw-tpl-1963-08
   printed_page: 8-132
   pdf_page: 557
-  row_order: 7
+  row_order: 37
   key:
   key_prefix:
   marker:
@@ -3386,11 +5482,12 @@ rows:
   main_group: '8'
   illustration: '48'
   cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill48-8-132-08
   edition: vw-tpl-1963-08
   printed_page: 8-132
   pdf_page: 557
-  row_order: 8
+  row_order: 38
   key: 61
   key_prefix:
   marker:
@@ -3470,242 +5567,12 @@ rows:
   main_group: '8'
   illustration: '48'
   cross_edition: not_available
-- id: ill48-8-132-09
-  edition: vw-tpl-1963-08
-  printed_page: 8-132
-  pdf_page: 557
-  row_order: 9
-  key:
-  key_prefix:
-  marker:
-  part_no: 8158 261 K 35813
-  part_no_norm: 8158261K35813
-  description: soft beige
-  quantity:
-  - '1'
-  - '1'
-  applicability: 3/61 - 7/64 K49513 amazon - 81 ••••••••••••••••••••••••••••••••••••
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: 1 length
-  position: ill48-k61
-  position_status: suggested
-  bbox_px:
-  - 222
-  - 1313
-  - 2413
-  - 1401
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 8158 261 K 35813
-      description: soft beige -
-      quantity:
-      - '1'
-      - '1'
-      applicability: 3/61 - 7/64 K49513 amazon - 81 ••••••••••••••••••••••••••••••••••••
-      applicability_inline: false
-      type_and_model:
-      text: 8158 2/61 K 35813 soft beige - 76 ••••••••••••••••••••••••••••••.••• 1 length
-      continuation: 3/61 - 7/64 K49513 amazon - 81 •••••••••••••••••••••••••••••••••••• 1 length
-      min_conf: 275
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 358 13
-      description: soft beige -~76
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model: 1 length
-      text: a/58 - 2/61 K 358 13 soft beige -~76 20... eee cee eee eee eee e eee 1 length
-      continuation:
-      min_conf: 276
-    third:
-      key: 58
-      key_prefix:
-      marker:
-      part_no: 358 13
-      description: soft beige =
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 58 - 2/61 K 358 13 soft beige = 76 2... cece cee eee eee ete eens 1 length
-      continuation:
-      min_conf: 276
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  - colour_date_lines
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '8'
-  illustration: '48'
-  cross_edition: not_available
-- id: ill48-8-132-10
-  edition: vw-tpl-1963-08
-  printed_page: 8-132
-  pdf_page: 557
-  row_order: 10
-  key:
-  key_prefix:
-  marker:
-  part_no: 495 13 AMAZON
-  part_no_norm: 49513AMAZON
-  description: "~B1 oe cece ence"
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: 1 length
-  position: ill48-k61
-  position_status: suggested
-  bbox_px:
-  - 222
-  - 1392
-  - 2413
-  - 1480
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 495 13 AMAZON
-      description: "~B1 oe cece ence eee eee"
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model: 1 length
-      text: a/ét ~ 7/64 K 495 13 AMAZON ~B1 oe cece ence eee eee ene ee en eeeee 1 length
-      continuation:
-      min_conf: 274
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: 495 13 AMAZON
-      description: "~B1 oo cece eee eee eee e nee ee eenes"
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 9/61 = 7/64 K 495 13 AMAZON ~B1 oo cece eee eee eee e nee ee eenes 1 length
-      continuation:
-      min_conf: 274
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - only_tesseract
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '8'
-  illustration: '48'
-  cross_edition: not_available
-- id: ill48-8-132-11
-  edition: vw-tpl-1963-08
-  printed_page: 8-132
-  pdf_page: 557
-  row_order: 11
-  key: 61
-  key_prefix:
-  marker:
-  part_no: 378 13
-  part_no_norm: '37813'
-  description: basalt grey - eo
-  quantity: '1'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: ae 1 length
-  position: ill48-k61
-  position_status: suggested
-  bbox_px:
-  - 220
-  - 1466
-  - 2413
-  - 1554
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 378 13
-      description: basalt grey - eo
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 3/61 7/64 K 378 13 basalt grey - eo •••••...••••••.•.•.••.•.••••....•• 1 length
-      continuation:
-      min_conf: 273
-    tesseract:
-      key: 61
-      key_prefix:
-      marker:
-      part_no: 378 13
-      description: basalt grey =
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model: ae 1 length
-      text: "¥61 ~ 7/64 K 378 13 basalt grey = 80 0... cece cece tere eee eee ae 1 length"
-      continuation:
-      min_conf: 273
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: 378 13
-      description: ". basalt grey ="
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: V1 - 7/64 K 378 13 . basalt grey = 00 ...........ccseeseeeeeeeevenee sees 1 length
-      continuation:
-      min_conf: 273
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons:
-  - all_three_readings_alike
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '8'
-  illustration: '48'
-  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill48-8-132-12
   edition: vw-tpl-1963-08
   printed_page: 8-132
   pdf_page: 557
-  row_order: 12
+  row_order: 39
   key: 61
   key_prefix:
   marker:
@@ -3794,11 +5661,12 @@ rows:
   main_group: '8'
   illustration: '48'
   cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill48-8-132-13
   edition: vw-tpl-1963-08
   printed_page: 8-132
   pdf_page: 557
-  row_order: 13
+  row_order: 40
   key:
   key_prefix:
   marker:
@@ -3862,177 +5730,12 @@ rows:
   main_group: '8'
   illustration: '48'
   cross_edition: not_available
-- id: ill48-8-132-14
-  edition: vw-tpl-1963-08
-  printed_page: 8-132
-  pdf_page: 557
-  row_order: 14
-  key:
-  key_prefix:
-  marker:
-  part_no: 000 142 379
-  part_no_norm: '000142379'
-  description: grey - BJ
-  quantity:
-  - '1'
-  - '1'
-  applicability: 8/64 - BPF 000 142 379 mesh grey (air-permeable) - BJ ••••••••••••••••••••
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: 1 length
-  position: ill48-k61
-  position_status: suggested
-  bbox_px:
-  - 221
-  - 1772
-  - 2413
-  - 1861
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 000 130 528
-      description: grey - BJ
-      quantity:
-      - '1'
-      - '1'
-      applicability: 8/64 - BPF 000 142 379 mesh grey (air-permeable) - BJ ••••••••••••••••••••
-      applicability_inline: false
-      type_and_model:
-      text: Bl64 - B PL 000 130 528 grey - BJ ••••••••••••••••••••••••••• , , •••••••••• 1 length
-      continuation: 8/64 - BPF 000 142 379 mesh grey (air-permeable) - BJ •••••••••••••••••••• 1 length
-      min_conf: 274
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 000 142 379
-      description: mesh grey (air-permeable) ~63
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model: 1 length
-      text: B64 - BPF 000 142 379 mesh grey (air-permeable) ~63 ........2..0. 00000 1 length
-      continuation:
-      min_conf: 275
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: 000 142 379
-      description: mesh grey (air-permeable) -
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: B64 - BPF 000 142 379 mesh grey (air-permeable) - 63 ........-0. 0.0.00 ee 1 length
-      continuation:
-      min_conf: 275
-  disagreements: []
-  confidence: needs checking
-  confidence_reasons:
-  - third_reading_decided
-  - colour_date_lines
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '8'
-  illustration: '48'
-  cross_edition: not_available
-- id: ill48-8-132-15
-  edition: vw-tpl-1963-08
-  printed_page: 8-132
-  pdf_page: 557
-  row_order: 15
-  key:
-  key_prefix:
-  marker:
-  part_no: 000 130 691
-  part_no_norm: '000130691'
-  description: 130 691 platinum silver
-  quantity: '1'
-  applicability: 8/65 ~ BBX 000 130 642 Stee] 72 ce eee eee
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: |-
-    1 length
-    1 length
-  position: ill48-k61
-  position_status: suggested
-  bbox_px:
-  - 220
-  - 1848
-  - 2413
-  - 2017
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 8165  BBX 000
-      description: 130 691 platinum silver -
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 8165 - BBX 000 130 691 platinum silver - 70 ••••••••••••••••••••••••••••.• 1 length
-      continuation:
-      min_conf: 275
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 000 130 691
-      description: platinum silver=70 2.2
-      quantity:
-      applicability: 8/65 ~ BBX 000 130 642 Stee] 72 ce eee eee
-      applicability_inline: false
-      type_and_model: |-
-        1 length
-        1 length
-      text: B65 ~ BBX 000 130 691 platinum silver=70 2.2... cece cee ee cee eee teens 1 length
-      continuation: 8/65 ~ BBX 000 130 642 Stee] 72 ce eee eee nen eee anes 1 length
-      min_conf: 275
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: 000 130 691
-      description: platinum silver=70
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: a/65 - BBX 000 130 691 platinum silver=70 ...... ec cece eee eee eee ees 1 length
-      continuation:
-      min_conf: 272
-  disagreements: []
-  confidence: needs checking
-  confidence_reasons:
-  - third_reading_decided
-  - colour_date_lines
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '8'
-  illustration: '48'
-  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill48-8-132-16
   edition: vw-tpl-1963-08
   printed_page: 8-132
   pdf_page: 557
-  row_order: 16
+  row_order: 41
   key:
   key_prefix:
   marker:
@@ -4101,81 +5804,12 @@ rows:
   main_group: '8'
   illustration: '48'
   cross_edition: not_available
-- id: ill48-8-132-17
-  edition: vw-tpl-1963-08
-  printed_page: 8-132
-  pdf_page: 557
-  row_order: 17
-  key:
-  key_prefix:
-  marker:
-  part_no: 000 163 988
-  part_no_norm: '000163988'
-  description: aeropapyrus white (air-permeable) -72
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: |-
-    1 fength
-    .
-  position: ill48-k61
-  position_status: suggested
-  bbox_px:
-  - 220
-  - 2006
-  - 2413
-  - 2114
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 000 163 988
-      description: aeropapyrus white (air-permeable) -72
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model: |-
-        1 fength
-        .
-      text: B65 ~ BPS 000 163 988 aeropapyrus white (air-permeable) -72 ............. 1 fength
-      continuation: "."
-      min_conf: 274
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: 000 163 988
-      description: aeropapyrus white (air-permeable) -72
-      quantity: '1'
-      applicability: "|"
-      applicability_inline: false
-      type_and_model:
-      text: B/65 ~ BPS 000 163 988 aeropapyrus white (air-permeable) -72 ............-. 1 tength
-      continuation: "|"
-      min_conf: 273
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons:
-  - two_of_three_readings
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '8'
-  illustration: '48'
-  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill48-8-132-18
   edition: vw-tpl-1963-08
   printed_page: 8-132
   pdf_page: 557
-  row_order: 18
+  row_order: 42
   key:
   key_prefix:
   marker:
@@ -4256,135 +5890,12 @@ rows:
   main_group: '8'
   illustration: '48'
   cross_edition: not_available
-- id: ill48-8-132-19
-  edition: vw-tpl-1963-08
-  printed_page: 8-132
-  pdf_page: 557
-  row_order: 19
-  key:
-  key_prefix:
-  marker:
-  part_no: 000 163 990
-  part_no_norm: '000163990'
-  description: sienna beige
-  quantity:
-  - '1'
-  - '1'
-  - '1'
-  applicability: |-
-    Headlining leathereHe
-    3/50 - 2/55 K11013B beige ...•.....•.....••••..•...••.•••.•.•...•..
-    3/55 - 7/58 K 14613 B light brown - 76 • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • •
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  - text: Headlining leathereHe
-    quantity: '1'
-    chassis_from:
-    chassis_to:
-  - text: 3/50 - 2/55 K11013B beige ...•.....•.....••••..•...••.•••.•.•...•..
-    quantity: '1'
-    chassis_from:
-    chassis_to:
-  - text: 3/55 - 7/58 K 14613 B light brown - 76 • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • •
-    quantity: '1'
-    chassis_from:
-    chassis_to:
-  option_codes: []
-  type_and_model: |-
-    1 length
-    1 length —
-    1 length
-    ees 1 length
-  position: ill48-k61
-  position_status: suggested
-  bbox_px:
-  - 218
-  - 2151
-  - 2413
-  - 2613
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 000 130 661
-      description: sienna beige -
-      quantity:
-      - '1'
-      - '1'
-      - '1'
-      applicability: |-
-        Headlining leathereHe
-        3/50 - 2/55 K11013B beige ...•.....•.....••••..•...••.•••.•.•...•..
-        3/55 - 7/58 K 14613 B light brown - 76 • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • •
-      applicability_inline: false
-      type_and_model:
-      text: 8/65 BPX 000 130 661 sienna beige - 71 •••••••••••••••••••••••••••••••• 1 length
-      continuation: |-
-        Headlining leathereHe
-        3/50 - 2/55 K11013B beige ...•.....•.....••••..•...••.•••.•.•...•.. 1 length
-        3/55 - 7/58 K 14613 B light brown - 76 • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • 1 length
-      min_conf: 274
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 000 163 990
-      description: mesh platinum (air-permeable)~70
-      quantity:
-      applicability: |-
-        8/65 ~ BPX 000 130 461 sienna beige -71 .......... 2. e eee
-        Headlining leatherette
-        3/50 - 2/55 K11013B beige ..... cc sere eee stk e eee e eee
-        3/55 - 7/58 K 146 13 B light brown -76 0.0... ee ccc cer eee
-      applicability_inline: false
-      type_and_model: |-
-        1 length
-        1 length —
-        1 length
-        ees 1 length
-      text: 8/65 BPF 000 163 990 mesh platinum (air-permeable)~70 .......+..00s eee 1 length
-      continuation: |-
-        8/65 ~ BPX 000 130 461 sienna beige -71 .......... 2. e eee eee eee 1 length —
-        Headlining leatherette
-        3/50 - 2/55 K11013B beige ..... cc sere eee stk e eee e eee eee eeseeaes 1 length
-        3/55 - 7/58 K 146 13 B light brown -76 0.0... ee ccc cer eee ee nett en ees 1 length
-      min_conf: 274
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: 000 163 990
-      description: mesh platinum (air-permeable) ~
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: B/é5 - BPF 000 163 990 mesh platinum (air-permeable) ~ 70 .......6. 0.0 e eee 1 length
-      continuation:
-      min_conf: 273
-  disagreements:
-  - applicability
-  confidence: needs checking
-  confidence_reasons:
-  - applicability_differs
-  - third_reading_decided
-  - colour_date_lines
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '8'
-  illustration: '48'
-  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill48-8-132-20
   edition: vw-tpl-1963-08
   printed_page: 8-132
   pdf_page: 557
-  row_order: 20
+  row_order: 43
   key:
   key_prefix:
   marker:
@@ -4447,11 +5958,12 @@ rows:
   main_group: '8'
   illustration: '48'
   cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill48-8-132-21
   edition: vw-tpl-1963-08
   printed_page: 8-132
   pdf_page: 557
-  row_order: 21
+  row_order: 44
   key: 58
   key_prefix:
   marker:
@@ -4532,166 +6044,12 @@ rows:
   main_group: '8'
   illustration: '48'
   cross_edition: not_available
-- id: ill48-8-132-22
-  edition: vw-tpl-1963-08
-  printed_page: 8-132
-  pdf_page: 557
-  row_order: 22
-  key:
-  key_prefix:
-  marker:
-  part_no: 326 13B
-  part_no_norm: 32613B
-  description: soft beige
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: 1 length
-  position: ill48-k58
-  position_status: suggested
-  bbox_px:
-  - 221
-  - 2756
-  - 2413
-  - 2853
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 326 13B
-      description: soft beige
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model: 1 length
-      text: B58 - 2/61 K 326 13B soft beige 76 2... cece ccc cece cence een enes 1 length
-      continuation:
-      min_conf: 274
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: 261 K 326 13B
-      description: "- soft beige ~ 7 bec cccuveeuees cece cnet teen cence"
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: B/5B - 261 K 326 13B - soft beige ~ 7 bec cccuveeuees cece cnet teen cence 1 length
-      continuation:
-      min_conf: 288
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - only_tesseract
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '8'
-  illustration: '48'
-  cross_edition: not_available
-- id: ill48-8-132-23
-  edition: vw-tpl-1963-08
-  printed_page: 8-132
-  pdf_page: 557
-  row_order: 23
-  key:
-  key_prefix:
-  marker:
-  part_no: 8158  261 K 32713
-  part_no_norm: 8158261K32713
-  description: B caramel-brown
-  quantity: '1'
-  applicability: 8/58 ~ 2/61 K 328028 _ dark grey 77 10... cece cece neces eee
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: |-
-    1 length
-    1 length
-  position: ill48-k58
-  position_status: suggested
-  bbox_px:
-  - 220
-  - 2840
-  - 2413
-  - 3017
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 8158  261 K 32713
-      description: B caramel-brown -
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 8158 - 2/61 K 32713 B caramel-brown - 76 •••••••••••••••••••••••••••••• 1 length
-      continuation:
-      min_conf: 274
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 261 K 327 13B
-      description: caramel-brown =76
-      quantity:
-      applicability: 8/58 ~ 2/61 K 328028 _ dark grey 77 10... cece cece neces eee
-      applicability_inline: false
-      type_and_model: |-
-        1 length
-        1 length
-      text: ase 261 K 327 13B caramel-brown =76 .....2-202002 cae ee eee e ee ene 1 length
-      continuation: 8/58 ~ 2/61 K 328028 _ dark grey 77 10... cece cece neces eee renee eeens 1 length
-      min_conf: 287
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: 261 K32713B
-      description: caramel-brown =
-      quantity:
-      - '1'
-      - '1'
-      applicability: 8/58 - 2/61 K 328028 © dark grey 77 6... cece cece nee n eee eneneees
-      applicability_inline: false
-      type_and_model:
-      text: 'wse- 261 K32713B caramel-brown = 76 0... ence cee eee e nent cere: 1 length'
-      continuation: 8/58 - 2/61 K 328028 © dark grey 77 6... cece cece nee n eee eneneees 1 length
-      min_conf: 287
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  - colour_date_lines
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '8'
-  illustration: '48'
-  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill48-8-132-24
   edition: vw-tpl-1963-08
   printed_page: 8-132
   pdf_page: 557
-  row_order: 24
+  row_order: 45
   key:
   key_prefix:
   marker:
@@ -4742,11 +6100,12 @@ rows:
   main_group: '8'
   illustration: '48'
   cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill48-8-132-25
   edition: vw-tpl-1963-08
   printed_page: 8-132
   pdf_page: 557
-  row_order: 25
+  row_order: 46
   key:
   key_prefix:
   marker:
@@ -4822,7 +6181,8 @@ rows:
   main_group: '8'
   illustration: '48'
   cross_edition: not_available
-- id: ill48-8-133-01
+  hidden: no such line on the page (page reading by Claude)
+- id: ill48-8-133-r01
   edition: vw-tpl-1963-08
   printed_page: 8-133
   pdf_page: 558
@@ -4830,34 +6190,55 @@ rows:
   key:
   key_prefix:
   marker:
-  part_no: 35710 B
-  part_no_norm: 35710B
-  description: silver beige
-  quantity:
-  - '1'
-  - '1'
-  - '1'
-  - '1'
-  - '1'
-  - '1'
-  - '1'
-  - '1'
-  - '1'
-  - '1'
-  - '1'
-  - '1'
-  applicability: |-
-    8/63 - 7164 K37115B ice blue, imitation punching - 01 •••••••••••••••••••
-    8/63 - 7/64 K 37415 B silver beige, punched - 75, eo ..................•••.
-    8/63 - 7164 K 37515 B ice blue, punched - 01 •••••••••••••••••••••••••••
-    8/63 - 7/64 K37615B silver beige, imitation punching - 75, eo •••••••••••••
-    3/61 - 7/64 K37713 B coma green - 01 • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • •
-    3/61 - 7/64 K 37813 B basalt grey - eo •...••••••••••••••••••••••••••••••
-    12/51 - BBM 000 130 567 ivory .................................••.....••
-    8/64 - BBL 000130528 grey- 03 •••••••••••••••••••••••••••••••••••••••
-    8/64 - BBF 000 042 379 mesh grey - 83 ••••••••.•••••••••••••••••••••••••
-    8/64 - BCB 000 155 581 cloud white, punched - 10, 11, e3 •••••••••••••••••••• ·
-    8/64 - BAB 000 150 581 cloud white, imitation punching - 70, 11, 83 •••••••••••
+  part_no: K 330 13 B
+  part_no_norm: K33013B
+  description: 'Headlining leatherette: dark grey – 77'
+  quantity: 1 length
+  applicability: 8/58 – 2/61
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill48-k58
+  position_status: suggested
+  bbox_px:
+  bbox_source:
+  readings:
+    claude_page:
+      key: ''
+      part_no: K 330 13 B
+      description: 'Headlining leatherette: dark grey – 77'
+      more:
+      - 8/58 – 2/61
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '48'
+  cross_edition: not_available
+  source: claude_page
+- id: ill48-8-133-01
+  edition: vw-tpl-1963-08
+  printed_page: 8-133
+  pdf_page: 558
+  row_order: 2
+  key:
+  key_prefix:
+  marker:
+  part_no: K 357 10 B
+  part_no_norm: K35710B
+  description: 'Headlining leatherette: silver beige – 75'
+  quantity: 1 length
+  applicability: 3/61 – 7/63
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -4946,15 +6327,18 @@ rows:
       text: el - 7168 K 357 10B Silver beige -75 «0... 6. cee eee cece eect ee eeeeeeee © length
       continuation:
       min_conf: 394
-  disagreements:
-  - part_no
-  - applicability
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  - applicability_differs
-  - colour_date_lines
+    claude_page:
+      key: ''
+      part_no: K 357 10 B
+      description: 'Headlining leatherette: silver beige – 75'
+      more:
+      - 3/61 – 7/63
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4962,19 +6346,64 @@ rows:
   main_group: '8'
   illustration: '48'
   cross_edition: not_available
+  source: claude_page
+- id: ill48-8-133-r03
+  edition: vw-tpl-1963-08
+  printed_page: 8-133
+  pdf_page: 558
+  row_order: 3
+  key:
+  key_prefix:
+  marker:
+  part_no: K 371 15 B
+  part_no_norm: K37115B
+  description: 'Headlining leatherette: ice blue, imitation punching – 81'
+  quantity: 1 length
+  applicability: 8/63 – 7/64
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill48-k58
+  position_status: suggested
+  bbox_px:
+  bbox_source:
+  readings:
+    claude_page:
+      key: ''
+      part_no: K 371 15 B
+      description: 'Headlining leatherette: ice blue, imitation punching – 81'
+      more:
+      - 8/63 – 7/64
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '48'
+  cross_edition: not_available
+  source: claude_page
 - id: ill48-8-133-02
   edition: vw-tpl-1963-08
   printed_page: 8-133
   pdf_page: 558
-  row_order: 2
+  row_order: 4
   key:
   key_prefix:
   marker:
-  part_no: 37415B
-  part_no_norm: 37415B
-  description: silver beige, punched ~ 75,80 «1
-  quantity:
-  applicability: 8/63 ~ 7/bA K 375 15B ice blue, punched - a Levee eseeeeeeeeeetnneeees 1
+  part_no: K 374 15 B
+  part_no_norm: K37415B
+  description: 'Headlining leatherette: silver beige, punched – 75, 80'
+  quantity: 1 length
+  applicability: 8/63 – 7/64
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -5026,13 +6455,18 @@ rows:
         8/63 ~ 7/84 K 375 15B ice blue, punched - a1 Lccaavceeeseeueneuceereeeas | { length
         ©
       min_conf: 409
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - only_tesseract
-  - bad_shape
-  - colour_date_lines
+    claude_page:
+      key: ''
+      part_no: K 374 15 B
+      description: 'Headlining leatherette: silver beige, punched – 75, 80'
+      more:
+      - 8/63 – 7/64
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5040,19 +6474,64 @@ rows:
   main_group: '8'
   illustration: '48'
   cross_edition: not_available
+  source: claude_page
+- id: ill48-8-133-r05
+  edition: vw-tpl-1963-08
+  printed_page: 8-133
+  pdf_page: 558
+  row_order: 5
+  key:
+  key_prefix:
+  marker:
+  part_no: K 375 15 B
+  part_no_norm: K37515B
+  description: 'Headlining leatherette: ice blue, punched – 81'
+  quantity: 1 length
+  applicability: 8/63 – 7/64
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill48-k58
+  position_status: suggested
+  bbox_px:
+  bbox_source:
+  readings:
+    claude_page:
+      key: ''
+      part_no: K 375 15 B
+      description: 'Headlining leatherette: ice blue, punched – 81'
+      more:
+      - 8/63 – 7/64
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '48'
+  cross_edition: not_available
+  source: claude_page
 - id: ill48-8-133-03
   edition: vw-tpl-1963-08
   printed_page: 8-133
   pdf_page: 558
-  row_order: 3
+  row_order: 6
   key:
   key_prefix:
   marker:
-  part_no: '376158'
-  part_no_norm: '376158'
-  description: silver beige, imitation punching - 75,60
-  quantity:
-  applicability:
+  part_no: K 376 15 B
+  part_no_norm: K37615B
+  description: 'Headlining leatherette: silver beige, imitation punching – 75, 80'
+  quantity: 1 length
+  applicability: 8/63 – 7/64
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -5097,12 +6576,18 @@ rows:
       text: 63 - 7/64 K 376 15B silver beige, imitation punching - 75, 80 eceeeeeeeees © dlength
       continuation:
       min_conf: 408
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - only_tesseract
-  - bad_shape
+    claude_page:
+      key: ''
+      part_no: K 376 15 B
+      description: 'Headlining leatherette: silver beige, imitation punching – 75, 80'
+      more:
+      - 8/63 – 7/64
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5110,19 +6595,20 @@ rows:
   main_group: '8'
   illustration: '48'
   cross_edition: not_available
+  source: claude_page
 - id: ill48-8-133-04
   edition: vw-tpl-1963-08
   printed_page: 8-133
   pdf_page: 558
-  row_order: 4
+  row_order: 7
   key:
   key_prefix:
   marker:
-  part_no: 377 13 B COMO
-  part_no_norm: 37713BCOMO
-  description: GHECN =~ 81 oe cece wee e
-  quantity:
-  applicability: 3/61 ~ 7/64 K37813B basalt grey =60 ©... cece ccc ee eee tee ene ees 1
+  part_no: K 377 13 B
+  part_no_norm: K37713B
+  description: 'Headlining leatherette: como green – 81'
+  quantity: 1 length
+  applicability: 3/61 – 7/64
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -5165,13 +6651,18 @@ rows:
       text: n “ael — 7/64 K 37713 B COMO GHECN =~ 81 oe cece wee e cee eee eee enon ene | 1 length -
       continuation:
       min_conf: 27
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - only_tesseract
-  - bad_shape
-  - colour_date_lines
+    claude_page:
+      key: ''
+      part_no: K 377 13 B
+      description: 'Headlining leatherette: como green – 81'
+      more:
+      - 3/61 – 7/64
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5179,19 +6670,64 @@ rows:
   main_group: '8'
   illustration: '48'
   cross_edition: not_available
+  source: claude_page
+- id: ill48-8-133-r08
+  edition: vw-tpl-1963-08
+  printed_page: 8-133
+  pdf_page: 558
+  row_order: 8
+  key:
+  key_prefix:
+  marker:
+  part_no: K 378 13 B
+  part_no_norm: K37813B
+  description: 'Headlining leatherette: basalt grey – 80'
+  quantity: 1 length
+  applicability: 3/61 – 7/64
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill48-k58
+  position_status: suggested
+  bbox_px:
+  bbox_source:
+  readings:
+    claude_page:
+      key: ''
+      part_no: K 378 13 B
+      description: 'Headlining leatherette: basalt grey – 80'
+      more:
+      - 3/61 – 7/64
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '48'
+  cross_edition: not_available
+  source: claude_page
 - id: ill48-8-133-05
   edition: vw-tpl-1963-08
   printed_page: 8-133
   pdf_page: 558
-  row_order: 5
+  row_order: 9
   key:
   key_prefix:
   marker:
-  part_no: 000 130 567
-  part_no_norm: '000130567'
-  description: IVOLY occ ccc cece
-  quantity:
-  applicability:
+  part_no: BBM 000 130 567
+  part_no_norm: BBM000130567
+  description: 'Headlining leatherette: ivory'
+  quantity: 1 length
+  applicability: 12/51 –
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -5234,10 +6770,18 @@ rows:
       text: i . 1wsi- Ss BBM 000 130.567 - IVOLY occ ccc cece cc eceueeeseveeeeteneetecennes {length
       continuation:
       min_conf: 34
+    claude_page:
+      key: ''
+      part_no: BBM 000 130 567
+      description: 'Headlining leatherette: ivory'
+      more:
+      - 12/51 –
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - two_of_three_readings
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5245,19 +6789,20 @@ rows:
   main_group: '8'
   illustration: '48'
   cross_edition: not_available
+  source: claude_page
 - id: ill48-8-133-06
   edition: vw-tpl-1963-08
   printed_page: 8-133
   pdf_page: 558
-  row_order: 6
+  row_order: 10
   key:
   key_prefix:
   marker:
-  part_no: 000 130 528
-  part_no_norm: '000130528'
-  description: grey - 83 Loc vuuceveuaeetuuceeeueeetvneeeeenenes
-  quantity:
-  applicability: 8/64 ~ BBF 000 042 379 mesh grey = 63 cece ccc cee sees cece et eneeerncenns “1
+  part_no: BBL 000 130 528
+  part_no_norm: BBL000130528
+  description: 'Headlining leatherette: grey – 83'
+  quantity: 1 length
+  applicability: 8/64 –
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -5308,11 +6853,18 @@ rows:
         :
         8/64 ~ BBF 000 042 379 mesh grey - 83 Lecce ceusveneneeceucesuuevureennns “1 length ©
       min_conf: 394
+    claude_page:
+      key: ''
+      part_no: BBL 000 130 528
+      description: 'Headlining leatherette: grey – 83'
+      more:
+      - 8/64 –
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
   disagreements: []
-  confidence: needs checking
-  confidence_reasons:
-  - only_tesseract
-  - colour_date_lines
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5320,19 +6872,64 @@ rows:
   main_group: '8'
   illustration: '48'
   cross_edition: not_available
+  source: claude_page
+- id: ill48-8-133-r11
+  edition: vw-tpl-1963-08
+  printed_page: 8-133
+  pdf_page: 558
+  row_order: 11
+  key:
+  key_prefix:
+  marker:
+  part_no: BBF 000 042 379
+  part_no_norm: BBF000042379
+  description: 'Headlining leatherette: mesh grey – 83'
+  quantity: 1 length
+  applicability: 8/64 –
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill48-k58
+  position_status: suggested
+  bbox_px:
+  bbox_source:
+  readings:
+    claude_page:
+      key: ''
+      part_no: BBF 000 042 379
+      description: 'Headlining leatherette: mesh grey – 83'
+      more:
+      - 8/64 –
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '48'
+  cross_edition: not_available
+  source: claude_page
 - id: ill48-8-133-07
   edition: vw-tpl-1963-08
   printed_page: 8-133
   pdf_page: 558
-  row_order: 7
+  row_order: 12
   key:
   key_prefix:
   marker:
-  part_no: 000 155 581
-  part_no_norm: '000155581'
-  description: cloud white, punched = 70, 71,83
-  quantity:
-  applicability:
+  part_no: BCB 000 155 581
+  part_no_norm: BCB000155581
+  description: 'Headlining leatherette: cloud white, punched – 70, 71, 83'
+  quantity: 1 length
+  applicability: 8/64 –
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -5375,10 +6972,18 @@ rows:
       text: QO CT BCB 000 155 581 cloud white, punched = 70, 71,83 2.0... cece eee eee “1length |
       continuation:
       min_conf: 116
+    claude_page:
+      key: ''
+      part_no: BCB 000 155 581
+      description: 'Headlining leatherette: cloud white, punched – 70, 71, 83'
+      more:
+      - 8/64 –
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - two_of_three_readings
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5386,19 +6991,20 @@ rows:
   main_group: '8'
   illustration: '48'
   cross_edition: not_available
+  source: claude_page
 - id: ill48-8-133-08
   edition: vw-tpl-1963-08
   printed_page: 8-133
   pdf_page: 558
-  row_order: 8
+  row_order: 13
   key:
   key_prefix:
   marker:
-  part_no: 000 150 581
-  part_no_norm: '000150581'
-  description: cloud white, imitation punching ~ 70, 71,83
-  quantity:
-  applicability:
+  part_no: BAB 000 150 581
+  part_no_norm: BAB000150581
+  description: 'Headlining leatherette: cloud white, imitation punching – 70, 71, 83'
+  quantity: 1 length
+  applicability: 8/64 –
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -5444,10 +7050,18 @@ rows:
       text: a/64 - BAB 000 150 581 cloud white, imitation punching - 70, 71, 83 bere ee eee 1tlength - rs
       continuation:
       min_conf: 394
+    claude_page:
+      key: ''
+      part_no: BAB 000 150 581
+      description: 'Headlining leatherette: cloud white, imitation punching – 70, 71, 83'
+      more:
+      - 8/64 –
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - two_of_three_readings
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5455,24 +7069,20 @@ rows:
   main_group: '8'
   illustration: '48'
   cross_edition: not_available
+  source: claude_page
 - id: ill48-8-133-09
   edition: vw-tpl-1963-08
   printed_page: 8-133
   pdf_page: 558
-  row_order: 9
+  row_order: 14
   key:
   key_prefix:
   marker:
-  part_no: 000 130 691
-  part_no_norm: '000130691'
-  description: platinum silver
-  quantity:
-  - '1'
-  - '1'
-  - '1'
-  applicability: |-
-    8/65 - BBX 000 130 642 steel - 72
-    8/65 - BBS 000 042 988 aeropapyrus white - 72 •••••••••••••••••••••••••••
+  part_no: BBX 000 130 691
+  part_no_norm: BBX000130691
+  description: 'Headlining leatherette: platinum silver – 70'
+  quantity: 1 length
+  applicability: 8/65 –
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -5534,12 +7144,18 @@ rows:
       text: ws - BBX 000130691 platinum silver-70 .......e..ceeeeeeeeeeeeeeeevee flength
       continuation:
       min_conf: 393
-  disagreements:
-  - applicability
-  confidence: needs checking
-  confidence_reasons:
-  - applicability_differs
-  - colour_date_lines
+    claude_page:
+      key: ''
+      part_no: BBX 000 130 691
+      description: 'Headlining leatherette: platinum silver – 70'
+      more:
+      - 8/65 –
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5547,19 +7163,20 @@ rows:
   main_group: '8'
   illustration: '48'
   cross_edition: not_available
+  source: claude_page
 - id: ill48-8-133-10
   edition: vw-tpl-1963-08
   printed_page: 8-133
   pdf_page: 558
-  row_order: 10
+  row_order: 15
   key:
   key_prefix:
   marker:
-  part_no: 000 130 642
-  part_no_norm: '000130642'
-  description: steel -72
-  quantity:
-  applicability:
+  part_no: BBX 000 130 642
+  part_no_norm: BBX000130642
+  description: 'Headlining leatherette: steel – 72'
+  quantity: 1 length
+  applicability: 8/65 –
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -5602,10 +7219,18 @@ rows:
       text: uss BBX 000130642 staeh-72. o.oo. cee eeccceeeeceseeeeseecesseeeeses — Plength |
       continuation:
       min_conf: 407
+    claude_page:
+      key: ''
+      part_no: BBX 000 130 642
+      description: 'Headlining leatherette: steel – 72'
+      more:
+      - 8/65 –
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - two_of_three_readings
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5613,26 +7238,20 @@ rows:
   main_group: '8'
   illustration: '48'
   cross_edition: not_available
+  source: claude_page
 - id: ill48-8-133-11
   edition: vw-tpl-1963-08
   printed_page: 8-133
   pdf_page: 558
-  row_order: 11
+  row_order: 16
   key:
   key_prefix:
   marker:
-  part_no: 000 042 988
-  part_no_norm: '000042988'
-  description: aeropapyrus White =72
-  quantity:
-  - '1'
-  - '1'
-  - '1'
-  - '1'
-  applicability: |-
-    8/65 - BBF 000 042 990 mesh platinum - 10 ••••••••••••••••••••••••••••••
-    8/65 - BCB 000 155 680 cumulus white, punched - n ..................... .
-    8/65 - BAB 000 150 680 cumulus white, imitation punching - 72 •••••••••••••
+  part_no: BBS 000 042 988
+  part_no_norm: BBS000042988
+  description: 'Headlining leatherette: aeropapyrus white – 72'
+  quantity: 1 length
+  applicability: 8/65 –
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -5697,13 +7316,18 @@ rows:
       text: "; | 8/65 - BBS 000042988 ~~ aeropapyrus White~72 06... cece eee eee e eee e eee | 1 length"
       continuation:
       min_conf: 47
-  disagreements:
-  - applicability
-  confidence: needs checking
-  confidence_reasons:
-  - applicability_differs
-  - third_reading_decided
-  - colour_date_lines
+    claude_page:
+      key: ''
+      part_no: BBS 000 042 988
+      description: 'Headlining leatherette: aeropapyrus white – 72'
+      more:
+      - 8/65 –
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5711,19 +7335,64 @@ rows:
   main_group: '8'
   illustration: '48'
   cross_edition: not_available
+  source: claude_page
+- id: ill48-8-133-r17
+  edition: vw-tpl-1963-08
+  printed_page: 8-133
+  pdf_page: 558
+  row_order: 17
+  key:
+  key_prefix:
+  marker:
+  part_no: BBS 000 042 989
+  part_no_norm: BBS000042989
+  description: 'Headlining leatherette: aerobalearic – 71'
+  quantity: 1 length
+  applicability: 8/65 –
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill48-k58
+  position_status: suggested
+  bbox_px:
+  bbox_source:
+  readings:
+    claude_page:
+      key: ''
+      part_no: BBS 000 042 989
+      description: 'Headlining leatherette: aerobalearic – 71'
+      more:
+      - 8/65 –
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '48'
+  cross_edition: not_available
+  source: claude_page
 - id: ill48-8-133-12
   edition: vw-tpl-1963-08
   printed_page: 8-133
   pdf_page: 558
-  row_order: 12
+  row_order: 18
   key:
   key_prefix:
   marker:
-  part_no: 000 042 990
-  part_no_norm: '000042990'
-  description: mesh platinum
-  quantity:
-  applicability:
+  part_no: BBF 000 042 990
+  part_no_norm: BBF000042990
+  description: 'Headlining leatherette: mesh platinum – 70'
+  quantity: 1 length
+  applicability: 8/65 –
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -5766,10 +7435,18 @@ rows:
       text: 65 ~ BBF 000 042 990 mesh platinum - 70 Locecueeveucaveeeneeeaeeeeeea, 1 length
       continuation:
       min_conf: 406
+    claude_page:
+      key: ''
+      part_no: BBF 000 042 990
+      description: 'Headlining leatherette: mesh platinum – 70'
+      more:
+      - 8/65 –
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - two_of_three_readings
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5777,19 +7454,20 @@ rows:
   main_group: '8'
   illustration: '48'
   cross_edition: not_available
+  source: claude_page
 - id: ill48-8-133-13
   edition: vw-tpl-1963-08
   printed_page: 8-133
   pdf_page: 558
-  row_order: 13
+  row_order: 19
   key:
   key_prefix:
   marker:
-  part_no: 000 155 680
-  part_no_norm: '000155680'
-  description: cumulus white, punched -72
-  quantity:
-  applicability:
+  part_no: BCB 000 155 680
+  part_no_norm: BCB000155680
+  description: 'Headlining leatherette: cumulus white, punched – 72'
+  quantity: 1 length
+  applicability: 8/65 –
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -5832,10 +7510,18 @@ rows:
       text: "| mS | B/65 ~ BCB 000155680 — cumulus white, punched -72 .........--0.0.-0.000: 1 length"
       continuation:
       min_conf: 43
+    claude_page:
+      key: ''
+      part_no: BCB 000 155 680
+      description: 'Headlining leatherette: cumulus white, punched – 72'
+      more:
+      - 8/65 –
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - two_of_three_readings
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5843,26 +7529,27 @@ rows:
   main_group: '8'
   illustration: '48'
   cross_edition: not_available
+  source: claude_page
 - id: ill48-8-133-14
   edition: vw-tpl-1963-08
   printed_page: 8-133
   pdf_page: 558
-  row_order: 14
-  key: 65
+  row_order: 20
+  key:
   key_prefix:
   marker:
-  part_no: 000 150 680
-  part_no_norm: '000150680'
-  description: cumulus white, imitation punching =-72
-  quantity:
-  applicability:
+  part_no: BAB 000 150 680
+  part_no_norm: BAB000150680
+  description: 'Headlining leatherette: cumulus white, imitation punching – 72'
+  quantity: 1 length
+  applicability: 8/65 –
   applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill48-k65
+  position: ill48-k58
   position_status: suggested
   bbox_px:
   - 338
@@ -5900,10 +7587,18 @@ rows:
       text: a | B65 - BAB 000150680 ~~ cumulus white, imitation punching = 72 ........-000- 1length ~
       continuation: "|"
       min_conf: 26
+    claude_page:
+      key: ''
+      part_no: BAB 000 150 680
+      description: 'Headlining leatherette: cumulus white, imitation punching – 72'
+      more:
+      - 8/65 –
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - two_of_three_readings
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5911,11 +7606,795 @@ rows:
   main_group: '8'
   illustration: '48'
   cross_edition: not_available
+  source: claude_page
+- id: ill48-8-133-r21
+  edition: vw-tpl-1963-08
+  printed_page: 8-133
+  pdf_page: 558
+  row_order: 21
+  key:
+  key_prefix:
+  marker:
+  part_no: BBX 000 130 661
+  part_no_norm: BBX000130661
+  description: 'Headlining leatherette: sienna beige – 71'
+  quantity: 1 length
+  applicability: 8/65 –
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill48-k58
+  position_status: suggested
+  bbox_px:
+  bbox_source:
+  readings:
+    claude_page:
+      key: ''
+      part_no: BBX 000 130 661
+      description: 'Headlining leatherette: sienna beige – 71'
+      more:
+      - 8/65 –
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '48'
+  cross_edition: not_available
+  source: claude_page
+- id: ill48-8-133-r22
+  edition: vw-tpl-1963-08
+  printed_page: 8-133
+  pdf_page: 558
+  row_order: 22
+  key:
+  key_prefix:
+  marker:
+  part_no: T 106 20
+  part_no_norm: T10620
+  description: 'Carpet material: grey beige'
+  quantity: 1 length
+  applicability: 10/50 – 7/58
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill48-k58
+  position_status: suggested
+  bbox_px:
+  bbox_source:
+  readings:
+    claude_page:
+      key: ''
+      part_no: T 106 20
+      description: 'Carpet material: grey beige'
+      more:
+      - 10/50 – 7/58
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '48'
+  cross_edition: not_available
+  source: claude_page
+- id: ill48-8-133-16
+  edition: vw-tpl-1963-08
+  printed_page: 8-133
+  pdf_page: 558
+  row_order: 23
+  key:
+  key_prefix:
+  marker:
+  part_no: T 122 20
+  part_no_norm: T12220
+  description: 'Carpet material: rock grey – 75, 77, 80, 81'
+  quantity: 1 length
+  applicability: 8/58 – 7/65
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill48-k58
+  position_status: suggested
+  bbox_px:
+  - 51
+  - 2168
+  - 2422
+  - 2352
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 7165 T 122 20
+      description: rock grey - 75, n, eo, a1
+      quantity:
+      - '1'
+      - '1'
+      applicability: 8/65 - 7/66 T 348 09 polecat - 10 ••••••••••••••••••••••••••••••••••••
+      applicability_inline: false
+      type_and_model:
+      text: "\\- 8/58 7165 T 122 20 rock grey - 75, n, eo, a1 •••••••••••••••••••••••••••• 1 lengfh"
+      continuation: 8/65 - 7/66 T 348 09 polecat - 10 •••••••••••••••••••••••••••••••••••• 1 lengfh
+      min_conf: 116
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 122 20 TOCK
+      description: Grey ~ 75, 77, 80,81 6s sees eee e ence eee e cece eens
+      quantity:
+      applicability: ". 8/65 ~ 7/66 T 348 09 polacat=70 .... cece cece ee eee nee e eee eeneenee 1"
+      applicability_inline: false
+      type_and_model:
+      text: i. ’ 8/58 - 7/65 'T 122 20 TOCK Grey ~ 75, 77, 80,81 6s sees eee e ence eee e cece eens ‘Tlength —
+      continuation: ". 8/65 ~ 7/66 T 348 09 polacat=70 .... cece cece ee eee nee e eee eeneenee 1 length"
+      min_conf: 113
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 122 20
+      description: _ rock GYOY = 75,77, 80,83 ve
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 1 length
+      text: A a a/SB ~ 7/65 'T 122 20 _ rock GYOY = 75,77, 80,83 ve ceceececcccucenscueeeeees 1 length
+      continuation:
+      min_conf: 74
+    claude_page:
+      key: ''
+      part_no: T 122 20
+      description: 'Carpet material: rock grey – 75, 77, 80, 81'
+      more:
+      - 8/58 – 7/65
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '48'
+  cross_edition: not_available
+  source: claude_page
+- id: ill48-8-133-r24
+  edition: vw-tpl-1963-08
+  printed_page: 8-133
+  pdf_page: 558
+  row_order: 24
+  key:
+  key_prefix:
+  marker:
+  part_no: T 348 09
+  part_no_norm: T34809
+  description: 'Carpet material: polecat – 70'
+  quantity: 1 length
+  applicability: 8/65 – 7/66
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill48-k58
+  position_status: suggested
+  bbox_px:
+  bbox_source:
+  readings:
+    claude_page:
+      key: ''
+      part_no: T 348 09
+      description: 'Carpet material: polecat – 70'
+      more:
+      - 8/65 – 7/66
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '48'
+  cross_edition: not_available
+  source: claude_page
+- id: ill48-8-133-r25
+  edition: vw-tpl-1963-08
+  printed_page: 8-133
+  pdf_page: 558
+  row_order: 25
+  key:
+  key_prefix:
+  marker:
+  part_no: T 349 09
+  part_no_norm: T34909
+  description: 'Carpet material: dark brown – 71'
+  quantity: 1 length
+  applicability: 8/65 – 7/66
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill48-k58
+  position_status: suggested
+  bbox_px:
+  bbox_source:
+  readings:
+    claude_page:
+      key: ''
+      part_no: T 349 09
+      description: 'Carpet material: dark brown – 71'
+      more:
+      - 8/65 – 7/66
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '48'
+  cross_edition: not_available
+  source: claude_page
+- id: ill48-8-133-r26
+  edition: vw-tpl-1963-08
+  printed_page: 8-133
+  pdf_page: 558
+  row_order: 26
+  key:
+  key_prefix:
+  marker:
+  part_no: T 350 09
+  part_no_norm: T35009
+  description: 'Carpet material: strato – 72'
+  quantity: 1 length
+  applicability: 8/65 – 7/66
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill48-k58
+  position_status: suggested
+  bbox_px:
+  bbox_source:
+  readings:
+    claude_page:
+      key: ''
+      part_no: T 350 09
+      description: 'Carpet material: strato – 72'
+      more:
+      - 8/65 – 7/66
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '48'
+  cross_edition: not_available
+  source: claude_page
+- id: ill48-8-133-19
+  edition: vw-tpl-1963-08
+  printed_page: 8-133
+  pdf_page: 558
+  row_order: 27
+  key:
+  key_prefix:
+  marker:
+  part_no: TTE 000 178 981
+  part_no_norm: TTE000178981
+  description: 'Carpet material: polecat – 70'
+  quantity: 1 length
+  applicability: 8/66 –
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill48-k58
+  position_status: suggested
+  bbox_px:
+  - 0
+  - 2464
+  - 2422
+  - 2837
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 000 178 981
+      description: polecat -
+      quantity:
+      - '1'
+      - '1'
+      - '1'
+      - '1'
+      applicability: |-
+        8/66 - TTE 000 178 983 strata - 72 ••••••••••••••••••••••••••••••••••••••
+        Underlining
+        3/53 - 7/58 U11011 grey beige - 76, 77 ••••••••••••••••••••••••••••••••
+        8/58 - 3161 U 125 11 light beige - 76, 77 ••••••••••••••.•••••••••••••••••
+      applicability_inline: false
+      type_and_model:
+      text: 8/66 TIE 000 178 981 polecat - 10 ••••• , ••••••••••••••••••••••••••••••• 1 length
+      continuation: |-
+        8/66 - TTE 000 178 983 strata - 72 •••••••••••••••••••••••••••••••••••••• 1 length
+        Underlining
+        3/53 - 7/58 U11011 grey beige - 76, 77 •••••••••••••••••••••••••••••••• 1 lengfh
+        8/58 - 3161 U 125 11 light beige - 76, 77 ••••••••••••••.••••••••••••••••• 1 length
+      min_conf: 391
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 000 178 981
+      description: polecat=70
+      quantity:
+      applicability: |-
+        8/66 ~ TTE 000 178 983 Strata = 72 ccc eer e eee een terete neneaene t
+        Underlining
+        : 3/53 ~ 7/58 U 11011 grey beige = 76,77 6... ce cece cece cece ceeesaeeeeeeen 1
+      applicability_inline: false
+      type_and_model:
+      text: B/68 - TTE 000 178 981 polecat=70 2... ccc cece cece cere e eet een neaees 1 lerigth
+      continuation: |-
+        8/66 ~ TTE 000 178 983 Strata = 72 ccc eer e eee een terete neneaene t length -
+        |
+        Underlining
+        : 3/53 ~ 7/58 U 11011 grey beige = 76,77 6... ce cece cece cece ceeesaeeeeeeen 1 length
+      min_conf: 387
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '000178 981'
+      description: polecat-70
+      quantity:
+      applicability: "."
+      applicability_inline: false
+      type_and_model: length
+      text: wse- = TTE 000178 981 polecat-70 2... ccccseeececececcceeerscteveseaeee length
+      continuation: "."
+      min_conf: 403
+    claude_page:
+      key: ''
+      part_no: TTE 000 178 981
+      description: 'Carpet material: polecat – 70'
+      more:
+      - 8/66 –
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '48'
+  cross_edition: not_available
+  source: claude_page
+- id: ill48-8-133-r28
+  edition: vw-tpl-1963-08
+  printed_page: 8-133
+  pdf_page: 558
+  row_order: 28
+  key:
+  key_prefix:
+  marker:
+  part_no: TTE 000 178 983
+  part_no_norm: TTE000178983
+  description: 'Carpet material: strato – 72'
+  quantity: 1 length
+  applicability: 8/66 –
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill48-k58
+  position_status: suggested
+  bbox_px:
+  bbox_source:
+  readings:
+    claude_page:
+      key: ''
+      part_no: TTE 000 178 983
+      description: 'Carpet material: strato – 72'
+      more:
+      - 8/66 –
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '48'
+  cross_edition: not_available
+  source: claude_page
+- id: ill48-8-133-r29
+  edition: vw-tpl-1963-08
+  printed_page: 8-133
+  pdf_page: 558
+  row_order: 29
+  key:
+  key_prefix:
+  marker:
+  part_no: U 110 11
+  part_no_norm: U11011
+  description: 'Underlining: grey beige – 76, 77'
+  quantity: 1 length
+  applicability: 3/53 – 7/58
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill48-k58
+  position_status: suggested
+  bbox_px:
+  bbox_source:
+  readings:
+    claude_page:
+      key: ''
+      part_no: U 110 11
+      description: 'Underlining: grey beige – 76, 77'
+      more:
+      - 3/53 – 7/58
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '48'
+  cross_edition: not_available
+  source: claude_page
+- id: ill48-8-133-20
+  edition: vw-tpl-1963-08
+  printed_page: 8-133
+  pdf_page: 558
+  row_order: 30
+  key:
+  key_prefix:
+  marker:
+  part_no: U 125 11
+  part_no_norm: U12511
+  description: 'Underlining: light beige – 76, 77'
+  quantity: 1 length
+  applicability: 8/58 – 3/61
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill48-k58
+  position_status: suggested
+  bbox_px:
+  - 336
+  - 2802
+  - 2422
+  - 2914
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 125 11
+      description: light beige - 7, 77 Lv ccusuevssueueteveseseeeeeees
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: B58 W641 U 125 11 light beige - 7, 77 Lv ccusuevssueueteveseseeeeeees 1 length
+      continuation:
+      min_conf: 390
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 128 14 GIOY
+      description: eect e eee
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: eeteneenens 1 length
+      text: 4/58 3/6) U 128 14 GIOY eect e eee ener e ee eeteneenens 1 length
+      continuation:
+      min_conf: 399
+    claude_page:
+      key: ''
+      part_no: U 125 11
+      description: 'Underlining: light beige – 76, 77'
+      more:
+      - 8/58 – 3/61
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '48'
+  cross_edition: not_available
+  source: claude_page
+- id: ill48-8-133-21
+  edition: vw-tpl-1963-08
+  printed_page: 8-133
+  pdf_page: 558
+  row_order: 31
+  key:
+  key_prefix:
+  marker:
+  part_no: U 128 14
+  part_no_norm: U12814
+  description: 'Underlining: grey'
+  quantity: 1 length
+  applicability: 4/58 – 3/61
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill48-k58
+  position_status: suggested
+  bbox_px:
+  - 336
+  - 2881
+  - 2422
+  - 2983
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: '12814'
+      description: grey
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 4/58 3/61 U 12814 grey ...........•.•....••..••••••••.••.•.•.•••• 1 length
+      continuation:
+      min_conf: 391
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 458  46 U 128
+      description: 14 C0 =
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 458 - 4/6) U 128 14 C0 = 1 length
+      continuation:
+      min_conf: 392
+    claude_page:
+      key: ''
+      part_no: U 128 14
+      description: 'Underlining: grey'
+      more:
+      - 4/58 – 3/61
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '48'
+  cross_edition: not_available
+  source: claude_page
+- id: ill48-8-133-22
+  edition: vw-tpl-1963-08
+  printed_page: 8-133
+  pdf_page: 558
+  row_order: 32
+  key:
+  key_prefix:
+  marker:
+  part_no: U 129 11
+  part_no_norm: U12911
+  description: 'Underlining: ice blue – 81'
+  quantity: 1 length
+  applicability: 7/61 – 7/64
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill48-k58
+  position_status: suggested
+  bbox_px:
+  - 336
+  - 2946
+  - 2422
+  - 3074
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 129 11
+      description: ice blue -
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 7/61 7/64 U 129 11 ice blue - 01 •••••••••••••••••••••••••••••••••••• 1 length
+      continuation:
+      min_conf: 389
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 7161  7164 U129
+      description: 11 jee blue-81 oo
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 7161 ~ 7164 U129 11 jee blue-81 oo... ccc cece cece cence ce venveeaees 1 length
+      continuation: "|"
+      min_conf: 388
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 7161  764 U 129
+      description: 11 . jee bBlue-81 oo. cscs cece cece
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: ceencraeeaes 1 length
+      text: 7161 ~ 7/64 U 129 11 . jee bBlue-81 oo. cscs cece cece eens cc ceencraeeaes 1 length
+      continuation:
+      min_conf: 388
+    claude_page:
+      key: ''
+      part_no: U 129 11
+      description: 'Underlining: ice blue – 81'
+      more:
+      - 7/61 – 7/64
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '48'
+  cross_edition: not_available
+  source: claude_page
+- id: ill48-8-133-r33
+  edition: vw-tpl-1963-08
+  printed_page: 8-133
+  pdf_page: 558
+  row_order: 33
+  key:
+  key_prefix:
+  marker:
+  part_no: U 133 11
+  part_no_norm: U13311
+  description: 'Underlining: silver beige – 75, 80'
+  quantity: 1 length
+  applicability: 4/61 – 7/64
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill48-k58
+  position_status: suggested
+  bbox_px:
+  bbox_source:
+  readings:
+    claude_page:
+      key: ''
+      part_no: U 133 11
+      description: 'Underlining: silver beige – 75, 80'
+      more:
+      - 4/61 – 7/64
+      quantity: 1 length
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '8'
+  illustration: '48'
+  cross_edition: not_available
+  source: claude_page
 - id: ill48-8-133-15
   edition: vw-tpl-1963-08
   printed_page: 8-133
   pdf_page: 558
-  row_order: 15
+  row_order: 34
   key:
   key_prefix:
   marker:
@@ -5932,17 +8411,9 @@ rows:
   chassis_from:
   chassis_to:
   chassis_ranges:
-  - text: Carpet material
-    quantity: '1'
-    chassis_from:
-    chassis_to:
-  - text: 10/50 - 7/58 T 106 20 grey beige .....••....••••.••••.••....••.•....•
-    quantity: '1'
-    chassis_from:
-    chassis_to:
   option_codes: []
   type_and_model:
-  position: ill48-k65
+  position: ill48-k58
   position_status: suggested
   bbox_px:
   - 324
@@ -6016,98 +8487,12 @@ rows:
   main_group: '8'
   illustration: '48'
   cross_edition: not_available
-- id: ill48-8-133-16
-  edition: vw-tpl-1963-08
-  printed_page: 8-133
-  pdf_page: 558
-  row_order: 16
-  key:
-  key_prefix:
-  marker:
-  part_no: 7165 T 122 20
-  part_no_norm: 7165T12220
-  description: rock grey - 75, n, eo, a1
-  quantity:
-  - '1'
-  - '1'
-  applicability: 8/65 - 7/66 T 348 09 polecat - 10 ••••••••••••••••••••••••••••••••••••
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill48-k65
-  position_status: suggested
-  bbox_px:
-  - 51
-  - 2168
-  - 2422
-  - 2352
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 7165 T 122 20
-      description: rock grey - 75, n, eo, a1
-      quantity:
-      - '1'
-      - '1'
-      applicability: 8/65 - 7/66 T 348 09 polecat - 10 ••••••••••••••••••••••••••••••••••••
-      applicability_inline: false
-      type_and_model:
-      text: "\\- 8/58 7165 T 122 20 rock grey - 75, n, eo, a1 •••••••••••••••••••••••••••• 1 lengfh"
-      continuation: 8/65 - 7/66 T 348 09 polecat - 10 •••••••••••••••••••••••••••••••••••• 1 lengfh
-      min_conf: 116
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 122 20 TOCK
-      description: Grey ~ 75, 77, 80,81 6s sees eee e ence eee e cece eens
-      quantity:
-      applicability: ". 8/65 ~ 7/66 T 348 09 polacat=70 .... cece cece ee eee nee e eee eeneenee 1"
-      applicability_inline: false
-      type_and_model:
-      text: i. ’ 8/58 - 7/65 'T 122 20 TOCK Grey ~ 75, 77, 80,81 6s sees eee e ence eee e cece eens ‘Tlength —
-      continuation: ". 8/65 ~ 7/66 T 348 09 polacat=70 .... cece cece ee eee nee e eee eeneenee 1 length"
-      min_conf: 113
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: 122 20
-      description: _ rock GYOY = 75,77, 80,83 ve
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model: 1 length
-      text: A a a/SB ~ 7/65 'T 122 20 _ rock GYOY = 75,77, 80,83 ve ceceececcccucenscueeeeees 1 length
-      continuation:
-      min_conf: 74
-  disagreements:
-  - part_no
-  - applicability
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  - applicability_differs
-  - colour_date_lines
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '8'
-  illustration: '48'
-  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill48-8-133-17
   edition: vw-tpl-1963-08
   printed_page: 8-133
   pdf_page: 558
-  row_order: 17
+  row_order: 35
   key:
   key_prefix:
   marker:
@@ -6122,7 +8507,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill48-k65
+  position: ill48-k58
   position_status: suggested
   bbox_px:
   - 0
@@ -6183,11 +8568,12 @@ rows:
   main_group: '8'
   illustration: '48'
   cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill48-8-133-18
   edition: vw-tpl-1963-08
   printed_page: 8-133
   pdf_page: 558
-  row_order: 18
+  row_order: 36
   key:
   key_prefix:
   marker:
@@ -6202,7 +8588,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill48-k65
+  position: ill48-k58
   position_status: suggested
   bbox_px:
   - 0
@@ -6263,349 +8649,12 @@ rows:
   main_group: '8'
   illustration: '48'
   cross_edition: not_available
-- id: ill48-8-133-19
-  edition: vw-tpl-1963-08
-  printed_page: 8-133
-  pdf_page: 558
-  row_order: 19
-  key:
-  key_prefix:
-  marker:
-  part_no: 000 178 981
-  part_no_norm: '000178981'
-  description: polecat
-  quantity:
-  - '1'
-  - '1'
-  - '1'
-  - '1'
-  applicability: |-
-    8/66 - TTE 000 178 983 strata - 72 ••••••••••••••••••••••••••••••••••••••
-    Underlining
-    3/53 - 7/58 U11011 grey beige - 76, 77 ••••••••••••••••••••••••••••••••
-    8/58 - 3161 U 125 11 light beige - 76, 77 ••••••••••••••.•••••••••••••••••
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  - text: 8/66 - TTE 000 178 983 strata - 72 ••••••••••••••••••••••••••••••••••••••
-    quantity: '1'
-    chassis_from:
-    chassis_to:
-  - text: Underlining
-    quantity: '1'
-    chassis_from:
-    chassis_to:
-  - text: 3/53 - 7/58 U11011 grey beige - 76, 77 ••••••••••••••••••••••••••••••••
-    quantity: '1'
-    chassis_from:
-    chassis_to:
-  - text: 8/58 - 3161 U 125 11 light beige - 76, 77 ••••••••••••••.•••••••••••••••••
-    quantity: '1'
-    chassis_from:
-    chassis_to:
-  option_codes: []
-  type_and_model:
-  position: ill48-k65
-  position_status: suggested
-  bbox_px:
-  - 0
-  - 2464
-  - 2422
-  - 2837
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 000 178 981
-      description: polecat -
-      quantity:
-      - '1'
-      - '1'
-      - '1'
-      - '1'
-      applicability: |-
-        8/66 - TTE 000 178 983 strata - 72 ••••••••••••••••••••••••••••••••••••••
-        Underlining
-        3/53 - 7/58 U11011 grey beige - 76, 77 ••••••••••••••••••••••••••••••••
-        8/58 - 3161 U 125 11 light beige - 76, 77 ••••••••••••••.•••••••••••••••••
-      applicability_inline: false
-      type_and_model:
-      text: 8/66 TIE 000 178 981 polecat - 10 ••••• , ••••••••••••••••••••••••••••••• 1 length
-      continuation: |-
-        8/66 - TTE 000 178 983 strata - 72 •••••••••••••••••••••••••••••••••••••• 1 length
-        Underlining
-        3/53 - 7/58 U11011 grey beige - 76, 77 •••••••••••••••••••••••••••••••• 1 lengfh
-        8/58 - 3161 U 125 11 light beige - 76, 77 ••••••••••••••.••••••••••••••••• 1 length
-      min_conf: 391
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 000 178 981
-      description: polecat=70
-      quantity:
-      applicability: |-
-        8/66 ~ TTE 000 178 983 Strata = 72 ccc eer e eee een terete neneaene t
-        Underlining
-        : 3/53 ~ 7/58 U 11011 grey beige = 76,77 6... ce cece cece cece ceeesaeeeeeeen 1
-      applicability_inline: false
-      type_and_model:
-      text: B/68 - TTE 000 178 981 polecat=70 2... ccc cece cece cere e eet een neaees 1 lerigth
-      continuation: |-
-        8/66 ~ TTE 000 178 983 Strata = 72 ccc eer e eee een terete neneaene t length -
-        |
-        Underlining
-        : 3/53 ~ 7/58 U 11011 grey beige = 76,77 6... ce cece cece cece ceeesaeeeeeeen 1 length
-      min_conf: 387
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: '000178 981'
-      description: polecat-70
-      quantity:
-      applicability: "."
-      applicability_inline: false
-      type_and_model: length
-      text: wse- = TTE 000178 981 polecat-70 2... ccccseeececececcceeerscteveseaeee length
-      continuation: "."
-      min_conf: 403
-  disagreements:
-  - applicability
-  confidence: needs checking
-  confidence_reasons:
-  - applicability_differs
-  - colour_date_lines
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '8'
-  illustration: '48'
-  cross_edition: not_available
-- id: ill48-8-133-20
-  edition: vw-tpl-1963-08
-  printed_page: 8-133
-  pdf_page: 558
-  row_order: 20
-  key:
-  key_prefix:
-  marker:
-  part_no: 125 11
-  part_no_norm: '12511'
-  description: light beige - 7, 77 Lv ccusuevssueueteveseseeeeeees
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill48-k65
-  position_status: suggested
-  bbox_px:
-  - 336
-  - 2802
-  - 2422
-  - 2914
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 125 11
-      description: light beige - 7, 77 Lv ccusuevssueueteveseseeeeeees
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: B58 W641 U 125 11 light beige - 7, 77 Lv ccusuevssueueteveseseeeeeees 1 length
-      continuation:
-      min_conf: 390
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: 128 14 GIOY
-      description: eect e eee
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model: eeteneenens 1 length
-      text: 4/58 3/6) U 128 14 GIOY eect e eee ener e ee eeteneenens 1 length
-      continuation:
-      min_conf: 399
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - only_tesseract
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '8'
-  illustration: '48'
-  cross_edition: not_available
-- id: ill48-8-133-21
-  edition: vw-tpl-1963-08
-  printed_page: 8-133
-  pdf_page: 558
-  row_order: 21
-  key:
-  key_prefix:
-  marker:
-  part_no: '12814'
-  part_no_norm: '12814'
-  description: grey
-  quantity: '1'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill48-k65
-  position_status: suggested
-  bbox_px:
-  - 336
-  - 2881
-  - 2422
-  - 2983
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: '12814'
-      description: grey
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 4/58 3/61 U 12814 grey ...........•.•....••..••••••••.••.•.•.•••• 1 length
-      continuation:
-      min_conf: 391
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 458  46 U 128
-      description: 14 C0 =
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 458 - 4/6) U 128 14 C0 = 1 length
-      continuation:
-      min_conf: 392
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '8'
-  illustration: '48'
-  cross_edition: not_available
-- id: ill48-8-133-22
-  edition: vw-tpl-1963-08
-  printed_page: 8-133
-  pdf_page: 558
-  row_order: 22
-  key:
-  key_prefix:
-  marker:
-  part_no: 129 11
-  part_no_norm: '12911'
-  description: ice blue
-  quantity: '1'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill48-k65
-  position_status: suggested
-  bbox_px:
-  - 336
-  - 2946
-  - 2422
-  - 3074
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 129 11
-      description: ice blue -
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 7/61 7/64 U 129 11 ice blue - 01 •••••••••••••••••••••••••••••••••••• 1 length
-      continuation:
-      min_conf: 389
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 7161  7164 U129
-      description: 11 jee blue-81 oo
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 7161 ~ 7164 U129 11 jee blue-81 oo... ccc cece cece cence ce venveeaees 1 length
-      continuation: "|"
-      min_conf: 388
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: 7161  764 U 129
-      description: 11 . jee bBlue-81 oo. cscs cece cece
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model: ceencraeeaes 1 length
-      text: 7161 ~ 7/64 U 129 11 . jee bBlue-81 oo. cscs cece cece eens cc ceencraeeaes 1 length
-      continuation:
-      min_conf: 388
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '8'
-  illustration: '48'
-  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill48-8-133-23
   edition: vw-tpl-1963-08
   printed_page: 8-133
   pdf_page: 558
-  row_order: 23
+  row_order: 37
   key:
   key_prefix:
   marker:
@@ -6620,7 +8669,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill48-k65
+  position: ill48-k58
   position_status: suggested
   bbox_px:
   - 331
@@ -6681,6 +8730,7 @@ rows:
   main_group: '8'
   illustration: '48'
   cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill48-8-134-01
   edition: vw-tpl-1963-08
   printed_page: 8-134
@@ -6702,7 +8752,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill48-k65
+  position: ill48-k58
   position_status: suggested
   bbox_px:
   - 474
@@ -6759,7 +8809,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill48-k65
+  position: ill48-k58
   position_status: suggested
   bbox_px:
   - 222
@@ -6812,7 +8862,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill48-k65
+  position: ill48-k58
   position_status: suggested
   bbox_px:
   - 234
@@ -6878,7 +8928,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill48-k65
+  position: ill48-k58
   position_status: suggested
   bbox_px:
   - 234
@@ -6953,7 +9003,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: "."
-  position: ill48-k65
+  position: ill48-k58
   position_status: suggested
   bbox_px:
   - 221
@@ -7050,7 +9100,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill48-k65
+  position: ill48-k58
   position_status: suggested
   bbox_px:
   - 220
@@ -7108,7 +9158,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: we
-  position: ill48-k65
+  position: ill48-k58
   position_status: suggested
   bbox_px:
   - 234

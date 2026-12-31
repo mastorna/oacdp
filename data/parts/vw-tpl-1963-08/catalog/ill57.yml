@@ -1481,17 +1481,24 @@ rows:
   quantity:
   - '1'
   - '1'
-  applicability: ". from Chassis No. 1 285 221 up fo 216 190 000°"
+  applicability: from Chassis No. 1 285 221 up to 216 190 000
   applicability_inline: false
   chassis_from:
     printed: 1 285 221
     seq: 1285221
     format: 7-digit
   chassis_to:
+    printed: 216 190 000
+    seq:
+    format: 9-digit
+    note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
   chassis_ranges:
   option_codes:
+  - M 215
   - M 216
-  type_and_model: 215, M 216
+  type_and_model: |-
+    M 215, M 216
+    214-274
   position: ill57-k1
   position_status: suggested
   bbox_px:
@@ -1546,10 +1553,18 @@ rows:
       text: "-_ 214971 014 - “Main. harness (RHD) le deeeeeeeevebecebeteyenee 1 M215, M 216,"
       continuation: ". from Chassis No. 1 285 221 up fo 216 190 000° 1 214-274"
       min_conf: 290
+    claude_page:
+      key: "–"
+      part_no: 214 971 014
+      description: Main harness (RHD)
+      more:
+      - from Chassis No. 1 285 221 up to 216 190 000
+      quantity: 1 | 1
+      type_and_model: M 215, M 216 | 214-274
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1557,6 +1572,7 @@ rows:
   main_group: '9'
   illustration: '57'
   cross_edition: not_available
+  source: claude_page
 - id: ill57-9-74-02
   edition: vw-tpl-1963-08
   printed_page: 9-74
@@ -1579,7 +1595,7 @@ rows:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: '216274'
+  type_and_model: 214-274
   position: ill57-k1
   position_status: suggested
   bbox_px:
@@ -1628,6 +1644,15 @@ rows:
       text: '214971 ee O14 A Main harness (RHD) No. 217 ooo 001 cece | eeeeicoees 1 : 244-274 |'
       continuation: from Chassis 000
       min_conf: 429
+    claude_page:
+      key: "–"
+      part_no: 214 971 014 A
+      description: Main harness (RHD)
+      more:
+      - from Chassis No. 217 000 001
+      quantity: '1'
+      type_and_model: 214-274
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1638,6 +1663,7 @@ rows:
   main_group: '9'
   illustration: '57'
   cross_edition: not_available
+  source: claude_page
 - id: ill57-9-74-03
   edition: vw-tpl-1963-08
   printed_page: 9-74
@@ -1711,14 +1737,18 @@ rows:
       text: "~ = M1971 015C-— Main hamess (LHD) ....0...ccccceeeeeseeveees 986 1 . 204-273"
       continuation: wt from Chassis No. 802 up to 1 285 220,
       min_conf: 279
-  disagreements:
-  - part_no
-  - applicability
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  - applicability_differs
+    claude_page:
+      key: "–"
+      part_no: 211 971 015 C
+      description: Main harness (LHD)
+      more:
+      - from Chassis No. 802 986 up to 1 285 220
+      quantity: '1'
+      type_and_model: 211-273
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1726,6 +1756,7 @@ rows:
   main_group: '9'
   illustration: '57'
   cross_edition: not_available
+  source: claude_page
 - id: ill57-9-74-04
   edition: vw-tpl-1963-08
   printed_page: 9-74
@@ -1750,7 +1781,7 @@ rows:
     format: 7-digit
   chassis_ranges:
   option_codes: []
-  type_and_model: "',~"
+  type_and_model: 214-274
   position: ill57-k1
   position_status: suggested
   bbox_px:
@@ -1807,11 +1838,18 @@ rows:
       text: 214971015C Main harness (RHD) ........-.eccecsevcevseee 1 244-274
       continuation: a from Chassis No. 802 986 up to 1 285220000
       min_conf: 496
-  disagreements:
-  - applicability
-  confidence: needs checking
-  confidence_reasons:
-  - applicability_differs
+    claude_page:
+      key: "–"
+      part_no: 214 971 015 C
+      description: Main harness (RHD)
+      more:
+      - from Chassis No. 802 986 up to 1 285 220
+      quantity: '1'
+      type_and_model: 214-274
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1819,6 +1857,7 @@ rows:
   main_group: '9'
   illustration: '57'
   cross_edition: not_available
+  source: claude_page
 - id: ill57-9-74-05
   edition: vw-tpl-1963-08
   printed_page: 9-74
@@ -1831,13 +1870,44 @@ rows:
   part_no_norm: 211971028A
   description: Main harness (LHD) (for USA only)
   quantity:
-  applicability:
+  - '1'
+  - '1'
+  applicability: |-
+    from Chassis No. 1 041 015 up to 215 036 650
+    from Chassis No. 215 036 651 up to 216 190 000
   applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
-  option_codes: []
-  type_and_model: ". Ser a"
+  - text: from Chassis No. 1 041 015 up to 215 036 650
+    quantity: '1'
+    chassis_from:
+      printed: 1 041 015
+      seq: 1041015
+      format: 7-digit
+    chassis_to:
+      printed: 215 036 650
+      seq:
+      format: 9-digit
+      note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
+  - text: from Chassis No. 215 036 651 up to 216 190 000
+    quantity: '1'
+    chassis_from:
+      printed: 215 036 651
+      seq:
+      format: 9-digit
+      note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
+    chassis_to:
+      printed: 216 190 000
+      seq:
+      format: 9-digit
+      note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
+  option_codes:
+  - M 24
+  - M 215
+  type_and_model: |-
+    M 24/M 215, M 24/216: 211-265
+    M 24: 211-265
   position: ill57-k1
   position_status: suggested
   bbox_px:
@@ -1886,6 +1956,16 @@ rows:
       text: '211971 © 028A . Main from harness Chassis (LHD) No. 1 (for 041 USA 015 uP only) fo 215 .......0-0002 036 650 1 MM 24/M 215, 24/216: Te 8'
       continuation:
       min_conf: 441
+    claude_page:
+      key: "–"
+      part_no: 211 971 028 A
+      description: Main harness (LHD) (for USA only)
+      more:
+      - from Chassis No. 1 041 015 up to 215 036 650
+      - from Chassis No. 215 036 651 up to 216 190 000
+      quantity: 1 | 1
+      type_and_model: 'M 24/M 215, M 24/216: 211-265 | M 24: 211-265'
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1896,11 +1976,784 @@ rows:
   main_group: '9'
   illustration: '57'
   cross_edition: not_available
-- id: ill57-9-74-06
+  source: claude_page
+- id: ill57-9-74-08
   edition: vw-tpl-1963-08
   printed_page: 9-74
   pdf_page: 655
   row_order: 6
+  key:
+  key_prefix:
+  marker:
+  part_no: 211 971 028 C
+  part_no_norm: 211971028C
+  description: Main harness (LHD) (for USA only)
+  quantity: '1'
+  applicability: from Chassis No. 217 000 001
+  applicability_inline: false
+  chassis_from:
+    printed: 217 000 001
+    seq:
+    format: 9-digit
+    note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
+  chassis_to:
+  chassis_ranges:
+  option_codes:
+  - M 24
+  type_and_model: 'M 24: 211-271'
+  position: ill57-k1
+  position_status: suggested
+  bbox_px:
+  - 335
+  - 1546
+  - 2413
+  - 1699
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 971 028 C
+      description: Main harness (LHD) (for USA only)
+      quantity:
+      - '1'
+      - '24'
+      applicability: from Chassis No. 217 000 001
+      applicability_inline: false
+      type_and_model: '211.211'
+      text: ". 211 971 028 C Main harness (LHD) (for USA only) .•....••.• , •• 1 M 24: 211.211"
+      continuation: from Chassis No. 217 000 001
+      min_conf: 369
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: '241971028'
+      description: Main harness (LHD) (for USA only)
+      quantity:
+      - '0'
+      - '1'
+      applicability: "‘trom Chassis No. 217 000 001"
+      applicability_inline: false
+      type_and_model: 'M24: 244-274'
+      text: '241971028. Main harness (LHD) (for USA only) ........00666 0 1 M24: 244-274'
+      continuation: "‘trom Chassis No. 217 000 001"
+      min_conf: 490
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211974'
+      description: oe 028 Cc. . Main harness (LHD) (for USA only)
+      quantity:
+      - '1'
+      - '24'
+      applicability: trom Chassis No. 217 000 001 ge
+      applicability_inline: false
+      type_and_model: |-
+        241-271 : 7
+        oe ae
+      text: '211974 oe 028 Cc. . Main harness (LHD) (for USA only) ..........,.. 1 M 24; 241-271 : 7'
+      continuation: trom Chassis No. 217 000 001 ge a oe ae
+      min_conf: 431
+    claude_page:
+      key: "–"
+      part_no: 211 971 028 C
+      description: Main harness (LHD) (for USA only)
+      more:
+      - from Chassis No. 217 000 001
+      quantity: '1'
+      type_and_model: 'M 24: 211-271'
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '57'
+  cross_edition: not_available
+  source: claude_page
+- id: ill57-9-74-09
+  edition: vw-tpl-1963-08
+  printed_page: 9-74
+  pdf_page: 655
+  row_order: 7
+  key:
+  key_prefix:
+  marker:
+  part_no: 211 971 077 D
+  part_no_norm: 211971077D
+  description: Harness front (LHD)
+  quantity: '1'
+  applicability: from Chassis No. 20 – 117 902 up to 614 455
+  applicability_inline: false
+  chassis_from:
+    printed: 20 – 117 902
+    seq: 117902
+    format: 20-NNN NNN
+  chassis_to:
+    printed: 614 455
+    seq: 614455
+    format: 6-digit
+  chassis_ranges:
+  option_codes: []
+  type_and_model: 211-273
+  position: ill57-k1
+  position_status: suggested
+  bbox_px:
+  - 342
+  - 1738
+  - 2413
+  - 1919
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 971 077
+      description: D. Harness front (LHD)
+      quantity:
+      applicability: from Chassis No. 20 - 117 902 up to 614 455
+      applicability_inline: false
+      type_and_model:
+      text: 211 971 077 D. Harness front (LHD) ..... " ....................... ~ 211.273
+      continuation: from Chassis No. 20 - 117 902 up to 614 455
+      min_conf: 406
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 974 077
+      description: D. “Harness front (LHD)
+      quantity: '1'
+      applicability: ": from Chassis No. 20-117 902 up to 614 455"
+      applicability_inline: false
+      type_and_model: 214-273
+      text: "‘211 974 077 D. “Harness front (LHD) ........ccecsceseeseseceee 1 214-273"
+      continuation: ": from Chassis No. 20-117 902 up to 614 455"
+      min_conf: 401
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '241974'
+      description: oe 077 D, < _ Harness front (LHD)
+      quantity: '1'
+      applicability: from Chassis No. 20 — 117 902 up to 614 455
+      applicability_inline: false
+      type_and_model: "."
+      text: 241974 oe 077 D, < _ Harness front (LHD) .........cccsecceeceeeeeee 1 244-273
+      continuation: from Chassis No. 20 — 117 902 up to 614 455 .
+      min_conf: 412
+    claude_page:
+      key: "–"
+      part_no: 211 971 077 D
+      description: Harness front (LHD)
+      more:
+      - from Chassis No. 20 – 117 902 up to 614 455
+      quantity: '1'
+      type_and_model: 211-273
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '57'
+  cross_edition: not_available
+  source: claude_page
+- id: ill57-9-74-10
+  edition: vw-tpl-1963-08
+  printed_page: 9-74
+  pdf_page: 655
+  row_order: 8
+  key:
+  key_prefix:
+  marker:
+  part_no: 214 971 077 A
+  part_no_norm: 214971077A
+  description: Harness front (RHD)
+  quantity: '1'
+  applicability: from Chassis No. 20 – 117 902 up to 614 455
+  applicability_inline: false
+  chassis_from:
+    printed: 20 – 117 902
+    seq: 117902
+    format: 20-NNN NNN
+  chassis_to:
+    printed: 614 455
+    seq: 614455
+    format: 6-digit
+  chassis_ranges:
+  option_codes: []
+  type_and_model: 214-274
+  position: ill57-k1
+  position_status: suggested
+  bbox_px:
+  - 351
+  - 1944
+  - 2413
+  - 2119
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214 971 077 A
+      description: Herness front (RHD)
+      quantity: '1'
+      applicability: from Chassis No. 20-117 902 up to 6f 4 455
+      applicability_inline: false
+      type_and_model:
+      text: 214 971 077 A Herness front (RHD) .•..•...........• , •.••.••• 1 214-274
+      continuation: from Chassis No. 20-117 902 up to 6f 4 455
+      min_conf: 409
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214971 077 A
+      description: Harness front (RHD) <
+      quantity: '4'
+      applicability: from Chassis No. 20 — 117 902 up to 614 455
+      applicability_inline: false
+      type_and_model: '244276'
+      text: 214.971 077 A Harness front (RHD) <...eccccccccevevecsesese 4 244276
+      continuation: from Chassis No. 20 — 117 902 up to 614 455
+      min_conf: 439
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 4971 7 077 A
+      description: Harness
+      quantity: '1'
+      applicability: from Chassis front (RHD) No.
+      applicability_inline: true
+      type_and_model: "| a"
+      text: "— a 4971 7 077 A Harness from Chassis front (RHD) No. 20 .......0cccceceveveeceneee - 117 902 up to 614 455 - 1 WM27%h | a"
+      continuation: "|"
+      min_conf: 275
+    claude_page:
+      key: "–"
+      part_no: 214 971 077 A
+      description: Harness front (RHD)
+      more:
+      - from Chassis No. 20 – 117 902 up to 614 455
+      quantity: '1'
+      type_and_model: 214-274
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '57'
+  cross_edition: not_available
+  source: claude_page
+- id: ill57-9-74-11
+  edition: vw-tpl-1963-08
+  printed_page: 9-74
+  pdf_page: 655
+  row_order: 9
+  key:
+  key_prefix:
+  marker:
+  part_no: 214 971 077 B
+  part_no_norm: 214971077B
+  description: Harness front (RHD)
+  quantity: '1'
+  applicability: from Chassis No. 614 456 up to 1 328 871
+  applicability_inline: false
+  chassis_from:
+    printed: 614 456
+    seq: 614456
+    format: 6-digit
+  chassis_to:
+    printed: 1 328 871
+    seq: 1328871
+    format: 7-digit
+  chassis_ranges:
+  option_codes: []
+  type_and_model: 214-274
+  position: ill57-k1
+  position_status: suggested
+  bbox_px:
+  - 339
+  - 2146
+  - 2481
+  - 2323
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214971 011
+      description: s Harness front (RHD)
+      quantity:
+      applicability: from Chassis No. 614 456 up to 1 328 871 ·
+      applicability_inline: false
+      type_and_model: |-
+        .......
+        "-
+      text: 214971 011 s Harness front (RHD) .•....... / .•..••. , •.....••• 214,.274 .......
+      continuation: from Chassis No. 614 456 up to 1 328 871 · "-
+      min_conf: 438
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214971 0778
+      description: "“3° Harness"
+      quantity: '1'
+      applicability: from Chassis front (RHD) No. 614
+      applicability_inline: true
+      type_and_model: 244-274 oe Cee De
+      text: ". ‘214971 0778 “3° Harness from Chassis front (RHD) No. 614 ........6.0..ccceceeeeeeee 456 up'te 1328 871. 1 244-274 oe Cee De"
+      continuation:
+      min_conf: 374
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '2169710778'
+      description: Cc 2 © Herness
+      quantity: '1'
+      applicability: from Chassis front (RHD) No. 614
+      applicability_inline: true
+      type_and_model: re a oe wee
+      text: 2169710778 Cc 2 © Herness from Chassis front (RHD) No. 614 22... 456 0cdsceeecceeeseeeee up to 1 328 B71 1 re 2976 a oe wee
+      continuation:
+      min_conf: 374
+    claude_page:
+      key: "–"
+      part_no: 214 971 077 B
+      description: Harness front (RHD)
+      more:
+      - from Chassis No. 614 456 up to 1 328 871
+      quantity: '1'
+      type_and_model: 214-274
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '57'
+  cross_edition: not_available
+  source: claude_page
+- id: ill57-9-74-12
+  edition: vw-tpl-1963-08
+  printed_page: 9-74
+  pdf_page: 655
+  row_order: 10
+  key: 2
+  key_prefix:
+  marker:
+  part_no: 211 971 079 B
+  part_no_norm: 211971079B
+  description: Harness front (LHD)
+  quantity: '1'
+  applicability: from Chassis No. 215 000 001 up to 216 190 000
+  applicability_inline: false
+  chassis_from:
+    printed: 215 000 001
+    seq:
+    format: 9-digit
+    note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
+  chassis_to:
+    printed: 216 190 000
+    seq:
+    format: 9-digit
+    note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
+  chassis_ranges:
+  option_codes: []
+  type_and_model: 211-273
+  position: ill57-k2
+  position_status: suggested
+  bbox_px:
+  - 215
+  - 2335
+  - 2413
+  - 2509
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 971 079 B
+      description: Harness front (LHD)
+      quantity: '1'
+      applicability: |-
+        from Chessis No. 215 000 001 up to 216 190 000 ·
+        ,
+      applicability_inline: false
+      type_and_model:
+      text: 211 971 079 B Harness front (LHD) ............... ,. ................ 1 211-273
+      continuation: |-
+        from Chessis No. 215 000 001 up to 216 190 000 ·
+        ,
+      min_conf: 404
+    tesseract:
+      key: 9
+      key_prefix:
+      marker:
+      part_no: '0149710798'
+      description: Harness
+      quantity: '4'
+      applicability: from Chassis front (LHD) No. 215 Leccevedecuceceavetenceses 000 001 up to 216 190 000 ©
+      applicability_inline: true
+      type_and_model: '294.273'
+      text: ": “9 0149710798 Harness from Chassis front (LHD) No. 215 Leccevedecuceceavetenceses 000 001 up to 216 190 000 © 4 - 294.273"
+      continuation:
+      min_conf: 251
+    third:
+      key: 2
+      key_prefix:
+      marker:
+      part_no: '0119710798'
+      description: ". Harriess"
+      quantity: '40'
+      applicability: from Chassis front (LHD) No. 215
+      applicability_inline: true
+      type_and_model: 24073 oe
+      text: "“2 . 0119710798 . Harriess from Chassis front (LHD) No. 215 ......ccseccecceeeeeeeeene 000.001 up to 216 190 000 40 24073 | oe"
+      continuation:
+      min_conf: 281
+    key_column:
+      key: 2
+      conf: 96.0
+      cell_px:
+      - 178
+      - 2329
+      - 329
+      - 2430
+    claude_page:
+      key: '2'
+      part_no: 211 971 079 B
+      description: Harness front (LHD)
+      more:
+      - from Chassis No. 215 000 001 up to 216 190 000
+      quantity: '1'
+      type_and_model: 211-273
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '57'
+  cross_edition: not_available
+  source: claude_page
+- id: ill57-9-74-13
+  edition: vw-tpl-1963-08
+  printed_page: 9-74
+  pdf_page: 655
+  row_order: 11
+  key:
+  key_prefix:
+  marker:
+  part_no: 211 971 079 F
+  part_no_norm: 211971079F
+  description: Harness front (LHD)
+  quantity: '1'
+  applicability: from Chassis No. 217 000 001
+  applicability_inline: false
+  chassis_from:
+    printed: 217 000 001
+    seq:
+    format: 9-digit
+    note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model: 211-271
+  position: ill57-k2
+  position_status: suggested
+  bbox_px:
+  - 229
+  - 2544
+  - 2413
+  - 2657
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 971 079 F
+      description: Harness front (LHD)
+      quantity: '1'
+      applicability: from Chassis No. 217 000 001
+      applicability_inline: false
+      type_and_model:
+      text: 211 971 079 F Harness front (LHD) ..•.....•.•..••......•.•.• 1 211~211
+      continuation: from Chassis No. 217 000 001
+      min_conf: 403
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 1971 079F
+      description: "~ Harness front (LHD)"
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model: '2946274'
+      text: "= 1971 079F ~ Harness front (LHD) .....0.cccceceeceeessenees 4 2946274"
+      continuation:
+      min_conf: 280
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211971 079F
+      description: "‘Harness front (LHD) . eeedeeeeeeeeneeeuneeeees"
+      quantity:
+      applicability: a from Chassis No. 217 000 001 | ;
+      applicability_inline: false
+      type_and_model:
+      text: 211971 079F ‘Harness front (LHD) . eeedeeeeeeeeneeeuneeeees 1241-271
+      continuation: a from Chassis No. 217 000 001 | ;
+      min_conf: 436
+    claude_page:
+      key: "–"
+      part_no: 211 971 079 F
+      description: Harness front (LHD)
+      more:
+      - from Chassis No. 217 000 001
+      quantity: '1'
+      type_and_model: 211-271
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '57'
+  cross_edition: not_available
+  source: claude_page
+- id: ill57-9-74-15
+  edition: vw-tpl-1963-08
+  printed_page: 9-74
+  pdf_page: 655
+  row_order: 12
+  key:
+  key_prefix:
+  marker:
+  part_no: 214 971 079 A
+  part_no_norm: 214971079A
+  description: Harness front (RHD)
+  quantity: '1'
+  applicability: from Chassis No. 215 000 001 up to 216 190 000
+  applicability_inline: false
+  chassis_from:
+    printed: 215 000 001
+    seq:
+    format: 9-digit
+    note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
+  chassis_to:
+    printed: 216 190 000
+    seq:
+    format: 9-digit
+    note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
+  chassis_ranges:
+  option_codes: []
+  type_and_model: 214-274
+  position: ill57-k2
+  position_status: suggested
+  bbox_px:
+  - 321
+  - 2738
+  - 2413
+  - 2903
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214971 079 A
+      description: Harness. front (RHD)
+      quantity: '1'
+      applicability: from Chassis No. 215 000 001 up to 216 190 000
+      applicability_inline: false
+      type_and_model:
+      text: 214971 079 A Harness. front (RHD) ........•.........•..•••.. 1 214,.274
+      continuation: from Chassis No. 215 000 001 up to 216 190 000
+      min_conf: 436
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 216971079 A
+      description: "— Harness front (RHD)"
+      quantity: '1'
+      applicability: ": from Chassis No. 215 000 001 up fo 216 190 000"
+      applicability_inline: false
+      type_and_model: '214278'
+      text: 216971079 A — Harness front (RHD) .........0.ccceeceeeeeeeee 1 214278
+      continuation: ": from Chassis No. 215 000 001 up fo 216 190 000"
+      min_conf: 476
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '214971079'
+      description: "| oe A Harness"
+      quantity: '1'
+      applicability: from Chassis front (RHD) No. 215
+      applicability_inline: true
+      type_and_model: "|"
+      text: 214971079 | oe A Harness from Chassis front (RHD) No. 215 ........0.0ccceceeceeesees 000 001 up fo 216 190 000 1 216-276 |
+      continuation:
+      min_conf: 380
+    claude_page:
+      key: "–"
+      part_no: 214 971 079 A
+      description: Harness front (RHD)
+      more:
+      - from Chassis No. 215 000 001 up to 216 190 000
+      quantity: '1'
+      type_and_model: 214-274
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '57'
+  cross_edition: not_available
+  source: claude_page
+- id: ill57-9-74-16
+  edition: vw-tpl-1963-08
+  printed_page: 9-74
+  pdf_page: 655
+  row_order: 13
+  key:
+  key_prefix:
+  marker:
+  part_no: 214 971 079 B
+  part_no_norm: 214971079B
+  description: Harness front (RHD)
+  quantity: '1'
+  applicability: from Chassis No. 217 000 001
+  applicability_inline: false
+  chassis_from:
+    printed: 217 000 001
+    seq:
+    format: 9-digit
+    note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model: 214-274
+  position: ill57-k2
+  position_status: suggested
+  bbox_px:
+  - 333
+  - 2924
+  - 2413
+  - 3114
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key: 4
+      key_prefix:
+      marker:
+      part_no: 971 079 B
+      description: Harness front (RHD)
+      quantity: '1'
+      applicability: from Chassis No. 217 000 001
+      applicability_inline: false
+      type_and_model:
+      text: 2t4 .971 079 B Harness front (RHD) ...•.......•..•....•••••.• 1 214-274
+      continuation: from Chassis No. 217 000 001
+      min_conf: 405
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: '2449710798'
+      description: "- , Harness:"
+      quantity: '1'
+      applicability: from Chassis front (RHD) No. 217 occ 000 001 eseeeeeeeeseeenees
+      applicability_inline: true
+      type_and_model: '216274'
+      text: '244.971.0798 - , Harness: from Chassis front (RHD) No. 217 occ 000 001 eseeeeeeeeseeenees 1 : 216274'
+      continuation:
+      min_conf: 485
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 244971 Lo 0798
+      description: "| Harness"
+      quantity: '1'
+      applicability: from Chassis front (RHD) No. 217
+      applicability_inline: true
+      type_and_model: oo
+      text: 244971 Lo 079.8 | Harness from Chassis front (RHD) No. 217 .........0csceeeeeceseseee 000 001 | _ oe 1 246274 oo
+      continuation:
+      min_conf: 406
+    key_column:
+      conf: 0.0
+      cell_px:
+      - 178
+      - 2918
+      - 329
+      - 3019
+    claude_page:
+      key: "–"
+      part_no: 214 971 079 B
+      description: Harness front (RHD)
+      more:
+      - from Chassis No. 217 000 001
+      quantity: '1'
+      type_and_model: 214-274
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '57'
+  cross_edition: not_available
+  source: claude_page
+- id: ill57-9-74-06
+  edition: vw-tpl-1963-08
+  printed_page: 9-74
+  pdf_page: 655
+  row_order: 14
   key: 1
   key_prefix:
   marker:
@@ -1997,11 +2850,12 @@ rows:
   main_group: '9'
   illustration: '57'
   cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill57-9-74-07
   edition: vw-tpl-1963-08
   printed_page: 9-74
   pdf_page: 655
-  row_order: 7
+  row_order: 15
   key:
   key_prefix:
   marker:
@@ -2065,542 +2919,12 @@ rows:
   main_group: '9'
   illustration: '57'
   cross_edition: not_available
-- id: ill57-9-74-08
-  edition: vw-tpl-1963-08
-  printed_page: 9-74
-  pdf_page: 655
-  row_order: 8
-  key:
-  key_prefix:
-  marker:
-  part_no: 211 971 028 C
-  part_no_norm: 211971028C
-  description: Main harness (LHD) (for USA only)
-  quantity:
-  - '1'
-  - '24'
-  applicability: from Chassis No. 217 000 001
-  applicability_inline: false
-  chassis_from:
-    printed: 217 000 001
-    seq:
-    format: 9-digit
-    note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: '211.211'
-  position: ill57-k1
-  position_status: suggested
-  bbox_px:
-  - 335
-  - 1546
-  - 2413
-  - 1699
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 211 971 028 C
-      description: Main harness (LHD) (for USA only)
-      quantity:
-      - '1'
-      - '24'
-      applicability: from Chassis No. 217 000 001
-      applicability_inline: false
-      type_and_model: '211.211'
-      text: ". 211 971 028 C Main harness (LHD) (for USA only) .•....••.• , •• 1 M 24: 211.211"
-      continuation: from Chassis No. 217 000 001
-      min_conf: 369
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: '241971028'
-      description: Main harness (LHD) (for USA only)
-      quantity:
-      - '0'
-      - '1'
-      applicability: "‘trom Chassis No. 217 000 001"
-      applicability_inline: false
-      type_and_model: 'M24: 244-274'
-      text: '241971028. Main harness (LHD) (for USA only) ........00666 0 1 M24: 244-274'
-      continuation: "‘trom Chassis No. 217 000 001"
-      min_conf: 490
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: '211974'
-      description: oe 028 Cc. . Main harness (LHD) (for USA only)
-      quantity:
-      - '1'
-      - '24'
-      applicability: trom Chassis No. 217 000 001 ge
-      applicability_inline: false
-      type_and_model: |-
-        241-271 : 7
-        oe ae
-      text: '211974 oe 028 Cc. . Main harness (LHD) (for USA only) ..........,.. 1 M 24; 241-271 : 7'
-      continuation: trom Chassis No. 217 000 001 ge a oe ae
-      min_conf: 431
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - third_reading_decided
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '57'
-  cross_edition: not_available
-- id: ill57-9-74-09
-  edition: vw-tpl-1963-08
-  printed_page: 9-74
-  pdf_page: 655
-  row_order: 9
-  key:
-  key_prefix:
-  marker:
-  part_no: 211 971 077
-  part_no_norm: '211971077'
-  description: D. Harness front (LHD)
-  quantity: '1'
-  applicability: from Chassis No. 20 - 117 902 up to 614 455
-  applicability_inline: false
-  chassis_from:
-    printed: 20 - 117 902
-    seq: 117902
-    format: 20-NNN NNN
-  chassis_to:
-    printed: 614 455
-    seq: 614455
-    format: 6-digit
-  chassis_ranges:
-  option_codes: []
-  type_and_model: 214-273
-  position: ill57-k1
-  position_status: suggested
-  bbox_px:
-  - 342
-  - 1738
-  - 2413
-  - 1919
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 211 971 077
-      description: D. Harness front (LHD)
-      quantity:
-      applicability: from Chassis No. 20 - 117 902 up to 614 455
-      applicability_inline: false
-      type_and_model:
-      text: 211 971 077 D. Harness front (LHD) ..... " ....................... ~ 211.273
-      continuation: from Chassis No. 20 - 117 902 up to 614 455
-      min_conf: 406
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 211 974 077
-      description: D. “Harness front (LHD)
-      quantity: '1'
-      applicability: ": from Chassis No. 20-117 902 up to 614 455"
-      applicability_inline: false
-      type_and_model: 214-273
-      text: "‘211 974 077 D. “Harness front (LHD) ........ccecsceseeseseceee 1 214-273"
-      continuation: ": from Chassis No. 20-117 902 up to 614 455"
-      min_conf: 401
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: '241974'
-      description: oe 077 D, < _ Harness front (LHD)
-      quantity: '1'
-      applicability: from Chassis No. 20 — 117 902 up to 614 455
-      applicability_inline: false
-      type_and_model: "."
-      text: 241974 oe 077 D, < _ Harness front (LHD) .........cccsecceeceeeeeee 1 244-273
-      continuation: from Chassis No. 20 — 117 902 up to 614 455 .
-      min_conf: 412
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '57'
-  cross_edition: not_available
-- id: ill57-9-74-10
-  edition: vw-tpl-1963-08
-  printed_page: 9-74
-  pdf_page: 655
-  row_order: 10
-  key:
-  key_prefix:
-  marker:
-  part_no: 214 971 077 A
-  part_no_norm: 214971077A
-  description: Harness front (RHD)
-  quantity: '1'
-  applicability: from Chassis No. 20-117 902 up to 6f 4 455
-  applicability_inline: false
-  chassis_from:
-    printed: 20-117 902
-    seq: 117902
-    format: 20-NNN NNN
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: '244276'
-  position: ill57-k1
-  position_status: suggested
-  bbox_px:
-  - 351
-  - 1944
-  - 2413
-  - 2119
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 214 971 077 A
-      description: Herness front (RHD)
-      quantity: '1'
-      applicability: from Chassis No. 20-117 902 up to 6f 4 455
-      applicability_inline: false
-      type_and_model:
-      text: 214 971 077 A Herness front (RHD) .•..•...........• , •.••.••• 1 214-274
-      continuation: from Chassis No. 20-117 902 up to 6f 4 455
-      min_conf: 409
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 214971 077 A
-      description: Harness front (RHD) <
-      quantity: '4'
-      applicability: from Chassis No. 20 — 117 902 up to 614 455
-      applicability_inline: false
-      type_and_model: '244276'
-      text: 214.971 077 A Harness front (RHD) <...eccccccccevevecsesese 4 244276
-      continuation: from Chassis No. 20 — 117 902 up to 614 455
-      min_conf: 439
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: 4971 7 077 A
-      description: Harness
-      quantity: '1'
-      applicability: from Chassis front (RHD) No.
-      applicability_inline: true
-      type_and_model: "| a"
-      text: "— a 4971 7 077 A Harness from Chassis front (RHD) No. 20 .......0cccceceveveeceneee - 117 902 up to 614 455 - 1 WM27%h | a"
-      continuation: "|"
-      min_conf: 275
-  disagreements:
-  - applicability
-  confidence: needs checking
-  confidence_reasons:
-  - applicability_differs
-  - third_reading_decided
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '57'
-  cross_edition: not_available
-- id: ill57-9-74-11
-  edition: vw-tpl-1963-08
-  printed_page: 9-74
-  pdf_page: 655
-  row_order: 11
-  key:
-  key_prefix:
-  marker:
-  part_no: 214 971 011
-  part_no_norm: '214971011'
-  description: "“3° Harness"
-  quantity: '1'
-  applicability: from Chassis front (RHD) No. 614
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: |-
-    .......
-    "-
-  position: ill57-k1
-  position_status: suggested
-  bbox_px:
-  - 339
-  - 2146
-  - 2481
-  - 2323
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 214971 011
-      description: s Harness front (RHD)
-      quantity:
-      applicability: from Chassis No. 614 456 up to 1 328 871 ·
-      applicability_inline: false
-      type_and_model: |-
-        .......
-        "-
-      text: 214971 011 s Harness front (RHD) .•....... / .•..••. , •.....••• 214,.274 .......
-      continuation: from Chassis No. 614 456 up to 1 328 871 · "-
-      min_conf: 438
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 214971 0778
-      description: "“3° Harness"
-      quantity: '1'
-      applicability: from Chassis front (RHD) No. 614
-      applicability_inline: true
-      type_and_model: 244-274 oe Cee De
-      text: ". ‘214971 0778 “3° Harness from Chassis front (RHD) No. 614 ........6.0..ccceceeeeeeee 456 up'te 1328 871. 1 244-274 oe Cee De"
-      continuation:
-      min_conf: 374
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: '2169710778'
-      description: Cc 2 © Herness
-      quantity: '1'
-      applicability: from Chassis front (RHD) No. 614
-      applicability_inline: true
-      type_and_model: re a oe wee
-      text: 2169710778 Cc 2 © Herness from Chassis front (RHD) No. 614 22... 456 0cdsceeecceeeseeeee up to 1 328 B71 1 re 2976 a oe wee
-      continuation:
-      min_conf: 374
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  - third_reading_decided
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '57'
-  cross_edition: not_available
-- id: ill57-9-74-12
-  edition: vw-tpl-1963-08
-  printed_page: 9-74
-  pdf_page: 655
-  row_order: 12
-  key: 2
-  key_prefix:
-  marker:
-  part_no: 211 971 079 B
-  part_no_norm: 211971079B
-  description: Harness front (LHD)
-  quantity: '1'
-  applicability: |-
-    from Chessis No. 215 000 001 up to 216 190 000 ·
-    ,
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-    printed: 216 190 000
-    seq:
-    format: 9-digit
-    note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
-  chassis_ranges:
-  option_codes: []
-  type_and_model: '294.273'
-  position: ill57-k2
-  position_status: suggested
-  bbox_px:
-  - 215
-  - 2335
-  - 2413
-  - 2509
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 211 971 079 B
-      description: Harness front (LHD)
-      quantity: '1'
-      applicability: |-
-        from Chessis No. 215 000 001 up to 216 190 000 ·
-        ,
-      applicability_inline: false
-      type_and_model:
-      text: 211 971 079 B Harness front (LHD) ............... ,. ................ 1 211-273
-      continuation: |-
-        from Chessis No. 215 000 001 up to 216 190 000 ·
-        ,
-      min_conf: 404
-    tesseract:
-      key: 9
-      key_prefix:
-      marker:
-      part_no: '0149710798'
-      description: Harness
-      quantity: '4'
-      applicability: from Chassis front (LHD) No. 215 Leccevedecuceceavetenceses 000 001 up to 216 190 000 ©
-      applicability_inline: true
-      type_and_model: '294.273'
-      text: ": “9 0149710798 Harness from Chassis front (LHD) No. 215 Leccevedecuceceavetenceses 000 001 up to 216 190 000 © 4 - 294.273"
-      continuation:
-      min_conf: 251
-    third:
-      key: 2
-      key_prefix:
-      marker:
-      part_no: '0119710798'
-      description: ". Harriess"
-      quantity: '40'
-      applicability: from Chassis front (LHD) No. 215
-      applicability_inline: true
-      type_and_model: 24073 oe
-      text: "“2 . 0119710798 . Harriess from Chassis front (LHD) No. 215 ......ccseccecceeeeeeeeene 000.001 up to 216 190 000 40 24073 | oe"
-      continuation:
-      min_conf: 281
-    key_column:
-      key: 2
-      conf: 96.0
-      cell_px:
-      - 178
-      - 2329
-      - 329
-      - 2430
-  disagreements:
-  - part_no
-  - quantity
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  - qty_differs
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '57'
-  cross_edition: not_available
-- id: ill57-9-74-13
-  edition: vw-tpl-1963-08
-  printed_page: 9-74
-  pdf_page: 655
-  row_order: 13
-  key:
-  key_prefix:
-  marker:
-  part_no: 211 971 079 F
-  part_no_norm: 211971079F
-  description: Harness front (LHD)
-  quantity: '1'
-  applicability: from Chassis No. 217 000 001
-  applicability_inline: false
-  chassis_from:
-    printed: 217 000 001
-    seq:
-    format: 9-digit
-    note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: '2946274'
-  position: ill57-k2
-  position_status: suggested
-  bbox_px:
-  - 229
-  - 2544
-  - 2413
-  - 2657
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 211 971 079 F
-      description: Harness front (LHD)
-      quantity: '1'
-      applicability: from Chassis No. 217 000 001
-      applicability_inline: false
-      type_and_model:
-      text: 211 971 079 F Harness front (LHD) ..•.....•.•..••......•.•.• 1 211~211
-      continuation: from Chassis No. 217 000 001
-      min_conf: 403
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 1971 079F
-      description: "~ Harness front (LHD)"
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model: '2946274'
-      text: "= 1971 079F ~ Harness front (LHD) .....0.cccceceeceeessenees 4 2946274"
-      continuation:
-      min_conf: 280
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: 211971 079F
-      description: "‘Harness front (LHD) . eeedeeeeeeeeneeeuneeeees"
-      quantity:
-      applicability: a from Chassis No. 217 000 001 | ;
-      applicability_inline: false
-      type_and_model:
-      text: 211971 079F ‘Harness front (LHD) . eeedeeeeeeeeneeeuneeeees 1241-271
-      continuation: a from Chassis No. 217 000 001 | ;
-      min_conf: 436
-  disagreements:
-  - quantity
-  confidence: needs checking
-  confidence_reasons:
-  - qty_differs
-  - third_reading_decided
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '57'
-  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill57-9-74-14
   edition: vw-tpl-1963-08
   printed_page: 9-74
   pdf_page: 655
-  row_order: 14
+  row_order: 16
   key:
   key_prefix:
   marker:
@@ -2615,7 +2939,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill57-k2
+  position: ill57-k1
   position_status: suggested
   bbox_px:
   - 247
@@ -2649,184 +2973,7 @@ rows:
   main_group: '9'
   illustration: '57'
   cross_edition: not_available
-- id: ill57-9-74-15
-  edition: vw-tpl-1963-08
-  printed_page: 9-74
-  pdf_page: 655
-  row_order: 15
-  key:
-  key_prefix:
-  marker:
-  part_no: 214 971 079 A
-  part_no_norm: 214971079A
-  description: Harness. front (RHD)
-  quantity: '1'
-  applicability: from Chassis No. 215 000 001 up to 216 190 000
-  applicability_inline: false
-  chassis_from:
-    printed: 215 000 001
-    seq:
-    format: 9-digit
-    note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
-  chassis_to:
-    printed: 216 190 000
-    seq:
-    format: 9-digit
-    note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
-  chassis_ranges:
-  option_codes: []
-  type_and_model: '214278'
-  position: ill57-k2
-  position_status: suggested
-  bbox_px:
-  - 321
-  - 2738
-  - 2413
-  - 2903
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 214971 079 A
-      description: Harness. front (RHD)
-      quantity: '1'
-      applicability: from Chassis No. 215 000 001 up to 216 190 000
-      applicability_inline: false
-      type_and_model:
-      text: 214971 079 A Harness. front (RHD) ........•.........•..•••.. 1 214,.274
-      continuation: from Chassis No. 215 000 001 up to 216 190 000
-      min_conf: 436
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 216971079 A
-      description: "— Harness front (RHD)"
-      quantity: '1'
-      applicability: ": from Chassis No. 215 000 001 up fo 216 190 000"
-      applicability_inline: false
-      type_and_model: '214278'
-      text: 216971079 A — Harness front (RHD) .........0.ccceeceeeeeeeee 1 214278
-      continuation: ": from Chassis No. 215 000 001 up fo 216 190 000"
-      min_conf: 476
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: '214971079'
-      description: "| oe A Harness"
-      quantity: '1'
-      applicability: from Chassis front (RHD) No. 215
-      applicability_inline: true
-      type_and_model: "|"
-      text: 214971079 | oe A Harness from Chassis front (RHD) No. 215 ........0.0ccceceeceeesees 000 001 up fo 216 190 000 1 216-276 |
-      continuation:
-      min_conf: 380
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '57'
-  cross_edition: not_available
-- id: ill57-9-74-16
-  edition: vw-tpl-1963-08
-  printed_page: 9-74
-  pdf_page: 655
-  row_order: 16
-  key:
-  key_prefix:
-  marker:
-  part_no: 971 079 B
-  part_no_norm: 971079B
-  description: Harness front (RHD)
-  quantity: '1'
-  applicability: from Chassis No. 217 000 001
-  applicability_inline: false
-  chassis_from:
-    printed: 217 000 001
-    seq:
-    format: 9-digit
-    note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: '216274'
-  position: ill57-k2
-  position_status: suggested
-  bbox_px:
-  - 333
-  - 2924
-  - 2413
-  - 3114
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 4
-      key_prefix:
-      marker:
-      part_no: 971 079 B
-      description: Harness front (RHD)
-      quantity: '1'
-      applicability: from Chassis No. 217 000 001
-      applicability_inline: false
-      type_and_model:
-      text: 2t4 .971 079 B Harness front (RHD) ...•.......•..•....•••••.• 1 214-274
-      continuation: from Chassis No. 217 000 001
-      min_conf: 405
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: '2449710798'
-      description: "- , Harness:"
-      quantity: '1'
-      applicability: from Chassis front (RHD) No. 217 occ 000 001 eseeeeeeeeseeenees
-      applicability_inline: true
-      type_and_model: '216274'
-      text: '244.971.0798 - , Harness: from Chassis front (RHD) No. 217 occ 000 001 eseeeeeeeeseeenees 1 : 216274'
-      continuation:
-      min_conf: 485
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: 244971 Lo 0798
-      description: "| Harness"
-      quantity: '1'
-      applicability: from Chassis front (RHD) No. 217
-      applicability_inline: true
-      type_and_model: oo
-      text: 244971 Lo 079.8 | Harness from Chassis front (RHD) No. 217 .........0csceeeeeceseseee 000 001 | _ oe 1 246274 oo
-      continuation:
-      min_conf: 406
-    key_column:
-      conf: 0.0
-      cell_px:
-      - 178
-      - 2918
-      - 329
-      - 3019
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '57'
-  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill57-9-75-01
   edition: vw-tpl-1963-08
   printed_page: 9-75
@@ -2855,7 +3002,7 @@ rows:
   option_codes:
   - M 24
   type_and_model: M 24, 211-273
-  position: ill57-k2
+  position: ill57-k1
   position_status: suggested
   bbox_px:
   - 331
@@ -2937,7 +3084,7 @@ rows:
   option_codes:
   - M24
   type_and_model: 'M24: 211-271'
-  position: ill57-k2
+  position: ill57-k1
   position_status: suggested
   bbox_px:
   - 332
@@ -3023,7 +3170,7 @@ rows:
   type_and_model: |-
     211-223, 231-233,
     261,263
-  position: ill57-k2
+  position: ill57-k1
   position_status: suggested
   bbox_px:
   - 333
@@ -3113,7 +3260,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 214-224.234,264
-  position: ill57-k2
+  position: ill57-k1
   position_status: suggested
   bbox_px:
   - 331
@@ -3209,7 +3356,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model: 225, 235, 237, 241
-  position: ill57-k2
+  position: ill57-k1
   position_status: suggested
   bbox_px:
   - 57
@@ -3292,7 +3439,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill57-k2
+  position: ill57-k1
   position_status: suggested
   bbox_px:
   - 329

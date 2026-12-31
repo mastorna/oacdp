@@ -20,3 +20,25 @@ To rebuild the catalog from the machine reading plus these pages:
 
 Run it on a catalog that has not had the readings applied yet: the merge is not
 meant to run twice over the same rows.
+
+## Since 31 December 2026: full readings
+
+`merge-page-readings.py` above only corrected keys and part numbers. These
+scripts replace it for new pages, and can be run as often as you like:
+
+    python3 scripts/parts/readings-from-text.py NOTES.txt data/parts/vw-tpl-1963-08/page-readings
+    python3 scripts/parts/check-readings.py data/parts/vw-tpl-1963-08/page-readings data/parts/vw-tpl-1963-08/catalog PAGE...
+    ruby scripts/parts/apply-full-readings.rb data/parts/vw-tpl-1963-08/page-readings data/parts/vw-tpl-1963-08/catalog all
+
+1. Type what is printed on the page into a text file (format: top of
+   `readings-from-text.py`). Read the page before looking at the old values.
+2. `check-readings.py` lists places to look at again. Not every line it prints
+   is a mistake: the book has misprints of its own. Keep them as printed and add
+   a `~` note.
+3. `apply-full-readings.rb` puts key, part number, name, quantity, limits and
+   types into the catalog, adds missing rows and hides lines that aren't rows.
+
+`doubt: true` on a row (`?` in the text file) makes the site say "Check against
+the page". A limit printed only in a section heading ("DIFFERENTIAL up to
+Chassis No. 469 505") is kept as a heading here and is not yet on the rows.
+

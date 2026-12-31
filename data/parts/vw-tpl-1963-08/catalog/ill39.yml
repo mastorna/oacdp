@@ -248,15 +248,26 @@ rows:
     {from Chassis No. 20-117 902 up to 1222025
   applicability_inline: false
   chassis_from:
-    printed: 216 000 001
-    seq:
-    format: 9-digit
-    note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
   chassis_to:
-    printed: '1222025'
-    seq: 1222025
-    format: 7-digit
   chassis_ranges:
+  - text: from Chassis No. 216 000 001
+    quantity: '1'
+    chassis_from:
+      printed: 216 000 001
+      seq:
+      format: 9-digit
+      note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
+    chassis_to:
+  - text: "{from Chassis No. 20-117 902 up to 1222025"
+    quantity: '1'
+    chassis_from:
+      printed: 20-117 902
+      seq: 117902
+      format: 20-NNN NNN
+    chassis_to:
+      printed: '1222025'
+      seq: 1222025
+      format: 7-digit
   option_codes: []
   type_and_model:
   position: ill39-k1

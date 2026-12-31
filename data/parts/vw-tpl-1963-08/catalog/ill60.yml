@@ -1707,7 +1707,9 @@ rows:
   part_no_norm: 211881031A
   description: Seat bench in passenger compartment
   quantity: '1'
-  applicability: up to Chassis No. 1 270 002
+  applicability: |-
+    up to Chassis No. 1 270 002
+    11/58 – 3/64 009 grey 58 – 80
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -1773,12 +1775,19 @@ rows:
         up to Chassis No. 1 270 002
         11/58 - 3/64 009 grey 58-50
       min_conf: 294
-  disagreements:
-  - applicability
-  confidence: needs checking
-  confidence_reasons:
-  - applicability_differs
-  - colour_date_lines
+    claude_page:
+      key: "–"
+      part_no: 211 881 031 A
+      description: Seat bench in passenger compartment
+      more:
+      - up to Chassis No. 1 270 002
+      - 11/58 – 3/64 009 grey 58 – 80
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1786,66 +1795,12 @@ rows:
   main_group: S
   illustration: '60'
   cross_edition: not_available
-- id: ill60-S-12-02
-  edition: vw-tpl-1963-08
-  printed_page: S-12
-  pdf_page: 719
-  row_order: 2
-  key:
-  key_prefix:
-  marker:
-  part_no: '009'
-  part_no_norm: '009'
-  description: grey 58
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill60-k16
-  position_status: suggested
-  bbox_px:
-  - 392
-  - 532
-  - 2413
-  - 615
-  bbox_source: pdf_text
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: '009'
-      description: grey 58 -
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 11/58 3/64 009 grey 58 - 80
-      continuation:
-      min_conf: 453
-    tesseract:
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - only_text_layer
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: S
-  illustration: '60'
-  cross_edition: not_available
+  source: claude_page
 - id: ill60-S-12-03
   edition: vw-tpl-1963-08
   printed_page: S-12
   pdf_page: 719
-  row_order: 3
+  row_order: 2
   key: 17
   key_prefix:
   marker:
@@ -1853,7 +1808,10 @@ rows:
   part_no_norm: '265881031'
   description: Seat bench in passenger compartment
   quantity: '1'
-  applicability: from Chassis No. 1 270 003
+  applicability: |-
+    from Chassis No. 1 270 003
+    4/64 – 7/64 009 grey 58 – 80
+    8/64 – 307 mesh grey/grey – 83
   applicability_inline: false
   chassis_from:
     printed: 1 270 003
@@ -1919,12 +1877,20 @@ rows:
         from Chassis No. 1 270 003
         4/64 - 7/64 009 grey 58-0
       min_conf: 285
-  disagreements:
-  - applicability
-  confidence: needs checking
-  confidence_reasons:
-  - applicability_differs
-  - colour_date_lines
+    claude_page:
+      key: '17'
+      part_no: 265 881 031
+      description: Seat bench in passenger compartment
+      more:
+      - from Chassis No. 1 270 003
+      - 4/64 – 7/64 009 grey 58 – 80
+      - 8/64 – 307 mesh grey/grey – 83
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1932,160 +1898,22 @@ rows:
   main_group: S
   illustration: '60'
   cross_edition: not_available
-- id: ill60-S-12-04
-  edition: vw-tpl-1963-08
-  printed_page: S-12
-  pdf_page: 719
-  row_order: 4
-  key:
-  key_prefix:
-  marker:
-  part_no: 7164 009
-  part_no_norm: '7164009'
-  description: grey 58
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill60-k17
-  position_status: suggested
-  bbox_px:
-  - 404
-  - 722
-  - 2413
-  - 806
-  bbox_source: pdf_text
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 7164 009
-      description: grey 58 -
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 4/64 7164 009 grey 58 - 80
-      continuation:
-      min_conf: 459
-    tesseract:
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - only_text_layer
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: S
-  illustration: '60'
-  cross_edition: not_available
-- id: ill60-S-12-05
-  edition: vw-tpl-1963-08
-  printed_page: S-12
-  pdf_page: 719
-  row_order: 5
-  key:
-  key_prefix:
-  marker:
-  part_no: '307'
-  part_no_norm: '307'
-  description: mesh grey/grey
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill60-k17
-  position_status: suggested
-  bbox_px:
-  - 405
-  - 762
-  - 2413
-  - 850
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 64
-      key_prefix:
-      marker:
-      part_no: '307'
-      description: mesh grey/grey -
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: B/64 307 mesh grey/grey - 83
-      continuation:
-      min_conf: 459
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: '307'
-      description: mesh grey/grey - a3
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: a/6A 307 mesh grey/grey - a3
-      continuation:
-      min_conf: 459
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: '307'
-      description: mesh grey/grey -
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: B/6a - 307. mesh grey/grey - 33
-      continuation:
-      min_conf: 459
-    key_column:
-      conf: -1
-      cell_px:
-      - 258
-      - 756
-      - 327
-      - 856
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: S
-  illustration: '60'
-  cross_edition: not_available
+  source: claude_page
 - id: ill60-S-12-06
   edition: vw-tpl-1963-08
   printed_page: S-12
   pdf_page: 719
-  row_order: 6
+  row_order: 3
   key: 18
   key_prefix:
   marker:
   part_no: 211 881 043
   part_no_norm: '211881043'
-  description: Back Seat bench in passenger compartment
+  description: Back – Seat bench in passenger compartment
   quantity: '1'
-  applicability: 11/58 - 7164 009 grey 58 - so
+  applicability: |-
+    11/58 – 7/64 009 grey 58 – 80
+    8/64 – 307 mesh grey/grey – 83
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -2144,12 +1972,19 @@ rows:
       text: 18 211 881 043 Back — Seat bench in passenger compartment .... 1
       continuation: 11/58 - 7/64 00? grey 58 - 20
       min_conf: 285
-  disagreements:
-  - applicability
-  confidence: needs checking
-  confidence_reasons:
-  - applicability_differs
-  - colour_date_lines
+    claude_page:
+      key: '18'
+      part_no: 211 881 043
+      description: Back – Seat bench in passenger compartment
+      more:
+      - 11/58 – 7/64 009 grey 58 – 80
+      - 8/64 – 307 mesh grey/grey – 83
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2157,87 +1992,20 @@ rows:
   main_group: S
   illustration: '60'
   cross_edition: not_available
-- id: ill60-S-12-07
-  edition: vw-tpl-1963-08
-  printed_page: S-12
-  pdf_page: 719
-  row_order: 7
-  key:
-  key_prefix:
-  marker:
-  part_no: 8164 307
-  part_no_norm: '8164307'
-  description: mesh grey/grey
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill60-k18
-  position_status: suggested
-  bbox_px:
-  - 405
-  - 959
-  - 2413
-  - 1043
-  bbox_source: pdf_text
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 8164 307
-      description: mesh grey/grey -
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 8164 307 mesh grey/grey - 83
-      continuation:
-      min_conf: 458
-    tesseract:
-    third:
-      key: 84
-      key_prefix:
-      marker:
-      part_no: '307'
-      description: mesh grey/grey -
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: B/84 -. 307. mesh grey/grey - 83
-      continuation:
-      min_conf: 459
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - only_text_layer
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: S
-  illustration: '60'
-  cross_edition: not_available
+  source: claude_page
 - id: ill60-S-12-08
   edition: vw-tpl-1963-08
   printed_page: S-12
   pdf_page: 719
-  row_order: 8
+  row_order: 4
   key:
   key_prefix:
   marker:
   part_no: 211 881 895 A
   part_no_norm: 211881895A
-  description: Rubber buffer Seat and seat back in passenger
+  description: Rubber buffer – Seat and seat back in passenger compartment
   quantity: '1'
-  applicability: compartment
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -2292,6 +2060,14 @@ rows:
       text: "- 211 881 895A] Rubber buffer — Seat and seat back in passenger | 1"
       continuation: compartment
       min_conf: 293
+    claude_page:
+      key: "–"
+      part_no: 211 881 895 A
+      description: Rubber buffer – Seat and seat back in passenger compartment
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2302,17 +2078,18 @@ rows:
   main_group: S
   illustration: '60'
   cross_edition: not_available
+  source: claude_page
 - id: ill60-S-12-09
   edition: vw-tpl-1963-08
   printed_page: S-12
   pdf_page: 719
-  row_order: 9
+  row_order: 5
   key:
   key_prefix:
   marker:
   part_no: 265 881 305 A
   part_no_norm: 265881305A
-  description: Spring cushion - Seat bench 265 881 031
+  description: Spring cushion – Seat bench 265 881 031
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -2369,6 +2146,14 @@ rows:
       text: "- 265 881 305A | Spring cushion — Seat bench 265 881 031 ........ 1"
       continuation:
       min_conf: 294
+    claude_page:
+      key: "–"
+      part_no: 265 881 305 A
+      description: Spring cushion – Seat bench 265 881 031
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2379,19 +2164,22 @@ rows:
   main_group: S
   illustration: '60'
   cross_edition: not_available
+  source: claude_page
 - id: ill60-S-12-10
   edition: vw-tpl-1963-08
   printed_page: S-12
   pdf_page: 719
-  row_order: 10
+  row_order: 6
   key:
   key_prefix:
   marker:
   part_no: 211 881 405 A
   part_no_norm: 211881405A
-  description: Cover Seat bench in passenger compartment
+  description: Cover – Seat bench in passenger compartment
   quantity: '1'
-  applicability: up to Chassis No. 1 270 002
+  applicability: |-
+    up to Chassis No. 1 270 002
+    11/58 – 3/64 009 grey 58 – 80
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -2453,11 +2241,19 @@ rows:
         up jo Chassis No. 1 270 002
         11/58 - 3/64 00? grey 58 ~ s0
       min_conf: 294
+    claude_page:
+      key: "–"
+      part_no: 211 881 405 A
+      description: Cover – Seat bench in passenger compartment
+      more:
+      - up to Chassis No. 1 270 002
+      - 11/58 – 3/64 009 grey 58 – 80
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
-  confidence: needs checking
-  confidence_reasons:
-  - third_reading_decided
-  - colour_date_lines
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2465,86 +2261,22 @@ rows:
   main_group: S
   illustration: '60'
   cross_edition: not_available
-- id: ill60-S-12-11
-  edition: vw-tpl-1963-08
-  printed_page: S-12
-  pdf_page: 719
-  row_order: 11
-  key:
-  key_prefix:
-  marker:
-  part_no: 158 364 009
-  part_no_norm: '158364009'
-  description: grey 58
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill60-k18
-  position_status: suggested
-  bbox_px:
-  - 393
-  - 1419
-  - 2413
-  - 1505
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 11158  3 64 009
-      description: grey 58 - so
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 11158 - 3/ 64 009 grey 58 - so
-      continuation:
-      min_conf: 452
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 158  364 009
-      description: grey 58 ~
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 158 - 3/64 009 grey 58 ~ 80
-      continuation:
-      min_conf: 452
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: S
-  illustration: '60'
-  cross_edition: not_available
+  source: claude_page
 - id: ill60-S-12-12
   edition: vw-tpl-1963-08
   printed_page: S-12
   pdf_page: 719
-  row_order: 12
+  row_order: 7
   key:
   key_prefix:
   marker:
   part_no: 211 881 405 B
   part_no_norm: 211881405B
-  description: Cover - Seat bench in passenger compartment
+  description: Cover – Seat bench in passenger compartment
   quantity: '1'
-  applicability: from Chassis No. 1 270 003 up to 1 328 871
+  applicability: |-
+    from Chassis No. 1 270 003 up to 1 328 871
+    4/64 – 7/64 009 grey 58 – 80
   applicability_inline: false
   chassis_from:
     printed: 1 270 003
@@ -2605,12 +2337,19 @@ rows:
       text: "- 211 881 4058 Cover — Seat bench in passenger compartment ... 1"
       continuation: from Chassis No. 1 270 003 up to 1 328 871
       min_conf: 293
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - bad_shape
+    claude_page:
+      key: "–"
+      part_no: 211 881 405 B
+      description: Cover – Seat bench in passenger compartment
+      more:
+      - from Chassis No. 1 270 003 up to 1 328 871
+      - 4/64 – 7/64 009 grey 58 – 80
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2618,99 +2357,22 @@ rows:
   main_group: S
   illustration: '60'
   cross_edition: not_available
-- id: ill60-S-12-13
-  edition: vw-tpl-1963-08
-  printed_page: S-12
-  pdf_page: 719
-  row_order: 13
-  key:
-  key_prefix:
-  marker:
-  part_no: '009'
-  part_no_norm: '009'
-  description: grey 58 so
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill60-k18
-  position_status: suggested
-  bbox_px:
-  - 405
-  - 1612
-  - 2413
-  - 1698
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: '009'
-      description: grey 58 so
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 4/64 7/64 009 grey 58 so
-      continuation:
-      min_conf: 459
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 4Af6d 784 00
-      description: grey 58 -
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 4Af6d 7/84 00 grey 58 - 20
-      continuation:
-      min_conf: 459
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: 464 764 00
-      description: grey 58 -e0
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 4/64 7/64 00? grey 58 -e0
-      continuation:
-      min_conf: 472
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: S
-  illustration: '60'
-  cross_edition: not_available
+  source: claude_page
 - id: ill60-S-12-14
   edition: vw-tpl-1963-08
   printed_page: S-12
   pdf_page: 719
-  row_order: 14
+  row_order: 8
   key:
   key_prefix:
   marker:
   part_no: 265 881 405
   part_no_norm: '265881405'
-  description: Cover - Seat bench in passenger compartment
+  description: Cover – Seat bench in passenger compartment
   quantity: '1'
-  applicability: from Chassis No. 265 000 001
+  applicability: |-
+    from Chassis No. 265 000 001
+    8/64 – 307 mesh grey/grey – 83
   applicability_inline: false
   chassis_from:
     printed: 265 000 001
@@ -2773,11 +2435,19 @@ rows:
       text: "- 265 881 405 Cover — Seat bench in passenger compartment ... 1"
       continuation: from Chassis No. 265 000 001
       min_conf: 293
+    claude_page:
+      key: "–"
+      part_no: 265 881 405
+      description: Cover – Seat bench in passenger compartment
+      more:
+      - from Chassis No. 265 000 001
+      - 8/64 – 307 mesh grey/grey – 83
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
-  confidence: needs checking
-  confidence_reasons:
-  - third_reading_decided
-  - colour_date_lines
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2785,97 +2455,28 @@ rows:
   main_group: S
   illustration: '60'
   cross_edition: not_available
-- id: ill60-S-12-15
-  edition: vw-tpl-1963-08
-  printed_page: S-12
-  pdf_page: 719
-  row_order: 15
-  key:
-  key_prefix:
-  marker:
-  part_no: '307'
-  part_no_norm: '307'
-  description: mesh grey/grey
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill60-k18
-  position_status: suggested
-  bbox_px:
-  - 405
-  - 1798
-  - 2413
-  - 1893
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-    tesseract:
-      key: 64
-      key_prefix:
-      marker:
-      part_no: '307'
-      description: mesh grey/grey ~
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: W/64 307. mesh grey/grey ~ 33
-      continuation:
-      min_conf: 458
-    third:
-      key: 64
-      key_prefix:
-      marker:
-      part_no: '307'
-      description: mesh grey/grey -
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: B64 — 307 mesh grey/grey - 83
-      continuation:
-      min_conf: 458
-    key_column:
-      conf: -1
-      cell_px:
-      - 258
-      - 1792
-      - 327
-      - 1893
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - only_tesseract
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: S
-  illustration: '60'
-  cross_edition: not_available
+  source: claude_page
 - id: ill60-S-12-16
   edition: vw-tpl-1963-08
   printed_page: S-12
   pdf_page: 719
-  row_order: 16
+  row_order: 9
   key:
   key_prefix:
   marker:
   part_no: 211 881 805
   part_no_norm: '211881805'
-  description: Cover~ Seat bench back in passenger compartment
+  description: Cover – Seat bench back in passenger compartment
   quantity: '1'
-  applicability: up to Chassis No, 1 328 871
+  applicability: |-
+    up to Chassis No. 1 328 871
+    11/58 – 7/64 009 grey 58 – 80
   applicability_inline: false
   chassis_from:
   chassis_to:
+    printed: 1 328 871
+    seq: 1328871
+    format: 7-digit
   chassis_ranges:
   option_codes: []
   type_and_model:
@@ -2935,12 +2536,19 @@ rows:
         up to Chassis No. 1 328 871
         11/58 — 7/64 009 grey 58 - 80
       min_conf: 294
-  disagreements:
-  - applicability
-  confidence: needs checking
-  confidence_reasons:
-  - applicability_differs
-  - colour_date_lines
+    claude_page:
+      key: "–"
+      part_no: 211 881 805
+      description: Cover – Seat bench back in passenger compartment
+      more:
+      - up to Chassis No. 1 328 871
+      - 11/58 – 7/64 009 grey 58 – 80
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2948,76 +2556,22 @@ rows:
   main_group: S
   illustration: '60'
   cross_edition: not_available
-- id: ill60-S-12-17
-  edition: vw-tpl-1963-08
-  printed_page: S-12
-  pdf_page: 719
-  row_order: 17
-  key:
-  key_prefix:
-  marker:
-  part_no: 11158  764 009
-  part_no_norm: '11158764009'
-  description: grey 58 - so
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill60-k18
-  position_status: suggested
-  bbox_px:
-  - 392
-  - 1999
-  - 2413
-  - 2082
-  bbox_source: pdf_text
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 11158  764 009
-      description: grey 58 - so
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 11158 - 7/64 009 grey 58 - so
-      continuation:
-      min_conf: 453
-    tesseract:
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - only_text_layer
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: S
-  illustration: '60'
-  cross_edition: not_available
+  source: claude_page
 - id: ill60-S-12-18
   edition: vw-tpl-1963-08
   printed_page: S-12
   pdf_page: 719
-  row_order: 18
+  row_order: 10
   key:
   key_prefix:
   marker:
   part_no: 265 881 805 A
   part_no_norm: 265881805A
-  description: Cover- Seat bench back in passenger compartment
+  description: Cover – Seat bench back in passenger compartment
   quantity: '1'
   applicability: |-
     from Chassis No. 265 000 001
-    8/64 - 307 mesh grey/grey - B3
+    8/64 – 307 mesh grey/grey – 83
   applicability_inline: false
   chassis_from:
     printed: 265 000 001
@@ -3084,12 +2638,19 @@ rows:
       text: "- 265 881 805A | Cover-~Seat bench back in passenger compartment 1"
       continuation: from Chassis No. 265 000 001
       min_conf: 292
-  disagreements:
-  - applicability
-  confidence: needs checking
-  confidence_reasons:
-  - applicability_differs
-  - colour_date_lines
+    claude_page:
+      key: "–"
+      part_no: 265 881 805 A
+      description: Cover – Seat bench back in passenger compartment
+      more:
+      - from Chassis No. 265 000 001
+      - 8/64 – 307 mesh grey/grey – 83
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3097,21 +2658,20 @@ rows:
   main_group: S
   illustration: '60'
   cross_edition: not_available
+  source: claude_page
 - id: ill60-S-12-19
   edition: vw-tpl-1963-08
   printed_page: S-12
   pdf_page: 719
-  row_order: 19
+  row_order: 11
   key:
   key_prefix:
   marker:
   part_no: 265 885 253
   part_no_norm: '265885253'
-  description: Reinforcement for seat bench in passenger
+  description: Reinforcement for seat bench in passenger compartment
   quantity: '1'
-  applicability: |-
-    compartment
-    up to Chassis No. 1 270 002
+  applicability: up to Chassis No. 1 270 002
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -3181,6 +2741,15 @@ rows:
         compartment
         up to Chassis No. 1 270 002
       min_conf: 292
+    claude_page:
+      key: "–"
+      part_no: 265 885 253
+      description: Reinforcement for seat bench in passenger compartment
+      more:
+      - up to Chassis No. 1 270 002
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3191,21 +2760,20 @@ rows:
   main_group: S
   illustration: '60'
   cross_edition: not_available
+  source: claude_page
 - id: ill60-S-12-20
   edition: vw-tpl-1963-08
   printed_page: S-12
   pdf_page: 719
-  row_order: 20
+  row_order: 12
   key: 19
   key_prefix:
   marker:
   part_no: 265 885 253 A
   part_no_norm: 265885253A
-  description: Reinforcement for seat bench in passenger
+  description: Reinforcement for seat bench in passenger compartment
   quantity: '1'
-  applicability: |-
-    compartment
-    from Chassis No. 1 270 003
+  applicability: from Chassis No. 1 270 003
   applicability_inline: false
   chassis_from:
     printed: 1 270 003
@@ -3275,6 +2843,15 @@ rows:
         compartment
         from Chassis Na. 1 270 003
       min_conf: 283
+    claude_page:
+      key: '19'
+      part_no: 265 885 253 A
+      description: Reinforcement for seat bench in passenger compartment
+      more:
+      - from Chassis No. 1 270 003
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3285,3 +2862,553 @@ rows:
   main_group: S
   illustration: '60'
   cross_edition: not_available
+  source: claude_page
+- id: ill60-S-12-02
+  edition: vw-tpl-1963-08
+  printed_page: S-12
+  pdf_page: 719
+  row_order: 13
+  key:
+  key_prefix:
+  marker:
+  part_no: '009'
+  part_no_norm: '009'
+  description: grey 58
+  quantity:
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill60-k19
+  position_status: suggested
+  bbox_px:
+  - 392
+  - 532
+  - 2413
+  - 615
+  bbox_source: pdf_text
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: '009'
+      description: grey 58 -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 11/58 3/64 009 grey 58 - 80
+      continuation:
+      min_conf: 453
+    tesseract:
+  disagreements:
+  - part_no
+  confidence: needs checking
+  confidence_reasons:
+  - only_text_layer
+  - bad_shape
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: S
+  illustration: '60'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
+- id: ill60-S-12-04
+  edition: vw-tpl-1963-08
+  printed_page: S-12
+  pdf_page: 719
+  row_order: 14
+  key:
+  key_prefix:
+  marker:
+  part_no: 7164 009
+  part_no_norm: '7164009'
+  description: grey 58
+  quantity:
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill60-k19
+  position_status: suggested
+  bbox_px:
+  - 404
+  - 722
+  - 2413
+  - 806
+  bbox_source: pdf_text
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 7164 009
+      description: grey 58 -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 4/64 7164 009 grey 58 - 80
+      continuation:
+      min_conf: 459
+    tesseract:
+  disagreements:
+  - part_no
+  confidence: needs checking
+  confidence_reasons:
+  - only_text_layer
+  - bad_shape
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: S
+  illustration: '60'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
+- id: ill60-S-12-05
+  edition: vw-tpl-1963-08
+  printed_page: S-12
+  pdf_page: 719
+  row_order: 15
+  key:
+  key_prefix:
+  marker:
+  part_no: '307'
+  part_no_norm: '307'
+  description: mesh grey/grey
+  quantity:
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill60-k19
+  position_status: suggested
+  bbox_px:
+  - 405
+  - 762
+  - 2413
+  - 850
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key: 64
+      key_prefix:
+      marker:
+      part_no: '307'
+      description: mesh grey/grey -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: B/64 307 mesh grey/grey - 83
+      continuation:
+      min_conf: 459
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: '307'
+      description: mesh grey/grey - a3
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: a/6A 307 mesh grey/grey - a3
+      continuation:
+      min_conf: 459
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '307'
+      description: mesh grey/grey -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: B/6a - 307. mesh grey/grey - 33
+      continuation:
+      min_conf: 459
+    key_column:
+      conf: -1
+      cell_px:
+      - 258
+      - 756
+      - 327
+      - 856
+  disagreements:
+  - part_no
+  confidence: needs checking
+  confidence_reasons:
+  - bad_shape
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: S
+  illustration: '60'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
+- id: ill60-S-12-07
+  edition: vw-tpl-1963-08
+  printed_page: S-12
+  pdf_page: 719
+  row_order: 16
+  key:
+  key_prefix:
+  marker:
+  part_no: 8164 307
+  part_no_norm: '8164307'
+  description: mesh grey/grey
+  quantity:
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill60-k19
+  position_status: suggested
+  bbox_px:
+  - 405
+  - 959
+  - 2413
+  - 1043
+  bbox_source: pdf_text
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 8164 307
+      description: mesh grey/grey -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 8164 307 mesh grey/grey - 83
+      continuation:
+      min_conf: 458
+    tesseract:
+    third:
+      key: 84
+      key_prefix:
+      marker:
+      part_no: '307'
+      description: mesh grey/grey -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: B/84 -. 307. mesh grey/grey - 83
+      continuation:
+      min_conf: 459
+  disagreements:
+  - part_no
+  confidence: needs checking
+  confidence_reasons:
+  - only_text_layer
+  - bad_shape
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: S
+  illustration: '60'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
+- id: ill60-S-12-11
+  edition: vw-tpl-1963-08
+  printed_page: S-12
+  pdf_page: 719
+  row_order: 17
+  key:
+  key_prefix:
+  marker:
+  part_no: 158 364 009
+  part_no_norm: '158364009'
+  description: grey 58
+  quantity:
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill60-k19
+  position_status: suggested
+  bbox_px:
+  - 393
+  - 1419
+  - 2413
+  - 1505
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 11158  3 64 009
+      description: grey 58 - so
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 11158 - 3/ 64 009 grey 58 - so
+      continuation:
+      min_conf: 452
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 158  364 009
+      description: grey 58 ~
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 158 - 3/64 009 grey 58 ~ 80
+      continuation:
+      min_conf: 452
+  disagreements:
+  - part_no
+  confidence: needs checking
+  confidence_reasons:
+  - part_no_differs
+  - bad_shape
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: S
+  illustration: '60'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
+- id: ill60-S-12-13
+  edition: vw-tpl-1963-08
+  printed_page: S-12
+  pdf_page: 719
+  row_order: 18
+  key:
+  key_prefix:
+  marker:
+  part_no: '009'
+  part_no_norm: '009'
+  description: grey 58 so
+  quantity:
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill60-k19
+  position_status: suggested
+  bbox_px:
+  - 405
+  - 1612
+  - 2413
+  - 1698
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: '009'
+      description: grey 58 so
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 4/64 7/64 009 grey 58 so
+      continuation:
+      min_conf: 459
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 4Af6d 784 00
+      description: grey 58 -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 4Af6d 7/84 00 grey 58 - 20
+      continuation:
+      min_conf: 459
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 464 764 00
+      description: grey 58 -e0
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 4/64 7/64 00? grey 58 -e0
+      continuation:
+      min_conf: 472
+  disagreements:
+  - part_no
+  confidence: needs checking
+  confidence_reasons:
+  - part_no_differs
+  - bad_shape
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: S
+  illustration: '60'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
+- id: ill60-S-12-15
+  edition: vw-tpl-1963-08
+  printed_page: S-12
+  pdf_page: 719
+  row_order: 19
+  key:
+  key_prefix:
+  marker:
+  part_no: '307'
+  part_no_norm: '307'
+  description: mesh grey/grey
+  quantity:
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill60-k19
+  position_status: suggested
+  bbox_px:
+  - 405
+  - 1798
+  - 2413
+  - 1893
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+    tesseract:
+      key: 64
+      key_prefix:
+      marker:
+      part_no: '307'
+      description: mesh grey/grey ~
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: W/64 307. mesh grey/grey ~ 33
+      continuation:
+      min_conf: 458
+    third:
+      key: 64
+      key_prefix:
+      marker:
+      part_no: '307'
+      description: mesh grey/grey -
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: B64 — 307 mesh grey/grey - 83
+      continuation:
+      min_conf: 458
+    key_column:
+      conf: -1
+      cell_px:
+      - 258
+      - 1792
+      - 327
+      - 1893
+  disagreements:
+  - part_no
+  confidence: needs checking
+  confidence_reasons:
+  - only_tesseract
+  - bad_shape
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: S
+  illustration: '60'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
+- id: ill60-S-12-17
+  edition: vw-tpl-1963-08
+  printed_page: S-12
+  pdf_page: 719
+  row_order: 20
+  key:
+  key_prefix:
+  marker:
+  part_no: 11158  764 009
+  part_no_norm: '11158764009'
+  description: grey 58 - so
+  quantity:
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill60-k19
+  position_status: suggested
+  bbox_px:
+  - 392
+  - 1999
+  - 2413
+  - 2082
+  bbox_source: pdf_text
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 11158  764 009
+      description: grey 58 - so
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 11158 - 7/64 009 grey 58 - so
+      continuation:
+      min_conf: 453
+    tesseract:
+  disagreements:
+  - part_no
+  confidence: needs checking
+  confidence_reasons:
+  - only_text_layer
+  - bad_shape
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: S
+  illustration: '60'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
