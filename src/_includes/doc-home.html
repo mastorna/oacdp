@@ -81,7 +81,7 @@
       <span id="{{ g.quick_anchor }}"></span>
       <div class="dr-group-head">
         <h3>{{ g.title | escape }}</h3>
-        <span class="dr-muted">{{ gp.size }} {% if gp.size != 1 %}entries{% else %}entry{% endif %}{% if g.download %} · <a href="{{ o }}{{ g.download.file }}">Download this group ({{ g.download.file | split: "." | last | upcase }}, on oacdp.org)</a>{% endif %}</span>
+        <span class="dr-muted">{{ gp.size }} {% if gp.size != 1 %}entries{% else %}entry{% endif %}{% if g.download %} · <a href="{{ o }}{{ g.download.file }}">{% if g.more_downloads %}Download {{ g.download.label | remove: "(PDF)" | strip | escape }}{% else %}Download this group{% endif %} ({{ g.download.file | split: "." | last | upcase }}, on oacdp.org)</a>{% endif %}{% for d in g.more_downloads %} · <a href="{{ o }}{{ d.file }}">Download {{ d.label | remove: "(PDF)" | strip | escape }} ({{ d.file | split: "." | last | upcase }})</a>{% endfor %}</span>
       </div>
       {%- assign cur_sec = nil %}
       {%- assign sec_title = "" %}

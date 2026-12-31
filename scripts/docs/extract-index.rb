@@ -80,12 +80,21 @@ module DocIndex
     quick = body[%r{<legend id="quick">.*?</fieldset>}m] or abort "#{name}: no quick index"
     full = body[%r{<legend id="full">.*?</fieldset>}m] or abort "#{name}: no full index"
 
+    corr_file = File.expand_path("../../data/docs/#{name}-corrections.yml", __dir__)
+    corr = File.exist?(corr_file) ? YAML.load_file(corr_file) : {}
+    moved = corr["downloads"] || {}
     downloads = {}
     quick.scan(%r{<h3 id="(q[^"]*)">(.*?)</h3>(.*?)(?=<h3|</fieldset>)}m).each do |id, _h, rest|
       ul = rest[%r{\A\s*<ul>(.*?)</ul>}m, 1]
       next unless ul
-      href = ul[%r{href="([^"]+)"}, 1]
-      downloads[id.sub(/\Aq/, "")] = { "file" => href, "label" => text(ul) } if href
+      # a group can list several files (5867part: colours, supplements ... under
+      # Main Group 1); links to web pages aren't downloads
+      files = ul.scan(%r{<a href="([^"]+)">(.*?)</a>}m).reject { |href, _| href.end_with?(".html") }
+      files.each do |href, label|
+        key = moved[href] || id.sub(/\Aq/, "")
+        list = (downloads[key] ||= [])
+        list << { "file" => href, "label" => text(label) } unless list.any? { |d| d["file"] == href }
+      end
     end
     quick_ids = quick.scan(/id="([^"]+)"/).flatten.uniq
 
@@ -99,7 +108,7 @@ module DocIndex
         key = id ? id.sub(/\Af/, "") : "front"
         id ||= "ffront"
         cur = { "id" => key, "anchor" => id, "quick_anchor" => "q#{key}", "title" => text(head),
-                "download" => downloads[key], "sections" => [] }
+                "download" => downloads[key]&.first, "more_downloads" => downloads[key]&.drop(1), "sections" => [] }
         groups << cur
         sub = nil
       elsif lvl == "4"
@@ -133,12 +142,16 @@ module DocIndex
     end
     groups.each { |g| g.delete("sections") if g["sections"].empty? }
     groups.each { |g| g.delete("download") unless g["download"] }
+    groups.each { |g| g.delete("more_downloads") if g["more_downloads"].nil? || g["more_downloads"].empty? }
     # Corrections where the index links the wrong scan, settled on the scans
     # themselves (data/docs/<name>-corrections.yml). The original's link is
     # kept in index_file, so the reader can say the index differed.
-    corr_file = File.expand_path("../../data/docs/#{name}-corrections.yml", __dir__)
-    if File.exist?(corr_file)
-      corr = YAML.load_file(corr_file)
+    unless corr.empty?
+      # the right scan under the wrong page label: the label printed on the scan replaces it
+      (corr["labels"] || []).each do |c|
+        row = pages.find { |p| p["label"] == c["label"] && p["file"] == c["index_file"] && !p["index_label"] } or abort "#{name}: label #{c['label']}: no row links #{c['index_file']}"
+        row.merge!("label" => c["printed"], "index_label" => c["label"], "correction" => c["evidence"])
+      end
       (corr["corrections"] || []).each do |c|
         row = pages.find { |p| p["label"] == c["label"] && p["file"] == c["index_file"] } or abort "#{name}: correction #{c['label']}: no row links #{c['index_file']}"
         row.merge!("file" => c["file"], "slug" => File.basename(c["file"], ".*"), "index_file" => c["index_file"], "correction" => c["evidence"])
@@ -150,6 +163,13 @@ module DocIndex
                           "description" => "#{row['description']} (older edition)", "correction" => c["evidence"])
         row.merge!("file" => c["file"], "slug" => File.basename(c["file"], ".*"), "index_file" => c["index_file"], "correction" => c["evidence"])
         pages.insert(i + 1, older)
+      end
+      # listed and linked, but the archive has no such file: a row without a scan
+      (corr["no_scan"] || []).each do |c|
+        row = pages.find { |p| p["label"] == c["label"] && p["file"] == c["index_file"] } or abort "#{name}: no_scan #{c['label']}: no row links #{c['index_file']}"
+        row.delete("file")
+        row.delete("slug")
+        row.merge!("missing" => true, "index_file" => c["index_file"], "correction" => c["evidence"])
       end
     end
     # A scan of two facing pages can end one group and start the next, so the

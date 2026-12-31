@@ -8,6 +8,7 @@ kind_label:
 aliases: []
 intro:
 - 'You may either view PDFs of the different part groups or download specific pages by using the table below. If you already know which page you want, use the quick index; if you''re not sure where something is, use the full index. This manual basically covers every split-window bus that is not a "barndoor." Files contain two pages each, and are numbered on the odd page (ex: 2 and 3 are stored in 3.png). A large format scanner makes this possible.'
+disclaimer:
 credits:
 - name: Matt Roberds
   roles:
@@ -37,13 +38,19 @@ groups:
   anchor: fc
   quick_anchor: qc
   title: Color Combinations
+  download:
+    file: pdfs/5867colors.pdf
+    label: Color Combinations(PDF)
+  more_downloads:
+  - file: pdfs/5867supplement.pdf
+    label: Supplements(PDF)
 - id: '1'
   anchor: f1
   quick_anchor: q1
   title: 'Main Group 1: Engine'
   download:
-    file: pdfs/5867colors.pdf
-    label: Color Combinations(PDF) Supplements(PDF) Special (PDF) Main Group 1 (PDF)
+    file: pdfs/5867s1.pdf
+    label: Main Group 1 (PDF)
 - id: '2'
   anchor: f2
   quick_anchor: q2
@@ -78,7 +85,7 @@ groups:
   title: 'Main Group 6: Road Wheels, Brakes'
   download:
     file: pdfs/5867s6.pdf
-    label: Main Group 6 (PDF) Step through Main Group 6 page by page
+    label: Main Group 6 (PDF)
 - id: '7'
   anchor: f7
   quick_anchor: q7
@@ -111,6 +118,9 @@ groups:
   anchor: fs
   quick_anchor: qs
   title: Special Models
+  download:
+    file: pdfs/5867special.pdf
+    label: Special (PDF)
 pages:
 - file: 5867part/001.png
   slug: '001'
@@ -140,13 +150,14 @@ pages:
   section:
   kind: list
   description: Color Combinations - Models 221-228 241-251 281 285
-- file: 5867part/011.png
-  slug: '011'
-  label: '11'
+- label: '11'
   group: c
   section:
   kind: special
   description: missing
+  missing: true
+  index_file: 5867part/011.png
+  correction: not in the archive's folder; the index calls it missing
 - file: 5867part/013.png
   slug: '013'
   label: '13'
@@ -1468,13 +1479,14 @@ pages:
   kind: list
   description: Hand lever system, pedal cluster; Main Group 8 Index
   repeat: true
-- file: 5867part/379.png
-  slug: '379'
-  label: '379'
+- label: '379'
   group: '8'
   section:
   kind: special
   description: missing
+  missing: true
+  index_file: 5867part/379.png
+  correction: not in the archive's folder; the index calls it missing
 - file: 5867part/381.png
   slug: '381'
   label: '381'

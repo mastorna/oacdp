@@ -3,22 +3,12 @@
 # (2026-12-26) that opened both candidate scans and read the page number printed on them;
 # the quick index agrees in every case below. Not yet checked by a person.
 # The original index is kept unchanged; the reader opens `file` and says the index differed.
+# A row is listed here only when its description belongs to another scan than the one it links;
+# where just the page label is wrong, see `labels` below.
 # Rows the check couldn't settle (2-48b?, the "missing" 9-3 and 9-4 scans) are left as the index has them.
 corrections:
   - {label: "1-75", index_file: type1part/1089.png, file: type1part/1080.png, evidence: "1080 prints 1-75 (Air cooling parts list); 1089 is the Cover plates diagram, page 1-84"}
   - {label: "5-38", index_file: type1part/5039, file: type1part/5039.png, evidence: "the full index's link has no .png; 5039.png prints 5-38"}
-  - {label: "8-44f", index_file: type1part/8057.png, file: type1part/8055.png, evidence: "8055 prints 8-44f (Fresh air fan); 8057 is 8-44h"}
-  - {label: "9-95", index_file: type1part/8108.png, file: type1part/9108.png, evidence: "9108 prints 9-95 (Flashing indicator, front); 8108 is page 8-95"}
-  - {label: "8-167", index_file: type1part/8180.png, file: type1part/8182.png, evidence: "8182 prints 8-167; 8180 prints 8-166a"}
-  - {label: "8-168", index_file: type1part/8181.png, file: type1part/8183.png, evidence: "8183 prints 8-168; 8181 prints 8-166b"}
-  - {label: "8-182", index_file: type1part/8198.png, file: type1part/8197.png, evidence: "8197 prints 8-182; 8198 prints 8-183"}
-  - {label: "9-31", index_file: type1part/9040.png, file: type1part/9041.png, evidence: "9041 prints 9-31; 9040 is the Starting motor fold-out printed 9-32 (the full index swaps the two)"}
-  - {label: "9-32", index_file: type1part/9041.png, file: type1part/9040.png, evidence: "9040 prints 9-32 (Starting motor fold-out)"}
-  - {label: "9-79", index_file: type1part/9089.png, file: type1part/9090.png, evidence: "9090 prints 9-79; 9089 is 9-78"}
-  - {label: "9-80", index_file: type1part/9090.png, file: type1part/9091.png, evidence: "9091 prints 9-80"}
-  - {label: "9-81", index_file: type1part/9091.png, file: type1part/9092.png, evidence: "9092 prints 9-81"}
-  - {label: "9-82", index_file: type1part/9092.png, file: type1part/9093.png, evidence: "9093 prints 9-82"}
-  - {label: "9-129a", index_file: type1part/9147.png, file: type1part/9146.png, evidence: "9146 prints 9-129; 9147 prints 9-130"}
   - {label: "9-142b", index_file: type1part/9164.png, file: type1part/9165.png, evidence: "9165 is 9-142b; the full index uses 9164 for both 9-142a and 9-142b"}
   - {label: "9-143", index_file: type1part/9165.png, file: type1part/9166.png, evidence: "the full index is one scan early from 9-142b to 9-152"}
   - {label: "9-144", index_file: type1part/9166.png, file: type1part/9167.png, evidence: "one scan early, as above"}
@@ -37,3 +27,21 @@ editions:
   - {label: "3-1", index_file: type1part/3000.png, file: type1part/3002.png, evidence: "both print 3-1; 3002 lists Illustration 18 like the next page, 3000 is the older 12/68 edition (Illustration 15)"}
   - {label: "5-1", index_file: type1part/5000.png, file: type1part/5002.png, evidence: "both print 5-1; 5002 matches the next diagram (Illustration 29), 5000 is an older edition"}
   - {label: "6-1", index_file: type1part/6000.png, file: type1part/6002.png, evidence: "both print 6-1; 6002 matches the next diagram (Illustration 31), 6000 is an older edition"}
+# The index links the right scan (its description fits, and the scans run in order) but gives
+# it the wrong page label. The link is kept and the label becomes the page number printed on
+# the scan. Until 30 Dec 2026 these were treated as wrong links, which left seven scans
+# (8057 8108 8180 8181 8198 9089 9147) out of the reader. Read by AI from the scans' footers,
+# not yet checked by a person.
+labels:
+  - {label: "8-44f", index_file: type1part/8057.png, printed: "8-44h", evidence: "scan prints 8-44h; its description (page 2 of the fan's list) fits the scan"}
+  - {label: "9-95", index_file: type1part/8108.png, printed: "8-95", evidence: "scan prints 8-95 and is blank, as described"}
+  - {label: "8-167", index_file: type1part/8180.png, printed: "8-166a", evidence: "scan prints 8-166a"}
+  - {label: "8-168", index_file: type1part/8181.png, printed: "8-166b", evidence: "scan prints 8-166b"}
+  - {label: "8-182", index_file: type1part/8198.png, printed: "8-183", evidence: "scan prints 8-183"}
+  - {label: "9-31", index_file: type1part/9040.png, printed: "9-32", evidence: "scan is the Illustration 57 fold-out, page 9-32, as described"}
+  - {label: "9-32", index_file: type1part/9041.png, printed: "9-31", evidence: "scan is the blank page 9-31, as described"}
+  - {label: "9-79", index_file: type1part/9089.png, printed: "9-78", evidence: "scan prints 9-78"}
+  - {label: "9-80", index_file: type1part/9090.png, printed: "9-79", evidence: "scan prints 9-79"}
+  - {label: "9-81", index_file: type1part/9091.png, printed: "9-80", evidence: "scan prints 9-80"}
+  - {label: "9-82", index_file: type1part/9092.png, printed: "9-81", evidence: "scan prints 9-81"}
+  - {label: "9-129a", index_file: type1part/9147.png, printed: "9-130", evidence: "scan prints 9-130"}
