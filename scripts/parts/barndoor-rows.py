@@ -53,24 +53,47 @@ def fits(qty):
     return q, "; ".join(on), None
 
 
-for ill in yaml.safe_load(open(os.path.join(book_dir, "pages.yml")))["illustrations"]:
+def on_pickup_drawing(x):
+    """True for a row of Bildtafel 25a: a 261 number (the first type it was made for;
+    some also fit the Ambulance), or quantities in the Pick-up's columns (26:…) only."""
+    on = {c.split(":")[0] for c, v in zip(cols, x.get("qty") or []) if v.strip() not in ("", "–", "-")}
+    return str(x.get("part_no") or "").startswith("261 ") or on == {"26"}
+
+
+# Pages that list the parts of two drawings (headed "25 + 25a"). Both drawings number
+# their parts from 1, so each row must go to its own drawing: the Pick-up's own parts
+# are 25a, everything else is 25. Every row lands in exactly one of the two.
+listing = yaml.safe_load(open(os.path.join(book_dir, "pages.yml")))["illustrations"]
+SPLIT = {"25", "25a"}
+shared = set.intersection(*[{p for i in listing if i["number"] == n for p in i["list_pages"]} for n in sorted(SPLIT)])
+
+for ill in listing:
     rows = []
     for page in ill["list_pages"]:
         path = os.path.join(book_dir, "page-readings", f"b{page}.yml")
         if not os.path.exists(path):
             continue
         rd = yaml.safe_load(open(path))
+        both = "+" in str(rd.get("bildtafel"))
         section = None
         for i, x in enumerate(rd.get("rows", [])):
             if "heading" in x:
                 section = x["heading"]
                 continue
+            if both and ill["number"] in SPLIT:
+                pickup = on_pickup_drawing(x)
+                if pickup and page not in shared:
+                    sys.exit(f"page {page} has a Pick-up row, but pages.yml doesn't give it to 25a (barndoor-book.py)")
+                if pickup != (ill["number"] == "25a"):
+                    continue
             key = (x.get("key") or "").strip()
             key = None if key in ("", "–", "-") else key
             pn = (x.get("part_no") or "").strip()
             q, on, err = fits(x.get("qty") or [])
             unsure = (x.get("unsure") or "").strip()
-            if "as required" in unsure.lower() or (not q and "nach bedarf" in unsure.lower()):
+            # `note`: something about the print that isn't a doubt about the reading
+            said = (unsure + " " + (x.get("note") or "")).lower()
+            if "as required" in said or (not q and "nach bedarf" in said):
                 q, on = "as required", "all types"
             notes = list(x.get("more") or [])
             if x.get("remarks"):

@@ -94,7 +94,7 @@ module BarndoorPreview
         lt = later_of[i["number"]]
         later = lt && site.pages.find { |p| p.dir.sub(%r{/\z}, "") == "/parts" && p.name == "#{lt['slug']}.html" }
         gap_note = ((book["not_in_scan"] || {})[i["number"]] || {})["note"]
-        notes = rows.empty? ? ["The parts list of this Bildtafel hasn't been read into the site yet. Its pages are here to read: use the page tabs or open a page."] : [gap_note].compact
+        notes = rows.empty? ? ["The parts list of this Bildtafel hasn't been read into the site yet. Its pages are here to read: use the page tabs or open a page."] : [(book["notes"] || {})[i["number"]], gap_note].compact
         pg = Jekyll::PageWithoutAFile.new(site, site.source, "parts", "#{i['slug']}.html")
         pg.data.merge!(
           "layout" => "parts", "parts_kind" => "illustration", "title" => "Bildtafel #{i['number']}: #{i['title']} (Barndoor)",

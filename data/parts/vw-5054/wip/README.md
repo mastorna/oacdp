@@ -1,32 +1,41 @@
 # Barndoor work in progress (not yet on the site)
 
-Saved 28 Dec 2026 when a reading wave was cut off by a usage limit.
-Nothing here is used by the build. barndoor_preview.rb reads only
-catalog/, page-readings/ and rings.yml.
+Started 28 Dec 2026. Body (Bildtafeln 25-35) was finished on 30 Dec and moved
+out of here. Nothing in this folder is used by the build: barndoor_preview.rb
+reads only catalog/, page-readings/ and rings.yml.
 
-## page-readings/ (160 of the wave's 245 list pages)
+## page-readings/ (list pages of the other groups)
 
-These are raw machine readings, one file per list page, in the same format
-as ../page-readings/. They are **not yet sample-checked**.
+Raw machine readings, one file per list page, in the same format as
+../page-readings/. All were checked with scripts/parts/barndoor-check-readings.py
+on 30 Dec 2026.
 
-Still to read (85 pages):
-113 114 115 128 129 130 214 215 216 228 229 239 240 241 242 280 281 282 290 291 292 293 255 264 265 266 267 272 273 274 295 296 297 298 299 307 308 309 310 313 321 322 323 324 325 333 334 335 336 339 346 349 350 351 352 353 361 362 363 364 367 373 374 375 376 377 378 379 385 386 387 388 389 391 392 404 405 406 407 408 417 418 419 420 423 
+Still to read (15 pages): 113-115 128-130 214-216 228 229 239-242
 
-## ring-maps/ (11 of the wave's 25 drawings)
+## ring-maps/
 
-These are ring positions read from number sheets, made by
-scripts/parts/barndoor-number-sheet.py. They are inputs to
-scripts/parts/barndoor-rings-from-maps.py and are not yet merged into
-../rings.yml.
+Ring positions read from number sheets: 86 126 170 180 238.
+Still to map: 92 100 110 118 208 222 472
 
-Done: 86 126 170 180 238 246 312 398 402 414 422
-Still to read: 92 100 110 118 208 222 254 276 294 338 348 366 390 472
+The tile numbers in a map only fit the image the number sheet was made from.
+These five were made from the original scans (oacdp.org/5054part/NNN.jpg, one
+every 30 seconds). Make the sheet again from the original, merge, and look at
+every ring before going on: on the body drawings 3 of 6 older maps had a wrong
+or missing ring.
 
-## To finish
+## To finish a group
 
-1. Read the missing pages with ../briefs/list-page-reading.txt.
-2. Map the missing drawings with ../briefs/ring-reading.txt.
-3. Copy the maps to /tmp/bd/map-N.json and run barndoor-rings-from-maps.py.
-4. Trace, move readings into ../page-readings/, run barndoor-rows.py.
-5. Build, run the ring audit, and do a 40-line sample check.
-6. Then delete this folder.
+1. Read the missing pages with ../briefs/list-page-reading.txt, then run
+   barndoor-check-readings.py on them.
+2. Map the missing drawings with ../briefs/ring-reading.txt, and run
+   barndoor-rings-from-maps.py.
+3. Read where each leader line ends, from the original scan at full size, and
+   add it to rings.yml as `ends` (explained at the top of that file). Without it
+   the tracer stops at the first outline a leader crosses, and lights up the
+   wrong part. Check with zoomed crops round every end.
+4. Trace, and compare each drawing with its scan. Keys whose shape takes in a
+   neighbour go in `no_shape`.
+5. Move the readings into ../page-readings/ and run barndoor-rows.py. A remark
+   that isn't a doubt about the reading goes in `note`, not `unsure`.
+6. Build, run the ring audit, and do a 40-line sample check.
+7. When all groups are done, delete this folder.
