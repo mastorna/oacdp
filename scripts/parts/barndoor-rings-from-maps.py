@@ -45,7 +45,7 @@ for n in map(int, pages):
         if not any(k == k2 and abs(x - x2) < 28 * sc and abs(y - y2) < 28 * sc for k2, x2, y2 in out):
             out.append([k, x, y])
     out.sort(key=lambda l: (int("".join(c for c in l[0] if c.isdigit()) or 0), l[1]))
-    doc["pages"][n] = {"labels": out}
+    doc["pages"].setdefault(n, {})["labels"] = out  # keeps the page's edge, ink and ends
     keys = sorted({l[0] for l in out}, key=lambda k: int("".join(c for c in k if c.isdigit()) or 0))
     print(f"page {n}: {len(out)} rings, {len(keys)} keys, {keys[0]}–{keys[-1]}")
 with open(path, "w") as fh:
