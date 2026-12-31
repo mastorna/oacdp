@@ -20,8 +20,9 @@ def get(it):
             os.makedirs(os.path.dirname(d),exist_ok=True); open(d,'wb').write(b); return
         except Exception as e: err=(r.stdout+r.stderr)[:200]; time.sleep(3*(k+1))
     print('FAILED',p,err,flush=True)
+files={p:u for p,u in files.items() if not p.startswith(('src/type1part-p/','src/5054part-p/','src/5867part-p/'))}
 print(len(files),'files',flush=True)
-with ThreadPoolExecutor(6) as ex:
+with ThreadPoolExecutor(14) as ex:
     for i,_ in enumerate(ex.map(get,sorted(files.items())),1):
         if i%200==0: print(i,time.strftime('%X'),flush=True)
 print('done',flush=True)
