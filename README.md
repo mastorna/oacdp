@@ -15,7 +15,7 @@ again or rebuilt by a script. This branch is a backup, not for merging.
   cp.rb (the catalog check that prints every error).
 
 Added 30 Dec 2026 (after Chat 4):
-- drawings-5054/: all 30 traced Barndoor drawings, to copy to
+- drawings-5054/: all 42 traced Barndoor drawings, to copy to
   /home/claude/work/bd-drawings/. They no longer have to be rebuilt from the
   live pages, so stage.sh doesn't carry bt*.html over from the live site any more.
 - docs-sizes/NAME.json: page sizes of the 13 Library documents, to copy to
@@ -28,3 +28,12 @@ Not saved, because they can be downloaded or rebuilt: page scans and
 downloads (oacdp.org), web-sized and 1-bit images, site builds, the search index (build-db.rb), and
 .vercel link folders (`vercel link`). Lincoln's two bus pictures and the hero
 image stay out of git on purpose.
+
+Added 30 Dec 2026 (after Chat 5):
+- scripts/barndoor-check/: gv.py draws a zoomed crop with a pixel grid, for reading
+  numbers and leader ends straight in the scan's pixels (faster than number sheets on
+  the grey pages). rings5.txt holds those readings for the last 12 drawings; mkrings.py
+  snaps each number to its ink, writes rings.yml (with extra5.yml's page settings) and
+  compares the keys with the lists.
+- expand-readings.py takes a tenth field, `note` ("AR" = "as required" across the grid).
+- scripts/demo/live_fetch.py now fetches only the 546 files the build needs (6 minutes).

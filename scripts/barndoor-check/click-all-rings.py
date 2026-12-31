@@ -1,7 +1,7 @@
 import asyncio
 from playwright.async_api import async_playwright
 B='http://127.0.0.1:4101/parts/'
-P=['bt25','bt25a']+[f'bt{n}' for n in [*range(1,10),16,17,20,21,*range(26,40)]]
+P=['bt25','bt25a']+[f'bt{n}' for n in [*range(1,25),*range(26,41)]]
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(executable_path='/usr/bin/google-chrome')

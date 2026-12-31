@@ -20,7 +20,8 @@ def get(it):
             os.makedirs(os.path.dirname(d),exist_ok=True); open(d,'wb').write(b); return
         except Exception as e: err=(r.stdout+r.stderr)[:200]; time.sleep(3*(k+1))
     print('FAILED',p,err,flush=True)
-files={p:u for p,u in files.items() if not p.startswith(('src/type1part-p/','src/5054part-p/','src/5867part-p/'))}
+import re
+files={p:u for p,u in files.items() if re.match(r'src/(parts/scans/bd-|assets/|parts/assets/era|robots|vercel.json|.vercelignore|parts/book-pages.json)',p)}
 print(len(files),'files',flush=True)
 with ThreadPoolExecutor(14) as ex:
     for i,_ in enumerate(ex.map(get,sorted(files.items())),1):

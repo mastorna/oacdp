@@ -1,7 +1,7 @@
 import json,sys,io,cairosvg,colorsys
 from PIL import Image
 for n in map(int,sys.argv[1:]):
-    d=json.load(open(f'bd-drawings/pdf-{n}.json')); f=d['frame']
+    d=json.load(open(f'bd-drawings/pdf-{n:03d}.json')); f=d['frame']
     if n==int(sys.argv[1]): print(f)
     C=f.get('crop'); s=f.get('scale',1); W=(C[2]-C[0])*s; H=(C[3]-C[1])*s
     if f.get('rotate'): W,H=H,W
