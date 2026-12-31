@@ -59,27 +59,30 @@ Or run a local preview server, which rebuilds when files in src/ change:
 and browse to http://localhost:4000/index.html.  In a GitHub Codespace,
 open the PORTS tab and click the globe icon next to port 4000.
 
-## Scan viewer
+## Library reader
 
-The Type 2 Parts Manual (1958-1967), Main Group 6 (road wheels, brakes)
-has a page-by-page viewer at `5867g6-305.html` ... `5867g6-335.html`,
-linked from the Main Group 6 quick index on `5867part.html`.
+Each scanned document has a data file in `src/_data/docs/`, made from its
+original index page in `src/_docs_originals/`. The build turns it into the
+document's contents page and one reader page per scan
+(`src/_plugins/docs_reader.rb`).
 
-  + `src/_data/parts5867_g6.yml` holds each scan's page number, type and
-    description, copied from the "Main Group 6" full index table in
-    `src/5867part.html`.
-  + `src/_scans5867g6/` has one small stub file per scan; the
-    `src/_layouts/viewer.html` layout builds each page from the data file.
-  + `src/viewer/` holds the viewer's own CSS and a small script (zoom,
-    pan, arrow keys). Everything works without the script.
+	ruby scripts/docs/extract-index.rb NAME      (index page to data file)
+	ruby scripts/docs/check-index.rb --all       (compare the two)
+	python3 scripts/docs/section-scans.py ...    (scans out of the section PDFs)
+	python3 scripts/docs/web-images.py ...       (web copies of the scans)
 
-After changing the table or the data file, check that they still agree:
+Corrections to an index, with the reason for each, are in
+`data/docs/NAME-corrections.yml`; the original index is never changed.
 
-	ruby scripts/check-5867-g6.rb
+The first viewer, for Main Group 6 of the 1958-67 Type 2 manual only
+(`5867g6-305.html` ... `5867g6-335.html`), is folded into this reader. Its
+addresses open the same scans there. Its own pages are only built when
+5867part is listed in `docs_skip`.
 
-The viewer shows scans from `out/5867part/` (from the overlay). Without
-the overlay, each page shows a message with a link to the scan on
-oacdp.org instead of a broken image.
+Before publishing, check the built site against the standing rules (one
+shared footer; no preview bars, data boxes or machine-reading notes):
+
+	ruby scripts/check-site-rules.rb BUILT_SITE_FOLDER
 
 ## Parts data
 

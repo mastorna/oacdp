@@ -52,6 +52,7 @@ def check(name, root)
   rows.zip(listed).each_with_index do |(cells, p), i|
     next unless p
     p = p.merge("file" => p["index_file"]) if p["index_file"] # corrected: compare with what the index links
+    p = p.merge("label" => p["index_label"]) if p["index_label"]
     cells = [cells[0], "", cells[1]] if cells.size == 2
     want = { "file" => cells[0][/href="([^"]+)"/, 1], "label" => txt[cells[0]], "kind" => txt[cells[1]], "description" => txt[cells[2]] }
     want.each { |k, v| errors << "row #{i + 1} #{k}: original #{v.inspect}, data #{p[k].inspect}" if v != p[k] }
@@ -74,13 +75,17 @@ def check(name, root)
   end
   errors << "the original's disclaimer is missing" if html.include?('class="disclaimer"') && !data["disclaimer"]
   data["groups"].each do |g|
-    d = g["download"] or next
-    errors << "download #{d['file']} not in the original" unless html.include?(%(href="#{d['file']}"))
+    [g["download"], *g["more_downloads"]].compact.each do |d|
+      errors << "download #{d['file']} not in the original" unless html.include?(%(href="#{d['file']}"))
+    end
   end
+  have = data["groups"].flat_map { |g| [g["download"], *g["more_downloads"]].compact.map { |d| d["file"] } }
+  lost = html[%r{<legend id="quick">.*?</fieldset>}m].scan(%r{href="((?:pdfs|zips)/[^"]+)"}).flatten.uniq - have
+  errors << "downloads in the original's quick index missing from the data: #{lost}" if lost.any?
 
   notes.each { |n| puts "#{name}: note: #{n}" }
   if errors.empty?
-    puts "#{name}: OK (#{files.size} scans, #{data["pages"].count { |p| !p["file"] }} listed without a scan, #{data["pages"].count { |p| p["repeat"] }} listed twice, #{data['groups'].size} groups, #{kept.uniq.size} anchors, #{data['credits'].size} credits match the original)"
+    puts "#{name}: OK (#{scans.size} scans, #{data["pages"].count { |p| !p["file"] }} listed without a scan, #{data["pages"].count { |p| p["repeat"] }} listed twice, #{data['groups'].size} groups, #{kept.uniq.size} anchors, #{data['credits'].size} credits match the original)"
     true
   else
     puts errors.map { |e| "#{name}: #{e}" }

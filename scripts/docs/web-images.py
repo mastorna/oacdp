@@ -4,7 +4,8 @@
 usage: web-images.py NAME SOURCE OUT_DIR [--pairs]
 
 NAME is a document in src/_data/docs/ (ba4). SOURCE is either a folder of the
-original scans under the archive's own names (001.png), or the whole-document
+original scans under the archive's own names (001.png; section-scans.py makes
+one from the section PDFs of the big parts books), or the whole-document
 PDF, whose images must be in the same order as the pages in the data file.
 --pairs: the PDF holds each two-page scan as two images, left then right.
 
@@ -62,14 +63,16 @@ def main():
             missing = [f for f in files if not os.path.exists(f)]
             if missing:
                 sys.exit("missing scans: " + ", ".join(missing))
-            scans = [Image.open(f) for f in files]
+            groups = [[f] for f in files]
         else:
             files = pdf_images(a.source, tmp)
             if len(files) != len(pages) * (2 if a.pairs else 1):
                 sys.exit(f"{len(files)} images in the PDF, {len(pages)} pages in the data file")
-            scans = [join(*files[i:i + 2]) for i in range(0, len(files), 2)] if a.pairs else [Image.open(f) for f in files]
+            step = 2 if a.pairs else 1
+            groups = [files[i:i + step] for i in range(0, len(files), step)]
         sizes, total, kinds, biggest = {}, 0, {}, (0, "")
-        for p, im in zip(pages, scans):
+        for p, group in zip(pages, groups):  # one page in memory at a time
+            im = join(*group) if len(group) == 2 else Image.open(group[0])
             data, kind = encode(im)
             with open(os.path.join(out, p["slug"] + ".webp"), "wb") as fh:
                 fh.write(data)

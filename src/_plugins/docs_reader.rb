@@ -113,7 +113,7 @@ module DocsReader
             "prev" => i.positive? ? pages[i - 1] : nil, "next" => pages[i + 1],
             "index" => i + 1, "total" => total, "group_index" => gi + 1, "group_total" => gp.size,
             "group_pages" => gp, "img" => img_for.call(p["slug"]), "img_w" => w, "img_h" => h, "img_original" => orig_img,
-            "original" => "#{origin}#{p['file']}", "download" => g["download"] && "#{origin}#{g['download']['file']}",
+            "original" => "#{origin}#{p['file']}", "downloads" => [g["download"], *g["more_downloads"]].compact.map { |d| { "url" => "#{origin}#{d['file']}", "label" => d["label"] } },
             "kind_label" => doc["kind_label"], "disclaimer" => doc["disclaimer"]
           }
           pg = Page.new(site, "#{name}-p", "#{p['slug']}.html", data)
@@ -135,6 +135,19 @@ module DocsReader
           hp = Page.new(site, "", "#{name}.html", home_data)
           hp.content = "{% include #{home_include} %}"
           site.pages << hp
+        end
+        # the first viewer, for Main Group 6 only, is folded into this reader:
+        # its addresses (5867g6-305.html) open the same scan here
+        old_viewer = site.collections["scans#{name.delete_suffix('part')}g6"]
+        if old_viewer
+          slugs = pages.map { |p| p["slug"] }
+          moved, kept = old_viewer.docs.partition { |d| slugs.include?(d.basename_without_ext) }
+          old_viewer.docs.replace(kept)
+          moved.each do |d|
+            ap = Page.new(site, "", File.basename(d.url), { "layout" => nil, "target" => "#{name}-p/#{d.basename_without_ext}.html", "doc_title" => doc["title"], "sitemap" => false })
+            ap.content = "{% include doc-alias.html %}"
+            site.pages << ap
+          end
         end
         # old URLs that were copies of this page now send the visitor here,
         # keeping the part after # (an anchor on the old page)
