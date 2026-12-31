@@ -40,3 +40,6 @@ Added 30 Dec 2026 (after Chat 5):
 
 Added 31 Dec 2026 (Chat 8):
 - scripts/chat8/page-check.py: opens the main pages of /home/claude/work/site-demo at 1280 and 390 px, reports script errors, overflow and part-card labels, and saves screenshots.
+
+Added 31 Dec 2026 (Chat 9):
+- scripts/chat9/: history-links-check.py follows every link in every part history of /home/claude/work/site-demo; history-browser-check.py opens six histories at 1280 and 390 px.
