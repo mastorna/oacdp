@@ -384,13 +384,13 @@ module PartsHistory
     pairs += cross.map { |(b, l), w| [rows[b], rows[l], w] }
     story = {} # row id => its entry in changes.yml
     changes.each do |c|
-      found = c["rows"].map do |slug, pn|
-        hit = rows.values.select { |r| r["page"]["sheet"] == slug && r["pn"] == pn }
-        raise "changes.yml: #{hit.length} rows for #{pn} on #{slug}, expected 1" unless hit.length == 1
-        story[hit[0]["id"]] = c
-        hit[0]
+      found = c["rows"].flat_map do |slug, pn, text|
+        hit = rows.values.select { |r| r["page"]["sheet"] == slug && r["pn"] == pn && (text.nil? || one_line("#{r['r']['d']} #{r['r']['tm']} #{r['r']['a']}").include?(text.delete_suffix("*"))) }
+        raise "changes.yml: #{hit.length} rows for #{[pn, text].compact.join(', ')} on #{slug}, expected 1" unless hit.length == 1 || (text.to_s.end_with?("*") && hit.any?)
+        raise "changes.yml: #{pn} on #{slug} is in two entries" if hit.any? { |r| story[r["id"]] }
+        hit.each { |r| story[r["id"]] = c }
       end
-      unknown = c["versions"].keys - c["rows"].map(&:last)
+      unknown = c["versions"].keys - c["rows"].map { |x| x[1] }
       raise "changes.yml: #{unknown.join(', ')} not among the rows of #{c['part']}" if unknown.any?
       found.each_cons(2) { |a, b| pairs << [a, b, "changes.yml"] }
     end
@@ -398,12 +398,14 @@ module PartsHistory
     all = {}
     ids = {}
     components(rows.values, pairs).each do |c|
-      next if c.length < 2
+      next if c.length < 2 && !story[c.first["id"]]
       clash = nil
       c.each do |r|
-        set = c.select { |m| m.equal?(r) || (compatible?(r, m) && !other_engine?(r, m)) || (story[r["id"]] && story[r["id"]].equal?(story[m["id"]])) }
-        next if set.map { |m| m["pnn"] }.uniq.length < 2 && set.map { |m| m["book"] }.uniq.length < 2
-        if (pair = clash_in(set))
+        # an entry in changes.yml is made by hand and complete: just its own rows
+        told = story[r["id"]]
+        set = told ? c.select { |m| told.equal?(story[m["id"]]) } : c.select { |m| m.equal?(r) || (!story[m["id"]] && compatible?(r, m) && !other_engine?(r, m)) }
+        next if !told && set.map { |m| m["pnn"] }.uniq.length < 2 && set.map { |m| m["book"] }.uniq.length < 2
+        if !told && (pair = clash_in(set))
           clash ||= pair
           next
         end
@@ -423,7 +425,7 @@ module PartsHistory
 
   # adds "What changed" to a history, and puts its numbers in the order given there
   def tell(hist, entry)
-    order = entry["rows"].map(&:last)
+    order = entry["rows"].map { |x| x[1] }
     hist["versions"].sort_by!.with_index { |v, i| [order.index(v["pn"]) || order.length, i] }
     hist["versions"].each { |v| (c = entry["versions"][v["pn"]]) && v["chg"] = c }
     hist["told"] = true
@@ -560,9 +562,10 @@ module PartsHistory
       links = PartsPreview.load_yaml(file)
       full = PartsHistory.add_full_numbers(pages, links["same_part"])
       own = pages.select { |p| %w[ill32 bt20].include?(p.data["ill"]["slug"]) }
-      res = PartsHistory.build(PartsHistory.sheets(pages - own), links, PartsHistory.months_from(File.join(repo, "data/refinements/type2-month-end.yml")),
-                               PartsPreview.load_yaml(File.join(repo, "data/parts/history/changes.yml")))
+      changes = PartsPreview.load_yaml(File.join(repo, "data/parts/history/changes.yml"))
+      res = PartsHistory.build(PartsHistory.sheets(pages - own), links, PartsHistory.months_from(File.join(repo, "data/refinements/type2-month-end.yml")), changes)
       PartsHistory.attach(pages - own, res)
+      Refinements.add(site, repo, changes, res["rows"].values.to_h { |r| [[r["page"]["sheet"], r["pn"]], "#{r['page']['slug']}.html#row-#{r['id']}"] })
       brakes = PartsHistory.share_brakes(*%w[ill32 bt20].map { |s| own.find { |p| p.data["ill"]["slug"] == s } })
       # for the homepage: lines whose part has more than one number
       several = lambda do |p, r|

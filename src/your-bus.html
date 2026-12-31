@@ -30,6 +30,9 @@ nav: bus
   <h2 style="font-size: 24px; margin-bottom: 14px">Saved buses</h2>
   <ul id="st-buslist" class="st-buslist"></ul>
   <p id="st-busempty" class="st-muted">No buses saved yet.</p>
+  {%- if site.data.refinements %}
+  <p style="margin-top: 24px"><a href="changes.html">What VW changed before and after your bus was built →</a></p>
+  {%- endif %}
 </section>
 <script>
 (function () {

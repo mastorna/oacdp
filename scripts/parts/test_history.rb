@@ -4,6 +4,7 @@
 require "jekyll"
 require_relative "../../src/_plugins/parts_preview"
 require_relative "../../src/_plugins/parts_history"
+require_relative "../../src/_plugins/refinements"
 
 $fails = 0
 $count = 0
@@ -80,6 +81,15 @@ eq "an option part joins, in the order given", numbers(r, b1), ["211 501 615", "
 eq "every number has the same history", [b0, b1, b2].map { |x| r["of"][x["id"]] }.uniq.length, 1
 eq "the change is on its number, the option on its own", r["all"].values[0]["versions"].map { |v| [v["chg"] && 1, v["opt"]] }, [[nil, nil], [1, nil], [nil, "M 216"]]
 eq "a number that isn't in the book stops the build", (H.build([LATER.merge("rows" => [b0])], { "drawings" => {} }, [], tale) && nil rescue :stopped), :stopped
+
+one = [{ "part" => "Drum", "rows" => [["ill30", "211 501 615", "from*"]], "versions" => {} }]
+c0, c1 = part("211 501 615", "Drum", "from Chassis No. 20 – 117 902"), part("211 501 615 A", "Drum", "up to Chassis No. 20 – 117 901")
+r = H.build([LATER.merge("rows" => [c0, c1]), EARLY.merge("rows" => [])], { "drawings" => {} }, [], one)
+eq "an entry shows just its own rows, even one", numbers(r, c0), ["211 501 615"]
+R = Refinements
+eq "book dates", [R.say(R.date_of("22 May 50")), R.say(R.date_of("Febr. 50")), R.say(R.date_of("2o Apr. 50"))], ["22 May 1950", "February 1950", "20 April 1950"]
+eq "the same chassis number, printed differently", ["20-117 902", "1 144 303 (2/1t)"].map { |x| R.digits(x) }, %w[117902 1144303]
+eq "brackets in words", ["2/1t", "M216", "2/all", "221-223, 241-251"].map { |x| R.only(x) }, ["1-ton buses", "option M 216", nil, "models 221-223, 241-251"]
 
 # full numbers for the short ones
 ends = H.endings([part("111 601 131", "Spring – Hub cap"), part("113 129 131", "Choke shaft"), part("111 209 159", "Nut, hex. – Fuel tap")])
