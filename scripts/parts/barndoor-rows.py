@@ -69,11 +69,16 @@ shared = set.intersection(*[{p for i in listing if i["number"] == n for p in i["
 
 for ill in listing:
     rows = []
+    # A page is named after its image; `page` in the reading is the number printed on it.
+    # They differ where the archive's scans are swapped (229 and 230): the rows go in the
+    # book's order, and each still opens the scan it is printed on.
+    readings = []
     for page in ill["list_pages"]:
         path = os.path.join(book_dir, "page-readings", f"b{page}.yml")
-        if not os.path.exists(path):
-            continue
-        rd = yaml.safe_load(open(path))
+        if os.path.exists(path):
+            rd = yaml.safe_load(open(path))
+            readings.append((int(rd["page"]), page, rd))
+    for printed, page, rd in sorted(readings, key=lambda t: t[:2]):
         both = "+" in str(rd.get("bildtafel"))
         section = None
         for i, x in enumerate(rd.get("rows", [])):
@@ -121,7 +126,7 @@ for ill in listing:
                 "qty_grid": x.get("qty") or [],
                 "section": section,
                 "pdf_page": page,
-                "printed_page": str(page),
+                "printed_page": str(printed),
                 "source": "claude_page",
                 "confidence": "needs checking" if (unsure or err) else "readings agree",
                 "confidence_reasons": (["claude_page_unsure"] if unsure else []) + (["grid_cells"] if err else []),

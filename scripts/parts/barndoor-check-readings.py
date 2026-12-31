@@ -29,9 +29,9 @@ for n in sys.argv[3:]:
         return [(float(np.mean(q)),len(q)) for q in g]
     rl=rules(400,H-250); thick=[x for x,w in rl if w>=6]
     # heavy rule left of grid lies past 850; heavy rule right of grid ~925 further
-    L=[x for x in thick if 850<x<1200]; 
+    L=[x for x in thick if 850<x<1200] or [x for x,w in rl if w>=3 and 850<x<1200][:1]  # a broken rule reads as thinner
     if not L: print(n,'no grid rule',rl); continue
-    gx0=L[0]; R=[x for x in thick if 850<x-gx0<1000]; gx1=R[-1] if R else gx0+950
+    gx0=L[0]; R=[x for x in thick if 850<x-gx0<1000] or [x for x,w in rl if w>=5 and 850<x-gx0<1000]; gx1=R[-1] if R else gx0+950
     # find rows: tall/dash marks per cell, using even cells (24)
     cw=(gx1-gx0)/24
     # text rows: y where leaders/part numbers start -> use part column between rule 2 and 3

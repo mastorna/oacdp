@@ -17,7 +17,11 @@ outline a leader crosses, which is often another part, or the bus around it. Wit
 `ends`, a key gets the outline its leader ends in or on, if no other key's leader
 ends there too; the others are marked at the end of their leader. `on_bus: true`
 (parts drawn inside a whole bus) allows this for small separate parts only, and
-`no_shape` lists keys to mark at the leader's end only. The scan's grey background is
+`no_shape` lists keys to mark at the leader's end only. `shapes` (key: [[x, y], ...])
+gives a key the whole outline at a point, for a washer or bearing where the leader's end
+finds only the hole. `erase` ([x0, y0, x1, y1]) blanks creases and stains with no drawing
+in them, `dark: N` counts only pixels darker than N as ink (150 unless set; folds are
+paler than print), and `keep_edges: true` keeps print that touches the paper's edge. The scan's grey background is
 evened out before tracing; the original is never changed.
 """
 import functools, glob, json, os, sys
@@ -30,6 +34,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import trace_drawing as T  # noqa: E402
 
 drawing_box, assign_pixels = T.drawing_box, T.assign_pixels
+clear_edges = T.clear_edges
 T.read_numbers = lambda ink, keys, tm: []  # every ring comes from rings.yml
 
 
@@ -93,12 +98,13 @@ for n, spec in sorted(rings.items()):
     g = cv2.imread(src)[:, :, 0].copy() if spec.get("ink") == "blue" else cv2.imread(src, 0)
     bg = cv2.resize(cv2.GaussianBlur(cv2.resize(g, None, fx=.25, fy=.25), (0, 0), 12), (g.shape[1], g.shape[0]))
     norm = cv2.divide(g, bg, scale=255)
-    bw = np.where(norm < 150, 0, 255).astype("uint8")
+    bw = np.where(norm < spec.get("dark", 150), 0, 255).astype("uint8")
     edge = spec.get("edge")
     if edge:
         bw[:edge] = bw[-edge:] = 255
         bw[:, :edge] = bw[:, -edge:] = 255
     T.drawing_box = functools.partial(drawing_box, edge=edge or 40)
+    T.clear_edges = (lambda ink, *a, **k: ink) if spec.get("keep_edges") else clear_edges
     T.assign_pixels = functools.partial(parts_at_ends, spec["ends"], 120 if spec.get("on_bus") else 1300) if spec.get("ends") else assign_pixels
     k, lab, st, _ = cv2.connectedComponentsWithStats(255 - bw, 8)
     keep = np.zeros(k, bool)
@@ -107,6 +113,7 @@ for n, spec in sorted(rings.items()):
     tmp = os.path.join(out, f"bw-{n:03d}.png")
     cv2.imwrite(tmp, bw)
     tune = {"turn": 0, "add_labels": spec["labels"], "drop_labels": spec.get("drop", []), "no_shape": spec.get("no_shape", []),
+            "shapes": spec.get("shapes"), "erase": spec.get("erase", []),
             "digit_ink": 6}  # a printed "1" has about 35 pixels here, and fewer on page 2, a smaller scan
     # keys {"none"}: no automatic digit search; every ring comes from rings.yml
     res = T.trace(tmp, n, {"none"}, tm, 0, tune)
