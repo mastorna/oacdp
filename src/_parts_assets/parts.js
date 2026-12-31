@@ -674,10 +674,11 @@
     c.changes.forEach(function (x) {
       var li = el("li");
       li.appendChild(el("b", null, x.what + ": "));
-      li.appendChild(document.createTextNode(x.now + (x.was ? " (was " + x.was + ")" : "") + ". "));
-      if (x.date) li.appendChild(el("span", "pp-chg-date pp-num", x.date + ", from chassis " + x.chassis + ". "));
-      var a = el("a", "pp-chg-src", "VW's note, page " + x.page);
+      li.appendChild(document.createTextNode(x.now + (x.was ? ", was " + x.was : "") + " "));
+      if (x.date) li.appendChild(el("span", "pp-chg-date pp-num", x.date + ", from chassis " + x.chassis + " "));
+      var a = el("a", "pp-chg-src", "(pg " + x.page.replace(" ", "") + ")");
       a.href = "../" + x.link;
+      a.setAttribute("aria-label", "pg " + x.page.replace(" ", "") + ", Progressive Refinements");
       li.appendChild(a);
       ul.appendChild(li);
     });
