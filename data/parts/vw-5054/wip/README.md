@@ -14,7 +14,9 @@ Checked on 30 Dec 2026:
   before looking at the stored reading: 40 right. The same for 20 lines from
   the electrical and front axle pages in ../page-readings/: 20 right.
 - All 190 pages went through scripts/parts/barndoor-check-readings.py. Every
-  line whose quantity cells differed was looked at on the scan: no mistakes.
+  line whose quantity cells or part number differed was looked at on the
+  scan: no mistakes. The script can't tell one digit from another in the
+  quantity cells, and it doesn't check descriptions.
 
 Still to read (55 pages):
 - Body (40): 333-336 339 346 349-353 361-364 367 373-379 385-389 391 392
