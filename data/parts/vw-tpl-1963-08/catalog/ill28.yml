@@ -436,15 +436,14 @@ rows:
   marker:
   part_no: 211 400 035 P
   part_no_norm: 211400035P
-  description: Front axle assy. (LHD
+  description: Front axle assy. (LHD)
   quantity:
   - '1'
   - '1'
   applicability: |-
     up to Chassis No. 1 144 281
     from Chassis No. 1 144 282
-    (use shock absorber 211 513 031 F at rear
-    when installing in vehicles up to Chassis
+    (use shock absorber 211 513 031 F at rear when installing in vehicles up to Chassis No. 215 190 000)
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -554,6 +553,17 @@ rows:
         (use shock absorber 211 513 031 F af rear
         when installing in vehicles up to Chassis
       min_conf: 373
+    claude_page:
+      key: "–"
+      part_no: 211 400 035 P
+      description: Front axle assy. (LHD)
+      more:
+      - up to Chassis No. 1 144 281
+      - from Chassis No. 1 144 282
+      - "(use shock absorber 211 513 031 F at rear when installing in vehicles up to Chassis No. 215 190 000)"
+      quantity: 1 | 1
+      type_and_model: M 215, M 216 | 211-273
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -564,7 +574,8 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
-- id: ill28-4-5-02
+  source: claude_page
+- id: ill28-4-5-03
   edition: vw-tpl-1963-08
   printed_page: 4-5
   pdf_page: 284
@@ -572,94 +583,16 @@ rows:
   key:
   key_prefix:
   marker:
-  part_no: 215 190 000
-  part_no_norm: '215190000'
-  description:
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position:
-  position_status: suggested
-  bbox_px:
-  - 770
-  - 923
-  - 2422
-  - 1010
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 215 190 000
-      description:
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: No. 215 190 000)
-      continuation:
-      min_conf: 839
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 215 190 000
-      description:
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: "‘No. 215 190 000}"
-      continuation:
-      min_conf: 834
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: 215 190 000
-      description:
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: "‘No. 215 190 000}"
-      continuation:
-      min_conf: 834
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '4'
-  illustration: '28'
-  cross_edition: not_available
-- id: ill28-4-5-03
-  edition: vw-tpl-1963-08
-  printed_page: 4-5
-  pdf_page: 284
-  row_order: 3
-  key:
-  key_prefix:
-  marker:
   part_no: 214 400 035 P
   part_no_norm: 214400035P
-  description: Fr9nt axle assy. (RHD)
+  description: Front axle assy. (RHD)
   quantity:
   - '1'
   - '1'
   applicability: |-
     up to Chassis No. 1 144 281
     from Chassis No. 1 144 282
-    (use shock absorber 211 513 031 F at rear
-    wnen installing in vehicles up to Chassis
+    (use shock absorber 211 513 031 F at rear when installing in vehicles up to Chassis No. 215 190 000)
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -679,10 +612,10 @@ rows:
       format: 7-digit
     chassis_to:
   option_codes:
-  - M215
-  - M216
+  - M 215
+  - M 216
   type_and_model: |-
-    M215, M216
+    M 215, M 216
     214-274
   position:
   position_status: suggested
@@ -766,138 +699,17 @@ rows:
         _ | | (use shock absorber 211-513 031 F at rear
         ~ when installing in vehicles up to Chassis
       min_conf: 372
-  disagreements:
-  - applicability
-  confidence: needs checking
-  confidence_reasons:
-  - applicability_differs
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '4'
-  illustration: '28'
-  cross_edition: not_available
-- id: ill28-4-5-04
-  edition: vw-tpl-1963-08
-  printed_page: 4-5
-  pdf_page: 284
-  row_order: 4
-  key:
-  key_prefix:
-  marker:
-  part_no: 211 513 031 F
-  part_no_norm: 211513031F
-  description: at rear
-  quantity:
-  applicability: "~ when installing in vehicles up to Chassis"
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position:
-  position_status: suggested
-  bbox_px:
-  - 33
-  - 1177
-  - 2422
-  - 1310
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 211513 031 F
-      description: at rear
-      quantity:
-      applicability: "~ when installing in vehicles up to Chassis"
-      applicability_inline: false
-      type_and_model:
-      text: _ (use shock absorber 211-513 031 F at rear
-      continuation: "~ when installing in vehicles up to Chassis"
-      min_conf: 103
-  disagreements: []
-  confidence: needs checking
-  confidence_reasons:
-  - only_tesseract
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '4'
-  illustration: '28'
-  cross_edition: not_available
-- id: ill28-4-5-05
-  edition: vw-tpl-1963-08
-  printed_page: 4-5
-  pdf_page: 284
-  row_order: 5
-  key:
-  key_prefix:
-  marker:
-  part_no: 215 190 000
-  part_no_norm: '215190000'
-  description:
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position:
-  position_status: suggested
-  bbox_px:
-  - 32
-  - 1267
-  - 2422
-  - 1354
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 215 190 000
-      description:
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: No. 215 190 000)
-      continuation:
-      min_conf: 837
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 215 190 000
-      description:
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: "— No. 215 190 000)"
-      continuation:
-      min_conf: 101
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: 215 190 000
-      description:
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: NL. No. 215 190 000)
-      continuation:
-      min_conf: 110
+    claude_page:
+      key: "–"
+      part_no: 214 400 035 P
+      description: Front axle assy. (RHD)
+      more:
+      - up to Chassis No. 1 144 281
+      - from Chassis No. 1 144 282
+      - "(use shock absorber 211 513 031 F at rear when installing in vehicles up to Chassis No. 215 190 000)"
+      quantity: 1 | 1
+      type_and_model: M 215, M 216 | 214-274
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -908,30 +720,29 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-5-06
   edition: vw-tpl-1963-08
   printed_page: 4-5
   pdf_page: 284
-  row_order: 6
+  row_order: 3
   key:
   key_prefix:
   marker:
   part_no: 211 401 021
   part_no_norm: '211401021'
-  description: Front axle beam (LHD
+  description: Front axle beam (LHD)
   quantity: '1'
-  applicability: up to Chassis No. 20 - 117 901
+  applicability: up to Chassis No. 20 – 117 901
   applicability_inline: false
   chassis_from:
   chassis_to:
-    printed: 20 - 117 901
+    printed: 20 – 117 901
     seq: 117901
     format: 20-NNN NNN
   chassis_ranges:
   option_codes: []
-  type_and_model: |-
-    211-215. 231-237,
-    261-263
+  type_and_model: 211-215, 231-237, 261-263
   position:
   position_status: suggested
   bbox_px:
@@ -986,6 +797,15 @@ rows:
       text: "- 244 401 021 Front axle beam (LHD) ....................... — 1 244-245, 231-237,"
       continuation: "- up to Chassis No. 20-117 901 261-263"
       min_conf: 356
+    claude_page:
+      key: "–"
+      part_no: 211 401 021
+      description: Front axle beam (LHD)
+      more:
+      - up to Chassis No. 20 – 117 901
+      quantity: '1'
+      type_and_model: 211-215, 231-237, 261-263
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -996,11 +816,12 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-5-07
   edition: vw-tpl-1963-08
   printed_page: 4-5
   pdf_page: 284
-  row_order: 7
+  row_order: 4
   key:
   key_prefix:
   marker:
@@ -1008,16 +829,16 @@ rows:
   part_no_norm: '214401021'
   description: Front axle beam (RHD)
   quantity: '1'
-  applicability: up to Chassis No. 20 - 117 901
+  applicability: up to Chassis No. 20 – 117 901
   applicability_inline: false
   chassis_from:
   chassis_to:
-    printed: 20 - 117 901
+    printed: 20 – 117 901
     seq: 117901
     format: 20-NNN NNN
   chassis_ranges:
   option_codes: []
-  type_and_model: '214,216,234,238,264'
+  type_and_model: 214, 216, 234, 238, 264
   position:
   position_status: suggested
   bbox_px:
@@ -1066,6 +887,15 @@ rows:
       text: "- 244401021 — Front axle beam (RHD) ..............0:000000. 1-244, 216, 234, 238, 264."
       continuation: up to Chassis No. 20 ~ 117 901
       min_conf: 368
+    claude_page:
+      key: "–"
+      part_no: 214 401 021
+      description: Front axle beam (RHD)
+      more:
+      - up to Chassis No. 20 – 117 901
+      quantity: '1'
+      type_and_model: 214, 216, 234, 238, 264
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1076,11 +906,12 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-5-08
   edition: vw-tpl-1963-08
   printed_page: 4-5
   pdf_page: 284
-  row_order: 8
+  row_order: 5
   key:
   key_prefix:
   marker:
@@ -1088,16 +919,16 @@ rows:
   part_no_norm: '221401021'
   description: Front axle beam (LHD)
   quantity: '1'
-  applicability: up to Chassis No. 20 - 117901
+  applicability: up to Chassis No. 20 – 117 901
   applicability_inline: false
   chassis_from:
   chassis_to:
-    printed: 20 - 117901
+    printed: 20 – 117 901
     seq: 117901
     format: 20-NNN NNN
   chassis_ranges:
   option_codes: []
-  type_and_model: 221-225. 241, 271-273 '
+  type_and_model: 221-225, 241, 271-273
   position:
   position_status: suggested
   bbox_px:
@@ -1146,6 +977,15 @@ rows:
       text: "- 221 401 021 Front axle beam (LHD) ............-. 0. eee eeee 1 221-225, 241, 271-273"
       continuation: "| up to Chassis No. 20 — 117 901"
       min_conf: 373
+    claude_page:
+      key: "–"
+      part_no: 221 401 021
+      description: Front axle beam (LHD)
+      more:
+      - up to Chassis No. 20 – 117 901
+      quantity: '1'
+      type_and_model: 221-225, 241, 271-273
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1156,31 +996,31 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-5-09
   edition: vw-tpl-1963-08
   printed_page: 4-5
   pdf_page: 284
-  row_order: 9
+  row_order: 6
   key: 1
   key_prefix:
   marker:
   part_no: 211 401 061 D
   part_no_norm: 211401061D
-  description: Front axle beam {without needle bearings)
+  description: Front axle beam (without needle bearings)
   quantity:
   - '1'
   - '1'
   - '1'
   applicability: |-
     from Chassis No. 1 144 282 up to 215 036 650
-    \" from Chassis No. 215 036 651
-    '--
+    from Chassis No. 215 036 651
   applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
   - text: from Chassis No. 1 144 282 up to 215 036 650
-    quantity: '1'
+    quantity: 1 / 1 / 1
     chassis_from:
       printed: 1 144 282
       seq: 1144282
@@ -1190,22 +1030,18 @@ rows:
       seq:
       format: 9-digit
       note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
-  - text: \" from Chassis No. 215 036 651
-    quantity: '1'
+  - text: from Chassis No. 215 036 651
+    quantity: 1 / 1 / 1
     chassis_from:
       printed: 215 036 651
       seq:
       format: 9-digit
       note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
     chassis_to:
-  - text: "'--"
-    quantity: '1'
-    chassis_from:
-    chassis_to:
   option_codes:
-  - M215
+  - M 215
   type_and_model: |-
-    M215
+    M 215
     271-274
   position: ill28-k1
   position_status: suggested
@@ -1270,87 +1106,19 @@ rows:
       text: ": _ 4 211 401 061 D Front axle beam (without needle bearings) ...... 1 M.215"
       continuation:
       min_conf: 2
-  disagreements:
-  - quantity
-  - applicability
-  confidence: needs checking
-  confidence_reasons:
-  - qty_differs
-  - applicability_differs
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '4'
-  illustration: '28'
-  cross_edition: not_available
-- id: ill28-4-5-10
-  edition: vw-tpl-1963-08
-  printed_page: 4-5
-  pdf_page: 284
-  row_order: 10
-  key:
-  key_prefix:
-  marker:
-  part_no: 215 036 651
-  part_no_norm: '215036651'
-  description: ''
-  quantity: '1'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill28-k1
-  position_status: suggested
-  bbox_px:
-  - 30
-  - 2183
-  - 2422
-  - 2268
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 215 036 651
-      description: "."
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: te from Chassis No. 215 036 651 . 1
-      continuation:
-      min_conf: 69
-    third:
-      key: 1
-      key_prefix:
-      marker:
-      part_no: 144 282
-      description: up to 215 036 650°
-      quantity:
-      - '1'
-      - '1'
-      applicability: |-
-        - from Chassis No. 215 036 651
-        |
-        |
-      applicability_inline: false
-      type_and_model: 271-274
-      text: es from Chassis No. 1 144 282 up to 215 036 650° 1 = 271-274
-      continuation: |-
-        - from Chassis No. 215 036 651 1
-        |
-        |
-      min_conf: 60
+    claude_page:
+      key: '1'
+      part_no: 211 401 061 D
+      description: Front axle beam (without needle bearings)
+      more:
+      - from Chassis No. 1 144 282 up to 215 036 650
+      - from Chassis No. 215 036 651
+      quantity: 1 | 1 | 1
+      type_and_model: M 215 | 271-274
+      unsure: ''
   disagreements: []
-  confidence: needs checking
-  confidence_reasons:
-  - only_tesseract
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1358,11 +1126,12 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-5-11
   edition: vw-tpl-1963-08
   printed_page: 4-5
   pdf_page: 284
-  row_order: 11
+  row_order: 7
   key:
   key_prefix:
   marker:
@@ -1373,44 +1142,38 @@ rows:
   - '1'
   - '1'
   applicability: |-
-    from Chassis No. 20 — 117 902 up to 215036650
-    from Chassis No. 20-117 902 up to 1144281
-    up to Chassis No. 1 144 281 the foilowing parts
-    |
-    oS oe | are additionally required:
-    .
+    from Chassis No. 20 – 117 902 up to 215 036 650
+    from Chassis No. 20 – 117 902 up to 1 144 281
+    (up to Chassis No. 1 144 281 the following parts are additionally required: 212 401 271 Ring – Stop, 211 401 273 A Stop (rubber), N 12 545 1 Cotter pin 5×45 DIN 94)
   applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
-  - text: from Chassis No. 20 — 117 902 up to 215036650
+  - text: from Chassis No. 20 – 117 902 up to 215 036 650
     quantity: 1 / 1
     chassis_from:
-      printed: 20 — 117 902
+      printed: 20 – 117 902
       seq: 117902
       format: 20-NNN NNN
     chassis_to:
-      printed: '215036650'
+      printed: 215 036 650
       seq:
       format: 9-digit
       note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
-  - text: from Chassis No. 20-117 902 up to 1144281
+  - text: from Chassis No. 20 – 117 902 up to 1 144 281
     quantity: 1 / 1
     chassis_from:
-      printed: 20-117 902
+      printed: 20 – 117 902
       seq: 117902
       format: 20-NNN NNN
-    chassis_to:
-      printed: '1144281'
-      seq: 1144281
-      format: 7-digit
-  - text: up to Chassis No. 1 144 281 the foilowing parts
-    quantity: 1 / 1
-    chassis_from:
     chassis_to:
       printed: 1 144 281
       seq: 1144281
       format: 7-digit
+  - text: "(up to Chassis No. 1 144 281 the following parts are additionally required: 212 401 271 Ring – Stop, 211 401 273 A Stop  , N 12 545 1 Cotter pin 5×45 DIN 94)"
+    quantity: 1 / 1
+    chassis_from:
+    chassis_to:
   option_codes: []
   type_and_model: |-
     211-264
@@ -1503,10 +1266,20 @@ rows:
         oS oe | are additionally required:
         .
       min_conf: 366
+    claude_page:
+      key: "–"
+      part_no: 211 401 061 F
+      description: Front axle beam
+      more:
+      - from Chassis No. 20 – 117 902 up to 215 036 650
+      - from Chassis No. 20 – 117 902 up to 1 144 281
+      - "(up to Chassis No. 1 144 281 the following parts are additionally required: 212 401 271 Ring – Stop, 211 401 273 A Stop (rubber), N 12 545 1 Cotter pin 5×45 DIN 94)"
+      quantity: 1 | 1
+      type_and_model: 211-264 | 271-274
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1514,11 +1287,561 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
-- id: ill28-4-5-12
+  source: claude_page
+- id: ill28-4-5-15
+  edition: vw-tpl-1963-08
+  printed_page: 4-5
+  pdf_page: 284
+  row_order: 8
+  key:
+  key_prefix:
+  marker:
+  part_no: 211 401 139 A
+  part_no_norm: 211401139A
+  description: Reinforcement for front axle anchor plate
+  quantity: '2'
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill28-k1
+  position_status: suggested
+  bbox_px:
+  - 323
+  - 2723
+  - 2422
+  - 2876
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 401 13CJ A
+      description: Reinforcement for front axle anchor plate
+      quantity: '2'
+      applicability: l
+      applicability_inline: false
+      type_and_model:
+      text: 211 401 13CJ A Reinforcement for front axle anchor plate 2
+      continuation: l
+      min_conf: 488
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211401139'
+      description: Reinforcement for front axle anchor plate
+      quantity: '2'
+      applicability: é
+      applicability_inline: false
+      type_and_model:
+      text: "- 211401139 Reinforcement for front axle anchor plate ...... 2"
+      continuation: é
+      min_conf: 364
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211401139'
+      description: Reinforcement for front axle anchor plate
+      quantity: '2'
+      applicability: |-
+        £
+        JF
+        ; .
+      applicability_inline: false
+      type_and_model:
+      text: "- 211401139 Reinforcement for front axle anchor plate ...... 2"
+      continuation: |-
+        £
+        JF
+        ; .
+      min_conf: 364
+    claude_page:
+      key: "–"
+      part_no: 211 401 139 A
+      description: Reinforcement for front axle anchor plate
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '4'
+  illustration: '28'
+  cross_edition: not_available
+  source: claude_page
+- id: ill28-4-5-16
+  edition: vw-tpl-1963-08
+  printed_page: 4-5
+  pdf_page: 284
+  row_order: 9
+  key: 2
+  key_prefix:
+  marker:
+  part_no: 211 401 185
+  part_no_norm: '211401185'
+  description: Bush – Swing lever shaft
+  quantity: '2'
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill28-k2
+  position_status: suggested
+  bbox_px:
+  - 325
+  - 2863
+  - 2422
+  - 2973
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key: 2
+      key_prefix:
+      marker:
+      part_no: 211 401185
+      description: Bush - Swing lever shaft
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 2 211 401185 Bush - Swing lever shaft ............... / . .. 2
+      continuation:
+      min_conf: 364
+    tesseract:
+      key: 2
+      key_prefix:
+      marker:
+      part_no: 211 401 185
+      description: Bush — Swing lever shaft
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 2 211 401 185 Bush — Swing lever shaft ...........e eee Moone 2
+      continuation:
+      min_conf: 364
+    third:
+      key: 2
+      key_prefix:
+      marker:
+      part_no: 211 401 185
+      description: Bush ~ Swing lever shaft
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 2 211 401 185 Bush ~ Swing lever shaft ....... eee e ee Mo. . 2
+      continuation:
+      min_conf: 364
+    claude_page:
+      key: '2'
+      part_no: 211 401 185
+      description: Bush – Swing lever shaft
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '4'
+  illustration: '28'
+  cross_edition: not_available
+  source: claude_page
+- id: ill28-4-5-17
+  edition: vw-tpl-1963-08
+  printed_page: 4-5
+  pdf_page: 284
+  row_order: 10
+  key:
+  key_prefix:
+  marker:
+  part_no: 211 401 239
+  part_no_norm: '211401239'
+  description: Caster wedge
+  quantity: "×"
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill28-k2
+  position_status: suggested
+  bbox_px:
+  - 324
+  - 3017
+  - 2422
+  - 3154
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 401 231
+      description: Caster weq~.e
+      quantity: "×"
+      applicability: "-~$'"
+      applicability_inline: false
+      type_and_model:
+      text: 211 401 231) Caster weq~.e . ~ .......... ~ ........... " ... ' .. X
+      continuation: "-~$'"
+      min_conf: 490
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 401 239
+      description: Caster wedge
+      quantity:
+      applicability: "%"
+      applicability_inline: false
+      type_and_model:
+      text: "~ 211 401 239 Caster wedge ....."
+      continuation: "%"
+      min_conf: 364
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211401239'
+      description: Caster wedge 0.0.2.0
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "~ 211401239 Caster wedge 0.0.2.0... cc ccc eeeeeeeeeeee &"
+      continuation:
+      min_conf: 382
+    claude_page:
+      key: "–"
+      part_no: 211 401 239
+      description: Caster wedge
+      more: []
+      quantity: "×"
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '4'
+  illustration: '28'
+  cross_edition: not_available
+  source: claude_page
+- id: ill28-4-5-02
+  edition: vw-tpl-1963-08
+  printed_page: 4-5
+  pdf_page: 284
+  row_order: 11
+  key:
+  key_prefix:
+  marker:
+  part_no: 215 190 000
+  part_no_norm: '215190000'
+  description:
+  quantity:
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill28-k2
+  position_status: suggested
+  bbox_px:
+  - 770
+  - 923
+  - 2422
+  - 1010
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 215 190 000
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: No. 215 190 000)
+      continuation:
+      min_conf: 839
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 215 190 000
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "‘No. 215 190 000}"
+      continuation:
+      min_conf: 834
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 215 190 000
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "‘No. 215 190 000}"
+      continuation:
+      min_conf: 834
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '4'
+  illustration: '28'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
+- id: ill28-4-5-04
   edition: vw-tpl-1963-08
   printed_page: 4-5
   pdf_page: 284
   row_order: 12
+  key:
+  key_prefix:
+  marker:
+  part_no: 211 513 031 F
+  part_no_norm: 211513031F
+  description: at rear
+  quantity:
+  applicability: "~ when installing in vehicles up to Chassis"
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill28-k2
+  position_status: suggested
+  bbox_px:
+  - 33
+  - 1177
+  - 2422
+  - 1310
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211513 031 F
+      description: at rear
+      quantity:
+      applicability: "~ when installing in vehicles up to Chassis"
+      applicability_inline: false
+      type_and_model:
+      text: _ (use shock absorber 211-513 031 F at rear
+      continuation: "~ when installing in vehicles up to Chassis"
+      min_conf: 103
+  disagreements: []
+  confidence: needs checking
+  confidence_reasons:
+  - only_tesseract
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '4'
+  illustration: '28'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
+- id: ill28-4-5-05
+  edition: vw-tpl-1963-08
+  printed_page: 4-5
+  pdf_page: 284
+  row_order: 13
+  key:
+  key_prefix:
+  marker:
+  part_no: 215 190 000
+  part_no_norm: '215190000'
+  description:
+  quantity:
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill28-k2
+  position_status: suggested
+  bbox_px:
+  - 32
+  - 1267
+  - 2422
+  - 1354
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 215 190 000
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: No. 215 190 000)
+      continuation:
+      min_conf: 837
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 215 190 000
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "— No. 215 190 000)"
+      continuation:
+      min_conf: 101
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 215 190 000
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: NL. No. 215 190 000)
+      continuation:
+      min_conf: 110
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '4'
+  illustration: '28'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
+- id: ill28-4-5-10
+  edition: vw-tpl-1963-08
+  printed_page: 4-5
+  pdf_page: 284
+  row_order: 14
+  key:
+  key_prefix:
+  marker:
+  part_no: 215 036 651
+  part_no_norm: '215036651'
+  description: ''
+  quantity: '1'
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill28-k2
+  position_status: suggested
+  bbox_px:
+  - 30
+  - 2183
+  - 2422
+  - 2268
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 215 036 651
+      description: "."
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: te from Chassis No. 215 036 651 . 1
+      continuation:
+      min_conf: 69
+    third:
+      key: 1
+      key_prefix:
+      marker:
+      part_no: 144 282
+      description: up to 215 036 650°
+      quantity:
+      - '1'
+      - '1'
+      applicability: |-
+        - from Chassis No. 215 036 651
+        |
+        |
+      applicability_inline: false
+      type_and_model: 271-274
+      text: es from Chassis No. 1 144 282 up to 215 036 650° 1 = 271-274
+      continuation: |-
+        - from Chassis No. 215 036 651 1
+        |
+        |
+      min_conf: 60
+  disagreements: []
+  confidence: needs checking
+  confidence_reasons:
+  - only_tesseract
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '4'
+  illustration: '28'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
+- id: ill28-4-5-12
+  edition: vw-tpl-1963-08
+  printed_page: 4-5
+  pdf_page: 284
+  row_order: 15
   key:
   key_prefix:
   marker:
@@ -1533,7 +1856,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill28-k1
+  position: ill28-k2
   position_status: suggested
   bbox_px:
   - 83
@@ -1598,11 +1921,12 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill28-4-5-13
   edition: vw-tpl-1963-08
   printed_page: 4-5
   pdf_page: 284
-  row_order: 13
+  row_order: 16
   key:
   key_prefix:
   marker:
@@ -1617,7 +1941,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill28-k1
+  position: ill28-k2
   position_status: suggested
   bbox_px:
   - 773
@@ -1675,11 +1999,12 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill28-4-5-14
   edition: vw-tpl-1963-08
   printed_page: 4-5
   pdf_page: 284
-  row_order: 14
+  row_order: 17
   key:
   key_prefix:
   marker:
@@ -1694,7 +2019,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill28-k1
+  position: ill28-k2
   position_status: suggested
   bbox_px:
   - 774
@@ -1752,245 +2077,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
-- id: ill28-4-5-15
-  edition: vw-tpl-1963-08
-  printed_page: 4-5
-  pdf_page: 284
-  row_order: 15
-  key:
-  key_prefix:
-  marker:
-  part_no: 211 401 139
-  part_no_norm: '211401139'
-  description: Reinforcement for front axle anchor plate
-  quantity: '2'
-  applicability: é
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill28-k1
-  position_status: suggested
-  bbox_px:
-  - 323
-  - 2723
-  - 2422
-  - 2876
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 211 401 13CJ A
-      description: Reinforcement for front axle anchor plate
-      quantity: '2'
-      applicability: l
-      applicability_inline: false
-      type_and_model:
-      text: 211 401 13CJ A Reinforcement for front axle anchor plate 2
-      continuation: l
-      min_conf: 488
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: '211401139'
-      description: Reinforcement for front axle anchor plate
-      quantity: '2'
-      applicability: é
-      applicability_inline: false
-      type_and_model:
-      text: "- 211401139 Reinforcement for front axle anchor plate ...... 2"
-      continuation: é
-      min_conf: 364
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: '211401139'
-      description: Reinforcement for front axle anchor plate
-      quantity: '2'
-      applicability: |-
-        £
-        JF
-        ; .
-      applicability_inline: false
-      type_and_model:
-      text: "- 211401139 Reinforcement for front axle anchor plate ...... 2"
-      continuation: |-
-        £
-        JF
-        ; .
-      min_conf: 364
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '4'
-  illustration: '28'
-  cross_edition: not_available
-- id: ill28-4-5-16
-  edition: vw-tpl-1963-08
-  printed_page: 4-5
-  pdf_page: 284
-  row_order: 16
-  key: 2
-  key_prefix:
-  marker:
-  part_no: 211 401 185
-  part_no_norm: '211401185'
-  description: Bush - Swing lever shaft
-  quantity: '2'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill28-k2
-  position_status: suggested
-  bbox_px:
-  - 325
-  - 2863
-  - 2422
-  - 2973
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 2
-      key_prefix:
-      marker:
-      part_no: 211 401185
-      description: Bush - Swing lever shaft
-      quantity: '2'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 2 211 401185 Bush - Swing lever shaft ............... / . .. 2
-      continuation:
-      min_conf: 364
-    tesseract:
-      key: 2
-      key_prefix:
-      marker:
-      part_no: 211 401 185
-      description: Bush — Swing lever shaft
-      quantity: '2'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 2 211 401 185 Bush — Swing lever shaft ...........e eee Moone 2
-      continuation:
-      min_conf: 364
-    third:
-      key: 2
-      key_prefix:
-      marker:
-      part_no: 211 401 185
-      description: Bush ~ Swing lever shaft
-      quantity: '2'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 2 211 401 185 Bush ~ Swing lever shaft ....... eee e ee Mo. . 2
-      continuation:
-      min_conf: 364
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '4'
-  illustration: '28'
-  cross_edition: not_available
-- id: ill28-4-5-17
-  edition: vw-tpl-1963-08
-  printed_page: 4-5
-  pdf_page: 284
-  row_order: 17
-  key:
-  key_prefix:
-  marker:
-  part_no: 211 401 239
-  part_no_norm: '211401239'
-  description: Caster weq~.e
-  quantity: "×"
-  applicability: "-~$'"
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill28-k2
-  position_status: suggested
-  bbox_px:
-  - 324
-  - 3017
-  - 2422
-  - 3154
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 211 401 231
-      description: Caster weq~.e
-      quantity: "×"
-      applicability: "-~$'"
-      applicability_inline: false
-      type_and_model:
-      text: 211 401 231) Caster weq~.e . ~ .......... ~ ........... " ... ' .. X
-      continuation: "-~$'"
-      min_conf: 490
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 211 401 239
-      description: Caster wedge
-      quantity:
-      applicability: "%"
-      applicability_inline: false
-      type_and_model:
-      text: "~ 211 401 239 Caster wedge ....."
-      continuation: "%"
-      min_conf: 364
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: '211401239'
-      description: Caster wedge 0.0.2.0
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: "~ 211401239 Caster wedge 0.0.2.0... cc ccc eeeeeeeeeeee &"
-      continuation:
-      min_conf: 382
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '4'
-  illustration: '28'
-  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill28-4-6-01
   edition: vw-tpl-1963-08
   printed_page: 4-6
@@ -2001,10 +2088,10 @@ rows:
   marker:
   part_no: 211 401 271
   part_no_norm: '211401271'
-  description: Ring - Stop
+  description: Ring – Stop
   quantity: '2'
   applicability: from Chassis No. 1 144 282
-  applicability_inline: true
+  applicability_inline: false
   chassis_from:
     printed: 1 144 282
     seq: 1144282
@@ -2061,10 +2148,18 @@ rows:
       text: 3 211 401 271 Ring — Stop from Chassis No. 1 144 282 ........ 2
       continuation:
       min_conf: 277
+    claude_page:
+      key: '3'
+      part_no: 211 401 271
+      description: Ring – Stop
+      more:
+      - from Chassis No. 1 144 282
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2072,6 +2167,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-6-02
   edition: vw-tpl-1963-08
   printed_page: 4-6
@@ -2085,7 +2181,7 @@ rows:
   description: Stop (rubber)
   quantity: '2'
   applicability: up to Chassis No. 1 144 281
-  applicability_inline: true
+  applicability_inline: false
   chassis_from:
   chassis_to:
     printed: 1 144 281
@@ -2142,6 +2238,15 @@ rows:
       text: "- 111.401 273 Stop (rubber) up to Chassis No. 1 144 281....... 2"
       continuation:
       min_conf: 280
+    claude_page:
+      key: "–"
+      part_no: 111 401 273
+      description: Stop (rubber)
+      more:
+      - up to Chassis No. 1 144 281
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2152,6 +2257,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-6-03
   edition: vw-tpl-1963-08
   printed_page: 4-6
@@ -2165,7 +2271,7 @@ rows:
   description: Stop (rubber)
   quantity: '2'
   applicability: from Chassis No. 1 144 282
-  applicability_inline: true
+  applicability_inline: false
   chassis_from:
     printed: 1 144 282
     seq: 1144282
@@ -2222,6 +2328,15 @@ rows:
       text: 4 | 211401273 = Stop (rubber) from Chassis No. 1 144 282....... 2
       continuation:
       min_conf: 277
+    claude_page:
+      key: '4'
+      part_no: 211 401 273 A
+      description: Stop (rubber)
+      more:
+      - from Chassis No. 1 144 282
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2232,6 +2347,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-6-04
   edition: vw-tpl-1963-08
   printed_page: 4-6
@@ -2242,7 +2358,7 @@ rows:
   marker:
   part_no: N 12 545 1
   part_no_norm: N125451
-  description: Cotter pin 5X45 DIN
+  description: Cotter pin 5×45 DIN 94
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -2299,6 +2415,14 @@ rows:
       text: 5 N125451 Colfer pin 5X45 DIN 94 .............0.00e000e 2
       continuation:
       min_conf: 282
+    claude_page:
+      key: '5'
+      part_no: N 12 545 1
+      description: Cotter pin 5×45 DIN 94
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2309,6 +2433,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-6-05
   edition: vw-tpl-1963-08
   printed_page: 4-6
@@ -2319,7 +2444,7 @@ rows:
   marker:
   part_no: N 18 510 1
   part_no_norm: N185101
-  description: Grease nipple C
+  description: Grease nipple C 10
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -2383,10 +2508,17 @@ rows:
       - 1021
       - 309
       - 1121
+    claude_page:
+      key: "–"
+      part_no: N 18 510 1
+      description: Grease nipple C 10
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - part_no_confirmed_elsewhere
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2394,6 +2526,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-6-06
   edition: vw-tpl-1963-08
   printed_page: 4-6
@@ -2404,7 +2537,7 @@ rows:
   marker:
   part_no: N 18 530 1
   part_no_norm: N185301
-  description: Grease nipple A
+  description: Grease nipple A 10
   quantity: '5'
   applicability:
   applicability_inline: false
@@ -2461,6 +2594,14 @@ rows:
       text: "- -N185301 Grease nipple A10...........c.cceeeeeeeeeee 5 :"
       continuation:
       min_conf: 275
+    claude_page:
+      key: "–"
+      part_no: N 18 530 1
+      description: Grease nipple A 10
+      more: []
+      quantity: '5'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2471,6 +2612,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-6-07
   edition: vw-tpl-1963-08
   printed_page: 4-6
@@ -2481,7 +2623,7 @@ rows:
   marker:
   part_no: N 18 516 1
   part_no_norm: N185161
-  description: Grease nipple A
+  description: Grease nipple A 8
   quantity: '5'
   applicability:
   applicability_inline: false
@@ -2538,6 +2680,14 @@ rows:
       text: 6 N 18 5161 Grease nipple A8® ........... cence ee ee eee 8
       continuation:
       min_conf: 274
+    claude_page:
+      key: '6'
+      part_no: N 18 516 1
+      description: Grease nipple A 8
+      more: []
+      quantity: '5'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2548,6 +2698,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-6-08
   edition: vw-tpl-1963-08
   printed_page: 4-6
@@ -2558,7 +2709,7 @@ rows:
   marker:
   part_no: N 18 515 1
   part_no_norm: N185151
-  description: Grease nipple A
+  description: Grease nipple A 6
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -2615,10 +2766,17 @@ rows:
       text: "~ N18 5151 Grease nipple A 6 bcccucueeceeenuneeceeuaes 4"
       continuation:
       min_conf: 275
+    claude_page:
+      key: "–"
+      part_no: N 18 515 1
+      description: Grease nipple A 6
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - part_no_confirmed_elsewhere
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2626,6 +2784,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-6-09
   edition: vw-tpl-1963-08
   printed_page: 4-6
@@ -2636,13 +2795,13 @@ rows:
   marker:
   part_no: 211 401 281
   part_no_norm: '211401281'
-  description: Lock plate Front axle mounting
+  description: Lock plate – Front axle mounting
   quantity: '2'
-  applicability: up to Chassis No. 20 - 117 901
+  applicability: up to Chassis No. 20 – 117 901
   applicability_inline: false
   chassis_from:
   chassis_to:
-    printed: 20 - 117 901
+    printed: 20 – 117 901
     seq: 117901
     format: 20-NNN NNN
   chassis_ranges:
@@ -2696,6 +2855,15 @@ rows:
       text: "- 211 401 281 Lock plate — Front axle mounting .............- 2"
       continuation: up to Chassis No. 20 — 117 901
       min_conf: 276
+    claude_page:
+      key: "–"
+      part_no: 211 401 281
+      description: Lock plate – Front axle mounting
+      more:
+      - up to Chassis No. 20 – 117 901
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2706,6 +2874,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-6-10
   edition: vw-tpl-1963-08
   printed_page: 4-6
@@ -2716,7 +2885,7 @@ rows:
   marker:
   part_no: N 10 200 1
   part_no_norm: N102001
-  description: Bolt, hex. head M 14X1.5X100 DIN 960
+  description: Bolt, hex. head M 14×1.5×100 DIN 960
   quantity: '4'
   applicability:
   applicability_inline: false
@@ -2773,6 +2942,14 @@ rows:
       text: "- N 10 200 1 Bolt, hex. head M 14X1.5X100 DIN 960 ........ 4"
       continuation:
       min_conf: 274
+    claude_page:
+      key: "–"
+      part_no: N 10 200 1
+      description: Bolt, hex. head M 14×1.5×100 DIN 960
+      more: []
+      quantity: '4'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2783,6 +2960,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-6-11
   edition: vw-tpl-1963-08
   printed_page: 4-6
@@ -2795,13 +2973,12 @@ rows:
   part_no_norm: '211499131'
   description: Lock plate
   quantity: '8'
-  applicability: from Chassis No. 20 117 902
+  applicability: from Chassis No. 20 – 117 902
   applicability_inline: false
   chassis_from:
-    printed: 20 117 902
-    seq:
-    format: 8-digit
-    note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
+    printed: 20 – 117 902
+    seq: 117902
+    format: 20-NNN NNN
   chassis_to:
   chassis_ranges:
   option_codes: []
@@ -2854,6 +3031,15 @@ rows:
       text: 7 241 499 131 Lock plate ....... ccc ecceceeecenecescevsees 8
       continuation: from Chassis No. 20 — 117 902
       min_conf: 273
+    claude_page:
+      key: '7'
+      part_no: 211 499 131
+      description: Lock plate
+      more:
+      - from Chassis No. 20 – 117 902
+      quantity: '8'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2864,6 +3050,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-6-12
   edition: vw-tpl-1963-08
   printed_page: 4-6
@@ -2874,12 +3061,12 @@ rows:
   marker:
   part_no: 211 499 121 A
   part_no_norm: 211499121A
-  description: Bolt - Front axle mounting
+  description: Bolt – Front axle mounting
   quantity: '8'
-  applicability: from Chassis No. 20-117 902
+  applicability: from Chassis No. 20 – 117 902
   applicability_inline: false
   chassis_from:
-    printed: 20-117 902
+    printed: 20 – 117 902
     seq: 117902
     format: 20-NNN NNN
   chassis_to:
@@ -2934,6 +3121,15 @@ rows:
       text: 8 211499121A Bolt — Front axle mounting .........-..eese002 8
       continuation: "| from Chassis No. 20-117 902"
       min_conf: 273
+    claude_page:
+      key: '8'
+      part_no: 211 499 121 A
+      description: Bolt – Front axle mounting
+      more:
+      - from Chassis No. 20 – 117 902
+      quantity: '8'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2944,6 +3140,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-6-13
   edition: vw-tpl-1963-08
   printed_page: 4-6
@@ -2962,7 +3159,7 @@ rows:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: "~"
+  type_and_model:
   position: ill28-k8
   position_status: suggested
   bbox_px:
@@ -3011,6 +3208,14 @@ rows:
       text: "- N 12 012 1 Lock washer B 12 DIN 127 ...........c0seeeeese = 8 ~,"
       continuation:
       min_conf: 275
+    claude_page:
+      key: "–"
+      part_no: N 12 012 1
+      description: Lock washer B 12 DIN 127
+      more: []
+      quantity: '8'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3021,6 +3226,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-6-14
   edition: vw-tpl-1963-08
   printed_page: 4-6
@@ -3088,13 +3294,17 @@ rows:
       text: 9 211 401 2% Shim 0.5 mm between front axle and frame ...... X-
       continuation:
       min_conf: 273
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  - third_reading_decided
+    claude_page:
+      key: '9'
+      part_no: 211 401 291
+      description: Shim 0.5 mm between front axle and frame
+      more: []
+      quantity: "×"
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3102,6 +3312,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-6-15
   edition: vw-tpl-1963-08
   printed_page: 4-6
@@ -3112,7 +3323,7 @@ rows:
   marker:
   part_no: 211 401 301 A
   part_no_norm: 211401301A
-  description: Needle bearing - Torsion arm
+  description: Needle bearing – Torsion arm
   quantity:
   - '4'
   - '4'
@@ -3211,6 +3422,16 @@ rows:
         from Chassis No. 1 144 282 up to 215 036 650 4 271-274, M215
         - from Chassis No. 215 036 651 4
       min_conf: 266
+    claude_page:
+      key: '10'
+      part_no: 211 401 301 A
+      description: Needle bearing – Torsion arm
+      more:
+      - from Chassis No. 1 144 282 up to 215 036 650
+      - from Chassis No. 215 036 651
+      quantity: 4 | 4
+      type_and_model: 271-274, M 215
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3221,6 +3442,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-6-16
   edition: vw-tpl-1963-08
   printed_page: 4-6
@@ -3231,12 +3453,19 @@ rows:
   marker:
   part_no: 211 401 313
   part_no_norm: '211401313'
-  description: Bush, outer
+  description: Bush, outer – Torsion arm
   quantity: '4'
-  applicability: "| from Chasis No. 1 144 282 up to 215 036 650"
+  applicability: from Chassis No. 1 144 282 up to 215 036 650
   applicability_inline: false
   chassis_from:
+    printed: 1 144 282
+    seq: 1144282
+    format: 7-digit
   chassis_to:
+    printed: 215 036 650
+    seq:
+    format: 9-digit
+    note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
   chassis_ranges:
   option_codes: []
   type_and_model: 211-264
@@ -3292,10 +3521,18 @@ rows:
       text: "- 211401313 - Bush, outer — Torsion arm .........ceeeeeeseees 4 211-264"
       continuation: "| from Chasis No. 1 144 282 up to 215 036 650 |"
       min_conf: 274
+    claude_page:
+      key: "–"
+      part_no: 211 401 313
+      description: Bush, outer – Torsion arm
+      more:
+      - from Chassis No. 1 144 282 up to 215 036 650
+      quantity: '4'
+      type_and_model: 211-264
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3303,6 +3540,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-6-17
   edition: vw-tpl-1963-08
   printed_page: 4-6
@@ -3313,7 +3551,7 @@ rows:
   marker:
   part_no: 211 401 315
   part_no_norm: '211401315'
-  description: Bush, inner - Torsion arm
+  description: Bush, inner – Torsion arm
   quantity:
   - '8'
   - '4'
@@ -3406,6 +3644,16 @@ rows:
         7 up to Chassis No. 1 144 281 8
         from Chassis No. 1 144 282 . . 4
       min_conf: 263
+    claude_page:
+      key: '11'
+      part_no: 211 401 315
+      description: Bush, inner – Torsion arm
+      more:
+      - up to Chassis No. 1 144 281
+      - from Chassis No. 1 144 282
+      quantity: 8 | 4
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3416,6 +3664,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-7-01
   edition: vw-tpl-1963-08
   printed_page: 4-7
@@ -3486,6 +3735,15 @@ rows:
       text: 12 211405103 A | Torsion arm, upper .............6 00. cee eee oe 2
       continuation: from Chassis No. 1 144 282
       min_conf: 346
+    claude_page:
+      key: '12'
+      part_no: 211 405 103 A
+      description: Torsion arm, upper
+      more:
+      - from Chassis No. 1 144 282
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3496,6 +3754,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-7-02
   edition: vw-tpl-1963-08
   printed_page: 4-7
@@ -3508,10 +3767,13 @@ rows:
   part_no_norm: '211405105'
   description: Torsion arm, upper
   quantity: '2'
-  applicability: up lo Chassis No. 20 - 117 901
+  applicability: up to Chassis No. 20 – 117 901
   applicability_inline: false
   chassis_from:
   chassis_to:
+    printed: 20 – 117 901
+    seq: 117901
+    format: 20-NNN NNN
   chassis_ranges:
   option_codes: []
   type_and_model:
@@ -3563,6 +3825,15 @@ rows:
       text: "- 211 405 105 Torsion arm, UPPer ...... eee cee eee 2"
       continuation: up fo Chassis No. 20 — 117 901
       min_conf: 358
+    claude_page:
+      key: "–"
+      part_no: 211 405 105
+      description: Torsion arm, upper
+      more:
+      - up to Chassis No. 20 – 117 901
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3573,6 +3844,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-7-03
   edition: vw-tpl-1963-08
   printed_page: 4-7
@@ -3585,13 +3857,12 @@ rows:
   part_no_norm: 211405105B
   description: Torsion arm, upper
   quantity: '2'
-  applicability: from Chassis No. 20 117 902 up to 1 144 281
+  applicability: from Chassis No. 20 – 117 902 up to 1 144 281
   applicability_inline: false
   chassis_from:
-    printed: 20 117 902
-    seq:
-    format: 8-digit
-    note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
+    printed: 20 – 117 902
+    seq: 117902
+    format: 20-NNN NNN
   chassis_to:
     printed: 1 144 281
     seq: 1144281
@@ -3647,6 +3918,15 @@ rows:
       text: "- 211 405105 B | Torsion arm, upper ......- 0... 0. eee eee ee eens 2"
       continuation: from Chassis No. 20 — 117 902 up to 1 144 281
       min_conf: 357
+    claude_page:
+      key: "–"
+      part_no: 211 405 105 B
+      description: Torsion arm, upper
+      more:
+      - from Chassis No. 20 – 117 902 up to 1 144 281
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3657,6 +3937,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-7-04
   edition: vw-tpl-1963-08
   printed_page: 4-7
@@ -3667,7 +3948,7 @@ rows:
   marker:
   part_no: 211 405 123
   part_no_norm: '211405123'
-  description: Inner race - Needle bearing on torsion arm
+  description: Inner race – Needle bearing on torsion arm
   quantity:
   - '4'
   - '4'
@@ -3766,6 +4047,16 @@ rows:
         from Chassis No. 1 144 282 up to 215 036 650 4 271-274, M 215
         up to Chassis No. 215 036 651 4
       min_conf: 349
+    claude_page:
+      key: '13'
+      part_no: 211 405 123
+      description: Inner race – Needle bearing on torsion arm
+      more:
+      - from Chassis No. 1 144 282 up to 215 036 650
+      - up to Chassis No. 215 036 651
+      quantity: 4 | 4
+      type_and_model: 271-274, M 215
+      unsure: printed "up to"; the needle bearing on page 4-6 has "from Chassis No. 215 036 651"
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3776,6 +4067,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-7-05
   edition: vw-tpl-1963-08
   printed_page: 4-7
@@ -3786,7 +4078,7 @@ rows:
   marker:
   part_no: 211 405 129
   part_no_norm: '211405129'
-  description: Dust excluder - Torsion arm
+  description: Dust excluder – Torsion arm
   quantity: '4'
   applicability:
   applicability_inline: false
@@ -3843,6 +4135,14 @@ rows:
       text: 14 211 405 129 Dust excluder — Torsion arm .........2---2 eee 4
       continuation:
       min_conf: 349
+    claude_page:
+      key: '14'
+      part_no: 211 405 129
+      description: Dust excluder – Torsion arm
+      more: []
+      quantity: '4'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3853,6 +4153,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-7-06
   edition: vw-tpl-1963-08
   printed_page: 4-7
@@ -3865,11 +4166,11 @@ rows:
   part_no_norm: '211405151'
   description: Torsion arm, lower
   quantity: '2'
-  applicability: up to Chassis No. 20 - 117 901
+  applicability: up to Chassis No. 20 – 117 901
   applicability_inline: false
   chassis_from:
   chassis_to:
-    printed: 20 - 117 901
+    printed: 20 – 117 901
     seq: 117901
     format: 20-NNN NNN
   chassis_ranges:
@@ -3923,6 +4224,15 @@ rows:
       text: o 211 405 151 Torsion arm, lower .. 0... ccc eee ce cee tree ees 2
       continuation: up to Chassis No. 20 — 117 901
       min_conf: 358
+    claude_page:
+      key: "–"
+      part_no: 211 405 151
+      description: Torsion arm, lower
+      more:
+      - up to Chassis No. 20 – 117 901
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3933,6 +4243,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-7-07
   edition: vw-tpl-1963-08
   printed_page: 4-7
@@ -3945,10 +4256,10 @@ rows:
   part_no_norm: 211405151A
   description: Torsion arm, lower
   quantity: '2'
-  applicability: from Chassis No. 20 - 117 902 up to 1 144 281
+  applicability: from Chassis No. 20 – 117 902 up to 1 144 281
   applicability_inline: false
   chassis_from:
-    printed: 20 - 117 902
+    printed: 20 – 117 902
     seq: 117902
     format: 20-NNN NNN
   chassis_to:
@@ -4006,6 +4317,15 @@ rows:
       text: "- 211 405151 A | Torsion arm, lower ...........00: epee see cuees 2"
       continuation: from Chassis No. 20—117 902 up to 1 144 281
       min_conf: 360
+    claude_page:
+      key: "–"
+      part_no: 211 405 151 A
+      description: Torsion arm, lower
+      more:
+      - from Chassis No. 20 – 117 902 up to 1 144 281
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4016,6 +4336,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-7-08
   edition: vw-tpl-1963-08
   printed_page: 4-7
@@ -4086,10 +4407,18 @@ rows:
       text: 15 211 405153 A Torsion arm, lower .......0. cee cece rece e eres 2
       continuation: from Chassis No. 1 144 282
       min_conf: 350
+    claude_page:
+      key: '15'
+      part_no: 211 405 153 A
+      description: Torsion arm, lower
+      more:
+      - from Chassis No. 1 144 282
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4097,6 +4426,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-7-09
   edition: vw-tpl-1963-08
   printed_page: 4-7
@@ -4107,7 +4437,7 @@ rows:
   marker:
   part_no: N 10 451 1
   part_no_norm: N104511
-  description: Bolt, hex. head M 10X50 S DIN 931
+  description: Bolt, hex. head M 10×50 S DIN 931
   quantity: '3'
   applicability:
   applicability_inline: false
@@ -4164,6 +4494,14 @@ rows:
       text: 16 N 10 451 1 Bolt, hex. head M 10X50 S DIN 931 ............ 3
       continuation:
       min_conf: 350
+    claude_page:
+      key: '16'
+      part_no: N 10 451 1
+      description: Bolt, hex. head M 10×50 S DIN 931
+      more: []
+      quantity: '3'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4174,6 +4512,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-7-10
   edition: vw-tpl-1963-08
   printed_page: 4-7
@@ -4184,7 +4523,7 @@ rows:
   marker:
   part_no: N 10 445 1
   part_no_norm: N104451
-  description: Bolt, hex. head M 10X45 DIN 931
+  description: Bolt, hex. head M 10×45 DIN 931
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -4241,6 +4580,14 @@ rows:
       text: "~ N 10 445 1 Bolt, hex. head M 10X45 DIN 931 ............. 1"
       continuation:
       min_conf: 360
+    claude_page:
+      key: "–"
+      part_no: N 10 445 1
+      description: Bolt, hex. head M 10×45 DIN 931
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4251,6 +4598,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-7-11
   edition: vw-tpl-1963-08
   printed_page: 4-7
@@ -4318,6 +4666,14 @@ rows:
       text: 17 N116552 | Washer 11.5 galvanized ......... 0.0522 c ee eeee 4
       continuation:
       min_conf: 350
+    claude_page:
+      key: '17'
+      part_no: N 11 655 2
+      description: Washer 11.5 galvanized
+      more: []
+      quantity: '4'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4328,6 +4684,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-7-12
   edition: vw-tpl-1963-08
   printed_page: 4-7
@@ -4395,6 +4752,14 @@ rows:
       text: 18 N 120102 | Lock washer B 10 DIN 127 galvanized .......... 4
       continuation:
       min_conf: 350
+    claude_page:
+      key: '18'
+      part_no: N 12 010 2
+      description: Lock washer B 10 DIN 127 galvanized
+      more: []
+      quantity: '4'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4405,6 +4770,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-7-13
   edition: vw-tpl-1963-08
   printed_page: 4-7
@@ -4472,6 +4838,14 @@ rows:
       text: '19 N 11 010 2 Nui, hex. M 10: DIN 934 galvanized ............ 4'
       continuation:
       min_conf: 350
+    claude_page:
+      key: '19'
+      part_no: N 11 010 2
+      description: Nut, hex. M 10 DIN 934 galvanized
+      more: []
+      quantity: '4'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4482,6 +4856,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-7-14
   edition: vw-tpl-1963-08
   printed_page: 4-7
@@ -4492,11 +4867,9 @@ rows:
   marker:
   part_no: N 12 522 1
   part_no_norm: N125221
-  description: Cotter pin 2X 22 DIN
+  description: Cotter pin 2×22 DIN 94
   quantity: '4'
-  applicability: |-
-    Cl
-    ,, .!:
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -4555,6 +4928,14 @@ rows:
       text: 20 N 12 522 1 Cotter pin 2X22 DIN 94 ........... wea bee er cree 4
       continuation:
       min_conf: 351
+    claude_page:
+      key: '20'
+      part_no: N 12 522 1
+      description: Cotter pin 2×22 DIN 94
+      more: []
+      quantity: '4'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4565,6 +4946,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-7-15
   edition: vw-tpl-1963-08
   printed_page: 4-7
@@ -4575,9 +4957,9 @@ rows:
   marker: "*"
   part_no: 111 405 175 A
   part_no_norm: 111405175A
-  description: Mounting bolt lower (oversize) - Shock absorber
+  description: Mounting bolt lower (oversize) – Shock absorber
   quantity: "×"
-  applicability: ";f"
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -4632,6 +5014,14 @@ rows:
       text: "~ |¥*4111405175A | Mounting bolt lower (oversize) —- Shock absorber | x"
       continuation:
       min_conf: 360
+    claude_page:
+      key: "–"
+      part_no: "*111 405 175 A"
+      description: Mounting bolt lower (oversize) – Shock absorber
+      more: []
+      quantity: "×"
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4642,6 +5032,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-7-16
   edition: vw-tpl-1963-08
   printed_page: 4-7
@@ -4652,7 +5043,7 @@ rows:
   marker:
   part_no: N 12 825 1
   part_no_norm: N128251
-  description: Dowel pin grooved 4X75 DIN 1473
+  description: Dowel pin grooved 4×25 DIN 1473
   quantity: "×"
   applicability:
   applicability_inline: false
@@ -4709,6 +5100,14 @@ rows:
       text: "~ N 12 825 1 Dowel pin grooved 4X75 DIN 1473 ........... x"
       continuation:
       min_conf: 360
+    claude_page:
+      key: "–"
+      part_no: N 12 825 1
+      description: Dowel pin grooved 4×25 DIN 1473
+      more: []
+      quantity: "×"
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4719,6 +5118,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-7-17
   edition: vw-tpl-1963-08
   printed_page: 4-7
@@ -4730,12 +5130,12 @@ rows:
   part_no: 211 405 301
   part_no_norm: '211405301'
   description: Steering knuckle left
-  quantity: '4'
-  applicability: up to Chassis No. 20 - 117 901
+  quantity: '1'
+  applicability: up to Chassis No. 20 – 117 901
   applicability_inline: false
   chassis_from:
   chassis_to:
-    printed: 20 - 117 901
+    printed: 20 – 117 901
     seq: 117901
     format: 20-NNN NNN
   chassis_ranges:
@@ -4789,10 +5189,18 @@ rows:
       text: "- 211 405 301 Steering knuckle left 6.0.0.2... 2. eee eee 4"
       continuation: up to Chassis No. 20 — 117 901
       min_conf: 361
+    claude_page:
+      key: "–"
+      part_no: 211 405 301
+      description: Steering knuckle left
+      more:
+      - up to Chassis No. 20 – 117 901
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4800,6 +5208,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-8-01
   edition: vw-tpl-1963-08
   printed_page: 4-8
@@ -4812,10 +5221,10 @@ rows:
   part_no_norm: 211405301A
   description: Steering knuckle left
   quantity: '1'
-  applicability: from Chassis No. 20 - 117 902 up to 999 304
+  applicability: from Chassis No. 20 – 117 902 up to 999 304
   applicability_inline: false
   chassis_from:
-    printed: 20 - 117 902
+    printed: 20 – 117 902
     seq: 117902
     format: 20-NNN NNN
   chassis_to:
@@ -4873,6 +5282,15 @@ rows:
       text: "- 211 405 301 A Steering knuckle left ........... 0. cece eee wees 1"
       continuation: from Chassis No. 20 — 117 902 up to 999 304
       min_conf: 281
+    claude_page:
+      key: "–"
+      part_no: 211 405 301 A
+      description: Steering knuckle left
+      more:
+      - from Chassis No. 20 – 117 902 up to 999 304
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4883,6 +5301,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-8-02
   edition: vw-tpl-1963-08
   printed_page: 4-8
@@ -4956,6 +5375,15 @@ rows:
       text: "- 211 405 301 C | Steering knuckle leff 2... ........ ccc eee eee ees 1"
       continuation: from Chassis No. 999 305 up to 1 144 281
       min_conf: 284
+    claude_page:
+      key: "–"
+      part_no: 211 405 301 C
+      description: Steering knuckle left
+      more:
+      - from Chassis No. 999 305 up to 1 144 281
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4966,6 +5394,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-8-03
   edition: vw-tpl-1963-08
   printed_page: 4-8
@@ -5037,10 +5466,18 @@ rows:
       text: 21 211405301 D {| Steering knuckle left ......... 0... ccc ce eee eee 1
       continuation: M 216 and from Chassis No. 1 144 282
       min_conf: 271
+    claude_page:
+      key: '21'
+      part_no: 211 405 301 D
+      description: Steering knuckle left
+      more:
+      - M 216 and from Chassis No. 1 144 282
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5048,6 +5485,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-8-04
   edition: vw-tpl-1963-08
   printed_page: 4-8
@@ -5060,10 +5498,13 @@ rows:
   part_no_norm: '211405302'
   description: Steering knuckle right
   quantity: '1'
-  applicability: up lo Chassis No. 20 117 901
+  applicability: up to Chassis No. 20 – 117 901
   applicability_inline: false
   chassis_from:
   chassis_to:
+    printed: 20 – 117 901
+    seq: 117901
+    format: 20-NNN NNN
   chassis_ranges:
   option_codes: []
   type_and_model:
@@ -5115,6 +5556,15 @@ rows:
       text: "- 211 405 302 Steering knuckle right ............. 000 ee ceees 1"
       continuation: up to Chassis No. 20 ~ 117 901
       min_conf: 284
+    claude_page:
+      key: "–"
+      part_no: 211 405 302
+      description: Steering knuckle right
+      more:
+      - up to Chassis No. 20 – 117 901
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5125,6 +5575,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-8-05
   edition: vw-tpl-1963-08
   printed_page: 4-8
@@ -5137,13 +5588,16 @@ rows:
   part_no_norm: 211405302A
   description: Steering knuckle right
   quantity: '1'
-  applicability: from Chassis No. 20 - 117 902 up lo 999 304
+  applicability: from Chassis No. 20 – 117 902 up to 999 304
   applicability_inline: false
   chassis_from:
-    printed: 20 - 117 902
+    printed: 20 – 117 902
     seq: 117902
     format: 20-NNN NNN
   chassis_to:
+    printed: 999 304
+    seq: 999304
+    format: 6-digit
   chassis_ranges:
   option_codes: []
   type_and_model:
@@ -5195,6 +5649,15 @@ rows:
       text: _ 211 405 302A | Steering knuckle right ...........- 06.0200 e eee . 1
       continuation: from Chassis No. 20~117 902 up to 999 304
       min_conf: 286
+    claude_page:
+      key: "–"
+      part_no: 211 405 302 A
+      description: Steering knuckle right
+      more:
+      - from Chassis No. 20 – 117 902 up to 999 304
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5205,6 +5668,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-8-06
   edition: vw-tpl-1963-08
   printed_page: 4-8
@@ -5217,13 +5681,16 @@ rows:
   part_no_norm: 211405302C
   description: Steering knuckle right
   quantity: '1'
-  applicability: from Chassis No. 999 305 up lo 1 144 281
+  applicability: from Chassis No. 999 305 up to 1 144 281
   applicability_inline: false
   chassis_from:
     printed: 999 305
     seq: 999305
     format: 6-digit
   chassis_to:
+    printed: 1 144 281
+    seq: 1144281
+    format: 7-digit
   chassis_ranges:
   option_codes: []
   type_and_model:
@@ -5275,6 +5742,15 @@ rows:
       text: "“ 211 405 302C | Steering knuckle right ............2 0 cece eeeeee 1"
       continuation: from Chassis No. 999 305 up to 1 144 281
       min_conf: 286
+    claude_page:
+      key: "–"
+      part_no: 211 405 302 C
+      description: Steering knuckle right
+      more:
+      - from Chassis No. 999 305 up to 1 144 281
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5285,6 +5761,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-8-07
   edition: vw-tpl-1963-08
   printed_page: 4-8
@@ -5356,10 +5833,18 @@ rows:
       text: _ 211405302 D! Steering knuckle right ..........-e eee ce ee eeee 1
       continuation: M 216 and from Chassis No. 1 144 282
       min_conf: 285
+    claude_page:
+      key: "–"
+      part_no: 211 405 302 D
+      description: Steering knuckle right
+      more:
+      - M 216 and from Chassis No. 1 144 282
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5367,6 +5852,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-8-08
   edition: vw-tpl-1963-08
   printed_page: 4-8
@@ -5377,7 +5863,7 @@ rows:
   marker:
   part_no: 211 405 317
   part_no_norm: '211405317'
-  description: Bush — King pin up fo Chassis No. 999 304
+  description: Bush – King pin
   quantity: '4'
   applicability: up to Chassis No. 999 304
   applicability_inline: false
@@ -5437,6 +5923,15 @@ rows:
       text: _ 211 405 317 Bush — King pin up fo Chassis No. 999 304 ...... 4
       continuation:
       min_conf: 288
+    claude_page:
+      key: "–"
+      part_no: 211 405 317
+      description: Bush – King pin
+      more:
+      - up to Chassis No. 999 304
+      quantity: '4'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5447,6 +5942,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-8-09
   edition: vw-tpl-1963-08
   printed_page: 4-8
@@ -5457,10 +5953,10 @@ rows:
   marker:
   part_no: 211 405 317 B
   part_no_norm: 211405317B
-  description: Bush - King pin
+  description: Bush – King pin
   quantity: '4'
   applicability: from Chassis No. 999 305
-  applicability_inline: true
+  applicability_inline: false
   chassis_from:
     printed: 999 305
     seq: 999305
@@ -5517,6 +6013,15 @@ rows:
       text: 22 211 405 317 B | Bush — King pin from Chassis No. 999 305 ....... 4
       continuation:
       min_conf: 278
+    claude_page:
+      key: '22'
+      part_no: 211 405 317 B
+      description: Bush – King pin
+      more:
+      - from Chassis No. 999 305
+      quantity: '4'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5527,6 +6032,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-8-10
   edition: vw-tpl-1963-08
   printed_page: 4-8
@@ -5535,9 +6041,9 @@ rows:
   key:
   key_prefix:
   marker:
-  part_no: 211 405 317
-  part_no_norm: '211405317'
-  description: Bush King pin (oversize)
+  part_no: 211 405 317 A
+  part_no_norm: 211405317A
+  description: Bush – King pin (oversize)
   quantity: '4'
   applicability:
   applicability_inline: false
@@ -5594,10 +6100,17 @@ rows:
       text: "~ 211 405 317 Aj} Bush — King pin (oversize) ..........00e eee .: 4"
       continuation:
       min_conf: 287
+    claude_page:
+      key: "–"
+      part_no: 211 405 317 A
+      description: Bush – King pin (oversize)
+      more: []
+      quantity: '4'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5605,6 +6118,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-8-11
   edition: vw-tpl-1963-08
   printed_page: 4-8
@@ -5615,7 +6129,7 @@ rows:
   marker:
   part_no: N 18 530 1
   part_no_norm: N185301
-  description: Grease nipple A 10.0
+  description: Grease nipple A 10
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -5672,10 +6186,17 @@ rows:
       text: "~ N 18 530 1 Grease nipple A 10 0.0.6... eee ees 2"
       continuation:
       min_conf: 287
+    claude_page:
+      key: "–"
+      part_no: N 18 530 1
+      description: Grease nipple A 10
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5683,6 +6204,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-8-12
   edition: vw-tpl-1963-08
   printed_page: 4-8
@@ -5693,7 +6215,7 @@ rows:
   marker:
   part_no: N 18 516 1
   part_no_norm: N185161
-  description: Grease nipple A
+  description: Grease nipple A 8
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -5750,6 +6272,14 @@ rows:
       text: 23 N 18 5161 Grease nipple A8 .........-. 0. cece eee etree 2
       continuation:
       min_conf: 277
+    claude_page:
+      key: '23'
+      part_no: N 18 516 1
+      description: Grease nipple A 8
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5760,6 +6290,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-8-13
   edition: vw-tpl-1963-08
   printed_page: 4-8
@@ -5770,7 +6301,7 @@ rows:
   marker:
   part_no: 211 405 331
   part_no_norm: '211405331'
-  description: Clamp - Brake hose, left
+  description: Clamp – Brake hose, left
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -5827,6 +6358,14 @@ rows:
       text: 24 211 405 331 Clamp — Brake hase, left ..........0cceeeeeees 1
       continuation:
       min_conf: 280
+    claude_page:
+      key: '24'
+      part_no: 211 405 331
+      description: Clamp – Brake hose, left
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5837,6 +6376,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-8-14
   edition: vw-tpl-1963-08
   printed_page: 4-8
@@ -5847,7 +6387,7 @@ rows:
   marker:
   part_no: 211 405 332
   part_no_norm: '211405332'
-  description: Clamp - Brake hose, right
+  description: Clamp – Brake hose, right
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -5904,6 +6444,14 @@ rows:
       text: "~ 211 405 332 Clamp — Brake hose, right ..........-...00005> 1"
       continuation:
       min_conf: 289
+    claude_page:
+      key: "–"
+      part_no: 211 405 332
+      description: Clamp – Brake hose, right
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5914,6 +6462,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-8-15
   edition: vw-tpl-1963-08
   printed_page: 4-8
@@ -5981,6 +6530,14 @@ rows:
       text: 25 N 122302 | Spring washer B 10 DIN 137 galvanized ........ 2
       continuation:
       min_conf: 281
+    claude_page:
+      key: '25'
+      part_no: N 12 230 2
+      description: Spring washer B 10 DIN 137 galvanized
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5991,6 +6548,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-8-16
   edition: vw-tpl-1963-08
   printed_page: 4-8
@@ -6058,6 +6616,14 @@ rows:
       text: 26 211 405 335A) Distance piece ........ 0... cece eee eee eee 2
       continuation:
       min_conf: 282
+    claude_page:
+      key: '26'
+      part_no: 211 405 335 A
+      description: Distance piece
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6068,6 +6634,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-8-17
   edition: vw-tpl-1963-08
   printed_page: 4-8
@@ -6135,10 +6702,17 @@ rows:
       text: 27 N 18 5151 Grease nipple ...... 0.0.0.0 eee eee cee eee eee 2
       continuation:
       min_conf: 280
+    claude_page:
+      key: '27'
+      part_no: N 18 515 1
+      description: Grease nipple
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6146,6 +6720,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-8-18
   edition: vw-tpl-1963-08
   printed_page: 4-8
@@ -6156,7 +6731,7 @@ rows:
   marker:
   part_no: N 10 715 2
   part_no_norm: N107152
-  description: Screw, cheese head AM 6X 15 DIN 84 galvanized
+  description: Screw, cheese head AM 6×15 DIN 84 galvanized
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -6213,6 +6788,14 @@ rows:
       text: 28 N 107152 Screw, cheese head AM 6X15 DIN 84 galvanized 2
       continuation:
       min_conf: 280
+    claude_page:
+      key: '28'
+      part_no: N 10 715 2
+      description: Screw, cheese head AM 6×15 DIN 84 galvanized
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6223,6 +6806,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-8-19
   edition: vw-tpl-1963-08
   printed_page: 4-8
@@ -6290,6 +6874,14 @@ rows:
       text: 29 N 120062 | Lack washer B 6 DIN 127 galvanized ........... 2
       continuation:
       min_conf: 280
+    claude_page:
+      key: '29'
+      part_no: N 12 006 2
+      description: Lock washer B 6 DIN 127 galvanized
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6300,6 +6892,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-9-01
   edition: vw-tpl-1963-08
   printed_page: 4-9
@@ -6367,6 +6960,14 @@ rows:
       text: 30 N 110062 | Nut, hex. M 6 DIN 934 galvanized ............. 2
       continuation:
       min_conf: 365
+    claude_page:
+      key: '30'
+      part_no: N 11 006 2
+      description: Nut, hex. M 6 DIN 934 galvanized
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6377,6 +6978,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-9-02
   edition: vw-tpl-1963-08
   printed_page: 4-9
@@ -6444,6 +7046,14 @@ rows:
       text: 31 211 405 339 Slaave 0... ee ee eee eens 2
       continuation:
       min_conf: 362
+    claude_page:
+      key: '31'
+      part_no: 211 405 339
+      description: Sleeve
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6454,6 +7064,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-9-03
   edition: vw-tpl-1963-08
   printed_page: 4-9
@@ -6468,7 +7079,7 @@ rows:
   quantity: '2'
   applicability: |-
     up to Chassis No. 999 304
-    (for use.with 211 405 367 A)
+    (for use with 211 405 367 A)
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -6538,6 +7149,16 @@ rows:
         up to Chassis No. 999 304
         (for use.with 211 405 367 A)
       min_conf: 374
+    claude_page:
+      key: "–"
+      part_no: 211 405 365 A
+      description: King pin, lower with needle bearing
+      more:
+      - up to Chassis No. 999 304
+      - "(for use with 211 405 367 A)"
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6548,6 +7169,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-9-04
   edition: vw-tpl-1963-08
   printed_page: 4-9
@@ -6560,9 +7182,7 @@ rows:
   part_no_norm: 211405365B
   description: King pin, lower with needle bearing
   quantity: '2'
-  applicability: |-
-    from Chassis No. 999 305 up to 1 144 281
-    "'
+  applicability: from Chassis No. 999 305 up to 1 144 281
   applicability_inline: false
   chassis_from:
     printed: 999 305
@@ -6635,6 +7255,15 @@ rows:
         from Chassis No. 999 305 up to 1 144 281
         ~ _
       min_conf: 374
+    claude_page:
+      key: "–"
+      part_no: 211 405 365 B
+      description: King pin, lower with needle bearing
+      more:
+      - from Chassis No. 999 305 up to 1 144 281
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6645,6 +7274,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-9-05
   edition: vw-tpl-1963-08
   printed_page: 4-9
@@ -6725,6 +7355,15 @@ rows:
         .
         “we
       min_conf: 366
+    claude_page:
+      key: '32'
+      part_no: 211 405 365 C
+      description: King pin, lower with needle bearing
+      more:
+      - from Chassis No. 1 144 282
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6735,6 +7374,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-9-06
   edition: vw-tpl-1963-08
   printed_page: 4-9
@@ -6805,6 +7445,15 @@ rows:
       text: "- 211 405 367 A | King pin, upper with needle bearing (stepped) ... 2"
       continuation: up to Chassis No. 999 304
       min_conf: 376
+    claude_page:
+      key: "–"
+      part_no: 211 405 367 A
+      description: King pin, upper with needle bearing (stepped)
+      more:
+      - up to Chassis No. 999 304
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6815,6 +7464,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-9-07
   edition: vw-tpl-1963-08
   printed_page: 4-9
@@ -6827,10 +7477,16 @@ rows:
   part_no_norm: 211405367B
   description: King pin, upper with needle bearing (stepped)
   quantity: '2'
-  applicability:
+  applicability: from Chassis No. 999 305 up to 1 144 281
   applicability_inline: false
   chassis_from:
+    printed: 999 305
+    seq: 999305
+    format: 6-digit
   chassis_to:
+    printed: 1 144 281
+    seq: 1144281
+    format: 7-digit
   chassis_ranges:
   option_codes: []
   type_and_model:
@@ -6882,6 +7538,15 @@ rows:
       text: "- 211 405 367 B 4. King pin, upper with needle bearing (stepped) .. 2"
       continuation: from Chassis No. 999 305 up to 1 144 281
       min_conf: 377
+    claude_page:
+      key: "–"
+      part_no: 211 405 367 B
+      description: King pin, upper with needle bearing (stepped)
+      more:
+      - from Chassis No. 999 305 up to 1 144 281
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6892,77 +7557,12 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
-- id: ill28-4-9-08
-  edition: vw-tpl-1963-08
-  printed_page: 4-9
-  pdf_page: 288
-  row_order: 8
-  key:
-  key_prefix:
-  marker:
-  part_no: 999 305
-  part_no_norm: '999305'
-  description: up to 1 144 281
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill28-k32
-  position_status: suggested
-  bbox_px:
-  - 770
-  - 1462
-  - 2421
-  - 1548
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 999 305
-      description: up to 1 144 281
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: ".Jrom '. Chassis No. 999 305 up to 1 144 281"
-      continuation:
-      min_conf: 847
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 999 305
-      description: up to 1 144 281
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: "-drom Chassis No. 999 305 up to 1 144 281"
-      continuation:
-      min_conf: 845
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '4'
-  illustration: '28'
-  cross_edition: not_available
+  source: claude_page
 - id: ill28-4-9-09
   edition: vw-tpl-1963-08
   printed_page: 4-9
   pdf_page: 288
-  row_order: 9
+  row_order: 8
   key: 33
   key_prefix:
   marker:
@@ -7028,6 +7628,15 @@ rows:
       text: 33 211 405 367 C | King pin, upper with needle bearing ........... 2
       continuation: from Chassis No. 1 144 282
       min_conf: 366
+    claude_page:
+      key: '33'
+      part_no: 211 405 367 C
+      description: King pin, upper with needle bearing
+      more:
+      - from Chassis No. 1 144 282
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7038,17 +7647,18 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-9-10
   edition: vw-tpl-1963-08
   printed_page: 4-9
   pdf_page: 288
-  row_order: 10
+  row_order: 9
   key:
   key_prefix:
   marker:
   part_no: N 18 510 1
   part_no_norm: N185101
-  description: Grease nipple C
+  description: Grease nipple C 10
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -7105,6 +7715,14 @@ rows:
       text: "- N 185101 | Grease nipple C 10 ............... venseeeeees 2"
       continuation:
       min_conf: 377
+    claude_page:
+      key: "–"
+      part_no: N 18 510 1
+      description: Grease nipple C 10
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7115,17 +7733,18 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-9-11
   edition: vw-tpl-1963-08
   printed_page: 4-9
   pdf_page: 288
-  row_order: 11
+  row_order: 10
   key: 34
   key_prefix:
   marker:
   part_no: N 18 511 2
   part_no_norm: N185112
-  description: Grease nipple C
+  description: Grease nipple C 8
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -7182,6 +7801,14 @@ rows:
       text: 34 N 18 511 2 Grease nipple C8 0.1... Lc ce eee ees 2
       continuation:
       min_conf: 367
+    claude_page:
+      key: '34'
+      part_no: N 18 511 2
+      description: Grease nipple C 8
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7192,17 +7819,18 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-9-12
   edition: vw-tpl-1963-08
   printed_page: 4-9
   pdf_page: 288
-  row_order: 12
+  row_order: 11
   key:
   key_prefix:
   marker:
   part_no: 211 405 421 A
   part_no_norm: 211405421A
-  description: Needle bearing 20 mm dia
+  description: Needle bearing 20 mm dia.
   quantity: '4'
   applicability: up to Chassis No. 1 144 281
   applicability_inline: false
@@ -7262,6 +7890,15 @@ rows:
       text: "~ 211405 421A | Needle bearing 20 mm dia. ..................6. 4"
       continuation: up to Chassis No. 1 144 281
       min_conf: 377
+    claude_page:
+      key: "–"
+      part_no: 211 405 421 A
+      description: Needle bearing 20 mm dia.
+      more:
+      - up to Chassis No. 1 144 281
+      quantity: '4'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7272,17 +7909,18 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-9-13
   edition: vw-tpl-1963-08
   printed_page: 4-9
   pdf_page: 288
-  row_order: 13
+  row_order: 12
   key:
   key_prefix:
   marker:
   part_no: 211 405 421
   part_no_norm: '211405421'
-  description: Needle bearing 20 mm dia, (0.5 mm oversize)
+  description: Needle bearing 20 mm dia. (0.5 mm oversize)
   quantity: "×"
   applicability: up to Chassis No. 1 144 281
   applicability_inline: false
@@ -7342,6 +7980,15 @@ rows:
       text: "- 211 405 421 Needle bearing 20 mm dia. (0.5 mm oversize) ... x"
       continuation: up to Chassis No. 1 144 281
       min_conf: 376
+    claude_page:
+      key: "–"
+      part_no: 211 405 421
+      description: Needle bearing 20 mm dia. (0.5 mm oversize)
+      more:
+      - up to Chassis No. 1 144 281
+      quantity: "×"
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7352,21 +7999,25 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-9-14
   edition: vw-tpl-1963-08
   printed_page: 4-9
   pdf_page: 288
-  row_order: 14
+  row_order: 13
   key: 35
   key_prefix:
   marker:
   part_no: 211 405 421 B
   part_no_norm: 211405421B
-  description: Needle bearing 22 mm dia
+  description: Needle bearing 22 mm dia.
   quantity: '4'
-  applicability: from Ch ass is No. 1 144 282
+  applicability: from Chassis No. 1 144 282
   applicability_inline: false
   chassis_from:
+    printed: 1 144 282
+    seq: 1144282
+    format: 7-digit
   chassis_to:
   chassis_ranges:
   option_codes: []
@@ -7419,6 +8070,15 @@ rows:
       text: 35 211 405 421B | Needle bearing 22 mm dia. ................... 4
       continuation: from Chassis No. 1 144 282
       min_conf: 368
+    claude_page:
+      key: '35'
+      part_no: 211 405 421 B
+      description: Needle bearing 22 mm dia.
+      more:
+      - from Chassis No. 1 144 282
+      quantity: '4'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7429,30 +8089,26 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-9-15
   edition: vw-tpl-1963-08
   printed_page: 4-9
   pdf_page: 288
-  row_order: 15
+  row_order: 14
   key:
   key_prefix:
   marker:
   part_no: 211 405 431
   part_no_norm: '211405431'
-  description: Thrust washer - King pin
+  description: Thrust washer – King pin
   quantity: '28'
-  applicability: |-
-    >, up to Chassis No. 20 117 901
-    C
-    m
-    :. E
+  applicability: up to Chassis No. 20 – 117 901
   applicability_inline: false
   chassis_from:
   chassis_to:
-    printed: 20 117 901
-    seq:
-    format: 8-digit
-    note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
+    printed: 20 – 117 901
+    seq: 117901
+    format: 20-NNN NNN
   chassis_ranges:
   option_codes: []
   type_and_model:
@@ -7512,6 +8168,15 @@ rows:
       text: "- 211 405 431 Thrust washer — King pin .........0cee eee eeeees 28"
       continuation: up to Chassis No. 20 ~ 117 901
       min_conf: 377
+    claude_page:
+      key: "–"
+      part_no: 211 405 431
+      description: Thrust washer – King pin
+      more:
+      - up to Chassis No. 20 – 117 901
+      quantity: '28'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7522,24 +8187,25 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-9-16
   edition: vw-tpl-1963-08
   printed_page: 4-9
   pdf_page: 288
-  row_order: 16
+  row_order: 15
   key:
   key_prefix:
   marker:
   part_no: 211 405 431 A
   part_no_norm: 211405431A
-  description: Thrust washer King pin
+  description: Thrust washer – King pin
   quantity: '4'
-  applicability: |-
-    ·= ,, from Chassis No. 20 -· 117 902 up to 999 304
-    !!!
-    C
+  applicability: from Chassis No. 20 – 117 902 up to 999 304
   applicability_inline: false
   chassis_from:
+    printed: 20 – 117 902
+    seq: 117902
+    format: 20-NNN NNN
   chassis_to:
     printed: 999 304
     seq: 999304
@@ -7608,6 +8274,15 @@ rows:
       - 2612
       - 410
       - 2713
+    claude_page:
+      key: "–"
+      part_no: 211 405 431 A
+      description: Thrust washer – King pin
+      more:
+      - from Chassis No. 20 – 117 902 up to 999 304
+      quantity: '4'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7618,17 +8293,18 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-9-17
   edition: vw-tpl-1963-08
   printed_page: 4-9
   pdf_page: 288
-  row_order: 17
+  row_order: 16
   key: 36
   key_prefix:
   marker:
   part_no: 211 405 431 B
   part_no_norm: 211405431B
-  description: Thrust washer - King pin
+  description: Thrust washer – King pin
   quantity: '4'
   applicability: from Chassis No. 999 305
   applicability_inline: false
@@ -7690,10 +8366,18 @@ rows:
       text: 36 211 405 431B | Thrust washer — King pin .............-00- 2002 4
       continuation: from Chassis No. 999 305
       min_conf: 367
+    claude_page:
+      key: '36'
+      part_no: 211 405 431 B
+      description: Thrust washer – King pin
+      more:
+      - from Chassis No. 999 305
+      quantity: '4'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -7701,17 +8385,18 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-9-18
   edition: vw-tpl-1963-08
   printed_page: 4-9
   pdf_page: 288
-  row_order: 18
+  row_order: 17
   key: 37
   key_prefix:
   marker:
   part_no: 211 405 439
   part_no_norm: '211405439'
-  description: Packing - King pin (rubber)
+  description: Packing – King pin (rubber)
   quantity: '12'
   applicability:
   applicability_inline: false
@@ -7768,6 +8453,14 @@ rows:
       text: 37 211 405 439 Packing — King pin (rubber) ....... ave eeeeeeas 12
       continuation:
       min_conf: 368
+    claude_page:
+      key: '37'
+      part_no: 211 405 439
+      description: Packing – King pin (rubber)
+      more: []
+      quantity: '12'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7778,17 +8471,18 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-9-19
   edition: vw-tpl-1963-08
   printed_page: 4-9
   pdf_page: 288
-  row_order: 19
+  row_order: 18
   key: 38
   key_prefix:
   marker:
   part_no: N 11 603 1
   part_no_norm: N116031
-  description: Expansion plug 30 DIN 470 - Steering knuckle
+  description: Expansion plug 30 DIN 470 – Steering knuckle
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -7845,6 +8539,14 @@ rows:
       text: 38 N11 6031 Expansion plug 30 DIN 470 - Steering knuckle . 2
       continuation: "=|"
       min_conf: 368
+    claude_page:
+      key: '38'
+      part_no: N 11 603 1
+      description: Expansion plug 30 DIN 470 – Steering knuckle
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7855,6 +8557,74 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
+- id: ill28-4-9-08
+  edition: vw-tpl-1963-08
+  printed_page: 4-9
+  pdf_page: 288
+  row_order: 19
+  key:
+  key_prefix:
+  marker:
+  part_no: 999 305
+  part_no_norm: '999305'
+  description: up to 1 144 281
+  quantity:
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill28-k38
+  position_status: suggested
+  bbox_px:
+  - 770
+  - 1462
+  - 2421
+  - 1548
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 999 305
+      description: up to 1 144 281
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ".Jrom '. Chassis No. 999 305 up to 1 144 281"
+      continuation:
+      min_conf: 847
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 999 305
+      description: up to 1 144 281
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "-drom Chassis No. 999 305 up to 1 144 281"
+      continuation:
+      min_conf: 845
+  disagreements:
+  - part_no
+  confidence: needs checking
+  confidence_reasons:
+  - bad_shape
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '4'
+  illustration: '28'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill28-4-10-01
   edition: vw-tpl-1963-08
   printed_page: 4-10
@@ -7867,10 +8637,13 @@ rows:
   part_no_norm: '211405451'
   description: Steering damper
   quantity: '2'
-  applicability: up lo Chassis No. 20 - 117 901
+  applicability: up to Chassis No. 20 – 117 901
   applicability_inline: false
   chassis_from:
   chassis_to:
+    printed: 20 – 117 901
+    seq: 117901
+    format: 20-NNN NNN
   chassis_ranges:
   option_codes: []
   type_and_model:
@@ -7922,6 +8695,15 @@ rows:
       text: "- 211 405 451 Steering damper ............ 0.0 cece cece eras 2"
       continuation: up to Chassis No. 20—117 901
       min_conf: 272
+    claude_page:
+      key: "–"
+      part_no: 211 405 451
+      description: Steering damper
+      more:
+      - up to Chassis No. 20 – 117 901
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7932,6 +8714,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-10-02
   edition: vw-tpl-1963-08
   printed_page: 4-10
@@ -7942,7 +8725,7 @@ rows:
   marker:
   part_no: 211 405 471
   part_no_norm: '211405471'
-  description: Distance piece 28.6 mm - Steering knuckle
+  description: Distance piece 28.6 mm – Steering knuckle
   quantity: '2'
   applicability: up to Chassis No. 999 304
   applicability_inline: false
@@ -8002,6 +8785,15 @@ rows:
       text: "- 211 405 471 Distance piece 28.6 mm - Steering knuckle ..... 2"
       continuation: up to Chassis No. 999 304
       min_conf: 272
+    claude_page:
+      key: "–"
+      part_no: 211 405 471
+      description: Distance piece 28.6 mm – Steering knuckle
+      more:
+      - up to Chassis No. 999 304
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8012,6 +8804,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-10-03
   edition: vw-tpl-1963-08
   printed_page: 4-10
@@ -8022,7 +8815,7 @@ rows:
   marker:
   part_no: 211 405 471 A
   part_no_norm: 211405471A
-  description: Distance piece 28.6 mm Steering knuckle
+  description: Distance piece 28.6 mm – Steering knuckle
   quantity: '2'
   applicability: from Chassis No. 999 305
   applicability_inline: false
@@ -8082,6 +8875,15 @@ rows:
       text: 39 211 405 471 A| Distance piece 28.6 mm — Steering knuckle ..... 2
       continuation: from Chassis No, 999 305
       min_conf: 263
+    claude_page:
+      key: '39'
+      part_no: 211 405 471 A
+      description: Distance piece 28.6 mm – Steering knuckle
+      more:
+      - from Chassis No. 999 305
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8092,6 +8894,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-10-04
   edition: vw-tpl-1963-08
   printed_page: 4-10
@@ -8102,12 +8905,15 @@ rows:
   marker:
   part_no: 211 405 473
   part_no_norm: '211405473'
-  description: Distance piece 28.4 mm Steering knuckle
+  description: Distance piece 28.4 mm – Steering knuckle
   quantity: '2'
-  applicability: up lo Chassis No. 999 304
+  applicability: up to Chassis No. 999 304
   applicability_inline: false
   chassis_from:
   chassis_to:
+    printed: 999 304
+    seq: 999304
+    format: 6-digit
   chassis_ranges:
   option_codes: []
   type_and_model:
@@ -8159,6 +8965,15 @@ rows:
       text: "- 211 405 473 Distance piece 28.4 mm — Steering knuckle ...... 2"
       continuation: up to Chassis No. 999 304
       min_conf: 272
+    claude_page:
+      key: "–"
+      part_no: 211 405 473
+      description: Distance piece 28.4 mm – Steering knuckle
+      more:
+      - up to Chassis No. 999 304
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8169,6 +8984,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-10-05
   edition: vw-tpl-1963-08
   printed_page: 4-10
@@ -8179,7 +8995,7 @@ rows:
   marker:
   part_no: 211 405 473 A
   part_no_norm: 211405473A
-  description: Distance piece 28.4 mm - Steering knuckle
+  description: Distance piece 28.4 mm – Steering knuckle
   quantity: '2'
   applicability: from Chassis No. 999 305
   applicability_inline: false
@@ -8239,6 +9055,15 @@ rows:
       text: "- 211 405473 A| Distance piece 28.4 mm ~ Steering knuckle ...... 2"
       continuation: from Chassis No. 999 305
       min_conf: 273
+    claude_page:
+      key: "–"
+      part_no: 211 405 473 A
+      description: Distance piece 28.4 mm – Steering knuckle
+      more:
+      - from Chassis No. 999 305
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8249,6 +9074,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-10-06
   edition: vw-tpl-1963-08
   printed_page: 4-10
@@ -8259,12 +9085,15 @@ rows:
   marker:
   part_no: 211 405 475
   part_no_norm: '211405475'
-  description: Distance piece 28.25 mm Steering knuckle
+  description: Distance piece 28.25 mm – Steering knuckle
   quantity: '2'
-  applicability: up lo Chassis No. 999 304
+  applicability: up to Chassis No. 999 304
   applicability_inline: false
   chassis_from:
   chassis_to:
+    printed: 999 304
+    seq: 999304
+    format: 6-digit
   chassis_ranges:
   option_codes: []
   type_and_model:
@@ -8316,6 +9145,15 @@ rows:
       text: _ 211 405 475 Distance piece 28.25 mm — Steering knuckle ..... 2
       continuation: up to Chassis No. 999 304
       min_conf: 278
+    claude_page:
+      key: "–"
+      part_no: 211 405 475
+      description: Distance piece 28.25 mm – Steering knuckle
+      more:
+      - up to Chassis No. 999 304
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8326,6 +9164,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-10-07
   edition: vw-tpl-1963-08
   printed_page: 4-10
@@ -8334,9 +9173,9 @@ rows:
   key:
   key_prefix:
   marker:
-  part_no: 211 405 475
-  part_no_norm: '211405475'
-  description: Distance piece 28.25 mm Steering knuckle
+  part_no: 211 405 475 A
+  part_no_norm: 211405475A
+  description: Distance piece 28.25 mm – Steering knuckle
   quantity: '2'
   applicability: from Chassis No. 999 305
   applicability_inline: false
@@ -8396,10 +9235,18 @@ rows:
       text: "- 211 405475 A} Distance piece 28.25 mm — Steering knuckle ..... 2"
       continuation: trom Chassis No. 999 305
       min_conf: 273
+    claude_page:
+      key: "–"
+      part_no: 211 405 475 A
+      description: Distance piece 28.25 mm – Steering knuckle
+      more:
+      - from Chassis No. 999 305
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -8407,6 +9254,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-10-08
   edition: vw-tpl-1963-08
   printed_page: 4-10
@@ -8417,12 +9265,15 @@ rows:
   marker:
   part_no: 211 405 477
   part_no_norm: '211405477'
-  description: Distance piece 28.1 mm Steering knuckle
+  description: Distance piece 28.1 mm – Steering knuckle
   quantity: '2'
-  applicability: up to' Chassis No. 999 304
+  applicability: up to Chassis No. 999 304
   applicability_inline: false
   chassis_from:
   chassis_to:
+    printed: 999 304
+    seq: 999304
+    format: 6-digit
   chassis_ranges:
   option_codes: []
   type_and_model:
@@ -8474,6 +9325,15 @@ rows:
       text: "- 211 405 477 Distance piece 28.1 mm -- Steering knuckle ...... 2"
       continuation: up to Chassis No. 999 304
       min_conf: 271
+    claude_page:
+      key: "–"
+      part_no: 211 405 477
+      description: Distance piece 28.1 mm – Steering knuckle
+      more:
+      - up to Chassis No. 999 304
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8484,6 +9344,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-10-09
   edition: vw-tpl-1963-08
   printed_page: 4-10
@@ -8494,7 +9355,7 @@ rows:
   marker:
   part_no: 211 405 477 A
   part_no_norm: 211405477A
-  description: Distance piece 28.1 mm - Steering knuckle
+  description: Distance piece 28.1 mm – Steering knuckle
   quantity: '2'
   applicability: from Chassis No. 999 305
   applicability_inline: false
@@ -8554,6 +9415,15 @@ rows:
       text: "~ 211 405 477A | Distance piece 28.1 mm — Steering knuckle ...... 2"
       continuation: from Chassis No. 999 305
       min_conf: 272
+    claude_page:
+      key: "–"
+      part_no: 211 405 477 A
+      description: Distance piece 28.1 mm – Steering knuckle
+      more:
+      - from Chassis No. 999 305
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8564,6 +9434,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-10-10
   edition: vw-tpl-1963-08
   printed_page: 4-10
@@ -8574,10 +9445,10 @@ rows:
   marker:
   part_no: 211 405 517
   part_no_norm: '211405517'
-  description: Sealing ring - Pin
+  description: Sealing ring – Pin
   quantity: '4'
   applicability: from Chassis No. 1 144 282
-  applicability_inline: true
+  applicability_inline: false
   chassis_from:
     printed: 1 144 282
     seq: 1144282
@@ -8634,6 +9505,15 @@ rows:
       text: 40 211 405 517 . | Sealing ring — Pin from Chassis No. 1 144 282 .. 4
       continuation:
       min_conf: 264
+    claude_page:
+      key: '40'
+      part_no: 211 405 517
+      description: Sealing ring – Pin
+      more:
+      - from Chassis No. 1 144 282
+      quantity: '4'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8644,6 +9524,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-10-11
   edition: vw-tpl-1963-08
   printed_page: 4-10
@@ -8654,7 +9535,7 @@ rows:
   marker:
   part_no: 211 405 519
   part_no_norm: '211405519'
-  description: Washer - Sealing ring
+  description: Washer – Sealing ring
   quantity: '4'
   applicability:
   applicability_inline: false
@@ -8711,6 +9592,14 @@ rows:
       text: 'Af 211 405 519 Washer — Sealing ring ..........0.: eee eee eens 4'
       continuation:
       min_conf: 260
+    claude_page:
+      key: '41'
+      part_no: 211 405 519
+      description: Washer – Sealing ring
+      more: []
+      quantity: '4'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8721,6 +9610,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-10-12
   edition: vw-tpl-1963-08
   printed_page: 4-10
@@ -8731,12 +9621,15 @@ rows:
   marker:
   part_no: 211 405 521
   part_no_norm: '211405521'
-  description: Pin 20 mm dia. Torsion arm link
+  description: Pin 20 mm dia. – Torsion arm link
   quantity: '4'
-  applicability: up lo Chassis No. 1 144 281
+  applicability: up to Chassis No. 1 144 281
   applicability_inline: false
   chassis_from:
   chassis_to:
+    printed: 1 144 281
+    seq: 1144281
+    format: 7-digit
   chassis_ranges:
   option_codes: []
   type_and_model:
@@ -8788,6 +9681,15 @@ rows:
       text: "~ 211 405 521 Pin 20 mm dia. — Torsion arm link ............. 4"
       continuation: up to Chassis No. 1 144 281
       min_conf: 271
+    claude_page:
+      key: "–"
+      part_no: 211 405 521
+      description: Pin 20 mm dia. – Torsion arm link
+      more:
+      - up to Chassis No. 1 144 281
+      quantity: '4'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8798,6 +9700,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-10-13
   edition: vw-tpl-1963-08
   printed_page: 4-10
@@ -8808,7 +9711,7 @@ rows:
   marker:
   part_no: 211 405 521 A
   part_no_norm: 211405521A
-  description: Pin 22 mm dia. Torsion arm link
+  description: Pin 22 mm dia. – Torsion arm link
   quantity: '4'
   applicability: from Chassis No. 1 144 282
   applicability_inline: false
@@ -8868,6 +9771,15 @@ rows:
       text: 42 211 405521 A | Pin 22 mm dia. ~ Torsion arm link .............. 4
       continuation: from Chassis No. 1 144 282
       min_conf: 264
+    claude_page:
+      key: '42'
+      part_no: 211 405 521 A
+      description: Pin 22 mm dia. – Torsion arm link
+      more:
+      - from Chassis No. 1 144 282
+      quantity: '4'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8878,6 +9790,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-10-14
   edition: vw-tpl-1963-08
   printed_page: 4-10
@@ -8888,12 +9801,15 @@ rows:
   marker:
   part_no: 211 405 527
   part_no_norm: '211405527'
-  description: Shim 21.5 mm dia. - Torsion arm link pin
+  description: Shim 21.5 mm dia. – Torsion arm link pin
   quantity: '32'
-  applicability: up lo Chassis No. 1 144 281
+  applicability: up to Chassis No. 1 144 281
   applicability_inline: false
   chassis_from:
   chassis_to:
+    printed: 1 144 281
+    seq: 1144281
+    format: 7-digit
   chassis_ranges:
   option_codes: []
   type_and_model:
@@ -8945,6 +9861,15 @@ rows:
       text: "~ 211 405 527 Shim 21.5 mm dia. — Torsion arm link pin ........ 32"
       continuation: up to Chassis No. 1 144 281
       min_conf: 273
+    claude_page:
+      key: "–"
+      part_no: 211 405 527
+      description: Shim 21.5 mm dia. – Torsion arm link pin
+      more:
+      - up to Chassis No. 1 144 281
+      quantity: '32'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8955,6 +9880,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-10-15
   edition: vw-tpl-1963-08
   printed_page: 4-10
@@ -8965,7 +9891,7 @@ rows:
   marker:
   part_no: 211 405 527 A
   part_no_norm: 211405527A
-  description: Shim 23.5 mm dia. - Torsion arm link
+  description: Shim 23.5 mm dia. – Torsion arm link
   quantity: '32'
   applicability: from Chassis No. 1 144 282
   applicability_inline: false
@@ -9025,6 +9951,15 @@ rows:
       text: 43 211 405 527A} Shim 23.5 mm dia. — Torsion arm link ........... 32
       continuation: from Chassis No. 1 144 282
       min_conf: 264
+    claude_page:
+      key: '43'
+      part_no: 211 405 527 A
+      description: Shim 23.5 mm dia. – Torsion arm link
+      more:
+      - from Chassis No. 1 144 282
+      quantity: '32'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9035,6 +9970,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-10-16
   edition: vw-tpl-1963-08
   printed_page: 4-10
@@ -9102,6 +10038,14 @@ rows:
       text: 44 211 405 533 Protection cap .... 0... cc cee ce ect eee ene 4
       continuation:
       min_conf: 263
+    claude_page:
+      key: '44'
+      part_no: 211 405 533
+      description: Protection cap
+      more: []
+      quantity: '4'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9112,6 +10056,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-10-17
   edition: vw-tpl-1963-08
   printed_page: 4-10
@@ -9122,12 +10067,15 @@ rows:
   marker:
   part_no: 211 405 537
   part_no_norm: '211405537'
-  description: Protection plate Link pin gasket
+  description: Protection plate – Link pin gasket
   quantity: '4'
-  applicability: up lo Chassis No. 1 144 281
+  applicability: up to Chassis No. 1 144 281
   applicability_inline: false
   chassis_from:
   chassis_to:
+    printed: 1 144 281
+    seq: 1144281
+    format: 7-digit
   chassis_ranges:
   option_codes: []
   type_and_model:
@@ -9179,6 +10127,15 @@ rows:
       text: "- 211 405 537 Protection plate — Link pin gasket ae 4"
       continuation: up to Chassis No. 1 144 281
       min_conf: 273
+    claude_page:
+      key: "–"
+      part_no: 211 405 537
+      description: Protection plate – Link pin gasket
+      more:
+      - up to Chassis No. 1 144 281
+      quantity: '4'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9189,6 +10146,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-11-01
   edition: vw-tpl-1963-08
   printed_page: 4-11
@@ -9199,7 +10157,7 @@ rows:
   marker:
   part_no: 211 405 537 A
   part_no_norm: 211405537A
-  description: Protection plate - Link pin gasket
+  description: Protection plate – Link pin gasket
   quantity: '4'
   applicability: from Chassis No. 1 144 282
   applicability_inline: false
@@ -9259,10 +10217,18 @@ rows:
       text: 45 211 405537A| Protection plate — Link pin gasket .............. 4
       continuation: from Chassis No. 1 144 282
       min_conf: 327
+    claude_page:
+      key: '45'
+      part_no: 211 405 537 A
+      description: Protection plate – Link pin gasket
+      more:
+      - from Chassis No. 1 144 282
+      quantity: '4'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9270,6 +10236,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-11-02
   edition: vw-tpl-1963-08
   printed_page: 4-11
@@ -9280,7 +10247,7 @@ rows:
   marker:
   part_no: 211 405 543
   part_no_norm: '211405543'
-  description: Stop screw 21 mm - Steering knuckle
+  description: Stop screw 21 mm – Steering knuckle
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -9337,6 +10304,14 @@ rows:
       text: 46 211 405 543 Stop screw 21 mm — Steering knuckle ........... 2
       continuation:
       min_conf: 326
+    claude_page:
+      key: '46'
+      part_no: 211 405 543
+      description: Stop screw 21 mm – Steering knuckle
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9347,6 +10322,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-11-03
   edition: vw-tpl-1963-08
   printed_page: 4-11
@@ -9357,7 +10333,7 @@ rows:
   marker:
   part_no: 211 405 545
   part_no_norm: '211405545'
-  description: Stop screw 19 mm - Steering knuckle
+  description: Stop screw 19 mm – Steering knuckle
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -9414,6 +10390,14 @@ rows:
       text: "~ 211 405 545 Stop screw 19 mm — Steering knuckle ........... 2"
       continuation:
       min_conf: 337
+    claude_page:
+      key: "–"
+      part_no: 211 405 545
+      description: Stop screw 19 mm – Steering knuckle
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9424,6 +10408,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-11-04
   edition: vw-tpl-1963-08
   printed_page: 4-11
@@ -9434,7 +10419,7 @@ rows:
   marker:
   part_no: 211 405 547
   part_no_norm: '211405547'
-  description: Stop screw 20 mm Steering knuckle
+  description: Stop screw 20 mm – Steering knuckle
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -9491,6 +10476,14 @@ rows:
       text: "- 211 405 547 Stop screw 20 mm — Steering knuckle ........... 2"
       continuation:
       min_conf: 337
+    claude_page:
+      key: "–"
+      part_no: 211 405 547
+      description: Stop screw 20 mm – Steering knuckle
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9501,6 +10494,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-11-05
   edition: vw-tpl-1963-08
   printed_page: 4-11
@@ -9568,6 +10562,14 @@ rows:
       text: 47 N 122282 | Spring washer B 8 DIN 137 galvanized ......... 2
       continuation:
       min_conf: 327
+    claude_page:
+      key: '47'
+      part_no: N 12 228 2
+      description: Spring washer B 8 DIN 137 galvanized
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9578,6 +10580,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-11-06
   edition: vw-tpl-1963-08
   printed_page: 4-11
@@ -9645,6 +10648,14 @@ rows:
       text: 48 N 11.008 3 Nut, hex. M 8 DIN 934 galvanized ............. 2
       continuation:
       min_conf: 327
+    claude_page:
+      key: '48'
+      part_no: N 11 008 3
+      description: Nut, hex. M 8 DIN 934 galvanized
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9655,6 +10666,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-11-07
   edition: vw-tpl-1963-08
   printed_page: 4-11
@@ -9667,7 +10679,7 @@ rows:
   part_no_norm: '211405615'
   description: Brake drum, front
   quantity: '2'
-  applicability: up lo Front Axle No. 2 - 120 230
+  applicability: up to Front Axle No. 2 – 120 230
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -9722,6 +10734,15 @@ rows:
       text: "- 211 405 615 Brake drum, front ............-.. 02.0. cece eens 2"
       continuation: up to Front Axle No. 2 — 120 230
       min_conf: 337
+    claude_page:
+      key: "–"
+      part_no: 211 405 615
+      description: Brake drum, front
+      more:
+      - up to Front Axle No. 2 – 120 230
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9732,6 +10753,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-11-08
   edition: vw-tpl-1963-08
   printed_page: 4-11
@@ -9744,7 +10766,7 @@ rows:
   part_no_norm: 211405615A
   description: Brake drum, front
   quantity: '2'
-  applicability: from Front Axle No. 2 120 231 up lo 1 109 459
+  applicability: from Front Axle No. 2 – 120 231 up to 1 109 459
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -9799,6 +10821,15 @@ rows:
       text: "~ 211405 615A] Brake drum, front ......... 0... ce eee ee eens 2"
       continuation: from Front Axte No. 2 ~ 120 231 up to 1 109 459
       min_conf: 337
+    claude_page:
+      key: "–"
+      part_no: 211 405 615 A
+      description: Brake drum, front
+      more:
+      - from Front Axle No. 2 – 120 231 up to 1 109 459
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9809,6 +10840,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-11-09
   edition: vw-tpl-1963-08
   printed_page: 4-11
@@ -9821,9 +10853,12 @@ rows:
   part_no_norm: 211405615B
   description: Brake drum, front
   quantity: '2'
-  applicability: M 216 and from Chass is No. 1 144 282
+  applicability: M 216 and from Chassis No. 1 144 282
   applicability_inline: false
   chassis_from:
+    printed: 1 144 282
+    seq: 1144282
+    format: 7-digit
   chassis_to:
   chassis_ranges:
   option_codes:
@@ -9877,6 +10912,15 @@ rows:
       text: 49 211 405615B} Brake drum, front ............ cece eee eens 2
       continuation: M 216 and from Chassis No. t 144 282
       min_conf: 327
+    claude_page:
+      key: '49'
+      part_no: 211 405 615 B
+      description: Brake drum, front
+      more:
+      - M 216 and from Chassis No. 1 144 282
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9887,6 +10931,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-11-10
   edition: vw-tpl-1963-08
   printed_page: 4-11
@@ -9897,11 +10942,9 @@ rows:
   marker:
   part_no: 211 405 625
   part_no_norm: '211405625'
-  description: Taper roller bearing 59 mm dia
+  description: Taper roller bearing 59 mm dia. – Front wheel (inner)
   quantity: '2'
-  applicability: |-
-    Front wheel (inner)
-    M 216 and from Chassis No. 1 144 282
+  applicability: M 216 and from Chassis No. 1 144 282
   applicability_inline: false
   chassis_from:
     printed: 1 144 282
@@ -9972,6 +11015,15 @@ rows:
         . Front wheel (inner)
         M 216 and from Chassis No, 1 144 282
       min_conf: 327
+    claude_page:
+      key: '50'
+      part_no: 211 405 625
+      description: Taper roller bearing 59 mm dia. – Front wheel (inner)
+      more:
+      - M 216 and from Chassis No. 1 144 282
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9982,6 +11034,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-11-11
   edition: vw-tpl-1963-08
   printed_page: 4-11
@@ -9992,11 +11045,9 @@ rows:
   marker:
   part_no: 211 405 627
   part_no_norm: '211405627'
-  description: Taper roller bearing 72 mm dia.
+  description: Taper roller bearing 72 mm dia. – Front wheel (inner)
   quantity: '2'
-  applicability: |-
-    Front wheel (inner)
-    up to Chassis No. 1 144 281
+  applicability: up to Chassis No. 1 144 281
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -10066,6 +11117,15 @@ rows:
         Front wheel (inner)
         up to Chassis No. 1 144 281
       min_conf: 337
+    claude_page:
+      key: "–"
+      part_no: 211 405 627
+      description: Taper roller bearing 72 mm dia. – Front wheel (inner)
+      more:
+      - up to Chassis No. 1 144 281
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10076,6 +11136,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-11-12
   edition: vw-tpl-1963-08
   printed_page: 4-11
@@ -10086,12 +11147,15 @@ rows:
   marker:
   part_no: 211 405 631
   part_no_norm: '211405631'
-  description: Spacer Front wheel bearing, inner
+  description: Spacer – Front wheel bearing, inner
   quantity: '2'
-  applicability: up lo Chassis No. 1 144 281
+  applicability: up to Chassis No. 1 144 281
   applicability_inline: false
   chassis_from:
   chassis_to:
+    printed: 1 144 281
+    seq: 1144281
+    format: 7-digit
   chassis_ranges:
   option_codes: []
   type_and_model:
@@ -10143,6 +11207,15 @@ rows:
       text: "~ 211 405 631 Spacer ~ Front wheel bearing, inner ..... beeen 2"
       continuation: up to Chassis No. 1 144 281
       min_conf: 337
+    claude_page:
+      key: "–"
+      part_no: 211 405 631
+      description: Spacer – Front wheel bearing, inner
+      more:
+      - up to Chassis No. 1 144 281
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10153,6 +11226,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-11-13
   edition: vw-tpl-1963-08
   printed_page: 4-11
@@ -10163,12 +11237,15 @@ rows:
   marker:
   part_no: 211 405 641 A
   part_no_norm: 211405641A
-  description: Oil seal Front wheel bearing, inner
+  description: Oil seal – Front wheel bearing, inner
   quantity: '2'
-  applicability: up lo Chassis No. 1 144 281
+  applicability: up to Chassis No. 1 144 281
   applicability_inline: false
   chassis_from:
   chassis_to:
+    printed: 1 144 281
+    seq: 1144281
+    format: 7-digit
   chassis_ranges:
   option_codes: []
   type_and_model:
@@ -10220,6 +11297,15 @@ rows:
       text: "- 211 405 641 Aj} Oil seal — Front wheel bearing, inner .......... 2"
       continuation: up to. Chassis No. 1 144 281
       min_conf: 335
+    claude_page:
+      key: "–"
+      part_no: 211 405 641 A
+      description: Oil seal – Front wheel bearing, inner
+      more:
+      - up to Chassis No. 1 144 281
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10230,6 +11316,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-11-14
   edition: vw-tpl-1963-08
   printed_page: 4-11
@@ -10240,7 +11327,7 @@ rows:
   marker:
   part_no: 211 405 641 B
   part_no_norm: 211405641B
-  description: Oil seal - Front wheel bearing, inner
+  description: Oil seal – Front wheel bearing, inner
   quantity: '2'
   applicability: M 216 and from Chassis No. 1 144 282
   applicability_inline: false
@@ -10301,6 +11388,15 @@ rows:
       text: 51 211 405 641 B Oil seal— Front wheel bearing, inner .......... 2
       continuation: M 216 and from Chassis No. 1 144 282
       min_conf: 340
+    claude_page:
+      key: '51'
+      part_no: 211 405 641 B
+      description: Oil seal – Front wheel bearing, inner
+      more:
+      - M 216 and from Chassis No. 1 144 282
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10311,6 +11407,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-11-15
   edition: vw-tpl-1963-08
   printed_page: 4-11
@@ -10323,10 +11420,13 @@ rows:
   part_no_norm: '211405649'
   description: Extractor ring
   quantity: '2'
-  applicability: up lo Chassis No. 20 117 901
+  applicability: up to Chassis No. 20 – 117 901
   applicability_inline: false
   chassis_from:
   chassis_to:
+    printed: 20 – 117 901
+    seq: 117901
+    format: 20-NNN NNN
   chassis_ranges:
   option_codes: []
   type_and_model:
@@ -10378,6 +11478,15 @@ rows:
       text: "- 211 405 649 Extractor ring 2.02... c cece ee ee ce eet eet n eee eee 2"
       continuation: up to Chassis No. 20 — 117 901
       min_conf: 336
+    claude_page:
+      key: "–"
+      part_no: 211 405 649
+      description: Extractor ring
+      more:
+      - up to Chassis No. 20 – 117 901
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10388,6 +11497,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-11-16
   edition: vw-tpl-1963-08
   printed_page: 4-11
@@ -10458,6 +11568,15 @@ rows:
       text: "- | *111 405 627 Taper roller bearing 62 mm dia. .............. 2"
       continuation: up to Chassis No. 1 144 281
       min_conf: 336
+    claude_page:
+      key: "–"
+      part_no: "*111 405 627"
+      description: Taper roller bearing 62 mm dia.
+      more:
+      - up to Chassis No. 1 144 281
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10468,79 +11587,18 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
-- id: ill28-4-11-17
-  edition: vw-tpl-1963-08
-  printed_page: 4-11
-  pdf_page: 290
-  row_order: 17
-  key:
-  key_prefix:
-  marker:
-  part_no: 144 281
-  part_no_norm: '144281'
-  description:
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill28-k51
-  position_status: suggested
-  bbox_px:
-  - 48
-  - 2573
-  - 2405
-  - 2669
-  bbox_source: pdf_text
-  readings:
-    pdf_text:
-      key: 1
-      key_prefix:
-      marker:
-      part_no: 144 281
-      description:
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: iii up lo Chassis No. 1 144 281
-      continuation:
-      min_conf: 86
-    tesseract:
-    key_column:
-      conf: -1.0
-      cell_px:
-      - 285
-      - 2567
-      - 369
-      - 2668
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - only_text_layer
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '4'
-  illustration: '28'
-  cross_edition: not_available
+  source: claude_page
 - id: ill28-4-11-18
   edition: vw-tpl-1963-08
   printed_page: 4-11
   pdf_page: 290
-  row_order: 18
+  row_order: 17
   key: 52
   key_prefix:
   marker:
   part_no: 211 405 645
   part_no_norm: '211405645'
-  description: Taper roller bearing 45 mm dia
+  description: Taper roller bearing 45 mm dia.
   quantity: '2'
   applicability: M 216 and from Chassis No. 1 144 282
   applicability_inline: false
@@ -10601,6 +11659,15 @@ rows:
       text: 52 211 405 645 Taper roller bearing 45 mm dia, .............. 2
       continuation: M 216 and from Chassis No. 1 144 282
       min_conf: 332
+    claude_page:
+      key: '52'
+      part_no: 211 405 645
+      description: Taper roller bearing 45 mm dia.
+      more:
+      - M 216 and from Chassis No. 1 144 282
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10611,87 +11678,26 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
-- id: ill28-4-11-19
-  edition: vw-tpl-1963-08
-  printed_page: 4-11
-  pdf_page: 290
-  row_order: 19
-  key:
-  key_prefix:
-  marker:
-  part_no: '216'
-  part_no_norm: '216'
-  description: and
-  quantity:
-  applicability: from Chassis No. 1 144 282
-  applicability_inline: true
-  chassis_from:
-    printed: 1 144 282
-    seq: 1144282
-    format: 7-digit
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill28-k52
-  position_status: suggested
-  bbox_px:
-  - 41
-  - 2714
-  - 2405
-  - 2829
-  bbox_source: pdf_text
-  readings:
-    pdf_text:
-      key: 5
-      key_prefix:
-      marker:
-      part_no: '216'
-      description: and
-      quantity:
-      applicability: from Chassis No. 1 144 282
-      applicability_inline: true
-      type_and_model:
-      text: ".5 M 216 and from Chassis No. 1 144 282"
-      continuation: fl.
-      min_conf: 83
-    tesseract:
-    key_column:
-      conf: -1
-      cell_px:
-      - 285
-      - 2708
-      - 369
-      - 2809
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - only_text_layer
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '4'
-  illustration: '28'
-  cross_edition: not_available
+  source: claude_page
 - id: ill28-4-11-20
   edition: vw-tpl-1963-08
   printed_page: 4-11
   pdf_page: 290
-  row_order: 20
+  row_order: 18
   key:
   key_prefix:
   marker:
   part_no: 211 405 661
   part_no_norm: '211405661'
-  description: Thrust washer 54 X 22 - Front wheel (outer)
+  description: Thrust washer 54×22 – Front wheel (outer)
   quantity: '2'
-  applicability: up lo Chassis No. 1 144 281
+  applicability: up to Chassis No. 1 144 281
   applicability_inline: false
   chassis_from:
   chassis_to:
+    printed: 1 144 281
+    seq: 1144281
+    format: 7-digit
   chassis_ranges:
   option_codes: []
   type_and_model:
@@ -10743,6 +11749,15 @@ rows:
       text: "~ 211 405 661 Thrust washer 54X22 — Front wheel (outer) ...... 2"
       continuation: up to Chassis No. 1 144 281
       min_conf: 336
+    claude_page:
+      key: "–"
+      part_no: 211 405 661
+      description: Thrust washer 54×22 – Front wheel (outer)
+      more:
+      - up to Chassis No. 1 144 281
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10753,19 +11768,20 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-11-21
   edition: vw-tpl-1963-08
   printed_page: 4-11
   pdf_page: 290
-  row_order: 21
+  row_order: 19
   key: 53
   key_prefix:
   marker: "*"
   part_no: 111 405 661
   part_no_norm: '111405661'
-  description: Thrust washer 38X20- Front wheel (outer)
+  description: Thrust washer 38×20 – Front wheel (outer)
   quantity: '2'
-  applicability: "• M 216 and from Chassis No. 1 144 282"
+  applicability: M 216 and from Chassis No. 1 144 282
   applicability_inline: false
   chassis_from:
     printed: 1 144 282
@@ -10824,6 +11840,15 @@ rows:
       text: 53 *111 405 661 Thrust washer 38 X 20 - Front wheel (outer) ...... 2
       continuation: M 216 and from Chassis No. 1 144 282
       min_conf: 320
+    claude_page:
+      key: '53'
+      part_no: "*111 405 661"
+      description: Thrust washer 38×20 – Front wheel (outer)
+      more:
+      - M 216 and from Chassis No. 1 144 282
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10834,6 +11859,136 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
+- id: ill28-4-11-17
+  edition: vw-tpl-1963-08
+  printed_page: 4-11
+  pdf_page: 290
+  row_order: 20
+  key:
+  key_prefix:
+  marker:
+  part_no: 144 281
+  part_no_norm: '144281'
+  description:
+  quantity:
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill28-k53
+  position_status: suggested
+  bbox_px:
+  - 48
+  - 2573
+  - 2405
+  - 2669
+  bbox_source: pdf_text
+  readings:
+    pdf_text:
+      key: 1
+      key_prefix:
+      marker:
+      part_no: 144 281
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: iii up lo Chassis No. 1 144 281
+      continuation:
+      min_conf: 86
+    tesseract:
+    key_column:
+      conf: -1.0
+      cell_px:
+      - 285
+      - 2567
+      - 369
+      - 2668
+  disagreements:
+  - part_no
+  confidence: needs checking
+  confidence_reasons:
+  - only_text_layer
+  - bad_shape
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '4'
+  illustration: '28'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
+- id: ill28-4-11-19
+  edition: vw-tpl-1963-08
+  printed_page: 4-11
+  pdf_page: 290
+  row_order: 21
+  key:
+  key_prefix:
+  marker:
+  part_no: '216'
+  part_no_norm: '216'
+  description: and
+  quantity:
+  applicability: from Chassis No. 1 144 282
+  applicability_inline: true
+  chassis_from:
+    printed: 1 144 282
+    seq: 1144282
+    format: 7-digit
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill28-k53
+  position_status: suggested
+  bbox_px:
+  - 41
+  - 2714
+  - 2405
+  - 2829
+  bbox_source: pdf_text
+  readings:
+    pdf_text:
+      key: 5
+      key_prefix:
+      marker:
+      part_no: '216'
+      description: and
+      quantity:
+      applicability: from Chassis No. 1 144 282
+      applicability_inline: true
+      type_and_model:
+      text: ".5 M 216 and from Chassis No. 1 144 282"
+      continuation: fl.
+      min_conf: 83
+    tesseract:
+    key_column:
+      conf: -1
+      cell_px:
+      - 285
+      - 2708
+      - 369
+      - 2809
+  disagreements:
+  - part_no
+  confidence: needs checking
+  confidence_reasons:
+  - only_text_layer
+  - bad_shape
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '4'
+  illustration: '28'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill28-4-12-01
   edition: vw-tpl-1963-08
   printed_page: 4-12
@@ -10844,12 +11999,15 @@ rows:
   marker:
   part_no: 211 405 671
   part_no_norm: '211405671'
-  description: Nut, hex. M 22X 1.5 - Steering knuckle, left
+  description: Nut, hex. M 22×1.5 – Steering knuckle, left
   quantity: '2'
-  applicability: up lo Chassis No. 1 144 281
+  applicability: up to Chassis No. 1 144 281
   applicability_inline: false
   chassis_from:
   chassis_to:
+    printed: 1 144 281
+    seq: 1144281
+    format: 7-digit
   chassis_ranges:
   option_codes: []
   type_and_model:
@@ -10901,6 +12059,15 @@ rows:
       text: "- 211 405 671 Nut, hex. M 22x15 ~ Steering knuckle, left ..... 2"
       continuation: up to Chassis No. 1 144 281
       min_conf: 294
+    claude_page:
+      key: "–"
+      part_no: 211 405 671
+      description: Nut, hex. M 22×1.5 – Steering knuckle, left
+      more:
+      - up to Chassis No. 1 144 281
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10911,6 +12078,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-12-02
   edition: vw-tpl-1963-08
   printed_page: 4-12
@@ -10921,7 +12089,7 @@ rows:
   marker:
   part_no: 211 405 671 A
   part_no_norm: 211405671A
-  description: Nut, hex. M 18 X 1 - Steering knuckle, left
+  description: Nut, hex. M 18×1 – Steering knuckle, left
   quantity: '2'
   applicability: M 216 and from Chassis No. 1 144 282
   applicability_inline: false
@@ -10982,6 +12150,15 @@ rows:
       text: 54 211 405 671A Nut, hex. M 181 — Steering knuckle, left ...... 2
       continuation: M 216 and from Chassis No. 1 144 282
       min_conf: 288
+    claude_page:
+      key: '54'
+      part_no: 211 405 671 A
+      description: Nut, hex. M 18×1 – Steering knuckle, left
+      more:
+      - M 216 and from Chassis No. 1 144 282
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10992,6 +12169,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-12-03
   edition: vw-tpl-1963-08
   printed_page: 4-12
@@ -11002,7 +12180,7 @@ rows:
   marker:
   part_no: 211 405 672
   part_no_norm: '211405672'
-  description: Nut, hex. M 22X 1.5 - Steering knuckle, right
+  description: Nut, hex. M 22×1.5 – Steering knuckle, right
   quantity: '2'
   applicability: up to Chassis No. 1 144 281
   applicability_inline: false
@@ -11062,6 +12240,15 @@ rows:
       text: "- 211 405 672 Nut, hex. M 221.5 — Steering knuckle, right .... 2"
       continuation: up to Chassis No. 1 144 281
       min_conf: 294
+    claude_page:
+      key: "–"
+      part_no: 211 405 672
+      description: Nut, hex. M 22×1.5 – Steering knuckle, right
+      more:
+      - up to Chassis No. 1 144 281
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -11072,6 +12259,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-12-04
   edition: vw-tpl-1963-08
   printed_page: 4-12
@@ -11082,7 +12270,7 @@ rows:
   marker:
   part_no: 211 405 672 A
   part_no_norm: 211405672A
-  description: Nut, hex. M 18X 1 Steering knuckle, right
+  description: Nut, hex. M 18×1 – Steering knuckle, right
   quantity: '2'
   applicability: M 216 and from Chassis No. 1 144 282
   applicability_inline: false
@@ -11143,6 +12331,15 @@ rows:
       text: "- 211 405 672A Nut, hex. M 18X1—- Steering knuckle, right ..... 2"
       continuation: M 216 and from Chassis No. 1 144 282
       min_conf: 296
+    claude_page:
+      key: "–"
+      part_no: 211 405 672 A
+      description: Nut, hex. M 18×1 – Steering knuckle, right
+      more:
+      - M 216 and from Chassis No. 1 144 282
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -11153,6 +12350,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-12-05
   edition: vw-tpl-1963-08
   printed_page: 4-12
@@ -11163,7 +12361,7 @@ rows:
   marker:
   part_no: 211 405 681
   part_no_norm: '211405681'
-  description: lock plate - Steering knuckle nut
+  description: Lock plate – Steering knuckle nut
   quantity: '2'
   applicability: up to Chassis No. 1 144 281
   applicability_inline: false
@@ -11223,6 +12421,15 @@ rows:
       text: "“ 211 405 681 Lock plate — Steering knuckle nut .............. 2"
       continuation: up to Chassis No. 1 144 281
       min_conf: 294
+    claude_page:
+      key: "–"
+      part_no: 211 405 681
+      description: Lock plate – Steering knuckle nut
+      more:
+      - up to Chassis No. 1 144 281
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -11233,6 +12440,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-12-06
   edition: vw-tpl-1963-08
   printed_page: 4-12
@@ -11243,7 +12451,7 @@ rows:
   marker: "*"
   part_no: 111 405 681
   part_no_norm: '111405681'
-  description: lock plate - Steering knuckle nut
+  description: Lock plate – Steering knuckle nut
   quantity: '2'
   applicability: M 216 and from Chassis No. 1 144 282
   applicability_inline: false
@@ -11255,7 +12463,7 @@ rows:
   chassis_ranges:
   option_codes:
   - M 216
-  type_and_model: ee
+  type_and_model:
   position: ill28-k55
   position_status: suggested
   bbox_px:
@@ -11308,6 +12516,15 @@ rows:
         M 216 and from Chassis No. 1 144 282
         “ee
       min_conf: 290
+    claude_page:
+      key: '55'
+      part_no: "*111 405 681"
+      description: Lock plate – Steering knuckle nut
+      more:
+      - M 216 and from Chassis No. 1 144 282
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -11318,6 +12535,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-12-07
   edition: vw-tpl-1963-08
   printed_page: 4-12
@@ -11326,9 +12544,9 @@ rows:
   key:
   key_prefix:
   marker:
-  part_no: 211 405 651
-  part_no_norm: '211405651'
-  description: Grease cap - Front wheel, left
+  part_no: 211 405 691
+  part_no_norm: '211405691'
+  description: Grease cap – Front wheel, left
   quantity: '1'
   applicability: up to Chassis No. 1 144 281
   applicability_inline: false
@@ -11388,10 +12606,18 @@ rows:
       text: "- 211 405 651 Grease cap — Front wheel, leff ................- 1"
       continuation: up to Chassis No. 1 144 281
       min_conf: 294
+    claude_page:
+      key: "–"
+      part_no: 211 405 691
+      description: Grease cap – Front wheel, left
+      more:
+      - up to Chassis No. 1 144 281
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -11399,6 +12625,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-12-08
   edition: vw-tpl-1963-08
   printed_page: 4-12
@@ -11409,7 +12636,7 @@ rows:
   marker:
   part_no: 211 405 691 A
   part_no_norm: 211405691A
-  description: Grease cap - Front wheel, left
+  description: Grease cap – Front wheel, left
   quantity: '1'
   applicability: M 216 and from Chassis No. 1 144 282
   applicability_inline: false
@@ -11470,6 +12697,15 @@ rows:
       text: 56 211 405691A] Grease cap - Front wheel, left ................ 1
       continuation: M 216 and from Chassis No. 1 144 282
       min_conf: 289
+    claude_page:
+      key: '56'
+      part_no: 211 405 691 A
+      description: Grease cap – Front wheel, left
+      more:
+      - M 216 and from Chassis No. 1 144 282
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -11480,6 +12716,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-12-09
   edition: vw-tpl-1963-08
   printed_page: 4-12
@@ -11490,14 +12727,14 @@ rows:
   marker:
   part_no: 211 405 692
   part_no_norm: '211405692'
-  description: Grease cap Front wheel, right
+  description: Grease cap – Front wheel, right
   quantity: '1'
-  applicability: up to Chassis No. 1 144 231
+  applicability: up to Chassis No. 1 144 281
   applicability_inline: false
   chassis_from:
   chassis_to:
-    printed: 1 144 231
-    seq: 1144231
+    printed: 1 144 281
+    seq: 1144281
     format: 7-digit
   chassis_ranges:
   option_codes: []
@@ -11550,6 +12787,15 @@ rows:
       text: "- 211 405 692 Grease cap — Front wheel, right .............. 1"
       continuation: up fo Chassis No. 1 144 231
       min_conf: 296
+    claude_page:
+      key: "–"
+      part_no: 211 405 692
+      description: Grease cap – Front wheel, right
+      more:
+      - up to Chassis No. 1 144 281
+      quantity: '1'
+      type_and_model: ''
+      unsure: the second-last digit is damaged in the scan (8, could be read as 3); the left cap has 1 144 281
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -11560,6 +12806,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-12-10
   edition: vw-tpl-1963-08
   printed_page: 4-12
@@ -11570,13 +12817,14 @@ rows:
   marker:
   part_no: 211 405 692 A
   part_no_norm: 211405692A
-  description: Grease cap Front wheel, right
+  description: Grease cap – Front wheel, right
   quantity: '1'
-  applicability: |-
-    M 216 and from Chossis No. 1 144 282
-    ,\
+  applicability: M 216 and from Chassis No. 1 144 282
   applicability_inline: false
   chassis_from:
+    printed: 1 144 282
+    seq: 1144282
+    format: 7-digit
   chassis_to:
   chassis_ranges:
   option_codes:
@@ -11634,6 +12882,15 @@ rows:
       text: "“ 211 405692 A Grease cap— Front wheel, right .............. 1"
       continuation: M 216 and from Chassis No. 1 144 282
       min_conf: 296
+    claude_page:
+      key: "–"
+      part_no: 211 405 692 A
+      description: Grease cap – Front wheel, right
+      more:
+      - M 216 and from Chassis No. 1 144 282
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -11644,6 +12901,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-13-01
   edition: vw-tpl-1963-08
   printed_page: 4-13
@@ -11652,24 +12910,24 @@ rows:
   key:
   key_prefix:
   marker:
-  part_no: 211 11 021
-  part_no_norm: '21111021'
+  part_no: 211 411 021
+  part_no_norm: '211411021'
   description: Torsion spring (five leaves)
   quantity:
   - '1'
   - '2'
-  applicability: up to Chassis No. 20-117 901
+  applicability: up to Chassis No. 20 – 117 901
   applicability_inline: false
   chassis_from:
   chassis_to:
-    printed: 20-117 901
+    printed: 20 – 117 901
     seq: 117901
     format: 20-NNN NNN
   chassis_ranges:
   option_codes: []
   type_and_model: |-
-    211-216.231-238,261-264
-    221-228.241-244.271-27 4
+    211-216,231-238,261-264
+    221-228,241-244,271-274
   position: ill28-k56
   position_status: suggested
   bbox_px:
@@ -11730,12 +12988,18 @@ rows:
       text: "- 244.411 021 Torsion spring (five leaves) ...................- 1 211-216,231-238,261-264 -"
       continuation: up to Chassis No. 20-117 901 2 = 221-228,241-244,271-274
       min_conf: 371
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - bad_shape
+    claude_page:
+      key: "–"
+      part_no: 211 411 021
+      description: Torsion spring (five leaves)
+      more:
+      - up to Chassis No. 20 – 117 901
+      quantity: 1 | 2
+      type_and_model: 211-216,231-238,261-264 | 221-228,241-244,271-274
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -11743,6 +13007,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-13-02
   edition: vw-tpl-1963-08
   printed_page: 4-13
@@ -11755,16 +13020,16 @@ rows:
   part_no_norm: '211411023'
   description: Torsion spring (four leaves)
   quantity: '1'
-  applicability: up to Chassis No. 20 - 117 901
+  applicability: up to Chassis No. 20 – 117 901
   applicability_inline: false
   chassis_from:
   chassis_to:
-    printed: 20 - 117 901
+    printed: 20 – 117 901
     seq: 117901
     format: 20-NNN NNN
   chassis_ranges:
   option_codes: []
-  type_and_model: 211-216,231-238,261-264.
+  type_and_model: 211-216,231-238,261-264
   position: ill28-k56
   position_status: suggested
   bbox_px:
@@ -11813,6 +13078,15 @@ rows:
       text: "- 211 411 023 Torsion spring (four leaves) Levee cueesnuepess 1 211-216,231-238,261 264"
       continuation: up to Chassis No, 20-117 901 |
       min_conf: 370
+    claude_page:
+      key: "–"
+      part_no: 211 411 023
+      description: Torsion spring (four leaves)
+      more:
+      - up to Chassis No. 20 – 117 901
+      quantity: '1'
+      type_and_model: 211-216,231-238,261-264
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -11823,6 +13097,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-13-03
   edition: vw-tpl-1963-08
   printed_page: 4-13
@@ -11835,10 +13110,10 @@ rows:
   part_no_norm: '211411033'
   description: Torsion spring (nine leaves)
   quantity: '2'
-  applicability: from Chassis No. 20 - 117 902
+  applicability: from Chassis No. 20 – 117 902
   applicability_inline: false
   chassis_from:
-    printed: 20 - 117 902
+    printed: 20 – 117 902
     seq: 117902
     format: 20-NNN NNN
   chassis_to:
@@ -11895,6 +13170,15 @@ rows:
       text: 57-244. 411 033 Torsion spring (nine leaves) ..........-.-se088- 2 | er
       continuation: from Chassis No. 20-117 902 ae
       min_conf: 430
+    claude_page:
+      key: '57'
+      part_no: 211 411 033
+      description: Torsion spring (nine leaves)
+      more:
+      - from Chassis No. 20 – 117 902
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -11905,6 +13189,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-13-04
   edition: vw-tpl-1963-08
   printed_page: 4-13
@@ -11912,10 +13197,10 @@ rows:
   row_order: 4
   key: 58
   key_prefix:
-  marker: "•"
+  marker: "*"
   part_no: 111 411 151
   part_no_norm: '111411151'
-  description: Grub screw — Torsion spring mounting
+  description: Grub screw – Torsion spring mounting
   quantity: '6'
   applicability:
   applicability_inline: false
@@ -11972,11 +13257,17 @@ rows:
       text: 58 ¥411 411 151 Grub screw — Torsion spring mounting ......... 6
       continuation:
       min_conf: 360
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
+    claude_page:
+      key: '58'
+      part_no: "*111 411 151"
+      description: Grub screw – Torsion spring mounting
+      more: []
+      quantity: '6'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -11984,6 +13275,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-13-05
   edition: vw-tpl-1963-08
   printed_page: 4-13
@@ -11991,10 +13283,10 @@ rows:
   row_order: 5
   key: 59
   key_prefix:
-  marker:
+  marker: "*"
   part_no: 111 411 155
   part_no_norm: '111411155'
-  description: Nut - Grub screw
+  description: Nut – Grub screw
   quantity: '6'
   applicability:
   applicability_inline: false
@@ -12055,13 +13347,17 @@ rows:
         ,
         NN. . . .
       min_conf: 428
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  - third_reading_decided
+    claude_page:
+      key: '59'
+      part_no: "*111 411 155"
+      description: Nut – Grub screw
+      more: []
+      quantity: '6'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -12069,6 +13365,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-13-06
   edition: vw-tpl-1963-08
   printed_page: 4-13
@@ -12079,7 +13376,7 @@ rows:
   marker:
   part_no: 211 411 309
   part_no_norm: '211411309'
-  description: Stabilizer 18 mm dia
+  description: Stabilizer 18 mm dia.
   quantity: '1'
   applicability: from Chassis No. 216 000 001
   applicability_inline: false
@@ -12140,10 +13437,18 @@ rows:
       text: 60 211 411 309 Stabilizer 18 mm dia. .........--e cece ee eeeees 1 211-268
       continuation: from Chassis No. 216 000 001
       min_conf: 357
+    claude_page:
+      key: '60'
+      part_no: 211 411 309
+      description: Stabilizer 18 mm dia.
+      more:
+      - from Chassis No. 216 000 001
+      quantity: '1'
+      type_and_model: 211-268
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -12151,6 +13456,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-13-07
   edition: vw-tpl-1963-08
   printed_page: 4-13
@@ -12161,7 +13467,7 @@ rows:
   marker:
   part_no: 271 411 309
   part_no_norm: '271411309'
-  description: Stabilizer 16 mm dia
+  description: Stabilizer 16 mm dia.
   quantity: '1'
   applicability: from Chassis No. 216 000 001
   applicability_inline: false
@@ -12173,7 +13479,7 @@ rows:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: '271,274'
+  type_and_model: 271, 274
   position: ill28-k60
   position_status: suggested
   bbox_px:
@@ -12224,6 +13530,15 @@ rows:
       text: "- 271 411 309 Stabilizer 16 mm dia. .... 0.0.0.0. 2c sce eceeeneee 1 271, 274 2s"
       continuation: 'from Chassis No. 216 000 001 aoe:'
       min_conf: 369
+    claude_page:
+      key: "–"
+      part_no: 271 411 309
+      description: Stabilizer 16 mm dia.
+      more:
+      - from Chassis No. 216 000 001
+      quantity: '1'
+      type_and_model: 271, 274
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -12234,6 +13549,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-13-08
   edition: vw-tpl-1963-08
   printed_page: 4-13
@@ -12244,7 +13560,7 @@ rows:
   marker:
   part_no: 211 411 313
   part_no_norm: '211411313'
-  description: Rubber cushion, left Stabilizer
+  description: Rubber cushion, left – Stabilizer
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -12301,6 +13617,14 @@ rows:
       text: 61 211 411 313 Rubber cushion, left — Stabilizer ..............-, 1 211-268
       continuation: "—"
       min_conf: 355
+    claude_page:
+      key: '61'
+      part_no: 211 411 313
+      description: Rubber cushion, left – Stabilizer
+      more: []
+      quantity: '1'
+      type_and_model: 211-268
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -12311,6 +13635,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-13-09
   edition: vw-tpl-1963-08
   printed_page: 4-13
@@ -12321,7 +13646,7 @@ rows:
   marker:
   part_no: 271 411 313
   part_no_norm: '271411313'
-  description: Rubber cushion, left - Stabilizer
+  description: Rubber cushion, left – Stabilizer
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -12329,7 +13654,7 @@ rows:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: '271,274'
+  type_and_model: 271, 274
   position: ill28-k61
   position_status: suggested
   bbox_px:
@@ -12378,6 +13703,14 @@ rows:
       text: "~- , 271411313 Rubber cushion, left — Stabilizer ............... 1 271, 274"
       continuation:
       min_conf: 366
+    claude_page:
+      key: "–"
+      part_no: 271 411 313
+      description: Rubber cushion, left – Stabilizer
+      more: []
+      quantity: '1'
+      type_and_model: 271, 274
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -12388,6 +13721,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-13-10
   edition: vw-tpl-1963-08
   printed_page: 4-13
@@ -12398,7 +13732,7 @@ rows:
   marker:
   part_no: 211 411 314
   part_no_norm: '211411314'
-  description: Rubber cushion, right - Stabilizer
+  description: Rubber cushion, right – Stabilizer
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -12455,6 +13789,14 @@ rows:
       text: _ 211 411 314 Rubber cushion, right - Stabilizer .............. 1 211-268
       continuation:
       min_conf: 367
+    claude_page:
+      key: "–"
+      part_no: 211 411 314
+      description: Rubber cushion, right – Stabilizer
+      more: []
+      quantity: '1'
+      type_and_model: 211-268
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -12465,6 +13807,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-13-11
   edition: vw-tpl-1963-08
   printed_page: 4-13
@@ -12475,7 +13818,7 @@ rows:
   marker:
   part_no: 271 411 314
   part_no_norm: '271411314'
-  description: Rubber cushion, right - Stabilizer
+  description: Rubber cushion, right – Stabilizer
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -12483,7 +13826,7 @@ rows:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: '271,274'
+  type_and_model: 271, 274
   position: ill28-k61
   position_status: suggested
   bbox_px:
@@ -12532,6 +13875,14 @@ rows:
       text: "— 274: 611314 Rubber cushion, right — Stabilizer .............. 1 271,274"
       continuation:
       min_conf: 365
+    claude_page:
+      key: "–"
+      part_no: 271 411 314
+      description: Rubber cushion, right – Stabilizer
+      more: []
+      quantity: '1'
+      type_and_model: 271, 274
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -12542,6 +13893,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-13-12
   edition: vw-tpl-1963-08
   printed_page: 4-13
@@ -12609,6 +13961,14 @@ rows:
       text: 62 211 411 323 Spring retaining clip, large ........-..-0eeeeenes 2
       continuation: "—"
       min_conf: 356
+    claude_page:
+      key: '62'
+      part_no: 211 411 323
+      description: Spring retaining clip, large
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -12619,6 +13979,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-13-13
   edition: vw-tpl-1963-08
   printed_page: 4-13
@@ -12629,7 +13990,7 @@ rows:
   marker:
   part_no: 211 411 333
   part_no_norm: '211411333'
-  description: Spring clip - large, left - Stabilizer
+  description: Spring clip – large, left – Stabilizer
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -12686,6 +14047,14 @@ rows:
       text: Ne «63 211 411 333 Spring clip — large, left — Stabilizer .............. 1
       continuation:
       min_conf: 100
+    claude_page:
+      key: '63'
+      part_no: 211 411 333
+      description: Spring clip – large, left – Stabilizer
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -12696,6 +14065,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-13-14
   edition: vw-tpl-1963-08
   printed_page: 4-13
@@ -12706,9 +14076,9 @@ rows:
   marker:
   part_no: 211 411 334
   part_no_norm: '211411334'
-  description: Spring clip — large, right — Stabilizer
+  description: Spring clip – large, right – Stabilizer
   quantity: '1'
-  applicability: si
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -12763,10 +14133,17 @@ rows:
       text: a ~ 211 411 334 Spring clip — large, right — Stabilizer ............ 1
       continuation: si
       min_conf: 110
+    claude_page:
+      key: "–"
+      part_no: 211 411 334
+      description: Spring clip – large, right – Stabilizer
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -12774,6 +14151,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-13-15
   edition: vw-tpl-1963-08
   printed_page: 4-13
@@ -12784,9 +14162,9 @@ rows:
   marker:
   part_no: 211 411 337
   part_no_norm: '211411337'
-  description: Spring clip - small, left - Stabilizer
+  description: Spring clip – small, left – Stabilizer
   quantity: '1'
-  applicability: ",.,"
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -12841,6 +14219,14 @@ rows:
       text: z 64 211 411 337 Spring clip — small, left — Stabilizer .............. 1
       continuation:
       min_conf: 110
+    claude_page:
+      key: '64'
+      part_no: 211 411 337
+      description: Spring clip – small, left – Stabilizer
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -12851,6 +14237,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-13-16
   edition: vw-tpl-1963-08
   printed_page: 4-13
@@ -12861,11 +14248,9 @@ rows:
   marker:
   part_no: 211 411 338
   part_no_norm: '211411338'
-  description: Spring clip — small, right — Stabilizer
+  description: Spring clip – small, right – Stabilizer
   quantity: '1'
-  applicability: |-
-    ! GJ
-    Cl
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -12924,10 +14309,17 @@ rows:
       text: A - 211411338 Spring clip — small, right — Stabilizer ............. 1
       continuation: o
       min_conf: 114
+    claude_page:
+      key: "–"
+      part_no: 211 411 338
+      description: Spring clip – small, right – Stabilizer
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -12935,6 +14327,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-13-17
   edition: vw-tpl-1963-08
   printed_page: 4-13
@@ -12947,9 +14340,7 @@ rows:
   part_no_norm: '211411343'
   description: Plate, large
   quantity: '2'
-  applicability: |-
-    ,::,
-    i
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -13018,6 +14409,14 @@ rows:
         * g
         £ :
       min_conf: 126
+    claude_page:
+      key: '65'
+      part_no: 211 411 343
+      description: Plate, large
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -13028,6 +14427,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-13-18
   edition: vw-tpl-1963-08
   printed_page: 4-13
@@ -13038,7 +14438,7 @@ rows:
   marker:
   part_no: N 10 247 3
   part_no_norm: N102473
-  description: Bolt, hex. head M 8X35 DIN 933 galvanized
+  description: Bolt, hex. head M 8×35 DIN 933 galvanized
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -13095,6 +14495,14 @@ rows:
       text: a 66 N 102473 Bolt, hex. head M 8X35 DIN 933 galvanized .... 2
       continuation:
       min_conf: 107
+    claude_page:
+      key: '66'
+      part_no: N 10 247 3
+      description: Bolt, hex. head M 8×35 DIN 933 galvanized
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -13105,6 +14513,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-13-19
   edition: vw-tpl-1963-08
   printed_page: 4-13
@@ -13172,6 +14581,14 @@ rows:
       text: 67 N110083 Nut, hex. M8 DIN 934 galvanized .............. 2
       continuation:
       min_conf: 348
+    claude_page:
+      key: '67'
+      part_no: N 11 008 3
+      description: Nut, hex. M 8 DIN 934 galvanized
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -13182,6 +14599,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-13-20
   edition: vw-tpl-1963-08
   printed_page: 4-13
@@ -13249,6 +14667,14 @@ rows:
       text: 68 N 120082 Lock washer B 8 DIN 127 galvanized ............ 2
       continuation:
       min_conf: 349
+    claude_page:
+      key: '68'
+      part_no: N 12 008 2
+      description: Lock washer B 8 DIN 127 galvanized
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -13259,6 +14685,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-14-01
   edition: vw-tpl-1963-08
   printed_page: 4-14

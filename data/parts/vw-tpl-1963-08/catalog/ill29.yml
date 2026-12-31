@@ -470,12 +470,15 @@ rows:
   marker:
   part_no: 211 415 049
   part_no_norm: '211415049'
-  description: Steering gear, without steering drop arm (LHD
+  description: Steering gear, without steering drop arm (LHD)
   quantity: '1'
-  applicability: up lo Chassis No. 20 - 117 901
+  applicability: up to Chassis No. 20 – 117 901
   applicability_inline: false
   chassis_from:
   chassis_to:
+    printed: 20 – 117 901
+    seq: 117901
+    format: 20-NNN NNN
   chassis_ranges:
   option_codes: []
   type_and_model: 211-273
@@ -527,6 +530,15 @@ rows:
       text: "- 211 415 049 Steering gear, without steering drop arm (LHD) .. 1 211-273"
       continuation: up to Chassis No. 20-117 901
       min_conf: 370
+    claude_page:
+      key: "–"
+      part_no: 211 415 049
+      description: Steering gear, without steering drop arm (LHD)
+      more:
+      - up to Chassis No. 20 – 117 901
+      quantity: '1'
+      type_and_model: 211-273
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -537,6 +549,7 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-17-02
   edition: vw-tpl-1963-08
   printed_page: 4-17
@@ -549,10 +562,10 @@ rows:
   part_no_norm: 211415049A
   description: Steering gear, without steering drop arm (LHD)
   quantity: '1'
-  applicability: from Chassis No. 20 - 117 902
+  applicability: from Chassis No. 20 – 117 902
   applicability_inline: false
   chassis_from:
-    printed: 20 - 117 902
+    printed: 20 – 117 902
     seq: 117902
     format: 20-NNN NNN
   chassis_to:
@@ -607,6 +620,15 @@ rows:
       text: 1 211 415049A | Steering gear, without steering drop arm (LHD) .. 1 211-273
       continuation: from Chassis No. 20 ~ 117 902
       min_conf: 368
+    claude_page:
+      key: '1'
+      part_no: 211 415 049 A
+      description: Steering gear, without steering drop arm (LHD)
+      more:
+      - from Chassis No. 20 – 117 902
+      quantity: '1'
+      type_and_model: 211-273
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -617,6 +639,7 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-17-03
   edition: vw-tpl-1963-08
   printed_page: 4-17
@@ -627,20 +650,19 @@ rows:
   marker:
   part_no: 211 415 049 C
   part_no_norm: 211415049C
-  description: Steering gear, without steering drop arm (LHD)
+  description: Steering gear, without steering drop arm (LHD) with locking sleeve – Steering ignition lock
   quantity: '1'
-  applicability: |-
-    with locking sleeve - Steering ignition lock
-    from Chassis No. 20 - 117 902
+  applicability: from Chassis No. 20 – 117 902
   applicability_inline: false
   chassis_from:
-    printed: 20 - 117 902
+    printed: 20 – 117 902
     seq: 117902
     format: 20-NNN NNN
   chassis_to:
   chassis_ranges:
-  option_codes: []
-  type_and_model: 56/211-273
+  option_codes:
+  - M 56
+  type_and_model: M 56/211-273
   position: ill29-k1
   position_status: suggested
   bbox_px:
@@ -701,6 +723,15 @@ rows:
         with locking sleeve — Steering ignition lock
         from Chassis No. 20 — 117 902
       min_conf: 372
+    claude_page:
+      key: "–"
+      part_no: 211 415 049 C
+      description: Steering gear, without steering drop arm (LHD) with locking sleeve – Steering ignition lock
+      more:
+      - from Chassis No. 20 – 117 902
+      quantity: '1'
+      type_and_model: M 56/211-273
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -711,6 +742,7 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-17-04
   edition: vw-tpl-1963-08
   printed_page: 4-17
@@ -723,10 +755,10 @@ rows:
   part_no_norm: 214415049A
   description: Steering gear, without steering drop arm (RHD)
   quantity: '1'
-  applicability: from Chassis No. 20 - 117 902
+  applicability: from Chassis No. 20 – 117 902
   applicability_inline: false
   chassis_from:
-    printed: 20 - 117 902
+    printed: 20 – 117 902
     seq: 117902
     format: 20-NNN NNN
   chassis_to:
@@ -781,6 +813,15 @@ rows:
       text: "- 214 415 049A Steering gear, without steering drop arm (RHD) .. 214-274"
       continuation: from Chassis No. 20-117 902
       min_conf: 374
+    claude_page:
+      key: "–"
+      part_no: 214 415 049 A
+      description: Steering gear, without steering drop arm (RHD)
+      more:
+      - from Chassis No. 20 – 117 902
+      quantity: '1'
+      type_and_model: 214-274
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -791,6 +832,7 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-17-05
   edition: vw-tpl-1963-08
   printed_page: 4-17
@@ -801,9 +843,9 @@ rows:
   marker:
   part_no: 211 415 105 B
   part_no_norm: 211415105B
-  description: Case - Steering gear (LHD)
+  description: Case – Steering gear (LHD)
   quantity: '1'
-  applicability:
+  applicability: for steering gears 211 415 049/A/C
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -858,6 +900,15 @@ rows:
       text: 2 211 415105 B Case — Steering gear (LHD) 211-273
       continuation:
       min_conf: 372
+    claude_page:
+      key: '2'
+      part_no: 211 415 105 B
+      description: Case – Steering gear (LHD)
+      more:
+      - for steering gears 211 415 049/A/C
+      quantity: '1'
+      type_and_model: 211-273
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -868,7 +919,8 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
-- id: ill29-4-17-06
+  source: claude_page
+- id: ill29-4-17-07
   edition: vw-tpl-1963-08
   printed_page: 4-17
   pdf_page: 296
@@ -876,89 +928,11 @@ rows:
   key:
   key_prefix:
   marker:
-  part_no: 211 415 049 AC
-  part_no_norm: 211415049AC
-  description: A/C
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill29-k2
-  position_status: suggested
-  bbox_px:
-  - 781
-  - 1264
-  - 2430
-  - 1354
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 211 415 049
-      description: A/C
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: for steering gears 211 415 049/ A/C
-      continuation:
-      min_conf: 833
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 211 415 049AC
-      description:
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: for steering gears 211 415 049/A/C
-      continuation:
-      min_conf: 834
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: 211 415 049AC
-      description:
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: for steering gears 211 415 049/A/C
-      continuation:
-      min_conf: 834
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '4'
-  illustration: '29'
-  cross_edition: not_available
-- id: ill29-4-17-07
-  edition: vw-tpl-1963-08
-  printed_page: 4-17
-  pdf_page: 296
-  row_order: 7
-  key:
-  key_prefix:
-  marker:
   part_no: 214 415 105
   part_no_norm: '214415105'
-  description: Case - Steering gear (RHD)
+  description: Case – Steering gear (RHD)
   quantity: '1'
-  applicability:
+  applicability: for steering gears 214 415 049/A
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -1013,6 +987,15 @@ rows:
       text: "- 214 415105 Case — Steering gear (RHD) ................-. 214-274"
       continuation:
       min_conf: 372
+    claude_page:
+      key: "–"
+      part_no: 214 415 105
+      description: Case – Steering gear (RHD)
+      more:
+      - for steering gears 214 415 049/A
+      quantity: '1'
+      type_and_model: 214-274
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1023,94 +1006,18 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
-- id: ill29-4-17-08
-  edition: vw-tpl-1963-08
-  printed_page: 4-17
-  pdf_page: 296
-  row_order: 8
-  key:
-  key_prefix:
-  marker:
-  part_no: 214 415 049 A
-  part_no_norm: 214415049A
-  description:
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill29-k2
-  position_status: suggested
-  bbox_px:
-  - 782
-  - 1404
-  - 2430
-  - 1493
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 214 415 049A
-      description:
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: for slee•ring gea,rs 214 415 049/A
-      continuation:
-      min_conf: 833
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 214 415 049A
-      description:
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: for steering gears 214 415 049/A
-      continuation:
-      min_conf: 834
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: 214 415 049A
-      description:
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: for steering gears 214 415 049/A
-      continuation:
-      min_conf: 834
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '4'
-  illustration: '29'
-  cross_edition: not_available
+  source: claude_page
 - id: ill29-4-17-09
   edition: vw-tpl-1963-08
   printed_page: 4-17
   pdf_page: 296
-  row_order: 9
+  row_order: 7
   key: 3
   key_prefix:
   marker:
   part_no: 211 415 117
   part_no_norm: '211415117'
-  description: Oil plug M 10X
+  description: Oil plug M 10×1
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -1167,10 +1074,17 @@ rows:
       text: 3 211 415 117 Oil plug M 10X11... ec cee ee eee ees
       continuation:
       min_conf: 373
+    claude_page:
+      key: '3'
+      part_no: 211 415 117
+      description: Oil plug M 10×1
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1178,11 +1092,12 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-17-10
   edition: vw-tpl-1963-08
   printed_page: 4-17
   pdf_page: 296
-  row_order: 10
+  row_order: 8
   key: 4
   key_prefix:
   marker:
@@ -1245,6 +1160,14 @@ rows:
       text: 4 211 415 119 Bearing bush
       continuation:
       min_conf: 372
+    claude_page:
+      key: '4'
+      part_no: 211 415 119
+      description: Bearing bush
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1255,17 +1178,18 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-17-11
   edition: vw-tpl-1963-08
   printed_page: 4-17
   pdf_page: 296
-  row_order: 11
+  row_order: 9
   key: 5
   key_prefix:
   marker:
   part_no: N 14 907 1
   part_no_norm: N149071
-  description: Seal A 25X36X7 DIN 3760
+  description: Seal A 25×36×7 DIN 3760
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -1322,6 +1246,14 @@ rows:
       text: 5 N 14 907 1 Seal A 25367 DIN 3760
       continuation:
       min_conf: 372
+    claude_page:
+      key: '5'
+      part_no: N 14 907 1
+      description: Seal A 25×36×7 DIN 3760
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1332,17 +1264,18 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-17-12
   edition: vw-tpl-1963-08
   printed_page: 4-17
   pdf_page: 296
-  row_order: 12
+  row_order: 10
   key: 6
   key_prefix:
   marker:
   part_no: 211 415 129
   part_no_norm: '211415129'
-  description: Cover - Steering gear case (LHD)
+  description: Cover – Steering gear case (LHD)
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -1399,6 +1332,14 @@ rows:
       text: 6 211 415129 Cover — Steering gear case (LHD) 211-273
       continuation:
       min_conf: 374
+    claude_page:
+      key: '6'
+      part_no: 211 415 129
+      description: Cover – Steering gear case (LHD)
+      more: []
+      quantity: '1'
+      type_and_model: 211-273
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1409,17 +1350,18 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-17-13
   edition: vw-tpl-1963-08
   printed_page: 4-17
   pdf_page: 296
-  row_order: 13
+  row_order: 11
   key:
   key_prefix:
   marker:
   part_no: 214 415 129
   part_no_norm: '214415129'
-  description: Cover - Steering gear case (RHD)
+  description: Cover – Steering gear case (RHD)
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -1476,6 +1418,14 @@ rows:
       text: "- 214 415129 Cover — Steering gear case (RHD) 214-274"
       continuation:
       min_conf: 373
+    claude_page:
+      key: "–"
+      part_no: 214 415 129
+      description: Cover – Steering gear case (RHD)
+      more: []
+      quantity: '1'
+      type_and_model: 214-274
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1486,17 +1436,18 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-17-14
   edition: vw-tpl-1963-08
   printed_page: 4-17
   pdf_page: 296
-  row_order: 14
+  row_order: 12
   key:
   key_prefix:
   marker:
   part_no: 211 415 131 A
   part_no_norm: 211415131A
-  description: Cover - Steering gear case (Ate)
+  description: Cover – Steering gear case (Ate)
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -1553,10 +1504,17 @@ rows:
       text: "- 211 415131 A Cover ~ Steering gear case (Ate)"
       continuation:
       min_conf: 375
+    claude_page:
+      key: "–"
+      part_no: 211 415 131 A
+      description: Cover – Steering gear case (Ate)
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1564,22 +1522,28 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-17-15
   edition: vw-tpl-1963-08
   printed_page: 4-17
   pdf_page: 296
-  row_order: 15
+  row_order: 13
   key: 7
   key_prefix:
   marker:
   part_no: 211 415 135 A
   part_no_norm: 211415135A
-  description: Gasket - Steering gear cases 211415105 B and
+  description: Gasket – Steering gear cases 211 415 105 B and 214 415 105
   quantity: '1'
-  applicability:
+  applicability: |-
+    up to Chassis No. 374 810
+    and Ate-Steerings
   applicability_inline: false
   chassis_from:
   chassis_to:
+    printed: 374 810
+    seq: 374810
+    format: 6-digit
   chassis_ranges:
   option_codes: []
   type_and_model:
@@ -1631,6 +1595,16 @@ rows:
       text: 7 211 415135A Gasket — Steering gear cases 211415 105B and
       continuation:
       min_conf: 372
+    claude_page:
+      key: '7'
+      part_no: 211 415 135 A
+      description: Gasket – Steering gear cases 211 415 105 B and 214 415 105
+      more:
+      - up to Chassis No. 374 810
+      - and Ate-Steerings
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1641,99 +1615,20 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
-- id: ill29-4-17-16
-  edition: vw-tpl-1963-08
-  printed_page: 4-17
-  pdf_page: 296
-  row_order: 16
-  key:
-  key_prefix:
-  marker:
-  part_no: 214 415 105
-  part_no_norm: '214415105'
-  description:
-  quantity:
-  applicability: up to Chassis No. 374 810
-  applicability_inline: true
-  chassis_from:
-  chassis_to:
-    printed: 374 810
-    seq: 374810
-    format: 6-digit
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill29-k7
-  position_status: suggested
-  bbox_px:
-  - 783
-  - 2233
-  - 2430
-  - 2367
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 214 415 105
-      description:
-      quantity:
-      applicability: up to Chassis No. 374 810
-      applicability_inline: true
-      type_and_model:
-      text: 214 415 105 up to Chassis No. 374 810
-      continuation: and Ale-Steerings
-      min_conf: 842
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 214 415 105
-      description:
-      quantity:
-      applicability: up to Chassis No. 374 810
-      applicability_inline: true
-      type_and_model:
-      text: 214 415 105 up to Chassis No. 374 810
-      continuation: and Ate-Steerings
-      min_conf: 842
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: 214 415 105
-      description:
-      quantity:
-      applicability: up to Chassis No. 374 810
-      applicability_inline: true
-      type_and_model:
-      text: 214 415 105 up to Chassis No. 374 810
-      continuation: and Ate-Steerings
-      min_conf: 843
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '4'
-  illustration: '29'
-  cross_edition: not_available
+  source: claude_page
 - id: ill29-4-17-17
   edition: vw-tpl-1963-08
   printed_page: 4-17
   pdf_page: 296
-  row_order: 17
+  row_order: 14
   key: 8
   key_prefix:
   marker: "*"
   part_no: 111 415 143
   part_no_norm: '111415143'
-  description: Adjusting screw up to Steering gear No. 605
+  description: Adjusting screw
   quantity: '1'
-  applicability:
+  applicability: up to Steering gear No. 605 616
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -1788,13 +1683,18 @@ rows:
       text: 8 | *411 415 143 Adjusting screw up to Steering gear No. 605 616
       continuation:
       min_conf: 375
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  - third_reading_decided
+    claude_page:
+      key: '8'
+      part_no: "*111 415 143"
+      description: Adjusting screw
+      more:
+      - up to Steering gear No. 605 616
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1802,22 +1702,20 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-17-18
   edition: vw-tpl-1963-08
   printed_page: 4-17
   pdf_page: 296
-  row_order: 18
+  row_order: 15
   key:
   key_prefix:
   marker:
   part_no: 211 415 143
   part_no_norm: '211415143'
-  description: Adjusting screw (Ate)
+  description: Adjusting screw (Ate) and from Steering gear No. 605 617
   quantity: '1'
-  applicability: |-
-    and from Steering gear No. 605 617
-    >,
-    . C
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -1878,6 +1776,15 @@ rows:
       text: "- 211 415 143 Adjusting screw (Ate) ......... 5 cece eee e renee"
       continuation: and from Steering gear No. 605 617
       min_conf: 375
+    claude_page:
+      key: "–"
+      part_no: 211 415 143
+      description: Adjusting screw (Ate)
+      more:
+      - and from Steering gear No. 605 617
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1888,19 +1795,20 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-17-19
   edition: vw-tpl-1963-08
   printed_page: 4-17
   pdf_page: 296
-  row_order: 19
+  row_order: 16
   key: 9
   key_prefix:
   marker:
   part_no: N 11 162 1
   part_no_norm: N111621
-  description: Nut, hex. M 12X1.5 DIN 936
+  description: Nut, hex. M 12×1.5 DIN 936
   quantity: '1'
-  applicability: Cl
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -1955,6 +1863,14 @@ rows:
       text: 9 N 11 162 1 Nut, hex. M 12X1.5 DIN 936 ......... ce ee ener
       continuation:
       min_conf: 375
+    claude_page:
+      key: '9'
+      part_no: N 11 162 1
+      description: Nut, hex. M 12×1.5 DIN 936
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1965,11 +1881,12 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-17-20
   edition: vw-tpl-1963-08
   printed_page: 4-17
   pdf_page: 296
-  row_order: 20
+  row_order: 17
   key: 10
   key_prefix:
   marker:
@@ -1977,13 +1894,13 @@ rows:
   part_no_norm: N120091
   description: Lock washer A 8 DIN 127
   quantity: '2'
-  applicability: 'a:'
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: ".,v-."
+  type_and_model:
   position: ill29-k10
   position_status: suggested
   bbox_px:
@@ -2007,10 +1924,17 @@ rows:
       continuation: 'a: .,v-.'
       min_conf: 120
     tesseract:
+    claude_page:
+      key: '10'
+      part_no: N 12 009 1
+      description: Lock washer A 8 DIN 127
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
-  confidence: needs checking
-  confidence_reasons:
-  - only_text_layer
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2018,11 +1942,508 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
-- id: ill29-4-17-21
+  source: claude_page
+- id: ill29-4-17-22
+  edition: vw-tpl-1963-08
+  printed_page: 4-17
+  pdf_page: 296
+  row_order: 18
+  key:
+  key_prefix:
+  marker:
+  part_no: N 10 240 1
+  part_no_norm: N102401
+  description: Bolt, hex. head M 8×20 DIN 933
+  quantity: '1'
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill29-k10
+  position_status: suggested
+  bbox_px:
+  - 336
+  - 2817
+  - 2430
+  - 2912
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: N102401
+      description: Bolt, hex. head M 8X20 DIN 933
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N102401 Bolt, hex. head M 8X20 DIN 933 ............. .
+      continuation:
+      min_conf: 603
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 10 240 1
+      description: Bolt, hex. head M 8X20 DIN 933
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- N 10 240 1 Bolt, hex. head M 8X20 DIN 933 ............-- 1"
+      continuation:
+      min_conf: 375
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 10 240 1
+      description: Bolt, hex. head M 8X20 DIN 933
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- N 10 240 1 Bolt, hex. head M 8X20 DIN 933"
+      continuation:
+      min_conf: 375
+    claude_page:
+      key: "–"
+      part_no: N 10 240 1
+      description: Bolt, hex. head M 8×20 DIN 933
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '4'
+  illustration: '29'
+  cross_edition: not_available
+  source: claude_page
+- id: ill29-4-17-23
+  edition: vw-tpl-1963-08
+  printed_page: 4-17
+  pdf_page: 296
+  row_order: 19
+  key: 11
+  key_prefix:
+  marker:
+  part_no: N 10 243 1
+  part_no_norm: N102431
+  description: Bolt, hex. head M 8×28 S DIN 933
+  quantity: '1'
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill29-k11
+  position_status: suggested
+  bbox_px:
+  - 318
+  - 2920
+  - 2430
+  - 3016
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key: 11
+      key_prefix:
+      marker:
+      part_no: N 10 2431
+      description: Bolt, hex. head M 8X28 S DIN 933
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 11 N 10 2431 Bolt, hex. head M 8X28 S DIN 933 .......... ..
+      continuation:
+      min_conf: 363
+    tesseract:
+      key: 11
+      key_prefix:
+      marker:
+      part_no: N 10 243 1
+      description: Bolt, hex. head M 8X28 S DIN 933
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 11 N 10 243 1 Bolt, hex. head M 8X28 S DIN 933 ..........-- 1
+      continuation:
+      min_conf: 363
+    third:
+      key: 11
+      key_prefix:
+      marker:
+      part_no: N 10 243 1
+      description: Bolt, hex. head M 8X28 S DIN 933
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 11 N 10 243 1 Bolt, hex. head M 8X28 S DIN 933
+      continuation:
+      min_conf: 363
+    claude_page:
+      key: '11'
+      part_no: N 10 243 1
+      description: Bolt, hex. head M 8×28 S DIN 933
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '4'
+  illustration: '29'
+  cross_edition: not_available
+  source: claude_page
+- id: ill29-4-17-24
+  edition: vw-tpl-1963-08
+  printed_page: 4-17
+  pdf_page: 296
+  row_order: 20
+  key:
+  key_prefix:
+  marker:
+  part_no: N 10 247 3
+  part_no_norm: N102473
+  description: Bolt, hex. head M 8×35 DIN 933 galvanized
+  quantity: '1'
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill29-k11
+  position_status: suggested
+  bbox_px:
+  - 336
+  - 3024
+  - 2430
+  - 3116
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 10 247 3
+      description: Bolt, hex. head M 8X35 DIN 933 galvanized
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 10 247 3 Bolt, hex. head M 8X35 DIN 933 galvanized ....
+      continuation:
+      min_conf: 534
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 10 247 3
+      description: Bolt, hex. head M 8X35 DIN 933 galvanized
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- N 10 247 3 Bolt, hex. head M 8X35 DIN 933 galvanized .... 1"
+      continuation:
+      min_conf: 376
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 10 247 3
+      description: Bolt, hex. head M 8X35 DIN 933 galvanized
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- N 10 247 3 Bolt, hex. head M 8X35 DIN 933 galvanized ...."
+      continuation:
+      min_conf: 376
+    claude_page:
+      key: "–"
+      part_no: N 10 247 3
+      description: Bolt, hex. head M 8×35 DIN 933 galvanized
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '4'
+  illustration: '29'
+  cross_edition: not_available
+  source: claude_page
+- id: ill29-4-17-06
   edition: vw-tpl-1963-08
   printed_page: 4-17
   pdf_page: 296
   row_order: 21
+  key:
+  key_prefix:
+  marker:
+  part_no: 211 415 049 AC
+  part_no_norm: 211415049AC
+  description: A/C
+  quantity:
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill29-k11
+  position_status: suggested
+  bbox_px:
+  - 781
+  - 1264
+  - 2430
+  - 1354
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 415 049
+      description: A/C
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: for steering gears 211 415 049/ A/C
+      continuation:
+      min_conf: 833
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 415 049AC
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: for steering gears 211 415 049/A/C
+      continuation:
+      min_conf: 834
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 415 049AC
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: for steering gears 211 415 049/A/C
+      continuation:
+      min_conf: 834
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons:
+  - third_reading_decided
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '4'
+  illustration: '29'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
+- id: ill29-4-17-08
+  edition: vw-tpl-1963-08
+  printed_page: 4-17
+  pdf_page: 296
+  row_order: 22
+  key:
+  key_prefix:
+  marker:
+  part_no: 214 415 049 A
+  part_no_norm: 214415049A
+  description:
+  quantity:
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill29-k11
+  position_status: suggested
+  bbox_px:
+  - 782
+  - 1404
+  - 2430
+  - 1493
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214 415 049A
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: for slee•ring gea,rs 214 415 049/A
+      continuation:
+      min_conf: 833
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214 415 049A
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: for steering gears 214 415 049/A
+      continuation:
+      min_conf: 834
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214 415 049A
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: for steering gears 214 415 049/A
+      continuation:
+      min_conf: 834
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '4'
+  illustration: '29'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
+- id: ill29-4-17-16
+  edition: vw-tpl-1963-08
+  printed_page: 4-17
+  pdf_page: 296
+  row_order: 23
+  key:
+  key_prefix:
+  marker:
+  part_no: 214 415 105
+  part_no_norm: '214415105'
+  description:
+  quantity:
+  applicability: up to Chassis No. 374 810
+  applicability_inline: true
+  chassis_from:
+  chassis_to:
+    printed: 374 810
+    seq: 374810
+    format: 6-digit
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill29-k11
+  position_status: suggested
+  bbox_px:
+  - 783
+  - 2233
+  - 2430
+  - 2367
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214 415 105
+      description:
+      quantity:
+      applicability: up to Chassis No. 374 810
+      applicability_inline: true
+      type_and_model:
+      text: 214 415 105 up to Chassis No. 374 810
+      continuation: and Ale-Steerings
+      min_conf: 842
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214 415 105
+      description:
+      quantity:
+      applicability: up to Chassis No. 374 810
+      applicability_inline: true
+      type_and_model:
+      text: 214 415 105 up to Chassis No. 374 810
+      continuation: and Ate-Steerings
+      min_conf: 842
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 214 415 105
+      description:
+      quantity:
+      applicability: up to Chassis No. 374 810
+      applicability_inline: true
+      type_and_model:
+      text: 214 415 105 up to Chassis No. 374 810
+      continuation: and Ate-Steerings
+      min_conf: 843
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '4'
+  illustration: '29'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
+- id: ill29-4-17-21
+  edition: vw-tpl-1963-08
+  printed_page: 4-17
+  pdf_page: 296
+  row_order: 24
   key: 10
   key_prefix:
   marker:
@@ -2084,237 +2505,7 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
-- id: ill29-4-17-22
-  edition: vw-tpl-1963-08
-  printed_page: 4-17
-  pdf_page: 296
-  row_order: 22
-  key:
-  key_prefix:
-  marker:
-  part_no: N 10 240 1
-  part_no_norm: N102401
-  description: Bolt, hex. head M 8X20 DIN 933
-  quantity: '1'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill29-k10
-  position_status: suggested
-  bbox_px:
-  - 336
-  - 2817
-  - 2430
-  - 2912
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: N102401
-      description: Bolt, hex. head M 8X20 DIN 933
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: N102401 Bolt, hex. head M 8X20 DIN 933 ............. .
-      continuation:
-      min_conf: 603
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: N 10 240 1
-      description: Bolt, hex. head M 8X20 DIN 933
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: "- N 10 240 1 Bolt, hex. head M 8X20 DIN 933 ............-- 1"
-      continuation:
-      min_conf: 375
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: N 10 240 1
-      description: Bolt, hex. head M 8X20 DIN 933
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: "- N 10 240 1 Bolt, hex. head M 8X20 DIN 933"
-      continuation:
-      min_conf: 375
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '4'
-  illustration: '29'
-  cross_edition: not_available
-- id: ill29-4-17-23
-  edition: vw-tpl-1963-08
-  printed_page: 4-17
-  pdf_page: 296
-  row_order: 23
-  key: 11
-  key_prefix:
-  marker:
-  part_no: N 10 243 1
-  part_no_norm: N102431
-  description: Bolt, hex. head M 8X28 S DIN 933
-  quantity: '1'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill29-k11
-  position_status: suggested
-  bbox_px:
-  - 318
-  - 2920
-  - 2430
-  - 3016
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 11
-      key_prefix:
-      marker:
-      part_no: N 10 2431
-      description: Bolt, hex. head M 8X28 S DIN 933
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 11 N 10 2431 Bolt, hex. head M 8X28 S DIN 933 .......... ..
-      continuation:
-      min_conf: 363
-    tesseract:
-      key: 11
-      key_prefix:
-      marker:
-      part_no: N 10 243 1
-      description: Bolt, hex. head M 8X28 S DIN 933
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 11 N 10 243 1 Bolt, hex. head M 8X28 S DIN 933 ..........-- 1
-      continuation:
-      min_conf: 363
-    third:
-      key: 11
-      key_prefix:
-      marker:
-      part_no: N 10 243 1
-      description: Bolt, hex. head M 8X28 S DIN 933
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 11 N 10 243 1 Bolt, hex. head M 8X28 S DIN 933
-      continuation:
-      min_conf: 363
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '4'
-  illustration: '29'
-  cross_edition: not_available
-- id: ill29-4-17-24
-  edition: vw-tpl-1963-08
-  printed_page: 4-17
-  pdf_page: 296
-  row_order: 24
-  key:
-  key_prefix:
-  marker:
-  part_no: N 10 247 3
-  part_no_norm: N102473
-  description: Bolt, hex. head M 8X35 DIN 933 galvanized
-  quantity: '1'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill29-k11
-  position_status: suggested
-  bbox_px:
-  - 336
-  - 3024
-  - 2430
-  - 3116
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: N 10 247 3
-      description: Bolt, hex. head M 8X35 DIN 933 galvanized
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: N 10 247 3 Bolt, hex. head M 8X35 DIN 933 galvanized ....
-      continuation:
-      min_conf: 534
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: N 10 247 3
-      description: Bolt, hex. head M 8X35 DIN 933 galvanized
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: "- N 10 247 3 Bolt, hex. head M 8X35 DIN 933 galvanized .... 1"
-      continuation:
-      min_conf: 376
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: N 10 247 3
-      description: Bolt, hex. head M 8X35 DIN 933 galvanized
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: "- N 10 247 3 Bolt, hex. head M 8X35 DIN 933 galvanized ...."
-      continuation:
-      min_conf: 376
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '4'
-  illustration: '29'
-  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill29-4-18-01
   edition: vw-tpl-1963-08
   printed_page: 4-18
@@ -2325,7 +2516,7 @@ rows:
   marker:
   part_no: N 13 809 1
   part_no_norm: N138091
-  description: Washer C 8X 14 DIN 7603
+  description: Washer C 8×14 DIN 7603
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -2382,6 +2573,14 @@ rows:
       text: 12 N 13 809 1 Washer C 8X14 DIN 7603 ........0...02-.0025. 2
       continuation:
       min_conf: 270
+    claude_page:
+      key: '12'
+      part_no: N 13 809 1
+      description: Washer C 8×14 DIN 7603
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2392,6 +2591,7 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-18-02
   edition: vw-tpl-1963-08
   printed_page: 4-18
@@ -2402,7 +2602,7 @@ rows:
   marker:
   part_no: N 10 340 1
   part_no_norm: N103401
-  description: Bolt, hex. head M 8X40 DIN 931
+  description: Bolt, hex. head M 8×40 DIN 931
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -2459,6 +2659,14 @@ rows:
       text: 13 N 10 340 1 Bolt, hax. head M 8X40 DIN 931 .............. 2
       continuation:
       min_conf: 269
+    claude_page:
+      key: '13'
+      part_no: N 10 340 1
+      description: Bolt, hex. head M 8×40 DIN 931
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2469,6 +2677,7 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-18-03
   edition: vw-tpl-1963-08
   printed_page: 4-18
@@ -2479,7 +2688,7 @@ rows:
   marker:
   part_no: 211 415 151 A
   part_no_norm: 211415151A
-  description: Bracket - Steering gear
+  description: Bracket – Steering gear
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -2536,6 +2745,14 @@ rows:
       text: 14 211 415151A | Bracket — Sfeering gear ........... 0. cece eaes 1
       continuation:
       min_conf: 269
+    claude_page:
+      key: '14'
+      part_no: 211 415 151 A
+      description: Bracket – Steering gear
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2546,6 +2763,7 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-18-04
   edition: vw-tpl-1963-08
   printed_page: 4-18
@@ -2613,6 +2831,14 @@ rows:
       text: 15 N 12 010 2 Lock washer B 10 DIN 127 galvanized .......... 5
       continuation:
       min_conf: 268
+    claude_page:
+      key: '15'
+      part_no: N 12 010 2
+      description: Lock washer B 10 DIN 127 galvanized
+      more: []
+      quantity: '5'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2623,6 +2849,7 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-18-05
   edition: vw-tpl-1963-08
   printed_page: 4-18
@@ -2633,7 +2860,7 @@ rows:
   marker:
   part_no: N 10 253 2
   part_no_norm: N102532
-  description: Bolt, hex. head M 10X22 DIN 933 galvanized
+  description: Bolt, hex. head M 10×22 DIN 933 galvanized
   quantity: '5'
   applicability:
   applicability_inline: false
@@ -2690,6 +2917,14 @@ rows:
       text: 16 N 10 253 2 Bolt, hex. head M 10X22 DIN 933 galvanized .. 5
       continuation:
       min_conf: 269
+    claude_page:
+      key: '16'
+      part_no: N 10 253 2
+      description: Bolt, hex. head M 10×22 DIN 933 galvanized
+      more: []
+      quantity: '5'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2700,6 +2935,7 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-18-06
   edition: vw-tpl-1963-08
   printed_page: 4-18
@@ -2710,9 +2946,9 @@ rows:
   marker:
   part_no: N 10 440 1
   part_no_norm: N104401
-  description: Bolt, hex. head AM 10X40 DIN 931
+  description: Bolt, hex. head AM 10×40 DIN 931 – Steering gear mounting
   quantity: '2'
-  applicability: Steering gear mounting
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -2767,6 +3003,14 @@ rows:
       text: 17 N 10 440 1 Bolt, hex. head AM 1040 DIN 931 - .......... 2
       continuation: Steering gear mounting
       min_conf: 269
+    claude_page:
+      key: '17'
+      part_no: N 10 440 1
+      description: Bolt, hex. head AM 10×40 DIN 931 – Steering gear mounting
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2777,6 +3021,7 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-18-07
   edition: vw-tpl-1963-08
   printed_page: 4-18
@@ -2787,7 +3032,7 @@ rows:
   marker:
   part_no: 211 415 159
   part_no_norm: '211415159'
-  description: Lock plate Steering gear mounting
+  description: Lock plate – Steering gear mounting
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -2844,6 +3089,14 @@ rows:
       text: 18 211 415159 Lock plate — Steering gear mounting ........... 1
       continuation:
       min_conf: 269
+    claude_page:
+      key: '18'
+      part_no: 211 415 159
+      description: Lock plate – Steering gear mounting
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2854,6 +3107,7 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-18-08
   edition: vw-tpl-1963-08
   printed_page: 4-18
@@ -2921,6 +3175,14 @@ rows:
       text: 19 211 415 161 SY oT | | a ra 1
       continuation:
       min_conf: 269
+    claude_page:
+      key: '19'
+      part_no: 211 415 161
+      description: Spacer
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2931,6 +3193,7 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-18-09
   edition: vw-tpl-1963-08
   printed_page: 4-18
@@ -2939,8 +3202,8 @@ rows:
   key:
   key_prefix:
   marker:
-  part_no: 211 415 163
-  part_no_norm: '211415163'
+  part_no: 211 415 163 A
+  part_no_norm: 211415163A
   description: End cover with guide tube (Ate)
   quantity: '1'
   applicability:
@@ -2998,10 +3261,17 @@ rows:
       text: "- 211415163 A] End cover with guide tube (Ate) .............4. 1"
       continuation:
       min_conf: 277
+    claude_page:
+      key: "–"
+      part_no: 211 415 163 A
+      description: End cover with guide tube (Ate)
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3009,6 +3279,7 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-18-10
   edition: vw-tpl-1963-08
   printed_page: 4-18
@@ -3076,6 +3347,14 @@ rows:
       text: 20 211 415163B{ End cover with quide tube .................06. 1
       continuation:
       min_conf: 269
+    claude_page:
+      key: '20'
+      part_no: 211 415 163 B
+      description: End cover with guide tube
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3086,6 +3365,7 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-18-11
   edition: vw-tpl-1963-08
   printed_page: 4-18
@@ -3153,6 +3433,14 @@ rows:
       text: 21 211 415 169 Cable clip for steering gear ...............000, 1
       continuation:
       min_conf: 265
+    claude_page:
+      key: '21'
+      part_no: 211 415 169
+      description: Cable clip for steering gear
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3163,6 +3451,7 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-18-12
   edition: vw-tpl-1963-08
   printed_page: 4-18
@@ -3230,6 +3519,14 @@ rows:
       text: 22 211 415 171 Shim O.f mm oo... ce eee eee nes x
       continuation:
       min_conf: 269
+    claude_page:
+      key: '22'
+      part_no: 211 415 171
+      description: Shim 0.1 mm
+      more: []
+      quantity: "×"
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3240,6 +3537,7 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-18-13
   edition: vw-tpl-1963-08
   printed_page: 4-18
@@ -3307,6 +3605,14 @@ rows:
       text: "~ 211 415 173 Shim 0.1425 mm ....... 00.02 cece ee ee eters x"
       continuation:
       min_conf: 279
+    claude_page:
+      key: "–"
+      part_no: 211 415 173
+      description: Shim 0.125 mm
+      more: []
+      quantity: "×"
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3317,6 +3623,7 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-18-14
   edition: vw-tpl-1963-08
   printed_page: 4-18
@@ -3384,6 +3691,14 @@ rows:
       text: "- 211 415175 Shim O15 mm ... 2... ee eee x"
       continuation:
       min_conf: 279
+    claude_page:
+      key: "–"
+      part_no: 211 415 175
+      description: Shim 0.15 mm
+      more: []
+      quantity: "×"
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3394,6 +3709,7 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-18-15
   edition: vw-tpl-1963-08
   printed_page: 4-18
@@ -3461,6 +3777,14 @@ rows:
       text: "- 211 415 177 Shim 0.3 mm oo... ee ee eee eres x"
       continuation:
       min_conf: 279
+    claude_page:
+      key: "–"
+      part_no: 211 415 177
+      description: Shim 0.3 mm
+      more: []
+      quantity: "×"
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3471,6 +3795,7 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-18-16
   edition: vw-tpl-1963-08
   printed_page: 4-18
@@ -3538,6 +3863,14 @@ rows:
       text: "- 211 415 181 Shim 0.05 mm (Afe) 0.2.0... 2.0.0... cece eee eee x"
       continuation:
       min_conf: 278
+    claude_page:
+      key: "–"
+      part_no: 211 415 181
+      description: Shim 0.05 mm (Ate)
+      more: []
+      quantity: "×"
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3548,6 +3881,7 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-18-17
   edition: vw-tpl-1963-08
   printed_page: 4-18
@@ -3615,6 +3949,14 @@ rows:
       text: "- 211 415 183 Shim 0.3 mm (Ate) ........ 00.0.0 eee eee eee x"
       continuation:
       min_conf: 277
+    claude_page:
+      key: "–"
+      part_no: 211 415 183
+      description: Shim 0.3 mm (Ate)
+      more: []
+      quantity: "×"
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3625,6 +3967,7 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-18-18
   edition: vw-tpl-1963-08
   printed_page: 4-18
@@ -3635,7 +3978,7 @@ rows:
   marker:
   part_no: N 10 216 7
   part_no_norm: N102167
-  description: Bolt, hex. head M 6X 18 DIN 933
+  description: Bolt, hex. head M 6×18 DIN 933
   quantity: '4'
   applicability:
   applicability_inline: false
@@ -3692,6 +4035,14 @@ rows:
       text: 23 N 10 2167 Bolt, hex. head M 6X18 DIN 933 ........ sacs 4
       continuation:
       min_conf: 267
+    claude_page:
+      key: '23'
+      part_no: N 10 216 7
+      description: Bolt, hex. head M 6×18 DIN 933
+      more: []
+      quantity: '4'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3702,6 +4053,7 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-18-19
   edition: vw-tpl-1963-08
   printed_page: 4-18
@@ -3712,7 +4064,7 @@ rows:
   marker:
   part_no: N 13 804 2
   part_no_norm: N138042
-  description: Gasket A 6X 10 DIN 7603
+  description: Gasket A 6×10 DIN 7603
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -3769,6 +4121,14 @@ rows:
       text: 24 N 13 804 2 Gasket A 6X10 DIN 7603 ...................0.. 2
       continuation:
       min_conf: 269
+    claude_page:
+      key: '24'
+      part_no: N 13 804 2
+      description: Gasket A 6×10 DIN 7603
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3779,6 +4139,7 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-18-20
   edition: vw-tpl-1963-08
   printed_page: 4-18
@@ -3791,7 +4152,7 @@ rows:
   part_no_norm: 211415205D
   description: Steering worm
   quantity: '1'
-  applicability:
+  applicability: for steering gears 211 415 049 and 214 415 049 A
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -3846,6 +4207,15 @@ rows:
       text: "- 211415 205D | Steering worm ...... cece cee eee ce eee eens 1"
       continuation:
       min_conf: 279
+    claude_page:
+      key: "–"
+      part_no: 211 415 205 D
+      description: Steering worm
+      more:
+      - for steering gears 211 415 049 and 214 415 049 A
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3856,11 +4226,99 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
-- id: ill29-4-18-21
+  source: claude_page
+- id: ill29-4-18-22
   edition: vw-tpl-1963-08
   printed_page: 4-18
   pdf_page: 297
   row_order: 21
+  key: 25
+  key_prefix:
+  marker:
+  part_no: 211 415 205 E
+  part_no_norm: 211415205E
+  description: Steering worm
+  quantity: '1'
+  applicability: for steering gears 211 415 049 A/C and 214 415 049
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill29-k25
+  position_status: suggested
+  bbox_px:
+  - 223
+  - 2971
+  - 2421
+  - 3060
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key: 25
+      key_prefix:
+      marker:
+      part_no: 211 415 205 E
+      description: Steering worm
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 25 211 415 205 E Steering worm . . . . . . . . . . . . . . . . . . .......... .
+      continuation:
+      min_conf: 270
+    tesseract:
+      key: 25
+      key_prefix:
+      marker:
+      part_no: 211 415 205 E
+      description: Steering worm ee ee a ed
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 25 211 415 205 E Steering worm ee ee a ed 1
+      continuation:
+      min_conf: 270
+    third:
+      key: 25
+      key_prefix:
+      marker:
+      part_no: 211415 205E
+      description: "|} Steering worm"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 25 211415 205E |} Steering worm .......... 200. c cee eee eee 1
+      continuation:
+      min_conf: 271
+    claude_page:
+      key: '25'
+      part_no: 211 415 205 E
+      description: Steering worm
+      more:
+      - for steering gears 211 415 049 A/C and 214 415 049
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '4'
+  illustration: '29'
+  cross_edition: not_available
+  source: claude_page
+- id: ill29-4-18-21
+  edition: vw-tpl-1963-08
+  printed_page: 4-18
+  pdf_page: 297
+  row_order: 22
   key:
   key_prefix:
   marker:
@@ -3875,7 +4333,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill29-k24
+  position: ill29-k25
   position_status: suggested
   bbox_px:
   - 683
@@ -3933,83 +4391,7 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
-- id: ill29-4-18-22
-  edition: vw-tpl-1963-08
-  printed_page: 4-18
-  pdf_page: 297
-  row_order: 22
-  key: 25
-  key_prefix:
-  marker:
-  part_no: 211 415 205 E
-  part_no_norm: 211415205E
-  description: Steering worm
-  quantity: '1'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill29-k25
-  position_status: suggested
-  bbox_px:
-  - 223
-  - 2971
-  - 2421
-  - 3060
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 25
-      key_prefix:
-      marker:
-      part_no: 211 415 205 E
-      description: Steering worm
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 25 211 415 205 E Steering worm . . . . . . . . . . . . . . . . . . .......... .
-      continuation:
-      min_conf: 270
-    tesseract:
-      key: 25
-      key_prefix:
-      marker:
-      part_no: 211 415 205 E
-      description: Steering worm ee ee a ed
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 25 211 415 205 E Steering worm ee ee a ed 1
-      continuation:
-      min_conf: 270
-    third:
-      key: 25
-      key_prefix:
-      marker:
-      part_no: 211415 205E
-      description: "|} Steering worm"
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 25 211415 205E |} Steering worm .......... 200. c cee eee eee 1
-      continuation:
-      min_conf: 271
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '4'
-  illustration: '29'
-  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill29-4-18-23
   edition: vw-tpl-1963-08
   printed_page: 4-18
@@ -4087,6 +4469,7 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill29-4-19-01
   edition: vw-tpl-1963-08
   printed_page: 4-19
@@ -8327,20 +8710,20 @@ rows:
   key: 59
   key_prefix:
   marker:
-  part_no: 211 415 741
-  part_no_norm: '211415741'
+  part_no: 211 415 741 C
+  part_no_norm: 211415741C
   description: Swing lever (LHD)
-  quantity:
-  applicability: from Chassis No. 20- 117 902
+  quantity: '1'
+  applicability: from Chassis No. 20 – 117 902
   applicability_inline: false
   chassis_from:
-    printed: 20- 117 902
+    printed: 20 – 117 902
     seq: 117902
     format: 20-NNN NNN
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: 211-273
+  type_and_model: 211–273
   position: ill29-k59
   position_status: suggested
   bbox_px:
@@ -8389,10 +8772,18 @@ rows:
       text: 59-211 415741 Swing lever (LHD) ..........cccceeecceeseceee 1 214-273
       continuation: from Chassis No. 20 ~— 117 902
       min_conf: 332
+    claude_page:
+      key: '59'
+      part_no: 211 415 741 C
+      description: Swing lever (LHD)
+      more:
+      - from Chassis No. 20 – 117 902
+      quantity: '1'
+      type_and_model: 211–273
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -8400,6 +8791,7 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-22-02
   edition: vw-tpl-1963-08
   printed_page: 4-22
@@ -8412,16 +8804,16 @@ rows:
   part_no_norm: 214415741B
   description: Swing lever (RHD)
   quantity: '1'
-  applicability: "· from Chassis No. 20- 117 902"
+  applicability: from Chassis No. 20 – 117 902
   applicability_inline: false
   chassis_from:
-    printed: 20- 117 902
+    printed: 20 – 117 902
     seq: 117902
     format: 20-NNN NNN
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: 214-274
+  type_and_model: 214–274
   position: ill29-k59
   position_status: suggested
   bbox_px:
@@ -8470,6 +8862,15 @@ rows:
       text: "- 214415 741B Swing lever (RHD) ...............00ce eee e eens 1 214-274"
       continuation: "- from Chassis No. 20 — 117 902"
       min_conf: 272
+    claude_page:
+      key: "–"
+      part_no: 214 415 741 B
+      description: Swing lever (RHD)
+      more:
+      - from Chassis No. 20 – 117 902
+      quantity: '1'
+      type_and_model: 214–274
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8480,6 +8881,7 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-22-03
   edition: vw-tpl-1963-08
   printed_page: 4-22
@@ -8551,6 +8953,15 @@ rows:
       text: "~ 211 415747A Bolt, hex. head for swing lever Leveseveceeeeens x"
       continuation: up to Chassis No. 215 190 000
       min_conf: 266
+    claude_page:
+      key: "–"
+      part_no: 211 415 747 A
+      description: Bolt, hex. head for swing lever
+      more:
+      - up to Chassis No. 215 190 000
+      quantity: "×"
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8561,6 +8972,7 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-22-04
   edition: vw-tpl-1963-08
   printed_page: 4-22
@@ -8571,11 +8983,15 @@ rows:
   marker:
   part_no: N 10 142 1
   part_no_norm: N101421
-  description: Bolt, hex. head M 12 X 1.5 X 50 DIN 960
+  description: Bolt, hex. head M 12×1.5×50 DIN 960
   quantity: '1'
-  applicability: from Chassis No, 216 000 001
+  applicability: from Chassis No. 216 000 001
   applicability_inline: false
   chassis_from:
+    printed: 216 000 001
+    seq:
+    format: 9-digit
+    note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
   chassis_to:
   chassis_ranges:
   option_codes: []
@@ -8628,6 +9044,15 @@ rows:
       text: 60 N101421 Bolt, hex. head M 12X1.5X50 DIN 960 .......... 1 | |
       continuation: "— from Chassis No, 216 Q00 001"
       min_conf: 237
+    claude_page:
+      key: '60'
+      part_no: N 10 142 1
+      description: Bolt, hex. head M 12×1.5×50 DIN 960
+      more:
+      - from Chassis No. 216 000 001
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8638,6 +9063,7 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-22-05
   edition: vw-tpl-1963-08
   printed_page: 4-22
@@ -8648,7 +9074,7 @@ rows:
   marker:
   part_no: 211 415 749
   part_no_norm: '211415749'
-  description: Gasket - Protection cap
+  description: Gasket – Protection cap
   quantity: '1'
   applicability: from Chassis No. 216 000 001
   applicability_inline: false
@@ -8709,6 +9135,15 @@ rows:
       text: '61 211: 415749 Gasket — Protection cap ..........-2000ceeeeaes 1'
       continuation: "| from Chassis No. 216 000 001"
       min_conf: 226
+    claude_page:
+      key: '61'
+      part_no: 211 415 749
+      description: Gasket – Protection cap
+      more:
+      - from Chassis No. 216 000 001
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8719,6 +9154,7 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-22-06
   edition: vw-tpl-1963-08
   printed_page: 4-22
@@ -8737,7 +9173,7 @@ rows:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: "—"
+  type_and_model:
   position: ill29-k62
   position_status: suggested
   bbox_px:
@@ -8786,11 +9222,17 @@ rows:
       text: ": 62 UIAIS751 Lock plate 0... cee eee cece eee ee eneeeenee 2 | | —"
       continuation:
       min_conf: 203
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
+    claude_page:
+      key: '62'
+      part_no: 211 415 751
+      description: Lock plate
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -8798,6 +9240,7 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-22-07
   edition: vw-tpl-1963-08
   printed_page: 4-22
@@ -8865,6 +9308,14 @@ rows:
       text: 7 63 211 415753 | Sealing washer for swing lever . sites veeees wae 1
       continuation:
       min_conf: 209
+    claude_page:
+      key: '63'
+      part_no: 211 415 753
+      description: Sealing washer for swing lever
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8875,6 +9326,7 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-22-08
   edition: vw-tpl-1963-08
   printed_page: 4-22
@@ -8888,7 +9340,7 @@ rows:
   description: Protection cap
   quantity: '1'
   applicability: up to Chassis No. 215 190 000
-  applicability_inline: true
+  applicability_inline: false
   chassis_from:
   chassis_to:
     printed: 215 190 000
@@ -8946,6 +9398,15 @@ rows:
       text: ". 211 415755 Protection cap up to Chassis No. 215190000 ..... 1 ae"
       continuation:
       min_conf: 271
+    claude_page:
+      key: "–"
+      part_no: 211 415 755
+      description: Protection cap
+      more:
+      - up to Chassis No. 215 190 000
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8956,6 +9417,7 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-22-09
   edition: vw-tpl-1963-08
   printed_page: 4-22
@@ -8969,7 +9431,7 @@ rows:
   description: Protection cap
   quantity: '1'
   applicability: from Chassis No. 216 000 001
-  applicability_inline: true
+  applicability_inline: false
   chassis_from:
     printed: 216 000 001
     seq:
@@ -9027,6 +9489,15 @@ rows:
       text: ". ” 211415755 A — Protection cap from Chassis No. 216 000 O01 .:... 1"
       continuation:
       min_conf: 195
+    claude_page:
+      key: '64'
+      part_no: 211 415 755 A
+      description: Protection cap
+      more:
+      - from Chassis No. 216 000 001
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9037,6 +9508,7 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-22-10
   edition: vw-tpl-1963-08
   printed_page: 4-22
@@ -9049,9 +9521,12 @@ rows:
   part_no_norm: '211415757'
   description: Lock washer for swing lever
   quantity: '1'
-  applicability: from Chassi15 No. 267 605
+  applicability: from Chassis No. 267 605
   applicability_inline: false
   chassis_from:
+    printed: 267 605
+    seq: 267605
+    format: 6-digit
   chassis_to:
   chassis_ranges:
   option_codes: []
@@ -9112,11 +9587,18 @@ rows:
         (241-415 801 Tie rod, left... .cccccccccccceucccuuvcenesecee 14
         . up to Chassis No. 20 — 117 901
       min_conf: 254
-  disagreements:
-  - applicability
-  confidence: needs checking
-  confidence_reasons:
-  - applicability_differs
+    claude_page:
+      key: "–"
+      part_no: 211 415 757
+      description: Lock washer for swing lever
+      more:
+      - from Chassis No. 267 605
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9124,6 +9606,7 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-22-11
   edition: vw-tpl-1963-08
   printed_page: 4-22
@@ -9136,11 +9619,11 @@ rows:
   part_no_norm: '211415801'
   description: Tie rod, left
   quantity: '1'
-  applicability: up to Chassis No. 20 - 117 901
+  applicability: up to Chassis No. 20 – 117 901
   applicability_inline: false
   chassis_from:
   chassis_to:
-    printed: 20 - 117 901
+    printed: 20 – 117 901
     seq: 117901
     format: 20-NNN NNN
   chassis_ranges:
@@ -9181,6 +9664,15 @@ rows:
       text: "“= 211 415 801 Tie rod, left... 2.00... cece eee eeeeeeenneeeees 1"
       continuation: up to Chassis No. 20 — 117 901
       min_conf: 250
+    claude_page:
+      key: "–"
+      part_no: 211 415 801
+      description: Tie rod, left
+      more:
+      - up to Chassis No. 20 – 117 901
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9191,6 +9683,7 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-22-12
   edition: vw-tpl-1963-08
   printed_page: 4-22
@@ -9203,10 +9696,10 @@ rows:
   part_no_norm: 211415801D
   description: Tie rod, left (adjustable)
   quantity: '1'
-  applicability: from Chassis No. 20 - 117 902
+  applicability: from Chassis No. 20 – 117 902
   applicability_inline: false
   chassis_from:
-    printed: 20 - 117 902
+    printed: 20 – 117 902
     seq: 117902
     format: 20-NNN NNN
   chassis_to:
@@ -9269,6 +9762,15 @@ rows:
       - 1949
       - 303
       - 2050
+    claude_page:
+      key: '65'
+      part_no: 211 415 801 D
+      description: Tie rod, left (adjustable)
+      more:
+      - from Chassis No. 20 – 117 902
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9279,6 +9781,7 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-22-13
   edition: vw-tpl-1963-08
   printed_page: 4-22
@@ -9287,15 +9790,15 @@ rows:
   key:
   key_prefix:
   marker:
-  part_no: 241 415 802
-  part_no_norm: '241415802'
+  part_no: 211 415 802
+  part_no_norm: '211415802'
   description: Tie rod, right (adjustable)
   quantity: '1'
-  applicability: up to Chassis No. 20 - 117 901
+  applicability: up to Chassis No. 20 – 117 901
   applicability_inline: false
   chassis_from:
   chassis_to:
-    printed: 20 - 117 901
+    printed: 20 – 117 901
     seq: 117901
     format: 20-NNN NNN
   chassis_ranges:
@@ -9349,10 +9852,18 @@ rows:
       text: "= 241415802 Tie rod, right (adjustable) ...........secceeeeee 1"
       continuation: up to Chassis No. 20-117 901
       min_conf: 268
+    claude_page:
+      key: "–"
+      part_no: 211 415 802
+      description: Tie rod, right (adjustable)
+      more:
+      - up to Chassis No. 20 – 117 901
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9360,6 +9871,7 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-22-14
   edition: vw-tpl-1963-08
   printed_page: 4-22
@@ -9372,10 +9884,10 @@ rows:
   part_no_norm: 211415802D
   description: Tie rod, right
   quantity: '1'
-  applicability: from Chassis No. 20 - 117 902
+  applicability: from Chassis No. 20 – 117 902
   applicability_inline: false
   chassis_from:
-    printed: 20 - 117 902
+    printed: 20 – 117 902
     seq: 117902
     format: 20-NNN NNN
   chassis_to:
@@ -9430,6 +9942,15 @@ rows:
       text: 66 «= - 211. 415802D_— Tie rod, right ........ccccececececceeveeeesee 1
       continuation: a from Chassis No. 20 — 117 902
       min_conf: 255
+    claude_page:
+      key: '66'
+      part_no: 211 415 802 D
+      description: Tie rod, right
+      more:
+      - from Chassis No. 20 – 117 902
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9440,6 +9961,7 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-22-15
   edition: vw-tpl-1963-08
   printed_page: 4-22
@@ -9452,11 +9974,11 @@ rows:
   part_no_norm: '211415811'
   description: Tie rod end, left-hand thread
   quantity: '1'
-  applicability: up to Chassis No. 20 - 117 901
+  applicability: up to Chassis No. 20 – 117 901
   applicability_inline: false
   chassis_from:
   chassis_to:
-    printed: 20 - 117 901
+    printed: 20 – 117 901
     seq: 117901
     format: 20-NNN NNN
   chassis_ranges:
@@ -9510,10 +10032,18 @@ rows:
       text: "- 211 415 811 Tie rod end, left-hand thread Le ceeneceuvevenecs 1"
       continuation: up to Chassis No, 20— 117 901
       min_conf: 263
+    claude_page:
+      key: "–"
+      part_no: 211 415 811
+      description: Tie rod end, left-hand thread
+      more:
+      - up to Chassis No. 20 – 117 901
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9521,6 +10051,7 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-22-16
   edition: vw-tpl-1963-08
   printed_page: 4-22
@@ -9533,13 +10064,12 @@ rows:
   part_no_norm: '131415811'
   description: Tie rod end, left-hand thread
   quantity: '1'
-  applicability: from Chassis No. 20 117 902
+  applicability: from Chassis No. 20 – 117 902
   applicability_inline: false
   chassis_from:
-    printed: 20 117 902
-    seq:
-    format: 8-digit
-    note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
+    printed: 20 – 117 902
+    seq: 117902
+    format: 20-NNN NNN
   chassis_to:
   chassis_ranges:
   option_codes: []
@@ -9592,6 +10122,15 @@ rows:
       text: 67 131415811 Tie rod end, left-hand thread .............0008. 0 1 .
       continuation: a from Chassis No. 20 — 117 902
       min_conf: 247
+    claude_page:
+      key: '67'
+      part_no: 131 415 811
+      description: Tie rod end, left-hand thread
+      more:
+      - from Chassis No. 20 – 117 902
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9602,6 +10141,7 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-22-17
   edition: vw-tpl-1963-08
   printed_page: 4-22
@@ -9614,10 +10154,13 @@ rows:
   part_no_norm: '211415812'
   description: Tie rod end, right-hand thread
   quantity: '1'
-  applicability: up lo Chassis No. 20 - 117 901
+  applicability: up to Chassis No. 20 – 117 901
   applicability_inline: false
   chassis_from:
   chassis_to:
+    printed: 20 – 117 901
+    seq: 117901
+    format: 20-NNN NNN
   chassis_ranges:
   option_codes: []
   type_and_model:
@@ -9669,6 +10212,15 @@ rows:
       text: 7 - 211 415 812 Tie rod and, right-hand thread ......... veceeae 1
       continuation: up to Chassis No. 20 — 117 901
       min_conf: 234
+    claude_page:
+      key: "–"
+      part_no: 211 415 812
+      description: Tie rod end, right-hand thread
+      more:
+      - up to Chassis No. 20 – 117 901
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9679,6 +10231,7 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-22-18
   edition: vw-tpl-1963-08
   printed_page: 4-22
@@ -9691,13 +10244,12 @@ rows:
   part_no_norm: '131415812'
   description: Tie rod end, right-hand thread
   quantity: '1'
-  applicability: from Chassis No. 20 117 902
+  applicability: from Chassis No. 20 – 117 902
   applicability_inline: false
   chassis_from:
-    printed: 20 117 902
-    seq:
-    format: 8-digit
-    note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
+    printed: 20 – 117 902
+    seq: 117902
+    format: 20-NNN NNN
   chassis_to:
   chassis_ranges:
   option_codes: []
@@ -9750,6 +10302,15 @@ rows:
       text: 68 a 131415812 Tie rod end, right-hand thread ................ 1
       continuation: from Chassis No. 20 — 117 902
       min_conf: 249
+    claude_page:
+      key: '68'
+      part_no: 131 415 812
+      description: Tie rod end, right-hand thread
+      more:
+      - from Chassis No. 20 – 117 902
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9760,6 +10321,7 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-22-19
   edition: vw-tpl-1963-08
   printed_page: 4-22
@@ -9770,7 +10332,7 @@ rows:
   marker:
   part_no: 111 415 841 A
   part_no_norm: 111415841A
-  description: Clamp 18 mm dia
+  description: Clamp 18 mm dia.
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -9827,6 +10389,14 @@ rows:
       text: "\"69 = -111.415 841A - Clamp 18mmdia. ..........0...cccceeeeeeeeee 2"
       continuation:
       min_conf: 254
+    claude_page:
+      key: '69'
+      part_no: 111 415 841 A
+      description: Clamp 18 mm dia.
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9837,6 +10407,7 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-23-01
   edition: vw-tpl-1963-08
   printed_page: 4-23
@@ -9847,7 +10418,7 @@ rows:
   marker:
   part_no: N 10 171 1
   part_no_norm: N101711
-  description: Bolt, hex. head M 8X1X32 DIN 960
+  description: Bolt, hex. head M 8×1×32 DIN 960
   quantity: '3'
   applicability:
   applicability_inline: false
@@ -9855,7 +10426,7 @@ rows:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: '7'
+  type_and_model:
   position: ill29-k70
   position_status: suggested
   bbox_px:
@@ -9904,6 +10475,14 @@ rows:
       text: 70 N 101711 Bolt, hex. head M 8x32 DIN 960 ............ 3 S
       continuation:
       min_conf: 372
+    claude_page:
+      key: '70'
+      part_no: N 10 171 1
+      description: Bolt, hex. head M 8×1×32 DIN 960
+      more: []
+      quantity: '3'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9914,6 +10493,7 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-23-02
   edition: vw-tpl-1963-08
   printed_page: 4-23
@@ -9932,7 +10512,7 @@ rows:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: ae
+  type_and_model:
   position: ill29-k71
   position_status: suggested
   bbox_px:
@@ -9983,6 +10563,14 @@ rows:
       text: 71 —--N 120091 Lock washer AB DIN 127 .....cccccecceeeceene 3 —_ we
       continuation: ":"
       min_conf: 388
+    claude_page:
+      key: '71'
+      part_no: N 12 009 1
+      description: Lock washer A 8 DIN 127
+      more: []
+      quantity: '3'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9993,6 +10581,7 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-23-03
   edition: vw-tpl-1963-08
   printed_page: 4-23
@@ -10003,7 +10592,7 @@ rows:
   marker:
   part_no: N 11 018 2
   part_no_norm: N110182
-  description: Nut, hex. M 8X1 DIN 934 0.0
+  description: Nut, hex. M 8×1 DIN 934
   quantity: '3'
   applicability:
   applicability_inline: false
@@ -10060,6 +10649,14 @@ rows:
       text: 72 N 110182 Nut, hex, M 8X1 DIN 934 2.0... 3
       continuation:
       min_conf: 376
+    claude_page:
+      key: '72'
+      part_no: N 11 018 2
+      description: Nut, hex. M 8×1 DIN 934
+      more: []
+      quantity: '3'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10070,6 +10667,7 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-23-04
   edition: vw-tpl-1963-08
   printed_page: 4-23
@@ -10080,9 +10678,9 @@ rows:
   marker:
   part_no: N 11 165 3
   part_no_norm: N111653
-  description: Nut, hex. - Tie rod M 18X 1.5 DIN 936
+  description: Nut, hex. – Tie rod M 18×1.5 DIN 936 (with left-hand thread)
   quantity: '2'
-  applicability: "(with left-hand thread)"
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -10137,6 +10735,14 @@ rows:
       text: "- §N111653 Nut, hex. — Tie rod M 1ax15 DIN 936 .......... 2"
       continuation: "(with left-hand thread)"
       min_conf: 382
+    claude_page:
+      key: "–"
+      part_no: N 11 165 3
+      description: Nut, hex. – Tie rod M 18×1.5 DIN 936 (with left-hand thread)
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10147,6 +10753,7 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-23-05
   edition: vw-tpl-1963-08
   printed_page: 4-23
@@ -10157,9 +10764,9 @@ rows:
   marker:
   part_no: N 11 165 2
   part_no_norm: N111652
-  description: Nut, hex. - Tie rod M 18X1.5 DIN 936
+  description: Nut, hex. – Tie rod M 18×1.5 DIN 936 (with right-hand thread)
   quantity: '1'
-  applicability: "(with right-hand thread)"
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -10214,6 +10821,14 @@ rows:
       text: ". N 111652 Nut, hex. ~ Tie rod M 18X14.5 DIN 936 ........-. 1"
       continuation: "; ; . (with right-hand thread)"
       min_conf: 372
+    claude_page:
+      key: "–"
+      part_no: N 11 165 2
+      description: Nut, hex. – Tie rod M 18×1.5 DIN 936 (with right-hand thread)
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10224,6 +10839,7 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-23-06
   edition: vw-tpl-1963-08
   printed_page: 4-23
@@ -10236,13 +10852,13 @@ rows:
   part_no_norm: 111415835A
   description: Dust seal
   quantity: '6'
-  applicability: NS
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: ".."
+  type_and_model:
   position: ill29-k72
   position_status: suggested
   bbox_px:
@@ -10291,6 +10907,14 @@ rows:
       text: "- 111415835A Dustseal 0.2.0... ccc cece e cece e eae e cues 6"
       continuation: "—"
       min_conf: 384
+    claude_page:
+      key: "–"
+      part_no: 111 415 835 A
+      description: Dust seal
+      more: []
+      quantity: '6'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10301,6 +10925,7 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-23-07
   edition: vw-tpl-1963-08
   printed_page: 4-23
@@ -10311,7 +10936,7 @@ rows:
   marker:
   part_no: 113 415 835
   part_no_norm: '113415835'
-  description: Dust seal for mafotenance-free tie rod ends
+  description: Dust seal for maintenance-free tie rod ends
   quantity: '6'
   applicability:
   applicability_inline: false
@@ -10368,6 +10993,14 @@ rows:
       text: 73 113 415 835 Dust seal for maintenance-free tie rod ends ..... 6
       continuation:
       min_conf: 373
+    claude_page:
+      key: '73'
+      part_no: 113 415 835
+      description: Dust seal for maintenance-free tie rod ends
+      more: []
+      quantity: '6'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10378,6 +11011,7 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-23-08
   edition: vw-tpl-1963-08
   printed_page: 4-23
@@ -10388,7 +11022,7 @@ rows:
   marker:
   part_no: 111 415 837
   part_no_norm: '111415837'
-  description: Retaining ring 27 mm dia. - Dust seal 113 415 835
+  description: Retaining ring 27 mm dia. – Dust seal 113 415 835
   quantity: '6'
   applicability:
   applicability_inline: false
@@ -10445,6 +11079,14 @@ rows:
       text: 74. = 111 415 837 Retaining ring 27 mm dia. — Dust seal 113415835 6
       continuation:
       min_conf: 384
+    claude_page:
+      key: '74'
+      part_no: 111 415 837
+      description: Retaining ring 27 mm dia. – Dust seal 113 415 835
+      more: []
+      quantity: '6'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10455,6 +11097,7 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-23-09
   edition: vw-tpl-1963-08
   printed_page: 4-23
@@ -10465,7 +11108,7 @@ rows:
   marker:
   part_no: 113 415 837
   part_no_norm: '113415837'
-  description: Retaining ring 8.2 mm dia. - Dust seal
+  description: Retaining ring 8.2 mm dia. – Dust seal
   quantity: '6'
   applicability:
   applicability_inline: false
@@ -10522,6 +11165,14 @@ rows:
       text: a = 113 415 837 © Retaining ring 8.2 mm dia. ~ Dust seal .......... 6
       continuation:
       min_conf: 28
+    claude_page:
+      key: "–"
+      part_no: 113 415 837
+      description: Retaining ring 8.2 mm dia. – Dust seal
+      more: []
+      quantity: '6'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10532,6 +11183,7 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-23-10
   edition: vw-tpl-1963-08
   printed_page: 4-23
@@ -10542,13 +11194,13 @@ rows:
   marker:
   part_no: 211 415 841
   part_no_norm: '211415841'
-  description: Taper ring - Tie rod 211415802
+  description: Taper ring – Tie rod 211 415 802
   quantity: '3'
-  applicability: up to Chassis No. 20 - 117 901
+  applicability: up to Chassis No. 20 – 117 901
   applicability_inline: false
   chassis_from:
   chassis_to:
-    printed: 20 - 117 901
+    printed: 20 – 117 901
     seq: 117901
     format: 20-NNN NNN
   chassis_ranges:
@@ -10602,6 +11254,15 @@ rows:
       text: "- 241-445 841 Taper ring ~ Tie rod 211 415802 ...............3"
       continuation: up to Chassis No. 20 — 117 901
       min_conf: 384
+    claude_page:
+      key: "–"
+      part_no: 211 415 841
+      description: Taper ring – Tie rod 211 415 802
+      more:
+      - up to Chassis No. 20 – 117 901
+      quantity: '3'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10612,6 +11273,7 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-23-11
   edition: vw-tpl-1963-08
   printed_page: 4-23
@@ -10624,10 +11286,13 @@ rows:
   part_no_norm: '211415851'
   description: Lock plate
   quantity: '3'
-  applicability: up to Chassis No. 20 ~ 117 901
+  applicability: up to Chassis No. 20 – 117 901
   applicability_inline: false
   chassis_from:
   chassis_to:
+    printed: 20 – 117 901
+    seq: 117901
+    format: 20-NNN NNN
   chassis_ranges:
   option_codes: []
   type_and_model:
@@ -10679,10 +11344,18 @@ rows:
       text: "—- 241415851 —s Lock plate 00.00... ccceeeeeveeceeteeeeeeeee 3"
       continuation: up to Chassis No. 20 ~ 117 901
       min_conf: 383
+    claude_page:
+      key: "–"
+      part_no: 211 415 851
+      description: Lock plate
+      more:
+      - up to Chassis No. 20 – 117 901
+      quantity: '3'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -10690,6 +11363,7 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-23-12
   edition: vw-tpl-1963-08
   printed_page: 4-23
@@ -10700,7 +11374,7 @@ rows:
   marker:
   part_no: N 18 515 1
   part_no_norm: N185151
-  description: Grease nipple A
+  description: Grease nipple A 6
   quantity: '6'
   applicability:
   applicability_inline: false
@@ -10757,6 +11431,14 @@ rows:
       text: "~ N185151 Grease nipple A 6 Locucevececaeeceseteucneecs 6"
       continuation:
       min_conf: 382
+    claude_page:
+      key: "–"
+      part_no: N 18 515 1
+      description: Grease nipple A 6
+      more: []
+      quantity: '6'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10767,6 +11449,7 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-23-13
   edition: vw-tpl-1963-08
   printed_page: 4-23
@@ -10777,7 +11460,7 @@ rows:
   marker:
   part_no: N 18 516 1
   part_no_norm: N185161
-  description: Grease nipple A
+  description: Grease nipple A 8
   quantity: '5'
   applicability:
   applicability_inline: false
@@ -10834,6 +11517,14 @@ rows:
       text: "- -N185161 Grease nipple A 8B ......... cece ccc e eee eee eee OS"
       continuation:
       min_conf: 382
+    claude_page:
+      key: "–"
+      part_no: N 18 516 1
+      description: Grease nipple A 8
+      more: []
+      quantity: '5'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10844,6 +11535,7 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-23-14
   edition: vw-tpl-1963-08
   printed_page: 4-23
@@ -10854,7 +11546,7 @@ rows:
   marker:
   part_no: N 18 511 2
   part_no_norm: N185112
-  description: Grease nipple C
+  description: Grease nipple C 8
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -10911,6 +11603,14 @@ rows:
       text: "— oo N 18 5112 Grease nipple C 8 ...........cceeeeceeceeeeee 2"
       continuation:
       min_conf: 106
+    claude_page:
+      key: "–"
+      part_no: N 18 511 2
+      description: Grease nipple C 8
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10921,6 +11621,7 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-23-15
   edition: vw-tpl-1963-08
   printed_page: 4-23
@@ -10931,7 +11632,7 @@ rows:
   marker:
   part_no: N 11 210 1
   part_no_norm: N112101
-  description: Nut, slotted, M 10X 1 DIN 937
+  description: Nut, slotted, M 10×1 DIN 937
   quantity: '6'
   applicability:
   applicability_inline: false
@@ -10939,7 +11640,7 @@ rows:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: "‘"
+  type_and_model:
   position: ill29-k75
   position_status: suggested
   bbox_px:
@@ -10988,6 +11689,14 @@ rows:
       text: 75 N 11 2101 Nut, slotted, M 10X1 DIN 937 2.0... 2. ec 6 .
       continuation:
       min_conf: 370
+    claude_page:
+      key: '75'
+      part_no: N 11 210 1
+      description: Nut, slotted, M 10×1 DIN 937
+      more: []
+      quantity: '6'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10998,6 +11707,7 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-23-16
   edition: vw-tpl-1963-08
   printed_page: 4-23
@@ -11008,7 +11718,7 @@ rows:
   marker:
   part_no: N 12 522 1
   part_no_norm: N125221
-  description: Cotter pin 2X22 DIN
+  description: Cotter pin 2×22 DIN 94
   quantity: '6'
   applicability:
   applicability_inline: false
@@ -11065,6 +11775,14 @@ rows:
       text: "\"76 =N1252241 Cotter pin 2X22 DIN 94 .........ccceeeeeeeees = 6"
       continuation:
       min_conf: 356
+    claude_page:
+      key: '76'
+      part_no: N 12 522 1
+      description: Cotter pin 2×22 DIN 94
+      more: []
+      quantity: '6'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -11075,6 +11793,7 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-23-17
   edition: vw-tpl-1963-08
   printed_page: 4-23
@@ -11142,6 +11861,14 @@ rows:
       text: 77 211415901 F Steering damper ...... 6... ccc eee ec cecee sees 1
       continuation:
       min_conf: 367
+    claude_page:
+      key: '77'
+      part_no: 211 415 901 F
+      description: Steering damper
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -11152,6 +11879,7 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-23-18
   edition: vw-tpl-1963-08
   printed_page: 4-23
@@ -11162,7 +11890,7 @@ rows:
   marker:
   part_no: 211 415 907 B
   part_no_norm: 211415907B
-  description: Grommet - Steering damper 211 415 901/B/F
+  description: Grommet – Steering damper 211 415 901/B/F
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -11219,6 +11947,14 @@ rows:
       text: 78 211 415907B Grommet — Steering damper 211 415 901/B/F .... 2
       continuation:
       min_conf: 366
+    claude_page:
+      key: '78'
+      part_no: 211 415 907 B
+      description: Grommet – Steering damper 211 415 901/B/F
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -11229,6 +11965,7 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-23-19
   edition: vw-tpl-1963-08
   printed_page: 4-23
@@ -11239,7 +11976,7 @@ rows:
   marker:
   part_no: 211 415 907 C
   part_no_norm: 211415907C
-  description: Grommet - Steering damper 211 415 901 A/C
+  description: Grommet – Steering damper 211 415 901 A/C
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -11247,7 +11984,7 @@ rows:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: ro
+  type_and_model:
   position: ill29-k78
   position_status: suggested
   bbox_px:
@@ -11296,6 +12033,14 @@ rows:
       text: "- 211415907 C = Grommet — Steering damper 211415901 A/C... 2"
       continuation:
       min_conf: 378
+    claude_page:
+      key: "–"
+      part_no: 211 415 907 C
+      description: Grommet – Steering damper 211 415 901 A/C
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -11306,6 +12051,7 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-23-20
   edition: vw-tpl-1963-08
   printed_page: 4-23
@@ -11316,7 +12062,7 @@ rows:
   marker:
   part_no: 211 415 909
   part_no_norm: '211415909'
-  description: Bush - Grommet
+  description: Bush – Grommet
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -11373,6 +12119,14 @@ rows:
       text: 79 241415909 Bush - Grommet ............. see eae Cr 2
       continuation:
       min_conf: 362
+    claude_page:
+      key: '79'
+      part_no: 211 415 909
+      description: Bush – Grommet
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -11383,6 +12137,7 @@ rows:
   main_group: '4'
   illustration: '29'
   cross_edition: not_available
+  source: claude_page
 - id: ill29-4-24-01
   edition: vw-tpl-1963-08
   printed_page: 4-24
