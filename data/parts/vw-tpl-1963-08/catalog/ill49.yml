@@ -838,14 +838,6 @@ rows:
   chassis_from:
   chassis_to:
   chassis_ranges:
-  - text: from Engine No.HO 000 001 up to HO 183 372
-    quantity: '1'
-    chassis_from:
-    chassis_to:
-  - text: from Engine No. HO 183 373
-    quantity: '1'
-    chassis_from:
-    chassis_to:
   option_codes:
   - M620
   type_and_model: M620
@@ -1093,9 +1085,6 @@ rows:
   applicability_inline: false
   chassis_from:
   chassis_to:
-    printed: 3 399 999
-    seq: 3399999
-    format: 7-digit
   chassis_ranges:
   option_codes: []
   type_and_model: anes “
@@ -1178,17 +1167,6 @@ rows:
   chassis_from:
   chassis_to:
   chassis_ranges:
-  - text: from Engine No. 3 400 000 up to 8 964 971
-    quantity: '1'
-    chassis_from:
-    chassis_to:
-      printed: 8 964 971
-      seq: 8964971
-      format: 7-digit
-  - text: up to Engine No. 1 100 000
-    quantity: '1'
-    chassis_from:
-    chassis_to:
   option_codes: []
   type_and_model: |-
     Engine -1.2 l..iter
@@ -2169,9 +2147,9 @@ rows:
   marker:
   part_no: 111 903 181
   part_no_norm: '111903181'
-  description: Nut - Pulley mounting
+  description: Nut – Pulley mounting
   quantity: '1'
-  applicability: from Engine No. 20 - 1 120 615
+  applicability: from Engine No. 20 – 1 120 615
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -2226,6 +2204,15 @@ rows:
       text: 111 903 181 Nut — Pulley mounting ...........-....eeeee eee 1
       continuation: from Engine No. 20~ 1 120 615 .
       min_conf: 419
+    claude_page:
+      key: '8'
+      part_no: 111 903 181
+      description: Nut – Pulley mounting
+      more:
+      - from Engine No. 20 – 1 120 615
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2236,6 +2223,7 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
+  source: claude_page
 - id: ill49-9-6-02
   edition: vw-tpl-1963-08
   printed_page: 9-6
@@ -2248,7 +2236,7 @@ rows:
   part_no_norm: '111903183'
   description: Spacer for small pulley
   quantity: '1'
-  applicability: from Engine No. 20- 1 120 615
+  applicability: from Engine No. 20 – 1 120 615
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -2303,6 +2291,15 @@ rows:
       text: 9 111 903 183 Spacer for small pulley ..................0525- 4
       continuation: from Engine No. 20 ~ 1 120 615
       min_conf: 278
+    claude_page:
+      key: '9'
+      part_no: 111 903 183
+      description: Spacer for small pulley
+      more:
+      - from Engine No. 20 – 1 120 615
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2313,6 +2310,7 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
+  source: claude_page
 - id: ill49-9-6-03
   edition: vw-tpl-1963-08
   printed_page: 9-6
@@ -2323,9 +2321,11 @@ rows:
   marker:
   part_no: 111 903 213 C
   part_no_norm: 111903213C
-  description: Armature with ball bearing - Generators
+  description: Armature with ball bearing – Generators
   quantity: '1'
-  applicability:
+  applicability: |-
+    LJ/REF 160/6/2500 L 13; LJ/REF 160/6/2500 L 17;
+    LJ/REF 160/6/2500 L 21
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -2392,8 +2392,7 @@ rows:
       unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2412,9 +2411,12 @@ rows:
   marker:
   part_no: 113 903 213
   part_no_norm: '113903213'
-  description: Armature with ball bearing - Generators
+  description: Armature with ball bearing – Generators
   quantity: '1'
-  applicability:
+  applicability: |-
+    RED 130/6/2600 AL 16; LJ/REG 180/6/2500 L 2;
+    LJ/REG 180/6/2500 L 3; LJ/GEG 200/6/2600 L 19;
+    111 903 021 F/G; 211 903 021 B
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -2469,6 +2471,17 @@ rows:
       text: AL) 113.903 213 Armature with ball bearing - Generators ......... 1
       continuation:
       min_conf: 278
+    claude_page:
+      key: '11'
+      part_no: 113 903 213
+      description: Armature with ball bearing – Generators
+      more:
+      - RED 130/6/2600 AL 16; LJ/REG 180/6/2500 L 2;
+      - LJ/REG 180/6/2500 L 3; LJ/GEG 200/6/2600 L 19;
+      - 111 903 021 F/G; 211 903 021 B
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2479,6 +2492,7 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
+  source: claude_page
 - id: ill49-9-6-10
   edition: vw-tpl-1963-08
   printed_page: 9-6
@@ -2489,9 +2503,9 @@ rows:
   marker:
   part_no: 211 903 213
   part_no_norm: '211903213'
-  description: Armature with ball bearing
+  description: Armature with ball bearing – Generators 211 903 021; 113 903 021 A/C;
   quantity: '1'
-  applicability:
+  applicability: 111 903 021 J
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -2546,6 +2560,16 @@ rows:
       text: ": 12 | 211 903 213 Armature with ball bearing — ........... . cones 1"
       continuation:
       min_conf: 229
+    claude_page:
+      key: '12'
+      part_no: 211 903 213
+      description: Armature with ball bearing –
+      more:
+      - Generators 211 903 021; 113 903 021 A/C;
+      - 111 903 021 J
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2556,6 +2580,7 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
+  source: claude_page
 - id: ill49-9-6-13
   edition: vw-tpl-1963-08
   printed_page: 9-6
@@ -2566,14 +2591,15 @@ rows:
   marker:
   part_no: 113 903 213 A
   part_no_norm: 113903213A
-  description: Armature with ball bearing - Generators
+  description: Armature with ball bearing – Generators
   quantity: '1'
-  applicability:
+  applicability: LJ/GEG 450 M 12/3700 FL 19; 113 903 031/D
   applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
-  option_codes: []
+  option_codes:
+  - M 12
   type_and_model:
   position: ill49-k12
   position_status: suggested
@@ -2623,6 +2649,15 @@ rows:
       text: "‘ 113.903 213A Armature with ball bearing - Generators ........... 1"
       continuation:
       min_conf: 284
+    claude_page:
+      key: "–"
+      part_no: 113 903 213 A
+      description: Armature with ball bearing – Generators
+      more:
+      - LJ/GEG 450 M 12/3700 FL 19; 113 903 031/D
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2633,6 +2668,7 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
+  source: claude_page
 - id: ill49-9-6-15
   edition: vw-tpl-1963-08
   printed_page: 9-6
@@ -2643,9 +2679,9 @@ rows:
   marker:
   part_no: 113 903 213 B
   part_no_norm: 113903213B
-  description: Armature with ball bearing - Generators
+  description: Armature with ball bearing – Generators
   quantity: '1'
-  applicability:
+  applicability: 113 903 031 F; 211 903 031
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -2711,8 +2747,7 @@ rows:
       unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - part_no_confirmed_elsewhere
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2731,9 +2766,9 @@ rows:
   marker:
   part_no: 131 903 213
   part_no_norm: '131903213'
-  description: Armature without ball bearing - Generator
+  description: Armature without ball bearing – Generator
   quantity: '1'
-  applicability: 131 903 021.
+  applicability: 131 903 021
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -2788,10 +2823,18 @@ rows:
       text: "— 131 903 213 Armature without ball bearing — Generator ...... 1"
       continuation: 131 903 021.
       min_conf: 268
+    claude_page:
+      key: "–"
+      part_no: 131 903 213
+      description: Armature without ball bearing – Generator
+      more:
+      - 131 903 021
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2799,6 +2842,7 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
+  source: claude_page
 - id: ill49-9-6-18
   edition: vw-tpl-1963-08
   printed_page: 9-6
@@ -2809,7 +2853,7 @@ rows:
   marker:
   part_no: N 12 705 1
   part_no_norm: N127051
-  description: Woodruff key 3 X 5 DIN 6888
+  description: Woodruff key 3x5 DIN 6888
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -2868,6 +2912,14 @@ rows:
       text: "“413 N 127051 = Woodruff key 3X5 DIN 6888 .................. 0 2"
       continuation:
       min_conf: 287
+    claude_page:
+      key: '13'
+      part_no: N 12 705 1
+      description: Woodruff key 3x5 DIN 6888
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: printed '×' in the size written as 'x'
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2878,6 +2930,7 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
+  source: claude_page
 - id: ill49-9-6-19
   edition: vw-tpl-1963-08
   printed_page: 9-6
@@ -2888,9 +2941,15 @@ rows:
   marker:
   part_no: 111 903 221 A
   part_no_norm: 111903221A
-  description: Ball bearing — Armature for generators
+  description: Ball bearing – Armature for generators
   quantity: '2'
-  applicability:
+  applicability: |-
+    RED 130/6/2600 AL 16; LJ/REF 160/6/2500 L 13;
+    LJ/REF 160/6/2500 L 17; LJ/REF 160/6/2500 L 21;
+    LJ/REG 180/6/2500 L 3; LJ/REG 180/6/2500 L 3;
+    LJ/GEG 200/6/2600 L 19; 111 903 021 F/G;
+    211 903 021 B; 131 903 021; 113 903 031 F;
+    211 903 031
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -2945,10 +3004,23 @@ rows:
       text: 14 = 111903221A Ball bearing — Armature for generators ........... 2
       continuation:
       min_conf: 259
+    claude_page:
+      key: '14'
+      part_no: 111 903 221 A
+      description: Ball bearing – Armature for generators
+      more:
+      - RED 130/6/2600 AL 16; LJ/REF 160/6/2500 L 13;
+      - LJ/REF 160/6/2500 L 17; LJ/REF 160/6/2500 L 21;
+      - LJ/REG 180/6/2500 L 3; LJ/REG 180/6/2500 L 3;
+      - LJ/GEG 200/6/2600 L 19; 111 903 021 F/G;
+      - 211 903 021 B; 131 903 021; 113 903 031 F;
+      - 211 903 031
+      quantity: '2'
+      type_and_model: ''
+      unsure: "'LJ/REG 180/6/2500 L 3' is clearly printed twice on the third line (other rows have L 2 then L 3); copied as printed"
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2956,6 +3028,7 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
+  source: claude_page
 - id: ill49-9-6-25
   edition: vw-tpl-1963-08
   printed_page: 9-6
@@ -2966,9 +3039,14 @@ rows:
   marker:
   part_no: 111 903 223
   part_no_norm: '111903223'
-  description: Lockring - Generators
+  description: Lockring – Generators
   quantity: '2'
-  applicability:
+  applicability: |-
+    RED 130/6/2600 AL 16; LJ/REF 160/6/2500 L 13;
+    LJ/REF 160/6/2500 L 17; LJ/REF 160/6/2500 L 21;
+    LJ/REG 180/6/2500 L 2; LJ/REG 180/6/2500 L 3;
+    LJ/GEG 200/6/2600 L 19; 111 903 021 F/G;
+    211 903 021 B; 131 903 021
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -3038,8 +3116,7 @@ rows:
       unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3058,9 +3135,14 @@ rows:
   marker:
   part_no: 111 903 225
   part_no_norm: '111903225'
-  description: Oil slinger - Generators
+  description: Oil slinger – Generators
   quantity: '2'
-  applicability:
+  applicability: |-
+    RED 130/6/2600 AL 16; LJ/REF 160/6/2500 L 13;
+    LJ/REF 160/6/2500 L 17; LJ/REF 160/6/2500 L 21;
+    LJ/REG 180/6/2500 L 2; LJ/REG 180/6/2500 L 3;
+    LJ/GEG 200/6/2600 L 19; 111 903 021 F/G;
+    211 903 021 B; 131 903 021
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -3115,6 +3197,19 @@ rows:
       text: ". 16. 111 903 225 Oil slinger - Generators ..............00000008 2"
       continuation:
       min_conf: 251
+    claude_page:
+      key: '16'
+      part_no: 111 903 225
+      description: Oil slinger – Generators
+      more:
+      - RED 130/6/2600 AL 16; LJ/REF 160/6/2500 L 13;
+      - LJ/REF 160/6/2500 L 17; LJ/REF 160/6/2500 L 21;
+      - LJ/REG 180/6/2500 L 2; LJ/REG 180/6/2500 L 3;
+      - LJ/GEG 200/6/2600 L 19; 111 903 021 F/G;
+      - 211 903 021 B; 131 903 021
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3125,6 +3220,7 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
+  source: claude_page
 - id: ill49-9-6-37
   edition: vw-tpl-1963-08
   printed_page: 9-6
@@ -3135,9 +3231,9 @@ rows:
   marker:
   part_no: 211 903 225
   part_no_norm: '211903225'
-  description: Oil slinger - Generators
+  description: Oil slinger – Generators
   quantity: '1'
-  applicability:
+  applicability: 211 903 021; 113 903 021 A/C; 111 903 021 J
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -3192,11 +3288,18 @@ rows:
       text: 47 211 903 225 Oil slinger ~ Generators .........-.650eeee reese 1
       continuation:
       min_conf: 260
-  disagreements:
-  - key
-  confidence: needs checking
-  confidence_reasons:
-  - key_differs
+    claude_page:
+      key: '17'
+      part_no: 211 903 225
+      description: Oil slinger – Generators
+      more:
+      - 211 903 021; 113 903 021 A/C; 111 903 021 J
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3204,6 +3307,7 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
+  source: claude_page
 - id: ill49-9-6-39
   edition: vw-tpl-1963-08
   printed_page: 9-6
@@ -3214,9 +3318,15 @@ rows:
   marker:
   part_no: 111 903 235
   part_no_norm: '111903235'
-  description: Spring washer - Generators
+  description: Spring washer – Generators
   quantity: '1'
-  applicability:
+  applicability: |-
+    RED 130/6/2600 AL 16; LJ/REF 160/6/2500 L 13;
+    LJ/REF 160/6/2500 L 17; LJ/REF 160/6/2500 L 21;
+    LJ/REG 180/6/2500 L 2; LJ/REG 180/6/2500 L 3;
+    LJ/GEG 200/6/2600 L 19; 111 903 021 F/G;
+    211 903 021 B; 131 903 021; 113 903 031 F;
+    211 903 031
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -3271,6 +3381,20 @@ rows:
       text: 18 111 903 235 Spring washer — Generators ...........0200000. 9 1
       continuation:
       min_conf: 261
+    claude_page:
+      key: '18'
+      part_no: 111 903 235
+      description: Spring washer – Generators
+      more:
+      - RED 130/6/2600 AL 16; LJ/REF 160/6/2500 L 13;
+      - LJ/REF 160/6/2500 L 17; LJ/REF 160/6/2500 L 21;
+      - LJ/REG 180/6/2500 L 2; LJ/REG 180/6/2500 L 3;
+      - LJ/GEG 200/6/2600 L 19; 111 903 021 F/G;
+      - 211 903 021 B; 131 903 021; 113 903 031 F;
+      - 211 903 031
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3281,6 +3405,7 @@ rows:
   main_group: '9'
   illustration: '49'
   cross_edition: not_available
+  source: claude_page
 - id: ill49-9-6-04
   edition: vw-tpl-1963-08
   printed_page: 9-6
@@ -6852,14 +6977,6 @@ rows:
   chassis_from:
   chassis_to:
   chassis_ranges:
-  - text: 19/65 - 211 903 351 B Field coil | - Generator 111 903 021J) ..........
-    quantity: '1'
-    chassis_from:
-    chassis_to:
-  - text: 3/64 - *113 903 351A | Field coil | — Generators ................0005.
-    quantity: '1'
-    chassis_from:
-    chassis_to:
   option_codes: []
   type_and_model: '620'
   position: ill49-k23
@@ -8341,14 +8458,6 @@ rows:
   chassis_from:
   chassis_to:
   chassis_ranges:
-  - text: 15/65 - 131 903 353 Field coil Il - Generator 131 903 021 ............
-    quantity: '1'
-    chassis_from:
-    chassis_to:
-  - text: 8/65 ~ 211 903 361 Cable — Armature — Generator 111 903021] .....
-    quantity: '1'
-    chassis_from:
-    chassis_to:
   option_codes: []
   type_and_model:
   position: ill49-k5

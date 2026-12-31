@@ -1057,20 +1057,6 @@ rows:
   chassis_from:
   chassis_to:
   chassis_ranges:
-  - text: from Engine No. 5 000 001 up to 8 964 971
-    quantity: '1'
-    chassis_from:
-    chassis_to:
-      printed: 8 964 971
-      seq: 8964971
-      format: 7-digit
-  - text: from Engine No. 143 543 up to 1 100 000
-    quantity: '1'
-    chassis_from:
-    chassis_to:
-      printed: 1 100 000
-      seq: 1100000
-      format: 7-digit
   option_codes: []
   type_and_model: |-
     Engine - 1.2 Lifer
@@ -1173,9 +1159,6 @@ rows:
   applicability_inline: false
   chassis_from:
   chassis_to:
-    printed: 8 350 324
-    seq: 8350324
-    format: 7-digit
   chassis_ranges:
   option_codes: []
   type_and_model: Engine - 1.2 Lifer
@@ -1258,20 +1241,6 @@ rows:
   chassis_from:
   chassis_to:
   chassis_ranges:
-  - text: from Engine No. 8 350 325 up to 8 964 971
-    quantity: '1'
-    chassis_from:
-    chassis_to:
-      printed: 8 964 971
-      seq: 8964971
-      format: 7-digit
-  - text: from Engine No. 143 543 up to 1 100 000
-    quantity: '1'
-    chassis_from:
-    chassis_to:
-      printed: 1 100 000
-      seq: 1100000
-      format: 7-digit
   option_codes: []
   type_and_model: |-
     Engine - 1,2 Lifer
@@ -4913,12 +4882,12 @@ rows:
   row_order: 1
   key: 32
   key_prefix:
-  marker: "•"
+  marker: "*"
   part_no: 211 905 231
   part_no_norm: '211905231'
-  description: Insulating disc - Contact breaker arm
+  description: Insulating disc – Contact breaker arm
   quantity: '1'
-  applicability:
+  applicability: for distributors 113 905 205 B/J
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -4973,6 +4942,15 @@ rows:
       text: 32 | *211 905 231 Insulating disc ~ Contact breaker arm .......... 1
       continuation:
       min_conf: 333
+    claude_page:
+      key: '32'
+      part_no: "*211 905 231"
+      description: Insulating disc – Contact breaker arm
+      more:
+      - for distributors 113 905 205 B/J
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4983,6 +4961,7 @@ rows:
   main_group: '9'
   illustration: '51'
   cross_edition: not_available
+  source: claude_page
 - id: ill51-9-23-03
   edition: vw-tpl-1963-08
   printed_page: 9-23
@@ -4990,12 +4969,12 @@ rows:
   row_order: 2
   key: 33
   key_prefix:
-  marker: "•"
+  marker: "*"
   part_no: 113 905 237
   part_no_norm: '113905237'
-  description: Distributor contact breaker plate return spring
+  description: Distributor contact breaker plate return spring – Distributors ZV/PAU 4 R 5; ZV/PAU 4 R 6
   quantity: '1'
-  applicability: Distributors ZV/PAU 4 R 5; ZV/PAU 4R6
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -5050,10 +5029,18 @@ rows:
       text: 33 *113 905 237 Distributor contact breaker plate return spring - 1
       continuation: Distributors ZV/PAU 4 R 5; ZV/PAU 4R6
       min_conf: 332
+    claude_page:
+      key: '33'
+      part_no: "*113 905 237"
+      description: Distributor contact breaker plate return spring –
+      more:
+      - Distributors ZV/PAU 4 R 5; ZV/PAU 4 R 6
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5061,6 +5048,7 @@ rows:
   main_group: '9'
   illustration: '51'
   cross_edition: not_available
+  source: claude_page
 - id: ill51-9-23-04
   edition: vw-tpl-1963-08
   printed_page: 9-23
@@ -5073,7 +5061,7 @@ rows:
   part_no_norm: N124331
   description: Lock washer 3.2 DIN 6799 galvanized
   quantity: '1'
-  applicability: for distributors ZV /JU 4 R 3; 111 905 205 N
+  applicability: for distributors ZV/JU 4 R 3; 111 905 205 N
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -5128,6 +5116,15 @@ rows:
       text: 2/644 34 N 12 4331 Lock washer 3,2 DIN 6799 galvanized ........... 1
       continuation: for distributors ZV/JU 4R 3; 111 905 205N
       min_conf: 204
+    claude_page:
+      key: '34'
+      part_no: N 12 433 1
+      description: Lock washer 3.2 DIN 6799 galvanized
+      more:
+      - for distributors ZV/JU 4 R 3; 111 905 205 N
+      quantity: '1'
+      type_and_model: ''
+      unsure: revision date '2/64' printed in the left margin outside the table, not transcribed in any field
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5138,6 +5135,7 @@ rows:
   main_group: '9'
   illustration: '51'
   cross_edition: not_available
+  source: claude_page
 - id: ill51-9-23-05
   edition: vw-tpl-1963-08
   printed_page: 9-23
@@ -5148,7 +5146,7 @@ rows:
   marker: "*"
   part_no: 111 905 237 B
   part_no_norm: 111905237B
-  description: Distributor contact breaker plate return spring
+  description: Distributor contact breaker plate return spring – Distributors ZV/JU 4 R 3; 111 905 205 N
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -5205,6 +5203,15 @@ rows:
       text: 2/64 35 *111 905 237 B | Distributor contact breaker plate return spring — .. 1
       continuation:
       min_conf: 205
+    claude_page:
+      key: '35'
+      part_no: "*111 905 237 B"
+      description: Distributor contact breaker plate return spring –
+      more:
+      - Distributors ZV/JU 4 R 3; 111 905 205 N
+      quantity: '1'
+      type_and_model: ''
+      unsure: revision date '2/64' printed in the left margin outside the table, not transcribed in any field
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5215,6 +5222,7 @@ rows:
   main_group: '9'
   illustration: '51'
   cross_edition: not_available
+  source: claude_page
 - id: ill51-9-23-07
   edition: vw-tpl-1963-08
   printed_page: 9-23
@@ -5225,8 +5233,8 @@ rows:
   marker:
   part_no: 111 905 237 C
   part_no_norm: 111905237C
-  description: Distributor contact breaker plate return spring
-  quantity:
+  description: Distributor contact breaker plate return spring – Distributor 131 905 205
+  quantity: '1'
   applicability:
   applicability_inline: false
   chassis_from:
@@ -5257,10 +5265,18 @@ rows:
       continuation:
       min_conf: 206
     tesseract:
+    claude_page:
+      key: "–"
+      part_no: 111 905 237 C
+      description: Distributor contact breaker plate return spring –
+      more:
+      - Distributor 131 905 205
+      quantity: '1'
+      type_and_model: ''
+      unsure: revision date '16/65' printed in the left margin outside the table, not transcribed in any field; no '*' before this part number
   disagreements: []
-  confidence: needs checking
-  confidence_reasons:
-  - only_text_layer
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5268,6 +5284,7 @@ rows:
   main_group: '9'
   illustration: '51'
   cross_edition: not_available
+  source: claude_page
 - id: ill51-9-23-09
   edition: vw-tpl-1963-08
   printed_page: 9-23
@@ -5278,9 +5295,9 @@ rows:
   marker: "*"
   part_no: 113 905 241
   part_no_norm: '113905241'
-  description: Sealing disc - Distributors
+  description: Sealing disc – Distributors
   quantity: '1'
-  applicability:
+  applicability: ZV/PAU 4 R 5; ZV/PAU 4 R 6
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -5335,10 +5352,18 @@ rows:
       text: 36 =| *113 905 241 Sealing disc — Distributors .................0-4. 1
       continuation:
       min_conf: 328
+    claude_page:
+      key: '36'
+      part_no: "*113 905 241"
+      description: Sealing disc – Distributors
+      more:
+      - ZV/PAU 4 R 5; ZV/PAU 4 R 6
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5346,6 +5371,7 @@ rows:
   main_group: '9'
   illustration: '51'
   cross_edition: not_available
+  source: claude_page
 - id: ill51-9-23-11
   edition: vw-tpl-1963-08
   printed_page: 9-23
@@ -5356,7 +5382,7 @@ rows:
   marker: "*"
   part_no: 211 905 241
   part_no_norm: '211905241'
-  description: Sealing disc Distributors 113 905 205 B/J
+  description: Sealing disc – Distributors 113 905 205 B/J
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -5421,10 +5447,17 @@ rows:
       - 1366
       - 368
       - 1466
+    claude_page:
+      key: '37'
+      part_no: "*211 905 241"
+      description: Sealing disc – Distributors 113 905 205 B/J
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5432,6 +5465,7 @@ rows:
   main_group: '9'
   illustration: '51'
   cross_edition: not_available
+  source: claude_page
 - id: ill51-9-23-12
   edition: vw-tpl-1963-08
   printed_page: 9-23
@@ -5442,9 +5476,9 @@ rows:
   marker: "*"
   part_no: 111 905 241 C
   part_no_norm: 111905241C
-  description: Sealing disc - Distributors ZV/JU 4 R
+  description: Sealing disc – Distributors ZV/JU 4 R 3;
   quantity: '1'
-  applicability:
+  applicability: 111 905 205 N
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -5499,6 +5533,15 @@ rows:
       text: 2/64 38 *111 905 241 C | Sealing disc — Distributors ZV/JU4R3; .......... 1
       continuation:
       min_conf: 200
+    claude_page:
+      key: '38'
+      part_no: "*111 905 241 C"
+      description: Sealing disc – Distributors ZV/JU 4 R 3;
+      more:
+      - 111 905 205 N
+      quantity: '1'
+      type_and_model: ''
+      unsure: revision date '2/64' printed in the left margin outside the table, not transcribed in any field
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5509,6 +5552,7 @@ rows:
   main_group: '9'
   illustration: '51'
   cross_edition: not_available
+  source: claude_page
 - id: ill51-9-23-14
   edition: vw-tpl-1963-08
   printed_page: 9-23
@@ -5516,12 +5560,14 @@ rows:
   row_order: 9
   key: 39
   key_prefix:
-  marker:
+  marker: "*"
   part_no: 111 905 243
   part_no_norm: '111905243'
-  description: Lockring Dog
+  description: Lockring – Dog
   quantity: '1'
-  applicability: for distributors ZV/PAU 4 R 5; ZV/PAU 4 R 6;
+  applicability: |-
+    for distributors ZV/PAU 4 R 5; ZV/PAU 4 R 6;
+    ZV/JU 4 R 3; 111 905 205 N
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -5576,10 +5622,19 @@ rows:
       text: 39 | ¥111 905 243 Lockring — Dog ......... ce eee ce ee eens 1
       continuation: for distributors ZV/PAU 4R 5; ZV/PAU 4R 6;
       min_conf: 327
+    claude_page:
+      key: '39'
+      part_no: "*111 905 243"
+      description: Lockring – Dog
+      more:
+      - for distributors ZV/PAU 4 R 5; ZV/PAU 4 R 6;
+      - ZV/JU 4 R 3; 111 905 205 N
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5587,6 +5642,7 @@ rows:
   main_group: '9'
   illustration: '51'
   cross_edition: not_available
+  source: claude_page
 - id: ill51-9-23-16
   edition: vw-tpl-1963-08
   printed_page: 9-23
@@ -5597,9 +5653,11 @@ rows:
   marker: "*"
   part_no: 111 905 245
   part_no_norm: '111905245'
-  description: Pin — Dog for distributors
+  description: Pin – Dog for distributors
   quantity: '1'
-  applicability:
+  applicability: |-
+    ZV/PAU 4 R 5; ZV/PAU 4 R 6; ZV/JU 4 R 3;
+    111 905 205 N
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -5654,10 +5712,19 @@ rows:
       text: 40 | *111 905 245 Pin — Dog for distributors .............-.....4. 1
       continuation:
       min_conf: 325
+    claude_page:
+      key: '40'
+      part_no: "*111 905 245"
+      description: Pin – Dog for distributors
+      more:
+      - ZV/PAU 4 R 5; ZV/PAU 4 R 6; ZV/JU 4 R 3;
+      - 111 905 205 N
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5665,6 +5732,7 @@ rows:
   main_group: '9'
   illustration: '51'
   cross_edition: not_available
+  source: claude_page
 - id: ill51-9-23-19
   edition: vw-tpl-1963-08
   printed_page: 9-23
@@ -5672,7 +5740,7 @@ rows:
   row_order: 11
   key: 41
   key_prefix:
-  marker:
+  marker: "*"
   part_no: 111 905 247
   part_no_norm: '111905247'
   description: Driving dog
@@ -5742,8 +5810,7 @@ rows:
       unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5762,7 +5829,7 @@ rows:
   marker:
   part_no: N 13 217 1
   part_no_norm: N132171
-  description: Dowel pin 4X20 DIN
+  description: Dowel pin 4x20 DIN 7
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -5819,6 +5886,14 @@ rows:
       text: 42 N 13 2171 Dowel pin 4X20 DIN 7 «2.0... ee eee eee ee 1
       continuation:
       min_conf: 323
+    claude_page:
+      key: '42'
+      part_no: N 13 217 1
+      description: Dowel pin 4x20 DIN 7
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: printed '×' in the size written as 'x'
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5829,6 +5904,7 @@ rows:
   main_group: '9'
   illustration: '51'
   cross_edition: not_available
+  source: claude_page
 - id: ill51-9-23-21
   edition: vw-tpl-1963-08
   printed_page: 9-23
@@ -5836,12 +5912,14 @@ rows:
   row_order: 13
   key: 43
   key_prefix:
-  marker:
+  marker: "*"
   part_no: 111 905 249
   part_no_norm: '111905249'
-  description: Distance washer Dog
+  description: Distance washer – Dog
   quantity: '1'
-  applicability: for distributors ZV/PAU 4 R 5; ZV/PAU 4 R 6;
+  applicability: |-
+    for distributors ZV/PAU 4 R 5; ZV/PAU 4 R 6;
+    ZV/JU 4 R 3; 111 905 205 N
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -5896,6 +5974,16 @@ rows:
       text: 43 1*111 905 249 Distance washer — Dog ........... 0000s 1
       continuation: for distributors ZV/PAU 4R 5; ZV/PAU 4R 6;
       min_conf: 321
+    claude_page:
+      key: '43'
+      part_no: "*111 905 249"
+      description: Distance washer – Dog
+      more:
+      - for distributors ZV/PAU 4 R 5; ZV/PAU 4 R 6;
+      - ZV/JU 4 R 3; 111 905 205 N
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5906,6 +5994,7 @@ rows:
   main_group: '9'
   illustration: '51'
   cross_edition: not_available
+  source: claude_page
 - id: ill51-9-23-23
   edition: vw-tpl-1963-08
   printed_page: 9-23
@@ -5916,9 +6005,11 @@ rows:
   marker: "*"
   part_no: 113 905 249
   part_no_norm: '113905249'
-  description: Spacer 0.8 mm - Distributor shaft for distributors
+  description: Spacer 0.8 mm – Distributor shaft for distributors
   quantity: '1'
-  applicability:
+  applicability: |-
+    ZV/PAU 4 R 5; ZV/PAU 4 R 6; ZV/JU 4 R 3;
+    111 905 205 N
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -5973,6 +6064,16 @@ rows:
       text: 44 |*113 905 249 Spacer 0.8 mm — Distributor shaft for distributors .. 1
       continuation:
       min_conf: 322
+    claude_page:
+      key: '44'
+      part_no: "*113 905 249"
+      description: Spacer 0.8 mm – Distributor shaft for distributors
+      more:
+      - ZV/PAU 4 R 5; ZV/PAU 4 R 6; ZV/JU 4 R 3;
+      - 111 905 205 N
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5983,6 +6084,7 @@ rows:
   main_group: '9'
   illustration: '51'
   cross_edition: not_available
+  source: claude_page
 - id: ill51-9-23-27
   edition: vw-tpl-1963-08
   printed_page: 9-23
@@ -5993,9 +6095,9 @@ rows:
   marker: "*"
   part_no: 211 905 249
   part_no_norm: '211905249'
-  description: Distance washer - Dog
+  description: Distance washer – Dog
   quantity: '1'
-  applicability: ".5"
+  applicability: for distributors 113 905 205 B/J
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -6050,10 +6152,18 @@ rows:
       text: 45 *211 905 249 Distance washer ~ Dog ..........0 0 cece ee oneness 1
       continuation:
       min_conf: 321
+    claude_page:
+      key: '45'
+      part_no: "*211 905 249"
+      description: Distance washer – Dog
+      more:
+      - for distributors 113 905 205 B/J
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6061,6 +6171,7 @@ rows:
   main_group: '9'
   illustration: '51'
   cross_edition: not_available
+  source: claude_page
 - id: ill51-9-23-29
   edition: vw-tpl-1963-08
   printed_page: 9-23
@@ -6071,7 +6182,7 @@ rows:
   marker: "*"
   part_no: 113 905 251 A
   part_no_norm: 113905251A
-  description: Retainer Distributor
+  description: Retainer – Distributor
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -6128,6 +6239,14 @@ rows:
       text: 4/64 | 46 *413.905 251A | Retainer ~ Distributor ............. 0.040000 eee 1
       continuation:
       min_conf: 195
+    claude_page:
+      key: '46'
+      part_no: "*113 905 251 A"
+      description: Retainer – Distributor
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: revision date '4/64' printed in the left margin outside the table, not transcribed in any field
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6138,6 +6257,7 @@ rows:
   main_group: '9'
   illustration: '51'
   cross_edition: not_available
+  source: claude_page
 - id: ill51-9-23-30
   edition: vw-tpl-1963-08
   printed_page: 9-23
@@ -6148,7 +6268,7 @@ rows:
   marker:
   part_no: N 10 346 2
   part_no_norm: N103462
-  description: Bolt, hex. head M 6 X 30 DIN 931
+  description: Bolt, hex. head M 6x30 DIN 931
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -6205,6 +6325,14 @@ rows:
       text: 47 N 10 346 2 Bolt, hex. head M 6X30 DIN 931 .............. 1
       continuation:
       min_conf: 319
+    claude_page:
+      key: '47'
+      part_no: N 10 346 2
+      description: Bolt, hex. head M 6x30 DIN 931
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: printed '×' in the size written as 'x'
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6215,6 +6343,7 @@ rows:
   main_group: '9'
   illustration: '51'
   cross_edition: not_available
+  source: claude_page
 - id: ill51-9-23-31
   edition: vw-tpl-1963-08
   printed_page: 9-23
@@ -6282,6 +6411,14 @@ rows:
       text: 48 N 11 006 2 Nut, hex. M 6 DIN 934 galvanized ............. 1
       continuation:
       min_conf: 320
+    claude_page:
+      key: '48'
+      part_no: N 11 006 2
+      description: Nut, hex. M 6 DIN 934 galvanized
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6292,6 +6429,7 @@ rows:
   main_group: '9'
   illustration: '51'
   cross_edition: not_available
+  source: claude_page
 - id: ill51-9-23-02
   edition: vw-tpl-1963-08
   printed_page: 9-23
@@ -9502,10 +9640,17 @@ rows:
       text: 69 N 122241 Spring washer B 4 DIN 137 ....... cece ewe eee 3
       continuation:
       min_conf: 355
+    claude_page:
+      key: '69'
+      part_no: N 12 224 1
+      description: Spring washer B 4 DIN 137
+      more: []
+      quantity: '3'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9513,6 +9658,7 @@ rows:
   main_group: '9'
   illustration: '51'
   cross_edition: not_available
+  source: claude_page
 - id: ill51-9-25-02
   edition: vw-tpl-1963-08
   printed_page: 9-25
@@ -9523,7 +9669,7 @@ rows:
   marker:
   part_no: N 10 701 1
   part_no_norm: N107011
-  description: Screw, cheese head AM 4X5 DIN 84 galvanized
+  description: Screw, cheese head AM 4x5 DIN 84 galvanized
   quantity: '3'
   applicability:
   applicability_inline: false
@@ -9580,6 +9726,14 @@ rows:
       text: 70 N 10 701 1 Screw, cheese head AM 4X5 DIN 84 galvanized 3
       continuation:
       min_conf: 370
+    claude_page:
+      key: '70'
+      part_no: N 10 701 1
+      description: Screw, cheese head AM 4x5 DIN 84 galvanized
+      more: []
+      quantity: '3'
+      type_and_model: ''
+      unsure: printed '×' in the size written as 'x'
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9590,6 +9744,7 @@ rows:
   main_group: '9'
   illustration: '51'
   cross_edition: not_available
+  source: claude_page
 - id: ill51-9-25-03
   edition: vw-tpl-1963-08
   printed_page: 9-25
@@ -9600,7 +9755,7 @@ rows:
   marker:
   part_no: 211 905 271 B
   part_no_norm: 211905271B
-  description: Vacuum unit - Distributors 113 905 205 B/J
+  description: Vacuum unit – Distributors 113 905 205 B/J
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -9657,6 +9812,14 @@ rows:
       text: 71 211 905 271 B Vacuum unit — Distributors 113 905 205 B/J ...... 1
       continuation:
       min_conf: 367
+    claude_page:
+      key: '71'
+      part_no: 211 905 271 B
+      description: Vacuum unit – Distributors 113 905 205 B/J
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9667,6 +9830,7 @@ rows:
   main_group: '9'
   illustration: '51'
   cross_edition: not_available
+  source: claude_page
 - id: ill51-9-25-04
   edition: vw-tpl-1963-08
   printed_page: 9-25
@@ -9677,7 +9841,7 @@ rows:
   marker:
   part_no: N 13 046 1
   part_no_norm: N130461
-  description: Stud M 5 X 18 DIN 417 galvanized
+  description: Stud M 5x18 DIN 417 galvanized
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -9734,6 +9898,14 @@ rows:
       text: 72 N 13 046 1 Stud M 5X18 DIN 417 galvanized ....... eens 1
       continuation:
       min_conf: 369
+    claude_page:
+      key: '72'
+      part_no: N 13 046 1
+      description: Stud M 5x18 DIN 417 galvanized
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: printed '×' in the size written as 'x'
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9744,6 +9916,7 @@ rows:
   main_group: '9'
   illustration: '51'
   cross_edition: not_available
+  source: claude_page
 - id: ill51-9-25-05
   edition: vw-tpl-1963-08
   printed_page: 9-25
@@ -9811,6 +9984,14 @@ rows:
       text: B N 121042 Spring washer A 5.3 DIN 6798 galvanized ..... 1
       continuation:
       min_conf: 361
+    claude_page:
+      key: '73'
+      part_no: N 12 104 2
+      description: Spring washer A 5.3 DIN 6798 galvanized
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9821,6 +10002,7 @@ rows:
   main_group: '9'
   illustration: '51'
   cross_edition: not_available
+  source: claude_page
 - id: ill51-9-25-06
   edition: vw-tpl-1963-08
   printed_page: 9-25
@@ -9888,6 +10070,14 @@ rows:
       text: 74. N 11 005 2 Nut, hex. M 5 DIN 934 galvanized .............. 1
       continuation:
       min_conf: 374
+    claude_page:
+      key: '74'
+      part_no: N 11 005 2
+      description: Nut, hex. M 5 DIN 934 galvanized
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9898,6 +10088,7 @@ rows:
   main_group: '9'
   illustration: '51'
   cross_edition: not_available
+  source: claude_page
 - id: ill51-9-25-07
   edition: vw-tpl-1963-08
   printed_page: 9-25
@@ -9908,7 +10099,7 @@ rows:
   marker:
   part_no: 111 905 273
   part_no_norm: '111905273'
-  description: Insulation washer for condenser connection
+  description: Insulation washer for condenser connection – Distributors 113 905 205 B/J
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -9965,6 +10156,15 @@ rows:
       text: 75 111 905 273 Insulation washer for condenser connection ~ .... 2
       continuation:
       min_conf: 367
+    claude_page:
+      key: '75'
+      part_no: 111 905 273
+      description: Insulation washer for condenser connection –
+      more:
+      - Distributors 113 905 205 B/J
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9975,6 +10175,7 @@ rows:
   main_group: '9'
   illustration: '51'
   cross_edition: not_available
+  source: claude_page
 - id: ill51-9-25-09
   edition: vw-tpl-1963-08
   printed_page: 9-25
@@ -9985,9 +10186,9 @@ rows:
   marker:
   part_no: N 10 261 1
   part_no_norm: N102611
-  description: Bolt, hex. head M 4X15 DIN 933 galvanized
+  description: Bolt, hex. head M 4x15 DIN 933 galvanized
   quantity: '1'
-  applicability: "\\, __ _"
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -10042,6 +10243,14 @@ rows:
       text: ". 76 N 10 261 1 Bolt, hex. head M 4X15 DIN 933 galvanized .,... 1"
       continuation: "\\ | |"
       min_conf: 81
+    claude_page:
+      key: '76'
+      part_no: N 10 261 1
+      description: Bolt, hex. head M 4x15 DIN 933 galvanized
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: printed '×' in the size written as 'x'
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10052,6 +10261,7 @@ rows:
   main_group: '9'
   illustration: '51'
   cross_edition: not_available
+  source: claude_page
 - id: ill51-9-25-10
   edition: vw-tpl-1963-08
   printed_page: 9-25
@@ -10119,10 +10329,17 @@ rows:
       text: 77 N 115551 Washer 4.3 DIN 433 2.2.0.0... ee cece eee an ence 3
       continuation:
       min_conf: 367
+    claude_page:
+      key: '77'
+      part_no: N 11 555 1
+      description: Washer 4.3 DIN 433
+      more: []
+      quantity: '3'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -10130,6 +10347,7 @@ rows:
   main_group: '9'
   illustration: '51'
   cross_edition: not_available
+  source: claude_page
 - id: ill51-9-25-11
   edition: vw-tpl-1963-08
   printed_page: 9-25
@@ -10197,10 +10415,17 @@ rows:
       text: 78 -N121212 Shake-proof washer A 4.3 DIN 6797 galvanized .. 1
       continuation:
       min_conf: 368
+    claude_page:
+      key: '78'
+      part_no: N 12 121 2
+      description: Shake-proof washer A 4.3 DIN 6797 galvanized
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -10208,6 +10433,7 @@ rows:
   main_group: '9'
   illustration: '51'
   cross_edition: not_available
+  source: claude_page
 - id: ill51-9-25-12
   edition: vw-tpl-1963-08
   printed_page: 9-25
@@ -10275,6 +10501,14 @@ rows:
       text: 79 N 110042 © Nut, hex. M 4 DIN 934 galvanized .............. 1
       continuation:
       min_conf: 366
+    claude_page:
+      key: '79'
+      part_no: N 11 004 2
+      description: Nut, hex. M 4 DIN 934 galvanized
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10285,6 +10519,7 @@ rows:
   main_group: '9'
   illustration: '51'
   cross_edition: not_available
+  source: claude_page
 - id: ill51-9-25-13
   edition: vw-tpl-1963-08
   printed_page: 9-25
@@ -10295,9 +10530,9 @@ rows:
   marker:
   part_no: 113 905 275
   part_no_norm: '113905275'
-  description: Bolt, hex. head - Contact breaker arm
+  description: Bolt, hex. head – Contact breaker arm
   quantity: '1'
-  applicability: "=. Distributors ZV/PAU 4 R 5; ZV/PAU 4R 6"
+  applicability: Distributors ZV/PAU 4 R 5; ZV/PAU 4 R 6
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -10352,10 +10587,18 @@ rows:
       text: 80 113 905 275 Bolt, hex. head — Contact breaker arm .......... 1
       continuation: "=. Distributors ZV/PAU 4 R 5; ZV/PAU 4R 6"
       min_conf: 366
+    claude_page:
+      key: '80'
+      part_no: 113 905 275
+      description: Bolt, hex. head – Contact breaker arm
+      more:
+      - Distributors ZV/PAU 4 R 5; ZV/PAU 4 R 6
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -10363,6 +10606,7 @@ rows:
   main_group: '9'
   illustration: '51'
   cross_edition: not_available
+  source: claude_page
 - id: ill51-9-25-14
   edition: vw-tpl-1963-08
   printed_page: 9-25
@@ -10440,8 +10684,7 @@ rows:
       unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -10460,9 +10703,9 @@ rows:
   marker:
   part_no: 113 905 277
   part_no_norm: '113905277'
-  description: Threaded plate
+  description: Threaded plate – Distributors ZV/PAU 4 R 5; ZV/PAU 4 R 6
   quantity: '1'
-  applicability: Distributors ZV/PAU 4R 5; ZV/PAU 4R6
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -10517,10 +10760,18 @@ rows:
       text: 82 113 . 905 277 Threaded plate-............ teens rn 1
       continuation: Distributors ZV/PAU 4R 5; ZV/PAU 4R6
       min_conf: 365
+    claude_page:
+      key: '82'
+      part_no: 113 905 277
+      description: Threaded plate –
+      more:
+      - Distributors ZV/PAU 4 R 5; ZV/PAU 4 R 6
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -10528,6 +10779,7 @@ rows:
   main_group: '9'
   illustration: '51'
   cross_edition: not_available
+  source: claude_page
 - id: ill51-9-25-16
   edition: vw-tpl-1963-08
   printed_page: 9-25
@@ -10538,7 +10790,7 @@ rows:
   marker:
   part_no: 211 905 277
   part_no_norm: '211905277'
-  description: Lock washer - Ignition distributors 113 905 205 B/J
+  description: Lock washer – Ignition distributors 113 905 205 B/J
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -10595,10 +10847,17 @@ rows:
       text: 83 211 905 277 Lock washer — Ignition distributors 113905 205B/J 1
       continuation:
       min_conf: 364
+    claude_page:
+      key: '83'
+      part_no: 211 905 277
+      description: Lock washer – Ignition distributors 113 905 205 B/J
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -10606,6 +10865,7 @@ rows:
   main_group: '9'
   illustration: '51'
   cross_edition: not_available
+  source: claude_page
 - id: ill51-9-25-17
   edition: vw-tpl-1963-08
   printed_page: 9-25
@@ -10616,7 +10876,7 @@ rows:
   marker:
   part_no: N 10 260 1
   part_no_norm: N102601
-  description: Bolt, hex. head M 4X4 DIN 933 galvanized
+  description: Bolt, hex. head M 4x4 DIN 933 galvanized
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -10673,6 +10933,14 @@ rows:
       text: 84 N 10 260 1 Bolt, hex. head M 4X4 DIN 933 galvanized ..... 1
       continuation:
       min_conf: 378
+    claude_page:
+      key: '84'
+      part_no: N 10 260 1
+      description: Bolt, hex. head M 4x4 DIN 933 galvanized
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: printed '×' in the size written as 'x'
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10683,6 +10951,7 @@ rows:
   main_group: '9'
   illustration: '51'
   cross_edition: not_available
+  source: claude_page
 - id: ill51-9-25-18
   edition: vw-tpl-1963-08
   printed_page: 9-25
@@ -10693,7 +10962,7 @@ rows:
   marker:
   part_no: 211 905 279
   part_no_norm: '211905279'
-  description: Spring - Distributors 113 905 205 B/ J
+  description: Spring – Distributors 113 905 205 B/J
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -10750,6 +11019,14 @@ rows:
       text: Ye 85 211 905 279. Spring ~ Distributors 113 905 205 B/J ............ 1.
       continuation:
       min_conf: 105
+    claude_page:
+      key: '85'
+      part_no: 211 905 279
+      description: Spring – Distributors 113 905 205 B/J
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10760,6 +11037,7 @@ rows:
   main_group: '9'
   illustration: '51'
   cross_edition: not_available
+  source: claude_page
 - id: ill51-9-25-19
   edition: vw-tpl-1963-08
   printed_page: 9-25
@@ -10770,9 +11048,9 @@ rows:
   marker:
   part_no: 113 905 295
   part_no_norm: '113905295'
-  description: Condenser
+  description: Condenser – Distributors ZV/PAU 4 R 5; ZV/PAU 4 R 6
   quantity: '1'
-  applicability: Distributors ZV/PAU 4 R 5; ZV/PAU 4 R 6
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -10827,6 +11105,15 @@ rows:
       text: 86 113 905 295 Condenser — ........... 5; eee ee eee e ee eane eens 1
       continuation: Distributors ZV/PAU 4R ZV/PAU 4R6
       min_conf: 362
+    claude_page:
+      key: '86'
+      part_no: 113 905 295
+      description: Condenser –
+      more:
+      - Distributors ZV/PAU 4 R 5; ZV/PAU 4 R 6
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10837,6 +11124,7 @@ rows:
   main_group: '9'
   illustration: '51'
   cross_edition: not_available
+  source: claude_page
 - id: ill51-9-25-20
   edition: vw-tpl-1963-08
   printed_page: 9-25
@@ -10847,7 +11135,7 @@ rows:
   marker:
   part_no: 211 905 295
   part_no_norm: '211905295'
-  description: Condenser - Distributors 113 905 205 B/ J
+  description: Condenser – Distributors 113 905 205 B/J
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -10904,6 +11192,14 @@ rows:
       text: 87 211 905 295 Condenser — Distributors 113 905 205 B/} ........ 1
       continuation:
       min_conf: 362
+    claude_page:
+      key: '87'
+      part_no: 211 905 295
+      description: Condenser – Distributors 113 905 205 B/J
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10914,6 +11210,7 @@ rows:
   main_group: '9'
   illustration: '51'
   cross_edition: not_available
+  source: claude_page
 - id: ill51-9-25-21
   edition: vw-tpl-1963-08
   printed_page: 9-25
@@ -10924,9 +11221,9 @@ rows:
   marker:
   part_no: 111 905 295 A
   part_no_norm: 111905295A
-  description: Condenser
+  description: Condenser – Distributors ZV/JU 4 R 3; 111 905 205 N;
   quantity: '1'
-  applicability:
+  applicability: 131 905 205
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -10981,6 +11278,16 @@ rows:
       text: 88 111905295A Condenser — ........... cece ccc eee e eee . 1
       continuation:
       min_conf: 362
+    claude_page:
+      key: '88'
+      part_no: 111 905 295 A
+      description: Condenser –
+      more:
+      - Distributors ZV/JU 4 R 3; 111 905 205 N;
+      - 131 905 205
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10991,6 +11298,7 @@ rows:
   main_group: '9'
   illustration: '51'
   cross_edition: not_available
+  source: claude_page
 - id: ill51-9-25-24
   edition: vw-tpl-1963-08
   printed_page: 9-25
@@ -11001,7 +11309,7 @@ rows:
   marker:
   part_no: N 10 703 2
   part_no_norm: N107032
-  description: Screw, cheese head AM 4X8 DIN 84 galvanized
+  description: Screw, cheese head AM 4x8 DIN 84 galvanized
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -11066,10 +11374,17 @@ rows:
       - 2697
       - 410
       - 2796
+    claude_page:
+      key: '89'
+      part_no: N 10 703 2
+      description: Screw, cheese head AM 4x8 DIN 84 galvanized
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: printed '×' in the size written as 'x'
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - part_no_confirmed_elsewhere
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -11077,6 +11392,7 @@ rows:
   main_group: '9'
   illustration: '51'
   cross_edition: not_available
+  source: claude_page
 - id: ill51-9-25-25
   edition: vw-tpl-1963-08
   printed_page: 9-25
@@ -11144,6 +11460,14 @@ rows:
       text: 90 N 12 224 1 Spring washer B 4 DIN 137 ..............020 205. 1
       continuation:
       min_conf: 358
+    claude_page:
+      key: '90'
+      part_no: N 12 224 1
+      description: Spring washer B 4 DIN 137
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -11154,6 +11478,7 @@ rows:
   main_group: '9'
   illustration: '51'
   cross_edition: not_available
+  source: claude_page
 - id: ill51-9-25-26
   edition: vw-tpl-1963-08
   printed_page: 9-25
@@ -11221,10 +11546,17 @@ rows:
       text: 91 *-N 110042 Nut, hex. M 4 DIN 934 galvanized .............. 1
       continuation:
       min_conf: 356
+    claude_page:
+      key: '91'
+      part_no: N 11 004 2
+      description: Nut, hex. M 4 DIN 934 galvanized
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -11232,6 +11564,7 @@ rows:
   main_group: '9'
   illustration: '51'
   cross_edition: not_available
+  source: claude_page
 - id: ill51-9-25-27
   edition: vw-tpl-1963-08
   printed_page: 9-25
@@ -11242,7 +11575,7 @@ rows:
   marker:
   part_no: 311 905 299
   part_no_norm: '311905299'
-  description: Cable - Coil to distributor, with grommet
+  description: Cable – Coil to distributor, with grommet
   quantity: '1'
   applicability: Distributors ZV/PAU 4 R 5; ZV/PAU 4 R 6
   applicability_inline: false
@@ -11301,6 +11634,15 @@ rows:
       text: 92 311 905 299 Cable — Coil to distributor, with grommet ....... 1 ; fo
       continuation: Distributors ZV/PAU 4R 5; ZV/PAU 4R 6 °
       min_conf: 358
+    claude_page:
+      key: '92'
+      part_no: 311 905 299
+      description: Cable – Coil to distributor, with grommet
+      more:
+      - Distributors ZV/PAU 4 R 5; ZV/PAU 4 R 6
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -11311,6 +11653,7 @@ rows:
   main_group: '9'
   illustration: '51'
   cross_edition: not_available
+  source: claude_page
 - id: ill51-9-25-08
   edition: vw-tpl-1963-08
   printed_page: 9-25

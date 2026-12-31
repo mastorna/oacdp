@@ -2259,9 +2259,6 @@ rows:
   applicability_inline: false
   chassis_from:
   chassis_to:
-    printed: 1 144 281
-    seq: 1144281
-    format: 7-digit
   chassis_ranges:
   option_codes: []
   type_and_model: 211-244
@@ -5865,10 +5862,17 @@ rows:
       text: 111 837 297 Screw, countersunk raised head ...........
       continuation:
       min_conf: 422
+    claude_page:
+      key: '42'
+      part_no: 111 837 297
+      description: Screw, countersunk raised head
+      more: []
+      quantity: '2'
+      type_and_model: 211-244
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5876,6 +5880,7 @@ rows:
   main_group: '8'
   illustration: 39a
   cross_edition: not_available
+  source: claude_page
 - id: ill39a-8-46-02
   edition: vw-tpl-1963-08
   printed_page: 8-46
@@ -5886,7 +5891,7 @@ rows:
   marker:
   part_no: 211 829 221 B
   part_no_norm: 211829221B
-  description: Striker plate - Rear panel lid
+  description: Striker plate – Rear panel lid
   quantity: '1'
   applicability: from Chassis No. 1 144 282
   applicability_inline: false
@@ -5946,6 +5951,15 @@ rows:
       text: '4a - 244 829 221 B : Striker plate - _ Rear panel lid Sr a a a 1 ; 211-244'
       continuation: 3 | from Chassis No. 1 144 282
       min_conf: 279
+    claude_page:
+      key: '43'
+      part_no: 211 829 221 B
+      description: Striker plate – Rear panel lid
+      more:
+      - from Chassis No. 1 144 282
+      quantity: '1'
+      type_and_model: 211-244
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5956,6 +5970,7 @@ rows:
   main_group: '8'
   illustration: 39a
   cross_edition: not_available
+  source: claude_page
 - id: ill39a-8-46-03
   edition: vw-tpl-1963-08
   printed_page: 8-46
@@ -5966,7 +5981,7 @@ rows:
   marker:
   part_no: N 14 228 1
   part_no_norm: N142281
-  description: Screw, countersunk head AM 6X12 DIN 7987
+  description: Screw, countersunk head AM 6×12 DIN 7987
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -6057,19 +6072,25 @@ rows:
   - '1'
   - '1'
   applicability: |-
-    up lo Chassis No. 1 144 281
-    from Chassis No. 1144 282 up to 276 190 000
+    up to Chassis No. 1 144 281
+    from Chassis No. 1 144 282 up to 276 190 000
   applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
-  - text: up lo Chassis No. 1 144 281
+  - text: up to Chassis No. 1 144 281
     quantity: '1'
     chassis_from:
     chassis_to:
-  - text: from Chassis No. 1144 282 up to 276 190 000
+      printed: 1 144 281
+      seq: 1144281
+      format: 7-digit
+  - text: from Chassis No. 1 144 282 up to 276 190 000
     quantity: '1'
     chassis_from:
+      printed: 1 144 282
+      seq: 1144282
+      format: 7-digit
     chassis_to:
       printed: 276 190 000
       seq:
@@ -6077,7 +6098,7 @@ rows:
       note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
   option_codes: []
   type_and_model: |-
-    211-244,271-274
+    211-244, 271-274
     271-274
   position: ill39a-k45
   position_status: suggested
@@ -6151,6 +6172,16 @@ rows:
       - 832
       - 349
       - 933
+    claude_page:
+      key: '45'
+      part_no: 211 829 231 A
+      description: T-handle
+      more:
+      - up to Chassis No. 1 144 281
+      - from Chassis No. 1 144 282 up to 276 190 000
+      quantity: 1 | 1
+      type_and_model: 211-244, 271-274 | 271-274
+      unsure: 'layout: two quantity/type lines; 1 / 211-244, 271-274 on ''up to Chassis No. 1 144 281'', 1 / 271-274 on ''from Chassis No. 1 144 282 up to 276 190 000''; joined with '' | '''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6161,6 +6192,7 @@ rows:
   main_group: '8'
   illustration: 39a
   cross_edition: not_available
+  source: claude_page
 - id: ill39a-8-46-05
   edition: vw-tpl-1963-08
   printed_page: 8-46
@@ -6172,9 +6204,7 @@ rows:
   part_no: 271 829 231 D
   part_no_norm: 271829231D
   description: T-handle
-  quantity:
-  - '4'
-  - '27'
+  quantity: '1'
   applicability: from Chassis No. 277 000 001
   applicability_inline: false
   chassis_from:
@@ -6185,7 +6215,7 @@ rows:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: '274'
+  type_and_model: 271, 274
   position: ill39a-k46
   position_status: suggested
   bbox_px:
@@ -6236,10 +6266,18 @@ rows:
       text: 271 829231D = Tehandle ..... csc ccccccccccccccceecececescese 4 274,278
       continuation: from Chassis No. 277 000 001
       min_conf: 410
+    claude_page:
+      key: '46'
+      part_no: 271 829 231 D
+      description: T-handle
+      more:
+      - from Chassis No. 277 000 001
+      quantity: '1'
+      type_and_model: 271, 274
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6247,6 +6285,7 @@ rows:
   main_group: '8'
   illustration: 39a
   cross_edition: not_available
+  source: claude_page
 - id: ill39a-8-46-06
   edition: vw-tpl-1963-08
   printed_page: 8-46
@@ -6257,7 +6296,7 @@ rows:
   marker:
   part_no: 211 829 235 A
   part_no_norm: 211829235A
-  description: Cylinder lock with keys - T-handle 211 829 231 A
+  description: Cylinder lock with keys – T-handle 211 829 231 A
   quantity: '1'
   applicability: up to Chassis No. 1 144 281
   applicability_inline: false
@@ -6268,7 +6307,7 @@ rows:
     format: 7-digit
   chassis_ranges:
   option_codes: []
-  type_and_model: 241-244, 271-274
+  type_and_model: 211-244, 271-274
   position: ill39a-k46
   position_status: suggested
   bbox_px:
@@ -6328,8 +6367,7 @@ rows:
       unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6348,7 +6386,7 @@ rows:
   marker:
   part_no: 211 841 635 B
   part_no_norm: 211841635B
-  description: Escutcheon - T-handle 211 829 231 A
+  description: Escutcheon – T-handle 211 829 231 A
   quantity: '1'
   applicability: up to Chassis No. 1 144 281
   applicability_inline: false
@@ -6416,6 +6454,15 @@ rows:
       - 1314
       - 349
       - 1415
+    claude_page:
+      key: '47'
+      part_no: 211 841 635 B
+      description: Escutcheon – T-handle 211 829 231 A
+      more:
+      - up to Chassis No. 1 144 281
+      quantity: '1'
+      type_and_model: 211-244, 271-274
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6426,6 +6473,7 @@ rows:
   main_group: '8'
   illustration: 39a
   cross_edition: not_available
+  source: claude_page
 - id: ill39a-8-46-10
   edition: vw-tpl-1963-08
   printed_page: 8-46
@@ -6436,7 +6484,7 @@ rows:
   marker:
   part_no: 111 823 581
   part_no_norm: '111823581'
-  description: Grommet
+  description: Grommet – T-handle
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -6444,7 +6492,7 @@ rows:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: 211-244,271-274
+  type_and_model: 211-244, 271-274
   position: ill39a-k48
   position_status: suggested
   bbox_px:
@@ -6501,10 +6549,17 @@ rows:
       - 1470
       - 349
       - 1571
+    claude_page:
+      key: '48'
+      part_no: 111 823 581
+      description: Grommet – T-handle
+      more: []
+      quantity: '1'
+      type_and_model: 211-244, 271-274
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6512,6 +6567,7 @@ rows:
   main_group: '8'
   illustration: 39a
   cross_edition: not_available
+  source: claude_page
 - id: ill39a-8-46-11
   edition: vw-tpl-1963-08
   printed_page: 8-46
@@ -6522,7 +6578,7 @@ rows:
   marker:
   part_no: 211 841 637
   part_no_norm: '211841637'
-  description: Washer - T-handle
+  description: Washer – T-handle
   quantity: '1'
   applicability: up to Chassis No. 1 144 281
   applicability_inline: false
@@ -6590,6 +6646,15 @@ rows:
       - 1607
       - 349
       - 1708
+    claude_page:
+      key: '49'
+      part_no: 211 841 637
+      description: Washer – T-handle
+      more:
+      - up to Chassis No. 1 144 281
+      quantity: '1'
+      type_and_model: 211-244, 271-274
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6600,6 +6665,7 @@ rows:
   main_group: '8'
   illustration: 39a
   cross_edition: not_available
+  source: claude_page
 - id: ill39a-8-46-12
   edition: vw-tpl-1963-08
   printed_page: 8-46
@@ -6675,6 +6741,14 @@ rows:
       - 1765
       - 349
       - 1866
+    claude_page:
+      key: '50'
+      part_no: N 12 006 2
+      description: Lock washer B 6 DIN 127 galvanized
+      more: []
+      quantity: '1'
+      type_and_model: 211-244, 271-274
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6685,6 +6759,7 @@ rows:
   main_group: '8'
   illustration: 39a
   cross_edition: not_available
+  source: claude_page
 - id: ill39a-8-46-13
   edition: vw-tpl-1963-08
   printed_page: 8-46
@@ -6703,7 +6778,7 @@ rows:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model:
+  type_and_model: 211-244
   position: ill39a-k51
   position_status: suggested
   bbox_px:
@@ -6760,6 +6835,14 @@ rows:
       - 1877
       - 349
       - 1978
+    claude_page:
+      key: '51'
+      part_no: N 11 062 3
+      description: Cap nut M 6 DIN 917 galvanized
+      more: []
+      quantity: '1'
+      type_and_model: 211-244
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6770,6 +6853,7 @@ rows:
   main_group: '8'
   illustration: 39a
   cross_edition: not_available
+  source: claude_page
 - id: ill39a-8-46-14
   edition: vw-tpl-1963-08
   printed_page: 8-46
@@ -6788,7 +6872,7 @@ rows:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: a
+  type_and_model: 271-274
   position: ill39a-k52
   position_status: suggested
   bbox_px:
@@ -6845,6 +6929,14 @@ rows:
       - 1987
       - 349
       - 2088
+    claude_page:
+      key: '52'
+      part_no: N 11 006 2
+      description: Nut, hex. M 6 DIN 934 galvanized
+      more: []
+      quantity: '1'
+      type_and_model: 271-274
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6855,6 +6947,7 @@ rows:
   main_group: '8'
   illustration: 39a
   cross_edition: not_available
+  source: claude_page
 - id: ill39a-8-46-15
   edition: vw-tpl-1963-08
   printed_page: 8-46
@@ -6865,7 +6958,7 @@ rows:
   marker:
   part_no: 111 837 219 A
   part_no_norm: 111837219A
-  description: Key - Rear panel lid lock (quote indented number)
+  description: Key – Rear panel lid lock (quote indented number)
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -6941,8 +7034,7 @@ rows:
       unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6961,18 +7053,18 @@ rows:
   marker:
   part_no: 271 829 285 A
   part_no_norm: 271829285A
-  description: Weatherstrip, lower - Rear panel lid
-  quantity:
-  applicability: up to Chassis No. 1218058
+  description: Weatherstrip, lower – Rear panel lid
+  quantity: '1'
+  applicability: up to Chassis No. 1 218 058
   applicability_inline: false
   chassis_from:
   chassis_to:
-    printed: '1218058'
+    printed: 1 218 058
     seq: 1218058
     format: 7-digit
   chassis_ranges:
   option_codes: []
-  type_and_model:
+  type_and_model: 271-274
   position: ill39a-k53
   position_status: suggested
   bbox_px:
@@ -7021,6 +7113,15 @@ rows:
       text: 271 829285B Weatherstrip, lower ~ Rear panel lid ........... 1. 271-274
       continuation: from Chassis No. 1 218 059
       min_conf: 414
+    claude_page:
+      key: "–"
+      part_no: 271 829 285 A
+      description: Weatherstrip, lower – Rear panel lid
+      more:
+      - up to Chassis No. 1 218 058
+      quantity: '1'
+      type_and_model: 271-274
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7031,6 +7132,7 @@ rows:
   main_group: '8'
   illustration: 39a
   cross_edition: not_available
+  source: claude_page
 - id: ill39a-8-46-17
   edition: vw-tpl-1963-08
   printed_page: 8-46
@@ -7041,7 +7143,7 @@ rows:
   marker:
   part_no: 271 829 285 B
   part_no_norm: 271829285B
-  description: Weatherstrip, lower - Rear panel lid
+  description: Weatherstrip, lower – Rear panel lid
   quantity: '1'
   applicability: from Chassis No. 1 218 059
   applicability_inline: false
@@ -7052,7 +7154,7 @@ rows:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model:
+  type_and_model: 271-274
   position: ill39a-k54
   position_status: suggested
   bbox_px:
@@ -7101,10 +7203,18 @@ rows:
       text: 271 829285B Weatherstrip, lower ~ Rear panel lid ........... 1. 271-274
       continuation: from Chassis No. 1 218 059
       min_conf: 414
+    claude_page:
+      key: '54'
+      part_no: 271 829 285 B
+      description: Weatherstrip, lower – Rear panel lid
+      more:
+      - from Chassis No. 1 218 059
+      quantity: '1'
+      type_and_model: 271-274
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -7112,6 +7222,7 @@ rows:
   main_group: '8'
   illustration: 39a
   cross_edition: not_available
+  source: claude_page
 - id: ill39a-8-46-18
   edition: vw-tpl-1963-08
   printed_page: 8-46
@@ -7122,7 +7233,7 @@ rows:
   marker:
   part_no: 361 827 185 A
   part_no_norm: 361827185A
-  description: Adjustment plate - Guide piece
+  description: Adjustment plate – Guide piece
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -7187,6 +7298,14 @@ rows:
       - 2567
       - 349
       - 2668
+    claude_page:
+      key: '55'
+      part_no: 361 827 185 A
+      description: Adjustment plate – Guide piece
+      more: []
+      quantity: '2'
+      type_and_model: 211-244, 271-274
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7197,6 +7316,7 @@ rows:
   main_group: '8'
   illustration: 39a
   cross_edition: not_available
+  source: claude_page
 - id: ill39a-8-46-19
   edition: vw-tpl-1963-08
   printed_page: 8-46
@@ -7207,7 +7327,7 @@ rows:
   marker:
   part_no: 361 827 195
   part_no_norm: '361827195'
-  description: Guide piece - Rear panel lid
+  description: Guide piece – Rear panel lid
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -7272,6 +7392,14 @@ rows:
       - 2673
       - 349
       - 2774
+    claude_page:
+      key: '56'
+      part_no: 361 827 195
+      description: Guide piece – Rear panel lid
+      more: []
+      quantity: '2'
+      type_and_model: 211-244, 271-274
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7282,6 +7410,7 @@ rows:
   main_group: '8'
   illustration: 39a
   cross_edition: not_available
+  source: claude_page
 - id: ill39a-8-46-20
   edition: vw-tpl-1963-08
   printed_page: 8-46
@@ -7292,9 +7421,9 @@ rows:
   marker:
   part_no: N 14 216 1
   part_no_norm: N142161
-  description: Screw, countersunk head AM 5X10 DIN 7987
+  description: Screw, countersunk head AM 5×10 DIN 7987 chromium plated
   quantity: '8'
-  applicability: "· chromium plated"
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -7363,6 +7492,15 @@ rows:
       - 2808
       - 349
       - 2909
+    claude_page:
+      key: '57'
+      part_no: N 14 216 1
+      description: Screw, countersunk head AM 5×10 DIN 7987
+      more:
+      - chromium plated
+      quantity: '8'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7373,6 +7511,7 @@ rows:
   main_group: '8'
   illustration: 39a
   cross_edition: not_available
+  source: claude_page
 - id: ill39a-8-46-21
   edition: vw-tpl-1963-08
   printed_page: 8-46
@@ -7383,7 +7522,7 @@ rows:
   marker:
   part_no: 361 827 301
   part_no_norm: '361827301'
-  description: Hinge, left Rear panel lid
+  description: Hinge, left – Rear panel lid
   quantity: '1'
   applicability: from Chassis No. 1 144 282
   applicability_inline: false
@@ -7394,7 +7533,7 @@ rows:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model:
+  type_and_model: 211-244
   position: ill39a-k57
   position_status: suggested
   bbox_px:
@@ -7439,12 +7578,9 @@ rows:
       quantity: '1'
       type_and_model: 211-244
       unsure: 'part_no: last group ''301'' is overprinted by a smudge; ''3'' and ''01'' readable'
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:

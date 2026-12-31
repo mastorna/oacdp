@@ -836,9 +836,6 @@ rows:
   applicability_inline: false
   chassis_from:
   chassis_to:
-    printed: 501 706
-    seq: 501706
-    format: 6-digit
   chassis_ranges:
   option_codes: []
   type_and_model: 214-274
@@ -1407,13 +1404,17 @@ rows:
   marker:
   part_no: 211 703 051 B
   part_no_norm: 211703051B
-  description: Engine triounflng frame with side member
+  description: Engine mounting frame with side member
   quantity: '1'
   applicability: |-
-    from Chassis Nb. 20 - 117 902
+    from Chassis No. 20 – 117 902
     (for partially synchronized transmission use
+    gearshift housing 113 301 205)
   applicability_inline: false
   chassis_from:
+    printed: 20 – 117 902
+    seq: 117902
+    format: 20-NNN NNN
   chassis_to:
   chassis_ranges:
   option_codes: []
@@ -1486,10 +1487,20 @@ rows:
       - 419
       - 360
       - 520
+    claude_page:
+      key: '6'
+      part_no: 211 703 051 B
+      description: Engine mounting frame with side member
+      more:
+      - from Chassis No. 20 – 117 902
+      - "(for partially synchronized transmission use"
+      - gearshift housing 113 301 205)
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1497,6 +1508,7 @@ rows:
   main_group: '7'
   illustration: '34'
   cross_edition: not_available
+  source: claude_page
 - id: ill34-7-6-03
   edition: vw-tpl-1963-08
   printed_page: 7-6
@@ -1507,11 +1519,14 @@ rows:
   marker:
   part_no: N 14 420 4
   part_no_norm: N144204
-  description: Stud AM 10 B 8X32 galvanized
+  description: Stud AM 10 B×32 galvanized
   quantity: '2'
-  applicability: from Chassis.No. 469 506
+  applicability: from Chassis No. 469 506
   applicability_inline: false
   chassis_from:
+    printed: 469 506
+    seq: 469506
+    format: 6-digit
   chassis_to:
   chassis_ranges:
   option_codes: []
@@ -1564,10 +1579,18 @@ rows:
       text: 7 N144204 Stud AM 10 8X32 galvanized . lik etendnetva cae DR
       continuation:
       min_conf: 328
+    claude_page:
+      key: '7'
+      part_no: N 14 420 4
+      description: Stud AM 10 B×32 galvanized
+      more:
+      - from Chassis No. 469 506
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1575,6 +1598,7 @@ rows:
   main_group: '7'
   illustration: '34'
   cross_edition: not_available
+  source: claude_page
 - id: ill34-7-6-04
   edition: vw-tpl-1963-08
   printed_page: 7-6
@@ -1585,7 +1609,7 @@ rows:
   marker:
   part_no: 211 703 055
   part_no_norm: '211703055'
-  description: Engine mounting frame.
+  description: Engine mounting frame
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -1642,10 +1666,17 @@ rows:
       text: 7 Bb. 211703055. - _Engine mounting frame ......... ovens peeedee 7 4
       continuation:
       min_conf: 251
+    claude_page:
+      key: '8'
+      part_no: 211 703 055
+      description: Engine mounting frame
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1653,6 +1684,7 @@ rows:
   main_group: '7'
   illustration: '34'
   cross_edition: not_available
+  source: claude_page
 - id: ill34-7-6-05
   edition: vw-tpl-1963-08
   printed_page: 7-6
@@ -1663,15 +1695,15 @@ rows:
   marker:
   part_no: 211 703 071 B
   part_no_norm: 211703071B
-  description: 8 Front end support (LHD)
+  description: Front end support (LHD)
   quantity: '1'
-  applicability: from Chassis No. 20-10 51 B
+  applicability: from Chassis No. 20 – 10 518
   applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: 2.11-273
+  type_and_model: 211-273
   position: ill34-k9
   position_status: suggested
   bbox_px:
@@ -1729,12 +1761,9 @@ rows:
       quantity: '1'
       type_and_model: 211-273
       unsure: ''
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1816,11 +1845,17 @@ rows:
         “10 | 7 saan a | ‘Cover from plate Chassis - - . Front No. 20 end - 10518 support vevenaeteccesee HS ; | Oo =
         te
       min_conf: 454
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
+    claude_page:
+      key: "–"
+      part_no: 214 703 071 A
+      description: Front end support (RHD)
+      more: []
+      quantity: '1'
+      type_and_model: 214-274
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1828,6 +1863,7 @@ rows:
   main_group: '7'
   illustration: '34'
   cross_edition: not_available
+  source: claude_page
 - id: ill34-7-6-08
   edition: vw-tpl-1963-08
   printed_page: 7-6
@@ -1838,17 +1874,15 @@ rows:
   marker:
   part_no: 211 703 073 A
   part_no_norm: 211703073A
-  description: Cover plate· - . Front end support
+  description: Cover plate – Front end support
   quantity: '1'
-  applicability: from Chassis No. 20 - 10 51 B
+  applicability: from Chassis No. 20 – 10 518
   applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: |-
-    4
-    to
+  type_and_model:
   position: ill34-k10
   position_status: suggested
   bbox_px:
@@ -1894,11 +1928,18 @@ rows:
       - 1166
       - 336
       - 1267
-  disagreements:
-  - applicability
-  confidence: needs checking
-  confidence_reasons:
-  - applicability_differs
+    claude_page:
+      key: '10'
+      part_no: 211 703 073 A
+      description: Cover plate – Front end support
+      more:
+      - from Chassis No. 20 – 10 518
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1906,6 +1947,7 @@ rows:
   main_group: '7'
   illustration: '34'
   cross_edition: not_available
+  source: claude_page
 - id: ill34-7-6-09
   edition: vw-tpl-1963-08
   printed_page: 7-6
@@ -1985,11 +2027,17 @@ rows:
       - 1326
       - 336
       - 1427
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
+    claude_page:
+      key: '11'
+      part_no: 211 703 109
+      description: Side member, rear, left
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1997,6 +2045,7 @@ rows:
   main_group: '7'
   illustration: '34'
   cross_edition: not_available
+  source: claude_page
 - id: ill34-7-6-10
   edition: vw-tpl-1963-08
   printed_page: 7-6
@@ -2009,13 +2058,13 @@ rows:
   part_no_norm: '211703110'
   description: Side member, rear, right
   quantity: '1'
-  applicability: no lof'\ger available
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: ":."
+  type_and_model:
   position: ill34-k11
   position_status: suggested
   bbox_px:
@@ -2066,11 +2115,9 @@ rows:
       quantity: '1'
       type_and_model: ''
       unsure: ''
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2112,9 +2159,8 @@ rows:
       type_and_model: ''
       unsure: ''
   disagreements: []
-  confidence: needs checking
-  confidence_reasons:
-  - claude_page_only
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2198,6 +2244,14 @@ rows:
       - 1646
       - 336
       - 1747
+    claude_page:
+      key: '13'
+      part_no: 211 703 125
+      description: Outrigger, front, left and right
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2208,6 +2262,7 @@ rows:
   main_group: '7'
   illustration: '34'
   cross_edition: not_available
+  source: claude_page
 - id: ill34-7-6-12
   edition: vw-tpl-1963-08
   printed_page: 7-6
@@ -2283,6 +2338,14 @@ rows:
       - 1749
       - 336
       - 1850
+    claude_page:
+      key: '14'
+      part_no: 211 703 131
+      description: Outrigger, center left
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2293,6 +2356,7 @@ rows:
   main_group: '7'
   illustration: '34'
   cross_edition: not_available
+  source: claude_page
 - id: ill34-7-6-13
   edition: vw-tpl-1963-08
   printed_page: 7-6
@@ -2368,6 +2432,14 @@ rows:
       - 1898
       - 360
       - 1999
+    claude_page:
+      key: '15'
+      part_no: 211 703 132
+      description: Outrigger, center right
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2378,6 +2450,7 @@ rows:
   main_group: '7'
   illustration: '34'
   cross_edition: not_available
+  source: claude_page
 - id: ill34-7-6-14
   edition: vw-tpl-1963-08
   printed_page: 7-6
@@ -2388,20 +2461,18 @@ rows:
   marker:
   part_no: 211 703 171 A
   part_no_norm: 211703171A
-  description: Bracket Shock absorber mounting
+  description: Bracket – Shock absorber mounting
   quantity: '2'
-  applicability: ". from Chassis No. 20 - 117 902"
+  applicability: from Chassis No. 20 – 117 902
   applicability_inline: false
   chassis_from:
-    printed: 20 - 117 902
+    printed: 20 – 117 902
     seq: 117902
     format: 20-NNN NNN
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: |-
-    7 : ie
-    oe
+  type_and_model:
   position: ill34-k16
   position_status: suggested
   bbox_px:
@@ -2452,10 +2523,18 @@ rows:
       text: 211703171A Bracket — Shock absorber mounting ............. 2
       continuation: ": from nm Chassis No, 20 —- 117 902 err"
       min_conf: 515
+    claude_page:
+      key: '16'
+      part_no: 211 703 171 A
+      description: Bracket – Shock absorber mounting
+      more:
+      - from Chassis No. 20 – 117 902
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2463,6 +2542,7 @@ rows:
   main_group: '7'
   illustration: '34'
   cross_edition: not_available
+  source: claude_page
 - id: ill34-7-6-15
   edition: vw-tpl-1963-08
   printed_page: 7-6
@@ -2473,13 +2553,16 @@ rows:
   marker:
   part_no: 214 703 191
   part_no_norm: '214703191'
-  description: Support for. accelerator pedal shaft on side
+  description: Support for accelerator pedal shaft on side
   quantity: '1'
   applicability: |-
-    member, right (RHO)
-    from Chassis No. 20 -.117 902
+    member, right (RHD)
+    from Chassis No. 20 – 117 902
   applicability_inline: false
   chassis_from:
+    printed: 20 – 117 902
+    seq: 117902
+    format: 20-NNN NNN
   chassis_to:
   chassis_ranges:
   option_codes: []
@@ -2540,14 +2623,19 @@ rows:
       text: '214703 : > 191 . - Support member, for. right accelerator (RHD) pedal shaft on Side pe ae 4 24-276 Co, _ Bo _ a A a'
       continuation: ". > Loe. : from: ak % Chassis No. 20 — AI7 902"
       min_conf: 416
-  disagreements:
-  - quantity
-  - applicability
-  confidence: needs checking
-  confidence_reasons:
-  - qty_differs
-  - applicability_differs
-  - third_reading_decided
+    claude_page:
+      key: "–"
+      part_no: 214 703 191
+      description: Support for accelerator pedal shaft on side
+      more:
+      - member, right (RHD)
+      - from Chassis No. 20 – 117 902
+      quantity: '1'
+      type_and_model: 214-274
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2555,6 +2643,7 @@ rows:
   main_group: '7'
   illustration: '34'
   cross_edition: not_available
+  source: claude_page
 - id: ill34-7-6-16
   edition: vw-tpl-1963-08
   printed_page: 7-6
@@ -2565,17 +2654,18 @@ rows:
   marker:
   part_no: 211 703 221
   part_no_norm: '211703221'
-  description: Bearing support - Hand brake· lever
+  description: Bearing support – Hand brake lever
   quantity: '1'
   applicability: |-
-    up to .Chassis No, 501 706
+    up to Chassis No. 501 706
     (from Chassis No. 501 707 the part is contained
+    in 211 801 051 C/E/214 801 051 C)
   applicability_inline: false
   chassis_from:
-    printed: 501 707
-    seq: 501707
-    format: 6-digit
   chassis_to:
+    printed: 501 706
+    seq: 501706
+    format: 6-digit
   chassis_ranges:
   option_codes: []
   type_and_model:
@@ -2643,11 +2733,20 @@ rows:
       - 2374
       - 336
       - 2475
-  disagreements:
-  - applicability
-  confidence: needs checking
-  confidence_reasons:
-  - applicability_differs
+    claude_page:
+      key: '17'
+      part_no: 211 703 221
+      description: Bearing support – Hand brake lever
+      more:
+      - up to Chassis No. 501 706
+      - "(from Chassis No. 501 707 the part is contained"
+      - in 211 801 051 C/E/214 801 051 C)
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2655,6 +2754,7 @@ rows:
   main_group: '7'
   illustration: '34'
   cross_edition: not_available
+  source: claude_page
 - id: ill34-7-6-18
   edition: vw-tpl-1963-08
   printed_page: 7-6
@@ -2665,7 +2765,7 @@ rows:
   marker:
   part_no: 214 703 223
   part_no_norm: '214703223'
-  description: Stop Accelerator lever cable connection (RHD)
+  description: Stop – Accelerator lever cable connection (RHD)
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -2722,10 +2822,17 @@ rows:
       text: ". 214.703 .223 a ; Stop - “Accelerator lever ‘cable connection (RHD) 4 214-274"
       continuation:
       min_conf: 376
+    claude_page:
+      key: "–"
+      part_no: 214 703 223
+      description: Stop – Accelerator lever cable connection (RHD)
+      more: []
+      quantity: '1'
+      type_and_model: 214-274
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2733,6 +2840,7 @@ rows:
   main_group: '7'
   illustration: '34'
   cross_edition: not_available
+  source: claude_page
 - id: ill34-7-6-19
   edition: vw-tpl-1963-08
   printed_page: 7-6
@@ -2747,10 +2855,10 @@ rows:
   quantity: '1'
   applicability: |-
     support (RHD)
-    from Chassis No. 20 - 117 902
+    from Chassis No. 20 – 117 902
   applicability_inline: false
   chassis_from:
-    printed: 20 - 117 902
+    printed: 20 – 117 902
     seq: 117902
     format: 20-NNN NNN
   chassis_to:
@@ -2821,8 +2929,7 @@ rows:
       unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2841,13 +2948,13 @@ rows:
   marker:
   part_no: 211 703 291
   part_no_norm: '211703291'
-  description: Rubber stop Clutch pedal lever
+  description: Rubber stop – Clutch pedal lever
   quantity: '1'
-  applicability: from Chassis No. 20 - 111902
+  applicability: from Chassis No. 20 – 117 902
   applicability_inline: false
   chassis_from:
-    printed: 20 - 111902
-    seq: 111902
+    printed: 20 – 117 902
+    seq: 117902
     format: 20-NNN NNN
   chassis_to:
   chassis_ranges:
@@ -2909,14 +3016,18 @@ rows:
       - 2950
       - 336
       - 3051
-  disagreements:
-  - part_no
-  - applicability
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  - applicability_differs
+    claude_page:
+      key: '18'
+      part_no: 211 703 291
+      description: Rubber stop – Clutch pedal lever
+      more:
+      - from Chassis No. 20 – 117 902
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2924,6 +3035,7 @@ rows:
   main_group: '7'
   illustration: '34'
   cross_edition: not_available
+  source: claude_page
 - id: ill34-7-6-02
   edition: vw-tpl-1963-08
   printed_page: 7-6
@@ -3162,7 +3274,7 @@ rows:
   marker:
   part_no: 211 703 305 A
   part_no_norm: 211703305A
-  description: Reinforcement - Side member, front, left
+  description: Reinforcement – Side member, front, left
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -3219,6 +3331,14 @@ rows:
       text: "| 211703 305 A Reinforcement — Side member, front, leff ......."
       continuation:
       min_conf: 443
+    claude_page:
+      key: '19'
+      part_no: 211 703 305 A
+      description: Reinforcement – Side member, front, left
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3229,6 +3349,7 @@ rows:
   main_group: '7'
   illustration: '34'
   cross_edition: not_available
+  source: claude_page
 - id: ill34-7-7-02
   edition: vw-tpl-1963-08
   printed_page: 7-7
@@ -3239,8 +3360,8 @@ rows:
   marker:
   part_no: 211 703 312 A
   part_no_norm: 211703312A
-  description: Reinforcement - Side member, front, right
-  quantity:
+  description: Reinforcement – Side member, front, right
+  quantity: '1'
   applicability:
   applicability_inline: false
   chassis_from:
@@ -3296,6 +3417,14 @@ rows:
       text: 24 1703 312 A Reinforcement - Side member, front, right eee eee
       continuation:
       min_conf: 488
+    claude_page:
+      key: '20'
+      part_no: 211 703 312 A
+      description: Reinforcement – Side member, front, right
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3306,6 +3435,7 @@ rows:
   main_group: '7'
   illustration: '34'
   cross_edition: not_available
+  source: claude_page
 - id: ill34-7-7-03
   edition: vw-tpl-1963-08
   printed_page: 7-7
@@ -3316,11 +3446,14 @@ rows:
   marker:
   part_no: 211 703 351 B
   part_no_norm: 211703351B
-  description: 8 Cross plate - Side member reinforcement (LHD)
-  quantity:
-  applicability: 'from Chassis No. 20-: 117 902'
+  description: Cross plate – Side member reinforcement (LHD)
+  quantity: '1'
+  applicability: from Chassis No. 20 – 117 902
   applicability_inline: false
   chassis_from:
+    printed: 20 – 117 902
+    seq: 117902
+    format: 20-NNN NNN
   chassis_to:
   chassis_ranges:
   option_codes: []
@@ -3382,11 +3515,9 @@ rows:
       quantity: '1'
       type_and_model: 211-273
       unsure: ''
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3405,11 +3536,14 @@ rows:
   marker:
   part_no: 214 703 351 B
   part_no_norm: 214703351B
-  description: 8 Cross plate .. Side member reinforcement (RHD)
+  description: Cross plate – Side member reinforcement (RHD)
   quantity: '1'
-  applicability: from Chassis No. 20-.1f7 902
+  applicability: from Chassis No. 20 – 117 902
   applicability_inline: false
   chassis_from:
+    printed: 20 – 117 902
+    seq: 117902
+    format: 20-NNN NNN
   chassis_to:
   chassis_ranges:
   option_codes: []
@@ -3471,12 +3605,9 @@ rows:
       quantity: '1'
       type_and_model: 214-274
       unsure: ''
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3495,7 +3626,7 @@ rows:
   marker:
   part_no: 211 703 391 B
   part_no_norm: 211703391B
-  description: 8 Intermediate brace Side member reinforcement
+  description: Intermediate brace – Side member reinforcement
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -3552,10 +3683,17 @@ rows:
       text: 211703 391B Intermediate brace ~ Side member reinforcement
       continuation:
       min_conf: 529
+    claude_page:
+      key: '22'
+      part_no: 211 703 391 B
+      description: Intermediate brace – Side member reinforcement
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3563,6 +3701,7 @@ rows:
   main_group: '7'
   illustration: '34'
   cross_edition: not_available
+  source: claude_page
 - id: ill34-7-7-06
   edition: vw-tpl-1963-08
   printed_page: 7-7
@@ -3573,12 +3712,12 @@ rows:
   marker:
   part_no: 211 703 475 C
   part_no_norm: 211703475C
-  description: 'Intermediate brace -: Side member. rear'
+  description: Intermediate brace – Side member, rear
   quantity: '1'
-  applicability: from Chassis No. 20 - 117 902
+  applicability: from Chassis No. 20 – 117 902
   applicability_inline: false
   chassis_from:
-    printed: 20 - 117 902
+    printed: 20 – 117 902
     seq: 117902
     format: 20-NNN NNN
   chassis_to:
@@ -3633,6 +3772,15 @@ rows:
       text: 211703 7 475C. Intermediate brace. - Side member, rear.
       continuation: 'from Chassis: No. 20. —1 17 790200'
       min_conf: 526
+    claude_page:
+      key: '23'
+      part_no: 211 703 475 C
+      description: Intermediate brace – Side member, rear
+      more:
+      - from Chassis No. 20 – 117 902
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3643,6 +3791,7 @@ rows:
   main_group: '7'
   illustration: '34'
   cross_edition: not_available
+  source: claude_page
 - id: ill34-7-7-07
   edition: vw-tpl-1963-08
   printed_page: 7-7
@@ -3653,7 +3802,7 @@ rows:
   marker:
   part_no: 211 703 501 B
   part_no_norm: 211703501B
-  description: Guide tube - Brake cable
+  description: Guide tube – Brake cable
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -3710,6 +3859,14 @@ rows:
       text: "| 211703 501B | Guide “ ~ Brake cle righagtede"
       continuation:
       min_conf: 425
+    claude_page:
+      key: "–"
+      part_no: 211 703 501 B
+      description: Guide tube – Brake cable
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3720,6 +3877,7 @@ rows:
   main_group: '7'
   illustration: '34'
   cross_edition: not_available
+  source: claude_page
 - id: ill34-7-7-08
   edition: vw-tpl-1963-08
   printed_page: 7-7
@@ -3730,7 +3888,7 @@ rows:
   marker:
   part_no: 211 703 509 B
   part_no_norm: 211703509B
-  description: 8 Guide tube - Accelerator cable (LHD)
+  description: Guide tube – Accelerator cable (LHD)
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -3795,11 +3953,9 @@ rows:
       quantity: '1'
       type_and_model: 211-273
       unsure: ''
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3818,9 +3974,9 @@ rows:
   marker:
   part_no: 214 703 509 A
   part_no_norm: 214703509A
-  description: Guide tube - Accelerator cable (RHD)
-  quantity:
-  applicability: "\\"
+  description: Guide tube – Accelerator cable (RHD)
+  quantity: '1'
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -3877,6 +4033,14 @@ rows:
       text: 214703 509A Guide tube ~ Accelerator cable (RHD) ......... 1 244-274
       continuation: "-"
       min_conf: 534
+    claude_page:
+      key: "–"
+      part_no: 214 703 509 A
+      description: Guide tube – Accelerator cable (RHD)
+      more: []
+      quantity: '1'
+      type_and_model: 214-274
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3887,6 +4051,7 @@ rows:
   main_group: '7'
   illustration: '34'
   cross_edition: not_available
+  source: claude_page
 - id: ill34-7-7-10
   edition: vw-tpl-1963-08
   printed_page: 7-7
@@ -3897,7 +4062,7 @@ rows:
   marker:
   part_no: 215 703 513 A
   part_no_norm: 215703513A
-  description: Guide tube - Choke control cable
+  description: Guide tube – Choke control cable
   quantity: '1'
   applicability: up to Chassis No. 614 455
   applicability_inline: false
@@ -3908,9 +4073,7 @@ rows:
     format: 6-digit
   chassis_ranges:
   option_codes: []
-  type_and_model: |-
-    215. 216. n5. na. 235,
-    237,238; 241,, 244 .
+  type_and_model: 215, 216, 225, 228, 235, 237, 238, 241, 244
   position: ill34-k23
   position_status: suggested
   bbox_px:
@@ -3969,6 +4132,15 @@ rows:
       text: "| 215703 oe 513A | . Guide tube — Choke control cable . jeaee a 4 245,216, 225, ‘8, 235,"
       continuation: upto Chassis No. 614455 0 237, 238, 21, 2A4
       min_conf: 459
+    claude_page:
+      key: "–"
+      part_no: 215 703 513 A
+      description: Guide tube – Choke control cable
+      more:
+      - up to Chassis No. 614 455
+      quantity: '1'
+      type_and_model: 215, 216, 225, 228, 235, 237, 238, 241, 244
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3979,6 +4151,7 @@ rows:
   main_group: '7'
   illustration: '34'
   cross_edition: not_available
+  source: claude_page
 - id: ill34-7-7-11
   edition: vw-tpl-1963-08
   printed_page: 7-7
@@ -3989,12 +4162,15 @@ rows:
   marker:
   part_no: 211 703 517
   part_no_norm: '211703517'
-  description: Guide tube :_ Clutch cable (LHD)
+  description: Guide tube – Clutch cable (LHD)
   quantity: '1'
-  applicability: up fo Chassis No. 20 - 117 901
+  applicability: up to Chassis No. 20 – 117 901
   applicability_inline: false
   chassis_from:
   chassis_to:
+    printed: 20 – 117 901
+    seq: 117901
+    format: 20-NNN NNN
   chassis_ranges:
   option_codes: []
   type_and_model: 211-273
@@ -4046,6 +4222,15 @@ rows:
       text: 211703517 | | Guide up to tube Chassis ~ Clutch No.20- cable 117901 (LHD) .....0.ccccc. SS 1 ee
       continuation:
       min_conf: 531
+    claude_page:
+      key: "–"
+      part_no: 211 703 517
+      description: Guide tube – Clutch cable (LHD)
+      more:
+      - up to Chassis No. 20 – 117 901
+      quantity: '1'
+      type_and_model: 211-273
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4056,6 +4241,7 @@ rows:
   main_group: '7'
   illustration: '34'
   cross_edition: not_available
+  source: claude_page
 - id: ill34-7-7-12
   edition: vw-tpl-1963-08
   printed_page: 7-7
@@ -4066,11 +4252,14 @@ rows:
   marker:
   part_no: 211 703 517 B
   part_no_norm: 211703517B
-  description: Guide from tube Chassis — Clutch No. 20 cable ~ 117 902 ribs weve.
-  quantity:
-  applicability:
+  description: Guide tube – Clutch cable (LHD)
+  quantity: '1'
+  applicability: from Chassis No. 20 – 117 902
   applicability_inline: false
   chassis_from:
+    printed: 20 – 117 902
+    seq: 117902
+    format: 20-NNN NNN
   chassis_to:
   chassis_ranges:
   option_codes: []
@@ -4115,10 +4304,18 @@ rows:
         from Chassis No. 20 ~ 117 902
         |
       min_conf: 573
+    claude_page:
+      key: "–"
+      part_no: 211 703 517 B
+      description: Guide tube – Clutch cable (LHD)
+      more:
+      - from Chassis No. 20 – 117 902
+      quantity: '1'
+      type_and_model: 211-273
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - two_of_three_readings
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4126,6 +4323,7 @@ rows:
   main_group: '7'
   illustration: '34'
   cross_edition: not_available
+  source: claude_page
 - id: ill34-7-7-14
   edition: vw-tpl-1963-08
   printed_page: 7-7
@@ -4136,11 +4334,14 @@ rows:
   marker:
   part_no: 214 703 517 B
   part_no_norm: 214703517B
-  description: Guide tube - Clutch cable (RHD)
+  description: Guide tube – Clutch cable (RHD)
   quantity: '1'
-  applicability:
+  applicability: from Chassis No. 20 – 117 902
   applicability_inline: false
   chassis_from:
+    printed: 20 – 117 902
+    seq: 117902
+    format: 20-NNN NNN
   chassis_to:
   chassis_ranges:
   option_codes: []
@@ -4193,6 +4394,15 @@ rows:
       text: 214 703 517 B Guide tube - Clutch cable (RHD) . sees cee 1 Wha
       continuation:
       min_conf: 499
+    claude_page:
+      key: "–"
+      part_no: 214 703 517 B
+      description: Guide tube – Clutch cable (RHD)
+      more:
+      - from Chassis No. 20 – 117 902
+      quantity: '1'
+      type_and_model: 214-274
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4203,6 +4413,7 @@ rows:
   main_group: '7'
   illustration: '34'
   cross_edition: not_available
+  source: claude_page
 - id: ill34-7-7-15
   edition: vw-tpl-1963-08
   printed_page: 7-7
@@ -4213,7 +4424,7 @@ rows:
   marker:
   part_no: 211 703 523 B
   part_no_norm: 211703523B
-  description: Guide tube - Heating control cable (left)
+  description: Guide tube – Heating control cable (left)
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -4270,6 +4481,14 @@ rows:
       text: ": 211 702503 8 . Guide tube ~ Heating control cable (left) -"
       continuation:
       min_conf: 448
+    claude_page:
+      key: "–"
+      part_no: 211 703 523 B
+      description: Guide tube – Heating control cable (left)
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4280,6 +4499,7 @@ rows:
   main_group: '7'
   illustration: '34'
   cross_edition: not_available
+  source: claude_page
 - id: ill34-7-7-16
   edition: vw-tpl-1963-08
   printed_page: 7-7
@@ -4290,9 +4510,9 @@ rows:
   marker:
   part_no: 211 703 524 B
   part_no_norm: 211703524B
-  description: Guide tube - Heating control cable (right)
-  quantity:
-  applicability: "‘no longer eveilable | |"
+  description: Guide tube – Heating control cable (right)
+  quantity: '1'
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -4347,10 +4567,17 @@ rows:
       text: '2 1703 524 7 : Guide tube — Heating control cable cight |'
       continuation: "‘no longer eveilable | |"
       min_conf: 486
+    claude_page:
+      key: "–"
+      part_no: 211 703 524 B
+      description: Guide tube – Heating control cable (right)
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4358,6 +4585,7 @@ rows:
   main_group: '7'
   illustration: '34'
   cross_edition: not_available
+  source: claude_page
 - id: ill34-7-7-c16
   edition: vw-tpl-1963-08
   printed_page: 7-7
@@ -4391,9 +4619,8 @@ rows:
       type_and_model: ''
       unsure: ''
   disagreements: []
-  confidence: needs checking
-  confidence_reasons:
-  - claude_page_only
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4412,12 +4639,15 @@ rows:
   marker:
   part_no: 211 703 555
   part_no_norm: '211703555'
-  description: longitudinal support, front
-  quantity:
-  applicability: up to Chassis No. 20..., 117 90.1
+  description: Longitudinal support, front
+  quantity: '1'
+  applicability: up to Chassis No. 20 – 117 901
   applicability_inline: false
   chassis_from:
   chassis_to:
+    printed: 20 – 117 901
+    seq: 117901
+    format: 20-NNN NNN
   chassis_ranges:
   option_codes: []
   type_and_model:
@@ -4469,11 +4699,18 @@ rows:
       text: 241703555 . ° ‘Longitudinal up to Chassis. support, No. 20-117 front wae 904" re - -
       continuation:
       min_conf: 543
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
+    claude_page:
+      key: "–"
+      part_no: 211 703 555
+      description: Longitudinal support, front
+      more:
+      - up to Chassis No. 20 – 117 901
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4481,6 +4718,7 @@ rows:
   main_group: '7'
   illustration: '34'
   cross_edition: not_available
+  source: claude_page
 - id: ill34-7-7-13
   edition: vw-tpl-1963-08
   printed_page: 7-7
@@ -4548,18 +4786,19 @@ rows:
   marker:
   part_no: 211 703 599
   part_no_norm: '211703599'
-  description: Seat box up lo Chassis No. 20 - 117 901
-  quantity: '1'
-  applicability: up to Chassis No. 20-117 901
+  description: Seat box up to Chassis No. 20 – 117 901
+  quantity:
+  - '1'
+  - '2'
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
-    printed: 20-117 901
-    seq: 117901
-    format: 20-NNN NNN
   chassis_ranges:
   option_codes: []
-  type_and_model:
+  type_and_model: |-
+    211-244
+    261-274
   position: ill34-k24
   position_status: suggested
   bbox_px:
@@ -4608,6 +4847,14 @@ rows:
       text: 211703599 Seat box up to Chassis No. 20-117 901 211-244
       continuation: _
       min_conf: 482
+    claude_page:
+      key: "–"
+      part_no: 211 703 599
+      description: Seat box up to Chassis No. 20 – 117 901
+      more: []
+      quantity: 1 | 2
+      type_and_model: 211-244 | 261-274
+      unsure: 'layout: two quantity/type lines with no description text on the second line; first 1 / 211-244, second 2 / 261-274'
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4618,6 +4865,7 @@ rows:
   main_group: '7'
   illustration: '34'
   cross_edition: not_available
+  source: claude_page
 - id: ill34-7-8-03
   edition: vw-tpl-1963-08
   printed_page: 7-8
@@ -4628,12 +4876,12 @@ rows:
   marker:
   part_no: 111 701 241 A
   part_no_norm: 111701241A
-  description: Guide sleeve - Heating control cable
+  description: Guide sleeve – Heating control cable
   quantity: '1'
-  applicability: from Chassis No. 20- 041 712
+  applicability: from Chassis No. 20 – 041 712
   applicability_inline: false
   chassis_from:
-    printed: 20- 041 712
+    printed: 20 – 041 712
     seq: 41712
     format: 20-NNN NNN
   chassis_to:
@@ -4688,6 +4936,15 @@ rows:
       text: 111701 241A | Guide sleeve — Heating control cable ..
       continuation: from Chassis No, 20 ~ 041 712 |
       min_conf: 445
+    claude_page:
+      key: "–"
+      part_no: 111 701 241 A
+      description: Guide sleeve – Heating control cable
+      more:
+      - from Chassis No. 20 – 041 712
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4698,6 +4955,7 @@ rows:
   main_group: '7'
   illustration: '34'
   cross_edition: not_available
+  source: claude_page
 - id: ill34-7-8-04
   edition: vw-tpl-1963-08
   printed_page: 7-8
@@ -4708,15 +4966,15 @@ rows:
   marker:
   part_no: 211 703 599 D
   part_no_norm: 211703599D
-  description: Seal box (LHD)
+  description: Seat box (LHD) from Chassis No. 971 550
   quantity: '1'
-  applicability: from Chassis No, 971 550
-  applicability_inline: true
+  applicability:
+  applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model:
+  type_and_model: 211-273
   position: ill34-k25
   position_status: suggested
   bbox_px:
@@ -4775,6 +5033,14 @@ rows:
       - 745
       - 317
       - 846
+    claude_page:
+      key: '25'
+      part_no: 211 703 599 D
+      description: Seat box (LHD) from Chassis No. 971 550
+      more: []
+      quantity: '1'
+      type_and_model: 211-273
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4785,6 +5051,7 @@ rows:
   main_group: '7'
   illustration: '34'
   cross_edition: not_available
+  source: claude_page
 - id: ill34-7-8-05
   edition: vw-tpl-1963-08
   printed_page: 7-8
@@ -4795,18 +5062,15 @@ rows:
   marker:
   part_no: 214 703 599 C
   part_no_norm: 214703599C
-  description: Seat box (RHD)
+  description: Seat box (RHD) from Chassis No. 971 550
   quantity: '1'
-  applicability: from Chassis No. 971 550
-  applicability_inline: true
+  applicability:
+  applicability_inline: false
   chassis_from:
-    printed: 971 550
-    seq: 971550
-    format: 6-digit
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model:
+  type_and_model: 214-274
   position: ill34-k25
   position_status: suggested
   bbox_px:
@@ -4855,6 +5119,14 @@ rows:
       text: 244703 599C . Seat box (RHD) from Chassis No. 971 550 .... 214-274
       continuation:
       min_conf: 436
+    claude_page:
+      key: "–"
+      part_no: 214 703 599 C
+      description: Seat box (RHD) from Chassis No. 971 550
+      more: []
+      quantity: '1'
+      type_and_model: 214-274
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4865,6 +5137,7 @@ rows:
   main_group: '7'
   illustration: '34'
   cross_edition: not_available
+  source: claude_page
 - id: ill34-7-8-06
   edition: vw-tpl-1963-08
   printed_page: 7-8
@@ -4875,15 +5148,18 @@ rows:
   marker:
   part_no: 211 801 239 B
   part_no_norm: 211801239B
-  description: Seat runner, outer - Sliding seat (LHD)
+  description: Seat runner, outer – Sliding seat (LHD)
   quantity: '1'
-  applicability: from Chassis tfo. 971 550
+  applicability: from Chassis No. 971 550
   applicability_inline: false
   chassis_from:
+    printed: 971 550
+    seq: 971550
+    format: 6-digit
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model:
+  type_and_model: 211-273
   position: ill34-k25
   position_status: suggested
   bbox_px:
@@ -4932,6 +5208,15 @@ rows:
       text: 211 801 239 B Seat runner, outer — Sliding seat (LHD) . | OT 211-273
       continuation: from Chassis No. 971 550
       min_conf: 408
+    claude_page:
+      key: "–"
+      part_no: 211 801 239 B
+      description: Seat runner, outer – Sliding seat (LHD)
+      more:
+      - from Chassis No. 971 550
+      quantity: '1'
+      type_and_model: 211-273
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4942,6 +5227,7 @@ rows:
   main_group: '7'
   illustration: '34'
   cross_edition: not_available
+  source: claude_page
 - id: ill34-7-8-07
   edition: vw-tpl-1963-08
   printed_page: 7-8
@@ -4952,7 +5238,7 @@ rows:
   marker:
   part_no: 214 801 239
   part_no_norm: '214801239'
-  description: Seat runner, inner - Sliding seal (RHD)
+  description: Seat runner, inner – Sliding seat (RHD)
   quantity: '1'
   applicability: from Chassis No. 971 550
   applicability_inline: false
@@ -4963,7 +5249,7 @@ rows:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: "'--'"
+  type_and_model: 214-274
   position: ill34-k25
   position_status: suggested
   bbox_px:
@@ -5014,6 +5300,15 @@ rows:
       text: 214 801 239 ‘Seat runner, ‘inner — Sliding seat (RHD) , _ 214-274
       continuation: from Chassis No. 971 550
       min_conf: 410
+    claude_page:
+      key: "–"
+      part_no: 214 801 239
+      description: Seat runner, inner – Sliding seat (RHD)
+      more:
+      - from Chassis No. 971 550
+      quantity: '1'
+      type_and_model: 214-274
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5024,6 +5319,7 @@ rows:
   main_group: '7'
   illustration: '34'
   cross_edition: not_available
+  source: claude_page
 - id: ill34-7-8-08
   edition: vw-tpl-1963-08
   printed_page: 7-8
@@ -5034,7 +5330,7 @@ rows:
   marker:
   part_no: 211 801 240
   part_no_norm: '211801240'
-  description: Seal runner, inner - Sliding seat (LHD)
+  description: Seat runner, inner – Sliding seat (LHD)
   quantity: '1'
   applicability: from Chassis No. 971 550
   applicability_inline: false
@@ -5045,7 +5341,7 @@ rows:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model:
+  type_and_model: 211-273
   position: ill34-k26
   position_status: suggested
   bbox_px:
@@ -5110,6 +5406,15 @@ rows:
       - 1303
       - 317
       - 1404
+    claude_page:
+      key: '26'
+      part_no: 211 801 240
+      description: Seat runner, inner – Sliding seat (LHD)
+      more:
+      - from Chassis No. 971 550
+      quantity: '1'
+      type_and_model: 211-273
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5120,6 +5425,7 @@ rows:
   main_group: '7'
   illustration: '34'
   cross_edition: not_available
+  source: claude_page
 - id: ill34-7-8-09
   edition: vw-tpl-1963-08
   printed_page: 7-8
@@ -5130,7 +5436,7 @@ rows:
   marker:
   part_no: 214 801 240
   part_no_norm: '214801240'
-  description: Seat runner, outer - Sliding seal (RHD)
+  description: Seat runner, outer – Sliding seat (RHD)
   quantity: '1'
   applicability: from Chassis No. 971 550
   applicability_inline: false
@@ -5141,7 +5447,7 @@ rows:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model:
+  type_and_model: 214-274
   position: ill34-k26
   position_status: suggested
   bbox_px:
@@ -5196,6 +5502,15 @@ rows:
         (211.703 601D © Seat box 2.0... 0.0 e cee ceeeec esa vse eeeeees
         from Chassis No. 20-117 902 up to 971 549 —
       min_conf: 471
+    claude_page:
+      key: "–"
+      part_no: 214 801 240
+      description: Seat runner, outer – Sliding seat (RHD)
+      more:
+      - from Chassis No. 971 550
+      quantity: '1'
+      type_and_model: 214-274
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5206,6 +5521,7 @@ rows:
   main_group: '7'
   illustration: '34'
   cross_edition: not_available
+  source: claude_page
 - id: ill34-7-8-10
   edition: vw-tpl-1963-08
   printed_page: 7-8
@@ -5218,10 +5534,10 @@ rows:
   part_no_norm: 211703601D
   description: Seat box
   quantity: '1'
-  applicability: from Chassis No. 20 - 117 902 up to 971 549
+  applicability: from Chassis No. 20 – 117 902 up to 971 549
   applicability_inline: false
   chassis_from:
-    printed: 20 - 117 902
+    printed: 20 – 117 902
     seq: 117902
     format: 20-NNN NNN
   chassis_to:
@@ -5266,6 +5582,15 @@ rows:
       text: 211 703601D Seat box ............. bebe e ee eenes
       continuation: fram Chassis No. 20-117 902 up to 971 549
       min_conf: 407
+    claude_page:
+      key: "–"
+      part_no: 211 703 601 D
+      description: Seat box
+      more:
+      - from Chassis No. 20 – 117 902 up to 971 549
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5276,6 +5601,7 @@ rows:
   main_group: '7'
   illustration: '34'
   cross_edition: not_available
+  source: claude_page
 - id: ill34-7-8-11
   edition: vw-tpl-1963-08
   printed_page: 7-8
@@ -5288,16 +5614,16 @@ rows:
   part_no_norm: 211703609B
   description: Cover plate under pedal linkage (LHD)
   quantity: '1'
-  applicability: from Chassis No. 20 - 117 902
+  applicability: from Chassis No. 20 – 117 902
   applicability_inline: false
   chassis_from:
-    printed: 20 - 117 902
+    printed: 20 – 117 902
     seq: 117902
     format: 20-NNN NNN
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model:
+  type_and_model: 211-273
   position: ill34-k27
   position_status: suggested
   bbox_px:
@@ -5378,16 +5704,16 @@ rows:
   part_no_norm: 214703609A
   description: Cover plate under pedal linkage (RHD)
   quantity: '1'
-  applicability: from Chassis No. 20 - 117 902
+  applicability: from Chassis No. 20 – 117 902
   applicability_inline: false
   chassis_from:
-    printed: 20 - 117 902
+    printed: 20 – 117 902
     seq: 117902
     format: 20-NNN NNN
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model:
+  type_and_model: 214-274
   position: ill34-k27
   position_status: suggested
   bbox_px:
@@ -5436,6 +5762,15 @@ rows:
       text: 214703 609A - Cover plate under pedal linkage (RHD) ...... . 214-274
       continuation: "| from Chassis No. 20 — 117 902 7 :"
       min_conf: 431
+    claude_page:
+      key: "–"
+      part_no: 214 703 609 A
+      description: Cover plate under pedal linkage (RHD)
+      more:
+      - from Chassis No. 20 – 117 902
+      quantity: '1'
+      type_and_model: 214-274
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5446,6 +5781,7 @@ rows:
   main_group: '7'
   illustration: '34'
   cross_edition: not_available
+  source: claude_page
 - id: ill34-7-8-13
   edition: vw-tpl-1963-08
   printed_page: 7-8
@@ -5456,7 +5792,7 @@ rows:
   marker:
   part_no: N 10 210 1
   part_no_norm: N102101
-  description: Bolt, hex. head M 6 X 10 DIN 933 galvanized
+  description: Bolt, hex. head M 6×10 DIN 933 galvanized
   quantity: '8'
   applicability:
   applicability_inline: false
@@ -5513,6 +5849,14 @@ rows:
       text: N 102101 Bolt, hex. head M 6X10 DIN 933 galvanized
       continuation: é
       min_conf: 437
+    claude_page:
+      key: "–"
+      part_no: N 10 210 1
+      description: Bolt, hex. head M 6×10 DIN 933 galvanized
+      more: []
+      quantity: '8'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5523,6 +5867,7 @@ rows:
   main_group: '7'
   illustration: '34'
   cross_edition: not_available
+  source: claude_page
 - id: ill34-7-8-14
   edition: vw-tpl-1963-08
   printed_page: 7-8
@@ -5541,7 +5886,7 @@ rows:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: "\"---·"
+  type_and_model:
   position: ill34-k28
   position_status: suggested
   bbox_px:
@@ -5598,6 +5943,14 @@ rows:
       - 2223
       - 317
       - 2324
+    claude_page:
+      key: '28'
+      part_no: N 11 695 2
+      description: Washer 6.1 galvanized
+      more: []
+      quantity: '12'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5608,6 +5961,7 @@ rows:
   main_group: '7'
   illustration: '34'
   cross_edition: not_available
+  source: claude_page
 - id: ill34-7-8-15
   edition: vw-tpl-1963-08
   printed_page: 7-8
@@ -5618,9 +5972,9 @@ rows:
   marker:
   part_no: N 13 890 2
   part_no_norm: N138902
-  description: Tapping screw hex. head 8 6.3 X 13 DIN 7976
+  description: Tapping screw hex. head B 6.3×13 DIN 7976 galvanized
   quantity: "×"
-  applicability: galvanized
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -5714,17 +6068,17 @@ rows:
   part_no: 211 703 611
   part_no_norm: '211703611'
   description: Cover plate under pedal linkage (LHD)
-  quantity:
-  applicability: up to Chassis No. 20 — 117 901
+  quantity: '1'
+  applicability: up to Chassis No. 20 – 117 901
   applicability_inline: false
   chassis_from:
   chassis_to:
-    printed: 20 — 117 901
+    printed: 20 – 117 901
     seq: 117901
     format: 20-NNN NNN
   chassis_ranges:
   option_codes: []
-  type_and_model:
+  type_and_model: 211-273
   position: ill34-k29
   position_status: suggested
   bbox_px:
@@ -5765,10 +6119,18 @@ rows:
         .
         up to Chassis No. 20 — 117 901 -
       min_conf: 395
+    claude_page:
+      key: "–"
+      part_no: 211 703 611
+      description: Cover plate under pedal linkage (LHD)
+      more:
+      - up to Chassis No. 20 – 117 901
+      quantity: '1'
+      type_and_model: 211-273
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - two_of_three_readings
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5776,6 +6138,7 @@ rows:
   main_group: '7'
   illustration: '34'
   cross_edition: not_available
+  source: claude_page
 - id: ill34-7-8-18
   edition: vw-tpl-1963-08
   printed_page: 7-8
@@ -5786,7 +6149,7 @@ rows:
   marker:
   part_no: 211 703 621
   part_no_norm: '211703621'
-  description: Socket — Jack (square), front, left
+  description: Socket – Jack (square), front, left
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -5872,7 +6235,7 @@ rows:
   marker:
   part_no: 211 703 622
   part_no_norm: '211703622'
-  description: Socket - Jade (square), front, right
+  description: Socket – Jack (square), front, right
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -5939,8 +6302,7 @@ rows:
       unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5959,7 +6321,7 @@ rows:
   marker:
   part_no: 211 703 631
   part_no_norm: '211703631'
-  description: Socket - J11de (square), rear
+  description: Socket – Jack (square), rear
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -6045,7 +6407,7 @@ rows:
   marker:
   part_no: 211 703 651
   part_no_norm: '211703651'
-  description: Bracket - Side member, left
+  description: Bracket – Side member, left
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -6102,6 +6464,14 @@ rows:
       text: '211703651 Bracket — Side member, left .....:'
       continuation:
       min_conf: 470
+    claude_page:
+      key: "–"
+      part_no: 211 703 651
+      description: Bracket – Side member, left
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6112,6 +6482,7 @@ rows:
   main_group: '7'
   illustration: '34'
   cross_edition: not_available
+  source: claude_page
 - id: ill34-7-8-02
   edition: vw-tpl-1963-08
   printed_page: 7-8
@@ -6257,15 +6628,15 @@ rows:
   marker:
   part_no: 211 703 652
   part_no_norm: '211703652'
-  description: Bracket - Side member, right
-  quantity:
+  description: Bracket – Side member, right
+  quantity: '1'
   applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: '1'
+  type_and_model:
   position: ill34-k32
   position_status: suggested
   bbox_px:
@@ -6314,6 +6685,14 @@ rows:
       text: 32 211 703 652 Bracket — Side member, right .................. 1
       continuation:
       min_conf: 551
+    claude_page:
+      key: '32'
+      part_no: 211 703 652
+      description: Bracket – Side member, right
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6324,6 +6703,7 @@ rows:
   main_group: '7'
   illustration: '34'
   cross_edition: not_available
+  source: claude_page
 - id: ill34-7-9-02
   edition: vw-tpl-1963-08
   printed_page: 7-9
@@ -6335,16 +6715,14 @@ rows:
   part_no: 215 703 705
   part_no_norm: '215703705'
   description: Under floor plate, left
-  quantity:
+  quantity: '1'
   applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: |-
-    215. 216, 225, 228, 235,
-    237,238,241.244
+  type_and_model: 215, 216, 225, 228, 235, 237, 238, 241, 244
   position: ill34-k32
   position_status: suggested
   bbox_px:
@@ -6399,6 +6777,14 @@ rows:
       text: _ 215 703 705 Under floor plate, left 20... 0... eee 1 215, 216, 225, 228, 235,
       continuation: 237, 238, 241, 244
       min_conf: 560
+    claude_page:
+      key: "–"
+      part_no: 215 703 705
+      description: Under floor plate, left
+      more: []
+      quantity: '1'
+      type_and_model: 215, 216, 225, 228, 235, 237, 238, 241, 244
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6409,6 +6795,7 @@ rows:
   main_group: '7'
   illustration: '34'
   cross_edition: not_available
+  source: claude_page
 - id: ill34-7-9-03
   edition: vw-tpl-1963-08
   printed_page: 7-9
@@ -6420,16 +6807,14 @@ rows:
   part_no: 215 703 706
   part_no_norm: '215703706'
   description: Under floor plate, right
-  quantity: '0'
+  quantity: '1'
   applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: |-
-    215, 216, 225, 228, 235,
-    237, 238, 241, 244
+  type_and_model: 215, 216, 225, 228, 235, 237, 238, 241, 244
   position: ill34-k33
   position_status: suggested
   bbox_px:
@@ -6484,6 +6869,14 @@ rows:
       text: 33 215 703 706 Under floor plate, right .............. ccs ee caus 1 215, 216, 225, 228, 235,
       continuation: 237, 238, 241, 244
       min_conf: 550
+    claude_page:
+      key: '33'
+      part_no: 215 703 706
+      description: Under floor plate, right
+      more: []
+      quantity: '1'
+      type_and_model: 215, 216, 225, 228, 235, 237, 238, 241, 244
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6494,6 +6887,7 @@ rows:
   main_group: '7'
   illustration: '34'
   cross_edition: not_available
+  source: claude_page
 - id: ill34-7-9-04
   edition: vw-tpl-1963-08
   printed_page: 7-9
@@ -6505,16 +6899,14 @@ rows:
   part_no: 215 703 715
   part_no_norm: '215703715'
   description: Under floor plate, center
-  quantity:
+  quantity: '1'
   applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: |-
-    215,216,225,228,235,
-    237,238,241.244
+  type_and_model: 215, 216, 225, 228, 235, 237, 238, 241, 244
   position: ill34-k34
   position_status: suggested
   bbox_px:
@@ -6569,6 +6961,14 @@ rows:
       text: 34 215 703 715 Under floor plate, center ................0 eee 1 215, 216, 225, 228, 235,
       continuation: 237, 238, 241, 244
       min_conf: 550
+    claude_page:
+      key: '34'
+      part_no: 215 703 715
+      description: Under floor plate, center
+      more: []
+      quantity: '1'
+      type_and_model: 215, 216, 225, 228, 235, 237, 238, 241, 244
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6579,6 +6979,7 @@ rows:
   main_group: '7'
   illustration: '34'
   cross_edition: not_available
+  source: claude_page
 - id: ill34-7-9-05
   edition: vw-tpl-1963-08
   printed_page: 7-9
@@ -6597,9 +6998,7 @@ rows:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: |-
-    215,216,225,228,235,
-    237, 238, 241, 244
+  type_and_model: 215, 216, 225, 228, 235, 237, 238, 241, 244
   position: ill34-k35
   position_status: suggested
   bbox_px:
@@ -6654,6 +7053,14 @@ rows:
       text: 35 N 20 004 1 Grommet 17.0 .........2.0- 000s beeen eee eenens 6 215, 216, 225, 228, 235,
       continuation: 237, 238, 241, 244
       min_conf: 551
+    claude_page:
+      key: '35'
+      part_no: N 20 004 1
+      description: Grommet 17.0
+      more: []
+      quantity: '6'
+      type_and_model: 215, 216, 225, 228, 235, 237, 238, 241, 244
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6664,6 +7071,7 @@ rows:
   main_group: '7'
   illustration: '34'
   cross_edition: not_available
+  source: claude_page
 - id: ill34-7-9-06
   edition: vw-tpl-1963-08
   printed_page: 7-9
@@ -6675,7 +7083,7 @@ rows:
   part_no: 271 703 721
   part_no_norm: '271703721'
   description: Towing hook, front
-  quantity:
+  quantity: '1'
   applicability:
   applicability_inline: false
   chassis_from:
@@ -6731,6 +7139,14 @@ rows:
       text: 36 271 703 721 Towing hook, front .............0c cree cece eae 1 271-274
       continuation:
       min_conf: 551
+    claude_page:
+      key: '36'
+      part_no: 271 703 721
+      description: Towing hook, front
+      more: []
+      quantity: '1'
+      type_and_model: 271-274
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6741,6 +7157,7 @@ rows:
   main_group: '7'
   illustration: '34'
   cross_edition: not_available
+  source: claude_page
 - id: ill34-7-9-07
   edition: vw-tpl-1963-08
   printed_page: 7-9
@@ -6751,9 +7168,9 @@ rows:
   marker:
   part_no: 271 703 732
   part_no_norm: '271703732'
-  description: Side member renforcement for lowing hook
-  quantity:
-  applicability: ee
+  description: Side member renforcement for towing hook
+  quantity: '1'
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -6808,6 +7225,14 @@ rows:
       text: A 37 271 703 732 Side member renforcement for towing hook ..... 1 271-274
       continuation: Se
       min_conf: 81
+    claude_page:
+      key: '37'
+      part_no: 271 703 732
+      description: Side member renforcement for towing hook
+      more: []
+      quantity: '1'
+      type_and_model: 271-274
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6818,6 +7243,7 @@ rows:
   main_group: '7'
   illustration: '34'
   cross_edition: not_available
+  source: claude_page
 - id: ill34-7-9-08
   edition: vw-tpl-1963-08
   printed_page: 7-9
@@ -6829,7 +7255,7 @@ rows:
   part_no: 271 703 741
   part_no_norm: '271703741'
   description: Towing hook, rear
-  quantity:
+  quantity: '1'
   applicability:
   applicability_inline: false
   chassis_from:
@@ -6885,6 +7311,14 @@ rows:
       text: 38 271 703 741 Towing hook, rear ......-.... cece cece nee enes 1 271-274
       continuation:
       min_conf: 551
+    claude_page:
+      key: '38'
+      part_no: 271 703 741
+      description: Towing hook, rear
+      more: []
+      quantity: '1'
+      type_and_model: 271-274
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6895,6 +7329,7 @@ rows:
   main_group: '7'
   illustration: '34'
   cross_edition: not_available
+  source: claude_page
 - id: ill34-7-9-09
   edition: vw-tpl-1963-08
   printed_page: 7-9
@@ -6906,7 +7341,7 @@ rows:
   part_no: 271 703 747
   part_no_norm: '271703747'
   description: Reinforcement plate for towing hook, rear
-  quantity:
+  quantity: '1'
   applicability:
   applicability_inline: false
   chassis_from:
@@ -6962,6 +7397,14 @@ rows:
       text: 39 271 703 747 Reinforcement plate for towing hook, rear ...... 1 271-274
       continuation:
       min_conf: 551
+    claude_page:
+      key: '39'
+      part_no: 271 703 747
+      description: Reinforcement plate for towing hook, rear
+      more: []
+      quantity: '1'
+      type_and_model: 271-274
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6972,6 +7415,7 @@ rows:
   main_group: '7'
   illustration: '34'
   cross_edition: not_available
+  source: claude_page
 - id: ill34-7-9-10
   edition: vw-tpl-1963-08
   printed_page: 7-9
@@ -6982,7 +7426,7 @@ rows:
   marker:
   part_no: N 10 430 1
   part_no_norm: N104301
-  description: Bolt, hex. head BM 10X30 K DIN 931
+  description: Bolt, hex. head BM 10×30 K DIN 931
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -6990,7 +7434,7 @@ rows:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: '2'
+  type_and_model:
   position: ill34-k40
   position_status: suggested
   bbox_px:
@@ -7039,6 +7483,14 @@ rows:
       text: 40 N 104301} Bolt, hex. head BM 10X30K DIN 931.......... 2
       continuation:
       min_conf: 551
+    claude_page:
+      key: '40'
+      part_no: N 10 430 1
+      description: Bolt, hex. head BM 10×30 K DIN 931
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7049,6 +7501,7 @@ rows:
   main_group: '7'
   illustration: '34'
   cross_edition: not_available
+  source: claude_page
 - id: ill34-7-9-11
   edition: vw-tpl-1963-08
   printed_page: 7-9
@@ -7059,7 +7512,7 @@ rows:
   marker:
   part_no: N 10 450 1
   part_no_norm: N104501
-  description: Bolt, hex. head M 10X50 DIN 931
+  description: Bolt, hex. head M 10×50 DIN 931
   quantity: '4'
   applicability:
   applicability_inline: false
@@ -7067,7 +7520,7 @@ rows:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: '4'
+  type_and_model:
   position: ill34-k41
   position_status: suggested
   bbox_px:
@@ -7116,11 +7569,17 @@ rows:
       text: Al N 10 450 1 Bolt, hex. head M 10X50 DIN 931 ...........-. 4
       continuation:
       min_conf: 547
-  disagreements:
-  - key
-  confidence: needs checking
-  confidence_reasons:
-  - key_differs
+    claude_page:
+      key: '41'
+      part_no: N 10 450 1
+      description: Bolt, hex. head M 10×50 DIN 931
+      more: []
+      quantity: '4'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -7128,6 +7587,7 @@ rows:
   main_group: '7'
   illustration: '34'
   cross_edition: not_available
+  source: claude_page
 - id: ill34-7-9-12
   edition: vw-tpl-1963-08
   printed_page: 7-9
@@ -7146,7 +7606,7 @@ rows:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: '6'
+  type_and_model:
   position: ill34-k42
   position_status: suggested
   bbox_px:
@@ -7195,6 +7655,14 @@ rows:
       text: 42 N 120102] Lock ring B 10 DIN 127 galvanized ............ 6
       continuation:
       min_conf: 552
+    claude_page:
+      key: '42'
+      part_no: N 12 010 2
+      description: Lock ring B 10 DIN 127 galvanized
+      more: []
+      quantity: '6'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7205,6 +7673,7 @@ rows:
   main_group: '7'
   illustration: '34'
   cross_edition: not_available
+  source: claude_page
 - id: ill34-7-9-13
   edition: vw-tpl-1963-08
   printed_page: 7-9
@@ -7223,7 +7692,7 @@ rows:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: '6'
+  type_and_model:
   position: ill34-k43
   position_status: suggested
   bbox_px:
@@ -7272,6 +7741,14 @@ rows:
       text: 43 N 110102 Nuf, hex. M 10 DIN 934 galvanized ............. 6
       continuation:
       min_conf: 551
+    claude_page:
+      key: '43'
+      part_no: N 11 010 2
+      description: Nut, hex. M 10 DIN 934 galvanized
+      more: []
+      quantity: '6'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7282,6 +7759,7 @@ rows:
   main_group: '7'
   illustration: '34'
   cross_edition: not_available
+  source: claude_page
 - id: ill34-7-9-14
   edition: vw-tpl-1963-08
   printed_page: 7-9
@@ -7292,16 +7770,9 @@ rows:
   marker:
   part_no: 271 703 749
   part_no_norm: '271703749'
-  description: Rubber for lowing hook, rear
-  quantity:
-  applicability: |-
-    r • ... C
-    .5
-    .5 .,, J
-    !!l .5
-    C it
-    &:
-    ~
+  description: Rubber for towing hook, rear
+  quantity: '1'
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -7370,6 +7841,14 @@ rows:
       text: 44 271 703 749 Rubber for towing hook, rear .........-.-.000. 1 271-274
       continuation: NL
       min_conf: 550
+    claude_page:
+      key: '44'
+      part_no: 271 703 749
+      description: Rubber for towing hook, rear
+      more: []
+      quantity: '1'
+      type_and_model: 271-274
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7380,3 +7859,4 @@ rows:
   main_group: '7'
   illustration: '34'
   cross_edition: not_available
+  source: claude_page

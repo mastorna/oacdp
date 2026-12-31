@@ -65,6 +65,7 @@ module PartsPreview
 
   def conf_of(r, source)
     return "person" if CHECKED.include?(r["status"])
+    return "check" if Array(r["confidence_reasons"]).include?("page_reading_unsure")
     return "ai" if source == :ai || r["source"] == "claude_page"
     r["confidence"] == "readings agree" ? "agree" : "check"
   end

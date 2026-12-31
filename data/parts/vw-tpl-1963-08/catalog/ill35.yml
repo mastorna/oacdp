@@ -471,10 +471,10 @@ rows:
   marker:
   part_no: 211 707 105
   part_no_norm: '211707105'
-  description: Bumper. front
+  description: Bumper, front up to Chassis No. 384 999
   quantity: '1'
-  applicability: up to Chassis No, 384 999 . seas
-  applicability_inline: true
+  applicability:
+  applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
@@ -536,12 +536,9 @@ rows:
       quantity: '1'
       type_and_model: ''
       unsure: ''
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - third_reading_decided
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -564,16 +561,17 @@ rows:
   quantity: '1'
   applicability: |-
     from Chassis No. 385 000
-    (from Chassis No. 385 000 up to 215190 000
+    (from Chassis No. 385 000 up to 215 190 000
+    for types 241, 244 the following parts are
+    additionally required:
+    214 707 212 A Molding right – Bumper, front 1
+    241 707 211 C Molding left – Bumper, front 1)
   applicability_inline: false
   chassis_from:
     printed: 385 000
     seq: 385000
     format: 6-digit
   chassis_to:
-    printed: '215190'
-    seq: 215190
-    format: 6-digit
   chassis_ranges:
   option_codes: []
   type_and_model:
@@ -633,11 +631,23 @@ rows:
       text: 211707105 D _ Bumper, — from Chassis front bebe No. hace 385 G00 nner eect eee . aeeeebe beens
       continuation: "(from Chassis No. 385 000 up to 215. 190 000"
       min_conf: 598
-  disagreements:
-  - applicability
-  confidence: needs checking
-  confidence_reasons:
-  - applicability_differs
+    claude_page:
+      key: '2'
+      part_no: 211 707 105 D
+      description: Bumper, front
+      more:
+      - from Chassis No. 385 000
+      - "(from Chassis No. 385 000 up to 215 190 000"
+      - for types 241, 244 the following parts are
+      - 'additionally required:'
+      - 214 707 212 A Molding right – Bumper, front 1
+      - 241 707 211 C Molding left – Bumper, front 1)
+      quantity: '1'
+      type_and_model: ''
+      unsure: 'more: "214 707 212 A" is clearly printed as 214 (not 241 like the neighbouring moldings); transcribed as printed, possible misprint in the source'
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -645,6 +655,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-13-05
   edition: vw-tpl-1963-08
   printed_page: 7-13
@@ -655,16 +666,22 @@ rows:
   marker:
   part_no: 213 707 105 B
   part_no_norm: 213707105B
-  description: Bumper, .front (bumper guard)
+  description: Bumper, front (bumper guard)
   quantity: '1'
-  applicability: "(irom Chassis No. 385 000 up lo 215 190 000"
+  applicability: |-
+    (from Chassis No. 385 000 up to 215 190 000
+    for types M 175, 241, 244 the following parts
+    are additionally required:
+    241 707 213 A Molding left – Bumper, front 1
+    241 707 214 A Molding right – Bumper, front 1)
   applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
   option_codes:
+  - M 175
   - M 176
-  type_and_model: M 17S, M 176
+  type_and_model: M 175, M 176
   position: ill35-k3
   position_status: suggested
   bbox_px:
@@ -717,6 +734,19 @@ rows:
       text: 213 707105 B Bumper, front (bumper guard) ...............5. M175, M 176
       continuation: "(from Chassis No. 385 000 up to 215 190 000 | oo"
       min_conf: 511
+    claude_page:
+      key: '3'
+      part_no: 213 707 105 B
+      description: Bumper, front (bumper guard)
+      more:
+      - "(from Chassis No. 385 000 up to 215 190 000"
+      - for types M 175, 241, 244 the following parts
+      - 'are additionally required:'
+      - 241 707 213 A Molding left – Bumper, front 1
+      - 241 707 214 A Molding right – Bumper, front 1)
+      quantity: '1'
+      type_and_model: M 175, M 176
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -727,6 +757,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-13-09
   edition: vw-tpl-1963-08
   printed_page: 7-13
@@ -737,12 +768,15 @@ rows:
   marker:
   part_no: 211 707 135
   part_no_norm: '211707135'
-  description: Bracket - Bumper (front, left)
+  description: Bracket – Bumper (front, left)
   quantity: '1'
-  applicability: up to Chassis No. 20-:-117 901
+  applicability: up to Chassis No. 20 – 117 901
   applicability_inline: false
   chassis_from:
   chassis_to:
+    printed: 20 – 117 901
+    seq: 117901
+    format: 20-NNN NNN
   chassis_ranges:
   option_codes: []
   type_and_model:
@@ -794,6 +828,15 @@ rows:
       text: 211707135 Bracket - Bumper (front, left) .....-.acesuease
       continuation: "|"
       min_conf: 575
+    claude_page:
+      key: "–"
+      part_no: 211 707 135
+      description: Bracket – Bumper (front, left)
+      more:
+      - up to Chassis No. 20 – 117 901
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -804,6 +847,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-13-10
   edition: vw-tpl-1963-08
   printed_page: 7-13
@@ -814,11 +858,14 @@ rows:
   marker:
   part_no: 211 707 135 A
   part_no_norm: 211707135A
-  description: Bracket - Bumper (front, left)
+  description: Bracket – Bumper (front, left)
   quantity: '1'
-  applicability: from Ctiassis No. 20 - 117 902 up to 384 999
+  applicability: from Chassis No. 20 – 117 902 up to 384 999
   applicability_inline: false
   chassis_from:
+    printed: 20 – 117 902
+    seq: 117902
+    format: 20-NNN NNN
   chassis_to:
     printed: 384 999
     seq: 384999
@@ -878,6 +925,15 @@ rows:
       text: "-211.707135A — Bracket Bumper (front, lefl) ......cees+eeees"
       continuation: "| from Chassis No. 20-117 902, up to 384 799"
       min_conf: 587
+    claude_page:
+      key: '4'
+      part_no: 211 707 135 A
+      description: Bracket – Bumper (front, left)
+      more:
+      - from Chassis No. 20 – 117 902 up to 384 999
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -888,6 +944,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-13-11
   edition: vw-tpl-1963-08
   printed_page: 7-13
@@ -898,7 +955,7 @@ rows:
   marker:
   part_no: 211 707 135 B
   part_no_norm: 211707135B
-  description: Bracket - Bumper (front, left)
+  description: Bracket – Bumper (front, left)
   quantity: '1'
   applicability: from Chassis No. 385 000
   applicability_inline: false
@@ -966,6 +1023,15 @@ rows:
       - 1810
       - 440
       - 1911
+    claude_page:
+      key: '5'
+      part_no: 211 707 135 B
+      description: Bracket – Bumper (front, left)
+      more:
+      - from Chassis No. 385 000
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -976,6 +1042,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-13-12
   edition: vw-tpl-1963-08
   printed_page: 7-13
@@ -986,12 +1053,15 @@ rows:
   marker:
   part_no: 211 707 136
   part_no_norm: '211707136'
-  description: Bracket - Bumper (front, right)
+  description: Bracket – Bumper (front, right)
   quantity: '1'
-  applicability: up to Chassis No, 20 - 117 901
+  applicability: up to Chassis No. 20 – 117 901
   applicability_inline: false
   chassis_from:
   chassis_to:
+    printed: 20 – 117 901
+    seq: 117901
+    format: 20-NNN NNN
   chassis_ranges:
   option_codes: []
   type_and_model:
@@ -1043,12 +1113,18 @@ rows:
       text: "| 211 707 134 Bracket - Bumper (front, right) deseo . pees"
       continuation: "; up to Chassis No. 20-117 901"
       min_conf: 467
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - bad_shape
+    claude_page:
+      key: "–"
+      part_no: 211 707 136
+      description: Bracket – Bumper (front, right)
+      more:
+      - up to Chassis No. 20 – 117 901
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1056,6 +1132,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-13-13
   edition: vw-tpl-1963-08
   printed_page: 7-13
@@ -1066,12 +1143,12 @@ rows:
   marker:
   part_no: 211 707 136 A
   part_no_norm: 211707136A
-  description: Bracket - Bumper (front, right)
+  description: Bracket – Bumper (front, right)
   quantity: '1'
-  applicability: from Chassis No. 20 - 117 902 up to 384 999
+  applicability: from Chassis No. 20 – 117 902 up to 384 999
   applicability_inline: false
   chassis_from:
-    printed: 20 - 117 902
+    printed: 20 – 117 902
     seq: 117902
     format: 20-NNN NNN
   chassis_to:
@@ -1129,6 +1206,15 @@ rows:
       text: '211707.136A Bracket ~ Bumper (front, right) ...........6:'
       continuation: from Chassis No. 20 - 117 902 up to 384 999 -
       min_conf: 594
+    claude_page:
+      key: "–"
+      part_no: 211 707 136 A
+      description: Bracket – Bumper (front, right)
+      more:
+      - from Chassis No. 20 – 117 902 up to 384 999
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1139,6 +1225,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-13-14
   edition: vw-tpl-1963-08
   printed_page: 7-13
@@ -1149,7 +1236,7 @@ rows:
   marker:
   part_no: 211 707 136 B
   part_no_norm: 211707136B
-  description: Bracket - Bumper (front, right)
+  description: Bracket – Bumper (front, right)
   quantity: '1'
   applicability: from Chassis No. 385 000
   applicability_inline: false
@@ -1209,6 +1296,15 @@ rows:
       text: 211 707136B . Bracket from Chassis _ Bumper No. (front, 385 000 right) bes nveeseees
       continuation:
       min_conf: 499
+    claude_page:
+      key: '6'
+      part_no: 211 707 136 B
+      description: Bracket – Bumper (front, right)
+      more:
+      - from Chassis No. 385 000
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1219,6 +1315,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-13-15
   edition: vw-tpl-1963-08
   printed_page: 7-13
@@ -1229,7 +1326,7 @@ rows:
   marker:
   part_no: 113 707 191
   part_no_norm: '113707191'
-  description: Screw — Bumper 211 707105
+  description: Screw – Bumper 211 707 105
   quantity: '6'
   applicability:
   applicability_inline: false
@@ -1286,6 +1383,14 @@ rows:
       text: 113707191 Serew — Bumper 211707105 .....ssseecees
       continuation:
       min_conf: 573
+    claude_page:
+      key: '7'
+      part_no: 113 707 191
+      description: Screw – Bumper 211 707 105
+      more: []
+      quantity: '6'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1296,6 +1401,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-13-16
   edition: vw-tpl-1963-08
   printed_page: 7-13
@@ -1306,7 +1412,7 @@ rows:
   marker:
   part_no: N 10 240 2
   part_no_norm: N102402
-  description: Bolt, hex. head M 8 x 20 DIN 933 galvanized
+  description: Bolt, hex. head M 8×20 DIN 933 galvanized
   quantity: '6'
   applicability:
   applicability_inline: false
@@ -1363,10 +1469,17 @@ rows:
       text: N 102402 Bolt, hex. head M 8X20 DIN 933 galvanized
       continuation:
       min_conf: 539
+    claude_page:
+      key: '8'
+      part_no: N 10 240 2
+      description: Bolt, hex. head M 8×20 DIN 933 galvanized
+      more: []
+      quantity: '6'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1374,6 +1487,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-13-17
   edition: vw-tpl-1963-08
   printed_page: 7-13
@@ -1384,7 +1498,7 @@ rows:
   marker:
   part_no: N 11 527 1
   part_no_norm: N115271
-  description: Washer A ,0.5 DIN 125 galvanized
+  description: Washer A 10.5 DIN 125 galvanized
   quantity: '4'
   applicability:
   applicability_inline: false
@@ -1451,8 +1565,7 @@ rows:
       unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - part_no_confirmed_elsewhere
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1528,6 +1641,14 @@ rows:
       text: 111821149A — Spring washer creer eneeeecnaes
       continuation:
       min_conf: 615
+    claude_page:
+      key: '10'
+      part_no: 111 821 149 A
+      description: Spring washer
+      more: []
+      quantity: '6'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1538,6 +1659,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-13-19
   edition: vw-tpl-1963-08
   printed_page: 7-13
@@ -1605,6 +1727,14 @@ rows:
       text: N 120082 “Lock washer B 8 DIN | 127 gelvenized bese .
       continuation: "."
       min_conf: 537
+    claude_page:
+      key: '11'
+      part_no: N 12 008 2
+      description: Lock washer B 8 DIN 127 galvanized
+      more: []
+      quantity: '6'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1615,6 +1745,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-13-20
   edition: vw-tpl-1963-08
   printed_page: 7-13
@@ -1698,12 +1829,9 @@ rows:
       quantity: '4'
       type_and_model: ''
       unsure: ''
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - bad_shape
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2113,7 +2241,7 @@ rows:
   marker:
   part_no: N 10 242 5
   part_no_norm: N102425
-  description: Bolt, hex. head BM 8X25 DIN 931
+  description: Bolt, hex. head BM 8×25 DIN 931
   quantity: '4'
   applicability:
   applicability_inline: false
@@ -2178,6 +2306,14 @@ rows:
       - 431
       - 315
       - 532
+    claude_page:
+      key: '13'
+      part_no: N 10 242 5
+      description: Bolt, hex. head BM 8×25 DIN 931
+      more: []
+      quantity: '4'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2188,6 +2324,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-14-02
   edition: vw-tpl-1963-08
   printed_page: 7-14
@@ -2242,6 +2379,14 @@ rows:
       text: "“14 N 116701 Washer 81 00.0.0... ccc cceeeeecteeeeeeerees 6"
       continuation:
       min_conf: 266
+    claude_page:
+      key: '14'
+      part_no: N 11 670 1
+      description: Washer 8.1
+      more: []
+      quantity: '6'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2252,6 +2397,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-14-03
   edition: vw-tpl-1963-08
   printed_page: 7-14
@@ -2319,10 +2465,17 @@ rows:
       text: 15. — N120082 Lock washer B 8 DIN 127 galvanized ..... .. rere 6
       continuation:
       min_conf: 274
+    claude_page:
+      key: '15'
+      part_no: N 12 008 2
+      description: Lock washer B 8 DIN 127 galvanized
+      more: []
+      quantity: '6'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2330,6 +2483,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-14-04
   edition: vw-tpl-1963-08
   printed_page: 7-14
@@ -2340,7 +2494,7 @@ rows:
   marker:
   part_no: 213 707 155 A
   part_no_norm: 213707155A
-  description: Overrider - Bumper :213 707 105/B
+  description: Overrider – Bumper 213 707 105/B
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -2399,6 +2553,14 @@ rows:
       text: "“16 213707 155A Overtider ~ Bumper 213 707 105/B .......... 2 M475, M476"
       continuation:
       min_conf: 267
+    claude_page:
+      key: '16'
+      part_no: 213 707 155 A
+      description: Overrider – Bumper 213 707 105/B
+      more: []
+      quantity: '2'
+      type_and_model: M 175, M 176
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2409,6 +2571,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-14-05
   edition: vw-tpl-1963-08
   printed_page: 7-14
@@ -2419,9 +2582,9 @@ rows:
   marker:
   part_no: 213 707 177
   part_no_norm: '213707177'
-  description: Bow - Bumper 213 707 105/B
+  description: Bow – Bumper 213 707 105/B
   quantity: '1'
-  applicability: "|"
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -2478,11 +2641,17 @@ rows:
       text: y og 707 177 Bow ~ Bumper 213 707 105/B .. 2... eee eee | we 1M 175,M 176
       continuation: "|"
       min_conf: 268
-  disagreements:
-  - key
-  confidence: needs checking
-  confidence_reasons:
-  - key_differs
+    claude_page:
+      key: '17'
+      part_no: 213 707 177
+      description: Bow – Bumper 213 707 105/B
+      more: []
+      quantity: '1'
+      type_and_model: M 175, M 176
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2490,6 +2659,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-14-06
   edition: vw-tpl-1963-08
   printed_page: 7-14
@@ -2502,7 +2672,7 @@ rows:
   part_no_norm: '213707225'
   description: 'Distance tube, front (length: 55 mm)'
   quantity: '2'
-  applicability: ":"
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -2559,6 +2729,14 @@ rows:
       text: '18 : 213 707 225 Distance tube, front (length: 55 mm) ......... _ - 2 M175,M 176'
       continuation:
       min_conf: 272
+    claude_page:
+      key: '18'
+      part_no: 213 707 225
+      description: 'Distance tube, front (length: 55 mm)'
+      more: []
+      quantity: '2'
+      type_and_model: M 175, M 176
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2569,6 +2747,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-14-07
   edition: vw-tpl-1963-08
   printed_page: 7-14
@@ -2579,7 +2758,7 @@ rows:
   marker:
   part_no: N 10 370 1
   part_no_norm: N103701
-  description: Bolt, hex. head BM 8X70 DIN 931 galvanized
+  description: Bolt, hex. head BM 8×70 DIN 931 galvanized
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -2640,6 +2819,14 @@ rows:
       text: 19 _ N 10 370 1 Bolt, hex. head BM 8x70 DIN 931 galvanized we 2 M175, M176
       continuation:
       min_conf: 258
+    claude_page:
+      key: '19'
+      part_no: N 10 370 1
+      description: Bolt, hex. head BM 8×70 DIN 931 galvanized
+      more: []
+      quantity: '2'
+      type_and_model: M 175, M 176
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2650,6 +2837,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-14-08
   edition: vw-tpl-1963-08
   printed_page: 7-14
@@ -2727,10 +2915,17 @@ rows:
       - 1172
       - 315
       - 1273
+    claude_page:
+      key: '20'
+      part_no: N 12 008 2
+      description: Lock washer B 8 DIN 127 galvanized
+      more: []
+      quantity: '2'
+      type_and_model: M 175, M 176
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2738,6 +2933,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-14-09
   edition: vw-tpl-1963-08
   printed_page: 7-14
@@ -2748,7 +2944,7 @@ rows:
   marker:
   part_no: N 10 360 2
   part_no_norm: N103602
-  description: Bolt, hex. head BM 8X60 DIN 931 galvanized
+  description: Bolt, hex. head BM 8×60 DIN 931 galvanized
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -2756,9 +2952,9 @@ rows:
   chassis_to:
   chassis_ranges:
   option_codes:
-  - M175
+  - M 175
   - M 176
-  type_and_model: M175,M 176 ~
+  type_and_model: M 175, M 176
   position: ill35-k21
   position_status: suggested
   bbox_px:
@@ -2782,10 +2978,17 @@ rows:
       text: "; 21... N103602 Bolt, hex. head BM 8X60 DIN 931 galvanized ... 2 M175,M 176 ~"
       continuation:
       min_conf: 237
+    claude_page:
+      key: '21'
+      part_no: N 10 360 2
+      description: Bolt, hex. head BM 8×60 DIN 931 galvanized
+      more: []
+      quantity: '2'
+      type_and_model: M 175, M 176
+      unsure: ''
   disagreements: []
-  confidence: needs checking
-  confidence_reasons:
-  - only_tesseract
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2793,6 +2996,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-14-11
   edition: vw-tpl-1963-08
   printed_page: 7-14
@@ -2870,6 +3074,14 @@ rows:
       - 1359
       - 338
       - 1460
+    claude_page:
+      key: '22'
+      part_no: N 12 008 2
+      description: Lock washer B 8 DIN 127 galvanized
+      more: []
+      quantity: '2'
+      type_and_model: M 175, M 176
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2880,6 +3092,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-14-12
   edition: vw-tpl-1963-08
   printed_page: 7-14
@@ -2957,6 +3170,14 @@ rows:
       - 1486
       - 315
       - 1587
+    claude_page:
+      key: '23'
+      part_no: 213 707 195
+      description: Packing
+      more: []
+      quantity: '2'
+      type_and_model: M 175, M 176
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2967,6 +3188,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-14-13
   edition: vw-tpl-1963-08
   printed_page: 7-14
@@ -2977,7 +3199,7 @@ rows:
   marker:
   part_no: N 10 241 3
   part_no_norm: N102413
-  description: Bolt, hex. head M 8X22 DIN 933 galvanized
+  description: Bolt, hex. head M 8×22 DIN 933 galvanized
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -3044,10 +3266,17 @@ rows:
       - 1553
       - 315
       - 1654
+    claude_page:
+      key: '24'
+      part_no: N 10 241 3
+      description: Bolt, hex. head M 8×22 DIN 933 galvanized
+      more: []
+      quantity: '2'
+      type_and_model: M 175, M 176
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - part_no_confirmed_elsewhere
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3055,6 +3284,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-14-14
   edition: vw-tpl-1963-08
   printed_page: 7-14
@@ -3124,6 +3354,14 @@ rows:
       text: "-N120082 — Lock washer B 8 DIN 127 galvanized ........... 2 M175, M176"
       continuation:
       min_conf: 494
+    claude_page:
+      key: '25'
+      part_no: N 12 008 2
+      description: Lock washer B 8 DIN 127 galvanized
+      more: []
+      quantity: '2'
+      type_and_model: M 175, M 176
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3134,6 +3372,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-14-15
   edition: vw-tpl-1963-08
   printed_page: 7-14
@@ -3144,15 +3383,15 @@ rows:
   marker:
   part_no: 241 707 205
   part_no_norm: '241707205'
-  description: Molding 850 mm long (with rubber profile)
+  description: Molding 850 mm long (with rubber profile) – Bumper, front
   quantity: '2'
-  applicability: Bumper, front
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: '241,244'
+  type_and_model: 241, 244
   position: ill35-k25
   position_status: suggested
   bbox_px:
@@ -3205,6 +3444,15 @@ rows:
       text: 241707205 Molding 850 mm long (with rubber profile)-.... 2-241, 244
       continuation: Bumper, front
       min_conf: 473
+    claude_page:
+      key: "–"
+      part_no: 241 707 205
+      description: Molding 850 mm long (with rubber profile) –
+      more:
+      - Bumper, front
+      quantity: '2'
+      type_and_model: 241, 244
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3215,6 +3463,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-14-16
   edition: vw-tpl-1963-08
   printed_page: 7-14
@@ -3225,19 +3474,19 @@ rows:
   marker:
   part_no: 241 707 211 B
   part_no_norm: 241707211B
-  description: Molding, left - Bumper, front
+  description: Molding, left – Bumper, front
   quantity: '1'
-  applicability: a up to Chassis No. 215190000
+  applicability: up to Chassis No. 215 190 000
   applicability_inline: false
   chassis_from:
   chassis_to:
-    printed: '215190000'
+    printed: 215 190 000
     seq:
     format: 9-digit
     note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
   chassis_ranges:
   option_codes: []
-  type_and_model: 241. 244
+  type_and_model: 241, 244
   position: ill35-k25
   position_status: suggested
   bbox_px:
@@ -3296,13 +3545,18 @@ rows:
       text: ". “= 2417072118 Molding, left — Bumper, front ........ vecceveee 1 241, 244"
       continuation: a up to Chassis No. 215190000
       min_conf: 233
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  - third_reading_decided
+    claude_page:
+      key: "–"
+      part_no: 241 707 211 B
+      description: Molding, left – Bumper, front
+      more:
+      - up to Chassis No. 215 190 000
+      quantity: '1'
+      type_and_model: 241, 244
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3310,6 +3564,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-14-17
   edition: vw-tpl-1963-08
   printed_page: 7-14
@@ -3320,7 +3575,7 @@ rows:
   marker:
   part_no: 241 707 211 C
   part_no_norm: 241707211C
-  description: Molding, left - Bumper, front
+  description: Molding, left – Bumper, front
   quantity: '1'
   applicability: from Chassis No. 216 000 001
   applicability_inline: false
@@ -3380,8 +3635,7 @@ rows:
       unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - two_of_three_readings
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3400,7 +3654,7 @@ rows:
   marker:
   part_no: 241 707 212
   part_no_norm: '241707212'
-  description: Molding, right - Bumper, front
+  description: Molding, right – Bumper, front
   quantity: '1'
   applicability: up to Chassis No. 215 190 000
   applicability_inline: false
@@ -3412,9 +3666,7 @@ rows:
     note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
   chassis_ranges:
   option_codes: []
-  type_and_model: |-
-    241,244
-    '-'
+  type_and_model: 241, 244
   position: ill35-k27
   position_status: suggested
   bbox_px:
@@ -3470,6 +3722,15 @@ rows:
         up to Chassis No. 215 190 000 . a
         |
       min_conf: 432
+    claude_page:
+      key: "–"
+      part_no: 241 707 212
+      description: Molding, right – Bumper, front
+      more:
+      - up to Chassis No. 215 190 000
+      quantity: '1'
+      type_and_model: 241, 244
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3480,6 +3741,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-14-19
   edition: vw-tpl-1963-08
   printed_page: 7-14
@@ -3490,9 +3752,9 @@ rows:
   marker:
   part_no: 241 707 212 A
   part_no_norm: 241707212A
-  description: Molding, right - Bumper, front
+  description: Molding, right – Bumper, front
   quantity: '1'
-  applicability: ". from Chassis No. 216 000 001"
+  applicability: from Chassis No. 216 000 001
   applicability_inline: false
   chassis_from:
     printed: 216 000 001
@@ -3551,11 +3813,18 @@ rows:
       text: 26 241707212 A Molding, right — Bumper, front ............0..5. °° 1 241,244 | - mats
       continuation:
       min_conf: 262
-  disagreements:
-  - applicability
-  confidence: needs checking
-  confidence_reasons:
-  - applicability_differs
+    claude_page:
+      key: '26'
+      part_no: 241 707 212 A
+      description: Molding, right – Bumper, front
+      more:
+      - from Chassis No. 216 000 001
+      quantity: '1'
+      type_and_model: 241, 244
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3563,6 +3832,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-14-21
   edition: vw-tpl-1963-08
   printed_page: 7-14
@@ -3573,7 +3843,7 @@ rows:
   marker:
   part_no: 241 707 213
   part_no_norm: '241707213'
-  description: Molding, left - Bumper, front (bumper guard)
+  description: Molding, left – Bumper, front (bumper guard)
   quantity: '1'
   applicability: up to Chassis No. 215 190 000
   applicability_inline: false
@@ -3584,8 +3854,9 @@ rows:
     format: 9-digit
     note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
   chassis_ranges:
-  option_codes: []
-  type_and_model: '175: 241,244'
+  option_codes:
+  - M 175
+  type_and_model: 'M 175: 241, 244'
   position: ill35-k26
   position_status: suggested
   bbox_px:
@@ -3634,6 +3905,15 @@ rows:
       text: 'a 241707213 a Molding, left - Bumper, front (bumper guard)... 1 M175: 241, 244'
       continuation: up to Chassis No. 215 190.000 .
       min_conf: 280
+    claude_page:
+      key: "–"
+      part_no: 241 707 213
+      description: Molding, left – Bumper, front (bumper guard)
+      more:
+      - up to Chassis No. 215 190 000
+      quantity: '1'
+      type_and_model: 'M 175: 241, 244'
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3644,6 +3924,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-14-22
   edition: vw-tpl-1963-08
   printed_page: 7-14
@@ -3654,7 +3935,7 @@ rows:
   marker:
   part_no: 241 707 213 A
   part_no_norm: 241707213A
-  description: Molding, left - Bumper, front (bumper guard)
+  description: Molding, left – Bumper, front (bumper guard)
   quantity: '1'
   applicability: from Chassis No. 216 000 001
   applicability_inline: false
@@ -3665,8 +3946,9 @@ rows:
     note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
   chassis_to:
   chassis_ranges:
-  option_codes: []
-  type_and_model: '175: 241, 244'
+  option_codes:
+  - M 175
+  type_and_model: 'M 175: 241, 244'
   position: ill35-k28
   position_status: suggested
   bbox_px:
@@ -3715,6 +3997,15 @@ rows:
       text: 28 241 707 213 A. Molding, left —- Bumper, front (bumper guard) ee 1 M 175; 241, 244
       continuation:
       min_conf: 261
+    claude_page:
+      key: '28'
+      part_no: 241 707 213 A
+      description: Molding, left – Bumper, front (bumper guard)
+      more:
+      - from Chassis No. 216 000 001
+      quantity: '1'
+      type_and_model: 'M 175: 241, 244'
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3725,6 +4016,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-14-24
   edition: vw-tpl-1963-08
   printed_page: 7-14
@@ -3735,7 +4027,7 @@ rows:
   marker:
   part_no: 241 707 214
   part_no_norm: '241707214'
-  description: Molding, right - Bumper, front (bumper guard)
+  description: Molding, right – Bumper, front (bumper guard)
   quantity: '1'
   applicability: up to Chassis No. 215 190 000
   applicability_inline: false
@@ -3746,8 +4038,9 @@ rows:
     format: 9-digit
     note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
   chassis_ranges:
-  option_codes: []
-  type_and_model: '175: 241. 244'
+  option_codes:
+  - M 175
+  type_and_model: 'M 175: 241, 244'
   position: ill35-k28
   position_status: suggested
   bbox_px:
@@ -3798,6 +4091,15 @@ rows:
       text: "‘2 241707214 Molding, right - Bumper, front (bumper guard)... 1 M175: 241, 244"
       continuation:
       min_conf: 273
+    claude_page:
+      key: "–"
+      part_no: 241 707 214
+      description: Molding, right – Bumper, front (bumper guard)
+      more:
+      - up to Chassis No. 215 190 000
+      quantity: '1'
+      type_and_model: 'M 175: 241, 244'
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3808,6 +4110,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-14-25
   edition: vw-tpl-1963-08
   printed_page: 7-14
@@ -3818,7 +4121,7 @@ rows:
   marker:
   part_no: 241 707 214 A
   part_no_norm: 241707214A
-  description: Molding, right - Bumper, front (bumper guard)
+  description: Molding, right – Bumper, front (bumper guard)
   quantity: '1'
   applicability: from Chassis No. 216 000 001
   applicability_inline: false
@@ -3829,8 +4132,9 @@ rows:
     note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
   chassis_to:
   chassis_ranges:
-  option_codes: []
-  type_and_model: '175: 241, 244'
+  option_codes:
+  - M 175
+  type_and_model: 'M 175: 241, 244'
   position: ill35-k28
   position_status: suggested
   bbox_px:
@@ -3879,6 +4183,15 @@ rows:
       text: "= _ 241707 214A Molding, right ~ - Bumper, front (bumper guard): 4 M 175: 241, 244"
       continuation: "| from Chassis No. 216 000 001"
       min_conf: 258
+    claude_page:
+      key: "–"
+      part_no: 241 707 214 A
+      description: Molding, right – Bumper, front (bumper guard)
+      more:
+      - from Chassis No. 216 000 001
+      quantity: '1'
+      type_and_model: 'M 175: 241, 244'
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3889,6 +4202,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-14-26
   edition: vw-tpl-1963-08
   printed_page: 7-14
@@ -3899,9 +4213,9 @@ rows:
   marker:
   part_no: N 15 890 2
   part_no_norm: N158902
-  description: Tapping screw, fillister head A 4.9X13 DIN 7971
+  description: Tapping screw, fillister head A 4.9×13 DIN 7971 galvanized
   quantity: '8'
-  applicability: galvanized
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -3956,6 +4270,15 @@ rows:
       text: 99 _ N 15 8902 | Tapping screw, fillister head A 4.9X13 DIN 7971 8
       continuation: oe galvanized
       min_conf: 260
+    claude_page:
+      key: '29'
+      part_no: N 15 890 2
+      description: Tapping screw, fillister head A 4.9×13 DIN 7971
+      more:
+      - galvanized
+      quantity: '8'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3966,6 +4289,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-14-10
   edition: vw-tpl-1963-08
   printed_page: 7-14
@@ -5301,9 +5625,6 @@ rows:
     seq: 1167863
     format: 7-digit
   chassis_to:
-    printed: 469 505
-    seq: 469505
-    format: 6-digit
   chassis_ranges:
   option_codes: []
   type_and_model:
@@ -7583,7 +7904,7 @@ rows:
   marker:
   part_no: N 10 240 2
   part_no_norm: N102402
-  description: Bolt, hex. head M 8X20 DIN 933 galvanized
+  description: Bolt, hex. head M 8×20 DIN 933 galvanized
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -7640,6 +7961,14 @@ rows:
       text: 65 N 10 240 2 Bolt, hex. head M 8X20 DIN 933 galvanized .... 2
       continuation:
       min_conf: 398
+    claude_page:
+      key: '65'
+      part_no: N 10 240 2
+      description: Bolt, hex. head M 8×20 DIN 933 galvanized
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7650,6 +7979,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-17-02
   edition: vw-tpl-1963-08
   printed_page: 7-17
@@ -7717,6 +8047,14 @@ rows:
       text: 66 N 12 008 2 Lock washer B 8 DIN 127 galvanized ...........- 2
       continuation:
       min_conf: 397
+    claude_page:
+      key: '66'
+      part_no: N 12 008 2
+      description: Lock washer B 8 DIN 127 galvanized
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7727,6 +8065,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-17-03
   edition: vw-tpl-1963-08
   printed_page: 7-17
@@ -7794,6 +8133,14 @@ rows:
       text: 67 N 110083 Nut, hex. M 8 DIN 934 galvanized ............. 2
       continuation:
       min_conf: 399
+    claude_page:
+      key: '67'
+      part_no: N 11 008 3
+      description: Nut, hex. M 8 DIN 934 galvanized
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7804,6 +8151,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-17-04
   edition: vw-tpl-1963-08
   printed_page: 7-17
@@ -7814,7 +8162,7 @@ rows:
   marker:
   part_no: 263 707 385
   part_no_norm: '263707385'
-  description: Bow, rear, left
+  description: Bow, rear, left – Bumpers 213/263 707 305
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -7822,8 +8170,9 @@ rows:
   chassis_to:
   chassis_ranges:
   option_codes:
+  - M 175
   - M 176
-  type_and_model: 175, M 176
+  type_and_model: M 175, M 176
   position: ill35-k68
   position_status: suggested
   bbox_px:
@@ -7872,6 +8221,15 @@ rows:
       text: 68 263 707 385 Bow, rear, left ~ ........cccececceceeseveeess 1 M175,M176
       continuation:
       min_conf: 398
+    claude_page:
+      key: '68'
+      part_no: 263 707 385
+      description: Bow, rear, left –
+      more:
+      - Bumpers 213/263 707 305
+      quantity: '1'
+      type_and_model: M 175, M 176
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7882,6 +8240,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-17-06
   edition: vw-tpl-1963-08
   printed_page: 7-17
@@ -7892,7 +8251,7 @@ rows:
   marker:
   part_no: 263 707 386
   part_no_norm: '263707386'
-  description: Bow, rear right
+  description: Bow, rear right – Bumpers 213/263 707 305
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -7900,8 +8259,9 @@ rows:
   chassis_to:
   chassis_ranges:
   option_codes:
+  - M 175
   - M 176
-  type_and_model: 175, M 176
+  type_and_model: M 175, M 176
   position: ill35-k69
   position_status: suggested
   bbox_px:
@@ -7950,6 +8310,15 @@ rows:
       text: 69 263 707 386 Bow, rear right ~— . eee evn ees ata wa wrucressoseese 1 M 175,M176
       continuation:
       min_conf: 396
+    claude_page:
+      key: '69'
+      part_no: 263 707 386
+      description: Bow, rear right –
+      more:
+      - Bumpers 213/263 707 305
+      quantity: '1'
+      type_and_model: M 175, M 176
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7960,6 +8329,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-17-08
   edition: vw-tpl-1963-08
   printed_page: 7-17
@@ -7970,7 +8340,7 @@ rows:
   marker:
   part_no: N 10 350 3
   part_no_norm: N103503
-  description: Bolt, hex. head M 8X50 DIN 931 galvanized
+  description: Bolt, hex. head M 8×50 DIN 931 galvanized
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -7978,8 +8348,9 @@ rows:
   chassis_to:
   chassis_ranges:
   option_codes:
+  - M 175
   - M 176
-  type_and_model: 175, M 176
+  type_and_model: M 175, M 176
   position: ill35-k70
   position_status: suggested
   bbox_px:
@@ -8028,6 +8399,14 @@ rows:
       text: 70 N 10 350 3 Bolt, hex. head M 8x50 DIN 93% galvanized .... 2 M175,M 176
       continuation:
       min_conf: 404
+    claude_page:
+      key: '70'
+      part_no: N 10 350 3
+      description: Bolt, hex. head M 8×50 DIN 931 galvanized
+      more: []
+      quantity: '2'
+      type_and_model: M 175, M 176
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8038,6 +8417,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-17-09
   edition: vw-tpl-1963-08
   printed_page: 7-17
@@ -8056,8 +8436,9 @@ rows:
   chassis_to:
   chassis_ranges:
   option_codes:
+  - M 175
   - M 176
-  type_and_model: 175, M 176
+  type_and_model: M 175, M 176
   position: ill35-k71
   position_status: suggested
   bbox_px:
@@ -8108,6 +8489,14 @@ rows:
       text: NO 71 N 12 008 2 Lock washer B & DIN 127 galvanized ........... 2 M 175, M176
       continuation: "-"
       min_conf: 132
+    claude_page:
+      key: '71'
+      part_no: N 12 008 2
+      description: Lock washer B 8 DIN 127 galvanized
+      more: []
+      quantity: '2'
+      type_and_model: M 175, M 176
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8118,6 +8507,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-17-10
   edition: vw-tpl-1963-08
   printed_page: 7-17
@@ -8136,8 +8526,9 @@ rows:
   chassis_to:
   chassis_ranges:
   option_codes:
+  - M 175
   - M 176
-  type_and_model: 175, M 176
+  type_and_model: M 175, M 176
   position: ill35-k72
   position_status: suggested
   bbox_px:
@@ -8186,6 +8577,14 @@ rows:
       text: 72° ~—-213707 195 Packing ........ccceccceeueeevsrsvvveeeesnee 2 M475, M176
       continuation:
       min_conf: 386
+    claude_page:
+      key: '72'
+      part_no: 213 707 195
+      description: Packing
+      more: []
+      quantity: '2'
+      type_and_model: M 175, M 176
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8196,6 +8595,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-17-11
   edition: vw-tpl-1963-08
   printed_page: 7-17
@@ -8206,7 +8606,7 @@ rows:
   marker:
   part_no: N 10 241 3
   part_no_norm: N102413
-  description: Bolt, hex. head M 8X22 DIN 933 galvanized
+  description: Bolt, hex. head M 8×22 DIN 933 galvanized
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -8214,8 +8614,9 @@ rows:
   chassis_to:
   chassis_ranges:
   option_codes:
+  - M 175
   - M 176
-  type_and_model: 175, M 176
+  type_and_model: M 175, M 176
   position: ill35-k73
   position_status: suggested
   bbox_px:
@@ -8264,6 +8665,14 @@ rows:
       text: 73 N 102413 - Bolt, hex. head M 8X22 DIN 933 galvanized .... 2 M 175, M176
       continuation:
       min_conf: 396
+    claude_page:
+      key: '73'
+      part_no: N 10 241 3
+      description: Bolt, hex. head M 8×22 DIN 933 galvanized
+      more: []
+      quantity: '2'
+      type_and_model: M 175, M 176
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8274,6 +8683,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-17-12
   edition: vw-tpl-1963-08
   printed_page: 7-17
@@ -8292,8 +8702,9 @@ rows:
   chassis_to:
   chassis_ranges:
   option_codes:
+  - M 175
   - M 176
-  type_and_model: 175, M 176
+  type_and_model: M 175, M 176
   position: ill35-k74
   position_status: suggested
   bbox_px:
@@ -8342,6 +8753,14 @@ rows:
       text: 74 | _ N 12.0082 Lock washer B & DIN 127 galvanized sheen anes 2 M 175, M176 |
       continuation:
       min_conf: 409
+    claude_page:
+      key: '74'
+      part_no: N 12 008 2
+      description: Lock washer B 8 DIN 127 galvanized
+      more: []
+      quantity: '2'
+      type_and_model: M 175, M 176
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8352,6 +8771,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-17-13
   edition: vw-tpl-1963-08
   printed_page: 7-17
@@ -8362,7 +8782,7 @@ rows:
   marker:
   part_no: 261 829 577
   part_no_norm: '261829577'
-  description: Rubber buffer — Side panel
+  description: Rubber buffer – Side panel
   quantity: '4'
   applicability:
   applicability_inline: false
@@ -8420,10 +8840,17 @@ rows:
       text: "- 261829577. —- Rubber buffer — Side panel ...........0.e0.02. 4 = M176: 261-264"
       continuation: "»"
       min_conf: 406
+    claude_page:
+      key: "–"
+      part_no: 261 829 577
+      description: Rubber buffer – Side panel
+      more: []
+      quantity: '4'
+      type_and_model: 'M 176: 261-264'
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -8431,6 +8858,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-17-14
   edition: vw-tpl-1963-08
   printed_page: 7-17
@@ -8441,15 +8869,16 @@ rows:
   marker:
   part_no: N 10 724 1
   part_no_norm: N107241
-  description: Cheese head AM 5X40 DIN 84 galvanized
+  description: Cheese head AM 5×40 DIN 84 galvanized
   quantity: '4'
   applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
-  option_codes: []
-  type_and_model: '176: 261-264'
+  option_codes:
+  - M 176
+  type_and_model: 'M 176: 261-264'
   position: ill35-k74
   position_status: suggested
   bbox_px:
@@ -8498,6 +8927,14 @@ rows:
       text: "- N 10724 1 Cheese head AM 5X40 DIN 84 galvanized ..... 4 M176: 261-264"
       continuation:
       min_conf: 406
+    claude_page:
+      key: "–"
+      part_no: N 10 724 1
+      description: Cheese head AM 5×40 DIN 84 galvanized
+      more: []
+      quantity: '4'
+      type_and_model: 'M 176: 261-264'
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8508,6 +8945,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-17-15
   edition: vw-tpl-1963-08
   printed_page: 7-17
@@ -8518,7 +8956,7 @@ rows:
   marker:
   part_no: 211 707 397 A
   part_no_norm: 211707397A
-  description: Rubber strip - Cover plate
+  description: Rubber strip – Cover plate
   quantity: '2'
   applicability: from Chassis No. 385 000
   applicability_inline: false
@@ -8578,6 +9016,15 @@ rows:
       text: 75 211707397 A = Rubber strip — Cover plate ........... 0.000000 2
       continuation: from Chassis No. 385 000
       min_conf: 394
+    claude_page:
+      key: '75'
+      part_no: 211 707 397 A
+      description: Rubber strip – Cover plate
+      more:
+      - from Chassis No. 385 000
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8588,6 +9035,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-17-16
   edition: vw-tpl-1963-08
   printed_page: 7-17
@@ -8600,7 +9048,7 @@ rows:
   part_no_norm: 111821149A
   description: Spring washer
   quantity: '2'
-  applicability: XL
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -8655,6 +9103,14 @@ rows:
       text: 76 111 821149A Spring washer ....... eof eee oe ee ee ean wre meee ee KE 2
       continuation: "~"
       min_conf: 397
+    claude_page:
+      key: '76'
+      part_no: 111 821 149 A
+      description: Spring washer
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8665,6 +9121,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-17-17
   edition: vw-tpl-1963-08
   printed_page: 7-17
@@ -8732,6 +9189,14 @@ rows:
       text: 77 N 12 008 2 Lock washer B 8 DIN 127 galvanized ........... 4
       continuation:
       min_conf: 394
+    claude_page:
+      key: '77'
+      part_no: N 12 008 2
+      description: Lock washer B 8 DIN 127 galvanized
+      more: []
+      quantity: '4'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8742,6 +9207,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-17-18
   edition: vw-tpl-1963-08
   printed_page: 7-17
@@ -8752,7 +9218,7 @@ rows:
   marker:
   part_no: N 10 240 2
   part_no_norm: N102402
-  description: Bolt, hex. head M 8X20 DIN 933 galvanized
+  description: Bolt, hex. head M 8×20 DIN 933 galvanized
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -8809,6 +9275,14 @@ rows:
       text: 78 N 102402 Bolt, hex. head M 8X20 DIN 933 galvanized aes 2
       continuation:
       min_conf: 396
+    claude_page:
+      key: '78'
+      part_no: N 10 240 2
+      description: Bolt, hex. head M 8×20 DIN 933 galvanized
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8819,6 +9293,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-17-19
   edition: vw-tpl-1963-08
   printed_page: 7-17
@@ -8829,7 +9304,7 @@ rows:
   marker:
   part_no: N 10 238 3
   part_no_norm: N102383
-  description: Bolt, hex. head M 8X 15 DIN 933 galvanized
+  description: Bolt, hex. head M 8×15 DIN 933 galvanized
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -8886,6 +9361,14 @@ rows:
       text: 79 ~N 102383 Bolt, hex. head M 8X15 DIN 933 galvanized wees 2
       continuation:
       min_conf: 396
+    claude_page:
+      key: '79'
+      part_no: N 10 238 3
+      description: Bolt, hex. head M 8×15 DIN 933 galvanized
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8896,6 +9379,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-17-20
   edition: vw-tpl-1963-08
   printed_page: 7-17
@@ -8906,7 +9390,7 @@ rows:
   marker:
   part_no: 261 707 397
   part_no_norm: '261707397'
-  description: Rubber strip - Cover plate
+  description: Rubber strip – Cover plate
   quantity: '2'
   applicability: up to Chassis No. 384 999
   applicability_inline: false
@@ -8978,6 +9462,15 @@ rows:
         .
         ~
       min_conf: 395
+    claude_page:
+      key: '80'
+      part_no: 261 707 397
+      description: Rubber strip – Cover plate
+      more:
+      - up to Chassis No. 384 999
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8988,6 +9481,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-17-21
   edition: vw-tpl-1963-08
   printed_page: 7-17
@@ -8998,7 +9492,7 @@ rows:
   marker:
   part_no: N 10 207 1
   part_no_norm: N102071
-  description: Bolt, hex. head M 5 X 12 DIN 933 galvanized
+  description: Bolt, hex. head M 5×12 DIN 933 galvanized
   quantity: '4'
   applicability:
   applicability_inline: false
@@ -9055,10 +9549,17 @@ rows:
       text: 81 N 102071 Bolt, hex. head M 5X12 DIN 933 galvanized .... — 4
       continuation:
       min_conf: 393
+    claude_page:
+      key: '81'
+      part_no: N 10 207 1
+      description: Bolt, hex. head M 5×12 DIN 933 galvanized
+      more: []
+      quantity: '4'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9066,6 +9567,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-17-22
   edition: vw-tpl-1963-08
   printed_page: 7-17
@@ -9133,6 +9635,14 @@ rows:
       text: 82 N 12 005 1 Lock washer B 5 DIN 127 galvanized bee ceeenees 4
       continuation:
       min_conf: 396
+    claude_page:
+      key: '82'
+      part_no: N 12 005 1
+      description: Lock washer B 5 DIN 127 galvanized
+      more: []
+      quantity: '4'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9143,6 +9653,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-17-23
   edition: vw-tpl-1963-08
   printed_page: 7-17
@@ -9210,6 +9721,14 @@ rows:
       text: '83 N 110052 = Nut, hex. M5 DIN 934 galvanized Leen eens : 7 4'
       continuation:
       min_conf: 395
+    claude_page:
+      key: '83'
+      part_no: N 11 005 2
+      description: Nut, hex. M 5 DIN 934 galvanized
+      more: []
+      quantity: '4'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9220,6 +9739,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-17-05
   edition: vw-tpl-1963-08
   printed_page: 7-17
@@ -9386,15 +9906,15 @@ rows:
   marker:
   part_no: 241 707 411 B
   part_no_norm: 241707411B
-  description: Molding, left - Bumper, rear
+  description: Molding, left – Bumper, rear (outer end symmetrical)
   quantity: '1'
-  applicability: "(outer end symmetrical)"
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: '241,244'
+  type_and_model: 241, 244
   position: ill35-k84
   position_status: suggested
   bbox_px:
@@ -9475,15 +9995,15 @@ rows:
   marker:
   part_no: 241 707 412 B
   part_no_norm: 241707412B
-  description: Molding, right - Bumper, rear
+  description: Molding, right – Bumper, rear (outer end symmetrical)
   quantity: '1'
-  applicability: "(outer end symmetrical)"
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: '241,244'
+  type_and_model: 241, 244
   position: ill35-k86
   position_status: suggested
   bbox_px:
@@ -9532,6 +10052,15 @@ rows:
       text: 86 241.707412B Molding, right — Bumper, rear ................. 1-244, 266 _
       continuation: "(outer and symmetrical)"
       min_conf: 259
+    claude_page:
+      key: '86'
+      part_no: 241 707 412 B
+      description: Molding, right – Bumper, rear
+      more:
+      - "(outer end symmetrical)"
+      quantity: '1'
+      type_and_model: 241, 244
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9542,6 +10071,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-18-03
   edition: vw-tpl-1963-08
   printed_page: 7-18
@@ -9552,7 +10082,7 @@ rows:
   marker:
   part_no: N 13 447 1
   part_no_norm: N134471
-  description: Rivet - Button head 6X 12 DIN 660
+  description: Rivet – Button head 6×12 DIN 660
   quantity: '4'
   applicability:
   applicability_inline: false
@@ -9560,7 +10090,7 @@ rows:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: '241,244'
+  type_and_model: 241, 244
   position: ill35-k87
   position_status: suggested
   bbox_px:
@@ -9609,6 +10139,14 @@ rows:
       text: 87 =§N134471 Rivet — Button head 6X12 DIN 660 .............. 4 261,244
       continuation:
       min_conf: 258
+    claude_page:
+      key: '87'
+      part_no: N 13 447 1
+      description: Rivet – Button head 6×12 DIN 660
+      more: []
+      quantity: '4'
+      type_and_model: 241, 244
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9619,6 +10157,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-18-04
   edition: vw-tpl-1963-08
   printed_page: 7-18
@@ -9629,15 +10168,16 @@ rows:
   marker:
   part_no: 241 707 413
   part_no_norm: '241707413'
-  description: Molding, left - Bumper with guard, rear
+  description: Molding, left – Bumper with guard, rear (outer end asymmetrical)
   quantity: '1'
-  applicability: "(outer end asymmehkal)"
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
-  option_codes: []
-  type_and_model: '175: 241,244'
+  option_codes:
+  - M 175
+  type_and_model: 'M 175: 241, 244'
   position: ill35-k87
   position_status: suggested
   bbox_px:
@@ -9686,6 +10226,15 @@ rows:
       text: "~ 241 707 413 Molding, left — Bumper with guard, rear ........ 1 M175: 241, 244"
       continuation: ". _ (outer end asymmetrical)"
       min_conf: 267
+    claude_page:
+      key: "–"
+      part_no: 241 707 413
+      description: Molding, left – Bumper with guard, rear
+      more:
+      - "(outer end asymmetrical)"
+      quantity: '1'
+      type_and_model: 'M 175: 241, 244'
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9696,6 +10245,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-18-05
   edition: vw-tpl-1963-08
   printed_page: 7-18
@@ -9706,15 +10256,16 @@ rows:
   marker:
   part_no: 241 707 413 A
   part_no_norm: 241707413A
-  description: Molding, left - Bumper with guard, rear
+  description: Molding, left – Bumper with guard, rear (outer end symmetrical)
   quantity: '1'
-  applicability: "(outer end symmetrical)"
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
-  option_codes: []
-  type_and_model: '175: 241,244'
+  option_codes:
+  - M 175
+  type_and_model: 'M 175: 241, 244'
   position: ill35-k88
   position_status: suggested
   bbox_px:
@@ -9763,6 +10314,15 @@ rows:
       text: '88 241 707 413 A Molding, left — Bumper with guard, | rear ........ 1 M 175: 241, 244'
       continuation: "(outer end symmetrical)"
       min_conf: 250
+    claude_page:
+      key: '88'
+      part_no: 241 707 413 A
+      description: Molding, left – Bumper with guard, rear
+      more:
+      - "(outer end symmetrical)"
+      quantity: '1'
+      type_and_model: 'M 175: 241, 244'
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9773,6 +10333,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-18-06
   edition: vw-tpl-1963-08
   printed_page: 7-18
@@ -9783,15 +10344,16 @@ rows:
   marker:
   part_no: 241 707 414 A
   part_no_norm: 241707414A
-  description: Molding, right - Bumper with guard, rear
+  description: Molding, right – Bumper with guard, rear (outer end symmetrical)
   quantity: '1'
-  applicability: "(o,uter end symmetrical) ·"
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
-  option_codes: []
-  type_and_model: '175: 241, 244'
+  option_codes:
+  - M 175
+  type_and_model: 'M 175: 241, 244'
   position: ill35-k89
   position_status: suggested
   bbox_px:
@@ -9840,6 +10402,15 @@ rows:
       text: '89 . ~=—-241.707414A_— Molding, right — Bumper with guard, rear....... 0 1 M175: 241, 244'
       continuation: ". | (outer end symmetrical)"
       min_conf: 234
+    claude_page:
+      key: '89'
+      part_no: 241 707 414 A
+      description: Molding, right – Bumper with guard, rear
+      more:
+      - "(outer end symmetrical)"
+      quantity: '1'
+      type_and_model: 'M 175: 241, 244'
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9850,6 +10421,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-18-07
   edition: vw-tpl-1963-08
   printed_page: 7-18
@@ -9860,9 +10432,9 @@ rows:
   marker:
   part_no: N 15 890 2
   part_no_norm: N158902
-  description: Metal screw, fillister head B 4.9 X 13 DIN 7981
+  description: Metal screw, fillister head B 4.9×13 DIN 7981 galvanized
   quantity: '8'
-  applicability: galvanized ·
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -9917,6 +10489,15 @@ rows:
       text: N 158902 Metal screw, fillister head B 4.913 DIN 7981... 8
       continuation: galvanized
       min_conf: 423
+    claude_page:
+      key: '90'
+      part_no: N 15 890 2
+      description: Metal screw, fillister head B 4.9×13 DIN 7981
+      more:
+      - galvanized
+      quantity: '8'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9927,6 +10508,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-18-08
   edition: vw-tpl-1963-08
   printed_page: 7-18
@@ -9937,7 +10519,7 @@ rows:
   marker:
   part_no: N 10 506 2
   part_no_norm: N105062
-  description: Screw, cup head M 6X 15 DIN 603 galvanized
+  description: Screw, cup head M 6×15 DIN 603 galvanized
   quantity: '8'
   applicability:
   applicability_inline: false
@@ -9945,7 +10527,7 @@ rows:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: '241,244'
+  type_and_model: 241, 244
   position: ill35-k91
   position_status: suggested
   bbox_px:
@@ -10006,6 +10588,14 @@ rows:
       - 1994
       - 300
       - 2095
+    claude_page:
+      key: '91'
+      part_no: N 10 506 2
+      description: Screw, cup head M 6×15 DIN 603 galvanized
+      more: []
+      quantity: '8'
+      type_and_model: 241, 244
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10016,6 +10606,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-18-09
   edition: vw-tpl-1963-08
   printed_page: 7-18
@@ -10034,7 +10625,7 @@ rows:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: "—"
+  type_and_model:
   position: ill35-k92
   position_status: suggested
   bbox_px:
@@ -10083,6 +10674,14 @@ rows:
       text: 92 111 821149A Spring washer ........... 0-0. cece eee eee ee ees ) NS”
       continuation:
       min_conf: 255
+    claude_page:
+      key: '92'
+      part_no: 111 821 149 A
+      description: Spring washer
+      more: []
+      quantity: '8'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10093,6 +10692,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-18-10
   edition: vw-tpl-1963-08
   printed_page: 7-18
@@ -10103,7 +10703,7 @@ rows:
   marker:
   part_no: N 11 006 2
   part_no_norm: N110062
-  description: Nut, hex. M 6 X 934 galvanized
+  description: Nut, hex. M 6×934 galvanized
   quantity: '8'
   applicability:
   applicability_inline: false
@@ -10111,7 +10711,7 @@ rows:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: '241,244'
+  type_and_model: 241, 244
   position: ill35-k93
   position_status: suggested
   bbox_px:
@@ -10168,6 +10768,14 @@ rows:
       - 2359
       - 356
       - 2460
+    claude_page:
+      key: '93'
+      part_no: N 11 006 2
+      description: Nut, hex. M 6×934 galvanized
+      more: []
+      quantity: '8'
+      type_and_model: 241, 244
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10178,6 +10786,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-18-11
   edition: vw-tpl-1963-08
   printed_page: 7-18
@@ -10190,13 +10799,13 @@ rows:
   part_no_norm: 241707421A
   description: Rubber profile, length 770 mm
   quantity: '2'
-  applicability:
+  applicability: for moldings 241 707 411 A/B/412 A/B
   applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: '241,244'
+  type_and_model: 241, 244
   position: ill35-k94
   position_status: suggested
   bbox_px:
@@ -10245,6 +10854,15 @@ rows:
       text: 94 244.707 421 A Rubber profile, length 770 mm ................ 2 241,244
       continuation:
       min_conf: 244
+    claude_page:
+      key: '94'
+      part_no: 241 707 421 A
+      description: Rubber profile, length 770 mm
+      more:
+      - for moldings 241 707 411 A/B/412 A/B
+      quantity: '2'
+      type_and_model: 241, 244
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10255,6 +10873,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-18-13
   edition: vw-tpl-1963-08
   printed_page: 7-18
@@ -10267,13 +10886,14 @@ rows:
   part_no_norm: 241707423A
   description: Rubber profile, length 445 mm
   quantity: '2'
-  applicability:
+  applicability: for moldings 241 707 413 A/414 A
   applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
-  option_codes: []
-  type_and_model: '175: 241,244'
+  option_codes:
+  - M 175
+  type_and_model: 'M 175: 241, 244'
   position: ill35-k95
   position_status: suggested
   bbox_px:
@@ -10322,10 +10942,18 @@ rows:
       text: '95 Po 241707423 A — Rubber profile, length 445 mm ................ 2 M175: 241,244'
       continuation:
       min_conf: 247
+    claude_page:
+      key: '95'
+      part_no: 241 707 423 A
+      description: Rubber profile, length 445 mm
+      more:
+      - for moldings 241 707 413 A/414 A
+      quantity: '2'
+      type_and_model: 'M 175: 241, 244'
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -10333,6 +10961,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-18-15
   edition: vw-tpl-1963-08
   printed_page: 7-18
@@ -10350,8 +10979,9 @@ rows:
   chassis_from:
   chassis_to:
   chassis_ranges:
-  option_codes: []
-  type_and_model: '175: 241, 244'
+  option_codes:
+  - M 175
+  type_and_model: 'M 175: 241, 244'
   position: ill35-k95
   position_status: suggested
   bbox_px:
@@ -10387,6 +11017,14 @@ rows:
       text: "‘=: 241707 424 Rubber profile for molding 241 707 414 ......... 1 M 175: 241, 244"
       continuation:
       min_conf: 269
+    claude_page:
+      key: "–"
+      part_no: 241 707 424
+      description: Rubber profile for molding 241 707 414
+      more: []
+      quantity: '1'
+      type_and_model: 'M 175: 241, 244'
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10397,6 +11035,7 @@ rows:
   main_group: '7'
   illustration: '35'
   cross_edition: not_available
+  source: claude_page
 - id: ill35-7-18-12
   edition: vw-tpl-1963-08
   printed_page: 7-18

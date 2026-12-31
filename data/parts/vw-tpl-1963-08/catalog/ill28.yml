@@ -447,14 +447,22 @@ rows:
     when installing in vehicles up to Chassis
   applicability_inline: false
   chassis_from:
-    printed: 1 144 282
-    seq: 1144282
-    format: 7-digit
   chassis_to:
-    printed: 1 144 281
-    seq: 1144281
-    format: 7-digit
   chassis_ranges:
+  - text: up to Chassis No. 1 144 281
+    quantity: '1'
+    chassis_from:
+    chassis_to:
+      printed: 1 144 281
+      seq: 1144281
+      format: 7-digit
+  - text: from Chassis No. 1 144 282
+    quantity: '1'
+    chassis_from:
+      printed: 1 144 282
+      seq: 1144282
+      format: 7-digit
+    chassis_to:
   option_codes:
   - M 215
   - M 216
@@ -654,14 +662,22 @@ rows:
     wnen installing in vehicles up to Chassis
   applicability_inline: false
   chassis_from:
-    printed: 1 144 282
-    seq: 1144282
-    format: 7-digit
   chassis_to:
-    printed: 1 144 281
-    seq: 1144281
-    format: 7-digit
   chassis_ranges:
+  - text: up to Chassis No. 1 144 281
+    quantity: '1'
+    chassis_from:
+    chassis_to:
+      printed: 1 144 281
+      seq: 1144281
+      format: 7-digit
+  - text: from Chassis No. 1 144 282
+    quantity: '1'
+    chassis_from:
+      printed: 1 144 282
+      seq: 1144282
+      format: 7-digit
+    chassis_to:
   option_codes:
   - M215
   - M216
@@ -1365,15 +1381,36 @@ rows:
     .
   applicability_inline: false
   chassis_from:
-    printed: 20 — 117 902
-    seq: 117902
-    format: 20-NNN NNN
   chassis_to:
-    printed: '215036650'
-    seq:
-    format: 9-digit
-    note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
   chassis_ranges:
+  - text: from Chassis No. 20 — 117 902 up to 215036650
+    quantity: 1 / 1
+    chassis_from:
+      printed: 20 — 117 902
+      seq: 117902
+      format: 20-NNN NNN
+    chassis_to:
+      printed: '215036650'
+      seq:
+      format: 9-digit
+      note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
+  - text: from Chassis No. 20-117 902 up to 1144281
+    quantity: 1 / 1
+    chassis_from:
+      printed: 20-117 902
+      seq: 117902
+      format: 20-NNN NNN
+    chassis_to:
+      printed: '1144281'
+      seq: 1144281
+      format: 7-digit
+  - text: up to Chassis No. 1 144 281 the foilowing parts
+    quantity: 1 / 1
+    chassis_from:
+    chassis_to:
+      printed: 1 144 281
+      seq: 1144281
+      format: 7-digit
   option_codes: []
   type_and_model: |-
     211-264
@@ -3200,10 +3237,6 @@ rows:
   applicability_inline: false
   chassis_from:
   chassis_to:
-    printed: 215 036 650
-    seq:
-    format: 9-digit
-    note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
   chassis_ranges:
   option_codes: []
   type_and_model: 211-264
@@ -13238,16 +13271,16 @@ rows:
   part_no_norm: '211413031'
   description: Shock absorber, front
   quantity: '2'
-  applicability: up to Chassis No. 20 - 117 901
+  applicability: up to Chassis No. 20 – 117 901
   applicability_inline: false
   chassis_from:
   chassis_to:
-    printed: 20 - 117 901
+    printed: 20 – 117 901
     seq: 117901
     format: 20-NNN NNN
   chassis_ranges:
   option_codes: []
-  type_and_model: "‘"
+  type_and_model:
   position: ill28-k68
   position_status: suggested
   bbox_px:
@@ -13283,10 +13316,18 @@ rows:
       text: 211 A413 031 Shock absorber, front .
       continuation: up to Chassis No. 20- 117 ‘901 ‘
       min_conf: 417
+    claude_page:
+      key: "–"
+      part_no: 211 413 031
+      description: Shock absorber, front
+      more:
+      - up to Chassis No. 20 – 117 901
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - part_no_confirmed_elsewhere
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -13294,6 +13335,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-14-02
   edition: vw-tpl-1963-08
   printed_page: 4-14
@@ -13301,15 +13343,15 @@ rows:
   row_order: 2
   key:
   key_prefix:
-  marker: "•"
+  marker: "*"
   part_no: 211 413 031 B
   part_no_norm: 211413031B
   description: Shock absorber (adjustable)
   quantity: '2'
-  applicability: from Chassis No. 20 - 117 902
+  applicability: from Chassis No. 20 – 117 902
   applicability_inline: false
   chassis_from:
-    printed: 20 - 117 902
+    printed: 20 – 117 902
     seq: 117902
     format: 20-NNN NNN
   chassis_to:
@@ -13364,6 +13406,15 @@ rows:
       text: "- *211 413031 B Shock absorber (adjustable) ................6. 2"
       continuation: _ * from Chassis No. 20-117 902 —
       min_conf: 291
+    claude_page:
+      key: "–"
+      part_no: "*211 413 031 B"
+      description: Shock absorber (adjustable)
+      more:
+      - from Chassis No. 20 – 117 902
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -13374,6 +13425,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-14-03
   edition: vw-tpl-1963-08
   printed_page: 4-14
@@ -13441,6 +13493,15 @@ rows:
       text: "= 111498121 1 set of grommets with bushes ................ 5 X"
       continuation: for adjustable shock absorbers
       min_conf: 269
+    claude_page:
+      key: "–"
+      part_no: 111 498 121
+      description: 1 set of grommets with bushes
+      more:
+      - for adjustable shock absorbers
+      quantity: x
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -13451,6 +13512,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-14-04
   edition: vw-tpl-1963-08
   printed_page: 4-14
@@ -13464,11 +13526,11 @@ rows:
   description: Shock absorber, front
   quantity: '2'
   applicability: |-
-    from Chassis No. 20 - 117 902 up to 215 190 000
+    from Chassis No. 20 – 117 902 up to 215 190 000
     (111 413 031 F/G are supplied)
   applicability_inline: false
   chassis_from:
-    printed: 20 - 117 902
+    printed: 20 – 117 902
     seq: 117902
     format: 20-NNN NNN
   chassis_to:
@@ -13531,12 +13593,19 @@ rows:
       text: "= *111.413031G — Shock absorber, front .......0.0.-..eeceeeeeees 2244-268 ae"
       continuation:
       min_conf: 270
-  disagreements:
-  - applicability
-  confidence: needs checking
-  confidence_reasons:
-  - applicability_differs
-  - third_reading_decided
+    claude_page:
+      key: "–"
+      part_no: "*111 413 031 G"
+      description: Shock absorber, front
+      more:
+      - from Chassis No. 20 – 117 902 up to 215 190 000
+      - "(111 413 031 F/G are supplied)"
+      quantity: '2'
+      type_and_model: 211-268
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -13544,6 +13613,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-14-06
   edition: vw-tpl-1963-08
   printed_page: 4-14
@@ -13557,10 +13627,14 @@ rows:
   description: Shock absorber, front
   quantity: '2'
   applicability: |-
-    from Chassis No, 216 000 001
+    from Chassis No. 216 000 001
     (211 513 031 E/F are supplied)
   applicability_inline: false
   chassis_from:
+    printed: 216 000 001
+    seq:
+    format: 9-digit
+    note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
   chassis_to:
   chassis_ranges:
   option_codes: []
@@ -13627,6 +13701,16 @@ rows:
         from Chassis No: 216 000 001 . |
         (211 513 031 E/F are supplied) _
       min_conf: 290
+    claude_page:
+      key: "–"
+      part_no: 211 513 031 F
+      description: Shock absorber, front
+      more:
+      - from Chassis No. 216 000 001
+      - "(211 513 031 E/F are supplied)"
+      quantity: '2'
+      type_and_model: 211-268
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -13637,6 +13721,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-14-07
   edition: vw-tpl-1963-08
   printed_page: 4-14
@@ -13644,15 +13729,15 @@ rows:
   row_order: 6
   key:
   key_prefix:
-  marker: "•"
+  marker: "*"
   part_no: 111 413 031 N
   part_no_norm: 111413031N
   description: Shock absorber, front (heavy duty)
   quantity: '2'
-  applicability: from Chassis No. 20 - 117 902 up to 217 029 667
+  applicability: from Chassis No. 20 – 117 902 up to 217 029 667
   applicability_inline: false
   chassis_from:
-    printed: 20 - 117 902
+    printed: 20 – 117 902
     seq: 117902
     format: 20-NNN NNN
   chassis_to:
@@ -13662,8 +13747,8 @@ rows:
     note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
   chassis_ranges:
   option_codes:
-  - M106
-  type_and_model: M106 \"----'
+  - M 106
+  type_and_model: M 106
   position: ill28-k68
   position_status: suggested
   bbox_px:
@@ -13712,6 +13797,15 @@ rows:
       text: ". *111 413 031N © Shock absorber, front (heavy duly) ............. 2 =.M106 Ne"
       continuation: "| from Chassis No. 20—117 902 up to 217 029 667"
       min_conf: 280
+    claude_page:
+      key: "–"
+      part_no: "*111 413 031 N"
+      description: Shock absorber, front (heavy duty)
+      more:
+      - from Chassis No. 20 – 117 902 up to 217 029 667
+      quantity: '2'
+      type_and_model: M 106
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -13722,6 +13816,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-14-08
   edition: vw-tpl-1963-08
   printed_page: 4-14
@@ -13744,8 +13839,8 @@ rows:
   chassis_to:
   chassis_ranges:
   option_codes:
-  - M106
-  type_and_model: M106
+  - M 106
+  type_and_model: M 106
   position: ill28-k69
   position_status: suggested
   bbox_px:
@@ -13798,6 +13893,15 @@ rows:
       text: "~ 69 211513031H Shock absorber, front (heavy duty) ............. 2 — M106"
       continuation: from Chassis No. 217 029 668 So ,
       min_conf: 219
+    claude_page:
+      key: '69'
+      part_no: 211 513 031 H
+      description: Shock absorber, front (heavy duty)
+      more:
+      - from Chassis No. 217 029 668
+      quantity: '2'
+      type_and_model: M 106
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -13808,6 +13912,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-14-09
   edition: vw-tpl-1963-08
   printed_page: 4-14
@@ -13821,22 +13926,18 @@ rows:
   description: Shock absorber, front
   quantity: '2'
   applicability: |-
-    · from Chassis No. 20 - 117 902
+    from Chassis No. 20 – 117 902
     (replace only in pairs
     up to Chassis No. 276 190 000)
   applicability_inline: false
   chassis_from:
-    printed: 20 - 117 902
+    printed: 20 – 117 902
     seq: 117902
     format: 20-NNN NNN
   chassis_to:
-    printed: 276 190 000
-    seq:
-    format: 9-digit
-    note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
   chassis_ranges:
   option_codes: []
-  type_and_model: '271,274'
+  type_and_model: 271, 274
   position: ill28-k69
   position_status: suggested
   bbox_px:
@@ -13911,6 +14012,17 @@ rows:
         (replace only in pairs
         up to Chassis No. 276 190 000)
       min_conf: 289
+    claude_page:
+      key: "–"
+      part_no: 271 513 031 A
+      description: Shock absorber, front
+      more:
+      - from Chassis No. 20 – 117 902
+      - "(replace only in pairs"
+      - up to Chassis No. 276 190 000)
+      quantity: '2'
+      type_and_model: 271, 274
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -13921,6 +14033,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-14-10
   edition: vw-tpl-1963-08
   printed_page: 4-14
@@ -13928,10 +14041,10 @@ rows:
   row_order: 9
   key: 70
   key_prefix:
-  marker:
+  marker: "*"
   part_no: 111 413 371 A
   part_no_norm: 111413371A
-  description: Bush - Rubber grommet
+  description: Bush – Rubber grommet
   quantity: '4'
   applicability:
   applicability_inline: false
@@ -13939,7 +14052,7 @@ rows:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: "-"
+  type_and_model:
   position: ill28-k70
   position_status: suggested
   bbox_px:
@@ -13988,10 +14101,17 @@ rows:
       text: '70 #111 413 371A = Bush — Rubber grommet cece cece cece ces cccees 4 ; os ; ms'
       continuation:
       min_conf: 265
+    claude_page:
+      key: '70'
+      part_no: "*111 413 371 A"
+      description: Bush – Rubber grommet
+      more: []
+      quantity: '4'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -13999,6 +14119,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-14-11
   edition: vw-tpl-1963-08
   printed_page: 4-14
@@ -14006,12 +14127,12 @@ rows:
   row_order: 10
   key: 71
   key_prefix:
-  marker: "•"
+  marker: "*"
   part_no: 111 413 381 A
   part_no_norm: 111413381A
-  description: Grommet (rubber)
+  description: Grommet (rubber) – Shock absorber 211 413 031; 111 413 031 G/F/N;
   quantity: '4'
-  applicability:
+  applicability: 211 513 031 E/F/H; 271 513 031 A
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -14066,6 +14187,16 @@ rows:
       text: 7m *111 413 381A Grommet (rubber) — 2.0... ... cece cece eee eee 4
       continuation:
       min_conf: 268
+    claude_page:
+      key: '71'
+      part_no: "*111 413 381 A"
+      description: Grommet (rubber) –
+      more:
+      - Shock absorber 211 413 031; 111 413 031 G/F/N;
+      - 211 513 031 E/F/H; 271 513 031 A
+      quantity: '4'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -14076,6 +14207,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-14-14
   edition: vw-tpl-1963-08
   printed_page: 4-14
@@ -14083,22 +14215,22 @@ rows:
   row_order: 11
   key:
   key_prefix:
-  marker:
+  marker: "*"
   part_no: 111 413 391
   part_no_norm: '111413391'
-  description: Shim - Shock absorber mounting
+  description: Shim – Shock absorber mounting
   quantity: '2'
-  applicability: from Chassis No. 20 - 117 902
+  applicability: from Chassis No. 20 – 117 902
   applicability_inline: false
   chassis_from:
-    printed: 20 - 117 902
+    printed: 20 – 117 902
     seq: 117902
     format: 20-NNN NNN
   chassis_to:
   chassis_ranges:
   option_codes:
-  - M106
-  type_and_model: M106
+  - M 106
+  type_and_model: M 106
   position: ill28-k71
   position_status: suggested
   bbox_px:
@@ -14147,13 +14279,18 @@ rows:
       text: me 9444-413 394 Shim — Shock absorber mounting vecceecesceees 2, M106
       continuation: from Chassis No. 20 — 117 902
       min_conf: 277
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  - third_reading_decided
+    claude_page:
+      key: "–"
+      part_no: "*111 413 391"
+      description: Shim – Shock absorber mounting
+      more:
+      - from Chassis No. 20 – 117 902
+      quantity: '2'
+      type_and_model: M 106
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -14161,6 +14298,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-14-15
   edition: vw-tpl-1963-08
   printed_page: 4-14
@@ -14168,21 +14306,18 @@ rows:
   row_order: 12
   key:
   key_prefix:
-  marker: "•"
+  marker: "*"
   part_no: 111 413 401 A
   part_no_norm: 111413401A
-  description: Bolt - Shock absorber
+  description: Bolt – Shock absorber up to Chassis No. 971 549
   quantity: '2'
-  applicability: up to Chassis No. 971 549
-  applicability_inline: true
+  applicability:
+  applicability_inline: false
   chassis_from:
   chassis_to:
-    printed: 971 549
-    seq: 971549
-    format: 6-digit
   chassis_ranges:
   option_codes: []
-  type_and_model: "~"
+  type_and_model:
   position: ill28-k71
   position_status: suggested
   bbox_px:
@@ -14231,6 +14366,14 @@ rows:
       text: "= 111413401 A — Bolt — Shock absorber up to Chassis No. 971549 2"
       continuation:
       min_conf: 285
+    claude_page:
+      key: "–"
+      part_no: "*111 413 401 A"
+      description: Bolt – Shock absorber up to Chassis No. 971 549
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -14241,6 +14384,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-14-16
   edition: vw-tpl-1963-08
   printed_page: 4-14
@@ -14248,10 +14392,10 @@ rows:
   row_order: 13
   key:
   key_prefix:
-  marker: "•"
+  marker: "*"
   part_no: 111 413 403 A
   part_no_norm: 111413403A
-  description: Bolt - Shock absorber (oversize)
+  description: Bolt – Shock absorber (oversize)
   quantity: "×"
   applicability: up to Chassis No. 971 549
   applicability_inline: false
@@ -14262,7 +14406,7 @@ rows:
     format: 6-digit
   chassis_ranges:
   option_codes: []
-  type_and_model: "~"
+  type_and_model:
   position: ill28-k71
   position_status: suggested
   bbox_px:
@@ -14313,6 +14457,15 @@ rows:
       text: "“om oo #414 413 403 A Bolt - Shock absorber (oversize) Lecce cece eee aee : x | “—"
       continuation: up to Chassis No. 971 549 . .
       min_conf: 253
+    claude_page:
+      key: "–"
+      part_no: "*111 413 403 A"
+      description: Bolt – Shock absorber (oversize)
+      more:
+      - up to Chassis No. 971 549
+      quantity: x
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -14323,6 +14476,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-14-17
   edition: vw-tpl-1963-08
   printed_page: 4-14
@@ -14333,7 +14487,7 @@ rows:
   marker:
   part_no: 211 413 401
   part_no_norm: '211413401'
-  description: Bolt M 12X91 - Shock absorber
+  description: Bolt M 12×91 – Shock absorber
   quantity: '2'
   applicability: from Chassis No. 971 550
   applicability_inline: false
@@ -14395,6 +14549,15 @@ rows:
       text: nR 211 413 401 Bolt M 12X91 — Shock absorber .............. 2. 7 oe
       continuation: from Chassis No. 971550 oe 8
       min_conf: 268
+    claude_page:
+      key: '72'
+      part_no: 211 413 401
+      description: Bolt M 12×91 – Shock absorber
+      more:
+      - from Chassis No. 971 550
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -14405,6 +14568,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-14-18
   edition: vw-tpl-1963-08
   printed_page: 4-14
@@ -14480,11 +14644,17 @@ rows:
       - 2400
       - 348
       - 2501
-  disagreements:
-  - key
-  confidence: needs checking
-  confidence_reasons:
-  - key_differs
+    claude_page:
+      key: '73'
+      part_no: N 12 012 1
+      description: Lock washer B 12 DIN 127
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -14492,6 +14662,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-14-19
   edition: vw-tpl-1963-08
   printed_page: 4-14
@@ -14502,7 +14673,7 @@ rows:
   marker:
   part_no: N 11 020 2
   part_no_norm: N110202
-  description: Nut, hex. M 12X 1.5 DIN 934
+  description: Nut, hex. M 12×1.5 DIN 934
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -14559,6 +14730,14 @@ rows:
       text: Th N 110202 Nut, hex. M 12X1.5 DIN 934 .......ccceeeeees 2
       continuation:
       min_conf: 266
+    claude_page:
+      key: '74'
+      part_no: N 11 020 2
+      description: Nut, hex. M 12×1.5 DIN 934
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -14569,6 +14748,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-14-20
   edition: vw-tpl-1963-08
   printed_page: 4-14
@@ -14581,7 +14761,7 @@ rows:
   part_no_norm: N121121
   description: Spring washer J 12.5 DIN 6798
   quantity: '2'
-  applicability: "\\"
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -14636,10 +14816,17 @@ rows:
       text: 75 -N121121 Spring washer J 12.5 DIN 6798 vecceaucesseseee 2
       continuation:
       min_conf: 271
+    claude_page:
+      key: '75'
+      part_no: N 12 112 1
+      description: Spring washer J 12.5 DIN 6798
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -14647,6 +14834,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-14-21
   edition: vw-tpl-1963-08
   printed_page: 4-14
@@ -14714,10 +14902,17 @@ rows:
       text: 16 a N 121111 Spring washer J 10.5 DIN 6798 veseseveescuaes -- 2
       continuation:
       min_conf: 274
+    claude_page:
+      key: '76'
+      part_no: N 12 111 1
+      description: Spring washer J 10.5 DIN 6798
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -14725,6 +14920,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-14-22
   edition: vw-tpl-1963-08
   printed_page: 4-14
@@ -14735,9 +14931,9 @@ rows:
   marker:
   part_no: N 11 010 2
   part_no_norm: N110102
-  description: Nut, hex. M 10 DIN 934 galvanized
+  description: Nut, hex. M 10 DIN 934 galvanized – Shock absorber, lower
   quantity: '2'
-  applicability: Shock absorber, lower
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -14819,10 +15015,10 @@ rows:
   row_order: 20
   key:
   key_prefix:
-  marker:
+  marker: "*"
   part_no: 111 413 401 B
   part_no_norm: 111413401B
-  description: Bolt - Shock absorber 111 413 031 N
+  description: Bolt – Shock absorber 111 413 031 N
   quantity: '2'
   applicability: up to Chassis No. 971 549
   applicability_inline: false
@@ -14833,8 +15029,8 @@ rows:
     format: 6-digit
   chassis_ranges:
   option_codes:
-  - M106
-  type_and_model: M106
+  - M 106
+  type_and_model: M 106
   position: ill28-k77
   position_status: suggested
   bbox_px:
@@ -14885,10 +15081,18 @@ rows:
       text: "“= 111413 401B Bolt — Shock absorber 111413031N........... 2 M106 oo ae"
       continuation: ". up to Chassis No. 974 549 me"
       min_conf: 287
+    claude_page:
+      key: "–"
+      part_no: "*111 413 401 B"
+      description: Bolt – Shock absorber 111 413 031 N
+      more:
+      - up to Chassis No. 971 549
+      quantity: '2'
+      type_and_model: M 106
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -14896,6 +15100,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-14-24
   edition: vw-tpl-1963-08
   printed_page: 4-14
@@ -14906,7 +15111,7 @@ rows:
   marker:
   part_no: 211 413 401 A
   part_no_norm: 211413401A
-  description: Bolt M 12X95 - Shock absorber
+  description: Bolt M 12×95 – Shock absorber
   quantity: '2'
   applicability: from Chassis No. 971 550
   applicability_inline: false
@@ -14917,8 +15122,8 @@ rows:
   chassis_to:
   chassis_ranges:
   option_codes:
-  - M106
-  type_and_model: M106
+  - M 106
+  type_and_model: M 106
   position: ill28-k77
   position_status: suggested
   bbox_px:
@@ -14967,6 +15172,15 @@ rows:
       text: "“= -241413401A Bolt M 12X95 ~ Shock absorber .............. 2 M106"
       continuation: from Chassis No. 971 550 OO
       min_conf: 289
+    claude_page:
+      key: "–"
+      part_no: 211 413 401 A
+      description: Bolt M 12×95 – Shock absorber
+      more:
+      - from Chassis No. 971 550
+      quantity: '2'
+      type_and_model: M 106
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -14977,6 +15191,7 @@ rows:
   main_group: '4'
   illustration: '28'
   cross_edition: not_available
+  source: claude_page
 - id: ill28-4-14-05
   edition: vw-tpl-1963-08
   printed_page: 4-14

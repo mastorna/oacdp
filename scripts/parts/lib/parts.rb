@@ -67,23 +67,34 @@ module Parts
     texts.compact.flat_map { |t| t.to_s.scan(/\bM ?\d{2,3}\b/) }.uniq
   end
 
+  # The printed lines that limit a part by chassis number. Remarks in brackets
+  # ("(use 211 ... up to Chassis No. ...)") and engine or rear axle numbers
+  # ("from Engine No. 3 400 000 up to 3 580 000") are no chassis limit.
+  def chassis_lines(appl)
+    appl.to_s.gsub(/\([^()]*\)/m, " ").sub(/\([^()]*\z/m, " ").lines
+        .map(&:strip).select { |l| l.match?(/Chassis No/) && !l.match?(/\buse\b|Engine No|Axle No/) }
+  end
+
   # Recompute the fields that are derived from what is printed:
   # part_no_norm, chassis_from / chassis_to (or chassis_ranges for rows that
-  # print one quantity per line) and option_codes. Used by extract and the
+  # print more than one range) and option_codes. Used by extract and the
   # review tool, so both always agree with check-parts.rb.
   def derive!(row)
     row["part_no_norm"] = norm_part(row["part_no"])
     appl = row["applicability"]
     qty = row["quantity"]
-    if qty.is_a?(Array) && appl && appl.lines.length == qty.length
-      row["chassis_ranges"] = appl.lines.zip(qty).map do |line, q|
-        f, t = parse_chassis(line)
-        { "text" => line.strip, "quantity" => q.to_s, "chassis_from" => f, "chassis_to" => t }
+    lines = chassis_lines(appl)
+    if (qty.is_a?(Array) && appl && appl.lines.length == qty.length && lines.any?) || lines.length > 1
+      lines = appl.lines.map(&:strip) if qty.is_a?(Array) && appl.lines.length == qty.length
+      row["chassis_ranges"] = lines.each_with_index.map do |line, i|
+        f, t = parse_chassis(chassis_lines(line).first)
+        q = qty.is_a?(Array) ? (qty.length == lines.length ? qty[i] : qty.join(" / ")) : qty
+        { "text" => line, "quantity" => q.to_s, "chassis_from" => f, "chassis_to" => t }
       end
       row["chassis_from"] = row["chassis_to"] = nil
     else
       row["chassis_ranges"] = nil
-      row["chassis_from"], row["chassis_to"] = parse_chassis(appl)
+      row["chassis_from"], row["chassis_to"] = parse_chassis(lines.first)
     end
     row["option_codes"] = option_codes(appl, row["type_and_model"])
     row
