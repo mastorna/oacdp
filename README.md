@@ -84,6 +84,9 @@ shared footer; no preview bars, data boxes or machine-reading notes):
 
 	ruby scripts/check-site-rules.rb BUILT_SITE_FOLDER
 
+"Where to buy parts" (`suppliers.html`) is made from one file,
+`src/_data/suppliers.yml`. Its comments say how to add or change a shop.
+
 ## Parts data
 
 Verified parts lists, one data file per illustration, in

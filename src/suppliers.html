@@ -1,0 +1,28 @@
+---
+title: Where to buy parts
+layout: site
+nav: about
+description: "Shops that sell parts for the split-window VW bus: general, original and used, engine, interiors, UK and Europe. No paid links."
+---
+<div class="st-wrap st-info">
+{% include info-nav.html here="suppliers" %}
+<article class="st-prose">
+  <span class="st-kicker">Parts</span>
+  <h1>Where to buy parts</h1>
+  <p class="st-lede">Shops that sell parts for the split-window bus. Look up the VW part number here first, then search for it in the shop.</p>
+  <p class="st-note"><b>No paid links.</b> Nobody pays to be listed and we earn nothing if you buy. A shop being here isn't a recommendation. Always check with the seller that a part fits your bus.</p>
+  {%- for g in site.data.suppliers.groups %}
+  {%- assign id = g.title | slugify %}
+  <section aria-labelledby="{{ id }}">
+    <h2 id="{{ id }}">{{ g.title }}</h2>
+    <ul class="st-shops">
+      {%- for s in g.shops %}
+      <li><a href="{{ s.url }}">{{ s.name | escape }}</a>{% if s.where %} <span class="st-small">{{ s.where }}</span>{% endif %}
+        <span>{{ s.sells }}{% if s.note %} {{ s.note }}{% endif %}</span></li>
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endfor %}
+  <p class="st-small" style="margin-top: 32px">Links last checked {{ site.data.suppliers.checked | date: "%-d %B %Y" }}. Is a shop missing, or a link broken? <a href="https://github.com/mastorna/oacdp/issues/new">Tell us on GitHub</a>.</p>
+</article>
+</div>

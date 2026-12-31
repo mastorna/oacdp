@@ -8,13 +8,28 @@ nav: about
 <article class="st-prose">
   <span class="st-kicker">About the archive</span>
   <h1>How the parts pages were built</h1>
-  <p class="st-lede">The interactive parts pages are made from the scanned VW Transporter Parts List 1960–1967 (August 1963). The scan is always the authority: every part links to the page it came from.</p>
+  <p class="st-lede">The parts pages are made from scans of {% if site.data.parts_later_home %}two VW parts books that together cover the split-window bus from 1950 to 1967{% else %}the VW Transporter Parts List 1960–1967 (August 1963){% endif %}. The scan is always the authority: every part links to the page it came from.</p>
+
+  {%- if site.data.parts_later_home %}
+  <section id="books" aria-labelledby="books-h">
+    <h2 id="books-h">The two books</h2>
+    <ul>
+      <li><strong>Barndoor, 1950 to early 1955</strong> (up to chassis 20-117 901): VW's Spare Parts List, Type II 1950–1954, as published on <a href="http://oacdp.org/5054part.html">oacdp.org</a>.</li>
+      <li><strong>March 1955 to 1967</strong> (from chassis 20-117 902): VW Transporter Parts List 1960–1967 (August 1963). In spite of its title it goes back to 1955.</li>
+    </ul>
+    <p>The two books have different drawings, so they are kept apart, with links between the drawings for the same job. The search covers both and says which bus each part is for.</p>
+  </section>
+  {%- endif %}
 
   <section id="lists" aria-labelledby="lists-h">
     <h2 id="lists-h">Parts lists</h2>
-    <p>Every line of the parts lists was first read from the scans by machine, twice: once from the PDF's own text layer and once by a second text reader (Tesseract). Where the two readings agreed, the line was kept as read.</p>
-    <p>Many pages are worn or speckled, so the machine readings often missed the key number or split a line in two. For those pages, the list was read again line by line from the scan by an AI model (Claude): key number, part number, description, quantity and type. An unclear key number was only taken when it fits the order of the keys around it. A separate check of a random sample of these lines against the scans found no errors.</p>
-    <p>A line marked <strong>Check against the page</strong> is one where the readings disagreed or the layout is unusual (colour and date lines, for example). Read those on the original page before you order. Nothing on these pages has been checked by a person yet; lines a person confirms will say <strong>Checked by a person</strong>.</p>
+    <p>The lists were read line by line from the scans by an AI model, Claude: key number, part number, description, quantity, type and chassis range. For the 1963 book, two text-recognition programs read the pages first. Many pages are worn or speckled and those readings had too many mistakes, so Claude read the list pages again from the images.</p>
+    <p>A line marked <strong>Check against the page</strong> is still in doubt: a digit is hard to read, or the line is printed in an unusual way. The other lines carry no mark.</p>
+  </section>
+
+  <section id="accuracy" aria-labelledby="accuracy-h">
+    <h2 id="accuracy-h">How accurate is it?</h2>
+    <p>After the last reading of the 1963 book, 150 lines picked at random were compared with the scans. All 150 were as printed.{% if site.data.parts_later_home %} For the Barndoor book it was 140 out of 140.{% endif %} That suggests fewer than about 2 lines in 100 are wrong. It does not mean there are no mistakes. Claude did both the reading and the comparing, and nobody else has checked the lists line by line. So look at the original page before you order.</p>
   </section>
 
   <section id="drawings" aria-labelledby="drawings-h">
@@ -22,23 +37,27 @@ nav: about
     <p>Each exploded drawing was traced from its scan into lines that stay sharp as you zoom, and turned upright. The key numbers printed on the drawing were found by machine, then checked and corrected against the scan by Claude. Pressing a numbered ring opens that part's line in the list; the original scan is always one click away under <strong>Original scan</strong>.</p>
     <p>A dashed ring is a number with no line in the list here. Pressing it says why:</p>
     <ul>
-      <li><strong>Its list page is not in this scan of the book</strong>: the page that lists it is missing from the scan we have (for example page 1-16, and pages 1-115 to 1-120 for Illustration A18).</li>
+      <li><strong>Its list page is not in this scan of the book</strong>: the page that lists it is missing from the scan we have (for example page 1-16, and pages 1-115 to 1-120 for Illustration A18{% if site.data.parts_later_home %}, or page 20 of the Barndoor book{% endif %}).</li>
       <li><strong>The book's list has no line for this number</strong>: the page is there, but VW printed no line with that key (Illustration 56, key 31).</li>
     </ul>
   </section>
 
   {%- if site.data.parts_later_home %}
   <section id="barndoor" aria-labelledby="barndoor-h">
-    <h2 id="barndoor-h">The two books: Barndoor and 1955–1967</h2>
-    <p>Buses up to chassis 20-117 901 (1950 to early 1955, the Barndoors) come from VW's Spare Parts List, Type II 1950–1954, as published on <a href="http://oacdp.org/5054part.html">oacdp.org</a>. Buses from chassis 20-117 902 (March 1955 on) come from the VW Transporter Parts List 1960–1967 (August 1963), which covers them back to 1955. The Parts page asks which bus you have first; the two books have different drawings, so they are kept apart, with links between the drawings for the same job.</p>
+    <h2 id="barndoor-h">Reading the Barndoor book</h2>
     <ul>
       <li>The Barndoor book calls its drawings <strong>Bildtafeln</strong> and prints every line in German, English and French. The site shows the English; the original page has all three.</li>
       <li>Instead of chassis ranges, it lists how many of each part every type takes (Delivery Van 21, Micro Bus 22, Kombi 23, Micro Bus De Luxe 24, Pick up 26, Ambulance 27). Each part says which types it fits.</li>
       <li>Many of its part numbers are printed without their first three digits ("601 131"). The site shows them as printed. Where the 1963 book lists the full number for the same part, the part says so ("Listed in the August 1963 book as 111 601 131").</li>
-      <li>Its pages were cleaned to black and white for the site, read line by line, and checked by sampling against the scans. Page 20 is missing from the scan (its image is a second copy of page 19), so keys 9–15 of Bildtafel 2 say their list page isn't in the scan.</li>
+      <li>Its pages were cleaned to black and white for the site. Page 20 is missing from the scan (its image is a second copy of page 19), so keys 9–15 of Bildtafel 2 say their list page isn't in the scan.</li>
     </ul>
   </section>
   {%- endif %}
+
+  <section id="history" aria-labelledby="history-h">
+    <h2 id="history-h">History of a part</h2>
+    <p>Some brake parts show how they changed over the years, put together by Claude from the parts books and VW's Progressive Refinements. Where the books share no part number, the link is marked <strong>Suggested link</strong> and the evidence is shown. These links have not been checked by anyone else.</p>
+  </section>
 
   <section id="pages" aria-labelledby="pages-h">
     <h2 id="pages-h">Titles and page numbers</h2>
@@ -47,7 +66,7 @@ nav: about
 
   <section id="library" aria-labelledby="library-h">
     <h2 id="library-h">Library documents</h2>
-    <p>The page descriptions in the Library are the archive's original indexes. In a few places an index gives a page the wrong number or opens the wrong scan (31 rows of the Type 1 parts manual, for example). Claude compared those with the page numbers printed on the scans, and each corrected page says what the index had. The names, work areas and Types in the workshop tools book were read from its own list, also by Claude. None of this has been checked by a person yet.</p>
+    <p>The page descriptions in the Library are the archive's original indexes. In a few places an index gives a page the wrong number or opens the wrong scan (31 rows of the Type 1 parts manual, for example). Claude compared those with the page numbers printed on the scans, and each corrected page says what the index had. The names, work areas and Types in the workshop tools book were read from its own list, also by Claude. Nobody else has checked these yet.</p>
   </section>
 
   <section id="help" aria-labelledby="help-h">

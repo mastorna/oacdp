@@ -78,7 +78,7 @@ Contrast: never put white text on flat Mouse Grey (too faint); on the bus band u
 4. **Drawing stage.** White card, 18px radius, full width. Toolbar: zoom in/out, fit all, and a segmented "Traced / Original scan" switch. A chip shows the selected part's name and number. Caption below says what the user is looking at.
 5. **Parts list.** Columns: key dot, part no., description, qty, "For your bus" (fit status). Rows are buttons; selected row gets the red inset bar.
 6. **Detail panel.** Key, description, part number, quantity, applicability (verbatim), fit verdict, earlier/later versions with their own fit, a thumbnail of the original list page that opens full size, and (planned) "History of this part" timeline with Progressive Refinements notes.
-7. **Status labels.** "Checked by a person" / "Machine-read, readings agree" / "Machine-read, needs checking" on every part record, never hidden.
+7. **Status label.** One only: "Check against the page", on a row still in doubt. A settled row shows nothing; who checked it stays in the data (Lincoln, 30 Dec 2026).
 
 ---
 

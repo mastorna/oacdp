@@ -56,11 +56,12 @@ module PartsPreview
     v.is_a?(Hash) ? v["seq"] : nil
   end
 
-  # Status label key (the wording is in the guide, docs/design/):
-  #   person = "Checked by a person"            (status verified or corrected)
-  #   agree  = "Machine-read, readings agree"
-  #   check  = "Machine-read, needs checking"
-  #   ai     = "Read by AI, not yet checked"
+  # Where a row's values come from. Only "check" shows on the page ("Check
+  # against the page"); a settled row shows nothing.
+  #   person = confirmed or corrected by a person (status verified or corrected)
+  #   agree  = the readings agree
+  #   check  = still in doubt
+  #   ai     = read line by line from the page image by Claude
   CHECKED = %w[verified corrected].freeze
 
   def conf_of(r, source)

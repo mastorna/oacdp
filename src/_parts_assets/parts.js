@@ -547,19 +547,12 @@
   }
 
   /* ---- part card ------------------------------------------------------------------ */
-  var REASONS = {
-    only_text_layer: "only the text layer saw this row", only_tesseract: "only tesseract saw this row",
-    part_no_differs: "the part number was read differently", bad_shape: "the part number doesn't have a normal shape",
-    marker_differs: "the readings differ on the * mark", key_differs: "the key number was read differently",
-    qty_differs: "the quantity was read differently", applicability_differs: "the chassis/engine range was read differently",
-    sp_set_layout: "SP-set page layout", colour_date_lines: "colour or date lines that need a person"
-  };
-  var CONF_LABELS = { person: "Checked by a person", agree: "", check: "Check against the page", ai: "" };
+  // Only a row still in doubt says so. Who checked a row stays in the data.
+  var DOUBT = { part_no_differs: "the part number", bad_shape: "the part number", qty_differs: "the quantity", applicability_differs: "the chassis or engine range" };
   function confText(r) {
-    if (r.conf === "person") return "A person has checked this row against the page.";
-    if (r.conf === "ai" || r.conf === "agree") return "Not yet checked by a person: compare with the original page before ordering.";
-    var why = (r.why || []).map(function (w) { return REASONS[w] || w; });
-    return "Check against the page: " + (why.length ? why.join("; ") : "the readings differ") + ".";
+    if (r.conf !== "check") return "Check the original page before ordering.";
+    var what = (r.why || []).map(function (w) { return DOUBT[w]; }).filter(function (w, i, all) { return w && all.indexOf(w) === i; });
+    return "This line is hard to read or printed unusually. Check it against the page before ordering" + (what.length ? ", above all " + what.join(" and ") : "") + ".";
   }
   function pageImg(pdf) {
     for (var i = 0; i < data.pages.length; i++) if (data.pages[i].pdf === pdf) return data.pages[i];
@@ -578,8 +571,7 @@
     var f = fitOf(r, chassis);
     if (f) { var fb = el("span"); setBadge(fb, f); badges.appendChild(fb); }
     (r.oc || []).forEach(function (o) { badges.appendChild(el("span", "pp-fit pp-fit-info", "Option " + o)); });
-    var lab = r.conf in CONF_LABELS ? CONF_LABELS[r.conf] : CONF_LABELS.check;
-    if (lab) badges.appendChild(el("span", "pp-conf pp-conf-" + r.conf, lab));
+    if (r.conf === "check") badges.appendChild(el("span", "pp-conf pp-conf-check", "Check against the page"));
     $("pp-part-q").textContent = r.q || "–";
     $("pp-part-tm").textContent = r.tm || "–";
     $("pp-part-a").textContent = r.a || "No limit printed";
@@ -604,7 +596,7 @@
     $("pp-part-img").alt = "Page " + (r.pp || "PDF " + r.pdf);
     $("pp-part-src").textContent = data.book ? "Source: page " + (r.pp || r.pdf) + ", " + data.book
       : "Source: page " + (r.pp || "PDF " + r.pdf) + " (PDF " + r.pdf + "), August 1963 parts list";
-    $("pp-part-conf").textContent = confText(r) + " Confirm against the original before ordering.";
+    $("pp-part-conf").textContent = confText(r);
     $("pp-chip-k").textContent = r.key !== null && r.key !== undefined ? "Key " + r.key : "No key";
     $("pp-chip-t").textContent = r.d || "(description not read)";
     $("pp-chip-pn").textContent = (r.mk || "") + (r.pn || "");
