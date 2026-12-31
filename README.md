@@ -43,3 +43,6 @@ Added 31 Dec 2026 (Chat 8):
 
 Added 31 Dec 2026 (Chat 9):
 - scripts/chat9/: history-links-check.py follows every link in every part history of /home/claude/work/site-demo; history-browser-check.py opens six histories at 1280 and 390 px.
+
+Added 31 Dec 2026 (Chat 10, first sitting):
+- scripts/chat10/: for reading the Progressive Refinements. fetch.sh downloads the section PDFs from oacdp.org (30 seconds apart); sheets.py puts two spreads on one image with the blank rows squeezed out; notes/ holds the typed readings (one line per Type 2 entry) and notes2yml.py turns them into data/refinements/. strips.py enlarges the numbers the second reading missed. rows.rb and hist.rb list a drawing's parts and histories from the test build. changes.py wrote the 90 new entries of changes.yml. chk.py tests changes.html and every one of those histories at 1280 and 390 px; lost.py compares part histories with the live demo.
