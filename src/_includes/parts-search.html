@@ -1,15 +1,23 @@
-{%- comment -%} Parts preview: part-number / description search over parts/search-index.json. {%- endcomment -%}
+{%- comment -%} Part number and name search over every parts book on the site (parts/search-index.json, _parts_assets/search.js). {%- endcomment -%}
 <div class="pp-title">
-  <span class="pp-kicker">{{ page.edition }}</span>
-  <h1>Search parts</h1>
-  <p class="pp-lede">Type a part number (spaces don't matter, e.g. <span class="pp-num">N 11 008 3</span> or <span class="pp-num">211609</span>) or words from the description.</p>
+  <h1>Find a part</h1>
+  <p class="pp-lede">Type a part number, all of it or some of it, or a name. Spaces, dots and capitals don't matter: <span class="pp-num">211 609 601</span>, <span class="pp-num">601 131</span>, <span class="pp-num">N 10 325</span>, brake drum.</p>
 </div>
 <form class="pp-card pp-search-big" action="search.html" method="get" role="search" id="pp-search-form">
   <label for="pp-q">Part number or name</label>
   <div class="pp-search-row">
-    <input id="pp-q" class="pp-search pp-num" type="search" name="q" autocomplete="off">
+    <input id="pp-q" class="pp-search pp-num" type="search" name="q" autocomplete="off" autocapitalize="off" spellcheck="false">
     <button type="submit" class="pp-btn">Search</button>
   </div>
 </form>
-<p class="pp-muted" id="pp-search-status" aria-live="polite">Search needs JavaScript; it loads the index of all part rows.</p>
-<div id="pp-results" class="pp-results"></div>
+{%- if page.both_books %}
+<fieldset class="pp-bus-filter" id="pp-bus-filter" hidden>
+  <legend class="pp-sr">Which bus</legend>
+  <label><input type="radio" name="busf" value="" checked><span>All <b data-n>0</b></span></label>
+  <label><input type="radio" name="busf" value="b"><span>Barndoor <b data-n>0</b></span></label>
+  <label><input type="radio" name="busf" value="l"><span>1955–67 <b data-n>0</b></span></label>
+</fieldset>
+{%- endif %}
+<p class="pp-muted" id="pp-search-status" role="status">Search needs JavaScript. Without it, <a href="index.html">browse the drawings</a> instead.</p>
+<p class="pp-muted" id="pp-mine" hidden></p>
+<ol id="pp-results" class="pp-results"></ol>

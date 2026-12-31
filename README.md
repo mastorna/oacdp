@@ -133,8 +133,8 @@ using the machine readings (no AI or person reading). The YAML files, the
 source of truth, are committed in `data/parts/vw-tpl-1963-08/catalog/`
 (outside `src/`, so the site build doesn't load them), with the page map
 (`src/_data/parts/vw-tpl-1963-08/page-map.yml`) and the person's decisions
-(`page-decisions.yml`). The SQLite file and the JSON search index are
-rebuilt from them and are not committed; nor are page images or raw OCR. Every row is `unverified` and labelled `readings agree` or
+(`page-decisions.yml`). The SQLite file is
+rebuilt from them and is not committed; nor are page images or raw OCR. Every row is `unverified` and labelled `readings agree` or
 `needs checking`.
 
 	scripts/parts/run-readings.sh ORIGINAL.pdf WORK              # images + both readings, restartable (~25 min)
@@ -191,12 +191,11 @@ only in the visitor's browser). The old home page is kept at
 document pages keep `default.html`.
 
 The parts catalog (`src/_plugins/parts_preview.rb`) is part of every build.
-It reads the whole-book YAML from `data/` (committed, text only) and three
+It reads the whole-book YAML from `data/` (committed, text only) and two
 things kept **outside git**, set under `parts_preview_paths` in
 `_config.yml`:
 
 * `work_dir`: the page images (`page-NNN.png`);
-* `search_index`: built with `scripts/parts/build-db.rb`;
 * `hero_image`: the home page picture (its rights are not yet confirmed,
   so it stays out of the repository).
 
@@ -205,6 +204,17 @@ without that part. To try the build with other folders, layer a small
 config file over `_config.yml` that sets new paths.
 
 * `drawings_dir`: the traced "living drawings", one JSON per drawing page.
+
+The parts search (`parts/search.html`) covers every parts book in the build.
+Its index, `parts/search-index.json`, is made by `src/_plugins/parts_search.rb`
+from the rows of the finished parts pages, so there is nothing to rebuild by
+hand after the data changes. The search itself is
+`src/_parts_assets/search.js`. Test both with
+
+	bundle exec ruby scripts/parts/test_search.rb
+	node scripts/parts/test_search.js BUILT_SITE/parts/search-index.json
+
+(Node is needed only for the second test, not to build the site.)
 
 #### Traced drawings
 
