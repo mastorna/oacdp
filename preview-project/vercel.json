@@ -1,0 +1,9 @@
+{
+  "headers": [
+    { "source": "/(.*)", "headers": [ { "key": "X-Robots-Tag", "value": "noindex, nofollow" } ] }
+  ],
+  "redirects": [
+    { "source": "/", "destination": "https://oacdp-demo.vercel.app/", "permanent": false },
+    { "source": "/:path((?!parts/scans/).+)", "destination": "https://oacdp-demo.vercel.app/:path", "permanent": false }
+  ]
+}
