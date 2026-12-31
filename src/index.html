@@ -3,13 +3,16 @@ title: Type 2 split-window parts and documents
 layout: site
 nav: home
 ---
+{%- comment -%} Without the Barndoor shelf the parts pages start in 1955. {%- endcomment -%}
+{%- assign years = "1955–67" %}{% if site.data.parts_later_home %}{% assign years = "1950–67" %}{% endif -%}
+{%- assign totals = site.data.parts_totals -%}
 {%- assign parts_home = site.data.parts_later_home | default: "index.html" | prepend: "parts/" -%}
 <section class="st-hero" aria-labelledby="st-hero-h">
   <div class="st-wrap st-hero-in">
     <div class="st-hero-text">
       <p class="st-small" style="font-size: 15px">VW Type 2 split window, 1950 to 1967</p>
       <h1 id="st-hero-h">Every part of the split-window bus, from VW's own books.</h1>
-      <p class="st-muted" style="font-size: 18px">Pick a system below to start, or search {{ site.data.parts_totals.rows | default: "thousands of" }} parts from the 1960–67 parts list. The original pages are always one click away.</p>
+      <p class="st-muted" style="font-size: 18px">Pick a system below to start, or search {{ totals.all_rows | default: "thousands of" }} parts lines for {{ years }} buses. The original pages are always one click away.</p>
       <div class="st-actions">
         <a class="st-btn st-btn-red" href="parts/search.html">Find a part</a>
         <a class="st-btn" href="library.html">Browse the library</a>
@@ -48,8 +51,8 @@ nav: home
 
 <section class="st-wrap st-section" aria-label="Ways in">
   <div class="st-cards">
-    <a class="st-card" href="parts/search.html"><span class="st-card-t">Find a part</span><span class="st-muted">Search by part number or name across the whole 1960–67 parts list. Every result links to its page.</span></a>
-    <a class="st-card" href="{{ parts_home }}"><span class="st-card-t">Browse by system</span><span class="st-muted">Every main group and illustration, from engine to accessories, as VW organised them.</span></a>
+    <a class="st-card" href="parts/search.html"><span class="st-card-t">Find a part</span><span class="st-muted">{% if site.data.parts_later_home %}One search over both of VW's parts books, 1950–67, by part number or name.{% else %}Search the parts list by part number or name.{% endif %} Every result links to its page.</span></a>
+    <a class="st-card" href="{{ parts_home }}"><span class="st-card-t">Browse by system</span><span class="st-muted">Every main group and drawing, from engine to accessories, as VW organised them.</span></a>
     <a class="st-card" href="library.html"><span class="st-card-t">Explore the library</span><span class="st-muted">Parts manuals, Progressive Refinements, Without Guesswork and workshop guides for air-cooled VWs.</span></a>
   </div>
 </section>
@@ -57,9 +60,10 @@ nav: home
 <section class="st-wrap st-section" aria-labelledby="st-new-h" style="padding-top: 0">
   <h2 id="st-new-h" style="margin-bottom: 20px">What's new</h2>
   <div class="st-cards">
-    <a class="st-news" href="parts/ill32.html"><b>Interactive brake drawing</b><span class="st-muted">Illustration 32, Hydraulic brakes: pick a part on the drawing, check it fits, open the page.</span></a>
-    <a class="st-news" href="{{ parts_home }}"><b>The 1960–67 parts list, searchable</b><span class="st-muted">All 752 pages of the August 1963 book, by part number or name, each line linked to its page.</span></a>
-    <a class="st-news" href="5867part.html"><b>Page viewer, 1958–67 manual</b><span class="st-muted">The whole Type 2 parts manual, page by page with zoom.</span></a>
+    <a class="st-news" href="{{ parts_home }}"><b>Tap a part on the drawing</b><span class="st-muted">{{ totals.drawings | default: "Many" }} of VW's exploded drawings, {{ years }}, are now interactive: tap a number to see the part, its number and what it fits.</span></a>
+    <a class="st-news" href="parts/search.html"><b>{% if site.data.parts_later_home %}One search, every split-window bus{% else %}Search the whole parts list{% endif %}</b><span class="st-muted">{{ totals.all_rows | default: "Thousands of" }} parts lines{% if site.data.parts_later_home %} from two VW parts books, Barndoor to 1967{% endif %}, by number or name. Each links to the original page.</span></a>
+    {%- assign viewers = site.data.library | where: "level", "viewer" %}
+    <a class="st-news" href="library.html"><b>VW's manuals, readable on your phone</b><span class="st-muted">{{ viewers.size }} scanned books open page by page with zoom. No more giant downloads.</span></a>
   </div>
 </section>
 <script>

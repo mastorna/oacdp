@@ -85,6 +85,11 @@ module PartsSearch
     m && "#{m[1].delete(' ')}#{m[2].to_s.upcase}"
   end
 
+  # the scan of every traced drawing; one shared by two pages comes twice
+  def pages_with_drawing(site)
+    site.pages.select { |p| p.data["parts_kind"] == "illustration" && p.data["drawing"] }.flat_map { |p| p.data["drawing"]["scans"].map { |s| s["img"] } }
+  end
+
   def index(pages, models)
     full = endings(pages.reject { |p| p["book"] == "b" }.flat_map { |p| p["rows"].map { |r| r["pn"] } })
     rows = pages.each_with_index.flat_map do |p, i|
@@ -117,6 +122,13 @@ module PartsSearch
       pg.data["layout"] = nil
       pg.data["render_with_liquid"] = false
       site.pages << pg
+      # for the homepage: printed lines (a line with two keys is on two pages but
+      # counts once), traced drawings, and whether both books are here
+      if (totals = site.data["parts_totals"])
+        lines = pages.flat_map { |p| p["rows"].map { |r| r["id"] } }.uniq.length
+        totals["all_rows"] = lines.to_s.gsub(/(?<=\d)(?=(\d{3})+\z)/, ",")
+        totals["drawings"] = PartsSearch.pages_with_drawing(site).uniq.length
+      end
       search = site.pages.find { |p| p.data["parts_kind"] == "search" }
       if search && pages.any? { |p| p["book"] == "b" }
         search.data["both_books"] = true

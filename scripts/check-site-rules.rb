@@ -14,14 +14,19 @@
 #   3. No "About this data" box.
 #   4. No notes about AI or machine reading, except on the pages that tell
 #      that story (how-built.html) and credit it (thanks.html).
+#   5. No "Checked by a person" label (nor "not yet checked by a person"): only a
+#      row still in doubt has one, "Check against the page". Looked for in the
+#      page scripts too, which write part of the text.
 # Exits non-zero on any break.
 
 root = ARGV[0] or abort "usage: check-site-rules.rb BUILT_SITE_FOLDER"
 STORY = %w[how-built.html thanks.html].freeze
 OLD = %w[classic.html].freeze
+PERSON = /checked by a person|a person has checked/i
 WORDS = {
   "preview bar or wording" => /class="[^"]*(?:preview-?(?:bar|banner)|banner-preview)[^"]*"|\bpreview (?:build|version|site|only)\b|this is a preview|work in progress/i,
-  "\"About this data\" box" => /about this data/i
+  "\"About this data\" box" => /about this data/i,
+  "\"checked by a person\" label" => PERSON
 }.freeze
 MACHINE = /\bAI\b|\bClaude\b|\bOCR\b|\bTesseract\b|(?i:read(?:ing)?s? by (?:a )?machine|machine[- ]read)/
 
@@ -43,6 +48,9 @@ files.each do |f|
   body = html.gsub(%r{<(script|style)\b.*?</\1>|<!--.*?-->}m, " ")
   WORDS.each { |what, pat| breaks[what] << name if body.match?(pat) }
   breaks["AI or machine-reading note"] << name if !STORY.include?(name) && body.gsub(/<[^>]+>/, " ").match?(MACHINE)
+end
+Dir[File.join(root, "**/assets/*.js")].sort.each do |f|
+  breaks["\"checked by a person\" label"] << f.delete_prefix("#{root.chomp('/')}/") if File.read(f, encoding: "utf-8").match?(PERSON)
 end
 usual = footers.max_by { |_, v| v.size }
 footers.each { |k, v| breaks["a different footer"].concat(v) unless k == usual[0] }

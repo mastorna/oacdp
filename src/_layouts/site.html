@@ -13,7 +13,7 @@
 <meta name="robots" content="noindex, nofollow">
 {%- endif %}
 <title>{{ page.title | escape }} · OACDP</title>
-<meta name="description" content="Out-of-print technical documents for air-cooled Volkswagens, with an interactive parts catalog for the Type 2 split-window bus.">
+<meta name="description" content="{{ page.description | default: "Out-of-print technical documents for air-cooled Volkswagens, with interactive parts lists for the split-window VW bus, 1950 to 1967." | escape }}">
 {%- assign root = page.root | default: "" -%}
 <link rel="icon" type="image/x-icon" href="{{ root }}favicon.ico">
 {% include site-head.html root=root %}
