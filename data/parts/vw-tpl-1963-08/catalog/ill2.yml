@@ -408,6 +408,15 @@ rows:
       text: "—- 111105101 . Crankshaft... 0.0... ce eee eee eee eeeeeeee rece 1 25-, 30 bhp"
       continuation: up to Engine No. 3 399 999 |
       min_conf: 361
+    claude_page:
+      key: "–"
+      part_no: 111 105 101
+      description: Crankshaft
+      more:
+      - up to Engine No. 3 399 999
+      quantity: '1'
+      type_and_model: 25-, 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -418,6 +427,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-29-02
   edition: vw-tpl-1963-08
   printed_page: 1-29
@@ -485,6 +495,15 @@ rows:
       text: "- 113105101 A Crankshaft Engine oi deee ep 400 eeeeeneneneneeseretereeen 4 30-, 34 bhp"
       continuation: from No. 3 000°
       min_conf: 352
+    claude_page:
+      key: "–"
+      part_no: 113 105 101 A
+      description: Crankshaft
+      more:
+      - from Engine No. 3 400 000
+      quantity: '1'
+      type_and_model: 30-, 34 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -495,6 +514,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-29-03
   edition: vw-tpl-1963-08
   printed_page: 1-29
@@ -566,10 +586,18 @@ rows:
         up to Engine No. H 0 140 935
         —
       min_conf: 357
+    claude_page:
+      key: "–"
+      part_no: 311 105 101 B
+      description: Crankshaft
+      more:
+      - up to Engine No. H 0 140 935
+      quantity: '1'
+      type_and_model: 42-, 44 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -577,6 +605,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-29-04
   edition: vw-tpl-1963-08
   printed_page: 1-29
@@ -589,10 +618,7 @@ rows:
   part_no_norm: 311105101F
   description: Crankshaft with X-drilling
   quantity: '1'
-  applicability: |-
-    _ from Engine No.H0140936
-    (up to Engine No. H 0 703 230 |
-    _ the following parts are additionally required:
+  applicability: 'from Engine No. H0140936;(up to Engine No. H 0 703 230 the following parts are additionally required: 311 107 361 A Ring – Piston (lower, 83 mm dia.), 4; 311 107 371 Scraper ring 83 mm dia. with coil spring, 4)'
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -669,10 +695,18 @@ rows:
         (up to Engine No. H 0 703 230 | | a
         _ the following parts are additionally required: a — oes =
       min_conf: 361
+    claude_page:
+      key: '1'
+      part_no: 311 105 101 F
+      description: Crankshaft with X-drilling
+      more:
+      - 'from Engine No. H0140936;(up to Engine No. H 0 703 230 the following parts are additionally required: 311 107 361 A Ring – Piston (lower, 83 mm dia.), 4; 311 107 371 Scraper ring 83 mm dia. with coil spring, 4)'
+      quantity: '1'
+      type_and_model: 44 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -680,7 +714,8 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
-- id: ill2-1-29-05
+  source: claude_page
+- id: ill2-1-29-07
   edition: vw-tpl-1963-08
   printed_page: 1-29
   pdf_page: 43
@@ -688,163 +723,9 @@ rows:
   key:
   key_prefix:
   marker:
-  part_no: 311 107 361 A
-  part_no_norm: 311107361A
-  description: Ring - Piston
-  quantity: '4'
-  applicability: "(lower, 83 mm dia.)"
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill2-k1
-  position_status: suggested
-  bbox_px:
-  - 757
-  - 2096
-  - 2430
-  - 2234
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311 107 361 A
-      description: Ring - Piston
-      quantity: '4'
-      applicability: "(lower, 83 mm dia.)"
-      applicability_inline: false
-      type_and_model:
-      text: 311 107 361 A Ring - Piston 4
-      continuation: "(lower, 83 mm dia.)"
-      min_conf: 814
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311107361 A
-      description: Ring — Piston
-      quantity:
-      applicability: "(lower, 83 mm dia.)"
-      applicability_inline: false
-      type_and_model:
-      text: 311107361 A Ring — Piston 4
-      continuation: "(lower, 83 mm dia.)"
-      min_conf: 885
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311107 361 A
-      description: Ring — Piston
-      quantity: '4'
-      applicability: So | | a (lower, 83 mm dia.)
-      applicability_inline: false
-      type_and_model:
-      text: "‘311107 361 A Ring — Piston 4"
-      continuation: So | | a (lower, 83 mm dia.)
-      min_conf: 834
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: '2'
-  cross_edition: not_available
-- id: ill2-1-29-06
-  edition: vw-tpl-1963-08
-  printed_page: 1-29
-  pdf_page: 43
-  row_order: 6
-  key:
-  key_prefix:
-  marker:
-  part_no: 311 107 371
-  part_no_norm: '311107371'
-  description: Scraper ring 83 mm dia.
-  quantity: '4'
-  applicability: with coil spring)
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill2-k1
-  position_status: suggested
-  bbox_px:
-  - 0
-  - 2188
-  - 2430
-  - 2321
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311 107 371
-      description: Scraper ring 83 mm dia.
-      quantity: '4'
-      applicability: with coil spring)
-      applicability_inline: false
-      type_and_model:
-      text: 311 107 371 Scraper ring 83 mm dia. 4
-      continuation: with coil spring)
-      min_conf: 815
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311 107 371
-      description: Scraper ring 83 mm dia. .
-      quantity:
-      applicability: asa A with coil spring)
-      applicability_inline: false
-      type_and_model:
-      text: ": 311 107 371 Scraper ring 83 mm dia. . 4"
-      continuation: asa A with coil spring)
-      min_conf: 10
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: '311107371'
-      description: Scraper ring 838 mm dia. .
-      quantity: '4'
-      applicability: cece ee with coil spring)
-      applicability_inline: false
-      type_and_model:
-      text: A _ 311107371 Scraper ring 838 mm dia. . 4
-      continuation: cece ee with coil spring)
-      min_conf: 64
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: '2'
-  cross_edition: not_available
-- id: ill2-1-29-07
-  edition: vw-tpl-1963-08
-  printed_page: 1-29
-  pdf_page: 43
-  row_order: 7
-  key:
-  key_prefix:
-  marker:
   part_no: 111 105 209
   part_no_norm: '111105209'
-  description: Timing gear - Crankshaft
+  description: Timing gear – Crankshaft
   quantity: '1'
   applicability: up to Engine No. 3 399 999
   applicability_inline: false
@@ -901,6 +782,15 @@ rows:
       text: ".- BS 111105209 — Timing up to gear Engine — Crankshaft No. 3399 999 Lc cceeceananeeeueeees | 1 25-, oe 30 bhp ©"
       continuation:
       min_conf: 343
+    claude_page:
+      key: "–"
+      part_no: 111 105 209
+      description: Timing gear – Crankshaft
+      more:
+      - up to Engine No. 3 399 999
+      quantity: '1'
+      type_and_model: 25-, 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -911,17 +801,18 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-29-08
   edition: vw-tpl-1963-08
   printed_page: 1-29
   pdf_page: 43
-  row_order: 8
+  row_order: 6
   key: 2
   key_prefix:
   marker:
   part_no: 113 105 209
   part_no_norm: '113105209'
-  description: Timing gear - Crankshaft
+  description: Timing gear – Crankshaft
   quantity: '1'
   applicability: from Engine No. 3 400 000
   applicability_inline: false
@@ -980,6 +871,15 @@ rows:
       text: 2. - 113105209 Timing gear ~ Crankshaft ...........0c00eee0ee . 1 . 30-, 34-, 42+, 44 bhp
       continuation: '_ from Engine No. 3 400000 a :'
       min_conf: 321
+    claude_page:
+      key: '2'
+      part_no: 113 105 209
+      description: Timing gear – Crankshaft
+      more:
+      - from Engine No. 3 400 000
+      quantity: '1'
+      type_and_model: 30-, 34-, 42-, 44 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -990,17 +890,18 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-29-09
   edition: vw-tpl-1963-08
   printed_page: 1-29
   pdf_page: 43
-  row_order: 9
+  row_order: 7
   key: 3
   key_prefix:
   marker:
   part_no: 111 105 213
   part_no_norm: '111105213'
-  description: Woodruff key - Crankshaft timing gear
+  description: Woodruff key – Crankshaft timing gear
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -1057,6 +958,14 @@ rows:
       text: 3 111105 213. Woodruff key — Crankshaft timing gear ........ 1
       continuation:
       min_conf: 351
+    claude_page:
+      key: '3'
+      part_no: 111 105 213
+      description: Woodruff key – Crankshaft timing gear
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1067,17 +976,18 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-29-10
   edition: vw-tpl-1963-08
   printed_page: 1-29
   pdf_page: 43
-  row_order: 10
+  row_order: 8
   key:
   key_prefix:
   marker:
   part_no: 111 105 219
   part_no_norm: '111105219'
-  description: Spacer - Crankshaft timing gear
+  description: Spacer – Crankshaft timing gear
   quantity: '1'
   applicability: up to Engine No. 3 399 999
   applicability_inline: false
@@ -1138,6 +1048,15 @@ rows:
         7
         - up to Engine No. 3 399 999 |
       min_conf: 59
+    claude_page:
+      key: "–"
+      part_no: 111 105 219
+      description: Spacer – Crankshaft timing gear
+      more:
+      - up to Engine No. 3 399 999
+      quantity: '1'
+      type_and_model: 25-, 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1148,18 +1067,19 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-29-11
   edition: vw-tpl-1963-08
   printed_page: 1-29
   pdf_page: 43
-  row_order: 11
+  row_order: 9
   key: 4
   key_prefix:
   marker:
   part_no: 113 105 219
   part_no_norm: '113105219'
-  description: Spacer - Crankshaft timing gear
-  quantity:
+  description: Spacer – Crankshaft timing gear
+  quantity: '1'
   applicability: from Engine No. 3 400 000
   applicability_inline: false
   chassis_from:
@@ -1217,6 +1137,15 @@ rows:
       text: 4 | 113105 219 Spacer —.Crankshaft timing gear a 30-, 3h-, 42-, hh bhp.
       continuation: from Engine No. 3 400 000 7
       min_conf: 351
+    claude_page:
+      key: '4'
+      part_no: 113 105 219
+      description: Spacer – Crankshaft timing gear
+      more:
+      - from Engine No. 3 400 000
+      quantity: '1'
+      type_and_model: 30-, 34-, 42-, 44 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1227,17 +1156,18 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-29-12
   edition: vw-tpl-1963-08
   printed_page: 1-29
   pdf_page: 43
-  row_order: 12
+  row_order: 10
   key: 5
   key_prefix:
   marker:
   part_no: 111 105 223
   part_no_norm: '111105223'
-  description: Gear - Distributor drive
+  description: Gear – Distributor drive
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -1294,6 +1224,14 @@ rows:
       text: 5 111105223 Gear — Distributor drive .......
       continuation:
       min_conf: 350
+    claude_page:
+      key: '5'
+      part_no: 111 105 223
+      description: Gear – Distributor drive
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1304,6 +1242,163 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
+- id: ill2-1-29-05
+  edition: vw-tpl-1963-08
+  printed_page: 1-29
+  pdf_page: 43
+  row_order: 11
+  key:
+  key_prefix:
+  marker:
+  part_no: 311 107 361 A
+  part_no_norm: 311107361A
+  description: Ring - Piston
+  quantity: '4'
+  applicability: "(lower, 83 mm dia.)"
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill2-k5
+  position_status: suggested
+  bbox_px:
+  - 757
+  - 2096
+  - 2430
+  - 2234
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 311 107 361 A
+      description: Ring - Piston
+      quantity: '4'
+      applicability: "(lower, 83 mm dia.)"
+      applicability_inline: false
+      type_and_model:
+      text: 311 107 361 A Ring - Piston 4
+      continuation: "(lower, 83 mm dia.)"
+      min_conf: 814
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 311107361 A
+      description: Ring — Piston
+      quantity:
+      applicability: "(lower, 83 mm dia.)"
+      applicability_inline: false
+      type_and_model:
+      text: 311107361 A Ring — Piston 4
+      continuation: "(lower, 83 mm dia.)"
+      min_conf: 885
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 311107 361 A
+      description: Ring — Piston
+      quantity: '4'
+      applicability: So | | a (lower, 83 mm dia.)
+      applicability_inline: false
+      type_and_model:
+      text: "‘311107 361 A Ring — Piston 4"
+      continuation: So | | a (lower, 83 mm dia.)
+      min_conf: 834
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '1'
+  illustration: '2'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
+- id: ill2-1-29-06
+  edition: vw-tpl-1963-08
+  printed_page: 1-29
+  pdf_page: 43
+  row_order: 12
+  key:
+  key_prefix:
+  marker:
+  part_no: 311 107 371
+  part_no_norm: '311107371'
+  description: Scraper ring 83 mm dia.
+  quantity: '4'
+  applicability: with coil spring)
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill2-k5
+  position_status: suggested
+  bbox_px:
+  - 0
+  - 2188
+  - 2430
+  - 2321
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 311 107 371
+      description: Scraper ring 83 mm dia.
+      quantity: '4'
+      applicability: with coil spring)
+      applicability_inline: false
+      type_and_model:
+      text: 311 107 371 Scraper ring 83 mm dia. 4
+      continuation: with coil spring)
+      min_conf: 815
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 311 107 371
+      description: Scraper ring 83 mm dia. .
+      quantity:
+      applicability: asa A with coil spring)
+      applicability_inline: false
+      type_and_model:
+      text: ": 311 107 371 Scraper ring 83 mm dia. . 4"
+      continuation: asa A with coil spring)
+      min_conf: 10
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '311107371'
+      description: Scraper ring 838 mm dia. .
+      quantity: '4'
+      applicability: cece ee with coil spring)
+      applicability_inline: false
+      type_and_model:
+      text: A _ 311107371 Scraper ring 838 mm dia. . 4
+      continuation: cece ee with coil spring)
+      min_conf: 64
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '1'
+  illustration: '2'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill2-1-30-01
   edition: vw-tpl-1963-08
   printed_page: 1-30
@@ -1314,8 +1409,8 @@ rows:
   marker:
   part_no: 111 105 227
   part_no_norm: '111105227'
-  description: Lockring - Distributor drive gear
-  quantity:
+  description: Lockring – Distributor drive gear
+  quantity: '1'
   applicability:
   applicability_inline: false
   chassis_from:
@@ -1371,6 +1466,14 @@ rows:
       text: ". 6 111 105 227 Lockring — Distributor drive gear . Lenbeees"
       continuation:
       min_conf: 254
+    claude_page:
+      key: '6'
+      part_no: 111 105 227
+      description: Lockring – Distributor drive gear
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1381,6 +1484,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-30-02
   edition: vw-tpl-1963-08
   printed_page: 1-30
@@ -1391,8 +1495,8 @@ rows:
   marker:
   part_no: 111 105 231
   part_no_norm: '111105231'
-  description: Pinion - Distributor drive
-  quantity:
+  description: Pinion – Distributor drive
+  quantity: '1'
   applicability: up to Engine No. 3 399 999
   applicability_inline: false
   chassis_from:
@@ -1448,6 +1552,15 @@ rows:
       text: '111105231 Pinion — Distributor drive ........-.0eecsece: | 25-, 30 bhp'
       continuation: up to Engine No, 3 399 999
       min_conf: 483
+    claude_page:
+      key: "–"
+      part_no: 111 105 231
+      description: Pinion – Distributor drive
+      more:
+      - up to Engine No. 3 399 999
+      quantity: '1'
+      type_and_model: 25-, 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1458,6 +1571,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-30-03
   edition: vw-tpl-1963-08
   printed_page: 1-30
@@ -1468,7 +1582,7 @@ rows:
   marker:
   part_no: 113 105 231
   part_no_norm: '113105231'
-  description: Pinion - Distributor drive
+  description: Pinion – Distributor drive
   quantity: '1'
   applicability: from Engine No. 3 400 000 up to 5 500 000
   applicability_inline: false
@@ -1525,6 +1639,15 @@ rows:
       text: 113105231 Pinion — Distributor drive .....-...0.s00eeeee ee 30-, 34 bhp
       continuation:
       min_conf: 468
+    claude_page:
+      key: "–"
+      part_no: 113 105 231
+      description: Pinion – Distributor drive
+      more:
+      - from Engine No. 3 400 000 up to 5 500 000
+      quantity: '1'
+      type_and_model: 30-, 34 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1535,6 +1658,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-30-04
   edition: vw-tpl-1963-08
   printed_page: 1-30
@@ -1545,15 +1669,15 @@ rows:
   marker:
   part_no: 113 105 231 B
   part_no_norm: 113105231B
-  description: Pinion - Distributor drive
-  quantity:
+  description: Pinion – Distributor drive
+  quantity: '1'
   applicability: from Engine No. 5 500 001
   applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: 34-. 42-, 44 bhp
+  type_and_model: 34-, 42-, 44 bhp
   position: ill2-k7
   position_status: suggested
   bbox_px:
@@ -1610,6 +1734,15 @@ rows:
       - 876
       - 348
       - 977
+    claude_page:
+      key: '7'
+      part_no: 113 105 231 B
+      description: Pinion – Distributor drive
+      more:
+      - from Engine No. 5 500 001
+      quantity: '1'
+      type_and_model: 34-, 42-, 44 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1620,6 +1753,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-30-05
   edition: vw-tpl-1963-08
   printed_page: 1-30
@@ -1630,8 +1764,8 @@ rows:
   marker:
   part_no: 111 105 233
   part_no_norm: '111105233'
-  description: Coil spring - Distributor drive pinion
-  quantity:
+  description: Coil spring – Distributor drive pinion
+  quantity: '1'
   applicability:
   applicability_inline: false
   chassis_from:
@@ -1687,6 +1821,14 @@ rows:
       text: "--8 111105233 Coil spring — Distributor drive pinion ....."
       continuation:
       min_conf: 278
+    claude_page:
+      key: '8'
+      part_no: 111 105 233
+      description: Coil spring – Distributor drive pinion
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1697,6 +1839,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-30-06
   edition: vw-tpl-1963-08
   printed_page: 1-30
@@ -1707,7 +1850,7 @@ rows:
   marker:
   part_no: 111 105 235 A
   part_no_norm: 111105235A
-  description: Washer 0.6 mm :_ Distributor drive pinion
+  description: Washer 0.6 mm – Distributor drive pinion
   quantity: "×"
   applicability:
   applicability_inline: false
@@ -1764,6 +1907,14 @@ rows:
       text: 9° 111105 235 A. Washer 0.6 mm — Distributor drive pinion ..
       continuation:
       min_conf: 308
+    claude_page:
+      key: '9'
+      part_no: 111 105 235 A
+      description: Washer 0.6 mm – Distributor drive pinion
+      more: []
+      quantity: "×"
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1774,6 +1925,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-30-07
   edition: vw-tpl-1963-08
   printed_page: 1-30
@@ -1784,7 +1936,7 @@ rows:
   marker:
   part_no: 113 105 235 A
   part_no_norm: 113105235A
-  description: Washer 6.3 mm Distributor drive_ pinion
+  description: Washer 6.3 mm – Distributor drive pinion
   quantity: "×"
   applicability:
   applicability_inline: false
@@ -1841,6 +1993,14 @@ rows:
       text: 113105235 Washer 6.3 mm — Distributor drive pinion .
       continuation: '5'
       min_conf: 500
+    claude_page:
+      key: "–"
+      part_no: 113 105 235 A
+      description: Washer 6.3 mm – Distributor drive pinion
+      more: []
+      quantity: "×"
+      type_and_model: ''
+      unsure: 6.3 mm as printed
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1851,6 +2011,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-30-08
   edition: vw-tpl-1963-08
   printed_page: 1-30
@@ -1861,7 +2022,7 @@ rows:
   marker:
   part_no: 113 105 235 B
   part_no_norm: 113105235B
-  description: Washer 3.0 mm - Distributor drive pinion
+  description: Washer 3.0 mm – Distributor drive pinion
   quantity: "×"
   applicability:
   applicability_inline: false
@@ -1918,10 +2079,17 @@ rows:
       text: a as 113 105 235B Washer 3.0 mm Distributor drive pinion .
       continuation: '4'
       min_conf: 305
+    claude_page:
+      key: "–"
+      part_no: 113 105 235 B
+      description: Washer 3.0 mm – Distributor drive pinion
+      more: []
+      quantity: "×"
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1929,6 +2097,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-30-09
   edition: vw-tpl-1963-08
   printed_page: 1-30
@@ -1939,9 +2108,9 @@ rows:
   marker:
   part_no: 113 105 241 A
   part_no_norm: 113105241A
-  description: Oil· thrower - Crankshaft
-  quantity:
-  applicability: "‘"
+  description: Oil thrower – Crankshaft
+  quantity: '1'
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -2004,11 +2173,17 @@ rows:
       - 1543
       - 348
       - 1644
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
+    claude_page:
+      key: '10'
+      part_no: 113 105 241 A
+      description: Oil thrower – Crankshaft
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2016,6 +2191,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-30-10
   edition: vw-tpl-1963-08
   printed_page: 1-30
@@ -2026,9 +2202,9 @@ rows:
   marker:
   part_no: 111 105 245
   part_no_norm: '111105245'
-  description: Oil seal 80 mm dia. - Crankshaft
-  quantity:
-  applicability: up to engine No. 3 399 999
+  description: Oil seal 80 mm dia. – Crankshaft
+  quantity: '1'
+  applicability: up to Engine No. 3 399 999
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -2083,6 +2259,15 @@ rows:
       text: "= on 111105245 Oil seal 80 mm dia. - Crankshaft ........ 25-, 30 bhp"
       continuation: up fo Engine No. 3399999 = a
       min_conf: 286
+    claude_page:
+      key: "–"
+      part_no: 111 105 245
+      description: Oil seal 80 mm dia. – Crankshaft
+      more:
+      - up to Engine No. 3 399 999
+      quantity: '1'
+      type_and_model: 25-, 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2093,6 +2278,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-30-11
   edition: vw-tpl-1963-08
   printed_page: 1-30
@@ -2103,9 +2289,9 @@ rows:
   marker:
   part_no: 113 105 245
   part_no_norm: '113105245'
-  description: Oil seal 100 mm dia. - Crankshaft
-  quantity:
-  applicability: from Erigine No. 3 400 000
+  description: Oil seal 100 mm dia. – Crankshaft
+  quantity: '1'
+  applicability: from Engine No. 3 400 000
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -2173,6 +2359,15 @@ rows:
       - 1843
       - 205
       - 1944
+    claude_page:
+      key: "–"
+      part_no: 113 105 245
+      description: Oil seal 100 mm dia. – Crankshaft
+      more:
+      - from Engine No. 3 400 000
+      quantity: '1'
+      type_and_model: 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2183,6 +2378,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-30-12
   edition: vw-tpl-1963-08
   printed_page: 1-30
@@ -2193,7 +2389,7 @@ rows:
   marker:
   part_no: 113 105 245 F
   part_no_norm: 113105245F
-  description: Oil seal 90 mm dia. - Crankshaft
+  description: Oil seal 90 mm dia. – Crankshaft
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -2237,6 +2433,14 @@ rows:
       text: 113105 245F . Oil seal 90 mm dia. — Crankshafl ........ | 34, 42-, 44 bhp
       continuation:
       min_conf: 451
+    claude_page:
+      key: '11'
+      part_no: 113 105 245 F
+      description: Oil seal 90 mm dia. – Crankshaft
+      more: []
+      quantity: '1'
+      type_and_model: 34-, 42-, 44 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2247,6 +2451,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-30-13
   edition: vw-tpl-1963-08
   printed_page: 1-30
@@ -2257,9 +2462,9 @@ rows:
   marker:
   part_no: 113 105 249
   part_no_norm: '113105249'
-  description: Woodruff key
+  description: Woodruff key – Crankshaft pulley
   quantity: '1'
-  applicability: "."
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -2309,6 +2514,14 @@ rows:
       - 2159
       - 348
       - 2260
+    claude_page:
+      key: '12'
+      part_no: 113 105 249
+      description: Woodruff key – Crankshaft pulley
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2319,6 +2532,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-30-14
   edition: vw-tpl-1963-08
   printed_page: 1-30
@@ -2329,15 +2543,15 @@ rows:
   marker:
   part_no: 111 105 251
   part_no_norm: '111105251'
-  description: Pulley - Crankshaft
+  description: Pulley – Crankshaft
   quantity: '1'
-  applicability: i
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: "~ bhp"
+  type_and_model: 25 bhp
   position: ill2-k12
   position_status: suggested
   bbox_px:
@@ -2388,6 +2602,14 @@ rows:
       text: 111 105 251 . Pulley — Crankshaft . | . Le 1. 8 5 bhp
       continuation:
       min_conf: 416
+    claude_page:
+      key: "–"
+      part_no: 111 105 251
+      description: Pulley – Crankshaft
+      more: []
+      quantity: '1'
+      type_and_model: 25 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2398,6 +2620,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-30-15
   edition: vw-tpl-1963-08
   printed_page: 1-30
@@ -2406,11 +2629,11 @@ rows:
   key:
   key_prefix:
   marker:
-  part_no: 111 105 251
-  part_no_norm: '111105251'
-  description: Pulley - Crankshaft
+  part_no: 111 105 251 A
+  part_no_norm: 111105251A
+  description: Pulley – Crankshaft
   quantity: '1'
-  applicability: up lo Engine No. 3 399 999
+  applicability: up to Engine No. 3 399 999
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -2469,10 +2692,18 @@ rows:
         |
         up to Engine No. 3 399 999. ee
       min_conf: 502
+    claude_page:
+      key: "–"
+      part_no: 111 105 251 A
+      description: Pulley – Crankshaft
+      more:
+      - up to Engine No. 3 399 999
+      quantity: '1'
+      type_and_model: 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2480,6 +2711,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-30-16
   edition: vw-tpl-1963-08
   printed_page: 1-30
@@ -2490,7 +2722,7 @@ rows:
   marker:
   part_no: 113 105 251 A
   part_no_norm: 113105251A
-  description: Pulley - Crankshaft
+  description: Pulley – Crankshaft
   quantity: '1'
   applicability: from Engine No. 3 400 000
   applicability_inline: false
@@ -2498,7 +2730,7 @@ rows:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: 30-, 34-, 42-. 44 bh p
+  type_and_model: 30-, 34-, 42-, 44 bhp
   position: ill2-k13
   position_status: suggested
   bbox_px:
@@ -2549,10 +2781,18 @@ rows:
       text: "- 13 113105 251A Pulley - Crankshaft ...........6.6. 30-, 34-, 42-, 44 bhp"
       continuation: from Engine No. 3 400 000 — ,
       min_conf: 224
+    claude_page:
+      key: '13'
+      part_no: 113 105 251 A
+      description: Pulley – Crankshaft
+      more:
+      - from Engine No. 3 400 000
+      quantity: '1'
+      type_and_model: 30-, 34-, 42-, 44 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2560,6 +2800,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-30-17
   edition: vw-tpl-1963-08
   printed_page: 1-30
@@ -2570,7 +2811,7 @@ rows:
   marker:
   part_no: 111 105 253 B
   part_no_norm: 111105253B
-  description: Pulley (oversize 50.5 mm dia.) - Crankshaft
+  description: Pulley (oversize 50.5 mm dia.) – Crankshaft
   quantity: "×"
   applicability: up to Engine No. 3 399 999
   applicability_inline: false
@@ -2634,6 +2875,15 @@ rows:
         .
         x >
       min_conf: 500
+    claude_page:
+      key: "–"
+      part_no: 111 105 253 B
+      description: Pulley (oversize 50.5 mm dia.) – Crankshaft
+      more:
+      - up to Engine No. 3 399 999
+      quantity: "×"
+      type_and_model: 25-, 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2644,6 +2894,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-30-18
   edition: vw-tpl-1963-08
   printed_page: 1-30
@@ -2654,7 +2905,7 @@ rows:
   marker:
   part_no: 113 105 253
   part_no_norm: '113105253'
-  description: Pulley (oversize 50.5 mm dia.) - Crankshaft
+  description: Pulley (oversize 50.5 mm dia.) – Crankshaft
   quantity: "×"
   applicability: from Engine No. 3 400 000
   applicability_inline: false
@@ -2662,7 +2913,7 @@ rows:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: 30-, 34-, 42-. 44 bhp
+  type_and_model: 30-, 34-, 42-, 44 bhp
   position: ill2-k13
   position_status: suggested
   bbox_px:
@@ -2711,6 +2962,15 @@ rows:
       text: 113 105 253 Pulley (oversize 50.5 mm dia.) — Crankshaft . 30-, 34-, 42-, 44 bhp
       continuation: "| from Engine No. 3 400 000 a"
       min_conf: 417
+    claude_page:
+      key: "–"
+      part_no: 113 105 253
+      description: Pulley (oversize 50.5 mm dia.) – Crankshaft
+      more:
+      - from Engine No. 3 400 000
+      quantity: "×"
+      type_and_model: 30-, 34-, 42-, 44 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2721,6 +2981,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-31-01
   edition: vw-tpl-1963-08
   printed_page: 1-31
@@ -5914,11 +6175,9 @@ rows:
   marker:
   part_no: 111 105 305 C
   part_no_norm: 111105305C
-  description: Gland nut 35.2 mm with needle bearing
+  description: Gland nut 35.2 mm with needle bearing – Flywheel
   quantity: '1'
-  applicability: |-
-    Flywheel
-    up to Engine No. 3 399 999
+  applicability: up to Engine No. 3 399 999
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -5985,10 +6244,18 @@ rows:
         Flywheel
         up to Engine No. 3 399 999
       min_conf: 368
+    claude_page:
+      key: "–"
+      part_no: 111 105 305 C
+      description: Gland nut 35.2 mm with needle bearing – Flywheel
+      more:
+      - up to Engine No. 3 399 999
+      quantity: '1'
+      type_and_model: 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5996,6 +6263,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-33-02
   edition: vw-tpl-1963-08
   printed_page: 1-33
@@ -6006,11 +6274,9 @@ rows:
   marker:
   part_no: 111 105 305 D
   part_no_norm: 111105305D
-  description: Gland nut 37.2 mm with needle bearing u.s.
+  description: Gland nut 37.2 mm with needle bearing u.s. – Flywheel
   quantity: "×"
-  applicability: |-
-    Flywheel
-    up to Engine No. 3 399 999
+  applicability: up to Engine No. 3 399 999
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -6077,6 +6343,15 @@ rows:
         Flywheel
         up to Engine No. 3 399 999
       min_conf: 364
+    claude_page:
+      key: "–"
+      part_no: 111 105 305 D
+      description: Gland nut 37.2 mm with needle bearing u.s. – Flywheel
+      more:
+      - up to Engine No. 3 399 999
+      quantity: "×"
+      type_and_model: 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6087,6 +6362,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-33-03
   edition: vw-tpl-1963-08
   printed_page: 1-33
@@ -6097,11 +6373,9 @@ rows:
   marker:
   part_no: 111 105 305 E
   part_no_norm: 111105305E
-  description: Gland nut 37.2 mm with needle bearing
+  description: Gland nut 37.2 mm with needle bearing – Flywheel
   quantity: '1'
-  applicability: |-
-    Flywheel
-    from Engine No. 3 400 000
+  applicability: from Engine No. 3 400 000
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -6168,10 +6442,18 @@ rows:
         | Flywheel ~
         from Engine No. 3 400 000
       min_conf: 352
+    claude_page:
+      key: '21'
+      part_no: 111 105 305 E
+      description: Gland nut 37.2 mm with needle bearing – Flywheel
+      more:
+      - from Engine No. 3 400 000
+      quantity: '1'
+      type_and_model: 30-, 34-, 42-, 44 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6179,6 +6461,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-33-04
   edition: vw-tpl-1963-08
   printed_page: 1-33
@@ -6246,6 +6529,14 @@ rows:
       text: 22 «111105311 Gasket (felt). ene ee ee eee eee eee ee tees 1
       continuation:
       min_conf: 356
+    claude_page:
+      key: '22'
+      part_no: 111 105 311
+      description: Gasket (felt)
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6256,6 +6547,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-33-05
   edition: vw-tpl-1963-08
   printed_page: 1-33
@@ -6266,7 +6558,7 @@ rows:
   marker:
   part_no: 111 105 313 A
   part_no_norm: 111105313A
-  description: Needle bearing - Flywheel gland nut
+  description: Needle bearing – Flywheel gland nut
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -6323,6 +6615,14 @@ rows:
       text: 23 111105313 A Needle bearing — Flywheel gland nut ........... 1
       continuation:
       min_conf: 353
+    claude_page:
+      key: '23'
+      part_no: 111 105 313 A
+      description: Needle bearing – Flywheel gland nut
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6333,6 +6633,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-33-06
   edition: vw-tpl-1963-08
   printed_page: 1-33
@@ -6341,9 +6642,9 @@ rows:
   key: 24
   key_prefix:
   marker:
-  part_no: 114 105 345
-  part_no_norm: '114105345'
-  description: Sealing ring — Needle bearing
+  part_no: 111 105 315
+  part_no_norm: '111105315'
+  description: Sealing ring – Needle bearing
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -6408,14 +6709,17 @@ rows:
       - 1224
       - 397
       - 1325
-  disagreements:
-  - part_no
-  - key
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  - key_differs
+    claude_page:
+      key: '24'
+      part_no: 111 105 315
+      description: Sealing ring – Needle bearing
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6423,6 +6727,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-33-07
   edition: vw-tpl-1963-08
   printed_page: 1-33
@@ -6433,9 +6738,9 @@ rows:
   marker:
   part_no: 111 105 321
   part_no_norm: '111105321'
-  description: Compensating ring Flywheel
+  description: Compensating ring – Flywheel
   quantity: '1'
-  applicability: up lo Engine No. 3 399 999
+  applicability: up to Engine No. 3 399 999
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -6494,6 +6799,15 @@ rows:
         . up to Engine No. 3 399 999
         |
       min_conf: 364
+    claude_page:
+      key: "–"
+      part_no: 111 105 321
+      description: Compensating ring – Flywheel
+      more:
+      - up to Engine No. 3 399 999
+      quantity: '1'
+      type_and_model: 25-, 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6504,6 +6818,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-33-08
   edition: vw-tpl-1963-08
   printed_page: 1-33
@@ -6571,6 +6886,15 @@ rows:
       text: ". ~ 113 105 341. Thrust piece ........... cette eens Loe 1 30 bhp"
       continuation: from Engine No. 3 400 000
       min_conf: 6
+    claude_page:
+      key: "–"
+      part_no: 113 105 341
+      description: Thrust piece
+      more:
+      - from Engine No. 3 400 000
+      quantity: '1'
+      type_and_model: 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6581,6 +6905,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-33-09
   edition: vw-tpl-1963-08
   printed_page: 1-33
@@ -6648,6 +6973,15 @@ rows:
       text: "= 113105343 = Snapring ...0... 0... cee eee eee eee 1 30 bhp"
       continuation:
       min_conf: 364
+    claude_page:
+      key: "–"
+      part_no: 113 105 343
+      description: Snap ring
+      more:
+      - from Engine No. 3 400 000
+      quantity: '1'
+      type_and_model: 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6658,6 +6992,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-33-10
   edition: vw-tpl-1963-08
   printed_page: 1-33
@@ -6673,7 +7008,7 @@ rows:
   applicability: |-
     up to Engine No. 3 399 999
     007 yellow
-    041 blade
+    041 black
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -6757,10 +7092,20 @@ rows:
         7
         . ; i ™ a :
       min_conf: 362
+    claude_page:
+      key: "–"
+      part_no: 111 105 401
+      description: Connecting rod
+      more:
+      - up to Engine No. 3 399 999
+      - 007 yellow
+      - 041 black
+      quantity: '4'
+      type_and_model: 25-, 30 bhp
+      unsure: ''
   disagreements: []
-  confidence: needs checking
-  confidence_reasons:
-  - colour_date_lines
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6768,6 +7113,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-33-11
   edition: vw-tpl-1963-08
   printed_page: 1-33
@@ -6856,10 +7202,20 @@ rows:
         049 brown
         528. grey
       min_conf: 73
+    claude_page:
+      key: "–"
+      part_no: 113 105 401 A
+      description: Connecting rod
+      more:
+      - from Engine No. 3 400 000
+      - '049 brown'
+      - 528 grey
+      quantity: '4'
+      type_and_model: 30-, 34 bhp
+      unsure: ''
   disagreements: []
-  confidence: needs checking
-  confidence_reasons:
-  - colour_date_lines
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6867,6 +7223,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-33-12
   edition: vw-tpl-1963-08
   printed_page: 1-33
@@ -6950,10 +7307,19 @@ rows:
         . 049 brown |
         528 grey
       min_conf: 353
+    claude_page:
+      key: '25'
+      part_no: 311 105 401 B
+      description: Connecting rod
+      more:
+      - '049 brown'
+      - 528 grey
+      quantity: '4'
+      type_and_model: 42-, 44 bhp
+      unsure: ''
   disagreements: []
-  confidence: needs checking
-  confidence_reasons:
-  - colour_date_lines
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6961,6 +7327,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-33-13
   edition: vw-tpl-1963-08
   printed_page: 1-33
@@ -6971,7 +7338,7 @@ rows:
   marker:
   part_no: 113 105 425 A
   part_no_norm: 113105425A
-  description: Bolt - Connecting rod
+  description: Bolt – Connecting rod
   quantity: '8'
   applicability:
   applicability_inline: false
@@ -6979,7 +7346,7 @@ rows:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: 25-, 30-, 34-. 42 bhp
+  type_and_model: 25-, 30-, 34-, 42 bhp
   position: ill2-k26
   position_status: suggested
   bbox_px:
@@ -7028,10 +7395,17 @@ rows:
       text: 26 113 105425A Bolt — Connecting rod ........00. 0c eee ee eee 8 25-, 30-, 34, 42 bhp
       continuation:
       min_conf: 352
+    claude_page:
+      key: '26'
+      part_no: 113 105 425 A
+      description: Bolt – Connecting rod
+      more: []
+      quantity: '8'
+      type_and_model: 25-, 30-, 34-, 42 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -7039,6 +7413,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-33-14
   edition: vw-tpl-1963-08
   printed_page: 1-33
@@ -7049,7 +7424,7 @@ rows:
   marker:
   part_no: 113 105 427
   part_no_norm: '113105427'
-  description: Nut, hex. - Connecting rod bolt
+  description: Nut, hex. – Connecting rod bolt
   quantity: '8'
   applicability:
   applicability_inline: false
@@ -7106,6 +7481,14 @@ rows:
       text: 27 113 105 427 ‘Nui, hex. — Connecting rod bolt ............... 8 44 bhp
       continuation:
       min_conf: 352
+    claude_page:
+      key: '27'
+      part_no: 113 105 427
+      description: Nut, hex. – Connecting rod bolt
+      more: []
+      quantity: '8'
+      type_and_model: 44 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7116,6 +7499,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-33-15
   edition: vw-tpl-1963-08
   printed_page: 1-33
@@ -7126,7 +7510,7 @@ rows:
   marker:
   part_no: 311 105 431 A
   part_no_norm: 311105431A
-  description: Bush - Piston pin
+  description: Bush – Piston pin
   quantity: '4'
   applicability:
   applicability_inline: false
@@ -7183,6 +7567,14 @@ rows:
       text: 28° «9311105431 A Bush — Piston pin ................ a 42-,.44 bhp
       continuation:
       min_conf: 361
+    claude_page:
+      key: '28'
+      part_no: 311 105 431 A
+      description: Bush – Piston pin
+      more: []
+      quantity: '4'
+      type_and_model: 42-, 44 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7193,6 +7585,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-33-16
   edition: vw-tpl-1963-08
   printed_page: 1-33
@@ -7203,7 +7596,7 @@ rows:
   marker:
   part_no: 111 105 433
   part_no_norm: '111105433'
-  description: Bush Piston pin
+  description: Bush – Piston pin
   quantity: '4'
   applicability:
   applicability_inline: false
@@ -7260,6 +7653,14 @@ rows:
       text: ": - 111105433. Bush ~ Piston pin .............-. Leet eeeeees 4 —-25-, 30-, 34 bhp"
       continuation:
       min_conf: 38
+    claude_page:
+      key: "–"
+      part_no: 111 105 433
+      description: Bush – Piston pin
+      more: []
+      quantity: '4'
+      type_and_model: 25-, 30-, 34 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7270,6 +7671,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-34-01
   edition: vw-tpl-1963-08
   printed_page: 1-34
@@ -7280,7 +7682,7 @@ rows:
   marker:
   part_no: 111 105 501 A
   part_no_norm: 111105501A
-  description: Bearing No. 1, outer dia. 60.0 mm - Crankshaft
+  description: Bearing No. 1, outer dia. 60.0 mm – Crankshaft
   quantity: '1'
   applicability: up to Engine No. 3 399 999
   applicability_inline: false
@@ -7339,11 +7741,18 @@ rows:
       text: hme 111.105 501 A. Bearing No. 1, outer dia. 60.0 mm — Crankshaft _ 25-, 30 bhp
       continuation: "- up to Engine No. 3 399 999"
       min_conf: 282
-  disagreements:
-  - quantity
-  confidence: needs checking
-  confidence_reasons:
-  - qty_differs
+    claude_page:
+      key: "–"
+      part_no: 111 105 501 A
+      description: Bearing No. 1, outer dia. 60.0 mm – Crankshaft
+      more:
+      - up to Engine No. 3 399 999
+      quantity: '1'
+      type_and_model: 25-, 30 bhp
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -7351,6 +7760,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-34-02
   edition: vw-tpl-1963-08
   printed_page: 1-34
@@ -7361,13 +7771,9 @@ rows:
   marker:
   part_no: 113 105 501
   part_no_norm: '113105501'
-  description: Bearing shell No. 1 and No.
-  quantity:
-  - '4'
-  - '30'
-  applicability: |-
-    outer dia. 60.0 mm - Crankshaft
-    from Engine No. 3 400 000 up lo 3 520 332
+  description: Bearing shell No. 1 and No. 3, outer dia. 60.0 mm – Crankshaft
+  quantity: '4'
+  applicability: from Engine No. 3 400 000 up to 3 520 332
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -7438,12 +7844,18 @@ rows:
         outer dia, 60.0 mm — Crankshaft
         from Engine No. 3 400 000 up to 3 520 332
       min_conf: 288
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - third_reading_decided
+    claude_page:
+      key: "–"
+      part_no: 113 105 501
+      description: Bearing shell No. 1 and No. 3, outer dia. 60.0 mm – Crankshaft
+      more:
+      - from Engine No. 3 400 000 up to 3 520 332
+      quantity: '4'
+      type_and_model: 30 bhp
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -7451,6 +7863,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-34-03
   edition: vw-tpl-1963-08
   printed_page: 1-34
@@ -7461,17 +7874,15 @@ rows:
   marker:
   part_no: 113 105 501 B
   part_no_norm: 113105501B
-  description: Bearing No. 1, outer dia. 65.0 mm - Crankshaft
-  quantity:
-  - '1'
-  - '30'
+  description: Bearing No. 1, outer dia. 65.0 mm – Crankshaft
+  quantity: '1'
   applicability: from Engine No. 3 400 000
   applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: 30-, 34-, 42-. 44 bhp
+  type_and_model: 30-, 34-, 42-, 44 bhp
   position: ill2-k29
   position_status: suggested
   bbox_px:
@@ -7528,13 +7939,18 @@ rows:
         |
         from Engine No. 3 400 000°
       min_conf: 272
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  - third_reading_decided
+    claude_page:
+      key: '29'
+      part_no: 113 105 501 B
+      description: Bearing No. 1, outer dia. 65.0 mm – Crankshaft
+      more:
+      - from Engine No. 3 400 000
+      quantity: '1'
+      type_and_model: 30-, 34-, 42-, 44 bhp
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -7542,6 +7958,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-34-04
   edition: vw-tpl-1963-08
   printed_page: 1-34
@@ -7552,21 +7969,15 @@ rows:
   marker:
   part_no: 111 105 502 A
   part_no_norm: 111105502A
-  description: Bearing shell No. 1, outer dia. 60.0 mm with thicker
-  quantity:
-  - '2'
-  - '25'
-  applicability: |-
-    thrust flange (steel-backed) - Crankshaft
-    up to Engine No. 3 399 999
+  description: Bearing shell No. 1, outer dia. 60.0 mm with thicker thrust flange (steel-backed) – Crankshaft
+  quantity: '2'
+  applicability: up to Engine No. 3 399 999
   applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: |-
-    25-, 30 bhp
-    ··,.,.,.,.~·
+  type_and_model: 25-, 30 bhp
   position: ill2-k29
   position_status: suggested
   bbox_px:
@@ -7633,10 +8044,18 @@ rows:
       text: "~ 111105502A = Bearing shell No. 1, outer dia. 60.0 mm with thicker 2 25-, 30 bhp |"
       continuation: "| thrust up | to Engine flange No. (steel-backed) 3 399 999 ~ Crankshaft | om"
       min_conf: 298
+    claude_page:
+      key: "–"
+      part_no: 111 105 502 A
+      description: Bearing shell No. 1, outer dia. 60.0 mm with thicker thrust flange (steel-backed) – Crankshaft
+      more:
+      - up to Engine No. 3 399 999
+      quantity: '2'
+      type_and_model: 25-, 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -7644,6 +8063,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-34-05
   edition: vw-tpl-1963-08
   printed_page: 1-34
@@ -7654,19 +8074,15 @@ rows:
   marker:
   part_no: 111 105 503 C
   part_no_norm: 111105503C
-  description: Bearing shell No. 1, outer dia 60.5 mm
-  quantity:
-  - '2'
-  - '25'
-  applicability: |-
-    (steel-backed) - Crankshaft
-    up to Engine No. 3 399 999
+  description: Bearing shell No. 1, outer dia 60.5 mm (steel-backed) – Crankshaft
+  quantity: '2'
+  applicability: up to Engine No. 3 399 999
   applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: 15-, 30 bhp
+  type_and_model: 25-, 30 bhp
   position: ill2-k29
   position_status: suggested
   bbox_px:
@@ -7733,10 +8149,18 @@ rows:
         - (steel-backed) — Crankshaft
         up to Engine No. 3 399 999
       min_conf: 293
+    claude_page:
+      key: "–"
+      part_no: 111 105 503 C
+      description: Bearing shell No. 1, outer dia 60.5 mm (steel-backed) – Crankshaft
+      more:
+      - up to Engine No. 3 399 999
+      quantity: '2'
+      type_and_model: 25-, 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -7744,6 +8168,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-34-06
   edition: vw-tpl-1963-08
   printed_page: 1-34
@@ -7754,19 +8179,15 @@ rows:
   marker:
   part_no: 113 105 503 A
   part_no_norm: 113105503A
-  description: Bearing No. 1, outer dia, 65.5 mm with thicker
-  quantity:
-  - '1'
-  - '30'
-  applicability: |-
-    thrust flange ~ Crankshaft
-    from Engine No. 3 400 000
+  description: Bearing No. 1, outer dia. 65.5 mm with thicker thrust flange – Crankshaft
+  quantity: '1'
+  applicability: from Engine No. 3 400 000
   applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: 34-, 42-, 44 bhp
+  type_and_model: 30-, 34-, 42-, 44 bhp
   position: ill2-k29
   position_status: suggested
   bbox_px:
@@ -7831,10 +8252,18 @@ rows:
         thrust flange - Crankshaft
         from Engine No. 3 400 000
       min_conf: 292
+    claude_page:
+      key: "–"
+      part_no: 113 105 503 A
+      description: Bearing No. 1, outer dia. 65.5 mm with thicker thrust flange – Crankshaft
+      more:
+      - from Engine No. 3 400 000
+      quantity: '1'
+      type_and_model: 30-, 34-, 42-, 44 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -7842,6 +8271,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-34-07
   edition: vw-tpl-1963-08
   printed_page: 1-34
@@ -7852,7 +8282,7 @@ rows:
   marker:
   part_no: 113 105 503 D
   part_no_norm: 113105503D
-  description: Bearing No. 1, outer dia. 65.5 mm - Crankshaft
+  description: Bearing No. 1, outer dia. 65.5 mm – Crankshaft
   quantity: '1'
   applicability: from Engine No. 3 400 000
   applicability_inline: false
@@ -7860,7 +8290,7 @@ rows:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: 30-. 34-, 42-, 44 bhp
+  type_and_model: 30-, 34-, 42-, 44 bhp
   position: ill2-k29
   position_status: suggested
   bbox_px:
@@ -7911,6 +8341,15 @@ rows:
       text: "- 113105503D Bearing No. 1, outer dia. 65.5 mm — Crankshaft .e 1 =: 30+, 34-, 42+, 44 bhp"
       continuation: from Engine No. 3 400 000 - .
       min_conf: 289
+    claude_page:
+      key: "–"
+      part_no: 113 105 503 D
+      description: Bearing No. 1, outer dia. 65.5 mm – Crankshaft
+      more:
+      - from Engine No. 3 400 000
+      quantity: '1'
+      type_and_model: 30-, 34-, 42-, 44 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7921,6 +8360,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-34-08
   edition: vw-tpl-1963-08
   printed_page: 1-34
@@ -7931,21 +8371,15 @@ rows:
   marker:
   part_no: 111 105 504 A
   part_no_norm: 111105504A
-  description: Bearing shell No. 1, outer dia. 60.5 mm with
-  quantity:
-  - '1'
-  - '25'
-  applicability: |-
-    thicker thrust flange (steel-backed) - Crankshaft
-    up to Engine No. 3 399 999
+  description: Bearing shell No. 1, outer dia. 60.5 mm with thicker thrust flange (steel-backed) – Crankshaft
+  quantity: '1'
+  applicability: up to Engine No. 3 399 999
   applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: |-
-    25-, 30 bhp
-    ~.
+  type_and_model: 25-, 30 bhp
   position: ill2-k29
   position_status: suggested
   bbox_px:
@@ -8023,10 +8457,18 @@ rows:
         up to Engine No. 3 399 999 =
         NL
       min_conf: 291
+    claude_page:
+      key: "–"
+      part_no: 111 105 504 A
+      description: Bearing shell No. 1, outer dia. 60.5 mm with thicker thrust flange (steel-backed) – Crankshaft
+      more:
+      - up to Engine No. 3 399 999
+      quantity: '1'
+      type_and_model: 25-, 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -8034,6 +8476,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-34-09
   edition: vw-tpl-1963-08
   printed_page: 1-34
@@ -8044,13 +8487,9 @@ rows:
   marker:
   part_no: 111 105 507 A
   part_no_norm: 111105507A
-  description: Bearing No. 1, outer dia. 60.0 mm - Crankshaft
-  quantity:
-  - '1'
-  - '25'
-  applicability: |-
-    (0.25 mm u.s.).
-    up to Engine No. 3 399 999
+  description: Bearing No. 1, outer dia. 60.0 mm – Crankshaft (0.25 mm u.s.)
+  quantity: '1'
+  applicability: up to Engine No. 3 399 999
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -8121,10 +8560,19 @@ rows:
         (0.25 mm u, 5.)
         up to Engine No. 3 399 999
       min_conf: 292
+    claude_page:
+      key: "–"
+      part_no: 111 105 507 A
+      description: Bearing No. 1, outer dia. 60.0 mm – Crankshaft
+      more:
+      - "(0.25 mm u.s.)"
+      - up to Engine No. 3 399 999
+      quantity: '1'
+      type_and_model: 25-, 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -8132,6 +8580,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-34-10
   edition: vw-tpl-1963-08
   printed_page: 1-34
@@ -8142,13 +8591,9 @@ rows:
   marker:
   part_no: 113 105 507
   part_no_norm: '113105507'
-  description: Bearing shell No. 1 and No. 3, outer dia. 60.0 mm
-  quantity:
-  - '4'
-  - '30'
-  applicability: |-
-    Crankshaft (0.25 mm u.s.)
-    from Engine No .. 3 400 000 up to 3 520 332
+  description: Bearing shell No. 1 and No. 3, outer dia. 60.0 mm – Crankshaft (0.25 mm u.s.)
+  quantity: '4'
+  applicability: from Engine No. 3 400 000 up to 3 520 332
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -8227,10 +8672,18 @@ rows:
         from Engine No. 3 400 000 up to 3 520 332 _ 5
         |
       min_conf: 291
+    claude_page:
+      key: "–"
+      part_no: 113 105 507
+      description: Bearing shell No. 1 and No. 3, outer dia. 60.0 mm – Crankshaft (0.25 mm u.s.)
+      more:
+      - from Engine No. 3 400 000 up to 3 520 332
+      quantity: '4'
+      type_and_model: 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -8238,6 +8691,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-34-11
   edition: vw-tpl-1963-08
   printed_page: 1-34
@@ -8248,11 +8702,9 @@ rows:
   marker:
   part_no: 113 105 507 A
   part_no_norm: 113105507A
-  description: Bearing No. 1, outer dia. 65.0 mm - Crankshaft
+  description: Bearing No. 1, outer dia. 65.0 mm – Crankshaft (0.25 mm u.s.)
   quantity: '1'
-  applicability: |-
-    (0.25 mm u.s.)
-    from Engine No. 3 400 000
+  applicability: from Engine No. 3 400 000
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -8321,11 +8773,19 @@ rows:
         (0.25 mm u. 5.)
         from Engine No. 3 400 000
       min_conf: 290
-  disagreements:
-  - quantity
-  confidence: needs checking
-  confidence_reasons:
-  - qty_differs
+    claude_page:
+      key: "–"
+      part_no: 113 105 507 A
+      description: Bearing No. 1, outer dia. 65.0 mm – Crankshaft
+      more:
+      - "(0.25 mm u.s.)"
+      - from Engine No. 3 400 000
+      quantity: '1'
+      type_and_model: 30-, 34-, 42-, 44 bhp
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -8333,6 +8793,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-34-12
   edition: vw-tpl-1963-08
   printed_page: 1-34
@@ -8343,13 +8804,9 @@ rows:
   marker:
   part_no: 111 105 509 C
   part_no_norm: 111105509C
-  description: Bearing shell No. 1, outer dia. 60.5 mm
-  quantity:
-  - '2'
-  - '25'
-  applicability: |-
-    (0.25 mm u.s.) (steel-backed) - Crankshaft .
-    up to Engine No. 3 399 999
+  description: Bearing shell No. 1, outer dia. 60.5 mm (0.25 mm u.s.) (steel-backed) – Crankshaft
+  quantity: '2'
+  applicability: up to Engine No. 3 399 999
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -8422,10 +8879,18 @@ rows:
         (0.25 mm us.) (steel-backed) ~ Crankshatt |
         up to Engine No, 3 399 999
       min_conf: 289
+    claude_page:
+      key: "–"
+      part_no: 111 105 509 C
+      description: Bearing shell No. 1, outer dia. 60.5 mm (0.25 mm u.s.) (steel-backed) – Crankshaft
+      more:
+      - up to Engine No. 3 399 999
+      quantity: '2'
+      type_and_model: 25-, 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -8433,6 +8898,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-35-01
   edition: vw-tpl-1963-08
   printed_page: 1-35
@@ -8443,11 +8909,9 @@ rows:
   marker:
   part_no: 113 105 509 A
   part_no_norm: 113105509A
-  description: Bearing No. 1, .outer dia. 65.5 mm with thicker
+  description: Bearing No. 1, outer dia. 65.5 mm with thicker thrust flange (0.25 mm u.s.) – Crankshaft
   quantity: '1'
-  applicability: |-
-    thrust flange (0.25. mm u.s.) - Crankshaft
-    from Engine No. 3 400 000
+  applicability: from Engine No. 3 400 000
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -8512,6 +8976,15 @@ rows:
       text: 113 105.509 A Bearing No. flange 1, outer dia. 65.5 mm with thicker . 30s, 34-, . 42-,. 44 bhp
       continuation: "-, thrust (0.25. mm u.s.) — Crankshaft ,"
       min_conf: 471
+    claude_page:
+      key: "–"
+      part_no: 113 105 509 A
+      description: Bearing No. 1, outer dia. 65.5 mm with thicker thrust flange (0.25 mm u.s.) – Crankshaft
+      more:
+      - from Engine No. 3 400 000
+      quantity: '1'
+      type_and_model: 30-, 34-, 42-, 44 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8522,6 +8995,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-35-02
   edition: vw-tpl-1963-08
   printed_page: 1-35
@@ -8532,17 +9006,15 @@ rows:
   marker:
   part_no: 113 105 509 D
   part_no_norm: 113105509D
-  description: Bearing No. 1, outer dia. 65.5 mm - Crankshaft
+  description: Bearing No. 1, outer dia. 65.5 mm – Crankshaft (0.25 mm u.s.)
   quantity: '1'
-  applicability: |-
-    (0.25 mm u.s.)
-    from Engine No. 3 400 000
+  applicability: from Engine No. 3 400 000
   applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: 30-, 34-, 42-. 44 bhp
+  type_and_model: 30-, 34-, 42-, 44 bhp
   position: ill2-k29
   position_status: suggested
   bbox_px:
@@ -8605,6 +9077,16 @@ rows:
         | (0.25 mm u.s.) - | a
         from Engine No. 3 400 000
       min_conf: 508
+    claude_page:
+      key: "–"
+      part_no: 113 105 509 D
+      description: Bearing No. 1, outer dia. 65.5 mm – Crankshaft
+      more:
+      - "(0.25 mm u.s.)"
+      - from Engine No. 3 400 000
+      quantity: '1'
+      type_and_model: 30-, 34-, 42-, 44 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8615,6 +9097,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-35-03
   edition: vw-tpl-1963-08
   printed_page: 1-35
@@ -8625,12 +9108,9 @@ rows:
   marker:
   part_no: 111 105 510 A
   part_no_norm: 111105510A
-  description: Bearing shell No. 1, outer dia. 60.5 mm with
+  description: Bearing shell No. 1, outer dia. 60.5 mm with thicker thrust flange (0.25 mm u.s.) (steel-backed) – Crankshaft
   quantity: '2'
-  applicability: |-
-    thicker thrust flange (0.25 mm u.s.)
-    (steel-backed) - Crankshaft
-    up to Engine No. 3 399 999
+  applicability: up to Engine No. 3 399 999
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -8703,6 +9183,15 @@ rows:
         (steel-backed) - Crankshaft
         ~ up to Engine No. 3 399 999
       min_conf: 566
+    claude_page:
+      key: "–"
+      part_no: 111 105 510 A
+      description: Bearing shell No. 1, outer dia. 60.5 mm with thicker thrust flange (0.25 mm u.s.) (steel-backed) – Crankshaft
+      more:
+      - up to Engine No. 3 399 999
+      quantity: '2'
+      type_and_model: 25-, 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8713,6 +9202,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-35-04
   edition: vw-tpl-1963-08
   printed_page: 1-35
@@ -8723,11 +9213,9 @@ rows:
   marker:
   part_no: 111 105 513 A
   part_no_norm: 111105513A
-  description: Bearing No. 1, outer dia. 60.0 mm - Crankshaft
+  description: Bearing No. 1, outer dia. 60.0 mm – Crankshaft (0.50 mm u.s.)
   quantity: '1'
-  applicability: |-
-    (0.50 mm u.s.)
-    ·"-- up to Engine No. 3 399 999
+  applicability: up to Engine No. 3 399 999
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -8790,6 +9278,16 @@ rows:
       text: 111105 513.A Bearing No. us.) 1, outer dia. 60.0 mm — Crankshaft... 1 25-, 30 bhp
       continuation: "(0.50 mm"
       min_conf: 515
+    claude_page:
+      key: "–"
+      part_no: 111 105 513 A
+      description: Bearing No. 1, outer dia. 60.0 mm – Crankshaft
+      more:
+      - "(0.50 mm u.s.)"
+      - up to Engine No. 3 399 999
+      quantity: '1'
+      type_and_model: 25-, 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8800,6 +9298,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-35-05
   edition: vw-tpl-1963-08
   printed_page: 1-35
@@ -8810,11 +9309,9 @@ rows:
   marker:
   part_no: 113 105 513
   part_no_norm: '113105513'
-  description: Bearing shell No. 1 and No. 2, outer dia. 60.0 mm
+  description: Bearing shell No. 1 and No. 2, outer dia. 60.0 mm – Crankshaft (0.50 mm u.s.)
   quantity: '4'
-  applicability: |-
-    Crankshaft (0.50 mm u.s.)
-    from Engine No. 3 400 000 up to 3 520 332
+  applicability: from Engine No. 3 400 000 up to 3 520 332
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -8873,6 +9370,15 @@ rows:
       text: 113 105 513 Bearing shell No. 1 and No. 2, outer dia. 60.0 mm —
       continuation:
       min_conf: 479
+    claude_page:
+      key: "–"
+      part_no: 113 105 513
+      description: Bearing shell No. 1 and No. 2, outer dia. 60.0 mm – Crankshaft (0.50 mm u.s.)
+      more:
+      - from Engine No. 3 400 000 up to 3 520 332
+      quantity: '4'
+      type_and_model: 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8883,7 +9389,8 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
-- id: ill2-1-35-06
+  source: claude_page
+- id: ill2-1-35-07
   edition: vw-tpl-1963-08
   printed_page: 1-35
   pdf_page: 49
@@ -8891,81 +9398,11 @@ rows:
   key:
   key_prefix:
   marker:
-  part_no: '332'
-  part_no_norm: '332'
-  description:
-  quantity:
-  applicability: from Engine No. 3 400 000 up fo 3 520
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill2-k29
-  position_status: suggested
-  bbox_px:
-  - 759
-  - 1418
-  - 2430
-  - 1569
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: '332'
-      description:
-      quantity:
-      applicability: from Engine No. 3 400 000 up fo 3 520
-      applicability_inline: false
-      type_and_model:
-      text: Crankshaft (0.50 mm u.s.) 332
-      continuation: from Engine No. 3 400 000 up fo 3 520
-      min_conf: 880
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: '332'
-      description:
-      quantity:
-      applicability: from Engine No, 3 400 000 up to 3 520
-      applicability_inline: false
-      type_and_model:
-      text: Crankshaft (0.50 mm u.s.) 332
-      continuation: from Engine No, 3 400 000 up to 3 520
-      min_conf: 880
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - only_tesseract
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: '2'
-  cross_edition: not_available
-- id: ill2-1-35-07
-  edition: vw-tpl-1963-08
-  printed_page: 1-35
-  pdf_page: 49
-  row_order: 7
-  key:
-  key_prefix:
-  marker:
   part_no: 113 105 513 A
   part_no_norm: 113105513A
-  description: Bearing No. 1, outer dia; 65.0 mm - Crankshaft
+  description: Bearing No. 1, outer dia. 65.0 mm – Crankshaft (0.50 mm u.s.)
   quantity: '1'
-  applicability: |-
-    (0.50 mm u.s.)
-    from Engine No. 3 400 000
+  applicability: from Engine No. 3 400 000
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -9036,6 +9473,16 @@ rows:
         - from Engine No. 3 400 000
         m
       min_conf: 565
+    claude_page:
+      key: "–"
+      part_no: 113 105 513 A
+      description: Bearing No. 1, outer dia. 65.0 mm – Crankshaft
+      more:
+      - "(0.50 mm u.s.)"
+      - from Engine No. 3 400 000
+      quantity: '1'
+      type_and_model: 30-, 34-, 42-, 44 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9046,21 +9493,20 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-35-08
   edition: vw-tpl-1963-08
   printed_page: 1-35
   pdf_page: 49
-  row_order: 8
+  row_order: 7
   key:
   key_prefix:
   marker:
   part_no: 113 105 515 A
   part_no_norm: 113105515A
-  description: Bearing No. 1, outer dia. 65.5 mm - Crankshaft
+  description: Bearing No. 1, outer dia. 65.5 mm – Crankshaft (0.50 mm u.s.)
   quantity: '1'
-  applicability: |-
-    (0.50 mm u.s.)
-    from Engine No. 3 400 000
+  applicability: from Engine No. 3 400 000
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -9130,6 +9576,16 @@ rows:
         from Engine No. 3 400 000
         |
       min_conf: 479
+    claude_page:
+      key: "–"
+      part_no: 113 105 515 A
+      description: Bearing No. 1, outer dia. 65.5 mm – Crankshaft
+      more:
+      - "(0.50 mm u.s.)"
+      - from Engine No. 3 400 000
+      quantity: '1'
+      type_and_model: 30-, 34-, 42-, 44 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9140,21 +9596,20 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-35-09
   edition: vw-tpl-1963-08
   printed_page: 1-35
   pdf_page: 49
-  row_order: 9
+  row_order: 8
   key:
   key_prefix:
   marker:
   part_no: 111 105 519 A
   part_no_norm: 111105519A
-  description: Bearing~ No. 1, outer dia. 60.0 mm - Crankshaft
+  description: Bearing No. 1, outer dia. 60.0 mm – Crankshaft (0.75 mm u.s.)
   quantity: '1'
-  applicability: |-
-    sO (0.75 mm us.)
-    up to Engine No. 3 399 999
+  applicability: up to Engine No. 3 399 999
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -9225,10 +9680,19 @@ rows:
         sO (0.75 mm us.)
         up to Engine No. 3 399 999
       min_conf: 508
+    claude_page:
+      key: "–"
+      part_no: 111 105 519 A
+      description: Bearing No. 1, outer dia. 60.0 mm – Crankshaft
+      more:
+      - "(0.75 mm u.s.)"
+      - up to Engine No. 3 399 999
+      quantity: '1'
+      type_and_model: 25-, 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9236,21 +9700,20 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-35-10
   edition: vw-tpl-1963-08
   printed_page: 1-35
   pdf_page: 49
-  row_order: 10
+  row_order: 9
   key:
   key_prefix:
   marker:
   part_no: 113 105 519
   part_no_norm: '113105519'
-  description: Bearing shell No. 1 and No. 3, outer dia. 60.0 mm
+  description: Bearing shell No. 1 and No. 3, outer dia. 60.0 mm – Crankshaft (0.75 mm u.s.)
   quantity: '4'
-  applicability: |-
-    Crankshaft (0.75 mm u.s.)
-    from Engine No. 3 400 000 up to 3 520 332
+  applicability: from Engine No. 3 400 000 up to 3 520 332
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -9317,6 +9780,15 @@ rows:
         Crankshaft (0.75 mm u.s.)
         from Engine No. 3 400 000 up. to 3 520 332
       min_conf: 478
+    claude_page:
+      key: "–"
+      part_no: 113 105 519
+      description: Bearing shell No. 1 and No. 3, outer dia. 60.0 mm – Crankshaft (0.75 mm u.s.)
+      more:
+      - from Engine No. 3 400 000 up to 3 520 332
+      quantity: '4'
+      type_and_model: 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9327,21 +9799,20 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-35-11
   edition: vw-tpl-1963-08
   printed_page: 1-35
   pdf_page: 49
-  row_order: 11
+  row_order: 10
   key:
   key_prefix:
   marker:
   part_no: 113 105 519 A
   part_no_norm: 113105519A
-  description: Bearing No. 1, outer dia. 65.0 mm - Crankshaft
+  description: Bearing No. 1, outer dia. 65.0 mm – Crankshaft (0.75 mm u.s.)
   quantity: '1'
-  applicability: |-
-    (0.75 mm u.s.)
-    from Engine No. 3 400 000
+  applicability: from Engine No. 3 400 000
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -9410,6 +9881,16 @@ rows:
         (0.75 mm u.s.) .
         from Engine No. '3 400 000
       min_conf: 578
+    claude_page:
+      key: "–"
+      part_no: 113 105 519 A
+      description: Bearing No. 1, outer dia. 65.0 mm – Crankshaft
+      more:
+      - "(0.75 mm u.s.)"
+      - from Engine No. 3 400 000
+      quantity: '1'
+      type_and_model: 30-, 34-, 42-, 44 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9420,21 +9901,20 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-35-12
   edition: vw-tpl-1963-08
   printed_page: 1-35
   pdf_page: 49
-  row_order: 12
+  row_order: 11
   key:
   key_prefix:
   marker:
   part_no: 111 105 525 A
   part_no_norm: 111105525A
-  description: Bearing No. 1, outer dia. 60.0 mm - Crankshaft
+  description: Bearing No. 1, outer dia. 60.0 mm – Crankshaft (1.00 mm u.s.)
   quantity: '1'
-  applicability: |-
-    (1.00 mm u.s.)
-    up to Engine No. 3 399 999
+  applicability: up to Engine No. 3 399 999
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -9501,6 +9981,16 @@ rows:
         | (1.00 mm u. |
         up to Engine No. 3 399 999
       min_conf: 475
+    claude_page:
+      key: "–"
+      part_no: 111 105 525 A
+      description: Bearing No. 1, outer dia. 60.0 mm – Crankshaft
+      more:
+      - "(1.00 mm u.s.)"
+      - up to Engine No. 3 399 999
+      quantity: '1'
+      type_and_model: 25-, 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9511,21 +10001,20 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-35-13
   edition: vw-tpl-1963-08
   printed_page: 1-35
   pdf_page: 49
-  row_order: 13
+  row_order: 12
   key:
   key_prefix:
   marker:
   part_no: 113 105 525 A
   part_no_norm: 113105525A
-  description: Bearing No. 1, outer dia. 65.0 mm - Crankshaft
+  description: Bearing No. 1, outer dia. 65.0 mm – Crankshaft (1.00 mm u.s.)
   quantity: '1'
-  applicability: |-
-    (1.00 mm u.s.)
-    from Engine No. 3 400 000
+  applicability: from Engine No. 3 400 000
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -9592,6 +10081,16 @@ rows:
         (1,00 mm u. 5.) ,
         _ from Engine No. 3 400 000
       min_conf: 563
+    claude_page:
+      key: "–"
+      part_no: 113 105 525 A
+      description: Bearing No. 1, outer dia. 65.0 mm – Crankshaft
+      more:
+      - "(1.00 mm u.s.)"
+      - from Engine No. 3 400 000
+      quantity: '1'
+      type_and_model: 30-, 34-, 42-, 44 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9602,6 +10101,76 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
+- id: ill2-1-35-06
+  edition: vw-tpl-1963-08
+  printed_page: 1-35
+  pdf_page: 49
+  row_order: 13
+  key:
+  key_prefix:
+  marker:
+  part_no: '332'
+  part_no_norm: '332'
+  description:
+  quantity:
+  applicability: from Engine No. 3 400 000 up fo 3 520
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill2-k29
+  position_status: suggested
+  bbox_px:
+  - 759
+  - 1418
+  - 2430
+  - 1569
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: '332'
+      description:
+      quantity:
+      applicability: from Engine No. 3 400 000 up fo 3 520
+      applicability_inline: false
+      type_and_model:
+      text: Crankshaft (0.50 mm u.s.) 332
+      continuation: from Engine No. 3 400 000 up fo 3 520
+      min_conf: 880
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '332'
+      description:
+      quantity:
+      applicability: from Engine No, 3 400 000 up to 3 520
+      applicability_inline: false
+      type_and_model:
+      text: Crankshaft (0.50 mm u.s.) 332
+      continuation: from Engine No, 3 400 000 up to 3 520
+      min_conf: 880
+  disagreements:
+  - part_no
+  confidence: needs checking
+  confidence_reasons:
+  - only_tesseract
+  - bad_shape
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '1'
+  illustration: '2'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill2-1-36-01
   edition: vw-tpl-1963-08
   printed_page: 1-36
@@ -9612,11 +10181,9 @@ rows:
   marker:
   part_no: 111 105 531 A
   part_no_norm: 111105531A
-  description: Bearing shell No. 2, outer dia. 60.0 mm
+  description: Bearing shell No. 2, outer dia. 60.0 mm – Crankshaft
   quantity: '2'
-  applicability: |-
-    Crankshaft
-    up to Engine No. 3 399 999
+  applicability: up to Engine No. 3 399 999
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -9686,6 +10253,15 @@ rows:
         Crankshaft | |
         up to Engine No. 3 399 999
       min_conf: 277
+    claude_page:
+      key: "–"
+      part_no: 111 105 531 A
+      description: Bearing shell No. 2, outer dia. 60.0 mm – Crankshaft
+      more:
+      - up to Engine No. 3 399 999
+      quantity: '2'
+      type_and_model: 25-, 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9696,6 +10272,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-36-02
   edition: vw-tpl-1963-08
   printed_page: 1-36
@@ -9706,11 +10283,9 @@ rows:
   marker:
   part_no: 113 105 531
   part_no_norm: '113105531'
-  description: Bearing shell No. 2, outer dia. 60.0 mm
+  description: Bearing shell No. 2, outer dia. 60.0 mm – Crankshaft
   quantity: '2'
-  applicability: |-
-    Crankshaft
-    from Engine No. 3 400 000 up to 3 520 332
+  applicability: from Engine No. 3 400 000 up to 3 520 332
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -9783,6 +10358,15 @@ rows:
         Crankshaft :
         from Engine No. 3 400 000 up to 3 520 332
       min_conf: 276
+    claude_page:
+      key: "–"
+      part_no: 113 105 531
+      description: Bearing shell No. 2, outer dia. 60.0 mm – Crankshaft
+      more:
+      - from Engine No. 3 400 000 up to 3 520 332
+      quantity: '2'
+      type_and_model: 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9793,6 +10377,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-36-03
   edition: vw-tpl-1963-08
   printed_page: 1-36
@@ -9803,17 +10388,15 @@ rows:
   marker:
   part_no: 131 105 531
   part_no_norm: '131105531'
-  description: Bearing shell No. 2, outer dia. 65.0 mm
+  description: Bearing shell No. 2, outer dia. 65.0 mm – Crankshaft
   quantity: '2'
-  applicability: |-
-    Crankshaft
-    from Engine No. 3 400 000
+  applicability: from Engine No. 3 400 000
   applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: 30-, 34-, 42-. 44 bh p
+  type_and_model: 30-, 34-, 42-, 44 bhp
   position: ill2-k30
   position_status: suggested
   bbox_px:
@@ -9876,6 +10459,15 @@ rows:
         Crankshaft -
         from Engine No. 3 400 000
       min_conf: 263
+    claude_page:
+      key: '30'
+      part_no: 131 105 531
+      description: Bearing shell No. 2, outer dia. 65.0 mm – Crankshaft
+      more:
+      - from Engine No. 3 400 000
+      quantity: '2'
+      type_and_model: 30-, 34-, 42-, 44 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -9886,6 +10478,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-36-04
   edition: vw-tpl-1963-08
   printed_page: 1-36
@@ -9896,11 +10489,9 @@ rows:
   marker:
   part_no: 111 105 533 A
   part_no_norm: 111105533A
-  description: Bearing shell No. 2, outer dia. 60.5 mm
+  description: Bearing shell No. 2, outer dia. 60.5 mm – Crankshaft
   quantity: '2'
-  applicability: |-
-    oe Crankshaft
-    -up to Engine No. 3 399 999
+  applicability: up to Engine No. 3 399 999
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -9963,10 +10554,18 @@ rows:
         oe Crankshaft
         -up to Engine No. 3 399 999
       min_conf: 276
+    claude_page:
+      key: "–"
+      part_no: 111 105 533 A
+      description: Bearing shell No. 2, outer dia. 60.5 mm – Crankshaft
+      more:
+      - up to Engine No. 3 399 999
+      quantity: '2'
+      type_and_model: 25-, 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -9974,7 +10573,8 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
-- id: ill2-1-36-05
+  source: claude_page
+- id: ill2-1-36-06
   edition: vw-tpl-1963-08
   printed_page: 1-36
   pdf_page: 50
@@ -9982,75 +10582,11 @@ rows:
   key:
   key_prefix:
   marker:
-  part_no: 399 999
-  part_no_norm: '399999'
-  description:
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill2-k30
-  position_status: suggested
-  bbox_px:
-  - 670
-  - 1165
-  - 2421
-  - 1252
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-    tesseract:
-      key: 3
-      key_prefix:
-      marker:
-      part_no: 399 999
-      description:
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: _up to Engine No. 3 399 999°
-      continuation:
-      min_conf: 727
-    key_column:
-      conf: -1
-      cell_px:
-      - 240
-      - 1159
-      - 310
-      - 1258
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - only_tesseract
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: '2'
-  cross_edition: not_available
-- id: ill2-1-36-06
-  edition: vw-tpl-1963-08
-  printed_page: 1-36
-  pdf_page: 50
-  row_order: 6
-  key:
-  key_prefix:
-  marker:
   part_no: 131 105 533
   part_no_norm: '131105533'
-  description: Bearing shell No. 2, outer dia. 65.5 mm
+  description: Bearing shell No. 2, outer dia. 65.5 mm – Crankshaft
   quantity: '2'
-  applicability: |-
-    Crankshaft
-    from Engine No. 3 400 000
+  applicability: from Engine No. 3 400 000
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -10115,6 +10651,15 @@ rows:
       text: "= | _ 131105533 © Bearing Crankshaft shell No. 2, outer dia. 65. 5mm Ss — ....... | 2 30-, 34-, 42-, 44 bhp"
       continuation: from Engine No. 3 400 000
       min_conf: 259
+    claude_page:
+      key: "–"
+      part_no: 131 105 533
+      description: Bearing shell No. 2, outer dia. 65.5 mm – Crankshaft
+      more:
+      - from Engine No. 3 400 000
+      quantity: '2'
+      type_and_model: 30-, 34-, 42-, 44 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10125,21 +10670,20 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-36-07
   edition: vw-tpl-1963-08
   printed_page: 1-36
   pdf_page: 50
-  row_order: 7
+  row_order: 6
   key:
   key_prefix:
   marker:
   part_no: 111 105 537 A
   part_no_norm: 111105537A
-  description: Bearing shell No. 2, outer dia. 60.0 mm
+  description: Bearing shell No. 2, outer dia. 60.0 mm – Crankshaft (0.25 mm u.s.)
   quantity: '2'
-  applicability: |-
-    Crankshaft (0.25 mm u.s.)
-    up to Engine No. 3 399 999
+  applicability: up to Engine No. 3 399 999
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -10210,6 +10754,15 @@ rows:
         Crankshaft (0.25 mm u.s.) :
         up to Engine No. 3 399 999
       min_conf: 276
+    claude_page:
+      key: "–"
+      part_no: 111 105 537 A
+      description: Bearing shell No. 2, outer dia. 60.0 mm – Crankshaft (0.25 mm u.s.)
+      more:
+      - up to Engine No. 3 399 999
+      quantity: '2'
+      type_and_model: 25-, 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10220,21 +10773,20 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-36-08
   edition: vw-tpl-1963-08
   printed_page: 1-36
   pdf_page: 50
-  row_order: 8
+  row_order: 7
   key:
   key_prefix:
   marker:
   part_no: 113 105 537
   part_no_norm: '113105537'
-  description: Bearing shell No. 2, outer dia. 60.0 mm
+  description: Bearing shell No. 2, outer dia. 60.0 mm – Crankshaft (0.25 mm u.s.)
   quantity: '2'
-  applicability: |-
-    Crankshaft (0.25 mm u.s.)
-    from Engine No. 3 400 000 up to 3 520 332
+  applicability: from Engine No. 3 400 000 up to 3 520 332
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -10301,6 +10853,15 @@ rows:
         | Crankshaft (0.25 mm u.s.)
         from Engine No. 3 400000 up to 3 520 332
       min_conf: 275
+    claude_page:
+      key: "–"
+      part_no: 113 105 537
+      description: Bearing shell No. 2, outer dia. 60.0 mm – Crankshaft (0.25 mm u.s.)
+      more:
+      - from Engine No. 3 400 000 up to 3 520 332
+      quantity: '2'
+      type_and_model: 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10311,21 +10872,20 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-36-09
   edition: vw-tpl-1963-08
   printed_page: 1-36
   pdf_page: 50
-  row_order: 9
+  row_order: 8
   key:
   key_prefix:
   marker:
   part_no: 131 105 537
   part_no_norm: '131105537'
-  description: Bearing shell No. 2, outer dia. 65.0 mm
+  description: Bearing shell No. 2, outer dia. 65.0 mm – Crankshaft (0.25 mm u.s.)
   quantity: '2'
-  applicability: |-
-    Crankshaft (0.25 mm u.s.)
-    from Engine No. 3 400 000
+  applicability: from Engine No. 3 400 000
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -10394,6 +10954,15 @@ rows:
         Crankshaft (0.25 mm u.s.) .
         from Engine No. 3 400 000
       min_conf: 277
+    claude_page:
+      key: "–"
+      part_no: 131 105 537
+      description: Bearing shell No. 2, outer dia. 65.0 mm – Crankshaft (0.25 mm u.s.)
+      more:
+      - from Engine No. 3 400 000
+      quantity: '2'
+      type_and_model: 30-, 34-, 42-, 44 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10404,21 +10973,20 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-36-10
   edition: vw-tpl-1963-08
   printed_page: 1-36
   pdf_page: 50
-  row_order: 10
+  row_order: 9
   key:
   key_prefix:
   marker:
   part_no: 111 105 539 A
   part_no_norm: 111105539A
-  description: Bearing shell No. 2, outer dia. 60.5 mm
+  description: Bearing shell No. 2, outer dia. 60.5 mm – Crankshaft (0.25 mm u.s.)
   quantity: '2'
-  applicability: |-
-    Crankshaft (0.25 mm u.s.)
-    up to Engine No. 3 399 999
+  applicability: up to Engine No. 3 399 999
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -10490,6 +11058,15 @@ rows:
         Crankshaft (0.25 mm u.s.) oO .
         up to. Engine No. 3 399 999 . . | : . ar
       min_conf: 291
+    claude_page:
+      key: "–"
+      part_no: 111 105 539 A
+      description: Bearing shell No. 2, outer dia. 60.5 mm – Crankshaft (0.25 mm u.s.)
+      more:
+      - up to Engine No. 3 399 999
+      quantity: '2'
+      type_and_model: 25-, 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10500,21 +11077,20 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-36-11
   edition: vw-tpl-1963-08
   printed_page: 1-36
   pdf_page: 50
-  row_order: 11
+  row_order: 10
   key:
   key_prefix:
   marker:
   part_no: 131 105 539
   part_no_norm: '131105539'
-  description: Bearing shell No. 2, outer dia. 65.5 mm
+  description: Bearing shell No. 2, outer dia. 65.5 mm – Crankshaft (0.25 mm u.s.)
   quantity: '2'
-  applicability: |-
-    Crankshaft (0.25 mm u.s.)
-    from Engine No. 3 400 000
+  applicability: from Engine No. 3 400 000
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -10585,6 +11161,15 @@ rows:
         Crankshaft (0.25 mm us.) .
         from Engine No. 3 400 000
       min_conf: 276
+    claude_page:
+      key: "–"
+      part_no: 131 105 539
+      description: Bearing shell No. 2, outer dia. 65.5 mm – Crankshaft (0.25 mm u.s.)
+      more:
+      - from Engine No. 3 400 000
+      quantity: '2'
+      type_and_model: 30-, 34-, 42-, 44 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10595,21 +11180,20 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-36-12
   edition: vw-tpl-1963-08
   printed_page: 1-36
   pdf_page: 50
-  row_order: 12
+  row_order: 11
   key:
   key_prefix:
   marker:
   part_no: 111 105 543 A
   part_no_norm: 111105543A
-  description: Bearing shell No. 2, outer dia. 60.0 mm
+  description: Bearing shell No. 2, outer dia. 60.0 mm – Crankshaft (0.50 mm u.s.)
   quantity: '2'
-  applicability: |-
-    Crankshaft (0.50 mm u.s.)
-    up to Engine No. 3 399 999
+  applicability: up to Engine No. 3 399 999
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -10680,10 +11264,18 @@ rows:
         Crankshaft (0.50 mm u.s.)
         up to Engine No. 3 399 999
       min_conf: 275
+    claude_page:
+      key: "–"
+      part_no: 111 105 543 A
+      description: Bearing shell No. 2, outer dia. 60.0 mm – Crankshaft (0.50 mm u.s.)
+      more:
+      - up to Engine No. 3 399 999
+      quantity: '2'
+      type_and_model: 25-, 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -10691,21 +11283,20 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-36-13
   edition: vw-tpl-1963-08
   printed_page: 1-36
   pdf_page: 50
-  row_order: 13
+  row_order: 12
   key:
   key_prefix:
   marker:
   part_no: 113 105 543
   part_no_norm: '113105543'
-  description: Bearing shell No. 2, outer dia. 60.0 mm
+  description: Bearing shell No. 2, outer dia. 60.0 mm – Crankshaft (0.50 mm u.s.)
   quantity: '2'
-  applicability: |-
-    Crankshaft (0.50 mm u.s.)
-    from Engine No. 3 400 000 up to 3 520 332
+  applicability: from Engine No. 3 400 000 up to 3 520 332
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -10774,6 +11365,15 @@ rows:
         Crankshaft (0.50 mm u.s.)
         from Engine No. 3 400 000 up to 3 520 332
       min_conf: 275
+    claude_page:
+      key: "–"
+      part_no: 113 105 543
+      description: Bearing shell No. 2, outer dia. 60.0 mm – Crankshaft (0.50 mm u.s.)
+      more:
+      - from Engine No. 3 400 000 up to 3 520 332
+      quantity: '2'
+      type_and_model: 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10784,21 +11384,20 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-36-14
   edition: vw-tpl-1963-08
   printed_page: 1-36
   pdf_page: 50
-  row_order: 14
+  row_order: 13
   key:
   key_prefix:
   marker:
   part_no: 131 105 543
   part_no_norm: '131105543'
-  description: Bearing shell No. 2, outer dia. 65.0 mm
+  description: Bearing shell No. 2, outer dia. 65.0 mm – Crankshaft (0.50 mm u.s.)
   quantity: '2'
-  applicability: |-
-    Crankshaft (0.50 mm u.s.)
-    from Engine No. 3 400 000 ·
+  applicability: from Engine No. 3 400 000
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -10870,6 +11469,15 @@ rows:
         | Crankshaft (0.50 mm u.s.)
         from Engine No. 3 400 000 -
       min_conf: 275
+    claude_page:
+      key: "–"
+      part_no: 131 105 543
+      description: Bearing shell No. 2, outer dia. 65.0 mm – Crankshaft (0.50 mm u.s.)
+      more:
+      - from Engine No. 3 400 000
+      quantity: '2'
+      type_and_model: 30-, 34-, 42-, 44 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10880,6 +11488,70 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
+- id: ill2-1-36-05
+  edition: vw-tpl-1963-08
+  printed_page: 1-36
+  pdf_page: 50
+  row_order: 14
+  key:
+  key_prefix:
+  marker:
+  part_no: 399 999
+  part_no_norm: '399999'
+  description:
+  quantity:
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill2-k30
+  position_status: suggested
+  bbox_px:
+  - 670
+  - 1165
+  - 2421
+  - 1252
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+    tesseract:
+      key: 3
+      key_prefix:
+      marker:
+      part_no: 399 999
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: _up to Engine No. 3 399 999°
+      continuation:
+      min_conf: 727
+    key_column:
+      conf: -1
+      cell_px:
+      - 240
+      - 1159
+      - 310
+      - 1258
+  disagreements:
+  - part_no
+  confidence: needs checking
+  confidence_reasons:
+  - only_tesseract
+  - bad_shape
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '1'
+  illustration: '2'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill2-1-37-01
   edition: vw-tpl-1963-08
   printed_page: 1-37
@@ -10890,11 +11562,9 @@ rows:
   marker:
   part_no: 113 105 545
   part_no_norm: '113105545'
-  description: Bearing shell No. 2, outer dia. 65.5 mm
+  description: Bearing shell No. 2, outer dia. 65.5 mm – Crankshaft (0.50 mm u.s.)
   quantity: '2'
-  applicability: |-
-    Crankshaft (0.50 mm u.s.)
-    from Engine No. 3 400 000
+  applicability: from Engine No. 3 400 000
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -10963,6 +11633,15 @@ rows:
         - Crankshaf# (0.50 mm u.s.)
         fram Engine No. 3 400 000
       min_conf: 354
+    claude_page:
+      key: "–"
+      part_no: 113 105 545
+      description: Bearing shell No. 2, outer dia. 65.5 mm – Crankshaft (0.50 mm u.s.)
+      more:
+      - from Engine No. 3 400 000
+      quantity: '2'
+      type_and_model: 30-, 34-, 42-, 44 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -10973,6 +11652,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-37-02
   edition: vw-tpl-1963-08
   printed_page: 1-37
@@ -10983,11 +11663,9 @@ rows:
   marker:
   part_no: 111 105 549 A
   part_no_norm: 111105549A
-  description: Bearing shell No. 2, outer dia. 60.0 mm
+  description: Bearing shell No. 2, outer dia. 60.0 mm – Crankshaft (0.75 mm u.s.)
   quantity: '2'
-  applicability: |-
-    Crankshaft (0.75 mm u.s.)
-    up to Engine No. 3 399 999
+  applicability: up to Engine No. 3 399 999
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -11054,6 +11732,15 @@ rows:
         Crankshaft (0.75 mm u.s:)
         up to Engine No. 3 399 999
       min_conf: 354
+    claude_page:
+      key: "–"
+      part_no: 111 105 549 A
+      description: Bearing shell No. 2, outer dia. 60.0 mm – Crankshaft (0.75 mm u.s.)
+      more:
+      - up to Engine No. 3 399 999
+      quantity: '2'
+      type_and_model: 25-, 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -11064,6 +11751,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-37-03
   edition: vw-tpl-1963-08
   printed_page: 1-37
@@ -11074,11 +11762,9 @@ rows:
   marker:
   part_no: 113 105 549
   part_no_norm: '113105549'
-  description: Bearing shell No. 2, outer dia. 60.0 mm
+  description: Bearing shell No. 2, outer dia. 60.0 mm – Crankshaft (0.75 mm u.s.)
   quantity: '2'
-  applicability: |-
-    Crankshaft (0.75 mm u.s.)
-    from Engine No. 3 400 000 up to 3 520 332
+  applicability: from Engine No. 3 400 000 up to 3 520 332
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -11141,6 +11827,15 @@ rows:
       text: "~ 113105549 Bearing Crankshaft shell (0.75 No. 2, mm outer u.s.) dia. 60.0 mm — 2 30 bhp"
       continuation: from Engine No. 3 400 000 up to 3 520 332
       min_conf: 354
+    claude_page:
+      key: "–"
+      part_no: 113 105 549
+      description: Bearing shell No. 2, outer dia. 60.0 mm – Crankshaft (0.75 mm u.s.)
+      more:
+      - from Engine No. 3 400 000 up to 3 520 332
+      quantity: '2'
+      type_and_model: 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -11151,6 +11846,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-37-04
   edition: vw-tpl-1963-08
   printed_page: 1-37
@@ -11161,11 +11857,9 @@ rows:
   marker:
   part_no: 131 105 549
   part_no_norm: '131105549'
-  description: Bearing shell No. 2, outer dia. 65.0 mm
+  description: Bearing shell No. 2, outer dia. 65.0 mm – Crankshaft (0.75 mm u.s.)
   quantity: '2'
-  applicability: |-
-    Crankshaft (0.75 mm u.s.)
-    from Engine No. 3 400 000
+  applicability: from Engine No. 3 400 000
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -11237,6 +11931,15 @@ rows:
         Crankshaft (0.75 mm u.s.) | . a
         from Engine No. 3 400 000 | a
       min_conf: 360
+    claude_page:
+      key: "–"
+      part_no: 131 105 549
+      description: Bearing shell No. 2, outer dia. 65.0 mm – Crankshaft (0.75 mm u.s.)
+      more:
+      - from Engine No. 3 400 000
+      quantity: '2'
+      type_and_model: 30-, 34-, 42-, 44 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -11247,6 +11950,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-37-05
   edition: vw-tpl-1963-08
   printed_page: 1-37
@@ -11257,17 +11961,15 @@ rows:
   marker:
   part_no: 111 105 555 A
   part_no_norm: 111105555A
-  description: Bearing shell No. 2, outer· dia. 60.0 mm
+  description: Bearing shell No. 2, outer dia. 60.0 mm – Crankshaft (1.00 mm u.s.)
   quantity: '2'
-  applicability: |-
-    Crankshaft (1.00 mm u.s.)
-    up lo Engine No. 3 399 999
+  applicability: up to Engine No. 3 399 999
   applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: 25-, 30 bhp ·
+  type_and_model: 25-, 30 bhp
   position: ill2-k30
   position_status: suggested
   bbox_px:
@@ -11331,10 +12033,18 @@ rows:
         . Crankshaft (1.00 mm us.) oe
         up to Engine No. 3 399 999 ad
       min_conf: 338
+    claude_page:
+      key: "–"
+      part_no: 111 105 555 A
+      description: Bearing shell No. 2, outer dia. 60.0 mm – Crankshaft (1.00 mm u.s.)
+      more:
+      - up to Engine No. 3 399 999
+      quantity: '2'
+      type_and_model: 25-, 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -11342,6 +12052,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-37-06
   edition: vw-tpl-1963-08
   printed_page: 1-37
@@ -11352,11 +12063,9 @@ rows:
   marker:
   part_no: 131 105 555
   part_no_norm: '131105555'
-  description: Bearing shell No. 2, outer dia. 65.0 mm
+  description: Bearing shell No. 2, outer dia. 65.0 mm – Crankshaft (1.00 mm u.s.)
   quantity: '2'
-  applicability: |-
-    Crankshaft (1.00 mm u.s.)
-    from Engine No. 3 400 000
+  applicability: from Engine No. 3 400 000
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -11419,11 +12128,18 @@ rows:
       text: "— — 131105555 Bearing shell No. 2, outer dia. 65.0 mm—....,.. 2 30-, 34-, 42-, 44 bhp - 2 :"
       continuation:
       min_conf: 356
-  disagreements:
-  - applicability
-  confidence: needs checking
-  confidence_reasons:
-  - applicability_differs
+    claude_page:
+      key: "–"
+      part_no: 131 105 555
+      description: Bearing shell No. 2, outer dia. 65.0 mm – Crankshaft (1.00 mm u.s.)
+      more:
+      - from Engine No. 3 400 000
+      quantity: '2'
+      type_and_model: 30-, 34-, 42-, 44 bhp
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -11431,6 +12147,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-37-07
   edition: vw-tpl-1963-08
   printed_page: 1-37
@@ -11441,9 +12158,9 @@ rows:
   marker:
   part_no: 111 105 561
   part_no_norm: '111105561'
-  description: Bearing No. 3, outer di~. 60.0 mm Crankshaft
+  description: Bearing No. 3, outer dia. 60.0 mm – Crankshaft
   quantity: '1'
-  applicability: up lo Engine No. 3 399 999
+  applicability: up to Engine No. 3 399 999
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -11503,6 +12220,15 @@ rows:
         |
         | up to Engine No. 3 399 999
       min_conf: 349
+    claude_page:
+      key: "–"
+      part_no: 111 105 561
+      description: Bearing No. 3, outer dia. 60.0 mm – Crankshaft
+      more:
+      - up to Engine No. 3 399 999
+      quantity: '1'
+      type_and_model: 25-, 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -11513,6 +12239,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-37-08
   edition: vw-tpl-1963-08
   printed_page: 1-37
@@ -11523,7 +12250,7 @@ rows:
   marker:
   part_no: 113 105 561
   part_no_norm: '113105561'
-  description: Bearing No. 3, outer dia. 65.0 mm - Crankshaft
+  description: Bearing No. 3, outer dia. 65.0 mm – Crankshaft
   quantity: '1'
   applicability: from Engine No. 3 400 000
   applicability_inline: false
@@ -11580,10 +12307,18 @@ rows:
       text: 31. 113 105 561 . Bearing Engine No. 3, outer dia. 65.0 mm — Crankshaft . . 1 30-, 34-, 42-, 44 bhp
       continuation: from No. 3 400 000
       min_conf: 354
+    claude_page:
+      key: '31'
+      part_no: 113 105 561
+      description: Bearing No. 3, outer dia. 65.0 mm – Crankshaft
+      more:
+      - from Engine No. 3 400 000
+      quantity: '1'
+      type_and_model: 30-, 34-, 42-, 44 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -11591,6 +12326,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-37-09
   edition: vw-tpl-1963-08
   printed_page: 1-37
@@ -11601,15 +12337,15 @@ rows:
   marker:
   part_no: 111 105 563
   part_no_norm: '111105563'
-  description: Bearing No. 3, outer dia. 60.5 mm Crankshaft
+  description: Bearing No. 3, outer dia. 60.5 mm – Crankshaft
   quantity: '1'
-  applicability: up lo Engine No. 3 399 999
+  applicability: up to Engine No. 3 399 999
   applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: 25-. 30 bhp
+  type_and_model: 25-, 30 bhp
   position: ill2-k31
   position_status: suggested
   bbox_px:
@@ -11660,6 +12396,15 @@ rows:
       text: "~ 111 105 563 Bearing No. 3, outer dia. 60.5 mm — Crankshaft... 1 25-, 30 bhp"
       continuation: "| up to Engine No. 3 399 999"
       min_conf: 349
+    claude_page:
+      key: "–"
+      part_no: 111 105 563
+      description: Bearing No. 3, outer dia. 60.5 mm – Crankshaft
+      more:
+      - up to Engine No. 3 399 999
+      quantity: '1'
+      type_and_model: 25-, 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -11670,6 +12415,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-37-10
   edition: vw-tpl-1963-08
   printed_page: 1-37
@@ -11680,15 +12426,15 @@ rows:
   marker:
   part_no: 113 105 563
   part_no_norm: '113105563'
-  description: Bearing No. 3, outer di~. 65.5 mm - Crankshaft
+  description: Bearing No. 3, outer dia. 65.5 mm – Crankshaft
   quantity: '1'
-  applicability: "; from Engine No. 3 400 000"
+  applicability: from Engine No. 3 400 000
   applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: 30-, 34-, 42-. 44 bhp
+  type_and_model: 30-, 34-, 42-, 44 bhp
   position: ill2-k31
   position_status: suggested
   bbox_px:
@@ -11739,10 +12485,18 @@ rows:
       text: "- 113 105 563. Bearing No. 3, outer dia. 65.5 mm — Crankshaft .. 1 -30-, 34-, 42-, 44 bhp"
       continuation: "; from Engine No. 3 400 000 :"
       min_conf: 347
+    claude_page:
+      key: "–"
+      part_no: 113 105 563
+      description: Bearing No. 3, outer dia. 65.5 mm – Crankshaft
+      more:
+      - from Engine No. 3 400 000
+      quantity: '1'
+      type_and_model: 30-, 34-, 42-, 44 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -11750,6 +12504,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-37-11
   edition: vw-tpl-1963-08
   printed_page: 1-37
@@ -11760,11 +12515,9 @@ rows:
   marker:
   part_no: 111 105 567
   part_no_norm: '111105567'
-  description: Bearing No. 3, outer dia. 60.0 mm Crankshaft
+  description: Bearing No. 3, outer dia. 60.0 mm – Crankshaft (0.25 mm u.s.)
   quantity: '1'
-  applicability: |-
-    (0.25 mm u.s.)
-    up lo Engine No. 3 399 999
+  applicability: up to Engine No. 3 399 999
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -11830,10 +12583,19 @@ rows:
         se (0.25 mm us.) Ss ra
         up to Engine No. 3399999 OO
       min_conf: 356
+    claude_page:
+      key: "–"
+      part_no: 111 105 567
+      description: Bearing No. 3, outer dia. 60.0 mm – Crankshaft
+      more:
+      - "(0.25 mm u.s.)"
+      - up to Engine No. 3 399 999
+      quantity: '1'
+      type_and_model: 25-, 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -11841,7 +12603,8 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
-- id: ill2-1-37-12
+  source: claude_page
+- id: ill2-1-37-13
   edition: vw-tpl-1963-08
   printed_page: 1-37
   pdf_page: 51
@@ -11849,80 +12612,17 @@ rows:
   key:
   key_prefix:
   marker:
-  part_no: 7 025
-  part_no_norm: '7025'
-  description: mm us.)
-  quantity:
-  applicability: |-
-    up to Engine No. 3 399 999
-    -
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill2-k31
-  position_status: suggested
-  bbox_px:
-  - 567
-  - 2520
-  - 2421
-  - 2660
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 7 025
-      description: mm us.)
-      quantity:
-      applicability: |-
-        up to Engine No. 3 399 999
-        -
-      applicability_inline: false
-      type_and_model:
-      text: 7 ‘(0.25 mm us.)
-      continuation: |-
-        up to Engine No. 3 399 999
-        -
-      min_conf: 607
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - only_tesseract
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: '2'
-  cross_edition: not_available
-- id: ill2-1-37-13
-  edition: vw-tpl-1963-08
-  printed_page: 1-37
-  pdf_page: 51
-  row_order: 13
-  key:
-  key_prefix:
-  marker:
   part_no: 113 105 567
   part_no_norm: '113105567'
-  description: Bearing No. 3, outer dia. 65.0 mm - Crankshaft
+  description: Bearing No. 3, outer dia. 65.0 mm – Crankshaft (0.25 mm u.s.)
   quantity: '1'
-  applicability: |-
-    .
-    SO (0.25 mm us.)
+  applicability: from Engine No. 3 400 000
   applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: 30-, 34-, 42-. 44 bhp
+  type_and_model: 30-, 34-, 42-, 44 bhp
   position: ill2-k31
   position_status: suggested
   bbox_px:
@@ -11981,10 +12681,19 @@ rows:
         .
         SO (0.25 mm us.) |
       min_conf: 7
+    claude_page:
+      key: "–"
+      part_no: 113 105 567
+      description: Bearing No. 3, outer dia. 65.0 mm – Crankshaft
+      more:
+      - "(0.25 mm u.s.)"
+      - from Engine No. 3 400 000
+      quantity: '1'
+      type_and_model: 30-, 34-, 42-, 44 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -11992,11 +12701,170 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
-- id: ill2-1-37-14
+  source: claude_page
+- id: ill2-1-37-15
+  edition: vw-tpl-1963-08
+  printed_page: 1-37
+  pdf_page: 51
+  row_order: 13
+  key:
+  key_prefix:
+  marker:
+  part_no: 111 105 569
+  part_no_norm: '111105569'
+  description: Bearing No. 3, outer dia. 60.5 mm – Crankshaft (0.25 mm u.s.)
+  quantity: '1'
+  applicability: up to Engine No. 3 399 999
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model: 25-, 30 bhp
+  position: ill2-k31
+  position_status: suggested
+  bbox_px:
+  - 306
+  - 2923
+  - 2421
+  - 3101
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 105 569
+      description: Bearing No. 3, outer dia. 60.5 mm Crankshaft ..
+      quantity:
+      applicability: |-
+        (0.25 mm u.s.)
+        up to Engine No. 3 399 999
+      applicability_inline: false
+      type_and_model: 25-, 30 bhp
+      text: 111 105 569 Bearing No. 3, outer dia. 60.5 mm Crankshaft .. 25-, 30 bhp
+      continuation: |-
+        (0.25 mm u.s.)
+        up to Engine No. 3 399 999
+      min_conf: 471
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 105 569
+      description: Bearing No. 3, outer dia. 60.5 mm ~ Crankshaft ..
+      quantity: '1'
+      applicability: |-
+        (0.25 mm u. s.)
+        up to Engine No. 3 399 999
+      applicability_inline: false
+      type_and_model: 25-, 30 bhp
+      text: "~ 111 105 569 Bearing No. 3, outer dia. 60.5 mm ~ Crankshaft .. 1 25-, 30 bhp"
+      continuation: |-
+        (0.25 mm u. s.)
+        up to Engine No. 3 399 999
+      min_conf: 346
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 105 569
+      description: _ Bearing No. uss.) 3, outer dia. 60.5 mm — Crankshaft .-
+      quantity: '1'
+      applicability: "(0.25 up to mm Engine No. 3 399 999"
+      applicability_inline: false
+      type_and_model: 25-, 30 bhp |
+      text: _— . 111 105 569 _ Bearing No. uss.) 3, outer dia. 60.5 mm — Crankshaft .- 1 25-, 30 bhp |
+      continuation: "(0.25 up to mm Engine No. 3 399 999"
+      min_conf: 365
+    claude_page:
+      key: "–"
+      part_no: 111 105 569
+      description: Bearing No. 3, outer dia. 60.5 mm – Crankshaft
+      more:
+      - "(0.25 mm u.s.)"
+      - up to Engine No. 3 399 999
+      quantity: '1'
+      type_and_model: 25-, 30 bhp
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '1'
+  illustration: '2'
+  cross_edition: not_available
+  source: claude_page
+- id: ill2-1-37-12
   edition: vw-tpl-1963-08
   printed_page: 1-37
   pdf_page: 51
   row_order: 14
+  key:
+  key_prefix:
+  marker:
+  part_no: 7 025
+  part_no_norm: '7025'
+  description: mm us.)
+  quantity:
+  applicability: |-
+    up to Engine No. 3 399 999
+    -
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill2-k31
+  position_status: suggested
+  bbox_px:
+  - 567
+  - 2520
+  - 2421
+  - 2660
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 7 025
+      description: mm us.)
+      quantity:
+      applicability: |-
+        up to Engine No. 3 399 999
+        -
+      applicability_inline: false
+      type_and_model:
+      text: 7 ‘(0.25 mm us.)
+      continuation: |-
+        up to Engine No. 3 399 999
+        -
+      min_conf: 607
+  disagreements:
+  - part_no
+  confidence: needs checking
+  confidence_reasons:
+  - only_tesseract
+  - bad_shape
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '1'
+  illustration: '2'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
+- id: ill2-1-37-14
+  edition: vw-tpl-1963-08
+  printed_page: 1-37
+  pdf_page: 51
+  row_order: 15
   key:
   key_prefix:
   marker:
@@ -12067,93 +12935,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
-- id: ill2-1-37-15
-  edition: vw-tpl-1963-08
-  printed_page: 1-37
-  pdf_page: 51
-  row_order: 15
-  key:
-  key_prefix:
-  marker:
-  part_no: 111 105 569
-  part_no_norm: '111105569'
-  description: Bearing No. 3, outer dia. 60.5 mm Crankshaft
-  quantity: '1'
-  applicability: |-
-    (0.25 mm u.s.)
-    up to Engine No. 3 399 999
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: 25-, 30 bhp
-  position: ill2-k31
-  position_status: suggested
-  bbox_px:
-  - 306
-  - 2923
-  - 2421
-  - 3101
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 111 105 569
-      description: Bearing No. 3, outer dia. 60.5 mm Crankshaft ..
-      quantity:
-      applicability: |-
-        (0.25 mm u.s.)
-        up to Engine No. 3 399 999
-      applicability_inline: false
-      type_and_model: 25-, 30 bhp
-      text: 111 105 569 Bearing No. 3, outer dia. 60.5 mm Crankshaft .. 25-, 30 bhp
-      continuation: |-
-        (0.25 mm u.s.)
-        up to Engine No. 3 399 999
-      min_conf: 471
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 111 105 569
-      description: Bearing No. 3, outer dia. 60.5 mm ~ Crankshaft ..
-      quantity: '1'
-      applicability: |-
-        (0.25 mm u. s.)
-        up to Engine No. 3 399 999
-      applicability_inline: false
-      type_and_model: 25-, 30 bhp
-      text: "~ 111 105 569 Bearing No. 3, outer dia. 60.5 mm ~ Crankshaft .. 1 25-, 30 bhp"
-      continuation: |-
-        (0.25 mm u. s.)
-        up to Engine No. 3 399 999
-      min_conf: 346
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: 111 105 569
-      description: _ Bearing No. uss.) 3, outer dia. 60.5 mm — Crankshaft .-
-      quantity: '1'
-      applicability: "(0.25 up to mm Engine No. 3 399 999"
-      applicability_inline: false
-      type_and_model: 25-, 30 bhp |
-      text: _— . 111 105 569 _ Bearing No. uss.) 3, outer dia. 60.5 mm — Crankshaft .- 1 25-, 30 bhp |
-      continuation: "(0.25 up to mm Engine No. 3 399 999"
-      min_conf: 365
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: '2'
-  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill2-1-38-01
   edition: vw-tpl-1963-08
   printed_page: 1-38
@@ -13728,11 +14510,9 @@ rows:
   marker:
   part_no: 111 105 599
   part_no_norm: '111105599'
-  description: Bearing No., 4, outer dia. 50.5 mm - Crankshaft
-  quantity:
-  applicability: |-
-    (0.25 mm u.s.)
-    up to Engine No. 3 399 999
+  description: Bearing No. 4, outer dia. 50.5 mm – Crankshaft (0.25 mm u.s.)
+  quantity: '1'
+  applicability: up to Engine No. 3 399 999
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -13803,6 +14583,16 @@ rows:
         up fo Engine No. 3 399 999 .
         . ».
       min_conf: 476
+    claude_page:
+      key: "–"
+      part_no: 111 105 599
+      description: Bearing No. 4, outer dia. 50.5 mm – Crankshaft
+      more:
+      - "(0.25 mm u.s.)"
+      - up to Engine No. 3 399 999
+      quantity: '1'
+      type_and_model: 25-, 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -13813,6 +14603,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-39-02
   edition: vw-tpl-1963-08
   printed_page: 1-39
@@ -13823,17 +14614,15 @@ rows:
   marker:
   part_no: 113 105 599 A
   part_no_norm: 113105599A
-  description: Bearing No. 4, outer dia. 50.5 mm - Crankshaft
+  description: Bearing No. 4, outer dia. 50.5 mm – Crankshaft (0.25 mm u.s.)
   quantity: '1'
-  applicability: |-
-    (0.25 mm u.s.)
-    from Engine No. 3 400 000
+  applicability: from Engine No. 3 400 000
   applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: 30-, 34-. 42-. 44 bhp
+  type_and_model: 30-, 34-, 42-, 44 bhp
   position: ill2-k32
   position_status: suggested
   bbox_px:
@@ -13890,10 +14679,19 @@ rows:
       text: 113105599A. - Bearing No. 4, outer dia. 50.5 mm — Crankshaft . . 30-, 34-, 42-, 44 bhp
       continuation:
       min_conf: 568
+    claude_page:
+      key: "–"
+      part_no: 113 105 599 A
+      description: Bearing No. 4, outer dia. 50.5 mm – Crankshaft
+      more:
+      - "(0.25 mm u.s.)"
+      - from Engine No. 3 400 000
+      quantity: '1'
+      type_and_model: 30-, 34-, 42-, 44 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -13901,6 +14699,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-39-03
   edition: vw-tpl-1963-08
   printed_page: 1-39
@@ -13911,11 +14710,9 @@ rows:
   marker:
   part_no: 111 105 603
   part_no_norm: '111105603'
-  description: Bearing No. 4, outer dia. 50.0 mm - Crankshaft
+  description: Bearing No. 4, outer dia. 50.0 mm – Crankshaft (0.50 mm u.s.)
   quantity: '1'
-  applicability: |-
-    (0.50 min u.s.)
-    up to Engine No. 3 399 999
+  applicability: up to Engine No. 3 399 999
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -13989,6 +14786,16 @@ rows:
         up fo Engine No. 3 399 999
         ny
       min_conf: 545
+    claude_page:
+      key: "–"
+      part_no: 111 105 603
+      description: Bearing No. 4, outer dia. 50.0 mm – Crankshaft
+      more:
+      - "(0.50 mm u.s.)"
+      - up to Engine No. 3 399 999
+      quantity: '1'
+      type_and_model: 25-, 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -13999,6 +14806,7 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-39-04
   edition: vw-tpl-1963-08
   printed_page: 1-39
@@ -14009,17 +14817,15 @@ rows:
   marker:
   part_no: 113 105 603
   part_no_norm: '113105603'
-  description: Bearing No. 4, outer dia. 50.0 mm - Crankshaft
+  description: Bearing No. 4, outer dia. 50.0 mm – Crankshaft (0.50 mm u.s.)
   quantity: '1'
-  applicability: |-
-    (0.50 mm u.s.)
-    from Engine No. 3 400 000
+  applicability: from Engine No. 3 400 000
   applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: 30-, 34-, 42-, 44 bh p
+  type_and_model: 30-, 34-, 42-, 44 bhp
   position: ill2-k32
   position_status: suggested
   bbox_px:
@@ -14080,6 +14886,16 @@ rows:
         (0.50 mm us.) .
         from Engine No. 3 400 000
       min_conf: 535
+    claude_page:
+      key: "–"
+      part_no: 113 105 603
+      description: Bearing No. 4, outer dia. 50.0 mm – Crankshaft
+      more:
+      - "(0.50 mm u.s.)"
+      - from Engine No. 3 400 000
+      quantity: '1'
+      type_and_model: 30-, 34-, 42-, 44 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -14090,7 +14906,8 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
-- id: ill2-1-39-05
+  source: claude_page
+- id: ill2-1-39-06
   edition: vw-tpl-1963-08
   printed_page: 1-39
   pdf_page: 53
@@ -14100,94 +14917,9 @@ rows:
   marker:
   part_no: 113 105 605
   part_no_norm: '113105605'
-  description: Bearing No. 4, outer dia. 50. 5 mm — Crankshaft
-  quantity:
-  applicability: |-
-    (0.50 mm u.s.)
-    from Engine No. 3 400 000
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: |-
-    , 34+, 42-, 44 bhp
-    :
-  position: ill2-k32
-  position_status: suggested
-  bbox_px:
-  - 419
-  - 1263
-  - 2422
-  - 1458
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 113 105 605
-      description: Bearing No. 4, outer dia. 50. 5 mm — Crankshaft
-      quantity:
-      applicability: |-
-        (0.50 mm u.s.)
-        from Engine No. 3 400 000
-      applicability_inline: false
-      type_and_model: |-
-        , 34+, 42-, 44 bhp
-        :
-      text: 113 105 605 Bearing No. 4, outer dia. 50. 5 mm — Crankshaft , 34+, 42-, 44 bhp
-      continuation: |-
-        (0.50 mm u.s.) :
-        from Engine No. 3 400 000
-      min_conf: 476
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: 113 105 605
-      description: Bearing No. 4, outer dia. 50. 5 mm — Crankshaft
-      quantity:
-      applicability: |-
-        (0.50 mm u.s.)
-        from Engine No. 3 400 000
-      applicability_inline: false
-      type_and_model: |-
-        30-, 34-, 42-, 44 bhp
-        :
-      text: 113 105 605 Bearing No. 4, outer dia. 50. 5 mm — Crankshaft 30-, 34-, 42-, 44 bhp
-      continuation: |-
-        |
-        (0.50 mm u.s.) :
-        from Engine No. 3 400 000
-      min_conf: 476
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons:
-  - two_of_three_readings
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: '2'
-  cross_edition: not_available
-- id: ill2-1-39-06
-  edition: vw-tpl-1963-08
-  printed_page: 1-39
-  pdf_page: 53
-  row_order: 6
-  key:
-  key_prefix:
-  marker:
-  part_no: 113 105 605
-  part_no_norm: '113105605'
-  description: Bearing No. 4, outer dia. 50.5 mm - Crankshaft
+  description: Bearing No. 4, outer dia. 50.5 mm – Crankshaft (0.50 mm u.s.)
   quantity: '1'
-  applicability: |-
-    (0.50 mm u:s.)
-    from Engine No. 3 400 000
+  applicability: from Engine No. 3 400 000
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -14221,10 +14953,19 @@ rows:
         from Engine No. 3 400 000
       min_conf: 104
     tesseract:
+    claude_page:
+      key: "–"
+      part_no: 113 105 605
+      description: Bearing No. 4, outer dia. 50.5 mm – Crankshaft
+      more:
+      - "(0.50 mm u.s.)"
+      - from Engine No. 3 400 000
+      quantity: '1'
+      type_and_model: 30-, 34-, 42-, 44 bhp
+      unsure: ''
   disagreements: []
-  confidence: needs checking
-  confidence_reasons:
-  - only_text_layer
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -14232,21 +14973,20 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-39-07
   edition: vw-tpl-1963-08
   printed_page: 1-39
   pdf_page: 53
-  row_order: 7
+  row_order: 6
   key:
   key_prefix:
   marker:
   part_no: 111 105 609
   part_no_norm: '111105609'
-  description: Bearing No. 4, outer dia. 50.0 mm - Crankshaft
+  description: Bearing No. 4, outer dia. 50.0 mm – Crankshaft (0.75 mm u.s.)
   quantity: '1'
-  applicability: |-
-    (0.75 mm u.s.)
-    up to Engine No. 3 399 999
+  applicability: up to Engine No. 3 399 999
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -14313,6 +15053,16 @@ rows:
         (0.75 mm u.s.)
         up to Engine No. 3 399 999
       min_conf: 544
+    claude_page:
+      key: "–"
+      part_no: 111 105 609
+      description: Bearing No. 4, outer dia. 50.0 mm – Crankshaft
+      more:
+      - "(0.75 mm u.s.)"
+      - up to Engine No. 3 399 999
+      quantity: '1'
+      type_and_model: 25-, 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -14323,22 +15073,20 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-39-08
   edition: vw-tpl-1963-08
   printed_page: 1-39
   pdf_page: 53
-  row_order: 8
+  row_order: 7
   key:
   key_prefix:
   marker:
   part_no: 113 105 609
   part_no_norm: '113105609'
-  description: Bearing No. 4, outer dia. 50.0 mm - Crankshaft
+  description: Bearing No. 4, outer dia. 50.0 mm – Crankshaft (0.75 mm u.s.)
   quantity: '1'
-  applicability: |-
-    (0.75 mm u.s.)
-    from. Engine No. 3 400 000
-    t' '·
+  applicability: from Engine No. 3 400 000
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -14407,6 +15155,16 @@ rows:
         (0.75 mm u.s.)
         from Engine No. 3 400 000
       min_conf: 430
+    claude_page:
+      key: "–"
+      part_no: 113 105 609
+      description: Bearing No. 4, outer dia. 50.0 mm – Crankshaft
+      more:
+      - "(0.75 mm u.s.)"
+      - from Engine No. 3 400 000
+      quantity: '1'
+      type_and_model: 30-, 34-, 42-, 44 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -14417,21 +15175,20 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-39-09
   edition: vw-tpl-1963-08
   printed_page: 1-39
   pdf_page: 53
-  row_order: 9
+  row_order: 8
   key:
   key_prefix:
   marker:
   part_no: 111 105 615
   part_no_norm: '111105615'
-  description: Bearing No. 4, outer dia. 50.0 mm - Crankshaft
+  description: Bearing No. 4, outer dia. 50.0 mm – Crankshaft (1.00 mm u.s.)
   quantity: '1'
-  applicability: |-
-    (1.00 mm u.s.)
-    up to Engine No. 3 399 999
+  applicability: up to Engine No. 3 399 999
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -14494,6 +15251,16 @@ rows:
       text: 111105615 Bearing No. 4, outer dia. 50.0 mm — Crankshaft .. 25-, 30 bhp
       continuation: up (1.00 fo mm Engine us.) No. 3 399 999
       min_conf: 544
+    claude_page:
+      key: "–"
+      part_no: 111 105 615
+      description: Bearing No. 4, outer dia. 50.0 mm – Crankshaft
+      more:
+      - "(1.00 mm u.s.)"
+      - up to Engine No. 3 399 999
+      quantity: '1'
+      type_and_model: 25-, 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -14504,21 +15271,20 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-39-10
   edition: vw-tpl-1963-08
   printed_page: 1-39
   pdf_page: 53
-  row_order: 10
+  row_order: 9
   key:
   key_prefix:
   marker:
   part_no: 113 105 615
   part_no_norm: '113105615'
-  description: Bearing No. 4, outer dia. 50.0 mm - Crankshaft
-  quantity:
-  applicability: |-
-    (1.00 mm u.s.)
-    . from Engine No. 3 400 000
+  description: Bearing No. 4, outer dia. 50.0 mm – Crankshaft (1.00 mm u.s.)
+  quantity: '1'
+  applicability: from Engine No. 3 400 000
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -14586,6 +15352,16 @@ rows:
         _ from Engine No. 3 400 000
         |
       min_conf: 542
+    claude_page:
+      key: "–"
+      part_no: 113 105 615
+      description: Bearing No. 4, outer dia. 50.0 mm – Crankshaft
+      more:
+      - "(1.00 mm u.s.)"
+      - from Engine No. 3 400 000
+      quantity: '1'
+      type_and_model: 30-, 34-, 42-, 44 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -14596,17 +15372,18 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-39-11
   edition: vw-tpl-1963-08
   printed_page: 1-39
   pdf_page: 53
-  row_order: 11
+  row_order: 10
   key:
   key_prefix:
   marker:
   part_no: 111 105 701 A
   part_no_norm: 111105701A
-  description: Bearing shell - Connecting rod
+  description: Bearing shell – Connecting rod
   quantity: '8'
   applicability: up to Engine No. 3 399 999
   applicability_inline: false
@@ -14663,6 +15440,15 @@ rows:
       text: 111105701 A = Bearing shell —- Connecting rod ............. 25-, 30 bhp
       continuation: up to Engine No. 3 399 999
       min_conf: 537
+    claude_page:
+      key: "–"
+      part_no: 111 105 701 A
+      description: Bearing shell – Connecting rod
+      more:
+      - up to Engine No. 3 399 999
+      quantity: '8'
+      type_and_model: 25-, 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -14673,17 +15459,18 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-39-12
   edition: vw-tpl-1963-08
   printed_page: 1-39
   pdf_page: 53
-  row_order: 12
+  row_order: 11
   key: 33
   key_prefix:
   marker:
   part_no: 113 105 701
   part_no_norm: '113105701'
-  description: Bearing shell - Connecting rod
+  description: Bearing shell – Connecting rod
   quantity: '8'
   applicability: from Engine No. 3 400 000
   applicability_inline: false
@@ -14740,6 +15527,15 @@ rows:
       text: 113 105 701 Bearing shell ~ Connecting rod ............. 30-, 34-, 42-, 44 bhp
       continuation: from Engine No. 3 400 000
       min_conf: 473
+    claude_page:
+      key: '33'
+      part_no: 113 105 701
+      description: Bearing shell – Connecting rod
+      more:
+      - from Engine No. 3 400 000
+      quantity: '8'
+      type_and_model: 30-, 34-, 42-, 44 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -14750,17 +15546,18 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-39-13
   edition: vw-tpl-1963-08
   printed_page: 1-39
   pdf_page: 53
-  row_order: 13
+  row_order: 12
   key:
   key_prefix:
   marker:
   part_no: 111 105 707 A
   part_no_norm: 111105707A
-  description: Bearing shell (0.25 mm u.s.) - Connecting rod
+  description: Bearing shell (0.25 mm u.s.) – Connecting rod
   quantity: '8'
   applicability: up to Engine No. 3 399 999
   applicability_inline: false
@@ -14817,6 +15614,15 @@ rows:
       text: 111105707 A ~ Bearing shell (0. 25 mm u.s.) ~ Connecting rod 25-, 30 | bhp
       continuation: "-up fo Engine No. 3 399.999."
       min_conf: 537
+    claude_page:
+      key: "–"
+      part_no: 111 105 707 A
+      description: Bearing shell (0.25 mm u.s.) – Connecting rod
+      more:
+      - up to Engine No. 3 399 999
+      quantity: '8'
+      type_and_model: 25-, 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -14827,19 +15633,20 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-39-14
   edition: vw-tpl-1963-08
   printed_page: 1-39
   pdf_page: 53
-  row_order: 14
+  row_order: 13
   key:
   key_prefix:
   marker:
   part_no: 113 105 707
   part_no_norm: '113105707'
-  description: Bearing shell (0.25 mm u.s.) — Connecting rod
+  description: Bearing shell (0.25 mm u.s.) – Connecting rod
   quantity: '8'
-  applicability: from Engine No, 3 400 000
+  applicability: from Engine No. 3 400 000
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -14901,10 +15708,18 @@ rows:
       - 2783
       - 383
       - 2884
+    claude_page:
+      key: "–"
+      part_no: 113 105 707
+      description: Bearing shell (0.25 mm u.s.) – Connecting rod
+      more:
+      - from Engine No. 3 400 000
+      quantity: '8'
+      type_and_model: 30-, 34-, 42-, 44 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -14912,17 +15727,18 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
 - id: ill2-1-39-15
   edition: vw-tpl-1963-08
   printed_page: 1-39
   pdf_page: 53
-  row_order: 15
+  row_order: 14
   key:
   key_prefix:
   marker:
   part_no: 111 105 713 A
   part_no_norm: 111105713A
-  description: Bearing shell (0.50 mm u.s.) - Connecting rod
+  description: Bearing shell (0.50 mm u.s.) – Connecting rod
   quantity: '8'
   applicability: up to Engine No. 3 399 999
   applicability_inline: false
@@ -14979,6 +15795,15 @@ rows:
       text: 111105713 A Bearing shell (0.50 mm u.s.) — Connecting rod | 25-, 30 bhp
       continuation:
       min_conf: 538
+    claude_page:
+      key: "–"
+      part_no: 111 105 713 A
+      description: Bearing shell (0.50 mm u.s.) – Connecting rod
+      more:
+      - up to Engine No. 3 399 999
+      quantity: '8'
+      type_and_model: 25-, 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -14989,6 +15814,91 @@ rows:
   main_group: '1'
   illustration: '2'
   cross_edition: not_available
+  source: claude_page
+- id: ill2-1-39-05
+  edition: vw-tpl-1963-08
+  printed_page: 1-39
+  pdf_page: 53
+  row_order: 15
+  key:
+  key_prefix:
+  marker:
+  part_no: 113 105 605
+  part_no_norm: '113105605'
+  description: Bearing No. 4, outer dia. 50. 5 mm — Crankshaft
+  quantity:
+  applicability: |-
+    (0.50 mm u.s.)
+    from Engine No. 3 400 000
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model: |-
+    , 34+, 42-, 44 bhp
+    :
+  position: ill2-k33
+  position_status: suggested
+  bbox_px:
+  - 419
+  - 1263
+  - 2422
+  - 1458
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 105 605
+      description: Bearing No. 4, outer dia. 50. 5 mm — Crankshaft
+      quantity:
+      applicability: |-
+        (0.50 mm u.s.)
+        from Engine No. 3 400 000
+      applicability_inline: false
+      type_and_model: |-
+        , 34+, 42-, 44 bhp
+        :
+      text: 113 105 605 Bearing No. 4, outer dia. 50. 5 mm — Crankshaft , 34+, 42-, 44 bhp
+      continuation: |-
+        (0.50 mm u.s.) :
+        from Engine No. 3 400 000
+      min_conf: 476
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 105 605
+      description: Bearing No. 4, outer dia. 50. 5 mm — Crankshaft
+      quantity:
+      applicability: |-
+        (0.50 mm u.s.)
+        from Engine No. 3 400 000
+      applicability_inline: false
+      type_and_model: |-
+        30-, 34-, 42-, 44 bhp
+        :
+      text: 113 105 605 Bearing No. 4, outer dia. 50. 5 mm — Crankshaft 30-, 34-, 42-, 44 bhp
+      continuation: |-
+        |
+        (0.50 mm u.s.) :
+        from Engine No. 3 400 000
+      min_conf: 476
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons:
+  - two_of_three_readings
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '1'
+  illustration: '2'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill2-1-40-01
   edition: vw-tpl-1963-08
   printed_page: 1-40

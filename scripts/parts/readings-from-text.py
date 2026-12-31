@@ -21,7 +21,7 @@ q = lambda s: '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
 page = None
 def save():
     if not page: return
-    L = [f"page: {page['n']}", f"footer_page: {q(page['pp'])}", f"footer_illustration: {q(page['ill'])}", "rows:"]
+    L = [f"page: {page['n']}", f"footer_page: {q(page['pp'])}", f"footer_illustration: {q(page['ill'])}", "rows:" if page["rows"] else "rows: []"]
     for r in page["rows"]:
         if "heading" in r:
             L.append(f"  - heading: {q(r['heading'])}"); continue

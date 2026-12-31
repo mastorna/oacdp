@@ -42,3 +42,5 @@ scripts replace it for new pages, and can be run as often as you like:
 the page". A limit printed only in a section heading ("DIFFERENTIAL up to
 Chassis No. 469 505") is kept as a heading here and is not yet on the rows.
 
+All 471 list pages outside the brakes illustration (32) are read this way. A
+page without parts, such as the contents page S-1, has `rows: []`.

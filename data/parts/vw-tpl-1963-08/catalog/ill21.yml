@@ -203,19 +203,18 @@ rows:
   marker:
   part_no: 211 201 055
   part_no_norm: '211201055'
-  description: Fuel tank with filler cap 80 mm dia
+  description: Fuel tank with filler cap 80 mm dia.
   quantity: '1'
-  applicability: up to Chassis No. 20 117 901
+  applicability: up to Chassis No. 20 – 117 901
   applicability_inline: false
   chassis_from:
   chassis_to:
-    printed: 20 117 901
-    seq:
-    format: 8-digit
-    note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
+    printed: 20 – 117 901
+    seq: 117901
+    format: 20-NNN NNN
   chassis_ranges:
   option_codes: []
-  type_and_model: 211-244
+  type_and_model: 211–244
   position: ill21-k1
   position_status: suggested
   bbox_px:
@@ -266,6 +265,15 @@ rows:
       text: 211 201 055 Fuel fank with filler cap 80 mm dia. ....
       continuation: up to Chassis No. 20 — 117 901 |
       min_conf: 500
+    claude_page:
+      key: '1'
+      part_no: 211 201 055
+      description: Fuel tank with filler cap 80 mm dia.
+      more:
+      - up to Chassis No. 20 – 117 901
+      quantity: '1'
+      type_and_model: 211–244
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -276,6 +284,7 @@ rows:
   main_group: '2'
   illustration: '21'
   cross_edition: not_available
+  source: claude_page
 - id: ill21-2-5-02
   edition: vw-tpl-1963-08
   printed_page: 2-5
@@ -286,18 +295,18 @@ rows:
   marker:
   part_no: 211 201 055 B
   part_no_norm: 211201055B
-  description: Fuel tank with filler cap 60 mm dia
+  description: Fuel tank with filler cap 60 mm dia.
   quantity: '1'
-  applicability: from Chassis No. 20 - 117 902
+  applicability: from Chassis No. 20 – 117 902
   applicability_inline: false
   chassis_from:
-    printed: 20 - 117 902
+    printed: 20 – 117 902
     seq: 117902
     format: 20-NNN NNN
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: Loe a
+  type_and_model:
   position: ill21-k2
   position_status: suggested
   bbox_px:
@@ -346,10 +355,18 @@ rows:
       text: 211 201055B = Fuel tank with filler cap 60 mm dia. ....
       continuation: a from Chassis No. 20-117902
       min_conf: 499
+    claude_page:
+      key: '2'
+      part_no: 211 201 055 B
+      description: Fuel tank with filler cap 60 mm dia.
+      more:
+      - from Chassis No. 20 – 117 902
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -357,7 +374,8 @@ rows:
   main_group: '2'
   illustration: '21'
   cross_edition: not_available
-- id: ill21-2-5-03
+  source: claude_page
+- id: ill21-2-5-04
   edition: vw-tpl-1963-08
   printed_page: 2-5
   pdf_page: 185
@@ -365,82 +383,20 @@ rows:
   key:
   key_prefix:
   marker:
-  part_no: 117 902
-  part_no_norm: '117902'
-  description:
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: "°"
-  position: ill21-k2
-  position_status: suggested
-  bbox_px:
-  - 597
-  - 892
-  - 2426
-  - 988
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-    tesseract:
-      key: 20
-      key_prefix:
-      marker:
-      part_no: 117 902
-      description:
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model: "°"
-      text: oO from Chassis No, 20 — 117 902 °
-      continuation:
-      min_conf: 669
-    key_column:
-      conf: -1
-      cell_px:
-      - 330
-      - 886
-      - 403
-      - 987
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - only_tesseract
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '2'
-  illustration: '21'
-  cross_edition: not_available
-- id: ill21-2-5-04
-  edition: vw-tpl-1963-08
-  printed_page: 2-5
-  pdf_page: 185
-  row_order: 4
-  key:
-  key_prefix:
-  marker:
   part_no: 261 201 055
   part_no_norm: '261201055'
-  description: Fuel tank with filler cap 80 mm dia
+  description: Fuel tank with filler cap 80 mm dia.
   quantity: '1'
-  applicability: up to Chassis No. 20 - 117 901
+  applicability: up to Chassis No. 20 – 117 901
   applicability_inline: false
   chassis_from:
   chassis_to:
-    printed: 20 - 117 901
+    printed: 20 – 117 901
     seq: 117901
     format: 20-NNN NNN
   chassis_ranges:
   option_codes: []
-  type_and_model: '261,263'
+  type_and_model: 261, 263
   position: ill21-k2
   position_status: suggested
   bbox_px:
@@ -493,6 +449,15 @@ rows:
         ‘Up to Chassis No. 20 - 117 901
         me
       min_conf: 497
+    claude_page:
+      key: "–"
+      part_no: 261 201 055
+      description: Fuel tank with filler cap 80 mm dia.
+      more:
+      - up to Chassis No. 20 – 117 901
+      quantity: '1'
+      type_and_model: 261, 263
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -503,17 +468,18 @@ rows:
   main_group: '2'
   illustration: '21'
   cross_edition: not_available
+  source: claude_page
 - id: ill21-2-5-05
   edition: vw-tpl-1963-08
   printed_page: 2-5
   pdf_page: 185
-  row_order: 5
+  row_order: 4
   key:
   key_prefix:
   marker:
   part_no: 211 201 145
   part_no_norm: '211201145'
-  description: Ring, threaded - Fuel gauge (tank unit)
+  description: Ring, threaded – Fuel gauge (tank unit)
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -570,10 +536,17 @@ rows:
       text: 211-201 145° ‘Ring, threaded ~ Fuel gauge (tank unit)
       continuation:
       min_conf: 517
+    claude_page:
+      key: "–"
+      part_no: 211 201 145
+      description: Ring, threaded – Fuel gauge (tank unit)
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -581,17 +554,18 @@ rows:
   main_group: '2'
   illustration: '21'
   cross_edition: not_available
+  source: claude_page
 - id: ill21-2-5-06
   edition: vw-tpl-1963-08
   printed_page: 2-5
   pdf_page: 185
-  row_order: 6
+  row_order: 5
   key: 3
   key_prefix:
   marker:
   part_no: 211 201 195
   part_no_norm: '211201195'
-  description: Gasket - Fuel tank
+  description: Gasket – Fuel tank
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -648,6 +622,14 @@ rows:
       text: 211 201195 | Gasket — Fuel tank .............0004
       continuation:
       min_conf: 495
+    claude_page:
+      key: '3'
+      part_no: 211 201 195
+      description: Gasket – Fuel tank
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -658,11 +640,12 @@ rows:
   main_group: '2'
   illustration: '21'
   cross_edition: not_available
+  source: claude_page
 - id: ill21-2-5-07
   edition: vw-tpl-1963-08
   printed_page: 2-5
   pdf_page: 185
-  row_order: 7
+  row_order: 6
   key: 4
   key_prefix:
   marker:
@@ -671,7 +654,7 @@ rows:
   description: Feed pipe
   quantity: '1'
   applicability: from Chassis No. 802 986
-  applicability_inline: true
+  applicability_inline: false
   chassis_from:
     printed: 802 986
     seq: 802986
@@ -679,7 +662,7 @@ rows:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: 211-264
+  type_and_model: 211–264
   position: ill21-k4
   position_status: suggested
   bbox_px:
@@ -728,6 +711,15 @@ rows:
       text: 311201221 Feed pipe from Chassis No. 802 986 . 1 211-264
       continuation:
       min_conf: 561
+    claude_page:
+      key: '4'
+      part_no: 311 201 221
+      description: Feed pipe
+      more:
+      - from Chassis No. 802 986
+      quantity: '1'
+      type_and_model: 211–264
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -738,17 +730,18 @@ rows:
   main_group: '2'
   illustration: '21'
   cross_edition: not_available
+  source: claude_page
 - id: ill21-2-5-08
   edition: vw-tpl-1963-08
   printed_page: 2-5
   pdf_page: 185
-  row_order: 8
+  row_order: 7
   key: 5
   key_prefix:
   marker:
   part_no: 311 201 231 A
   part_no_norm: 311201231A
-  description: Nut - Feed pipe
+  description: Nut – Feed pipe
   quantity: '1'
   applicability: from Chassis No. 802 986
   applicability_inline: false
@@ -759,7 +752,7 @@ rows:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: 211-264
+  type_and_model: 211–264
   position: ill21-k5
   position_status: suggested
   bbox_px:
@@ -808,6 +801,15 @@ rows:
       text: 311201 —_ 231A — Nut - Feed pipe .............-
       continuation: from Chassis No. 802 986
       min_conf: 520
+    claude_page:
+      key: '5'
+      part_no: 311 201 231 A
+      description: Nut – Feed pipe
+      more:
+      - from Chassis No. 802 986
+      quantity: '1'
+      type_and_model: 211–264
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -818,19 +820,20 @@ rows:
   main_group: '2'
   illustration: '21'
   cross_edition: not_available
+  source: claude_page
 - id: ill21-2-5-09
   edition: vw-tpl-1963-08
   printed_page: 2-5
   pdf_page: 185
-  row_order: 9
+  row_order: 8
   key: 6
   key_prefix:
   marker:
   part_no: 311 201 235
   part_no_norm: '311201235'
-  description: Gasket - Feed pipe
+  description: Gasket – Feed pipe
   quantity: '1'
-  applicability: "· from Chassis No. 802 986"
+  applicability: from Chassis No. 802 986
   applicability_inline: false
   chassis_from:
     printed: 802 986
@@ -839,7 +842,7 @@ rows:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: 211-264
+  type_and_model: 211–264
   position: ill21-k6
   position_status: suggested
   bbox_px:
@@ -888,6 +891,15 @@ rows:
       text: 311 201 235 Gasket ~ Feed pipe .........-.
       continuation: "‘from Chassis No. 802 986"
       min_conf: 493
+    claude_page:
+      key: '6'
+      part_no: 311 201 235
+      description: Gasket – Feed pipe
+      more:
+      - from Chassis No. 802 986
+      quantity: '1'
+      type_and_model: 211–264
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -898,24 +910,23 @@ rows:
   main_group: '2'
   illustration: '21'
   cross_edition: not_available
+  source: claude_page
 - id: ill21-2-5-10
   edition: vw-tpl-1963-08
   printed_page: 2-5
   pdf_page: 185
-  row_order: 10
+  row_order: 9
   key: 7
   key_prefix:
   marker:
   part_no: 211 201 255
   part_no_norm: '211201255'
-  description: Gasket - Fuel tank filler
+  description: Gasket – Fuel tank filler
   quantity: '1'
-  applicability: |-
-    \,_, from Chassis No. 20 - 117 902
-    ,
+  applicability: from Chassis No. 20 – 117 902
   applicability_inline: false
   chassis_from:
-    printed: 20 - 117 902
+    printed: 20 – 117 902
     seq: 117902
     format: 20-NNN NNN
   chassis_to:
@@ -982,6 +993,15 @@ rows:
         from Chassis No. 20 ~ 117 902 |
         4
       min_conf: 488
+    claude_page:
+      key: '7'
+      part_no: 211 201 255
+      description: Gasket – Fuel tank filler
+      more:
+      - from Chassis No. 20 – 117 902
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -992,17 +1012,18 @@ rows:
   main_group: '2'
   illustration: '21'
   cross_edition: not_available
+  source: claude_page
 - id: ill21-2-5-11
   edition: vw-tpl-1963-08
   printed_page: 2-5
   pdf_page: 185
-  row_order: 11
+  row_order: 10
   key:
   key_prefix:
   marker:
   part_no: 111 201 551
   part_no_norm: '111201551'
-  description: Filler cap 100 mm dia
+  description: Filler cap 100 mm dia.
   quantity: '1'
   applicability: up to Chassis No. 20 030 867
   applicability_inline: false
@@ -1014,7 +1035,7 @@ rows:
     note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
   chassis_ranges:
   option_codes: []
-  type_and_model: 211-244
+  type_and_model: 211–244
   position: ill21-k7
   position_status: suggested
   bbox_px:
@@ -1067,10 +1088,18 @@ rows:
       text: 111201551 Filler cap 100 mm dia. .........
       continuation: "| ‘up to Chassis No. 20 030 867"
       min_conf: 546
+    claude_page:
+      key: "–"
+      part_no: 111 201 551
+      description: Filler cap 100 mm dia.
+      more:
+      - up to Chassis No. 20 030 867
+      quantity: '1'
+      type_and_model: 211–244
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1078,17 +1107,18 @@ rows:
   main_group: '2'
   illustration: '21'
   cross_edition: not_available
+  source: claude_page
 - id: ill21-2-5-12
   edition: vw-tpl-1963-08
   printed_page: 2-5
   pdf_page: 185
-  row_order: 12
+  row_order: 11
   key: 8
   key_prefix:
   marker:
   part_no: 111 201 551 A
   part_no_norm: 111201551A
-  description: Filler cap 80 mm dia
+  description: Filler cap 80 mm dia.
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -1145,6 +1175,14 @@ rows:
       text: 111201 551A Filler cap 80mm dia. ..........
       continuation:
       min_conf: 522
+    claude_page:
+      key: '8'
+      part_no: 111 201 551 A
+      description: Filler cap 80 mm dia.
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1155,17 +1193,18 @@ rows:
   main_group: '2'
   illustration: '21'
   cross_edition: not_available
+  source: claude_page
 - id: ill21-2-5-13
   edition: vw-tpl-1963-08
   printed_page: 2-5
   pdf_page: 185
-  row_order: 13
+  row_order: 12
   key: 9
   key_prefix:
   marker:
   part_no: 211 201 551
   part_no_norm: '211201551'
-  description: Filler cap 60 mm dia
+  description: Filler cap 60 mm dia.
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -1173,7 +1212,7 @@ rows:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: tes
+  type_and_model:
   position: ill21-k9
   position_status: suggested
   bbox_px:
@@ -1222,6 +1261,14 @@ rows:
       text: 211201551 Filler cap 60 mmdia. ...........
       continuation:
       min_conf: 555
+    claude_page:
+      key: '9'
+      part_no: 211 201 551
+      description: Filler cap 60 mm dia.
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1232,17 +1279,18 @@ rows:
   main_group: '2'
   illustration: '21'
   cross_edition: not_available
+  source: claude_page
 - id: ill21-2-5-14
   edition: vw-tpl-1963-08
   printed_page: 2-5
   pdf_page: 185
-  row_order: 14
+  row_order: 13
   key:
   key_prefix:
   marker:
   part_no: 111 201 557 B
   part_no_norm: 111201557B
-  description: Gasket (rubber) Fuel tank filler cap 111 201 551
+  description: Gasket (rubber) – Fuel tank filler cap 111 201 551
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -1299,6 +1347,14 @@ rows:
       text: 111201557B Gasket (rubber) — Fuel tank filler cap 111.201 551 214-246
       continuation:
       min_conf: 567
+    claude_page:
+      key: "–"
+      part_no: 111 201 557 B
+      description: Gasket (rubber) – Fuel tank filler cap 111 201 551
+      more: []
+      quantity: '1'
+      type_and_model: 211-244
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1309,17 +1365,18 @@ rows:
   main_group: '2'
   illustration: '21'
   cross_edition: not_available
+  source: claude_page
 - id: ill21-2-5-15
   edition: vw-tpl-1963-08
   printed_page: 2-5
   pdf_page: 185
-  row_order: 15
+  row_order: 14
   key: 10
   key_prefix:
   marker:
-  part_no: 111 201 557
-  part_no_norm: '111201557'
-  description: C- Gasket (rubber)—Fuel tank filler cap 111201 551
+  part_no: 111 201 557 C
+  part_no_norm: 111201557C
+  description: Gasket (rubber) – Fuel tank filler cap 111 201 551 A
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -1376,10 +1433,17 @@ rows:
       text: 111 201557 C- Gasket (rubber)—Fuel tank filler cap 111201 551A
       continuation: "~ so"
       min_conf: 483
+    claude_page:
+      key: '10'
+      part_no: 111 201 557 C
+      description: Gasket (rubber) – Fuel tank filler cap 111 201 551 A
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1387,6 +1451,70 @@ rows:
   main_group: '2'
   illustration: '21'
   cross_edition: not_available
+  source: claude_page
+- id: ill21-2-5-03
+  edition: vw-tpl-1963-08
+  printed_page: 2-5
+  pdf_page: 185
+  row_order: 15
+  key:
+  key_prefix:
+  marker:
+  part_no: 117 902
+  part_no_norm: '117902'
+  description:
+  quantity:
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model: "°"
+  position: ill21-k10
+  position_status: suggested
+  bbox_px:
+  - 597
+  - 892
+  - 2426
+  - 988
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+    tesseract:
+      key: 20
+      key_prefix:
+      marker:
+      part_no: 117 902
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: "°"
+      text: oO from Chassis No, 20 — 117 902 °
+      continuation:
+      min_conf: 669
+    key_column:
+      conf: -1
+      cell_px:
+      - 330
+      - 886
+      - 403
+      - 987
+  disagreements:
+  - part_no
+  confidence: needs checking
+  confidence_reasons:
+  - only_tesseract
+  - bad_shape
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '2'
+  illustration: '21'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill21-2-6-01
   edition: vw-tpl-1963-08
   printed_page: 2-6
@@ -1397,7 +1525,7 @@ rows:
   marker:
   part_no: 211 201 557 A
   part_no_norm: 211201557A
-  description: Gasket (rubber) - Fuel tank filler cap 211 201 551
+  description: Gasket (rubber) – Fuel tank filler cap 211 201 551
   quantity: "×"
   applicability:
   applicability_inline: false
@@ -1454,6 +1582,14 @@ rows:
       text: 211 204 557A Gasket (rubber) — Fuel tank filler cap 211 201 551
       continuation:
       min_conf: 420
+    claude_page:
+      key: "–"
+      part_no: 211 201 557 A
+      description: Gasket (rubber) – Fuel tank filler cap 211 201 551
+      more: []
+      quantity: "×"
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1464,6 +1600,7 @@ rows:
   main_group: '2'
   illustration: '21'
   cross_edition: not_available
+  source: claude_page
 - id: ill21-2-6-02
   edition: vw-tpl-1963-08
   printed_page: 2-6
@@ -1474,7 +1611,7 @@ rows:
   marker:
   part_no: 211 201 557 B
   part_no_norm: 211201557B
-  description: Gasket (cork) - Fuel tank filler cap 211 201 551
+  description: Gasket (cork) – Fuel tank filler cap 211 201 551
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -1539,10 +1676,17 @@ rows:
       - 544
       - 359
       - 645
+    claude_page:
+      key: '11'
+      part_no: 211 201 557 B
+      description: Gasket (cork) – Fuel tank filler cap 211 201 551
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1550,6 +1694,7 @@ rows:
   main_group: '2'
   illustration: '21'
   cross_edition: not_available
+  source: claude_page
 - id: ill21-2-6-03
   edition: vw-tpl-1963-08
   printed_page: 2-6
@@ -1560,7 +1705,7 @@ rows:
   marker:
   part_no: 111 201 571
   part_no_norm: '111201571'
-  description: Cover - Tank unit opening
+  description: Cover – Tank unit opening
   quantity: "×"
   applicability:
   applicability_inline: false
@@ -1617,10 +1762,17 @@ rows:
       text: 111201571 = Cover ~ Tank unit opening . bees
       continuation:
       min_conf: 492
+    claude_page:
+      key: '12'
+      part_no: 111 201 571
+      description: Cover – Tank unit opening
+      more: []
+      quantity: "×"
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1628,6 +1780,7 @@ rows:
   main_group: '2'
   illustration: '21'
   cross_edition: not_available
+  source: claude_page
 - id: ill21-2-6-04
   edition: vw-tpl-1963-08
   printed_page: 2-6
@@ -1638,7 +1791,7 @@ rows:
   marker:
   part_no: 113 919 133
   part_no_norm: '113919133'
-  description: Gasket - Filler cap
+  description: Gasket – Filler cap
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -1695,6 +1848,14 @@ rows:
       text: 113 919 133 Gasket ~ Filler =
       continuation:
       min_conf: 427
+    claude_page:
+      key: "–"
+      part_no: 113 919 133
+      description: Gasket – Filler cap
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1705,6 +1866,7 @@ rows:
   main_group: '2'
   illustration: '21'
   cross_edition: not_available
+  source: claude_page
 - id: ill21-2-6-05
   edition: vw-tpl-1963-08
   printed_page: 2-6
@@ -1715,7 +1877,7 @@ rows:
   marker:
   part_no: N 13 802 1
   part_no_norm: N138021
-  description: Sealing washer A 5X9 DIN 7603
+  description: Sealing washer A 5×9 DIN 7603
   quantity: '5'
   applicability:
   applicability_inline: false
@@ -1772,6 +1934,14 @@ rows:
       text: "/N138021 Sealing washer A 5X9 DIN 7603 ."
       continuation:
       min_conf: 530
+    claude_page:
+      key: "–"
+      part_no: N 13 802 1
+      description: Sealing washer A 5×9 DIN 7603
+      more: []
+      quantity: '5'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1782,6 +1952,7 @@ rows:
   main_group: '2'
   illustration: '21'
   cross_edition: not_available
+  source: claude_page
 - id: ill21-2-6-06
   edition: vw-tpl-1963-08
   printed_page: 2-6
@@ -1792,7 +1963,7 @@ rows:
   marker:
   part_no: N 10 209 1
   part_no_norm: N102091
-  description: Bolt, hex. head M 5X25 DIN 933
+  description: Bolt, hex. head M 5×25 DIN 933
   quantity: '5'
   applicability:
   applicability_inline: false
@@ -1849,6 +2020,14 @@ rows:
       text: N 102051 Bolt, hex. head M 5X25 DIN 933
       continuation:
       min_conf: 460
+    claude_page:
+      key: "–"
+      part_no: N 10 209 1
+      description: Bolt, hex. head M 5×25 DIN 933
+      more: []
+      quantity: '5'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1859,6 +2038,7 @@ rows:
   main_group: '2'
   illustration: '21'
   cross_edition: not_available
+  source: claude_page
 - id: ill21-2-6-07
   edition: vw-tpl-1963-08
   printed_page: 2-6
@@ -1869,18 +2049,18 @@ rows:
   marker:
   part_no: 211 201 651
   part_no_norm: '211201651'
-  description: Mounting strap - Fuel tank
+  description: Mounting strap – Fuel tank
   quantity: '2'
-  applicability: from Chassis No. 20 - 117 902
+  applicability: from Chassis No. 20 – 117 902
   applicability_inline: false
   chassis_from:
-    printed: 20 - 117 902
+    printed: 20 – 117 902
     seq: 117902
     format: 20-NNN NNN
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: ",_"
+  type_and_model:
   position: ill21-k13
   position_status: suggested
   bbox_px:
@@ -1931,6 +2111,15 @@ rows:
       text: 211201651 = Mounting strap — Fuel tank .....
       continuation: from Chassis No. 20 — 117 902
       min_conf: 477
+    claude_page:
+      key: '13'
+      part_no: 211 201 651
+      description: Mounting strap – Fuel tank
+      more:
+      - from Chassis No. 20 – 117 902
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1941,6 +2130,7 @@ rows:
   main_group: '2'
   illustration: '21'
   cross_edition: not_available
+  source: claude_page
 - id: ill21-2-6-08
   edition: vw-tpl-1963-08
   printed_page: 2-6
@@ -1951,7 +2141,7 @@ rows:
   marker:
   part_no: N 11 526 2
   part_no_norm: N115262
-  description: Washer 13 8.4 DIN 125 high-polish galvanized
+  description: Washer B 8.4 DIN 125 high-polish galvanized
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -1959,7 +2149,7 @@ rows:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: 211-244, 271-27 4
+  type_and_model: 211–244, 271–274
   position: ill21-k14
   position_status: suggested
   bbox_px:
@@ -2016,6 +2206,14 @@ rows:
       - 1303
       - 359
       - 1404
+    claude_page:
+      key: '14'
+      part_no: N 11 526 2
+      description: Washer B 8.4 DIN 125 high-polish galvanized
+      more: []
+      quantity: '2'
+      type_and_model: 211–244, 271–274
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2026,6 +2224,7 @@ rows:
   main_group: '2'
   illustration: '21'
   cross_edition: not_available
+  source: claude_page
 - id: ill21-2-6-09
   edition: vw-tpl-1963-08
   printed_page: 2-6
@@ -2036,7 +2235,7 @@ rows:
   marker:
   part_no: N 10 247 3
   part_no_norm: N102473
-  description: Bolt, hex. head M 8X35 DIN 933 galvanized
+  description: Bolt, hex. head M 8×35 DIN 933 galvanized
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -2044,7 +2243,7 @@ rows:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: 211-244,271-274
+  type_and_model: 211–244, 271–274
   position: ill21-k15
   position_status: suggested
   bbox_px:
@@ -2101,6 +2300,14 @@ rows:
       - 1407
       - 359
       - 1508
+    claude_page:
+      key: '15'
+      part_no: N 10 247 3
+      description: Bolt, hex. head M 8×35 DIN 933 galvanized
+      more: []
+      quantity: '2'
+      type_and_model: 211–244, 271–274
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2111,6 +2318,7 @@ rows:
   main_group: '2'
   illustration: '21'
   cross_edition: not_available
+  source: claude_page
 - id: ill21-p187-01
   edition: vw-tpl-1963-08
   printed_page: 2-7
@@ -2123,11 +2331,11 @@ rows:
   part_no_norm: 211209021A
   description: Fuel tap (pipe connection 6 mm O.D.)
   quantity: '1'
-  applicability: up to Chassis No. 20 -117 901
+  applicability: up to Chassis No. 20 – 117 901
   applicability_inline: false
   chassis_from:
   chassis_to:
-    printed: 20 -117 901
+    printed: 20 – 117 901
     seq: 117901
     format: 20-NNN NNN
   chassis_ranges:
@@ -2181,6 +2389,15 @@ rows:
       text: 16 211209021 A =‘ Fuel tap (pipe connection 6 mm O.D.] .......... 1
       continuation: up to Chassis No. 20 —117 901
       min_conf: 346
+    claude_page:
+      key: '16'
+      part_no: 211 209 021 A
+      description: Fuel tap (pipe connection 6 mm O.D.)
+      more:
+      - up to Chassis No. 20 – 117 901
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2191,6 +2408,7 @@ rows:
   main_group: '2'
   illustration: '21'
   cross_edition: not_available
+  source: claude_page
 - id: ill21-p187-02
   edition: vw-tpl-1963-08
   printed_page: 2-7
@@ -2205,14 +2423,30 @@ rows:
   quantity:
   - '1'
   - '1'
-  applicability: from Chassis No. 20- 117 902
-  applicability_inline: true
+  applicability: |-
+    from Chassis No. 20 – 117 902
+    from Chassis No. 20 – 117 902 up to 802 985
+  applicability_inline: false
   chassis_from:
-    printed: 20- 117 902
-    seq: 117902
-    format: 20-NNN NNN
   chassis_to:
   chassis_ranges:
+  - text: from Chassis No. 20 – 117 902
+    quantity: '1'
+    chassis_from:
+      printed: 20 – 117 902
+      seq: 117902
+      format: 20-NNN NNN
+    chassis_to:
+  - text: from Chassis No. 20 – 117 902 up to 802 985
+    quantity: '1'
+    chassis_from:
+      printed: 20 – 117 902
+      seq: 117902
+      format: 20-NNN NNN
+    chassis_to:
+      printed: 802 985
+      seq: 802985
+      format: 6-digit
   option_codes: []
   type_and_model: |-
     271-274
@@ -2279,6 +2513,16 @@ rows:
         from Chassis No. 20-117 902 up to 802 985 1 211-268
         |
       min_conf: 345
+    claude_page:
+      key: '17'
+      part_no: 211 209 021 E
+      description: Fuel tap
+      more:
+      - from Chassis No. 20 – 117 902
+      - from Chassis No. 20 – 117 902 up to 802 985
+      quantity: 1 | 1
+      type_and_model: 271-274 | 211-268
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2289,6 +2533,7 @@ rows:
   main_group: '2'
   illustration: '21'
   cross_edition: not_available
+  source: claude_page
 - id: ill21-p187-03
   edition: vw-tpl-1963-08
   printed_page: 2-7
@@ -2299,7 +2544,7 @@ rows:
   marker: "*"
   part_no: 111 209 095
   part_no_norm: '111209095'
-  description: Rubber cap - Fuel tap 211 209 021 D/E
+  description: Rubber cap – Fuel tap 211 209 021 D/E
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -2364,10 +2609,17 @@ rows:
       - 1034
       - 386
       - 1135
+    claude_page:
+      key: '18'
+      part_no: "*111 209 095"
+      description: Rubber cap – Fuel tap 211 209 021 D/E
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2375,6 +2627,7 @@ rows:
   main_group: '2'
   illustration: '21'
   cross_edition: not_available
+  source: claude_page
 - id: ill21-p187-04
   edition: vw-tpl-1963-08
   printed_page: 2-7
@@ -2382,12 +2635,12 @@ rows:
   row_order: 4
   key: 19
   key_prefix:
-  marker:
+  marker: "*"
   part_no: 111 209 113
   part_no_norm: '111209113'
-  description: Seal Fuel tap cone (fuel taps 211 209 021/A)
+  description: Seal – Fuel tap cone (fuel taps 211 209 021/A)
   quantity: '1'
-  applicability: NL
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -2442,10 +2695,17 @@ rows:
       text: 19-111 209 113 Seal — Fuel tap cone (fuel faps 211 209 021/A) ... 1
       continuation:
       min_conf: 416
+    claude_page:
+      key: '19'
+      part_no: "*111 209 113"
+      description: Seal – Fuel tap cone (fuel taps 211 209 021/A)
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2453,6 +2713,7 @@ rows:
   main_group: '2'
   illustration: '21'
   cross_edition: not_available
+  source: claude_page
 - id: ill21-p187-05
   edition: vw-tpl-1963-08
   printed_page: 2-7
@@ -2460,10 +2721,10 @@ rows:
   row_order: 5
   key: 20
   key_prefix:
-  marker:
+  marker: "*"
   part_no: 111 209 113 A
   part_no_norm: 111209113A
-  description: Seal - Fuel tap cone (fuel tap 211 209 021 D/E)
+  description: Seal – Fuel tap cone (fuel tap 211 209 021 D/E)
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -2520,10 +2781,17 @@ rows:
       text: 20 7111209113 A = Seal — Fuel tap cone (fuel tap 211 209 021 D/E) .. 1
       continuation:
       min_conf: 345
+    claude_page:
+      key: '20'
+      part_no: "*111 209 113 A"
+      description: Seal – Fuel tap cone (fuel tap 211 209 021 D/E)
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2531,6 +2799,7 @@ rows:
   main_group: '2'
   illustration: '21'
   cross_edition: not_available
+  source: claude_page
 - id: ill21-p187-06
   edition: vw-tpl-1963-08
   printed_page: 2-7
@@ -2541,7 +2810,7 @@ rows:
   marker: "*"
   part_no: 111 209 115
   part_no_norm: '111209115'
-  description: Circlip - Fuel taps 211209021/A
+  description: Circlip – Fuel taps 211 209 021/A
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -2598,6 +2867,14 @@ rows:
       text: "- *111 209 115 Circlip - Fuel taps 211209021/A ..5........... = 1"
       continuation:
       min_conf: 354
+    claude_page:
+      key: "–"
+      part_no: "*111 209 115"
+      description: Circlip – Fuel taps 211 209 021/A
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2608,6 +2885,7 @@ rows:
   main_group: '2'
   illustration: '21'
   cross_edition: not_available
+  source: claude_page
 - id: ill21-p187-07
   edition: vw-tpl-1963-08
   printed_page: 2-7
@@ -2618,7 +2896,7 @@ rows:
   marker: "*"
   part_no: 211 209 115
   part_no_norm: '211209115'
-  description: Circlip - Fuel tap 211 209 021 D/E
+  description: Circlip – Fuel tap 211 209 021 D/E
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -2675,6 +2953,14 @@ rows:
       text: 21 *211 209 115 Circlip — Fuel tap 211 209 021 D/E .............. 1
       continuation:
       min_conf: 341
+    claude_page:
+      key: '21'
+      part_no: "*211 209 115"
+      description: Circlip – Fuel tap 211 209 021 D/E
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2685,6 +2971,7 @@ rows:
   main_group: '2'
   illustration: '21'
   cross_edition: not_available
+  source: claude_page
 - id: ill21-p187-08
   edition: vw-tpl-1963-08
   printed_page: 2-7
@@ -2692,10 +2979,10 @@ rows:
   row_order: 8
   key:
   key_prefix:
-  marker:
+  marker: "*"
   part_no: 111 209 117
   part_no_norm: '111209117'
-  description: Filter bowl Fuel tap
+  description: Filter bowl – Fuel tap
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -2752,10 +3039,17 @@ rows:
       text: "- 111 209117 Filter bowl — Fuel fap ............ ccc uee ee eees 1"
       continuation:
       min_conf: 353
+    claude_page:
+      key: "–"
+      part_no: "*111 209 117"
+      description: Filter bowl – Fuel tap
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2763,6 +3057,7 @@ rows:
   main_group: '2'
   illustration: '21'
   cross_edition: not_available
+  source: claude_page
 - id: ill21-p187-09
   edition: vw-tpl-1963-08
   printed_page: 2-7
@@ -2773,7 +3068,7 @@ rows:
   marker: "*"
   part_no: 111 209 117 A
   part_no_norm: 111209117A
-  description: Filter bowl Fuel tap with wing nut
+  description: Filter bowl – Fuel tap with wing nut
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -2830,6 +3125,14 @@ rows:
       text: 22. *111.209117A Filter bowl — Fuel tap with wing nut ............ 1
       continuation:
       min_conf: 344
+    claude_page:
+      key: '22'
+      part_no: "*111 209 117 A"
+      description: Filter bowl – Fuel tap with wing nut
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2840,6 +3143,7 @@ rows:
   main_group: '2'
   illustration: '21'
   cross_edition: not_available
+  source: claude_page
 - id: ill21-p187-10
   edition: vw-tpl-1963-08
   printed_page: 2-7
@@ -2847,10 +3151,10 @@ rows:
   row_order: 10
   key:
   key_prefix:
-  marker:
+  marker: "*"
   part_no: 111 209 119
   part_no_norm: '111209119'
-  description: Filter Fuel tap
+  description: Filter – Fuel tap
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -2907,10 +3211,17 @@ rows:
       text: "- 111209119 Filter — Fuel fap ....... 0... eee cee eee eeeee 1"
       continuation:
       min_conf: 352
+    claude_page:
+      key: "–"
+      part_no: "*111 209 119"
+      description: Filter – Fuel tap
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2918,6 +3229,7 @@ rows:
   main_group: '2'
   illustration: '21'
   cross_edition: not_available
+  source: claude_page
 - id: ill21-p187-11
   edition: vw-tpl-1963-08
   printed_page: 2-7
@@ -2925,12 +3237,12 @@ rows:
   row_order: 11
   key: 23
   key_prefix:
-  marker:
+  marker: "*"
   part_no: 111 209 119 A
   part_no_norm: 111209119A
-  description: Filter - Fuel tap with wing nut
+  description: Filter – Fuel tap with wing nut
   quantity: '1'
-  applicability: "\\...__"
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -2985,10 +3297,17 @@ rows:
       text: 23. «#111 209119A Filter — Fuel tap with wing nut ................ 1
       continuation: a
       min_conf: 341
+    claude_page:
+      key: '23'
+      part_no: "*111 209 119 A"
+      description: Filter – Fuel tap with wing nut
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2996,6 +3315,7 @@ rows:
   main_group: '2'
   illustration: '21'
   cross_edition: not_available
+  source: claude_page
 - id: ill21-p187-12
   edition: vw-tpl-1963-08
   printed_page: 2-7
@@ -3003,14 +3323,12 @@ rows:
   row_order: 12
   key:
   key_prefix:
-  marker:
+  marker: "*"
   part_no: 111 209 125
   part_no_norm: '111209125'
-  description: Screw - Fuel tap filter
+  description: Screw – Fuel tap filter
   quantity: '1'
-  applicability: |-
-    I
-    i:i
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -3069,13 +3387,17 @@ rows:
       text: "- 7411209125 Screw — Fuel tap filter ....... 0.0.0.0 c eee eeaee 1 -"
       continuation: ";"
       min_conf: 352
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  - third_reading_decided
+    claude_page:
+      key: "–"
+      part_no: "*111 209 125"
+      description: Screw – Fuel tap filter
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3083,6 +3405,7 @@ rows:
   main_group: '2'
   illustration: '21'
   cross_edition: not_available
+  source: claude_page
 - id: ill21-p187-13
   edition: vw-tpl-1963-08
   printed_page: 2-7
@@ -3093,11 +3416,9 @@ rows:
   marker: "*"
   part_no: 111 209 129
   part_no_norm: '111209129'
-  description: Sealing washer - Fuel tap filter bowl
+  description: Sealing washer – Fuel tap filter bowl
   quantity: '1'
-  applicability: |-
-    ....
-    C
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -3156,10 +3477,17 @@ rows:
       text: eg 24 *111 209129 Sealing washer — Fuel tap filter bowl ........... 1
       continuation: "> |"
       min_conf: 124
+    claude_page:
+      key: '24'
+      part_no: "*111 209 129"
+      description: Sealing washer – Fuel tap filter bowl
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3167,6 +3495,7 @@ rows:
   main_group: '2'
   illustration: '21'
   cross_edition: not_available
+  source: claude_page
 - id: ill21-p187-14
   edition: vw-tpl-1963-08
   printed_page: 2-7
@@ -3177,9 +3506,9 @@ rows:
   marker: "*"
   part_no: 111 209 131
   part_no_norm: '111209131'
-  description: Wing nut - Fuel tap
+  description: Wing nut – Fuel tap
   quantity: '1'
-  applicability: re) £ *
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -3244,10 +3573,17 @@ rows:
       text: E 25 *111 209131 Wing nut — Fuel tap ...... 0... cc eee ee eee ees 1
       continuation: re) £ * 7
       min_conf: 100
+    claude_page:
+      key: '25'
+      part_no: "*111 209 131"
+      description: Wing nut – Fuel tap
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3255,6 +3591,7 @@ rows:
   main_group: '2'
   illustration: '21'
   cross_edition: not_available
+  source: claude_page
 - id: ill21-p187-15
   edition: vw-tpl-1963-08
   printed_page: 2-7
@@ -3265,9 +3602,9 @@ rows:
   marker: "*"
   part_no: 111 209 133
   part_no_norm: '111209133'
-  description: Knurled nut - Fuel tap
+  description: Knurled nut – Fuel tap
   quantity: '1'
-  applicability: "£"
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -3329,10 +3666,17 @@ rows:
       - 2690
       - 386
       - 2791
+    claude_page:
+      key: "–"
+      part_no: "*111 209 133"
+      description: Knurled nut – Fuel tap
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3340,6 +3684,7 @@ rows:
   main_group: '2'
   illustration: '21'
   cross_edition: not_available
+  source: claude_page
 - id: ill21-p187-16
   edition: vw-tpl-1963-08
   printed_page: 2-7
@@ -3350,7 +3695,7 @@ rows:
   marker: "*"
   part_no: 111 209 139
   part_no_norm: '111209139'
-  description: Sealing washer - Fuel filter in tank
+  description: Sealing washer – Fuel filter in tank
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -3407,6 +3752,14 @@ rows:
       text: 26 = *111 209 139 Sealing washer — Fuel filter in tank ............ 1
       continuation:
       min_conf: 340
+    claude_page:
+      key: '26'
+      part_no: "*111 209 139"
+      description: Sealing washer – Fuel filter in tank
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3417,6 +3770,7 @@ rows:
   main_group: '2'
   illustration: '21'
   cross_edition: not_available
+  source: claude_page
 - id: ill21-p187-17
   edition: vw-tpl-1963-08
   printed_page: 2-7
@@ -3429,7 +3783,7 @@ rows:
   part_no_norm: '211209147'
   description: Fuel filter
   quantity: '1'
-  applicability: "-"
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -3484,6 +3838,14 @@ rows:
       text: 27 == ¥211 209 147 Fuel filter ee re ar re 1
       continuation:
       min_conf: 340
+    claude_page:
+      key: '27'
+      part_no: "*211 209 147"
+      description: Fuel filter
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3494,6 +3856,7 @@ rows:
   main_group: '2'
   illustration: '21'
   cross_edition: not_available
+  source: claude_page
 - id: ill21-2-8a-01
   edition: vw-tpl-1963-08
   printed_page: 2-8a
@@ -3501,10 +3864,10 @@ rows:
   row_order: 1
   key: 28
   key_prefix:
-  marker:
+  marker: "*"
   part_no: 111 209 159
   part_no_norm: '111209159'
-  description: Nut, hex. - Fuel tap
+  description: Nut, hex. – Fuel tap
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -3561,10 +3924,17 @@ rows:
       text: 28 111209159 Nut, hex. — Fuel tap ............cceecee eee eee 1
       continuation:
       min_conf: 271
+    claude_page:
+      key: '28'
+      part_no: "*111 209 159"
+      description: Nut, hex. – Fuel tap
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -3572,6 +3942,7 @@ rows:
   main_group: '2'
   illustration: '21'
   cross_edition: not_available
+  source: claude_page
 - id: ill21-2-8a-02
   edition: vw-tpl-1963-08
   printed_page: 2-8a
@@ -3582,7 +3953,7 @@ rows:
   marker:
   part_no: 211 209 165
   part_no_norm: '211209165'
-  description: Lever - Fuel tap
+  description: Lever – Fuel tap
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -3639,6 +4010,14 @@ rows:
       text: 29-241 209 165 Lever — Fuel fap ........... 0c cece eee euenvene 1
       continuation:
       min_conf: 377
+    claude_page:
+      key: '29'
+      part_no: 211 209 165
+      description: Lever – Fuel tap
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3649,6 +4028,7 @@ rows:
   main_group: '2'
   illustration: '21'
   cross_edition: not_available
+  source: claude_page
 - id: ill21-2-8a-03
   edition: vw-tpl-1963-08
   printed_page: 2-8a
@@ -3659,7 +4039,7 @@ rows:
   marker:
   part_no: N 12 507 1
   part_no_norm: N125071
-  description: Cotter pin 1.5X15 DIN
+  description: Cotter pin 1.5×15 DIN 94
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -3716,6 +4096,14 @@ rows:
       text: 30 =N125071 Cotter pin 1.5X15 DIN 94 .......ccecccceseeeee 1
       continuation:
       min_conf: 305
+    claude_page:
+      key: '30'
+      part_no: N 12 507 1
+      description: Cotter pin 1.5×15 DIN 94
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3726,6 +4114,7 @@ rows:
   main_group: '2'
   illustration: '21'
   cross_edition: not_available
+  source: claude_page
 - id: ill21-2-8a-04
   edition: vw-tpl-1963-08
   printed_page: 2-8a
@@ -3736,7 +4125,7 @@ rows:
   marker:
   part_no: 261 209 163
   part_no_norm: '261209163'
-  description: Operating rod - Fuel tap
+  description: Operating rod – Fuel tap
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -3793,6 +4182,14 @@ rows:
       text: "“ 261 209163 . Operating rod ~ Fuel fap .................-.-. 1 261-264"
       continuation:
       min_conf: 313
+    claude_page:
+      key: "–"
+      part_no: 261 209 163
+      description: Operating rod – Fuel tap
+      more: []
+      quantity: '1'
+      type_and_model: 261-264
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3803,6 +4200,7 @@ rows:
   main_group: '2'
   illustration: '21'
   cross_edition: not_available
+  source: claude_page
 - id: ill21-2-8a-05
   edition: vw-tpl-1963-08
   printed_page: 2-8a
@@ -3813,7 +4211,7 @@ rows:
   marker: "*"
   part_no: 111 911 911
   part_no_norm: '111911911'
-  description: Grommet - Fuel tap handle
+  description: Grommet – Fuel tap handle
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -3870,6 +4268,14 @@ rows:
       text: "—- *111 911911 Grommet ~ Fuel tap handle ..............24055 1 261-264"
       continuation:
       min_conf: 314
+    claude_page:
+      key: "–"
+      part_no: "*111 911 911"
+      description: Grommet – Fuel tap handle
+      more: []
+      quantity: '1'
+      type_and_model: 261-264
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3880,6 +4286,7 @@ rows:
   main_group: '2'
   illustration: '21'
   cross_edition: not_available
+  source: claude_page
 - id: ill21-2-8a-06
   edition: vw-tpl-1963-08
   printed_page: 2-8a
@@ -3890,7 +4297,7 @@ rows:
   marker:
   part_no: N 12 531 1
   part_no_norm: N125311
-  description: Cotter pin 3X22 DIN
+  description: Cotter pin 3×22 DIN 94
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -3947,6 +4354,14 @@ rows:
       text: "- N 125311 Cotter pin 3X22 DIN 94 0.0... . cee eeeceeeees © 1 261-264 :"
       continuation:
       min_conf: 316
+    claude_page:
+      key: "–"
+      part_no: N 12 531 1
+      description: Cotter pin 3×22 DIN 94
+      more: []
+      quantity: '1'
+      type_and_model: 261-264
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -3957,6 +4372,7 @@ rows:
   main_group: '2'
   illustration: '21'
   cross_edition: not_available
+  source: claude_page
 - id: ill21-2-8a-07
   edition: vw-tpl-1963-08
   printed_page: 2-8a
@@ -3967,7 +4383,7 @@ rows:
   marker:
   part_no: 211 209 173
   part_no_norm: '211209173'
-  description: Bolt - Bowden cable retaining
+  description: Bolt – Bowden cable retaining
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -3975,7 +4391,7 @@ rows:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: cS
+  type_and_model:
   position: ill21-k31
   position_status: suggested
   bbox_px:
@@ -4024,6 +4440,14 @@ rows:
       text: 31-211. 209 173 Bolt — Bowden cable retaining ................ 1 —
       continuation:
       min_conf: 375
+    claude_page:
+      key: '31'
+      part_no: 211 209 173
+      description: Bolt – Bowden cable retaining
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4034,6 +4458,7 @@ rows:
   main_group: '2'
   illustration: '21'
   cross_edition: not_available
+  source: claude_page
 - id: ill21-2-8a-08
   edition: vw-tpl-1963-08
   printed_page: 2-8a
@@ -4101,6 +4526,14 @@ rows:
       text: 111 937 135 Set scraw 2.0... ec ccc et ew ete eee nerunene 1 Soe
       continuation:
       min_conf: 440
+    claude_page:
+      key: '32'
+      part_no: 111 937 135
+      description: Set screw
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4111,6 +4544,7 @@ rows:
   main_group: '2'
   illustration: '21'
   cross_edition: not_available
+  source: claude_page
 - id: ill21-2-8a-09
   edition: vw-tpl-1963-08
   printed_page: 2-8a
@@ -4121,7 +4555,7 @@ rows:
   marker: "*"
   part_no: 111 209 185
   part_no_norm: '111209185'
-  description: Hose 7X2.5X325
+  description: Hose 7×2.5×325
   quantity: "×"
   applicability:
   applicability_inline: false
@@ -4178,6 +4612,14 @@ rows:
       text: "— 111209185 Hose 7X2.5X325 .... cc ccc cesecceeececeeeees X |"
       continuation:
       min_conf: 316
+    claude_page:
+      key: "–"
+      part_no: "*111 209 185"
+      description: Hose 7×2.5×325
+      more: []
+      quantity: "×"
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4188,6 +4630,7 @@ rows:
   main_group: '2'
   illustration: '21'
   cross_edition: not_available
+  source: claude_page
 - id: ill21-2-8a-10
   edition: vw-tpl-1963-08
   printed_page: 2-8a
@@ -4198,9 +4641,9 @@ rows:
   marker:
   part_no: N 20 355 1
   part_no_norm: N203551
-  description: Hose 5X2.5
-  quantity:
-  applicability: "” ;"
+  description: Hose 5×2.5
+  quantity: "*"
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -4261,6 +4704,14 @@ rows:
         a
         ae
       min_conf: 316
+    claude_page:
+      key: "–"
+      part_no: N 20 355 1
+      description: Hose 5×2.5
+      more: []
+      quantity: "*"
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4271,6 +4722,7 @@ rows:
   main_group: '2'
   illustration: '21'
   cross_edition: not_available
+  source: claude_page
 - id: ill21-2-8a-11
   edition: vw-tpl-1963-08
   printed_page: 2-8a
@@ -4278,10 +4730,10 @@ rows:
   row_order: 11
   key:
   key_prefix:
-  marker:
+  marker: "*"
   part_no: 111 209 189
   part_no_norm: '111209189'
-  description: Grommet - Fuel pipe 8 mm dia
+  description: Grommet – Fuel pipe 8 mm dia.
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -4338,10 +4790,17 @@ rows:
       text: "- 111209189 Grommet — Fuel pipe 8 mm dia. ..............- 1 261-264"
       continuation:
       min_conf: 317
+    claude_page:
+      key: "–"
+      part_no: "*111 209 189"
+      description: Grommet – Fuel pipe 8 mm dia.
+      more: []
+      quantity: '1'
+      type_and_model: 261-264
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4349,6 +4808,7 @@ rows:
   main_group: '2'
   illustration: '21'
   cross_edition: not_available
+  source: claude_page
 - id: ill21-2-8a-12
   edition: vw-tpl-1963-08
   printed_page: 2-8a
@@ -4359,7 +4819,7 @@ rows:
   marker: "*"
   part_no: 111 209 189 A
   part_no_norm: 111209189A
-  description: Grommet - Fuel pipe 6 mm dia
+  description: Grommet – Fuel pipe 6 mm dia.
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -4416,6 +4876,14 @@ rows:
       text: "- *111209189A Grommet - Fuel pipe 6 mm dia. .............. 1 261-264"
       continuation:
       min_conf: 318
+    claude_page:
+      key: "–"
+      part_no: "*111 209 189 A"
+      description: Grommet – Fuel pipe 6 mm dia.
+      more: []
+      quantity: '1'
+      type_and_model: 261-264
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4426,6 +4894,7 @@ rows:
   main_group: '2'
   illustration: '21'
   cross_edition: not_available
+  source: claude_page
 - id: ill21-2-8a-13
   edition: vw-tpl-1963-08
   printed_page: 2-8a
@@ -4436,7 +4905,7 @@ rows:
   marker: "*"
   part_no: 113 209 205
   part_no_norm: '113209205'
-  description: Plug - Fuel hose
+  description: Plug – Fuel hose
   quantity: "×"
   applicability:
   applicability_inline: false
@@ -4493,10 +4962,17 @@ rows:
       text: "~ *113 209 205 ‘Plug — Fuel hose .......... cc cceceeeceereeeens X"
       continuation:
       min_conf: 316
+    claude_page:
+      key: "–"
+      part_no: "*113 209 205"
+      description: Plug – Fuel hose
+      more: []
+      quantity: "×"
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -4504,3 +4980,4 @@ rows:
   main_group: '2'
   illustration: '21'
   cross_edition: not_available
+  source: claude_page
