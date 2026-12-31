@@ -812,8 +812,13 @@ def trace(image, pdf_page, keys, tm, turn=None, tune=None):
     tr = lambda x, y: ((x - X0) * SCALE, (y - Y0) * SCALE)
     parts, boxes, lines, leaders = {}, {}, [], {}
     keep = np.zeros(lab.shape, bool)
+    # a book with small type: the digits of a known callout are kept however few pixels they have
+    small_type = tune.get("digit_ink")
+    def digit(i, sl):
+        y, x = (sl[0].start + sl[0].stop) / 2, (sl[1].start + sl[1].stop) / 2
+        return small_type and sz[i] >= small_type and any(abs(n["cx"] - x) < 18 and abs(n["cy"] - y) < 9 for n in nums)
     for i, sl in enumerate(ob):
-        if sl is None or sz[i] < 40:      # scanner grain
+        if sl is None or (sz[i] < 40 and not digit(i, sl)):      # scanner grain
             continue
         cm = lab[sl] == i + 1
         lk = leader_of.get(i + 1)
