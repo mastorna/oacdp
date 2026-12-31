@@ -27,7 +27,7 @@ end
 
 links = PartsPreview.load_yaml(File.join(ROOT, "data/parts/history/links.yml"))
 months = PartsHistory.months_from(File.join(ROOT, "data/refinements/type2-month-end.yml"))
-res = PartsHistory.build(sheets_of("data/parts/vw-5054/catalog", "b") + sheets_of("data/parts/vw-tpl-1963-08/catalog", "l"), links, months)
+res = PartsHistory.build(sheets_of("data/parts/vw-5054/catalog", "b") + sheets_of("data/parts/vw-tpl-1963-08/catalog", "l"), links, months, PartsPreview.load_yaml(File.join(ROOT, "data/parts/history/changes.yml")))
 books = res["of"].keys.group_by { |id| res["rows"][id]["book"] }.transform_values(&:length)
 both = res["all"].values.count { |h| h["versions"].flat_map { |v| v["s"].map { |s| s["b"] } }.uniq.length > 1 }
 puts "#{res['all'].length} histories (#{both} in both books) on #{books['b']} rows of 1950-54 and #{books['l']} of 1963; links #{res['links']}"

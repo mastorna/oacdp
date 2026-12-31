@@ -356,7 +356,7 @@ module PartsHistory
   # sheet is the illustration a row was printed on ("ill1a1" for 1 and A1).
   # Returns { "of" => { row id => history id }, "all" => { id => history },
   # "waiting" => [...], "links" => counts }.
-  def build(sheets, links, months)
+  def build(sheets, links, months, changes = [])
     rows = {}
     sheets.each do |s|
       s["rows"].each do |r|
@@ -382,6 +382,18 @@ module PartsHistory
       waiting.concat(wait.map { |b, ls, why| { "why" => why, "rows" => [b] + ls } })
     end
     pairs += cross.map { |(b, l), w| [rows[b], rows[l], w] }
+    story = {} # row id => its entry in changes.yml
+    changes.each do |c|
+      found = c["rows"].map do |slug, pn|
+        hit = rows.values.select { |r| r["page"]["sheet"] == slug && r["pn"] == pn }
+        raise "changes.yml: #{hit.length} rows for #{pn} on #{slug}, expected 1" unless hit.length == 1
+        story[hit[0]["id"]] = c
+        hit[0]
+      end
+      unknown = c["versions"].keys - c["rows"].map(&:last)
+      raise "changes.yml: #{unknown.join(', ')} not among the rows of #{c['part']}" if unknown.any?
+      found.each_cons(2) { |a, b| pairs << [a, b, "changes.yml"] }
+    end
     of = {}
     all = {}
     ids = {}
@@ -389,7 +401,7 @@ module PartsHistory
       next if c.length < 2
       clash = nil
       c.each do |r|
-        set = c.select { |m| m.equal?(r) || (compatible?(r, m) && !other_engine?(r, m)) }
+        set = c.select { |m| m.equal?(r) || (compatible?(r, m) && !other_engine?(r, m)) || (story[r["id"]] && story[r["id"]].equal?(story[m["id"]])) }
         next if set.map { |m| m["pnn"] }.uniq.length < 2 && set.map { |m| m["book"] }.uniq.length < 2
         if (pair = clash_in(set))
           clash ||= pair
@@ -400,12 +412,21 @@ module PartsHistory
         unless id
           id = ids[key] = "h#{ids.length + 1}"
           all[id] = history(set, cross, months)
+          tell(all[id], story[r["id"]]) if story[r["id"]]
         end
         of[r["id"]] = id
       end
       waiting << { "why" => "two versions with limits that overlap", "rows" => clash } if clash
     end
     { "of" => of, "all" => all, "waiting" => waiting, "links" => pairs.map(&:last).tally, "rows" => rows, "pairs" => pairs }
+  end
+
+  # adds "What changed" to a history, and puts its numbers in the order given there
+  def tell(hist, entry)
+    order = entry["rows"].map(&:last)
+    hist["versions"].sort_by!.with_index { |v, i| [order.index(v["pn"]) || order.length, i] }
+    hist["versions"].each { |v| (c = entry["versions"][v["pn"]]) && v["chg"] = c }
+    hist["told"] = true
   end
 
   # both print an engine output, none in common, and no limits that say one
@@ -436,7 +457,8 @@ module PartsHistory
       open_ended = lims.any?(&:empty?)
       ch = open_ended ? [] : flat.select { |l| l[:kind] == "chassis" }
       v = { "pn" => ms.last["pn"], "pnn" => ms.last["r"]["pnn"], "d" => PartsHistory.one_line(ms.last["r"]["d"]),
-            "barn" => ms.all? { |m| m["book"] == "b" }, "eng" => flat.any? { |l| l[:kind] == "engine" },
+            "barn" => ms.all? { |m| m["book"] == "b" }, "opt" => (o = ms.map { |m| m["opts"] }.reduce(:&)).any? ? o.map { |x| "M #{x}" }.join(", ") : nil,
+            "eng" => flat.any? { |l| l[:kind] == "engine" },
             # the 1950-54 book says nothing about later buses: "from 20-041 712" ends with it
             "r" => ch.map { |l| [l[:f], l[:t] || (LAST_BARNDOOR if ms.all? { |m| m["book"] == "b" })] }.uniq,
             "s" => ms.map { |m| source(m, later, cross, set) } }
@@ -538,7 +560,8 @@ module PartsHistory
       links = PartsPreview.load_yaml(file)
       full = PartsHistory.add_full_numbers(pages, links["same_part"])
       own = pages.select { |p| %w[ill32 bt20].include?(p.data["ill"]["slug"]) }
-      res = PartsHistory.build(PartsHistory.sheets(pages - own), links, PartsHistory.months_from(File.join(repo, "data/refinements/type2-month-end.yml")))
+      res = PartsHistory.build(PartsHistory.sheets(pages - own), links, PartsHistory.months_from(File.join(repo, "data/refinements/type2-month-end.yml")),
+                               PartsPreview.load_yaml(File.join(repo, "data/parts/history/changes.yml")))
       PartsHistory.attach(pages - own, res)
       brakes = PartsHistory.share_brakes(*%w[ill32 bt20].map { |s| own.find { |p| p.data["ill"]["slug"] == s } })
       # for the homepage: lines whose part has more than one number

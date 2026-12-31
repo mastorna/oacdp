@@ -657,9 +657,33 @@
   // the order the buses were built; nothing is said without a printed limit.
   function hist2Fit(v, c) {
     if (!c || c.seq === undefined) return null;
+    // an option part didn't exist before VW introduced it
+    var start = v.opt && v.chg && v.chg.since ? +v.chg.since.chassis.replace(/\D/g, "") : 0;
+    if (start && c.seq < start) return null;
+    if (v.r && v.opt) return v.r.some(function (x) { return (x[0] === null || c.seq >= x[0]) && (x[1] === null || c.seq <= x[1]); }) ? { cls: "info", msg: "Only with option " + v.opt } : null;
     if (v.r) return v.r.some(function (x) { return (x[0] === null || c.seq >= x[0]) && (x[1] === null || c.seq <= x[1]); }) ? { cls: "yes", msg: "Fits your bus" } : null;
     if (v.eng) return { cls: "info", msg: "Check: by engine number" };
     return v.barn ? null : { cls: "info", msg: "No chassis limit printed" };
+  }
+  // "What changed": from VW's Progressive Refinements (data/parts/history/changes.yml)
+  function changesBlock(c) {
+    var box = el("div", "pp-chg"), ul = el("ul");
+    box.appendChild(el("p", "pp-chg-h", "What changed"));
+    if (c.since) box.appendChild(el("p", "pp-chg-when pp-num", c.since.date + ", from chassis " + c.since.chassis));
+    if (c.note) box.appendChild(el("p", "pp-chg-note", c.note));
+    c.changes.forEach(function (x) {
+      var li = el("li");
+      li.appendChild(el("b", null, x.what + ": "));
+      li.appendChild(document.createTextNode(x.now + (x.was ? " (was " + x.was + ")" : "") + ". "));
+      if (x.date) li.appendChild(el("span", "pp-chg-date pp-num", x.date + ", from chassis " + x.chassis + ". "));
+      var a = el("a", "pp-chg-src", "VW's note, page " + x.page);
+      a.href = "../" + x.link;
+      li.appendChild(a);
+      ul.appendChild(li);
+    });
+    box.appendChild(ul);
+    if (c.check) { var k = el("p", "pp-chg-check"); k.appendChild(el("b", null, "Check first: ")); k.appendChild(document.createTextNode(c.check)); box.appendChild(k); }
+    return box;
   }
   function renderHist2(r, H, box) {
     box.hidden = false;
@@ -670,7 +694,7 @@
         "No printed limit includes your chassis number, so the books don't say which one fits.") :
         chassis && chassis.nine ? "9-digit chassis numbers (1964 on) aren't compared yet." : "");
     $("pp-hist-addbus").hidden = !!c || vs.length === 1;
-    $("pp-hist-foot").textContent = $("pp-hist-foot").getAttribute("data-books");
+    $("pp-hist-foot").textContent = $("pp-hist-foot").getAttribute(H.told ? "data-told" : "data-books");
     $("pp-hist-notes").textContent = "";
     var list = $("pp-hist-list");
     list.textContent = "";
@@ -699,6 +723,7 @@
       if (v.from || v.to) when += aboutText(v.from, v.to);
       li.appendChild(el("div", "pp-hist-when pp-num", when));
       if (tms.length) li.appendChild(el("div", "pp-hist-when pp-num", tms.join(" · ")));
+      if (v.chg) li.appendChild(changesBlock(v.chg));
       var srcs = el("div", "pp-hist-srcs"), notes = [], seen = [];
       v.s.forEach(function (s) {
         var label = (s.b === "b" ? BOOKS["5054"] : BOOKS["1963"]) + ", page " + s.pg, a;

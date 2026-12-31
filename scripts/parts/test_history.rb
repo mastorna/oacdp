@@ -72,6 +72,15 @@ eq "held back by hand", link([part("211 501 631", "Oil deflector – Brake drum"
 r = link([part("211 501 615", "Drum", "from Chassis No. 20 – 117 902")], [x = part("501 615", "Drum, from chassis No. 20–041 712")])
 eq "a 1950-54 part never claims a later bus", r["all"].values[0]["versions"][0]["r"], [[41_712, 117_901]]
 
+# what changed (changes.yml)
+b0, b1, b2 = part("211 501 615", "Drum", "up to Chassis No. 20 – 117 901"), part("211 501 615 D", "Drum", "up to Chassis No. 1 144 281", "tm" => "M 216"), part("211 501 615 A", "Drum", "from Chassis No. 20 – 117 902")
+tale = [{ "part" => "Drum", "rows" => [["ill30", "211 501 615"], ["ill30", "211 501 615 A"], ["ill30", "211 501 615 D"]], "versions" => { "211 501 615 A" => { "changes" => [{ "what" => "Hub" }] } } }]
+r = H.build([LATER.merge("rows" => [b0, b1, b2]), EARLY.merge("rows" => [])], { "drawings" => {} }, [], tale)
+eq "an option part joins, in the order given", numbers(r, b1), ["211 501 615", "211 501 615 A", "211 501 615 D"]
+eq "every number has the same history", [b0, b1, b2].map { |x| r["of"][x["id"]] }.uniq.length, 1
+eq "the change is on its number, the option on its own", r["all"].values[0]["versions"].map { |v| [v["chg"] && 1, v["opt"]] }, [[nil, nil], [1, nil], [nil, "M 216"]]
+eq "a number that isn't in the book stops the build", (H.build([LATER.merge("rows" => [b0])], { "drawings" => {} }, [], tale) && nil rescue :stopped), :stopped
+
 # full numbers for the short ones
 ends = H.endings([part("111 601 131", "Spring – Hub cap"), part("113 129 131", "Choke shaft"), part("111 209 159", "Nut, hex. – Fuel tap")])
 eq "full number, same part", H.later_numbers("601 131", "Spring – Hub cap", ends).keys, ["111 601 131"]
