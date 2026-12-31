@@ -1,30 +1,53 @@
 # Barndoor work in progress (not yet on the site)
 
-Saved 28 Dec 2026 when a reading wave was cut off by a usage limit.
+Started 28 Dec 2026, continued 30 Dec 2026 (body, first half).
 Nothing here is used by the build. barndoor_preview.rb reads only
 catalog/, page-readings/ and rings.yml.
 
-## page-readings/ (160 of the wave's 245 list pages)
+## page-readings/ (190 of 245 list pages)
 
-These are raw machine readings, one file per list page, in the same format
-as ../page-readings/. They are **not yet sample-checked**.
+Raw machine readings, one file per list page, in the same format as
+../page-readings/.
 
-Still to read (85 pages):
-113 114 115 128 129 130 214 215 216 228 229 239 240 241 242 280 281 282 290 291 292 293 255 264 265 266 267 272 273 274 295 296 297 298 299 307 308 309 310 313 321 322 323 324 325 333 334 335 336 339 346 349 350 351 352 353 361 362 363 364 367 373 374 375 376 377 378 379 385 386 387 388 389 391 392 404 405 406 407 408 417 418 419 420 423 
+Checked on 30 Dec 2026:
+- 40 random lines from the first 160 pages were read again from the scans
+  before looking at the stored reading: 40 right. The same for 20 lines from
+  the electrical and front axle pages in ../page-readings/: 20 right.
+- All 190 pages went through scripts/parts/barndoor-check-readings.py. Every
+  line whose quantity cells differed was looked at on the scan: no mistakes.
 
-## ring-maps/ (11 of the wave's 25 drawings)
+Still to read (55 pages):
+- Body (40): 333-336 339 346 349-353 361-364 367 373-379 385-389 391 392
+  404-408 417-420 423
+- Other groups (15): 113-115 128-130 214-216 228 229 239-242
 
-These are ring positions read from number sheets, made by
+## ring-maps/ (14 of 25 drawings)
+
+Ring positions read from number sheets, made by
 scripts/parts/barndoor-number-sheet.py. They are inputs to
 scripts/parts/barndoor-rings-from-maps.py and are not yet merged into
 ../rings.yml.
 
-Done: 86 126 170 180 238 246 312 398 402 414 422
-Still to read: 92 100 110 118 208 222 254 276 294 338 348 366 390 472
+Done: 86 126 170 180 238 246 254 276 294 312 398 402 414 422
+Still to read: 92 100 110 118 208 222 338 348 366 390 472
+
+The tile numbers in a map only fit the groups file made from the same image.
+254, 276 and 294 have theirs saved here (groups-N.json). For the other 11, run
+barndoor-number-sheet.py again and look at the result before merging: the maps
+were made from the original scans.
+
+## Before building Bildtafeln 25 and 25a
+
+Pages 255-274 and 277-293 are headed "25 + 25a" and list parts of both
+drawings, so keys 1-23 appear twice. pages.yml gives 255-274 to 25a and
+277-293 to 25, which would open the wrong parts. In every case so far, keyed
+rows whose part number starts with 261 belong to 25a (keys 1-23) and all other
+keyed rows to 25 (keys 1-71). Split them that way in barndoor-rows.py first.
 
 ## To finish
 
-1. Read the missing pages with ../briefs/list-page-reading.txt.
+1. Read the missing pages with ../briefs/list-page-reading.txt, then run
+   barndoor-check-readings.py on them.
 2. Map the missing drawings with ../briefs/ring-reading.txt.
 3. Copy the maps to /tmp/bd/map-N.json and run barndoor-rings-from-maps.py.
 4. Trace, move readings into ../page-readings/, run barndoor-rows.py.
