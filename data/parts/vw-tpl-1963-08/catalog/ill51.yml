@@ -140,10 +140,6 @@ positions:
   label: Key 15
   key: 15
   status: suggested
-- id: ill51-k905
-  label: Key 905
-  key: 905
-  status: suggested
 - id: ill51-k16
   label: Key 16
   key: 16
@@ -207,6 +203,10 @@ positions:
 - id: ill51-k31
   label: Key 31
   key: 31
+  status: suggested
+- id: ill51-k905
+  label: Key 905
+  key: 905
   status: suggested
 - id: ill51-k32
   label: Key 32
@@ -2597,9 +2597,9 @@ rows:
   marker:
   part_no: 113 905 225 A
   part_no_norm: 113905225A
-  description: Rotor (screened) - Distributors
+  description: Rotor (screened) – Distributors
   quantity: '1'
-  applicability:
+  applicability: ZV/PAU 4 R 5; ZV/PAU 4 R 6
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -2654,6 +2654,15 @@ rows:
       text: 113905 225A = Rotor (screened) — Distributors ............-..4- 1
       continuation:
       min_conf: 417
+    claude_page:
+      key: "–"
+      part_no: 113 905 225 A
+      description: Rotor (screened) – Distributors
+      more:
+      - ZV/PAU 4 R 5; ZV/PAU 4 R 6
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2664,7 +2673,8 @@ rows:
   main_group: '9'
   illustration: '51'
   cross_edition: not_available
-- id: ill51-9-22-02
+  source: claude_page
+- id: ill51-9-22-03
   edition: vw-tpl-1963-08
   printed_page: 9-22
   pdf_page: 593
@@ -2672,88 +2682,9 @@ rows:
   key:
   key_prefix:
   marker:
-  part_no: ZVPAU 4 R 5 ZVPAU
-  part_no_norm: ZVPAU4R5ZVPAU
-  description: 4 R
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill51-k14
-  position_status: suggested
-  bbox_px:
-  - 475
-  - 506
-  - 2418
-  - 604
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: ZVPAU 4 R 5 ZVPAU
-      description: 4 R
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: ZV/PAU 4 R 5; ZV/PAU 4 R 6
-      continuation:
-      min_conf: 770
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: ZVPAU 4R 5 ZVPAU
-      description: 4R
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: ". ZV/PAU 4R 5; ZV/PAU 4R 6"
-      continuation:
-      min_conf: 509
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: ZVPAU 4R 5 ZVPAU
-      description: 4R
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: "- ZV/PAU 4R 5; ZV/PAU 4R 6"
-      continuation:
-      min_conf: 500
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '51'
-  cross_edition: not_available
-- id: ill51-9-22-03
-  edition: vw-tpl-1963-08
-  printed_page: 9-22
-  pdf_page: 593
-  row_order: 3
-  key:
-  key_prefix:
-  marker:
   part_no: 113 905 225 B
   part_no_norm: 113905225B
-  description: Rotor (screened) - Distributors 113 905 205 B/J
+  description: Rotor (screened) – Distributors 113 905 205 B/J
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -2810,6 +2741,14 @@ rows:
       text: "- 113 905225B Rofor (screened) - Distributors 113 905 205 B/J ... 1"
       continuation:
       min_conf: 264
+    claude_page:
+      key: "–"
+      part_no: 113 905 225 B
+      description: Rotor (screened) – Distributors 113 905 205 B/J
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2820,17 +2759,18 @@ rows:
   main_group: '9'
   illustration: '51'
   cross_edition: not_available
+  source: claude_page
 - id: ill51-9-22-04
   edition: vw-tpl-1963-08
   printed_page: 9-22
   pdf_page: 593
-  row_order: 4
+  row_order: 3
   key: 15
   key_prefix:
   marker:
-  part_no: 111 905 225
-  part_no_norm: '111905225'
-  description: Rotor - Distributors 113 905 205 B/J
+  part_no: 211 905 225
+  part_no_norm: '211905225'
+  description: Rotor – Distributors 113 905 205 B/J
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -2895,10 +2835,17 @@ rows:
       - 720
       - 299
       - 818
+    claude_page:
+      key: '15'
+      part_no: 211 905 225
+      description: Rotor – Distributors 113 905 205 B/J
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2906,19 +2853,20 @@ rows:
   main_group: '9'
   illustration: '51'
   cross_edition: not_available
+  source: claude_page
 - id: ill51-9-22-05
   edition: vw-tpl-1963-08
   printed_page: 9-22
   pdf_page: 593
-  row_order: 5
+  row_order: 4
   key:
   key_prefix:
   marker:
   part_no: 111 905 225 F
   part_no_norm: 111905225F
-  description: Rotor (screened)
+  description: Rotor (screened) – Distributors
   quantity: '1'
-  applicability:
+  applicability: ZV/JU 4 R 3; 111 905 205 N; 131 905 205
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -2973,6 +2921,15 @@ rows:
       text: "- 111 905225F Rofor (screened) — 2.2... ccc cece eee eer eeeee 1"
       continuation:
       min_conf: 265
+    claude_page:
+      key: "–"
+      part_no: 111 905 225 F
+      description: Rotor (screened) – Distributors
+      more:
+      - ZV/JU 4 R 3; 111 905 205 N; 131 905 205
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2983,11 +2940,1486 @@ rows:
   main_group: '9'
   illustration: '51'
   cross_edition: not_available
-- id: ill51-9-22-06
+  source: claude_page
+- id: ill51-9-22-08
+  edition: vw-tpl-1963-08
+  printed_page: 9-22
+  pdf_page: 593
+  row_order: 5
+  key: 16
+  key_prefix:
+  marker:
+  part_no: 111 905 225 G
+  part_no_norm: 111905225G
+  description: Rotor – Distributors
+  quantity: '1'
+  applicability: ZV/JU 4 R 3; 111 905 205 N; 131 905 205
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill51-k16
+  position_status: suggested
+  bbox_px:
+  - 208
+  - 1022
+  - 2418
+  - 1152
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key: 16
+      key_prefix:
+      marker:
+      part_no: 111 905 225 G
+      description: Rotor - Distributors ZV/JU 4 R 3; 111 905 205 N;
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 16 111 905 225 G Rotor - Distributors ZV/JU 4 R 3; 111 905 205 N; 1
+      continuation:
+      min_conf: 254
+    tesseract:
+      key: 16
+      key_prefix:
+      marker:
+      part_no: 111 905 225 G
+      description: Rotor — Distributors ZV/JU 4 R 3; 111905 205 N;
+      quantity: '1'
+      applicability: 131 905 205
+      applicability_inline: false
+      type_and_model:
+      text: 16 111 905 225 G Rotor — Distributors ZV/JU 4 R 3; 111905 205 N; 1
+      continuation: 131 905 205
+      min_conf: 256
+    third:
+      key: 16
+      key_prefix:
+      marker:
+      part_no: 111905 225G
+      description: Rotor — Distributors ZV/JU 4 R 3; 111 905 205N;
+      quantity: '1'
+      applicability: 131 905 205
+      applicability_inline: false
+      type_and_model:
+      text: 16 111905 225G Rotor — Distributors ZV/JU 4 R 3; 111 905 205N; 1
+      continuation: 131 905 205
+      min_conf: 256
+    claude_page:
+      key: '16'
+      part_no: 111 905 225 G
+      description: Rotor – Distributors
+      more:
+      - ZV/JU 4 R 3; 111 905 205 N; 131 905 205
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '51'
+  cross_edition: not_available
+  source: claude_page
+- id: ill51-9-22-10
   edition: vw-tpl-1963-08
   printed_page: 9-22
   pdf_page: 593
   row_order: 6
+  key: 17
+  key_prefix:
+  marker:
+  part_no: 311 905 227
+  part_no_norm: '311905227'
+  description: Contact breaker plate with distributor contacts
+  quantity: '1'
+  applicability: for distributors ZV/PAU 4 R 5; ZV/PAU 4 R 6
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill51-k17
+  position_status: suggested
+  bbox_px:
+  - 178
+  - 1169
+  - 2418
+  - 1340
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key: 17
+      key_prefix:
+      marker:
+      part_no: 311 905 227
+      description: Contact breaker plate with distributor contacts
+      quantity:
+      applicability: for distributors ZV/PAU 4 R 5; ZV/PAU 4 R 6
+      applicability_inline: false
+      type_and_model:
+      text: 17 311 905 227 Contact breaker plate with distributor contacts ...
+      continuation: for distributors ZV/PAU 4 R 5; ZV/PAU 4 R 6
+      min_conf: 258
+    tesseract:
+      key: 17
+      key_prefix:
+      marker:
+      part_no: 344 905 227
+      description: Contact breaker plate with distributor contacts
+      quantity: '1'
+      applicability: ": for distributors ZV/PAU 4 R 5; ZV/PAU 4R6"
+      applicability_inline: false
+      type_and_model: Ne
+      text: 17) 344 905 227 Contact breaker plate with distributor contacts ... 1
+      continuation: |-
+        : for distributors ZV/PAU 4 R 5; ZV/PAU 4R6
+        Ne
+      min_conf: 243
+    third:
+      key: 17
+      key_prefix:
+      marker:
+      part_no: 311 905 227
+      description: Contact breaker plate with distributor contacts
+      quantity: '1'
+      applicability: for distributors ZV/PAU 4 R 5; ZV/PAU 4R 6
+      applicability_inline: false
+      type_and_model:
+      text: 17. —-311 905 227 Contact breaker plate with distributor contacts... 1
+      continuation: for distributors ZV/PAU 4 R 5; ZV/PAU 4R 6
+      min_conf: 266
+    claude_page:
+      key: '17'
+      part_no: 311 905 227
+      description: Contact breaker plate with distributor contacts
+      more:
+      - for distributors ZV/PAU 4 R 5; ZV/PAU 4 R 6
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '51'
+  cross_edition: not_available
+  source: claude_page
+- id: ill51-9-22-11
+  edition: vw-tpl-1963-08
+  printed_page: 9-22
+  pdf_page: 593
+  row_order: 7
+  key: 18
+  key_prefix:
+  marker:
+  part_no: 211 905 227 A
+  part_no_norm: 211905227A
+  description: Contact breaker plate with distributor contacts
+  quantity: '1'
+  applicability: for distributors 113 905 205 B/J
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill51-k18
+  position_status: suggested
+  bbox_px:
+  - 177
+  - 1317
+  - 2418
+  - 1420
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key: 18
+      key_prefix:
+      marker:
+      part_no: 111 905117 A
+      description: Contact breaker plate with distributor contacts
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 18 111 905117 A Contact breaker plate with distributor contacts .•.
+      continuation:
+      min_conf: 256
+    tesseract:
+      key: 18
+      key_prefix:
+      marker:
+      part_no: 211905227 A
+      description: "= Contact breaker plate with distributor contacts"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 18 211905227 A = Contact breaker plate with distributor contacts... 1
+      continuation:
+      min_conf: 241
+    third:
+      key: 18
+      key_prefix:
+      marker:
+      part_no: 211 905227 A
+      description: Contact breaker plate with distributor contacts
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 18 211 905227 A Contact breaker plate with distributor contacts... = 1
+      continuation:
+      min_conf: 257
+    claude_page:
+      key: '18'
+      part_no: 211 905 227 A
+      description: Contact breaker plate with distributor contacts
+      more:
+      - for distributors 113 905 205 B/J
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '51'
+  cross_edition: not_available
+  source: claude_page
+- id: ill51-9-22-13
+  edition: vw-tpl-1963-08
+  printed_page: 9-22
+  pdf_page: 593
+  row_order: 8
+  key: 19
+  key_prefix:
+  marker:
+  part_no: 111 905 227 B
+  part_no_norm: 111905227B
+  description: Contact breaker plate with distributor contacts
+  quantity: '1'
+  applicability: for distributors ZV/JU 4 R 3; 111 905 205 N; 131 905 205
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill51-k19
+  position_status: suggested
+  bbox_px:
+  - 208
+  - 1467
+  - 2418
+  - 1638
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key: 19
+      key_prefix:
+      marker:
+      part_no: 111905227 B
+      description: Contact breaker plate with distributor contads
+      quantity: '1'
+      applicability: 'for distributors ZV/JU 4 R 3: 111 905 205 N;'
+      applicability_inline: false
+      type_and_model:
+      text: 19 111905227 B Contact breaker plate with distributor contads ... 1
+      continuation: 'for distributors ZV/JU 4 R 3: 111 905 205 N;'
+      min_conf: 254
+    tesseract:
+      key: 19
+      key_prefix:
+      marker:
+      part_no: 111 905227B
+      description: Contact breaker plate with distributor contacts
+      quantity: '1'
+      applicability: |-
+        for distributors ZVJU 4 R 3; 111 905 205 N;
+        131 905 205
+      applicability_inline: false
+      type_and_model:
+      text: 19 111 905227B Contact breaker plate with distributor contacts ... 1
+      continuation: |-
+        for distributors ZVJU 4 R 3; 111 905 205 N;
+        131 905 205
+      min_conf: 256
+    third:
+      key: 19
+      key_prefix:
+      marker:
+      part_no: 111 905 227B
+      description: Contact breaker ptate with distributor contacts
+      quantity: '1'
+      applicability: |-
+        for distributors ZVJU 4 R 3; 111 905 205 N;
+        131 905 205
+      applicability_inline: false
+      type_and_model:
+      text: 19 111 905 227B Contact breaker ptate with distributor contacts ... 1
+      continuation: |-
+        for distributors ZVJU 4 R 3; 111 905 205 N;
+        131 905 205
+      min_conf: 254
+    claude_page:
+      key: '19'
+      part_no: 111 905 227 B
+      description: Contact breaker plate with distributor contacts
+      more:
+      - for distributors ZV/JU 4 R 3; 111 905 205 N; 131 905 205
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '51'
+  cross_edition: not_available
+  source: claude_page
+- id: ill51-9-22-15
+  edition: vw-tpl-1963-08
+  printed_page: 9-22
+  pdf_page: 593
+  row_order: 9
+  key: 20
+  key_prefix:
+  marker:
+  part_no: N 10 697 1
+  part_no_norm: N106971
+  description: Screw, cheese head AM 4×10 DIN 84
+  quantity: '3'
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill51-k20
+  position_status: suggested
+  bbox_px:
+  - 204
+  - 1649
+  - 2418
+  - 1791
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key: 20
+      key_prefix:
+      marker:
+      part_no: N 10 697 1
+      description: Screw, cheese head AM 4X 10 DIN
+      quantity: '3'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 20 N 10 697 1 Screw, cheese head AM 4X 10 DIN 84 •......... 3
+      continuation:
+      min_conf: 255
+    tesseract:
+      key: 20
+      key_prefix:
+      marker:
+      part_no: N 10 697 1
+      description: Screw, cheese head AM 4*10 DIN
+      quantity: '3'
+      applicability: "©"
+      applicability_inline: false
+      type_and_model:
+      text: 20 N 10 697 1 Screw, cheese head AM 4*10 DIN 84 .......... 3
+      continuation: "©"
+      min_conf: 254
+    third:
+      key: 20
+      key_prefix:
+      marker:
+      part_no: N 106971
+      description: Screw, cheese head AM 4X10 DIN
+      quantity: '3'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 20 N 106971 Screw, cheese head AM 4X10 DIN 84.......... 3
+      continuation:
+      min_conf: 250
+    claude_page:
+      key: '20'
+      part_no: N 10 697 1
+      description: Screw, cheese head AM 4×10 DIN 84
+      more: []
+      quantity: '3'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '51'
+  cross_edition: not_available
+  source: claude_page
+- id: ill51-9-22-16
+  edition: vw-tpl-1963-08
+  printed_page: 9-22
+  pdf_page: 593
+  row_order: 10
+  key: 21
+  key_prefix:
+  marker:
+  part_no: N 12 121 2
+  part_no_norm: N121212
+  description: Shake-proof washer A 4.3 DIN 6797 galvanized
+  quantity: '3'
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill51-k21
+  position_status: suggested
+  bbox_px:
+  - 208
+  - 1753
+  - 2418
+  - 1844
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key: 21
+      key_prefix:
+      marker:
+      part_no: N 11121 2
+      description: Shake-proof washer A 4.3 DIN 6797 galvanized .•
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 21 N 11121 2 Shake-proof washer A 4.3 DIN 6797 galvanized .• l
+      continuation:
+      min_conf: 252
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: '124212'
+      description: Shake-proof washer A 4.3 DIN 6797 galvanized ..
+      quantity: '3'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: MON 124212 Shake-proof washer A 4.3 DIN 6797 galvanized .. 3
+      continuation:
+      min_conf: 337
+    third:
+      key: 1
+      key_prefix:
+      marker:
+      part_no: '121212'
+      description: Shake-proof washer A 4.3 DIN 6797 galvanized ..
+      quantity: '3'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 1° ON 121212 Shake-proof washer A 4.3 DIN 6797 galvanized .. 3
+      continuation:
+      min_conf: 280
+    claude_page:
+      key: '21'
+      part_no: N 12 121 2
+      description: Shake-proof washer A 4.3 DIN 6797 galvanized
+      more: []
+      quantity: '3'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '51'
+  cross_edition: not_available
+  source: claude_page
+- id: ill51-9-22-17
+  edition: vw-tpl-1963-08
+  printed_page: 9-22
+  pdf_page: 593
+  row_order: 11
+  key: 22
+  key_prefix:
+  marker:
+  part_no: 111 998 057
+  part_no_norm: '111998057'
+  description: 1 set of contact breakers for distributors
+  quantity: '1'
+  applicability: ZV/PAU 4 R 5; ZV/PAU 4 R 6
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill51-k22
+  position_status: suggested
+  bbox_px:
+  - 171
+  - 1857
+  - 2418
+  - 1970
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 998 057
+      description: 1 set of contact breakers for distributors
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 111 998 057 1 set of contact breakers for distributors ..•••••. 1
+      continuation:
+      min_conf: 389
+    tesseract:
+      key: 22
+      key_prefix:
+      marker:
+      part_no: 111 998057
+      description: 1 sat of contact breakers for distributors
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ": : 22 = 111. 998.057 1 sat of contact breakers for distributors ........ 1"
+      continuation:
+      min_conf: 203
+    third:
+      key: 2
+      key_prefix:
+      marker:
+      part_no: 111 998 057
+      description: 1 sat of contact breakers for distribuiors
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "° 2 111 998 057 1 sat of contact breakers for distribuiors ........ 1"
+      continuation:
+      min_conf: 198
+    claude_page:
+      key: '22'
+      part_no: 111 998 057
+      description: 1 set of contact breakers for distributors
+      more:
+      - ZV/PAU 4 R 5; ZV/PAU 4 R 6
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '51'
+  cross_edition: not_available
+  source: claude_page
+- id: ill51-9-22-19
+  edition: vw-tpl-1963-08
+  printed_page: 9-22
+  pdf_page: 593
+  row_order: 12
+  key: 23
+  key_prefix:
+  marker:
+  part_no: N 10 695 1
+  part_no_norm: N106951
+  description: Screw, cheese head AM 4×6 DIN 84 galvanized
+  quantity: '1'
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill51-k23
+  position_status: suggested
+  bbox_px:
+  - 141
+  - 1995
+  - 2418
+  - 2104
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key: 23
+      key_prefix:
+      marker:
+      part_no: N 10 695 1
+      description: Screw, cheese head AM 4X6 DIN 84 galvanized
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 23 N 10 695 1 Screw, cheese head AM 4X6 DIN 84 galvanized 1
+      continuation:
+      min_conf: 257
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 10 695 1
+      description: Screw, cheese head AM 4X6 DIN 84 galvanized
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ": oa) N 10 695 1 Screw, cheese head AM 4X6 DIN 84 galvanized 1"
+      continuation:
+      min_conf: 176
+    third:
+      key: 2
+      key_prefix:
+      marker:
+      part_no: N 10 695 1
+      description: Screw, cheese head AM 4X6 DIN 84 galvanized
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 2 N 10 695 1 Screw, cheese head AM 4X6 DIN 84 galvanized 1
+      continuation:
+      min_conf: 241
+    claude_page:
+      key: '23'
+      part_no: N 10 695 1
+      description: Screw, cheese head AM 4×6 DIN 84 galvanized
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '51'
+  cross_edition: not_available
+  source: claude_page
+- id: ill51-9-22-20
+  edition: vw-tpl-1963-08
+  printed_page: 9-22
+  pdf_page: 593
+  row_order: 13
+  key: 24
+  key_prefix:
+  marker:
+  part_no: N 12 004 1
+  part_no_norm: N120041
+  description: Lock washer B 4 DIN 127
+  quantity: '1'
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill51-k24
+  position_status: suggested
+  bbox_px:
+  - 206
+  - 2113
+  - 2418
+  - 2211
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key: 24
+      key_prefix:
+      marker:
+      part_no: N 12 0041
+      description: Lock washer B 4 DIN 127
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 24 N 12 0041 Lock washer B 4 DIN 127 . • • • • .. .. • • • • .. .. .. • . 1
+      continuation:
+      min_conf: 256
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 12 0041
+      description: Lock washer B 4 DIN 127
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 2h N 12 0041 Lock washer B 4 DIN 127 .........- ee cnweeeee 1
+      continuation:
+      min_conf: 256
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 12 004 1
+      description: Lock washer B 4 DIN 127
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- th N 12 004 1 Lock washer B 4 DIN 127 .........02 ce ceneeees 1"
+      continuation:
+      min_conf: 211
+    claude_page:
+      key: '24'
+      part_no: N 12 004 1
+      description: Lock washer B 4 DIN 127
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '51'
+  cross_edition: not_available
+  source: claude_page
+- id: ill51-9-22-21
+  edition: vw-tpl-1963-08
+  printed_page: 9-22
+  pdf_page: 593
+  row_order: 14
+  key: 25
+  key_prefix:
+  marker:
+  part_no: N 11 555 1
+  part_no_norm: N115551
+  description: Washer 4.3 DIN 433
+  quantity: '1'
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill51-k25
+  position_status: suggested
+  bbox_px:
+  - 208
+  - 2207
+  - 2418
+  - 2319
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key: 25
+      key_prefix:
+      marker:
+      part_no: N 11 555 1
+      description: Washer 4.3 DIN 43.3
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 25 N 11 555 1 Washer 4.3 DIN 43.3 • . . . . . .. • .. .. • • • • • • • • • • . .. 1
+      continuation:
+      min_conf: 255
+    tesseract:
+      key: 25
+      key_prefix:
+      marker:
+      part_no: N115551
+      description: Washer 4.3 DIN 433
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model: "—"
+      text: 25 N115551 Washer 4.3 DIN 433 ..........-... 000 Leeeeee . 4 —
+      continuation:
+      min_conf: 257
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 250 N 115551
+      description: 9 Washer 4.3 DIN 433
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model: "| _ —"
+      text: 250 N 115551 9 Washer 4.3 DIN 433 .......... cece eee eeeeeeees 1 | _ —
+      continuation:
+      min_conf: 234
+    claude_page:
+      key: '25'
+      part_no: N 11 555 1
+      description: Washer 4.3 DIN 433
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '51'
+  cross_edition: not_available
+  source: claude_page
+- id: ill51-9-22-22
+  edition: vw-tpl-1963-08
+  printed_page: 9-22
+  pdf_page: 593
+  row_order: 15
+  key: 26
+  key_prefix:
+  marker:
+  part_no: 111 998 061
+  part_no_norm: '111998061'
+  description: 1 set of contact breakers
+  quantity: '1'
+  applicability: for distributors 113 905 205 B/J
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill51-k26
+  position_status: suggested
+  bbox_px:
+  - 205
+  - 2310
+  - 2418
+  - 2414
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key: 26
+      key_prefix:
+      marker:
+      part_no: 111 998 061
+      description: 1 set of contact breakers
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 26 111 998 061 1 set of contact breakers .. • . . .. • . . . • . .. . • . . • . 1
+      continuation:
+      min_conf: 256
+    tesseract:
+      key: 26
+      key_prefix:
+      marker:
+      part_no: 111 998 061
+      description: 1 set of contact breakers
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 26 111 998 061 1 set of contact breakers ............. et eenees 1
+      continuation:
+      min_conf: 256
+    third:
+      key: 26
+      key_prefix:
+      marker:
+      part_no: 111 998 061
+      description: 1 set of contact breakers
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 26 | ‘ 111 998 061 1 set of contact breakers ..........0. cece eeee 1
+      continuation:
+      min_conf: 217
+    claude_page:
+      key: '26'
+      part_no: 111 998 061
+      description: 1 set of contact breakers
+      more:
+      - for distributors 113 905 205 B/J
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '51'
+  cross_edition: not_available
+  source: claude_page
+- id: ill51-9-22-24
+  edition: vw-tpl-1963-08
+  printed_page: 9-22
+  pdf_page: 593
+  row_order: 16
+  key: 27
+  key_prefix:
+  marker:
+  part_no: 111 998 059
+  part_no_norm: '111998059'
+  description: 1 set of contact breakers for distributors
+  quantity: '1'
+  applicability: ZV/JU 4 R 3; 111 905 205 N; 131 905 205
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill51-k27
+  position_status: suggested
+  bbox_px:
+  - 205
+  - 2462
+  - 2418
+  - 2556
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key: 27
+      key_prefix:
+      marker:
+      part_no: 111 998 059
+      description: 1 set of contad breakers for distributors
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 27 111 998 059 1 set of contad breakers for distributors . . • . . • . • . 1
+      continuation:
+      min_conf: 255
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 411 998 059
+      description: "{ set of contact breakers for distributors"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: yyi 411 998 059 { set of contact breakers for distributors ..... snes 1
+      continuation:
+      min_conf: 257
+    third:
+      key: 27
+      key_prefix:
+      marker:
+      part_no: 111 998 059
+      description: 1 set of contact breakers for distributors
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 27 111 998 059 1 set of contact breakers for distributors ......... 1
+      continuation:
+      min_conf: 256
+    claude_page:
+      key: '27'
+      part_no: 111 998 059
+      description: 1 set of contact breakers for distributors
+      more:
+      - ZV/JU 4 R 3; 111 905 205 N; 131 905 205
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '51'
+  cross_edition: not_available
+  source: claude_page
+- id: ill51-9-22-26
+  edition: vw-tpl-1963-08
+  printed_page: 9-22
+  pdf_page: 593
+  row_order: 17
+  key: 28
+  key_prefix:
+  marker:
+  part_no: N 11 246 1
+  part_no_norm: N112461
+  description: Screw, button head AM 4×6 DIN 86 galvanized
+  quantity: '1'
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill51-k28
+  position_status: suggested
+  bbox_px:
+  - 206
+  - 2612
+  - 2418
+  - 2709
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key: 28
+      key_prefix:
+      marker:
+      part_no: N 111461
+      description: Screw, button head AM 4X6 DIN 86 galvanized..
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 28 N 111461 Screw, button head AM 4X6 DIN 86 galvanized.. 1
+      continuation:
+      min_conf: 256
+    tesseract:
+      key: 28
+      key_prefix:
+      marker:
+      part_no: N 11 2461
+      description: Screw, button head AM 4X6 DIN 86 galvanized. .
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 28 N 11 2461 Screw, button head AM 4X6 DIN 86 galvanized. . 1
+      continuation:
+      min_conf: 256
+    third:
+      key: 28
+      key_prefix:
+      marker:
+      part_no: N 112461
+      description: Screw, button head AM 4X6-DIN 86 galvanized..
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 28, N 112461 Screw, button head AM 4X6-DIN 86 galvanized.. 1
+      continuation:
+      min_conf: 265
+    claude_page:
+      key: '28'
+      part_no: N 11 246 1
+      description: Screw, button head AM 4×6 DIN 86 galvanized
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '51'
+  cross_edition: not_available
+  source: claude_page
+- id: ill51-9-22-27
+  edition: vw-tpl-1963-08
+  printed_page: 9-22
+  pdf_page: 593
+  row_order: 18
+  key: 29
+  key_prefix:
+  marker:
+  part_no: N 12 121 2
+  part_no_norm: N121212
+  description: Shake-proof washer A 4.3 DIN 6797 galvanized
+  quantity: '3'
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill51-k29
+  position_status: suggested
+  bbox_px:
+  - 182
+  - 2720
+  - 2418
+  - 2817
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key: 29
+      key_prefix:
+      marker:
+      part_no: N 12 121 2
+      description: Shake-proof washer A 4.3 DIN 6797 galvanized • .
+      quantity: '3'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 29 N 12 121 2 Shake-proof washer A 4.3 DIN 6797 galvanized • . 3
+      continuation:
+      min_conf: 256
+    tesseract:
+      key: 29
+      key_prefix:
+      marker:
+      part_no: N 12 121 2
+      description: Shake-proof washer A 4.3 DIN 6797 galvanized ..
+      quantity: '3'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 29 N 12 121 2 Shake-proof washer A 4.3 DIN 6797 galvanized .. 3
+      continuation:
+      min_conf: 244
+    third:
+      key: 29
+      key_prefix:
+      marker:
+      part_no: N 121212
+      description: Shake-proof washer A 4.3 DIN 6797 galvanized ..
+      quantity: '3'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 29 N 121212 Shake-proof washer A 4.3 DIN 6797 galvanized .. 3
+      continuation:
+      min_conf: 259
+    claude_page:
+      key: '29'
+      part_no: N 12 121 2
+      description: Shake-proof washer A 4.3 DIN 6797 galvanized
+      more: []
+      quantity: '3'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '51'
+  cross_edition: not_available
+  source: claude_page
+- id: ill51-9-22-28
+  edition: vw-tpl-1963-08
+  printed_page: 9-22
+  pdf_page: 593
+  row_order: 19
+  key: 30
+  key_prefix:
+  marker:
+  part_no: N 11 555 1
+  part_no_norm: N115551
+  description: Washer 4.3 DIN 433
+  quantity: '1'
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill51-k30
+  position_status: suggested
+  bbox_px:
+  - 211
+  - 2785
+  - 2418
+  - 2927
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key: 30
+      key_prefix:
+      marker:
+      part_no: N 11 5551
+      description: Washer 4.3 DIN 433
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 30 N 11 5551 Washer 4.3 DIN 433 . . . . . . • . . . • • • • • • • • • • • . • • • 1
+      continuation:
+      min_conf: 257
+    tesseract:
+      key: 30
+      key_prefix:
+      marker:
+      part_no: N 11 5551
+      description: Washer 4.3 DIN 433
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 30 N 11 5551 Washer 4.3 DIN 433 .......... ene 1
+      continuation:
+      min_conf: 259
+    third:
+      key: 30
+      key_prefix:
+      marker:
+      part_no: N 11555 1
+      description: Washer 4.3 DIN 433
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 30 N 11555 1 Washer 4.3 DIN 433 ......... ccc eee cera e ees 1
+      continuation:
+      min_conf: 260
+    claude_page:
+      key: '30'
+      part_no: N 11 555 1
+      description: Washer 4.3 DIN 433
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '51'
+  cross_edition: not_available
+  source: claude_page
+- id: ill51-9-22-29
+  edition: vw-tpl-1963-08
+  printed_page: 9-22
+  pdf_page: 593
+  row_order: 20
+  key: 31
+  key_prefix:
+  marker:
+  part_no: 111 905 231
+  part_no_norm: '111905231'
+  description: Shim 0.2 mm – Contact breaker arm
+  quantity: "×"
+  applicability: for distributors ZV/PAU 4 R 5; ZV/PAU 4 R 6; ZV/JU 4 R 3; 111 905 205 N
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill51-k31
+  position_status: suggested
+  bbox_px:
+  - 211
+  - 2885
+  - 2418
+  - 3058
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key: 31
+      key_prefix:
+      marker:
+      part_no: 111 905 231
+      description: Shim 0.2 mm - Contad breaker ann
+      quantity: "×"
+      applicability: for distributors ZV/PAU 4 R 5; ZV/PAU 4 R 6;
+      applicability_inline: false
+      type_and_model:
+      text: 31 111 905 231 Shim 0.2 mm - Contad breaker ann . . . . • . . . . . • • x
+      continuation: for distributors ZV/PAU 4 R 5; ZV/PAU 4 R 6;
+      min_conf: 254
+    tesseract:
+      key: 31
+      key_prefix:
+      marker:
+      part_no: 111 905231
+      description: Shim for 0.2 distribuiors om Contact ZV/PAU breaker 4 R 5; arm ZV/PAU
+      quantity: "×"
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 31 111 905.231 Shim for 0.2 distribuiors om Contact ZV/PAU breaker 4 R 5; arm ZV/PAU ........... 4 R 6; . x
+      continuation:
+      min_conf: 256
+    third:
+      key: 31
+      key_prefix:
+      marker:
+      part_no: 111 905 231
+      description: Shim 0.2 mm — Contact breaker arm
+      quantity:
+      applicability: for distributors ZV/PAU 4R 5; ZV/PAU 4R 6;
+      applicability_inline: false
+      type_and_model:
+      text: 31 111 905 231 Shim 0.2 mm — Contact breaker arm ............
+      continuation: for distributors ZV/PAU 4R 5; ZV/PAU 4R 6;
+      min_conf: 257
+    claude_page:
+      key: '31'
+      part_no: 111 905 231
+      description: Shim 0.2 mm – Contact breaker arm
+      more:
+      - for distributors ZV/PAU 4 R 5; ZV/PAU 4 R 6; ZV/JU 4 R 3; 111 905 205 N
+      quantity: "×"
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '51'
+  cross_edition: not_available
+  source: claude_page
+- id: ill51-9-22-02
+  edition: vw-tpl-1963-08
+  printed_page: 9-22
+  pdf_page: 593
+  row_order: 21
+  key:
+  key_prefix:
+  marker:
+  part_no: ZVPAU 4 R 5 ZVPAU
+  part_no_norm: ZVPAU4R5ZVPAU
+  description: 4 R
+  quantity:
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill51-k31
+  position_status: suggested
+  bbox_px:
+  - 475
+  - 506
+  - 2418
+  - 604
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: ZVPAU 4 R 5 ZVPAU
+      description: 4 R
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ZV/PAU 4 R 5; ZV/PAU 4 R 6
+      continuation:
+      min_conf: 770
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: ZVPAU 4R 5 ZVPAU
+      description: 4R
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ". ZV/PAU 4R 5; ZV/PAU 4R 6"
+      continuation:
+      min_conf: 509
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: ZVPAU 4R 5 ZVPAU
+      description: 4R
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- ZV/PAU 4R 5; ZV/PAU 4R 6"
+      continuation:
+      min_conf: 500
+  disagreements:
+  - part_no
+  confidence: needs checking
+  confidence_reasons:
+  - bad_shape
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '51'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
+- id: ill51-9-22-06
+  edition: vw-tpl-1963-08
+  printed_page: 9-22
+  pdf_page: 593
+  row_order: 22
   key: 3
   key_prefix:
   marker:
@@ -3060,11 +4492,12 @@ rows:
   main_group: '9'
   illustration: '51'
   cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill51-9-22-07
   edition: vw-tpl-1963-08
   printed_page: 9-22
   pdf_page: 593
-  row_order: 7
+  row_order: 23
   key: 905
   key_prefix:
   marker:
@@ -3115,88 +4548,12 @@ rows:
   main_group: '9'
   illustration: '51'
   cross_edition: not_available
-- id: ill51-9-22-08
-  edition: vw-tpl-1963-08
-  printed_page: 9-22
-  pdf_page: 593
-  row_order: 8
-  key: 16
-  key_prefix:
-  marker:
-  part_no: 111 905 225 G
-  part_no_norm: 111905225G
-  description: Rotor - Distributors ZV/JU 4 R 3; 111 905 205 N;
-  quantity: '1'
-  applicability: 131 905 205
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill51-k16
-  position_status: suggested
-  bbox_px:
-  - 208
-  - 1022
-  - 2418
-  - 1152
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 16
-      key_prefix:
-      marker:
-      part_no: 111 905 225 G
-      description: Rotor - Distributors ZV/JU 4 R 3; 111 905 205 N;
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 16 111 905 225 G Rotor - Distributors ZV/JU 4 R 3; 111 905 205 N; 1
-      continuation:
-      min_conf: 254
-    tesseract:
-      key: 16
-      key_prefix:
-      marker:
-      part_no: 111 905 225 G
-      description: Rotor — Distributors ZV/JU 4 R 3; 111905 205 N;
-      quantity: '1'
-      applicability: 131 905 205
-      applicability_inline: false
-      type_and_model:
-      text: 16 111 905 225 G Rotor — Distributors ZV/JU 4 R 3; 111905 205 N; 1
-      continuation: 131 905 205
-      min_conf: 256
-    third:
-      key: 16
-      key_prefix:
-      marker:
-      part_no: 111905 225G
-      description: Rotor — Distributors ZV/JU 4 R 3; 111 905 205N;
-      quantity: '1'
-      applicability: 131 905 205
-      applicability_inline: false
-      type_and_model:
-      text: 16 111905 225G Rotor — Distributors ZV/JU 4 R 3; 111 905 205N; 1
-      continuation: 131 905 205
-      min_conf: 256
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '51'
-  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill51-9-22-09
   edition: vw-tpl-1963-08
   printed_page: 9-22
   pdf_page: 593
-  row_order: 9
+  row_order: 24
   key:
   key_prefix:
   marker:
@@ -3211,7 +4568,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill51-k16
+  position: ill51-k905
   position_status: suggested
   bbox_px:
   - 673
@@ -3245,169 +4602,12 @@ rows:
   main_group: '9'
   illustration: '51'
   cross_edition: not_available
-- id: ill51-9-22-10
-  edition: vw-tpl-1963-08
-  printed_page: 9-22
-  pdf_page: 593
-  row_order: 10
-  key: 17
-  key_prefix:
-  marker:
-  part_no: 311 905 227
-  part_no_norm: '311905227'
-  description: Contact breaker plate with distributor contacts
-  quantity: '1'
-  applicability: for distributors ZV/PAU 4 R 5; ZV/PAU 4R 6
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: Ne
-  position: ill51-k17
-  position_status: suggested
-  bbox_px:
-  - 178
-  - 1169
-  - 2418
-  - 1340
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 17
-      key_prefix:
-      marker:
-      part_no: 311 905 227
-      description: Contact breaker plate with distributor contacts
-      quantity:
-      applicability: for distributors ZV/PAU 4 R 5; ZV/PAU 4 R 6
-      applicability_inline: false
-      type_and_model:
-      text: 17 311 905 227 Contact breaker plate with distributor contacts ...
-      continuation: for distributors ZV/PAU 4 R 5; ZV/PAU 4 R 6
-      min_conf: 258
-    tesseract:
-      key: 17
-      key_prefix:
-      marker:
-      part_no: 344 905 227
-      description: Contact breaker plate with distributor contacts
-      quantity: '1'
-      applicability: ": for distributors ZV/PAU 4 R 5; ZV/PAU 4R6"
-      applicability_inline: false
-      type_and_model: Ne
-      text: 17) 344 905 227 Contact breaker plate with distributor contacts ... 1
-      continuation: |-
-        : for distributors ZV/PAU 4 R 5; ZV/PAU 4R6
-        Ne
-      min_conf: 243
-    third:
-      key: 17
-      key_prefix:
-      marker:
-      part_no: 311 905 227
-      description: Contact breaker plate with distributor contacts
-      quantity: '1'
-      applicability: for distributors ZV/PAU 4 R 5; ZV/PAU 4R 6
-      applicability_inline: false
-      type_and_model:
-      text: 17. —-311 905 227 Contact breaker plate with distributor contacts... 1
-      continuation: for distributors ZV/PAU 4 R 5; ZV/PAU 4R 6
-      min_conf: 266
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '51'
-  cross_edition: not_available
-- id: ill51-9-22-11
-  edition: vw-tpl-1963-08
-  printed_page: 9-22
-  pdf_page: 593
-  row_order: 11
-  key: 18
-  key_prefix:
-  marker:
-  part_no: 211 905 227 A
-  part_no_norm: 211905227A
-  description: Contact breaker plate with distributor contacts
-  quantity: '1'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill51-k18
-  position_status: suggested
-  bbox_px:
-  - 177
-  - 1317
-  - 2418
-  - 1420
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 18
-      key_prefix:
-      marker:
-      part_no: 111 905117 A
-      description: Contact breaker plate with distributor contacts
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 18 111 905117 A Contact breaker plate with distributor contacts .•.
-      continuation:
-      min_conf: 256
-    tesseract:
-      key: 18
-      key_prefix:
-      marker:
-      part_no: 211905227 A
-      description: "= Contact breaker plate with distributor contacts"
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 18 211905227 A = Contact breaker plate with distributor contacts... 1
-      continuation:
-      min_conf: 241
-    third:
-      key: 18
-      key_prefix:
-      marker:
-      part_no: 211 905227 A
-      description: Contact breaker plate with distributor contacts
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 18 211 905227 A Contact breaker plate with distributor contacts... = 1
-      continuation:
-      min_conf: 257
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '51'
-  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill51-9-22-12
   edition: vw-tpl-1963-08
   printed_page: 9-22
   pdf_page: 593
-  row_order: 12
+  row_order: 25
   key:
   key_prefix:
   marker:
@@ -3422,7 +4622,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill51-k18
+  position: ill51-k905
   position_status: suggested
   bbox_px:
   - 672
@@ -3480,99 +4680,12 @@ rows:
   main_group: '9'
   illustration: '51'
   cross_edition: not_available
-- id: ill51-9-22-13
-  edition: vw-tpl-1963-08
-  printed_page: 9-22
-  pdf_page: 593
-  row_order: 13
-  key: 19
-  key_prefix:
-  marker:
-  part_no: 111 905 227 B
-  part_no_norm: 111905227B
-  description: Contact breaker plate with distributor contacts
-  quantity: '1'
-  applicability: |-
-    for distributors ZVJU 4 R 3; 111 905 205 N;
-    131 905 205
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill51-k19
-  position_status: suggested
-  bbox_px:
-  - 208
-  - 1467
-  - 2418
-  - 1638
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 19
-      key_prefix:
-      marker:
-      part_no: 111905227 B
-      description: Contact breaker plate with distributor contads
-      quantity: '1'
-      applicability: 'for distributors ZV/JU 4 R 3: 111 905 205 N;'
-      applicability_inline: false
-      type_and_model:
-      text: 19 111905227 B Contact breaker plate with distributor contads ... 1
-      continuation: 'for distributors ZV/JU 4 R 3: 111 905 205 N;'
-      min_conf: 254
-    tesseract:
-      key: 19
-      key_prefix:
-      marker:
-      part_no: 111 905227B
-      description: Contact breaker plate with distributor contacts
-      quantity: '1'
-      applicability: |-
-        for distributors ZVJU 4 R 3; 111 905 205 N;
-        131 905 205
-      applicability_inline: false
-      type_and_model:
-      text: 19 111 905227B Contact breaker plate with distributor contacts ... 1
-      continuation: |-
-        for distributors ZVJU 4 R 3; 111 905 205 N;
-        131 905 205
-      min_conf: 256
-    third:
-      key: 19
-      key_prefix:
-      marker:
-      part_no: 111 905 227B
-      description: Contact breaker ptate with distributor contacts
-      quantity: '1'
-      applicability: |-
-        for distributors ZVJU 4 R 3; 111 905 205 N;
-        131 905 205
-      applicability_inline: false
-      type_and_model:
-      text: 19 111 905 227B Contact breaker ptate with distributor contacts ... 1
-      continuation: |-
-        for distributors ZVJU 4 R 3; 111 905 205 N;
-        131 905 205
-      min_conf: 254
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '51'
-  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill51-9-22-14
   edition: vw-tpl-1963-08
   printed_page: 9-22
   pdf_page: 593
-  row_order: 14
+  row_order: 26
   key:
   key_prefix:
   marker:
@@ -3587,7 +4700,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill51-k19
+  position: ill51-k905
   position_status: suggested
   bbox_px:
   - 674
@@ -3621,245 +4734,12 @@ rows:
   main_group: '9'
   illustration: '51'
   cross_edition: not_available
-- id: ill51-9-22-15
-  edition: vw-tpl-1963-08
-  printed_page: 9-22
-  pdf_page: 593
-  row_order: 15
-  key: 20
-  key_prefix:
-  marker:
-  part_no: N 10 697 1
-  part_no_norm: N106971
-  description: Screw, cheese head AM 4X 10 DIN
-  quantity: '3'
-  applicability: "©"
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill51-k20
-  position_status: suggested
-  bbox_px:
-  - 204
-  - 1649
-  - 2418
-  - 1791
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 20
-      key_prefix:
-      marker:
-      part_no: N 10 697 1
-      description: Screw, cheese head AM 4X 10 DIN
-      quantity: '3'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 20 N 10 697 1 Screw, cheese head AM 4X 10 DIN 84 •......... 3
-      continuation:
-      min_conf: 255
-    tesseract:
-      key: 20
-      key_prefix:
-      marker:
-      part_no: N 10 697 1
-      description: Screw, cheese head AM 4*10 DIN
-      quantity: '3'
-      applicability: "©"
-      applicability_inline: false
-      type_and_model:
-      text: 20 N 10 697 1 Screw, cheese head AM 4*10 DIN 84 .......... 3
-      continuation: "©"
-      min_conf: 254
-    third:
-      key: 20
-      key_prefix:
-      marker:
-      part_no: N 106971
-      description: Screw, cheese head AM 4X10 DIN
-      quantity: '3'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 20 N 106971 Screw, cheese head AM 4X10 DIN 84.......... 3
-      continuation:
-      min_conf: 250
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '51'
-  cross_edition: not_available
-- id: ill51-9-22-16
-  edition: vw-tpl-1963-08
-  printed_page: 9-22
-  pdf_page: 593
-  row_order: 16
-  key: 21
-  key_prefix:
-  marker:
-  part_no: N 11 121 2
-  part_no_norm: N111212
-  description: Shake-proof washer A 4.3 DIN 6797 galvanized
-  quantity: '3'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill51-k21
-  position_status: suggested
-  bbox_px:
-  - 208
-  - 1753
-  - 2418
-  - 1844
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 21
-      key_prefix:
-      marker:
-      part_no: N 11121 2
-      description: Shake-proof washer A 4.3 DIN 6797 galvanized .•
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 21 N 11121 2 Shake-proof washer A 4.3 DIN 6797 galvanized .• l
-      continuation:
-      min_conf: 252
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: '124212'
-      description: Shake-proof washer A 4.3 DIN 6797 galvanized ..
-      quantity: '3'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: MON 124212 Shake-proof washer A 4.3 DIN 6797 galvanized .. 3
-      continuation:
-      min_conf: 337
-    third:
-      key: 1
-      key_prefix:
-      marker:
-      part_no: '121212'
-      description: Shake-proof washer A 4.3 DIN 6797 galvanized ..
-      quantity: '3'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 1° ON 121212 Shake-proof washer A 4.3 DIN 6797 galvanized .. 3
-      continuation:
-      min_conf: 280
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '51'
-  cross_edition: not_available
-- id: ill51-9-22-17
-  edition: vw-tpl-1963-08
-  printed_page: 9-22
-  pdf_page: 593
-  row_order: 17
-  key: 22
-  key_prefix:
-  marker:
-  part_no: 111 998 057
-  part_no_norm: '111998057'
-  description: 1 set of contact breakers for distributors
-  quantity: '1'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill51-k22
-  position_status: suggested
-  bbox_px:
-  - 171
-  - 1857
-  - 2418
-  - 1970
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 111 998 057
-      description: 1 set of contact breakers for distributors
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 111 998 057 1 set of contact breakers for distributors ..•••••. 1
-      continuation:
-      min_conf: 389
-    tesseract:
-      key: 22
-      key_prefix:
-      marker:
-      part_no: 111 998057
-      description: 1 sat of contact breakers for distributors
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: ": : 22 = 111. 998.057 1 sat of contact breakers for distributors ........ 1"
-      continuation:
-      min_conf: 203
-    third:
-      key: 2
-      key_prefix:
-      marker:
-      part_no: 111 998 057
-      description: 1 sat of contact breakers for distribuiors
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: "° 2 111 998 057 1 sat of contact breakers for distribuiors ........ 1"
-      continuation:
-      min_conf: 198
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '51'
-  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill51-9-22-18
   edition: vw-tpl-1963-08
   printed_page: 9-22
   pdf_page: 593
-  row_order: 18
+  row_order: 27
   key:
   key_prefix:
   marker:
@@ -3874,7 +4754,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill51-k22
+  position: ill51-k905
   position_status: suggested
   bbox_px:
   - 676
@@ -3934,320 +4814,12 @@ rows:
   main_group: '9'
   illustration: '51'
   cross_edition: not_available
-- id: ill51-9-22-19
-  edition: vw-tpl-1963-08
-  printed_page: 9-22
-  pdf_page: 593
-  row_order: 19
-  key: 23
-  key_prefix:
-  marker:
-  part_no: N 10 695 1
-  part_no_norm: N106951
-  description: Screw, cheese head AM 4X6 DIN 84 galvanized
-  quantity: '1'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill51-k23
-  position_status: suggested
-  bbox_px:
-  - 141
-  - 1995
-  - 2418
-  - 2104
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 23
-      key_prefix:
-      marker:
-      part_no: N 10 695 1
-      description: Screw, cheese head AM 4X6 DIN 84 galvanized
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 23 N 10 695 1 Screw, cheese head AM 4X6 DIN 84 galvanized 1
-      continuation:
-      min_conf: 257
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: N 10 695 1
-      description: Screw, cheese head AM 4X6 DIN 84 galvanized
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: ": oa) N 10 695 1 Screw, cheese head AM 4X6 DIN 84 galvanized 1"
-      continuation:
-      min_conf: 176
-    third:
-      key: 2
-      key_prefix:
-      marker:
-      part_no: N 10 695 1
-      description: Screw, cheese head AM 4X6 DIN 84 galvanized
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 2 N 10 695 1 Screw, cheese head AM 4X6 DIN 84 galvanized 1
-      continuation:
-      min_conf: 241
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '51'
-  cross_edition: not_available
-- id: ill51-9-22-20
-  edition: vw-tpl-1963-08
-  printed_page: 9-22
-  pdf_page: 593
-  row_order: 20
-  key: 24
-  key_prefix:
-  marker:
-  part_no: N 12 004 1
-  part_no_norm: N120041
-  description: Lock washer B 4 DIN 127
-  quantity: '1'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill51-k24
-  position_status: suggested
-  bbox_px:
-  - 206
-  - 2113
-  - 2418
-  - 2211
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 24
-      key_prefix:
-      marker:
-      part_no: N 12 0041
-      description: Lock washer B 4 DIN 127
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 24 N 12 0041 Lock washer B 4 DIN 127 . • • • • .. .. • • • • .. .. .. • . 1
-      continuation:
-      min_conf: 256
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: N 12 0041
-      description: Lock washer B 4 DIN 127
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 2h N 12 0041 Lock washer B 4 DIN 127 .........- ee cnweeeee 1
-      continuation:
-      min_conf: 256
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: N 12 004 1
-      description: Lock washer B 4 DIN 127
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: "- th N 12 004 1 Lock washer B 4 DIN 127 .........02 ce ceneeees 1"
-      continuation:
-      min_conf: 211
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '51'
-  cross_edition: not_available
-- id: ill51-9-22-21
-  edition: vw-tpl-1963-08
-  printed_page: 9-22
-  pdf_page: 593
-  row_order: 21
-  key: 25
-  key_prefix:
-  marker:
-  part_no: N 11 555 1
-  part_no_norm: N115551
-  description: Washer 4.3 DIN 43.3
-  quantity: '1'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: "—"
-  position: ill51-k25
-  position_status: suggested
-  bbox_px:
-  - 208
-  - 2207
-  - 2418
-  - 2319
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 25
-      key_prefix:
-      marker:
-      part_no: N 11 555 1
-      description: Washer 4.3 DIN 43.3
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 25 N 11 555 1 Washer 4.3 DIN 43.3 • . . . . . .. • .. .. • • • • • • • • • • . .. 1
-      continuation:
-      min_conf: 255
-    tesseract:
-      key: 25
-      key_prefix:
-      marker:
-      part_no: N115551
-      description: Washer 4.3 DIN 433
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model: "—"
-      text: 25 N115551 Washer 4.3 DIN 433 ..........-... 000 Leeeeee . 4 —
-      continuation:
-      min_conf: 257
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: 250 N 115551
-      description: 9 Washer 4.3 DIN 433
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model: "| _ —"
-      text: 250 N 115551 9 Washer 4.3 DIN 433 .......... cece eee eeeeeeees 1 | _ —
-      continuation:
-      min_conf: 234
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '51'
-  cross_edition: not_available
-- id: ill51-9-22-22
-  edition: vw-tpl-1963-08
-  printed_page: 9-22
-  pdf_page: 593
-  row_order: 22
-  key: 26
-  key_prefix:
-  marker:
-  part_no: 111 998 061
-  part_no_norm: '111998061'
-  description: 1 set of contact breakers
-  quantity: '1'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill51-k26
-  position_status: suggested
-  bbox_px:
-  - 205
-  - 2310
-  - 2418
-  - 2414
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 26
-      key_prefix:
-      marker:
-      part_no: 111 998 061
-      description: 1 set of contact breakers
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 26 111 998 061 1 set of contact breakers .. • . . .. • . . . • . .. . • . . • . 1
-      continuation:
-      min_conf: 256
-    tesseract:
-      key: 26
-      key_prefix:
-      marker:
-      part_no: 111 998 061
-      description: 1 set of contact breakers
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 26 111 998 061 1 set of contact breakers ............. et eenees 1
-      continuation:
-      min_conf: 256
-    third:
-      key: 26
-      key_prefix:
-      marker:
-      part_no: 111 998 061
-      description: 1 set of contact breakers
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 26 | ‘ 111 998 061 1 set of contact breakers ..........0. cece eeee 1
-      continuation:
-      min_conf: 217
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '51'
-  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill51-9-22-23
   edition: vw-tpl-1963-08
   printed_page: 9-22
   pdf_page: 593
-  row_order: 23
+  row_order: 28
   key:
   key_prefix:
   marker:
@@ -4262,7 +4834,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill51-k26
+  position: ill51-k905
   position_status: suggested
   bbox_px:
   - 280
@@ -4320,89 +4892,12 @@ rows:
   main_group: '9'
   illustration: '51'
   cross_edition: not_available
-- id: ill51-9-22-24
-  edition: vw-tpl-1963-08
-  printed_page: 9-22
-  pdf_page: 593
-  row_order: 24
-  key: 27
-  key_prefix:
-  marker:
-  part_no: 111 998 059
-  part_no_norm: '111998059'
-  description: 1 set of contact breakers for distributors
-  quantity: '1'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill51-k27
-  position_status: suggested
-  bbox_px:
-  - 205
-  - 2462
-  - 2418
-  - 2556
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 27
-      key_prefix:
-      marker:
-      part_no: 111 998 059
-      description: 1 set of contad breakers for distributors
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 27 111 998 059 1 set of contad breakers for distributors . . • . . • . • . 1
-      continuation:
-      min_conf: 255
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 411 998 059
-      description: "{ set of contact breakers for distributors"
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: yyi 411 998 059 { set of contact breakers for distributors ..... snes 1
-      continuation:
-      min_conf: 257
-    third:
-      key: 27
-      key_prefix:
-      marker:
-      part_no: 111 998 059
-      description: 1 set of contact breakers for distributors
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 27 111 998 059 1 set of contact breakers for distributors ......... 1
-      continuation:
-      min_conf: 256
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '51'
-  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill51-9-22-25
   edition: vw-tpl-1963-08
   printed_page: 9-22
   pdf_page: 593
-  row_order: 25
+  row_order: 29
   key:
   key_prefix:
   marker:
@@ -4417,7 +4912,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill51-k27
+  position: ill51-k905
   position_status: suggested
   bbox_px:
   - 675
@@ -4482,315 +4977,7 @@ rows:
   main_group: '9'
   illustration: '51'
   cross_edition: not_available
-- id: ill51-9-22-26
-  edition: vw-tpl-1963-08
-  printed_page: 9-22
-  pdf_page: 593
-  row_order: 26
-  key: 28
-  key_prefix:
-  marker:
-  part_no: N 11 246 1
-  part_no_norm: N112461
-  description: Screw, button head AM 4X6 DIN 86 galvanized..
-  quantity: '1'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill51-k28
-  position_status: suggested
-  bbox_px:
-  - 206
-  - 2612
-  - 2418
-  - 2709
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 28
-      key_prefix:
-      marker:
-      part_no: N 111461
-      description: Screw, button head AM 4X6 DIN 86 galvanized..
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 28 N 111461 Screw, button head AM 4X6 DIN 86 galvanized.. 1
-      continuation:
-      min_conf: 256
-    tesseract:
-      key: 28
-      key_prefix:
-      marker:
-      part_no: N 11 2461
-      description: Screw, button head AM 4X6 DIN 86 galvanized. .
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 28 N 11 2461 Screw, button head AM 4X6 DIN 86 galvanized. . 1
-      continuation:
-      min_conf: 256
-    third:
-      key: 28
-      key_prefix:
-      marker:
-      part_no: N 112461
-      description: Screw, button head AM 4X6-DIN 86 galvanized..
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 28, N 112461 Screw, button head AM 4X6-DIN 86 galvanized.. 1
-      continuation:
-      min_conf: 265
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '51'
-  cross_edition: not_available
-- id: ill51-9-22-27
-  edition: vw-tpl-1963-08
-  printed_page: 9-22
-  pdf_page: 593
-  row_order: 27
-  key: 29
-  key_prefix:
-  marker:
-  part_no: N 12 121 2
-  part_no_norm: N121212
-  description: Shake-proof washer A 4.3 DIN 6797 galvanized
-  quantity: '3'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill51-k29
-  position_status: suggested
-  bbox_px:
-  - 182
-  - 2720
-  - 2418
-  - 2817
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 29
-      key_prefix:
-      marker:
-      part_no: N 12 121 2
-      description: Shake-proof washer A 4.3 DIN 6797 galvanized • .
-      quantity: '3'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 29 N 12 121 2 Shake-proof washer A 4.3 DIN 6797 galvanized • . 3
-      continuation:
-      min_conf: 256
-    tesseract:
-      key: 29
-      key_prefix:
-      marker:
-      part_no: N 12 121 2
-      description: Shake-proof washer A 4.3 DIN 6797 galvanized ..
-      quantity: '3'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 29 N 12 121 2 Shake-proof washer A 4.3 DIN 6797 galvanized .. 3
-      continuation:
-      min_conf: 244
-    third:
-      key: 29
-      key_prefix:
-      marker:
-      part_no: N 121212
-      description: Shake-proof washer A 4.3 DIN 6797 galvanized ..
-      quantity: '3'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 29 N 121212 Shake-proof washer A 4.3 DIN 6797 galvanized .. 3
-      continuation:
-      min_conf: 259
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '51'
-  cross_edition: not_available
-- id: ill51-9-22-28
-  edition: vw-tpl-1963-08
-  printed_page: 9-22
-  pdf_page: 593
-  row_order: 28
-  key: 30
-  key_prefix:
-  marker:
-  part_no: N 11 555 1
-  part_no_norm: N115551
-  description: Washer 4.3 DIN 433
-  quantity: '1'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill51-k30
-  position_status: suggested
-  bbox_px:
-  - 211
-  - 2785
-  - 2418
-  - 2927
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 30
-      key_prefix:
-      marker:
-      part_no: N 11 5551
-      description: Washer 4.3 DIN 433
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 30 N 11 5551 Washer 4.3 DIN 433 . . . . . . • . . . • • • • • • • • • • • . • • • 1
-      continuation:
-      min_conf: 257
-    tesseract:
-      key: 30
-      key_prefix:
-      marker:
-      part_no: N 11 5551
-      description: Washer 4.3 DIN 433
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 30 N 11 5551 Washer 4.3 DIN 433 .......... ene 1
-      continuation:
-      min_conf: 259
-    third:
-      key: 30
-      key_prefix:
-      marker:
-      part_no: N 11555 1
-      description: Washer 4.3 DIN 433
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 30 N 11555 1 Washer 4.3 DIN 433 ......... ccc eee cera e ees 1
-      continuation:
-      min_conf: 260
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '51'
-  cross_edition: not_available
-- id: ill51-9-22-29
-  edition: vw-tpl-1963-08
-  printed_page: 9-22
-  pdf_page: 593
-  row_order: 29
-  key: 31
-  key_prefix:
-  marker:
-  part_no: 111 905 231
-  part_no_norm: '111905231'
-  description: Shim 0.2 mm — Contact breaker arm
-  quantity: "×"
-  applicability: for distributors ZV/PAU 4 R 5; ZV/PAU 4 R 6;
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill51-k31
-  position_status: suggested
-  bbox_px:
-  - 211
-  - 2885
-  - 2418
-  - 3058
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 31
-      key_prefix:
-      marker:
-      part_no: 111 905 231
-      description: Shim 0.2 mm - Contad breaker ann
-      quantity: "×"
-      applicability: for distributors ZV/PAU 4 R 5; ZV/PAU 4 R 6;
-      applicability_inline: false
-      type_and_model:
-      text: 31 111 905 231 Shim 0.2 mm - Contad breaker ann . . . . • . . . . . • • x
-      continuation: for distributors ZV/PAU 4 R 5; ZV/PAU 4 R 6;
-      min_conf: 254
-    tesseract:
-      key: 31
-      key_prefix:
-      marker:
-      part_no: 111 905231
-      description: Shim for 0.2 distribuiors om Contact ZV/PAU breaker 4 R 5; arm ZV/PAU
-      quantity: "×"
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 31 111 905.231 Shim for 0.2 distribuiors om Contact ZV/PAU breaker 4 R 5; arm ZV/PAU ........... 4 R 6; . x
-      continuation:
-      min_conf: 256
-    third:
-      key: 31
-      key_prefix:
-      marker:
-      part_no: 111 905 231
-      description: Shim 0.2 mm — Contact breaker arm
-      quantity:
-      applicability: for distributors ZV/PAU 4R 5; ZV/PAU 4R 6;
-      applicability_inline: false
-      type_and_model:
-      text: 31 111 905 231 Shim 0.2 mm — Contact breaker arm ............
-      continuation: for distributors ZV/PAU 4R 5; ZV/PAU 4R 6;
-      min_conf: 257
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '51'
-  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill51-9-22-30
   edition: vw-tpl-1963-08
   printed_page: 9-22
@@ -4810,7 +4997,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill51-k31
+  position: ill51-k905
   position_status: suggested
   bbox_px:
   - 675
@@ -4875,6 +5062,7 @@ rows:
   main_group: '9'
   illustration: '51'
   cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill51-9-23-01
   edition: vw-tpl-1963-08
   printed_page: 9-23

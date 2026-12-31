@@ -166,9 +166,9 @@ rows:
   row_order: 1
   key: 1
   key_prefix:
-  marker:
-  part_no: 111 517 111 A
-  part_no_norm: 111517111A
+  marker: "*"
+  part_no: 111 517 121 A
+  part_no_norm: 111517121A
   description: Differential housing
   quantity: '1'
   applicability:
@@ -228,12 +228,17 @@ rows:
       text: 1 411517121 A Differential housing ....................eee0005 0 14
       continuation:
       min_conf: 370
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - third_reading_decided
+    claude_page:
+      key: '1'
+      part_no: "*111 517 121 A"
+      description: Differential housing
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -241,6 +246,7 @@ rows:
   main_group: '5'
   illustration: '31'
   cross_edition: not_available
+  source: claude_page
 - id: ill31-5-15-02
   edition: vw-tpl-1963-08
   printed_page: 5-15
@@ -248,10 +254,10 @@ rows:
   row_order: 2
   key: 2
   key_prefix:
-  marker: "•"
+  marker: "*"
   part_no: 111 517 135 A
   part_no_norm: 111517135A
-  description: Cover - Differential housing 111 517 121 A
+  description: Cover – Differential housing 111 517 121 A
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -259,7 +265,7 @@ rows:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: ","
+  type_and_model:
   position: ill31-k2
   position_status: suggested
   bbox_px:
@@ -308,6 +314,14 @@ rows:
       text: 2 111517135A Cover — Differential housing 111517121A ..... 1
       continuation:
       min_conf: 369
+    claude_page:
+      key: '2'
+      part_no: "*111 517 135 A"
+      description: Cover – Differential housing 111 517 121 A
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -318,6 +332,7 @@ rows:
   main_group: '5'
   illustration: '31'
   cross_edition: not_available
+  source: claude_page
 - id: ill31-5-15-03
   edition: vw-tpl-1963-08
   printed_page: 5-15
@@ -325,10 +340,10 @@ rows:
   row_order: 3
   key:
   key_prefix:
-  marker:
-  part_no: 111 517 1f1
-  part_no_norm: 1115171F1
-  description: Ring gear and drive pinion unit 7
+  marker: "*"
+  part_no: 111 517 141
+  part_no_norm: '111517141'
+  description: 'Ring gear and drive pinion unit 7 : 31'
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -385,13 +400,17 @@ rows:
       text: me 911597 11 Ring gear and drive pinion unit 7:34 ........... 1 | a
       continuation:
       min_conf: 303
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  - third_reading_decided
+    claude_page:
+      key: "–"
+      part_no: "*111 517 141"
+      description: 'Ring gear and drive pinion unit 7 : 31'
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -399,6 +418,7 @@ rows:
   main_group: '5'
   illustration: '31'
   cross_edition: not_available
+  source: claude_page
 - id: ill31-5-15-04
   edition: vw-tpl-1963-08
   printed_page: 5-15
@@ -406,12 +426,12 @@ rows:
   row_order: 4
   key: 3
   key_prefix:
-  marker:
+  marker: "*"
   part_no: 113 517 141 B
   part_no_norm: 113517141B
-  description: Ring gear and drive pinion unit 7
+  description: 'Ring gear and drive pinion unit 7 : 31 (synchromesh)'
   quantity: '1'
-  applicability: "(synchromesh)"
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -466,10 +486,18 @@ rows:
       text: 3. 113517141B — Ring gear and drive pinion unit7:31........:. 1
       continuation: _ (synchromesh)
       min_conf: 388
+    claude_page:
+      key: '3'
+      part_no: "*113 517 141 B"
+      description: 'Ring gear and drive pinion unit 7 : 31'
+      more:
+      - "(synchromesh)"
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -477,6 +505,7 @@ rows:
   main_group: '5'
   illustration: '31'
   cross_edition: not_available
+  source: claude_page
 - id: ill31-5-15-05
   edition: vw-tpl-1963-08
   printed_page: 5-15
@@ -484,16 +513,16 @@ rows:
   row_order: 5
   key:
   key_prefix:
-  marker:
+  marker: "*"
   part_no: 111 517 145
   part_no_norm: '111517145'
-  description: Bolt, hex. head M 10X20 - Ring gear
+  description: Bolt, hex. head M 10×20 – Ring gear
   quantity: '6'
-  applicability: up to Chassis No. 20 - 047 101
+  applicability: up to Chassis No. 20 – 047 101
   applicability_inline: false
   chassis_from:
   chassis_to:
-    printed: 20 - 047 101
+    printed: 20 – 047 101
     seq: 47101
     format: 20-NNN NNN
   chassis_ranges:
@@ -551,12 +580,18 @@ rows:
       text: "| — 9411 517 145 Bolt, hex. head M.10X20 — Ring gear.......... 6"
       continuation: 7 up to Chassis No. 20 ~ 047 101
       min_conf: 16
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - third_reading_decided
+    claude_page:
+      key: "–"
+      part_no: "*111 517 145"
+      description: Bolt, hex. head M 10×20 – Ring gear
+      more:
+      - up to Chassis No. 20 – 047 101
+      quantity: '6'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -564,6 +599,7 @@ rows:
   main_group: '5'
   illustration: '31'
   cross_edition: not_available
+  source: claude_page
 - id: ill31-5-15-06
   edition: vw-tpl-1963-08
   printed_page: 5-15
@@ -574,12 +610,12 @@ rows:
   marker: "*"
   part_no: 111 517 145 A
   part_no_norm: 111517145A
-  description: Bolt, hex. head M 10X25 - Ring gear
+  description: Bolt, hex. head M 10×25 – Ring gear
   quantity: '6'
-  applicability: from Chassis No. 20 - 047 102
+  applicability: from Chassis No. 20 – 047 102
   applicability_inline: false
   chassis_from:
-    printed: 20 - 047 102
+    printed: 20 – 047 102
     seq: 47102
     format: 20-NNN NNN
   chassis_to:
@@ -638,10 +674,18 @@ rows:
       text: oo | - & ~~ =*111517145A Bolt, hex. head M 10X25 —Ring gear.......... 6
       continuation: _ from Chassis No. 20 - 047 102
       min_conf: 3
+    claude_page:
+      key: '4'
+      part_no: "*111 517 145 A"
+      description: Bolt, hex. head M 10×25 – Ring gear
+      more:
+      - from Chassis No. 20 – 047 102
+      quantity: '6'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -649,6 +693,7 @@ rows:
   main_group: '5'
   illustration: '31'
   cross_edition: not_available
+  source: claude_page
 - id: ill31-5-15-07
   edition: vw-tpl-1963-08
   printed_page: 5-15
@@ -659,7 +704,7 @@ rows:
   marker:
   part_no: 111 598 081
   part_no_norm: '111598081'
-  description: set of differential pinions
+  description: 1 set of differential pinions
   quantity: "×"
   applicability: |-
     001 blue
@@ -673,7 +718,7 @@ rows:
     format: 6-digit
   chassis_ranges:
   option_codes: []
-  type_and_model: "."
+  type_and_model:
   position: ill31-k5
   position_status: suggested
   bbox_px:
@@ -746,11 +791,20 @@ rows:
         up fo Chassis No. 469 505
         |
       min_conf: 18
+    claude_page:
+      key: '5'
+      part_no: 111 598 081
+      description: 1 set of differential pinions
+      more:
+      - 001 blue
+      - 003 pink
+      - up to Chassis No. 469 505
+      quantity: "×"
+      type_and_model: ''
+      unsure: ''
   disagreements: []
-  confidence: needs checking
-  confidence_reasons:
-  - third_reading_decided
-  - colour_date_lines
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -758,6 +812,7 @@ rows:
   main_group: '5'
   illustration: '31'
   cross_edition: not_available
+  source: claude_page
 - id: ill31-5-15-08
   edition: vw-tpl-1963-08
   printed_page: 5-15
@@ -765,10 +820,10 @@ rows:
   row_order: 8
   key: 6
   key_prefix:
-  marker:
+  marker: "*"
   part_no: 111 517 177
   part_no_norm: '111517177'
-  description: Shaft - Differential pinion
+  description: Shaft – Differential pinion
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -825,10 +880,17 @@ rows:
       text: 6 111517177 Shaft — Differential pinion ................006. 1 | —_
       continuation:
       min_conf: 367
+    claude_page:
+      key: '6'
+      part_no: "*111 517 177"
+      description: Shaft – Differential pinion
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -836,6 +898,7 @@ rows:
   main_group: '5'
   illustration: '31'
   cross_edition: not_available
+  source: claude_page
 - id: ill31-5-15-09
   edition: vw-tpl-1963-08
   printed_page: 5-15
@@ -843,10 +906,10 @@ rows:
   row_order: 9
   key: 7
   key_prefix:
-  marker: "•"
+  marker: "*"
   part_no: 111 517 181
   part_no_norm: '111517181'
-  description: lock pin - Differential pinion shaft
+  description: Lock pin – Differential pinion shaft
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -903,10 +966,17 @@ rows:
       text: 7 = "111 517 181 Lock pin ~ Differential pinion shaff ............ - 1
       continuation:
       min_conf: 365
+    claude_page:
+      key: '7'
+      part_no: "*111 517 181"
+      description: Lock pin – Differential pinion shaft
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -914,6 +984,7 @@ rows:
   main_group: '5'
   illustration: '31'
   cross_edition: not_available
+  source: claude_page
 - id: ill31-5-15-10
   edition: vw-tpl-1963-08
   printed_page: 5-15
@@ -921,10 +992,10 @@ rows:
   row_order: 10
   key: 8
   key_prefix:
-  marker:
+  marker: "*"
   part_no: 111 517 185
   part_no_norm: '111517185'
-  description: Ball bearing - Differential
+  description: Ball bearing – Differential
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -981,10 +1052,17 @@ rows:
       text: 8 9111517 185 Ball bearing ~ Differential .............-...... 2
       continuation:
       min_conf: 367
+    claude_page:
+      key: '8'
+      part_no: "*111 517 185"
+      description: Ball bearing – Differential
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -992,6 +1070,7 @@ rows:
   main_group: '5'
   illustration: '31'
   cross_edition: not_available
+  source: claude_page
 - id: ill31-5-15-11
   edition: vw-tpl-1963-08
   printed_page: 5-15
@@ -999,12 +1078,12 @@ rows:
   row_order: 11
   key: 9
   key_prefix:
-  marker:
-  part_no: 413 517 191
-  part_no_norm: '413517191'
-  description: Fulcrum plate - Rear axle shaft
+  marker: "*"
+  part_no: 113 517 191
+  part_no_norm: '113517191'
+  description: Fulcrum plate – Rear axle shaft
   quantity: '4'
-  applicability: "|"
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -1059,10 +1138,17 @@ rows:
       text: ": — 9 . #413517 191 Fulcrum plate — Rear axle shaft Lene b eee e ene eee 4"
       continuation:
       min_conf: 12
+    claude_page:
+      key: '9'
+      part_no: "*113 517 191"
+      description: Fulcrum plate – Rear axle shaft
+      more: []
+      quantity: '4'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1070,6 +1156,7 @@ rows:
   main_group: '5'
   illustration: '31'
   cross_edition: not_available
+  source: claude_page
 - id: ill31-5-15-12
   edition: vw-tpl-1963-08
   printed_page: 5-15
@@ -1077,10 +1164,10 @@ rows:
   row_order: 12
   key:
   key_prefix:
-  marker:
+  marker: "*"
   part_no: 113 517 193
   part_no_norm: '113517193'
-  description: Fulcrum plate - Rear axle shaft (oversize)
+  description: Fulcrum plate – Rear axle shaft (oversize)
   quantity: "×"
   applicability:
   applicability_inline: false
@@ -1139,10 +1226,17 @@ rows:
       text: "; . —- 113517193 ‘Fulcrum plafe — Rear axle shaft (oversize) eee eee x os"
       continuation: "|"
       min_conf: 7
+    claude_page:
+      key: "–"
+      part_no: "*113 517 193"
+      description: Fulcrum plate – Rear axle shaft (oversize)
+      more: []
+      quantity: "×"
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1150,6 +1244,7 @@ rows:
   main_group: '5'
   illustration: '31'
   cross_edition: not_available
+  source: claude_page
 - id: ill31-5-15-13
   edition: vw-tpl-1963-08
   printed_page: 5-15
@@ -1160,7 +1255,7 @@ rows:
   marker: "*"
   part_no: 111 517 201
   part_no_norm: '111517201'
-  description: Shim 2.9 mm - Differential
+  description: Shim 2.9 mm – Differential
   quantity: "×"
   applicability:
   applicability_inline: false
@@ -1217,10 +1312,17 @@ rows:
       text: eo 10 *111517201 Shim 2.9 mm ~ Differential ............0eeeeee |X | |
       continuation:
       min_conf: 67
+    claude_page:
+      key: '10'
+      part_no: "*111 517 201"
+      description: Shim 2.9 mm – Differential
+      more: []
+      quantity: "×"
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1228,6 +1330,7 @@ rows:
   main_group: '5'
   illustration: '31'
   cross_edition: not_available
+  source: claude_page
 - id: ill31-5-15-14
   edition: vw-tpl-1963-08
   printed_page: 5-15
@@ -1235,12 +1338,12 @@ rows:
   row_order: 14
   key:
   key_prefix:
-  marker:
+  marker: "*"
   part_no: 111 517 203
   part_no_norm: '111517203'
-  description: Shim 3.0 mm - Differential
+  description: Shim 3.0 mm – Differential
   quantity: "×"
-  applicability: "... ~"
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -1295,10 +1398,17 @@ rows:
       text: ~ "111517 203 Shim 3.0 mm - Differential ..................-. *
       continuation: "."
       min_conf: 365
+    claude_page:
+      key: "–"
+      part_no: "*111 517 203"
+      description: Shim 3.0 mm – Differential
+      more: []
+      quantity: "×"
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1306,6 +1416,7 @@ rows:
   main_group: '5'
   illustration: '31'
   cross_edition: not_available
+  source: claude_page
 - id: ill31-5-15-15
   edition: vw-tpl-1963-08
   printed_page: 5-15
@@ -1316,9 +1427,9 @@ rows:
   marker: "*"
   part_no: 111 517 205
   part_no_norm: '111517205'
-  description: Shim 3.1 mm Differential
+  description: Shim 3.1 mm – Differential
   quantity: "×"
-  applicability: I!! ...
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -1380,12 +1491,17 @@ rows:
       - 2320
       - 400
       - 2421
-  disagreements:
-  - key
-  confidence: needs checking
-  confidence_reasons:
-  - key_differs
-  - third_reading_decided
+    claude_page:
+      key: "–"
+      part_no: "*111 517 205"
+      description: Shim 3.1 mm – Differential
+      more: []
+      quantity: "×"
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1393,6 +1509,7 @@ rows:
   main_group: '5'
   illustration: '31'
   cross_edition: not_available
+  source: claude_page
 - id: ill31-5-15-16
   edition: vw-tpl-1963-08
   printed_page: 5-15
@@ -1403,9 +1520,9 @@ rows:
   marker: "*"
   part_no: 111 517 207
   part_no_norm: '111517207'
-  description: Shim 3.2 mm - Differential
+  description: Shim 3.2 mm – Differential
   quantity: "×"
-  applicability: ":.,"
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -1460,10 +1577,17 @@ rows:
       text: oe ~ *111 517 207 Shim 3.2 mm ~ Differential .............0see0e- ' Xx.
       continuation: oy
       min_conf: 39
+    claude_page:
+      key: "–"
+      part_no: "*111 517 207"
+      description: Shim 3.2 mm – Differential
+      more: []
+      quantity: "×"
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1471,6 +1595,7 @@ rows:
   main_group: '5'
   illustration: '31'
   cross_edition: not_available
+  source: claude_page
 - id: ill31-5-15-17
   edition: vw-tpl-1963-08
   printed_page: 5-15
@@ -1478,12 +1603,12 @@ rows:
   row_order: 17
   key:
   key_prefix:
-  marker:
+  marker: "*"
   part_no: 111 517 209
   part_no_norm: '111517209'
-  description: Shim 3.3 mm - Differential
+  description: Shim 3.3 mm – Differential
   quantity: "×"
-  applicability: Cl
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -1545,10 +1670,17 @@ rows:
       - 2540
       - 400
       - 2641
+    claude_page:
+      key: "–"
+      part_no: "*111 517 209"
+      description: Shim 3.3 mm – Differential
+      more: []
+      quantity: "×"
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1556,6 +1688,7 @@ rows:
   main_group: '5'
   illustration: '31'
   cross_edition: not_available
+  source: claude_page
 - id: ill31-5-15-18
   edition: vw-tpl-1963-08
   printed_page: 5-15
@@ -1563,12 +1696,12 @@ rows:
   row_order: 18
   key:
   key_prefix:
-  marker:
+  marker: "*"
   part_no: 111 517 211
   part_no_norm: '111517211'
-  description: Shim 3.4 mm - Differential
+  description: Shim 3.4 mm – Differential
   quantity: "×"
-  applicability: l
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -1630,10 +1763,17 @@ rows:
       - 2655
       - 400
       - 2756
+    claude_page:
+      key: "–"
+      part_no: "*111 517 211"
+      description: Shim 3.4 mm – Differential
+      more: []
+      quantity: "×"
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1641,6 +1781,7 @@ rows:
   main_group: '5'
   illustration: '31'
   cross_edition: not_available
+  source: claude_page
 - id: ill31-5-15-19
   edition: vw-tpl-1963-08
   printed_page: 5-15
@@ -1651,7 +1792,7 @@ rows:
   marker: "*"
   part_no: 111 517 213
   part_no_norm: '111517213'
-  description: Shim 3.5 mm - Differential
+  description: Shim 3.5 mm – Differential
   quantity: "×"
   applicability:
   applicability_inline: false
@@ -1708,10 +1849,17 @@ rows:
       text: "- ¥*111517213 Shim 3.5 mm - Differential .................... X"
       continuation:
       min_conf: 364
+    claude_page:
+      key: "–"
+      part_no: "*111 517 213"
+      description: Shim 3.5 mm – Differential
+      more: []
+      quantity: "×"
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1719,6 +1867,7 @@ rows:
   main_group: '5'
   illustration: '31'
   cross_edition: not_available
+  source: claude_page
 - id: ill31-5-15-20
   edition: vw-tpl-1963-08
   printed_page: 5-15
@@ -1726,10 +1875,10 @@ rows:
   row_order: 20
   key:
   key_prefix:
-  marker:
+  marker: "*"
   part_no: 111 517 215
   part_no_norm: '111517215'
-  description: Shim 3.6 mm - Differential
+  description: Shim 3.6 mm – Differential
   quantity: "×"
   applicability:
   applicability_inline: false
@@ -1786,10 +1935,17 @@ rows:
       text: "- #411517 215 Shim 3.6 mm — Differential ...............20006 x"
       continuation:
       min_conf: 364
+    claude_page:
+      key: "–"
+      part_no: "*111 517 215"
+      description: Shim 3.6 mm – Differential
+      more: []
+      quantity: "×"
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1797,6 +1953,7 @@ rows:
   main_group: '5'
   illustration: '31'
   cross_edition: not_available
+  source: claude_page
 - id: ill31-5-15-21
   edition: vw-tpl-1963-08
   printed_page: 5-15
@@ -1804,10 +1961,10 @@ rows:
   row_order: 21
   key:
   key_prefix:
-  marker:
+  marker: "*"
   part_no: 111 517 217
   part_no_norm: '111517217'
-  description: Shim 3.7 mm - Differential
+  description: Shim 3.7 mm – Differential
   quantity: "×"
   applicability:
   applicability_inline: false
@@ -1864,10 +2021,17 @@ rows:
       text: "#111 517 217 Shim 3.7 mm ~ Differential ...........cceseee05 X"
       continuation:
       min_conf: 478
+    claude_page:
+      key: "–"
+      part_no: "*111 517 217"
+      description: Shim 3.7 mm – Differential
+      more: []
+      quantity: "×"
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1875,6 +2039,7 @@ rows:
   main_group: '5'
   illustration: '31'
   cross_edition: not_available
+  source: claude_page
 - id: ill31-5-16-01
   edition: vw-tpl-1963-08
   printed_page: 5-16

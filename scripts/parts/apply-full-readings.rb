@@ -141,7 +141,7 @@ files.each do |f|
     else
       base = rows.find { |x| slug_of[x["id"]] == slug } || rows.first
       id = format("%s-%s-r%02d", slug, base["printed_page"] || "p#{n}", j + 1)
-      id = "#{id}x" while slug_of.key?(id)
+      id = "#{id}x" while slug_of.key?(id) || cats.any? { |_, c| c["rows"].any? { |x| x["id"] == id } }
       r = { "id" => id, "edition" => base["edition"], "printed_page" => base["printed_page"], "pdf_page" => n, "row_order" => 0,
             "key" => nil, "key_prefix" => nil, "marker" => nil, "part_no" => nil, "part_no_norm" => nil, "description" => nil,
             "quantity" => nil, "applicability" => nil, "applicability_inline" => false, "chassis_from" => nil, "chassis_to" => nil,

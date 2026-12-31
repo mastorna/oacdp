@@ -121,10 +121,6 @@ positions:
   label: Key 1
   key: 1
   status: suggested
-- id: ill52-k911
-  label: Key 911
-  key: 911
-  status: suggested
 - id: ill52-k2
   label: Key 2
   key: 2
@@ -512,7 +508,7 @@ rows:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: Engine — 1.2 Liter
+  type_and_model: Engine – 1.2 Liter
   position:
   position_status: suggested
   bbox_px:
@@ -563,10 +559,18 @@ rows:
       text: "~ *113911021.A Starting motor (VW) ..............c0c0000028. 1 Engine-1.2Liter"
       continuation: up to Engine No. 8 964 971 _
       min_conf: 381
+    claude_page:
+      key: "–"
+      part_no: "*113 911 021 A"
+      description: Starting motor (VW)
+      more:
+      - up to Engine No. 8 964 971
+      quantity: '1'
+      type_and_model: Engine – 1.2 Liter
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -574,6 +578,7 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
+  source: claude_page
 - id: ill52-9-29-02
   edition: vw-tpl-1963-08
   printed_page: 9-29
@@ -581,7 +586,7 @@ rows:
   row_order: 2
   key:
   key_prefix:
-  marker: "•"
+  marker: "*"
   part_no: 113 911 021 B
   part_no_norm: 113911021B
   description: Starting motor (Bosch)
@@ -592,7 +597,7 @@ rows:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: Engine - 1.2 Lifer
+  type_and_model: Engine – 1.2 Liter
   position:
   position_status: suggested
   bbox_px:
@@ -654,6 +659,15 @@ rows:
         up to Engine No. H 0 183 372 7
         |
       min_conf: 7
+    claude_page:
+      key: "–"
+      part_no: "*113 911 021 B"
+      description: Starting motor (Bosch)
+      more:
+      - up to Engine No. 8 964 971
+      quantity: '1'
+      type_and_model: Engine – 1.2 Liter
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -664,6 +678,7 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
+  source: claude_page
 - id: ill52-9-29-03
   edition: vw-tpl-1963-08
   printed_page: 9-29
@@ -676,13 +691,13 @@ rows:
   part_no_norm: '311911021'
   description: Starting motor 6 V (Bosch)
   quantity: '1'
-  applicability: up to Engine No. H O 183 372
+  applicability: up to Engine No. H 0 183 372
   applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: Engine - 1.5 Lifer
+  type_and_model: Engine – 1.5 Liter
   position:
   position_status: suggested
   bbox_px:
@@ -744,11 +759,18 @@ rows:
         up to Engine No. H 0 183 372 7
         |
       min_conf: 7
-  disagreements:
-  - applicability
-  confidence: needs checking
-  confidence_reasons:
-  - applicability_differs
+    claude_page:
+      key: "–"
+      part_no: 311 911 021
+      description: Starting motor 6 V (Bosch)
+      more:
+      - up to Engine No. H 0 183 372
+      quantity: '1'
+      type_and_model: Engine – 1.5 Liter
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -756,6 +778,7 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
+  source: claude_page
 - id: ill52-9-29-04
   edition: vw-tpl-1963-08
   printed_page: 9-29
@@ -763,19 +786,19 @@ rows:
   row_order: 4
   key:
   key_prefix:
-  marker:
+  marker: "*"
   part_no: 113 911 023
   part_no_norm: '113911023'
   description: Starting motor 12 V (Bosch)
   quantity: '1'
-  applicability: "| up to Engine No. H 0 183 372"
+  applicability: up to Engine No. H 0 183 372
   applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
   option_codes:
-  - M620
-  type_and_model: M620
+  - M 620
+  type_and_model: M 620
   position:
   position_status: suggested
   bbox_px:
@@ -824,10 +847,18 @@ rows:
       text: a - 143911023 Starting motor 12V (Bosch) ...............56. 1 M620 |
       continuation: "| up to Engine No. H 0 183 372"
       min_conf: 106
+    claude_page:
+      key: "–"
+      part_no: "*113 911 023"
+      description: Starting motor 12 V (Bosch)
+      more:
+      - up to Engine No. H 0 183 372
+      quantity: '1'
+      type_and_model: M 620
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - part_no_confirmed_elsewhere
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -835,6 +866,7 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
+  source: claude_page
 - id: ill52-9-29-05
   edition: vw-tpl-1963-08
   printed_page: 9-29
@@ -843,11 +875,11 @@ rows:
   key: 1
   key_prefix:
   marker:
-  part_no: 241 911 023
-  part_no_norm: '241911023'
+  part_no: 211 911 023
+  part_no_norm: '211911023'
   description: Starting motor 12 V (Bosch)
   quantity: '1'
-  applicability: ". . from Engine No. H 0 183 373"
+  applicability: from Engine No. H 0 183 373
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -902,10 +934,18 @@ rows:
       text: 1-241 911023 Starting motor 12 V (Bosch) ...........0ceeeeee 1 .
       continuation: ". . from Engine No. H 0 183 373"
       min_conf: 450
+    claude_page:
+      key: '1'
+      part_no: 211 911 023
+      description: Starting motor 12 V (Bosch)
+      more:
+      - from Engine No. H 0 183 373
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -913,6 +953,7 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
+  source: claude_page
 - id: ill52-9-29-06
   edition: vw-tpl-1963-08
   printed_page: 9-29
@@ -923,7 +964,7 @@ rows:
   marker:
   part_no: N 11 018 3
   part_no_norm: N110183
-  description: Nut, hex. M 8X 1 DIN 934 (brass)
+  description: Nut, hex. M 8×1 DIN 934 (brass)
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -980,6 +1021,14 @@ rows:
       text: "-~ N110183 Nut, hex. M 8X1 DIN 934 (brass) ..........-... 1"
       continuation:
       min_conf: 386
+    claude_page:
+      key: "–"
+      part_no: N 11 018 3
+      description: Nut, hex. M 8×1 DIN 934 (brass)
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -990,28 +1039,27 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
+  source: claude_page
 - id: ill52-9-29-07
   edition: vw-tpl-1963-08
   printed_page: 9-29
   pdf_page: 600
   row_order: 7
-  key: 911
+  key:
   key_prefix:
-  marker:
+  marker: "*"
   part_no: 111 911 105
   part_no_norm: '111911105'
-  description: Housing with field coils
+  description: Housing with field coils – Starting motor AL/EED 0.4/6 L 4
   quantity: '1'
-  applicability: Starting motor AL/EED 0.4/6 L 4
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: |-
-    :
-    ~
-  position: ill52-k911
+  type_and_model:
+  position: ill52-k1
   position_status: suggested
   bbox_px:
   - 339
@@ -1063,13 +1111,17 @@ rows:
       text: ce - 11911105 Housing with field coils — ........... sees eens 1
       continuation: Starting motor AL/EED 0.4/6 L 4
       min_conf: 74
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  - third_reading_decided
+    claude_page:
+      key: "–"
+      part_no: "*111 911 105"
+      description: Housing with field coils – Starting motor AL/EED 0.4/6 L 4
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1077,6 +1129,7 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
+  source: claude_page
 - id: ill52-9-29-08
   edition: vw-tpl-1963-08
   printed_page: 9-29
@@ -1084,18 +1137,18 @@ rows:
   row_order: 8
   key: 2
   key_prefix:
-  marker: "•"
+  marker: "*"
   part_no: 111 911 105 A
   part_no_norm: 111911105A
-  description: Housing with field coils,
+  description: Housing with field coils – Starting motors
   quantity: '1'
-  applicability: Starting motors AL/EED 0.5/6 L 34;
+  applicability: AL/EED 0.5/6 L 34; AL/EED 0.5/6 L 44; AL/EED 0.5/6 L 49
   applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: oe
+  type_and_model:
   position: ill52-k2
   position_status: suggested
   bbox_px:
@@ -1144,6 +1197,15 @@ rows:
       text: ": | 2 *111911105A Housing with field coils ~ ....... 0. cence ee neee 1"
       continuation: ". Starting motors AL/EED 0.5/6 L 34; coe"
       min_conf: 1
+    claude_page:
+      key: '2'
+      part_no: "*111 911 105 A"
+      description: Housing with field coils – Starting motors
+      more:
+      - AL/EED 0.5/6 L 34; AL/EED 0.5/6 L 44; AL/EED 0.5/6 L 49
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1154,96 +1216,18 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
-- id: ill52-9-29-09
-  edition: vw-tpl-1963-08
-  printed_page: 9-29
-  pdf_page: 600
-  row_order: 9
-  key:
-  key_prefix:
-  marker:
-  part_no: ALEED 056 L
-  part_no_norm: ALEED056L
-  description: 44; AL/EED 0.5/6 L
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: "."
-  position: ill52-k2
-  position_status: suggested
-  bbox_px:
-  - 782
-  - 1938
-  - 2413
-  - 2026
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: ALEED 056 L
-      description: 44; AL/EED 0.5/6 L
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: AL/EED 0.5/6 L 44; AL/EED 0.5/6 L 49
-      continuation:
-      min_conf: 878
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: ALEED 056 L
-      description: 44; AL/EED 0.5/6 L
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model: "."
-      text: AL/EED 0.5/6 L 44; AL/EED 0.5/6 L 49 .
-      continuation:
-      min_conf: 878
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: ''
-      description: ae AL/EED 0.5/6 L 44; AL/EED 0.5/6 L
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model: '| "'
-      text: ae AL/EED 0.5/6 L 44; AL/EED 0.5/6 L 49 | "
-      continuation:
-      min_conf: 199
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '52'
-  cross_edition: not_available
+  source: claude_page
 - id: ill52-9-29-10
   edition: vw-tpl-1963-08
   printed_page: 9-29
   pdf_page: 600
-  row_order: 10
+  row_order: 9
   key: 3
   key_prefix:
-  marker: "•"
+  marker: "*"
   part_no: 211 911 105 A
   part_no_norm: 211911105A
-  description: Housing with field coils
+  description: Housing with field coils – Starting motors 111 911 021 D; 113 911 021 A
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -1300,6 +1284,14 @@ rows:
       text: 3. -*211911105A © Housing with field coils ~ ............c ee eee ee 1
       continuation:
       min_conf: 389
+    claude_page:
+      key: '3'
+      part_no: "*211 911 105 A"
+      description: Housing with field coils – Starting motors 111 911 021 D; 113 911 021 A
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1310,96 +1302,20 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
-- id: ill52-9-29-11
-  edition: vw-tpl-1963-08
-  printed_page: 9-29
-  pdf_page: 600
-  row_order: 11
-  key:
-  key_prefix:
-  marker:
-  part_no: 111 911 021
-  part_no_norm: '111911021'
-  description: D; 113 911 021 A
-  quantity:
-  applicability: "\\___"
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill52-k3
-  position_status: suggested
-  bbox_px:
-  - 783
-  - 2105
-  - 2413
-  - 2197
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 111 911 021
-      description: D; 113 911 021 A
-      quantity:
-      applicability: "\\___"
-      applicability_inline: false
-      type_and_model:
-      text: Starting motors 111. 911 021 D; 113 911 021 A
-      continuation: "\\___"
-      min_conf: 879
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 111911 021
-      description: D; 113911 021A
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: Starting motors 111911 021 D; 113911 021A
-      continuation:
-      min_conf: 880
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: 111911 021
-      description: D; 113911021 A
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: Starting motors 111911 021 D; 113911021 A
-      continuation:
-      min_conf: 849
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '52'
-  cross_edition: not_available
+  source: claude_page
 - id: ill52-9-29-12
   edition: vw-tpl-1963-08
   printed_page: 9-29
   pdf_page: 600
-  row_order: 12
+  row_order: 10
   key:
   key_prefix:
-  marker:
+  marker: "*"
   part_no: 111 911 115
   part_no_norm: '111911115'
-  description: Field coil - Starting motor AL/EED 0.4/6 L
+  description: Field coil – Starting motor AL/EED 0.4/6 L 4
   quantity: '1'
-  applicability: "- og"
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -1458,13 +1374,17 @@ rows:
         "OR | a
         |
       min_conf: 375
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  - third_reading_decided
+    claude_page:
+      key: "–"
+      part_no: "*111 911 115"
+      description: Field coil – Starting motor AL/EED 0.4/6 L 4
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1472,19 +1392,20 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
+  source: claude_page
 - id: ill52-9-29-13
   edition: vw-tpl-1963-08
   printed_page: 9-29
   pdf_page: 600
-  row_order: 13
+  row_order: 11
   key: 4
   key_prefix:
   marker: "*"
   part_no: 111 911 115 A
   part_no_norm: 111911115A
-  description: Field AL/EED coil - 0.5/6 Starting L 44; motors AL/EED AL/EED 0.5/6 L 0.5/6 49 L
+  description: Field coil – Starting motors
   quantity: '1'
-  applicability:
+  applicability: AL/EED 0.5/6 L 34; AL/EED 0.5/6 L 44; AL/EED 0.5/6 L 49
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -1539,10 +1460,18 @@ rows:
       text: 5 4 *111911115A Field coil — Starting motors AL/EED 0.5/6 34;... 1 -
       continuation:
       min_conf: 121
+    claude_page:
+      key: '4'
+      part_no: "*111 911 115 A"
+      description: Field coil – Starting motors
+      more:
+      - AL/EED 0.5/6 L 34; AL/EED 0.5/6 L 44; AL/EED 0.5/6 L 49
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1550,87 +1479,20 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
-- id: ill52-9-29-14
-  edition: vw-tpl-1963-08
-  printed_page: 9-29
-  pdf_page: 600
-  row_order: 14
-  key:
-  key_prefix:
-  marker:
-  part_no: z  ALEED 056 L
-  part_no_norm: ZALEED056L
-  description: 44; AL/EED 0.5/6 L
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill52-k4
-  position_status: suggested
-  bbox_px:
-  - 80
-  - 2397
-  - 2413
-  - 2487
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: z  ALEED 056 L
-      description: 44; AL/EED 0.5/6 L
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: z - AL/EED 0.5/6 L 44; AL/EED 0.5/6 L 49
-      continuation:
-      min_conf: 121
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: 2  ALEED 056 L
-      description: 44; AL/EED 0.5/6 L
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 2 , AL/EED 0.5/6 L 44; AL/EED 0.5/6 L 49
-      continuation:
-      min_conf: 121
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - only_tesseract
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '52'
-  cross_edition: not_available
+  source: claude_page
 - id: ill52-9-29-15
   edition: vw-tpl-1963-08
   printed_page: 9-29
   pdf_page: 600
-  row_order: 15
+  row_order: 12
   key:
   key_prefix:
-  marker:
+  marker: "*"
   part_no: 113 911 115
   part_no_norm: '113911115'
-  description: Field coil- Starting motors
+  description: Field coil – Starting motors
   quantity: '1'
-  applicability:
+  applicability: AL/EEF 0.5/6 L 1; 113 911 021 B
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -1692,12 +1554,18 @@ rows:
       - 2492
       - 411
       - 2593
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - third_reading_decided
+    claude_page:
+      key: "–"
+      part_no: "*113 911 115"
+      description: Field coil – Starting motors
+      more:
+      - AL/EEF 0.5/6 L 1; 113 911 021 B
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1705,11 +1573,502 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
-- id: ill52-9-29-16
+  source: claude_page
+- id: ill52-9-29-17
+  edition: vw-tpl-1963-08
+  printed_page: 9-29
+  pdf_page: 600
+  row_order: 13
+  key: 5
+  key_prefix:
+  marker:
+  part_no: 113 911 115 A
+  part_no_norm: 113911115A
+  description: Field coil – Starting motor 211 911 023
+  quantity: '1'
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill52-k5
+  position_status: suggested
+  bbox_px:
+  - 78
+  - 2664
+  - 2413
+  - 2826
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 911115 A
+      description: Field coil - Starting motor 211 911 023
+      quantity:
+      applicability: |-
+        C
+        ;f
+      applicability_inline: false
+      type_and_model:
+      text: J s 113 911115 A Field coil - Starting motor 211 911 023 .•.•.....•
+      continuation: |-
+        C
+        ;f
+      min_conf: 119
+    tesseract:
+      key: 5
+      key_prefix:
+      marker:
+      part_no: 113 911115A
+      description: Field coil — Starting motor 211 911023
+      quantity: '1'
+      applicability: z=
+      applicability_inline: false
+      type_and_model: ","
+      text: 3 5 113 911115A Field coil — Starting motor 211 911023 .......... 1 ,
+      continuation: z=
+      min_conf: 120
+    third:
+      key: 5
+      key_prefix:
+      marker:
+      part_no: 193911115A
+      description: Field coil ~ Starting motor 211911023
+      quantity: '1'
+      applicability: "."
+      applicability_inline: false
+      type_and_model:
+      text: "; 5 193911115A Field coil ~ Starting motor 211911023 .......... 1,"
+      continuation: "."
+      min_conf: 120
+    claude_page:
+      key: '5'
+      part_no: 113 911 115 A
+      description: Field coil – Starting motor 211 911 023
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '52'
+  cross_edition: not_available
+  source: claude_page
+- id: ill52-9-29-18
+  edition: vw-tpl-1963-08
+  printed_page: 9-29
+  pdf_page: 600
+  row_order: 14
+  key:
+  key_prefix:
+  marker:
+  part_no: 311 911 115
+  part_no_norm: '311911115'
+  description: Field coil – Starting motors
+  quantity: '1'
+  applicability: AL/EGF 0.6/6 L (5/1); 311 911 021; 131 911 021
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill52-k5
+  position_status: suggested
+  bbox_px:
+  - 334
+  - 2808
+  - 2413
+  - 2905
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 311 911 115
+      description: Field coil - Starting motors
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 311 911 115 Field coil - Starting motors .................... 1
+      continuation:
+      min_conf: 499
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 311 911115
+      description: Field coil ~- Starting motors
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 311 911115 Field coil ~- Starting motors ............ ence eens 1"
+      continuation:
+      min_conf: 375
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 311 911115
+      description: Field coil ~ Starting motors
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 311 911115 Field coil ~ Starting motors ...........0 eee eeees 1"
+      continuation:
+      min_conf: 375
+    claude_page:
+      key: "–"
+      part_no: 311 911 115
+      description: Field coil – Starting motors
+      more:
+      - AL/EGF 0.6/6 L (5/1); 311 911 021; 131 911 021
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '52'
+  cross_edition: not_available
+  source: claude_page
+- id: ill52-9-29-20
+  edition: vw-tpl-1963-08
+  printed_page: 9-29
+  pdf_page: 600
+  row_order: 15
+  key: 6
+  key_prefix:
+  marker:
+  part_no: N 10 999 1
+  part_no_norm: N109991
+  description: Screw, countersunk head AM 10×13.5 DIN 63
+  quantity: '4'
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill52-k6
+  position_status: suggested
+  bbox_px:
+  - 483
+  - 2964
+  - 2413
+  - 3065
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key: 6
+      key_prefix:
+      marker:
+      part_no: N 10 9991
+      description: Screw, countersunk head AM 10X 13.5 DIN
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 6 N 10 9991 Screw, countersunk head AM 10X 13.5 DIN 63 ••• 4
+      continuation:
+      min_conf: 371
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 109991
+      description: Screw, countersunk head AM 1013.5 DIN
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 109991 Screw, countersunk head AM 1013.5 DIN 63 ...
+      continuation:
+      min_conf: 527
+    third:
+      key: 6
+      key_prefix:
+      marker:
+      part_no: N109991
+      description: Screw, countersunk head AM 10x 13.5 DIN
+      quantity: '4'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 6 N109991_ Screw, countersunk head AM 10x 13.5 DIN 63 ... 4
+      continuation:
+      min_conf: 371
+    claude_page:
+      key: '6'
+      part_no: N 10 999 1
+      description: Screw, countersunk head AM 10×13.5 DIN 63
+      more: []
+      quantity: '4'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '52'
+  cross_edition: not_available
+  source: claude_page
+- id: ill52-9-29-09
   edition: vw-tpl-1963-08
   printed_page: 9-29
   pdf_page: 600
   row_order: 16
+  key:
+  key_prefix:
+  marker:
+  part_no: ALEED 056 L
+  part_no_norm: ALEED056L
+  description: 44; AL/EED 0.5/6 L
+  quantity:
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model: "."
+  position: ill52-k6
+  position_status: suggested
+  bbox_px:
+  - 782
+  - 1938
+  - 2413
+  - 2026
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: ALEED 056 L
+      description: 44; AL/EED 0.5/6 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: AL/EED 0.5/6 L 44; AL/EED 0.5/6 L 49
+      continuation:
+      min_conf: 878
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: ALEED 056 L
+      description: 44; AL/EED 0.5/6 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: "."
+      text: AL/EED 0.5/6 L 44; AL/EED 0.5/6 L 49 .
+      continuation:
+      min_conf: 878
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: ''
+      description: ae AL/EED 0.5/6 L 44; AL/EED 0.5/6 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: '| "'
+      text: ae AL/EED 0.5/6 L 44; AL/EED 0.5/6 L 49 | "
+      continuation:
+      min_conf: 199
+  disagreements:
+  - part_no
+  confidence: needs checking
+  confidence_reasons:
+  - bad_shape
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '52'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
+- id: ill52-9-29-11
+  edition: vw-tpl-1963-08
+  printed_page: 9-29
+  pdf_page: 600
+  row_order: 17
+  key:
+  key_prefix:
+  marker:
+  part_no: 111 911 021
+  part_no_norm: '111911021'
+  description: D; 113 911 021 A
+  quantity:
+  applicability: "\\___"
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill52-k6
+  position_status: suggested
+  bbox_px:
+  - 783
+  - 2105
+  - 2413
+  - 2197
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111 911 021
+      description: D; 113 911 021 A
+      quantity:
+      applicability: "\\___"
+      applicability_inline: false
+      type_and_model:
+      text: Starting motors 111. 911 021 D; 113 911 021 A
+      continuation: "\\___"
+      min_conf: 879
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111911 021
+      description: D; 113911 021A
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Starting motors 111911 021 D; 113911 021A
+      continuation:
+      min_conf: 880
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 111911 021
+      description: D; 113911021 A
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: Starting motors 111911 021 D; 113911021 A
+      continuation:
+      min_conf: 849
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '52'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
+- id: ill52-9-29-14
+  edition: vw-tpl-1963-08
+  printed_page: 9-29
+  pdf_page: 600
+  row_order: 18
+  key:
+  key_prefix:
+  marker:
+  part_no: z  ALEED 056 L
+  part_no_norm: ZALEED056L
+  description: 44; AL/EED 0.5/6 L
+  quantity:
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill52-k6
+  position_status: suggested
+  bbox_px:
+  - 80
+  - 2397
+  - 2413
+  - 2487
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: z  ALEED 056 L
+      description: 44; AL/EED 0.5/6 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: z - AL/EED 0.5/6 L 44; AL/EED 0.5/6 L 49
+      continuation:
+      min_conf: 121
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 2  ALEED 056 L
+      description: 44; AL/EED 0.5/6 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 2 , AL/EED 0.5/6 L 44; AL/EED 0.5/6 L 49
+      continuation:
+      min_conf: 121
+  disagreements:
+  - part_no
+  confidence: needs checking
+  confidence_reasons:
+  - only_tesseract
+  - bad_shape
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '52'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
+- id: ill52-9-29-16
+  edition: vw-tpl-1963-08
+  printed_page: 9-29
+  pdf_page: 600
+  row_order: 19
   key:
   key_prefix:
   marker:
@@ -1726,7 +2085,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill52-k4
+  position: ill52-k6
   position_status: suggested
   bbox_px:
   - 79
@@ -1797,171 +2156,12 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
-- id: ill52-9-29-17
-  edition: vw-tpl-1963-08
-  printed_page: 9-29
-  pdf_page: 600
-  row_order: 17
-  key: 5
-  key_prefix:
-  marker:
-  part_no: 113 911 115 A
-  part_no_norm: 113911115A
-  description: Field coil - Starting motor 211 911 023
-  quantity: '1'
-  applicability: |-
-    C
-    ;f
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: ","
-  position: ill52-k5
-  position_status: suggested
-  bbox_px:
-  - 78
-  - 2664
-  - 2413
-  - 2826
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 113 911115 A
-      description: Field coil - Starting motor 211 911 023
-      quantity:
-      applicability: |-
-        C
-        ;f
-      applicability_inline: false
-      type_and_model:
-      text: J s 113 911115 A Field coil - Starting motor 211 911 023 .•.•.....•
-      continuation: |-
-        C
-        ;f
-      min_conf: 119
-    tesseract:
-      key: 5
-      key_prefix:
-      marker:
-      part_no: 113 911115A
-      description: Field coil — Starting motor 211 911023
-      quantity: '1'
-      applicability: z=
-      applicability_inline: false
-      type_and_model: ","
-      text: 3 5 113 911115A Field coil — Starting motor 211 911023 .......... 1 ,
-      continuation: z=
-      min_conf: 120
-    third:
-      key: 5
-      key_prefix:
-      marker:
-      part_no: 193911115A
-      description: Field coil ~ Starting motor 211911023
-      quantity: '1'
-      applicability: "."
-      applicability_inline: false
-      type_and_model:
-      text: "; 5 193911115A Field coil ~ Starting motor 211911023 .......... 1,"
-      continuation: "."
-      min_conf: 120
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '52'
-  cross_edition: not_available
-- id: ill52-9-29-18
-  edition: vw-tpl-1963-08
-  printed_page: 9-29
-  pdf_page: 600
-  row_order: 18
-  key:
-  key_prefix:
-  marker:
-  part_no: 311 911 115
-  part_no_norm: '311911115'
-  description: Field coil - Starting motors
-  quantity: '1'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill52-k5
-  position_status: suggested
-  bbox_px:
-  - 334
-  - 2808
-  - 2413
-  - 2905
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311 911 115
-      description: Field coil - Starting motors
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 311 911 115 Field coil - Starting motors .................... 1
-      continuation:
-      min_conf: 499
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311 911115
-      description: Field coil ~- Starting motors
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: "- 311 911115 Field coil ~- Starting motors ............ ence eens 1"
-      continuation:
-      min_conf: 375
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311 911115
-      description: Field coil ~ Starting motors
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: "- 311 911115 Field coil ~ Starting motors ...........0 eee eeees 1"
-      continuation:
-      min_conf: 375
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '52'
-  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill52-9-29-19
   edition: vw-tpl-1963-08
   printed_page: 9-29
   pdf_page: 600
-  row_order: 19
+  row_order: 20
   key:
   key_prefix:
   marker:
@@ -1976,7 +2176,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill52-k5
+  position: ill52-k6
   position_status: suggested
   bbox_px:
   - 781
@@ -2034,83 +2234,7 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
-- id: ill52-9-29-20
-  edition: vw-tpl-1963-08
-  printed_page: 9-29
-  pdf_page: 600
-  row_order: 20
-  key: 6
-  key_prefix:
-  marker:
-  part_no: N 10 999 1
-  part_no_norm: N109991
-  description: Screw, countersunk head AM 10X 13.5 DIN
-  quantity: '4'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill52-k6
-  position_status: suggested
-  bbox_px:
-  - 483
-  - 2964
-  - 2413
-  - 3065
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 6
-      key_prefix:
-      marker:
-      part_no: N 10 9991
-      description: Screw, countersunk head AM 10X 13.5 DIN
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 6 N 10 9991 Screw, countersunk head AM 10X 13.5 DIN 63 ••• 4
-      continuation:
-      min_conf: 371
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: N 109991
-      description: Screw, countersunk head AM 1013.5 DIN
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: N 109991 Screw, countersunk head AM 1013.5 DIN 63 ...
-      continuation:
-      min_conf: 527
-    third:
-      key: 6
-      key_prefix:
-      marker:
-      part_no: N109991
-      description: Screw, countersunk head AM 10x 13.5 DIN
-      quantity: '4'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 6 N109991_ Screw, countersunk head AM 10x 13.5 DIN 63 ... 4
-      continuation:
-      min_conf: 371
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '52'
-  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill52-9-30-01
   edition: vw-tpl-1963-08
   printed_page: 9-30
@@ -2118,12 +2242,12 @@ rows:
   row_order: 1
   key: 7
   key_prefix:
-  marker: "•"
+  marker: "*"
   part_no: 111 911 145
   part_no_norm: '111911145'
-  description: Hook bolt
+  description: Hook bolt – Starting motors
   quantity: '2'
-  applicability: Starting motors AL/EED 0.4/6 L 4;
+  applicability: AL/EED 0.4/6 L 4; AL/EED 0.5/6 L 34; AL/EED 0.5/6 L 44; AL/EED 0.5/6 L 49
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -2178,6 +2302,15 @@ rows:
       text: "*111 911145 Hook bolt — 2.0... ck cece cence ee en eas 2"
       continuation: Starting motors AL/EED 0.4/6 L 4;
       min_conf: 409
+    claude_page:
+      key: '7'
+      part_no: "*111 911 145"
+      description: Hook bolt – Starting motors
+      more:
+      - AL/EED 0.4/6 L 4; AL/EED 0.5/6 L 34; AL/EED 0.5/6 L 44; AL/EED 0.5/6 L 49
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2188,167 +2321,12 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
-- id: ill52-9-30-02
-  edition: vw-tpl-1963-08
-  printed_page: 9-30
-  pdf_page: 601
-  row_order: 2
-  key:
-  key_prefix:
-  marker:
-  part_no: ALEED 056 L
-  part_no_norm: ALEED056L
-  description: 34; AL/EED 0.5/6 L
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill52-k7
-  position_status: suggested
-  bbox_px:
-  - 699
-  - 536
-  - 2421
-  - 622
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: ALEED 056 L
-      description: 34; AL/EED 0.5/6 L
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: AL/EED 0.5/6 L 34; AL/EED 0.5/6 L 44;
-      continuation:
-      min_conf: 794
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: ALEED 056 L
-      description: 34; AL/EED 0.5/6 L
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: AL/EED 0.5/6 L 34; AL/EED 0.5/6 L 44;
-      continuation:
-      min_conf: 794
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: ALEED 056 L
-      description: 34; AL/EED 0.5/6 L
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: AL/EED 0.5/6 L 34; AL/EED 0.5/6 L 44;
-      continuation:
-      min_conf: 795
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons:
-  - all_three_readings_alike
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '52'
-  cross_edition: not_available
-- id: ill52-9-30-03
-  edition: vw-tpl-1963-08
-  printed_page: 9-30
-  pdf_page: 601
-  row_order: 3
-  key:
-  key_prefix:
-  marker:
-  part_no: ALEED 056 L
-  part_no_norm: ALEED056L
-  description: '49'
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill52-k7
-  position_status: suggested
-  bbox_px:
-  - 699
-  - 581
-  - 2421
-  - 663
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: ALEED 056 L
-      description: '49'
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: AL/EED 0.5/6 L 49
-      continuation:
-      min_conf: 794
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: ALEED 056 L
-      description: '49'
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: AL/EED 0.5/6 L 49
-      continuation:
-      min_conf: 794
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: ALEED 056 L
-      description: '49'
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: AL/EED 0.5/6 L 49
-      continuation:
-      min_conf: 795
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons:
-  - all_three_readings_alike
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '52'
-  cross_edition: not_available
+  source: claude_page
 - id: ill52-9-30-04
   edition: vw-tpl-1963-08
   printed_page: 9-30
   pdf_page: 601
-  row_order: 4
+  row_order: 2
   key: 8
   key_prefix:
   marker:
@@ -2411,6 +2389,14 @@ rows:
       text: N 122341 Spring washer B 7 DIN 137 ........ ++. +eeeeeeee 3
       continuation:
       min_conf: 439
+    claude_page:
+      key: '8'
+      part_no: N 12 234 1
+      description: Spring washer B 7 DIN 137
+      more: []
+      quantity: '3'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2421,11 +2407,12 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
+  source: claude_page
 - id: ill52-9-30-05
   edition: vw-tpl-1963-08
   printed_page: 9-30
   pdf_page: 601
-  row_order: 5
+  row_order: 3
   key: 9
   key_prefix:
   marker:
@@ -2488,6 +2475,14 @@ rows:
       text: N 110071 = Nut, hex. M7 DIN 934 .........ccceceeceeeeeee 3
       continuation:
       min_conf: 446
+    claude_page:
+      key: '9'
+      part_no: N 11 007 1
+      description: Nut, hex. M 7 DIN 934
+      more: []
+      quantity: '3'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -2498,19 +2493,20 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
+  source: claude_page
 - id: ill52-9-30-06
   edition: vw-tpl-1963-08
   printed_page: 9-30
   pdf_page: 601
-  row_order: 6
+  row_order: 4
   key:
   key_prefix:
   marker: "*"
   part_no: 113 911 145
   part_no_norm: '113911145'
-  description: Bolt - Housing for starting motors
+  description: Bolt – Housing for starting motors
   quantity: '2'
-  applicability:
+  applicability: AL/EEF 0.5/6 L 1; 113 911 021 B
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -2565,10 +2561,18 @@ rows:
       text: "*113 911145 Bolt — Housing for starting motors .............. 2 |"
       continuation:
       min_conf: 408
+    claude_page:
+      key: "–"
+      part_no: "*113 911 145"
+      description: Bolt – Housing for starting motors
+      more:
+      - AL/EEF 0.5/6 L 1; 113 911 021 B
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2576,11 +2580,1378 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
-- id: ill52-9-30-07
+  source: claude_page
+- id: ill52-9-30-08
+  edition: vw-tpl-1963-08
+  printed_page: 9-30
+  pdf_page: 601
+  row_order: 5
+  key: 10
+  key_prefix:
+  marker:
+  part_no: 113 911 145 A
+  part_no_norm: 113911145A
+  description: Bolt – Housing for starting motor 211 911 023
+  quantity: '2'
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill52-k10
+  position_status: suggested
+  bbox_px:
+  - 223
+  - 1037
+  - 2421
+  - 1135
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key: 10
+      key_prefix:
+      marker:
+      part_no: 113 911145 A
+      description: Bolt Housing for starting motor 211 911 023
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 10 113 911145 A Bolt Housing for starting motor 211 911 023 .•.. 2
+      continuation:
+      min_conf: 280
+    tesseract:
+      key: 10
+      key_prefix:
+      marker:
+      part_no: 113911 145A
+      description: "= Bolt — Housing for starting motor 211 911023"
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 10 113911 145A = Bolt — Housing for starting motor 211 911023 .... 2
+      continuation:
+      min_conf: 276
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113911 145A
+      description: Bolt — Housing for starting motor 211911023
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 113911 145A Bolt — Housing for starting motor 211911023 .... 2
+      continuation:
+      min_conf: 450
+    claude_page:
+      key: '10'
+      part_no: 113 911 145 A
+      description: Bolt – Housing for starting motor 211 911 023
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '52'
+  cross_edition: not_available
+  source: claude_page
+- id: ill52-9-30-09
+  edition: vw-tpl-1963-08
+  printed_page: 9-30
+  pdf_page: 601
+  row_order: 6
+  key: 11
+  key_prefix:
+  marker:
+  part_no: N 11 523 1
+  part_no_norm: N115231
+  description: Washer A 5.3 DIN 125
+  quantity: '2'
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill52-k11
+  position_status: suggested
+  bbox_px:
+  - 232
+  - 1142
+  - 2421
+  - 1239
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key: 11
+      key_prefix:
+      marker:
+      part_no: N 11 5231
+      description: Washer A 5.3 DIN 125
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 11 N 11 5231 Washer A 5.3 DIN 125 ..................•.•... 2
+      continuation:
+      min_conf: 277
+    tesseract:
+      key: 11
+      key_prefix:
+      marker:
+      part_no: N 11 5231
+      description: Washer A 5.3 DIN 125
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 11 N 11 5231 Washer A 5.3 DIN 125 ........-.. 22.002 eeneeee 2
+      continuation:
+      min_conf: 277
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 115231
+      description: Washer A 5.3 DIN 125
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 115231 Washer A 5.3 DIN 125 .............cceeeeaeees 2
+      continuation:
+      min_conf: 444
+    claude_page:
+      key: '11'
+      part_no: N 11 523 1
+      description: Washer A 5.3 DIN 125
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '52'
+  cross_edition: not_available
+  source: claude_page
+- id: ill52-9-30-10
   edition: vw-tpl-1963-08
   printed_page: 9-30
   pdf_page: 601
   row_order: 7
+  key:
+  key_prefix:
+  marker: "*"
+  part_no: 211 911 145
+  part_no_norm: '211911145'
+  description: Bolt M 7 – Housing for starting motors 211 911 021/111 911 021 D/113 911 021 A
+  quantity: '2'
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill52-k11
+  position_status: suggested
+  bbox_px:
+  - 250
+  - 1244
+  - 2421
+  - 1342
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker: "•"
+      part_no: 211 911 145
+      description: Bolt M 7 - Housing for starting motors
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "•211 911 145 Bolt M 7 - Housing for starting motors .......•. 2"
+      continuation:
+      min_conf: 406
+    tesseract:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 211911 145
+      description: Bolt M 7 — Housing for sfarting motors
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: "—"
+      text: "— = *211911 145 Bolt M 7 — Housing for sfarting motors ......... 2 —"
+      continuation:
+      min_conf: 290
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 211 911 145
+      description: Bolt M 7 — Housing for starting motors
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model: a
+      text: "*211 911 145 Bolt M 7 — Housing for starting motors ......... 2 a"
+      continuation:
+      min_conf: 407
+    claude_page:
+      key: "–"
+      part_no: "*211 911 145"
+      description: Bolt M 7 – Housing for starting motors 211 911 021/111 911 021 D/113 911 021 A
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '52'
+  cross_edition: not_available
+  source: claude_page
+- id: ill52-9-30-12
+  edition: vw-tpl-1963-08
+  printed_page: 9-30
+  pdf_page: 601
+  row_order: 8
+  key:
+  key_prefix:
+  marker:
+  part_no: N 12 234 1
+  part_no_norm: N122341
+  description: Spring washer B 7 DIN 137
+  quantity: '2'
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill52-k11
+  position_status: suggested
+  bbox_px:
+  - 247
+  - 1395
+  - 2421
+  - 1486
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 12 2341
+      description: Spring washer B 7 DIN 137
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 12 2341 Spring washer B 7 DIN 137 .........•......•••. 2
+      continuation:
+      min_conf: 447
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 122341
+      description: Spring washer B 7 DIN 137
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- - N 122341 Spring washer B 7 DIN 137 ........00.ce0eeeeee 2"
+      continuation:
+      min_conf: 288
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 12 234 1
+      description: Spring washer B 7 DIN 137
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 12 234 1 Spring washer B 7 DIN 137 ...........-0000008- 2
+      continuation:
+      min_conf: 443
+    claude_page:
+      key: "–"
+      part_no: N 12 234 1
+      description: Spring washer B 7 DIN 137
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '52'
+  cross_edition: not_available
+  source: claude_page
+- id: ill52-9-30-13
+  edition: vw-tpl-1963-08
+  printed_page: 9-30
+  pdf_page: 601
+  row_order: 9
+  key: 12
+  key_prefix:
+  marker:
+  part_no: 211 911 145 A
+  part_no_norm: 211911145A
+  description: Bolt M 5 – Housing for starting motor 113 911 021 A
+  quantity: '2'
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill52-k12
+  position_status: suggested
+  bbox_px:
+  - 231
+  - 1483
+  - 2421
+  - 1595
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key: 12
+      key_prefix:
+      marker:
+      part_no: 211 911145 A
+      description: Bolt M 5 - Housing for starting motor 113 911 021 A
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 12 211 911145 A Bolt M 5 - Housing for starting motor 113 911 021 A 2
+      continuation:
+      min_conf: 279
+    tesseract:
+      key: 12
+      key_prefix:
+      marker:
+      part_no: 211911 145A
+      description: Bolt M5 —~ Housing for starting motor 113911021A
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 12 211911 145A Bolt M5 —~ Housing for starting motor 113911021A 2
+      continuation:
+      min_conf: 279
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '211911145'
+      description: Bolt M 5 —Housing for starting motor 113911021A
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211911145 Bolt M 5 —Housing for starting motor 113911021A 2
+      continuation:
+      min_conf: 501
+    claude_page:
+      key: '12'
+      part_no: 211 911 145 A
+      description: Bolt M 5 – Housing for starting motor 113 911 021 A
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '52'
+  cross_edition: not_available
+  source: claude_page
+- id: ill52-9-30-14
+  edition: vw-tpl-1963-08
+  printed_page: 9-30
+  pdf_page: 601
+  row_order: 10
+  key: 13
+  key_prefix:
+  marker:
+  part_no: N 11 523 1
+  part_no_norm: N115231
+  description: Washer A 5.3 DIN 125
+  quantity: '2'
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill52-k13
+  position_status: suggested
+  bbox_px:
+  - 232
+  - 1602
+  - 2421
+  - 1701
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key: 13
+      key_prefix:
+      marker:
+      part_no: N 11 5231
+      description: Washer A 5.3 DIN 125
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 13 N 11 5231 Washer A 5.3 DIN 125 ....•.....•.•.•..•..•••• 2
+      continuation:
+      min_conf: 279
+    tesseract:
+      key: 13
+      key_prefix:
+      marker:
+      part_no: N 11 523 1
+      description: Washer A 5.3 DIN 125
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 13 N 11 523 1 Washer A 5.3 DIN 125 ..........00ee ees peeves 2
+      continuation:
+      min_conf: 279
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 115231
+      description: "© Washer A 5.3 DIN 125"
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 115231 © Washer A 5.3 DIN 125 ........sceceeeeeeeeeeee 2
+      continuation:
+      min_conf: 445
+    claude_page:
+      key: '13'
+      part_no: N 11 523 1
+      description: Washer A 5.3 DIN 125
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '52'
+  cross_edition: not_available
+  source: claude_page
+- id: ill52-9-30-15
+  edition: vw-tpl-1963-08
+  printed_page: 9-30
+  pdf_page: 601
+  row_order: 11
+  key:
+  key_prefix:
+  marker:
+  part_no: 311 911 145
+  part_no_norm: '311911145'
+  description: Bolt – Housing for starting motors
+  quantity: '2'
+  applicability: AL/EGF 0.6/6 L (5/1); 311 911 021
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill52-k13
+  position_status: suggested
+  bbox_px:
+  - 249
+  - 1710
+  - 2421
+  - 1798
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 311 911145
+      description: Bolt - Housing for starting motors
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 311 911145 Bolt - Housing for starting motors .............. 2
+      continuation:
+      min_conf: 413
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 311 911 145
+      description: Bolt ~ Housing for starting motors
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- 311 911 145 Bolt ~ Housing for starting motors .............. 2"
+      continuation:
+      min_conf: 289
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 311 914145
+      description: Bolt ~ Housing for starting motors
+      quantity: '2'
+      applicability: "|"
+      applicability_inline: false
+      type_and_model:
+      text: 311 914.145 Bolt ~ Housing for starting motors .............. 2
+      continuation: "|"
+      min_conf: 414
+    claude_page:
+      key: "–"
+      part_no: 311 911 145
+      description: Bolt – Housing for starting motors
+      more:
+      - AL/EGF 0.6/6 L (5/1); 311 911 021
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '52'
+  cross_edition: not_available
+  source: claude_page
+- id: ill52-9-30-17
+  edition: vw-tpl-1963-08
+  printed_page: 9-30
+  pdf_page: 601
+  row_order: 12
+  key:
+  key_prefix:
+  marker:
+  part_no: N 11 524 1
+  part_no_norm: N115241
+  description: Washer A 6.4 DIN 125
+  quantity: '2'
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill52-k13
+  position_status: suggested
+  bbox_px:
+  - 249
+  - 1853
+  - 2421
+  - 1951
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 11 5241
+      description: Washer A 6.4 DIN 125
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 11 5241 Washer A 6.4 DIN 125 ....................... 2
+      continuation:
+      min_conf: 445
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 11 5241
+      description: Washer A 6.4 DIN 125
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- N 11 5241 Washer A 6.4 DIN 125 ..........0.. 000 eevee 2"
+      continuation:
+      min_conf: 289
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 115241
+      description: Washer A 6.4 DIN 125
+      quantity: '2'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 115241 Washer A 6.4 DIN 125 .........ccec eevee eens 2
+      continuation:
+      min_conf: 444
+    claude_page:
+      key: "–"
+      part_no: N 11 524 1
+      description: Washer A 6.4 DIN 125
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '52'
+  cross_edition: not_available
+  source: claude_page
+- id: ill52-9-30-18
+  edition: vw-tpl-1963-08
+  printed_page: 9-30
+  pdf_page: 601
+  row_order: 13
+  key: 14
+  key_prefix:
+  marker: "*"
+  part_no: 211 911 205
+  part_no_norm: '211911205'
+  description: End plate with carbon brushes – Starting motors 211 911 021/111 911 021 D/113 911 021 A
+  quantity: '1'
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill52-k14
+  position_status: suggested
+  bbox_px:
+  - 220
+  - 1950
+  - 2421
+  - 2050
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key: 14
+      key_prefix:
+      marker: "•"
+      part_no: 211 911 205
+      description: End plate with carbon· brushes - Starting motors
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 14 •211 911 205 End plate with carbon· brushes - Starting motors 1
+      continuation:
+      min_conf: 278
+    tesseract:
+      key: 14
+      key_prefix:
+      marker:
+      part_no: 211911 205
+      description: End plate with carbon brushes — Starting motors
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 14 211.911 205 End plate with carbon brushes — Starting motors 1
+      continuation:
+      min_conf: 273
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 211 911 205
+      description: End plate with carbon brushes - Starting motors
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "*211 911 205 End plate with carbon brushes - Starting motors 1"
+      continuation:
+      min_conf: 405
+    claude_page:
+      key: '14'
+      part_no: "*211 911 205"
+      description: End plate with carbon brushes – Starting motors 211 911 021/111 911 021 D/113 911 021 A
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '52'
+  cross_edition: not_available
+  source: claude_page
+- id: ill52-9-30-20
+  edition: vw-tpl-1963-08
+  printed_page: 9-30
+  pdf_page: 601
+  row_order: 14
+  key:
+  key_prefix:
+  marker: "*"
+  part_no: 113 911 209 A
+  part_no_norm: 113911209A
+  description: Brush holder plate for starting motors
+  quantity: '1'
+  applicability: AL/EEF 0.5/6 L 1; 113 911 021 B; AL/EGF 6/6 L (5/1); 311 911 021; 113 911 023; 131 911 021
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill52-k14
+  position_status: suggested
+  bbox_px:
+  - 247
+  - 2105
+  - 2421
+  - 2202
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 113 911 209 A
+      description: Brush holder plate for starling motors
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "*113 911 209 A Brush holder plate for starling motors ........... 1"
+      continuation:
+      min_conf: 406
+    tesseract:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 113911 209A
+      description: "~~ Brush holder plate for starting motors"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- *113911 209A ~~ Brush holder plate for starting motors ........... 1"
+      continuation:
+      min_conf: 287
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113911 209A
+      description: "— Brush holder plate for starting mofors"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "“113911 209A — Brush holder plate for starting mofors ........... 1"
+      continuation:
+      min_conf: 438
+    claude_page:
+      key: "–"
+      part_no: "*113 911 209 A"
+      description: Brush holder plate for starting motors
+      more:
+      - AL/EEF 0.5/6 L 1; 113 911 021 B; AL/EGF 6/6 L (5/1); 311 911 021; 113 911 023; 131 911 021
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '52'
+  cross_edition: not_available
+  source: claude_page
+- id: ill52-9-30-24
+  edition: vw-tpl-1963-08
+  printed_page: 9-30
+  pdf_page: 601
+  row_order: 15
+  key: 15
+  key_prefix:
+  marker:
+  part_no: 113 911 209 B
+  part_no_norm: 113911209B
+  description: Brush holder plate – Starting motor 211 911 023
+  quantity: '1'
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill52-k15
+  position_status: suggested
+  bbox_px:
+  - 230
+  - 2329
+  - 2421
+  - 2437
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key: 15
+      key_prefix:
+      marker:
+      part_no: 113 911 209 B
+      description: Brush holder plate - Starting motor 211 911 023
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 15 113 911 209 B Brush holder plate - Starting motor 211 911 023 1
+      continuation:
+      min_conf: 278
+    tesseract:
+      key: 15
+      key_prefix:
+      marker:
+      part_no: 113911209B
+      description: "—_ Brush holder plate — Starting motor 211911023"
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 15 113911209B —_ Brush holder plate — Starting motor 211911023... 1
+      continuation:
+      min_conf: 278
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113911 209B
+      description: "= Brush holder plate — Starting motor 211 911023 .."
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 113911 209B = Brush holder plate — Starting motor 211 911023 .. 1
+      continuation:
+      min_conf: 447
+    claude_page:
+      key: '15'
+      part_no: 113 911 209 B
+      description: Brush holder plate – Starting motor 211 911 023
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '52'
+  cross_edition: not_available
+  source: claude_page
+- id: ill52-9-30-25
+  edition: vw-tpl-1963-08
+  printed_page: 9-30
+  pdf_page: 601
+  row_order: 16
+  key: 16
+  key_prefix:
+  marker: "*"
+  part_no: 111 911 213 A
+  part_no_norm: 111911213A
+  description: Commutator end bearing bush – Starting motors
+  quantity: '1'
+  applicability: AL/EED 0.4/6 L 4; AL/EED 0.5/6 L 34; AL/EED 0.5/6 L 44; AL/EED 0.5/6 L 49; AL/EEF 0.5/6 L 1; 113 911 021 B; AL/EGF 0.6/6 L (5/1); 311 911 021; 131 911 021; 211 911 023
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill52-k16
+  position_status: suggested
+  bbox_px:
+  - 229
+  - 2442
+  - 2421
+  - 2580
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key: 16
+      key_prefix:
+      marker: "*"
+      part_no: 111 911 213 A
+      description: Commutator end bearing bush -
+      quantity: '1'
+      applicability: Starting motors AUEED 0.4/6 L 4;
+      applicability_inline: false
+      type_and_model:
+      text: 16 *111 911 213 A Commutator end bearing bush - •........ , ..... 1
+      continuation: Starting motors AUEED 0.4/6 L 4;
+      min_conf: 279
+    tesseract:
+      key: 9
+      key_prefix:
+      marker: "*"
+      part_no: 411911213A
+      description: "= Commutator end bearing bush —"
+      quantity: '1'
+      applicability: Starting motors AL/EED 0.4/6 L 4;
+      applicability_inline: false
+      type_and_model:
+      text: 16 9 *411911213A = Commutator end bearing bush — ............... 1
+      continuation: Starting motors AL/EED 0.4/6 L 4;
+      min_conf: 278
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 411911 213A
+      description: "=Commutator end bearing bush —"
+      quantity: '1'
+      applicability: Starting mofors AL/EED 0.4/6 L 4;
+      applicability_inline: false
+      type_and_model:
+      text: "*411911 213A =Commutator end bearing bush — ..............-- 1"
+      continuation: Starting mofors AL/EED 0.4/6 L 4;
+      min_conf: 437
+    claude_page:
+      key: '16'
+      part_no: "*111 911 213 A"
+      description: Commutator end bearing bush – Starting motors
+      more:
+      - AL/EED 0.4/6 L 4; AL/EED 0.5/6 L 34; AL/EED 0.5/6 L 44; AL/EED 0.5/6 L 49; AL/EEF 0.5/6 L 1; 113 911 021 B; AL/EGF 0.6/6 L (5/1); 311 911 021; 131 911 021; 211 911 023
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '52'
+  cross_edition: not_available
+  source: claude_page
+- id: ill52-9-30-30
+  edition: vw-tpl-1963-08
+  printed_page: 9-30
+  pdf_page: 601
+  row_order: 17
+  key: 17
+  key_prefix:
+  marker: "*"
+  part_no: 211 911 213
+  part_no_norm: '211911213'
+  description: Bush – End plate 211 911 205
+  quantity: '1'
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill52-k17
+  position_status: suggested
+  bbox_px:
+  - 230
+  - 2771
+  - 2421
+  - 2867
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key: 17
+      key_prefix:
+      marker: "•"
+      part_no: 211 911113
+      description: Bush - End plate 211 911 205
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 17 •211 911113 Bush - End plate 211 911 205 ................ " . 1
+      continuation:
+      min_conf: 278
+    tesseract:
+      key: 17
+      key_prefix:
+      marker:
+      part_no: 211 911 213
+      description: Bush — End plate 211911205
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: '17 #211 911 213 Bush — End plate 211911205 ......... cee ee eee 1'
+      continuation:
+      min_conf: 278
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 211 911 213
+      description: Bush — End plate 211911205
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "*211 911 213 Bush — End plate 211911205 ......... 0. cece eee 1"
+      continuation:
+      min_conf: 405
+    claude_page:
+      key: '17'
+      part_no: "*211 911 213"
+      description: Bush – End plate 211 911 205
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '52'
+  cross_edition: not_available
+  source: claude_page
+- id: ill52-9-30-31
+  edition: vw-tpl-1963-08
+  printed_page: 9-30
+  pdf_page: 601
+  row_order: 18
+  key: 18
+  key_prefix:
+  marker: "*"
+  part_no: 111 911 215 A
+  part_no_norm: 111911215A
+  description: Carbon brush – Starting motors
+  quantity: '4'
+  applicability: AL/EED 0.4/6 L 4; AL/EED 0.5/6 L 34; AL/EED 0.5/6 L 44; AL/EED 0.5/6 L 49
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill52-k18
+  position_status: suggested
+  bbox_px:
+  - 230
+  - 2859
+  - 2421
+  - 2998
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key: 18
+      key_prefix:
+      marker: "*"
+      part_no: 111 911 215 A
+      description: Carbon brush -
+      quantity: '4'
+      applicability: Starting motors AL'EED 0.4/6 L 4;
+      applicability_inline: false
+      type_and_model:
+      text: 18 *111 911 215 A Carbon brush - •.•...••••.••••••.•.••••••••• 4
+      continuation: Starting motors AL'EED 0.4/6 L 4;
+      min_conf: 278
+    tesseract:
+      key: 18
+      key_prefix:
+      marker:
+      part_no: 111911 215A
+      description: "= Carbon brush —"
+      quantity: '4'
+      applicability: Starting motors AL/EED 0.4/6 L 4;
+      applicability_inline: false
+      type_and_model:
+      text: '18 #111911 215A = Carbon brush — .............., beeen eeeeeeee . 4'
+      continuation: Starting motors AL/EED 0.4/6 L 4;
+      min_conf: 278
+    third:
+      key:
+      key_prefix:
+      marker: "*"
+      part_no: 111911  215A
+      description: "= Carbon brush —"
+      quantity: '4'
+      applicability: Starting motors AL/EED 0.4/6 L 4;
+      applicability_inline: false
+      type_and_model:
+      text: "*111911 | 215A = Carbon brush — 2... ccc cece cere caer ee teeee 4"
+      continuation: Starting motors AL/EED 0.4/6 L 4;
+      min_conf: 437
+    claude_page:
+      key: '18'
+      part_no: "*111 911 215 A"
+      description: Carbon brush – Starting motors
+      more:
+      - AL/EED 0.4/6 L 4; AL/EED 0.5/6 L 34; AL/EED 0.5/6 L 44; AL/EED 0.5/6 L 49
+      quantity: '4'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '52'
+  cross_edition: not_available
+  source: claude_page
+- id: ill52-9-30-02
+  edition: vw-tpl-1963-08
+  printed_page: 9-30
+  pdf_page: 601
+  row_order: 19
+  key:
+  key_prefix:
+  marker:
+  part_no: ALEED 056 L
+  part_no_norm: ALEED056L
+  description: 34; AL/EED 0.5/6 L
+  quantity:
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill52-k18
+  position_status: suggested
+  bbox_px:
+  - 699
+  - 536
+  - 2421
+  - 622
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: ALEED 056 L
+      description: 34; AL/EED 0.5/6 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: AL/EED 0.5/6 L 34; AL/EED 0.5/6 L 44;
+      continuation:
+      min_conf: 794
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: ALEED 056 L
+      description: 34; AL/EED 0.5/6 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: AL/EED 0.5/6 L 34; AL/EED 0.5/6 L 44;
+      continuation:
+      min_conf: 794
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: ALEED 056 L
+      description: 34; AL/EED 0.5/6 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: AL/EED 0.5/6 L 34; AL/EED 0.5/6 L 44;
+      continuation:
+      min_conf: 795
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons:
+  - all_three_readings_alike
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '52'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
+- id: ill52-9-30-03
+  edition: vw-tpl-1963-08
+  printed_page: 9-30
+  pdf_page: 601
+  row_order: 20
+  key:
+  key_prefix:
+  marker:
+  part_no: ALEED 056 L
+  part_no_norm: ALEED056L
+  description: '49'
+  quantity:
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill52-k18
+  position_status: suggested
+  bbox_px:
+  - 699
+  - 581
+  - 2421
+  - 663
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: ALEED 056 L
+      description: '49'
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: AL/EED 0.5/6 L 49
+      continuation:
+      min_conf: 794
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: ALEED 056 L
+      description: '49'
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: AL/EED 0.5/6 L 49
+      continuation:
+      min_conf: 794
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: ALEED 056 L
+      description: '49'
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: AL/EED 0.5/6 L 49
+      continuation:
+      min_conf: 795
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons:
+  - all_three_readings_alike
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '52'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
+- id: ill52-9-30-07
+  edition: vw-tpl-1963-08
+  printed_page: 9-30
+  pdf_page: 601
+  row_order: 21
   key:
   key_prefix:
   marker:
@@ -2595,7 +3966,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill52-k9
+  position: ill52-k18
   position_status: suggested
   bbox_px:
   - 697
@@ -2663,242 +4034,12 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
-- id: ill52-9-30-08
-  edition: vw-tpl-1963-08
-  printed_page: 9-30
-  pdf_page: 601
-  row_order: 8
-  key: 10
-  key_prefix:
-  marker:
-  part_no: 113 911 145 A
-  part_no_norm: 113911145A
-  description: Bolt Housing for starting motor 211 911 023
-  quantity: '2'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill52-k10
-  position_status: suggested
-  bbox_px:
-  - 223
-  - 1037
-  - 2421
-  - 1135
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 10
-      key_prefix:
-      marker:
-      part_no: 113 911145 A
-      description: Bolt Housing for starting motor 211 911 023
-      quantity: '2'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 10 113 911145 A Bolt Housing for starting motor 211 911 023 .•.. 2
-      continuation:
-      min_conf: 280
-    tesseract:
-      key: 10
-      key_prefix:
-      marker:
-      part_no: 113911 145A
-      description: "= Bolt — Housing for starting motor 211 911023"
-      quantity: '2'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 10 113911 145A = Bolt — Housing for starting motor 211 911023 .... 2
-      continuation:
-      min_conf: 276
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: 113911 145A
-      description: Bolt — Housing for starting motor 211911023
-      quantity: '2'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 113911 145A Bolt — Housing for starting motor 211911023 .... 2
-      continuation:
-      min_conf: 450
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '52'
-  cross_edition: not_available
-- id: ill52-9-30-09
-  edition: vw-tpl-1963-08
-  printed_page: 9-30
-  pdf_page: 601
-  row_order: 9
-  key: 11
-  key_prefix:
-  marker:
-  part_no: N 11 523 1
-  part_no_norm: N115231
-  description: Washer A 5.3 DIN 125
-  quantity: '2'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill52-k11
-  position_status: suggested
-  bbox_px:
-  - 232
-  - 1142
-  - 2421
-  - 1239
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 11
-      key_prefix:
-      marker:
-      part_no: N 11 5231
-      description: Washer A 5.3 DIN 125
-      quantity: '2'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 11 N 11 5231 Washer A 5.3 DIN 125 ..................•.•... 2
-      continuation:
-      min_conf: 277
-    tesseract:
-      key: 11
-      key_prefix:
-      marker:
-      part_no: N 11 5231
-      description: Washer A 5.3 DIN 125
-      quantity: '2'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 11 N 11 5231 Washer A 5.3 DIN 125 ........-.. 22.002 eeneeee 2
-      continuation:
-      min_conf: 277
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: N 115231
-      description: Washer A 5.3 DIN 125
-      quantity: '2'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: N 115231 Washer A 5.3 DIN 125 .............cceeeeaeees 2
-      continuation:
-      min_conf: 444
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '52'
-  cross_edition: not_available
-- id: ill52-9-30-10
-  edition: vw-tpl-1963-08
-  printed_page: 9-30
-  pdf_page: 601
-  row_order: 10
-  key:
-  key_prefix:
-  marker: "•"
-  part_no: 211 911 145
-  part_no_norm: '211911145'
-  description: Bolt M 7 - Housing for starting motors
-  quantity: '2'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model: "—"
-  position: ill52-k11
-  position_status: suggested
-  bbox_px:
-  - 250
-  - 1244
-  - 2421
-  - 1342
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker: "•"
-      part_no: 211 911 145
-      description: Bolt M 7 - Housing for starting motors
-      quantity: '2'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: "•211 911 145 Bolt M 7 - Housing for starting motors .......•. 2"
-      continuation:
-      min_conf: 406
-    tesseract:
-      key:
-      key_prefix:
-      marker: "*"
-      part_no: 211911 145
-      description: Bolt M 7 — Housing for sfarting motors
-      quantity: '2'
-      applicability:
-      applicability_inline: false
-      type_and_model: "—"
-      text: "— = *211911 145 Bolt M 7 — Housing for sfarting motors ......... 2 —"
-      continuation:
-      min_conf: 290
-    third:
-      key:
-      key_prefix:
-      marker: "*"
-      part_no: 211 911 145
-      description: Bolt M 7 — Housing for starting motors
-      quantity: '2'
-      applicability:
-      applicability_inline: false
-      type_and_model: a
-      text: "*211 911 145 Bolt M 7 — Housing for starting motors ......... 2 a"
-      continuation:
-      min_conf: 407
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '52'
-  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill52-9-30-11
   edition: vw-tpl-1963-08
   printed_page: 9-30
   pdf_page: 601
-  row_order: 11
+  row_order: 22
   key:
   key_prefix:
   marker:
@@ -2913,7 +4054,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill52-k11
+  position: ill52-k18
   position_status: suggested
   bbox_px:
   - 531
@@ -2973,319 +4114,12 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
-- id: ill52-9-30-12
-  edition: vw-tpl-1963-08
-  printed_page: 9-30
-  pdf_page: 601
-  row_order: 12
-  key:
-  key_prefix:
-  marker:
-  part_no: N 12 234 1
-  part_no_norm: N122341
-  description: Spring washer B 7 DIN 137
-  quantity: '2'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill52-k11
-  position_status: suggested
-  bbox_px:
-  - 247
-  - 1395
-  - 2421
-  - 1486
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: N 12 2341
-      description: Spring washer B 7 DIN 137
-      quantity: '2'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: N 12 2341 Spring washer B 7 DIN 137 .........•......•••. 2
-      continuation:
-      min_conf: 447
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: N 122341
-      description: Spring washer B 7 DIN 137
-      quantity: '2'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: "- - N 122341 Spring washer B 7 DIN 137 ........00.ce0eeeeee 2"
-      continuation:
-      min_conf: 288
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: N 12 234 1
-      description: Spring washer B 7 DIN 137
-      quantity: '2'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: N 12 234 1 Spring washer B 7 DIN 137 ...........-0000008- 2
-      continuation:
-      min_conf: 443
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '52'
-  cross_edition: not_available
-- id: ill52-9-30-13
-  edition: vw-tpl-1963-08
-  printed_page: 9-30
-  pdf_page: 601
-  row_order: 13
-  key: 12
-  key_prefix:
-  marker:
-  part_no: 211 911 145 A
-  part_no_norm: 211911145A
-  description: Bolt M 5 - Housing for starting motor 113 911 021 A
-  quantity: '2'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill52-k12
-  position_status: suggested
-  bbox_px:
-  - 231
-  - 1483
-  - 2421
-  - 1595
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 12
-      key_prefix:
-      marker:
-      part_no: 211 911145 A
-      description: Bolt M 5 - Housing for starting motor 113 911 021 A
-      quantity: '2'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 12 211 911145 A Bolt M 5 - Housing for starting motor 113 911 021 A 2
-      continuation:
-      min_conf: 279
-    tesseract:
-      key: 12
-      key_prefix:
-      marker:
-      part_no: 211911 145A
-      description: Bolt M5 —~ Housing for starting motor 113911021A
-      quantity: '2'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 12 211911 145A Bolt M5 —~ Housing for starting motor 113911021A 2
-      continuation:
-      min_conf: 279
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: '211911145'
-      description: Bolt M 5 —Housing for starting motor 113911021A
-      quantity: '2'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 211911145 Bolt M 5 —Housing for starting motor 113911021A 2
-      continuation:
-      min_conf: 501
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '52'
-  cross_edition: not_available
-- id: ill52-9-30-14
-  edition: vw-tpl-1963-08
-  printed_page: 9-30
-  pdf_page: 601
-  row_order: 14
-  key: 13
-  key_prefix:
-  marker:
-  part_no: N 11 523 1
-  part_no_norm: N115231
-  description: Washer A 5.3 DIN 125
-  quantity: '2'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill52-k13
-  position_status: suggested
-  bbox_px:
-  - 232
-  - 1602
-  - 2421
-  - 1701
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 13
-      key_prefix:
-      marker:
-      part_no: N 11 5231
-      description: Washer A 5.3 DIN 125
-      quantity: '2'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 13 N 11 5231 Washer A 5.3 DIN 125 ....•.....•.•.•..•..•••• 2
-      continuation:
-      min_conf: 279
-    tesseract:
-      key: 13
-      key_prefix:
-      marker:
-      part_no: N 11 523 1
-      description: Washer A 5.3 DIN 125
-      quantity: '2'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 13 N 11 523 1 Washer A 5.3 DIN 125 ..........00ee ees peeves 2
-      continuation:
-      min_conf: 279
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: N 115231
-      description: "© Washer A 5.3 DIN 125"
-      quantity: '2'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: N 115231 © Washer A 5.3 DIN 125 ........sceceeeeeeeeeeee 2
-      continuation:
-      min_conf: 445
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '52'
-  cross_edition: not_available
-- id: ill52-9-30-15
-  edition: vw-tpl-1963-08
-  printed_page: 9-30
-  pdf_page: 601
-  row_order: 15
-  key:
-  key_prefix:
-  marker:
-  part_no: 311 911 145
-  part_no_norm: '311911145'
-  description: Bolt - Housing for starting motors
-  quantity: '2'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill52-k13
-  position_status: suggested
-  bbox_px:
-  - 249
-  - 1710
-  - 2421
-  - 1798
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311 911145
-      description: Bolt - Housing for starting motors
-      quantity: '2'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 311 911145 Bolt - Housing for starting motors .............. 2
-      continuation:
-      min_conf: 413
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311 911 145
-      description: Bolt ~ Housing for starting motors
-      quantity: '2'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: "- 311 911 145 Bolt ~ Housing for starting motors .............. 2"
-      continuation:
-      min_conf: 289
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311 914145
-      description: Bolt ~ Housing for starting motors
-      quantity: '2'
-      applicability: "|"
-      applicability_inline: false
-      type_and_model:
-      text: 311 914.145 Bolt ~ Housing for starting motors .............. 2
-      continuation: "|"
-      min_conf: 414
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '52'
-  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill52-9-30-16
   edition: vw-tpl-1963-08
   printed_page: 9-30
   pdf_page: 601
-  row_order: 16
+  row_order: 23
   key:
   key_prefix:
   marker:
@@ -3300,7 +4134,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill52-k13
+  position: ill52-k18
   position_status: suggested
   bbox_px:
   - 571
@@ -3358,166 +4192,12 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
-- id: ill52-9-30-17
-  edition: vw-tpl-1963-08
-  printed_page: 9-30
-  pdf_page: 601
-  row_order: 17
-  key:
-  key_prefix:
-  marker:
-  part_no: N 11 524 1
-  part_no_norm: N115241
-  description: Washer A 6.4 DIN 125
-  quantity: '2'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill52-k13
-  position_status: suggested
-  bbox_px:
-  - 249
-  - 1853
-  - 2421
-  - 1951
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: N 11 5241
-      description: Washer A 6.4 DIN 125
-      quantity: '2'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: N 11 5241 Washer A 6.4 DIN 125 ....................... 2
-      continuation:
-      min_conf: 445
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: N 11 5241
-      description: Washer A 6.4 DIN 125
-      quantity: '2'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: "- N 11 5241 Washer A 6.4 DIN 125 ..........0.. 000 eevee 2"
-      continuation:
-      min_conf: 289
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: N 115241
-      description: Washer A 6.4 DIN 125
-      quantity: '2'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: N 115241 Washer A 6.4 DIN 125 .........ccec eevee eens 2
-      continuation:
-      min_conf: 444
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '52'
-  cross_edition: not_available
-- id: ill52-9-30-18
-  edition: vw-tpl-1963-08
-  printed_page: 9-30
-  pdf_page: 601
-  row_order: 18
-  key: 14
-  key_prefix:
-  marker: "*"
-  part_no: 211 911 205
-  part_no_norm: '211911205'
-  description: End plate with carbon· brushes - Starting motors
-  quantity: '1'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill52-k14
-  position_status: suggested
-  bbox_px:
-  - 220
-  - 1950
-  - 2421
-  - 2050
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 14
-      key_prefix:
-      marker: "•"
-      part_no: 211 911 205
-      description: End plate with carbon· brushes - Starting motors
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 14 •211 911 205 End plate with carbon· brushes - Starting motors 1
-      continuation:
-      min_conf: 278
-    tesseract:
-      key: 14
-      key_prefix:
-      marker:
-      part_no: 211911 205
-      description: End plate with carbon brushes — Starting motors
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 14 211.911 205 End plate with carbon brushes — Starting motors 1
-      continuation:
-      min_conf: 273
-    third:
-      key:
-      key_prefix:
-      marker: "*"
-      part_no: 211 911 205
-      description: End plate with carbon brushes - Starting motors
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: "*211 911 205 End plate with carbon brushes - Starting motors 1"
-      continuation:
-      min_conf: 405
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '52'
-  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill52-9-30-19
   edition: vw-tpl-1963-08
   printed_page: 9-30
   pdf_page: 601
-  row_order: 19
+  row_order: 24
   key:
   key_prefix:
   marker:
@@ -3532,7 +4212,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill52-k14
+  position: ill52-k18
   position_status: suggested
   bbox_px:
   - 696
@@ -3593,88 +4273,12 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
-- id: ill52-9-30-20
-  edition: vw-tpl-1963-08
-  printed_page: 9-30
-  pdf_page: 601
-  row_order: 20
-  key:
-  key_prefix:
-  marker: "*"
-  part_no: 113 911 209 A
-  part_no_norm: 113911209A
-  description: Brush holder plate for starting motors
-  quantity: '1'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill52-k14
-  position_status: suggested
-  bbox_px:
-  - 247
-  - 2105
-  - 2421
-  - 2202
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker: "*"
-      part_no: 113 911 209 A
-      description: Brush holder plate for starling motors
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: "*113 911 209 A Brush holder plate for starling motors ........... 1"
-      continuation:
-      min_conf: 406
-    tesseract:
-      key:
-      key_prefix:
-      marker: "*"
-      part_no: 113911 209A
-      description: "~~ Brush holder plate for starting motors"
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: "- *113911 209A ~~ Brush holder plate for starting motors ........... 1"
-      continuation:
-      min_conf: 287
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: 113911 209A
-      description: "— Brush holder plate for starting mofors"
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: "“113911 209A — Brush holder plate for starting mofors ........... 1"
-      continuation:
-      min_conf: 438
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '52'
-  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill52-9-30-21
   edition: vw-tpl-1963-08
   printed_page: 9-30
   pdf_page: 601
-  row_order: 21
+  row_order: 25
   key: 1
   key_prefix:
   marker:
@@ -3747,11 +4351,12 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill52-9-30-22
   edition: vw-tpl-1963-08
   printed_page: 9-30
   pdf_page: 601
-  row_order: 22
+  row_order: 26
   key:
   key_prefix:
   marker:
@@ -3829,11 +4434,12 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill52-9-30-23
   edition: vw-tpl-1963-08
   printed_page: 9-30
   pdf_page: 601
-  row_order: 23
+  row_order: 27
   key:
   key_prefix:
   marker:
@@ -3882,168 +4488,12 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
-- id: ill52-9-30-24
-  edition: vw-tpl-1963-08
-  printed_page: 9-30
-  pdf_page: 601
-  row_order: 24
-  key: 15
-  key_prefix:
-  marker:
-  part_no: 113 911 209 B
-  part_no_norm: 113911209B
-  description: Brush holder plate - Starting motor 211 911 023
-  quantity: '1'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill52-k15
-  position_status: suggested
-  bbox_px:
-  - 230
-  - 2329
-  - 2421
-  - 2437
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 15
-      key_prefix:
-      marker:
-      part_no: 113 911 209 B
-      description: Brush holder plate - Starting motor 211 911 023
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 15 113 911 209 B Brush holder plate - Starting motor 211 911 023 1
-      continuation:
-      min_conf: 278
-    tesseract:
-      key: 15
-      key_prefix:
-      marker:
-      part_no: 113911209B
-      description: "—_ Brush holder plate — Starting motor 211911023"
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 15 113911209B —_ Brush holder plate — Starting motor 211911023... 1
-      continuation:
-      min_conf: 278
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: 113911 209B
-      description: "= Brush holder plate — Starting motor 211 911023 .."
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 113911 209B = Brush holder plate — Starting motor 211 911023 .. 1
-      continuation:
-      min_conf: 447
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '52'
-  cross_edition: not_available
-- id: ill52-9-30-25
-  edition: vw-tpl-1963-08
-  printed_page: 9-30
-  pdf_page: 601
-  row_order: 25
-  key: 16
-  key_prefix:
-  marker: "*"
-  part_no: 411 911 213 A
-  part_no_norm: 411911213A
-  description: Commutator end bearing bush
-  quantity: '1'
-  applicability: Starting motors AUEED 0.4/6 L 4;
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill52-k16
-  position_status: suggested
-  bbox_px:
-  - 229
-  - 2442
-  - 2421
-  - 2580
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 16
-      key_prefix:
-      marker: "*"
-      part_no: 111 911 213 A
-      description: Commutator end bearing bush -
-      quantity: '1'
-      applicability: Starting motors AUEED 0.4/6 L 4;
-      applicability_inline: false
-      type_and_model:
-      text: 16 *111 911 213 A Commutator end bearing bush - •........ , ..... 1
-      continuation: Starting motors AUEED 0.4/6 L 4;
-      min_conf: 279
-    tesseract:
-      key: 9
-      key_prefix:
-      marker: "*"
-      part_no: 411911213A
-      description: "= Commutator end bearing bush —"
-      quantity: '1'
-      applicability: Starting motors AL/EED 0.4/6 L 4;
-      applicability_inline: false
-      type_and_model:
-      text: 16 9 *411911213A = Commutator end bearing bush — ............... 1
-      continuation: Starting motors AL/EED 0.4/6 L 4;
-      min_conf: 278
-    third:
-      key:
-      key_prefix:
-      marker: "*"
-      part_no: 411911 213A
-      description: "=Commutator end bearing bush —"
-      quantity: '1'
-      applicability: Starting mofors AL/EED 0.4/6 L 4;
-      applicability_inline: false
-      type_and_model:
-      text: "*411911 213A =Commutator end bearing bush — ..............-- 1"
-      continuation: Starting mofors AL/EED 0.4/6 L 4;
-      min_conf: 437
-  disagreements:
-  - key
-  confidence: needs checking
-  confidence_reasons:
-  - key_differs
-  - third_reading_decided
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '52'
-  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill52-9-30-26
   edition: vw-tpl-1963-08
   printed_page: 9-30
   pdf_page: 601
-  row_order: 26
+  row_order: 28
   key:
   key_prefix:
   marker:
@@ -4058,7 +4508,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill52-k16
+  position: ill52-k1
   position_status: suggested
   bbox_px:
   - 699
@@ -4117,11 +4567,12 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill52-9-30-27
   edition: vw-tpl-1963-08
   printed_page: 9-30
   pdf_page: 601
-  row_order: 27
+  row_order: 29
   key:
   key_prefix:
   marker:
@@ -4136,7 +4587,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill52-k16
+  position: ill52-k1
   position_status: suggested
   bbox_px:
   - 697
@@ -4195,11 +4646,12 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill52-9-30-28
   edition: vw-tpl-1963-08
   printed_page: 9-30
   pdf_page: 601
-  row_order: 28
+  row_order: 30
   key:
   key_prefix:
   marker:
@@ -4214,7 +4666,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill52-k16
+  position: ill52-k1
   position_status: suggested
   bbox_px:
   - 697
@@ -4272,11 +4724,12 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill52-9-30-29
   edition: vw-tpl-1963-08
   printed_page: 9-30
   pdf_page: 601
-  row_order: 29
+  row_order: 31
   key:
   key_prefix:
   marker:
@@ -4291,7 +4744,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill52-k16
+  position: ill52-k1
   position_status: suggested
   bbox_px:
   - 670
@@ -4336,162 +4789,7 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
-- id: ill52-9-30-30
-  edition: vw-tpl-1963-08
-  printed_page: 9-30
-  pdf_page: 601
-  row_order: 30
-  key: 17
-  key_prefix:
-  marker: "*"
-  part_no: 211 911 213
-  part_no_norm: '211911213'
-  description: Bush - End plate 211 911 205
-  quantity: '1'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill52-k17
-  position_status: suggested
-  bbox_px:
-  - 230
-  - 2771
-  - 2421
-  - 2867
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 17
-      key_prefix:
-      marker: "•"
-      part_no: 211 911113
-      description: Bush - End plate 211 911 205
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 17 •211 911113 Bush - End plate 211 911 205 ................ " . 1
-      continuation:
-      min_conf: 278
-    tesseract:
-      key: 17
-      key_prefix:
-      marker:
-      part_no: 211 911 213
-      description: Bush — End plate 211911205
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: '17 #211 911 213 Bush — End plate 211911205 ......... cee ee eee 1'
-      continuation:
-      min_conf: 278
-    third:
-      key:
-      key_prefix:
-      marker: "*"
-      part_no: 211 911 213
-      description: Bush — End plate 211911205
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: "*211 911 213 Bush — End plate 211911205 ......... 0. cece eee 1"
-      continuation:
-      min_conf: 405
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '52'
-  cross_edition: not_available
-- id: ill52-9-30-31
-  edition: vw-tpl-1963-08
-  printed_page: 9-30
-  pdf_page: 601
-  row_order: 31
-  key: 18
-  key_prefix:
-  marker: "*"
-  part_no: 111 911 215 A
-  part_no_norm: 111911215A
-  description: Carbon brush
-  quantity: '4'
-  applicability: Starting motors AL'EED 0.4/6 L 4;
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill52-k18
-  position_status: suggested
-  bbox_px:
-  - 230
-  - 2859
-  - 2421
-  - 2998
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 18
-      key_prefix:
-      marker: "*"
-      part_no: 111 911 215 A
-      description: Carbon brush -
-      quantity: '4'
-      applicability: Starting motors AL'EED 0.4/6 L 4;
-      applicability_inline: false
-      type_and_model:
-      text: 18 *111 911 215 A Carbon brush - •.•...••••.••••••.•.••••••••• 4
-      continuation: Starting motors AL'EED 0.4/6 L 4;
-      min_conf: 278
-    tesseract:
-      key: 18
-      key_prefix:
-      marker:
-      part_no: 111911 215A
-      description: "= Carbon brush —"
-      quantity: '4'
-      applicability: Starting motors AL/EED 0.4/6 L 4;
-      applicability_inline: false
-      type_and_model:
-      text: '18 #111911 215A = Carbon brush — .............., beeen eeeeeeee . 4'
-      continuation: Starting motors AL/EED 0.4/6 L 4;
-      min_conf: 278
-    third:
-      key:
-      key_prefix:
-      marker: "*"
-      part_no: 111911  215A
-      description: "= Carbon brush —"
-      quantity: '4'
-      applicability: Starting motors AL/EED 0.4/6 L 4;
-      applicability_inline: false
-      type_and_model:
-      text: "*111911 | 215A = Carbon brush — 2... ccc cece cere caer ee teeee 4"
-      continuation: Starting motors AL/EED 0.4/6 L 4;
-      min_conf: 437
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '52'
-  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill52-9-30-32
   edition: vw-tpl-1963-08
   printed_page: 9-30
@@ -4511,7 +4809,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill52-k18
+  position: ill52-k1
   position_status: suggested
   bbox_px:
   - 696
@@ -4572,6 +4870,7 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill52-9-30-33
   edition: vw-tpl-1963-08
   printed_page: 9-30
@@ -4591,7 +4890,7 @@ rows:
   chassis_ranges:
   option_codes: []
   type_and_model:
-  position: ill52-k18
+  position: ill52-k1
   position_status: suggested
   bbox_px:
   - 696
@@ -4650,6 +4949,7 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill52-9-31-01
   edition: vw-tpl-1963-08
   printed_page: 9-31
@@ -4660,9 +4960,9 @@ rows:
   marker:
   part_no: 111 911 215 A
   part_no_norm: 111911215A
-  description: Carbon brush - Starting motors
+  description: Carbon brush – Starting motors
   quantity: '2'
-  applicability:
+  applicability: 211 911 021; 111 911 021 D
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -4717,6 +5017,15 @@ rows:
       text: '111911215A Carbon brush — Starting motors .........e.eee:'
       continuation:
       min_conf: 589
+    claude_page:
+      key: '19'
+      part_no: 111 911 215 A
+      description: Carbon brush – Starting motors
+      more:
+      - 211 911 021; 111 911 021 D
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4727,7 +5036,8 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
-- id: ill52-9-31-02
+  source: claude_page
+- id: ill52-9-31-03
   edition: vw-tpl-1963-08
   printed_page: 9-31
   pdf_page: 602
@@ -4735,90 +5045,11 @@ rows:
   key:
   key_prefix:
   marker:
-  part_no: 211 911 021
-  part_no_norm: '211911021'
-  description: 111 911 021 D
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill52-k19
-  position_status: suggested
-  bbox_px:
-  - 784
-  - 497
-  - 2422
-  - 594
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 211 911 021
-      description: 111 911 021 D
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 211 911 021; 111 911 021 D
-      continuation:
-      min_conf: 840
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 211 911 021
-      description: 111 911021 D
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 211 911 021; 111 911021 D
-      continuation:
-      min_conf: 840
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: 211 911 021
-      description: 111911 021 D
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 211 911 021; 111911 021 D
-      continuation:
-      min_conf: 840
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '52'
-  cross_edition: not_available
-- id: ill52-9-31-03
-  edition: vw-tpl-1963-08
-  printed_page: 9-31
-  pdf_page: 602
-  row_order: 3
-  key:
-  key_prefix:
-  marker:
   part_no: 111 911 215 B
   part_no_norm: 111911215B
-  description: Carbon brush - Starting motors AL/EEF 0.5/6 L
-  quantity:
-  - '1'
-  - '4'
-  applicability:
+  description: Carbon brush – Starting motors
+  quantity: '4'
+  applicability: AL/EEF 0.5/6 L 1; 113 911 021 B; AL/EGF 0.6/6 L (5/1); 311 911 021; 131 911 021
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -4875,85 +5106,15 @@ rows:
       text: 111.911 215B = Carbon brush — Starting motors AL/EEF 0. 5/6 L 1;
       continuation:
       min_conf: 536
-  disagreements:
-  - quantity
-  confidence: needs checking
-  confidence_reasons:
-  - qty_differs
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '52'
-  cross_edition: not_available
-- id: ill52-9-31-04
-  edition: vw-tpl-1963-08
-  printed_page: 9-31
-  pdf_page: 602
-  row_order: 4
-  key:
-  key_prefix:
-  marker:
-  part_no: 113 911 021
-  part_no_norm: '113911021'
-  description: B; AL/EGF 0.6/6 L (5/1);
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill52-k19
-  position_status: suggested
-  bbox_px:
-  - 788
-  - 636
-  - 2422
-  - 724
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 113 911 021
-      description: B; AL/EGF 0.6/6 L (5/1);
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 113 911 021 B; AL/EGF 0.6/6 L (5/1);
-      continuation:
-      min_conf: 845
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 113 911 021
-      description: B; AL/EGF 0.6/6 L (5/1);
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 113 911 021 B; AL/EGF 0.6/6 L (5/1);
-      continuation:
-      min_conf: 846
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: 113 911 021
-      description: B; AL/EGF 0.6/6 L (5/1);
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: "| 113 911 021 B; AL/EGF 0.6/6 L (5/1);"
-      continuation:
-      min_conf: 595
+    claude_page:
+      key: "–"
+      part_no: 111 911 215 B
+      description: Carbon brush – Starting motors
+      more:
+      - AL/EEF 0.5/6 L 1; 113 911 021 B; AL/EGF 0.6/6 L (5/1); 311 911 021; 131 911 021
+      quantity: '4'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -4964,96 +5125,20 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
-- id: ill52-9-31-05
-  edition: vw-tpl-1963-08
-  printed_page: 9-31
-  pdf_page: 602
-  row_order: 5
-  key:
-  key_prefix:
-  marker:
-  part_no: 311 911 021
-  part_no_norm: '311911021'
-  description: 131 911 021
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill52-k19
-  position_status: suggested
-  bbox_px:
-  - 786
-  - 683
-  - 2422
-  - 767
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311 911 021
-      description: 131 911 021
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 311 911 021; 131 911 021
-      continuation:
-      min_conf: 842
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311 911 021
-      description: 131 911 021
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 311 911 021; 131 911 021
-      continuation:
-      min_conf: 842
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311 911 021
-      description: 131 911 021
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 311 911 021; 131 911 021
-      continuation:
-      min_conf: 842
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '52'
-  cross_edition: not_available
+  source: claude_page
 - id: ill52-9-31-06
   edition: vw-tpl-1963-08
   printed_page: 9-31
   pdf_page: 602
-  row_order: 6
+  row_order: 3
   key: 20
   key_prefix:
   marker:
   part_no: 111 911 215 C
   part_no_norm: 111911215C
-  description: Carbon brush - Starting motors
+  description: Carbon brush – Starting motors
   quantity: "×"
-  applicability:
+  applicability: AL/EEF 0.8/12 L 1; 113 911 023; 211 911 023
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -5108,91 +5193,15 @@ rows:
       text: 111.911215C | Carbon brush — Starting motors ..........+-2055
       continuation:
       min_conf: 589
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '52'
-  cross_edition: not_available
-- id: ill52-9-31-07
-  edition: vw-tpl-1963-08
-  printed_page: 9-31
-  pdf_page: 602
-  row_order: 7
-  key:
-  key_prefix:
-  marker:
-  part_no: 113 911 023
-  part_no_norm: '113911023'
-  description: 211 911 023
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill52-k20
-  position_status: suggested
-  bbox_px:
-  - 681
-  - 813
-  - 2422
-  - 911
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key: 1
-      key_prefix:
-      marker:
-      part_no: 113 911 023
-      description: 211 911 023
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: AL/EEF O.B/12 L 1; 113 911 023; 211 911 023
-      continuation:
-      min_conf: 878
-    tesseract:
-      key: 1
-      key_prefix:
-      marker:
-      part_no: 113 911 023
-      description: 211 911 023
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: ". AL/EEF 0,.8/12 L 1; 113 911 023; 211 911 023"
-      continuation:
-      min_conf: 712
-    third:
-      key: 1
-      key_prefix:
-      marker:
-      part_no: 113 911 023
-      description: 211 911 023
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: AL/EEF 0.8/12 L 1; 113 911 023; 211 911 023
-      continuation:
-      min_conf: 878
-    key_column:
-      conf: -1
-      cell_px:
-      - 322
-      - 807
-      - 408
-      - 908
+    claude_page:
+      key: '20'
+      part_no: 111 911 215 C
+      description: Carbon brush – Starting motors
+      more:
+      - AL/EEF 0.8/12 L 1; 113 911 023; 211 911 023
+      quantity: "×"
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5203,17 +5212,18 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
+  source: claude_page
 - id: ill52-9-31-08
   edition: vw-tpl-1963-08
   printed_page: 9-31
   pdf_page: 602
-  row_order: 8
+  row_order: 4
   key:
   key_prefix:
   marker:
   part_no: 211 911 215
   part_no_norm: '211911215'
-  description: Carbon brush - Starting motor 113 911 021 A
+  description: Carbon brush – Starting motor 113 911 021 A
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -5270,6 +5280,14 @@ rows:
       text: 211911215 Carbon brush — Starting motor 113911021A ....
       continuation:
       min_conf: 567
+    claude_page:
+      key: "–"
+      part_no: 211 911 215
+      description: Carbon brush – Starting motor 113 911 021 A
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5280,19 +5298,20 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
+  source: claude_page
 - id: ill52-9-31-09
   edition: vw-tpl-1963-08
   printed_page: 9-31
   pdf_page: 602
-  row_order: 9
+  row_order: 5
   key: 21
   key_prefix:
   marker:
   part_no: 111 911 219
   part_no_norm: '111911219'
-  description: Spring - Brush
+  description: Spring – Brush
   quantity: '4'
-  applicability: Starting motors AL/EEO 0.4/6 L 4;
+  applicability: Starting motors AL/EED 0.4/6 L 4; AL/EED 0.5/6 L 34; AL/EED 0.5/6 L 44; AL/EED 0.5/6 L 49
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -5347,10 +5366,18 @@ rows:
       text: 111.911 219 Spring — Brush ..........0.cecece eect eesaeees
       continuation: ": Starting motors AL/EED 0.4/6 L 4;"
       min_conf: 527
+    claude_page:
+      key: '21'
+      part_no: 111 911 219
+      description: Spring – Brush
+      more:
+      - Starting motors AL/EED 0.4/6 L 4; AL/EED 0.5/6 L 34; AL/EED 0.5/6 L 44; AL/EED 0.5/6 L 49
+      quantity: '4'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -5358,179 +5385,20 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
-- id: ill52-9-31-10
-  edition: vw-tpl-1963-08
-  printed_page: 9-31
-  pdf_page: 602
-  row_order: 10
-  key:
-  key_prefix:
-  marker:
-  part_no: ALEED 056 L
-  part_no_norm: ALEED056L
-  description: 34; AL/EED 0.5/6 L
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill52-k21
-  position_status: suggested
-  bbox_px:
-  - 784
-  - 1113
-  - 2422
-  - 1202
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: ALEED 056 L
-      description: 34; AL/EED 0.5/6 L
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: AL/EED 0.5/6 L 34; AL/EED 0.5/6 L 44;
-      continuation:
-      min_conf: 880
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: ALEED 056 L
-      description: 34; AL/EED 0.5/6 L
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: AL/EED 0.5/6 L 34; AL/EED 0.5/6 L 44;
-      continuation:
-      min_conf: 880
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: ALEED 056 L
-      description: 34; AL/EED 0.5/6 L
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: AL/EED 0.5/6 L 34; AL/EED 0.5/6 L 44;
-      continuation:
-      min_conf: 880
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons:
-  - all_three_readings_alike
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '52'
-  cross_edition: not_available
-- id: ill52-9-31-11
-  edition: vw-tpl-1963-08
-  printed_page: 9-31
-  pdf_page: 602
-  row_order: 11
-  key:
-  key_prefix:
-  marker:
-  part_no: ALEEO 056 L
-  part_no_norm: ALEEO056L
-  description: '49'
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill52-k21
-  position_status: suggested
-  bbox_px:
-  - 784
-  - 1160
-  - 2422
-  - 1242
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: ALEEO 056 L
-      description: '49'
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: AL/EEO 0.5/6 L 49
-      continuation:
-      min_conf: 879
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: ALEED 056 L
-      description: '49'
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: AL/EED 0.5/6 L 49
-      continuation:
-      min_conf: 879
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: ALEED 056 L
-      description: '49'
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: AL/EED 0.5/6 L 49
-      continuation:
-      min_conf: 879
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '52'
-  cross_edition: not_available
+  source: claude_page
 - id: ill52-9-31-12
   edition: vw-tpl-1963-08
   printed_page: 9-31
   pdf_page: 602
-  row_order: 12
+  row_order: 6
   key:
   key_prefix:
   marker:
   part_no: 113 911 219
   part_no_norm: '113911219'
-  description: Spring - Brush for starting motors AL/EEF 0.5/6 L
-  quantity:
-  - '1'
-  - '4'
-  applicability:
+  description: Spring – Brush for starting motors
+  quantity: '4'
+  applicability: AL/EEF 0.5/6 L 1; AL/EGF 0.6/6 L (5/1); 113 911 021 B; 311 911 021; 131 911 021
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -5587,85 +5455,15 @@ rows:
       text: 113 911 219 Spring ~ Brush for starting motors AL/EEF 0.5/6L1;
       continuation:
       min_conf: 503
-  disagreements:
-  - quantity
-  confidence: needs checking
-  confidence_reasons:
-  - qty_differs
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '52'
-  cross_edition: not_available
-- id: ill52-9-31-13
-  edition: vw-tpl-1963-08
-  printed_page: 9-31
-  pdf_page: 602
-  row_order: 13
-  key:
-  key_prefix:
-  marker:
-  part_no: 113 911 021
-  part_no_norm: '113911021'
-  description: B;
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill52-k21
-  position_status: suggested
-  bbox_px:
-  - 531
-  - 1292
-  - 2422
-  - 1380
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 113 911 021
-      description: B;
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: AL/EGF 0.6/6 L (5/1 ); 113 911 021 B;
-      continuation:
-      min_conf: 879
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 113 911 021
-      description: B;
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: "; AL/EGF 0.6/6 L (5/1); 113 911 021 B;"
-      continuation:
-      min_conf: 563
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: 113 911 021
-      description: B;
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: AL/EGF 0.6/6 L (5/1); 113 911 021 B;
-      continuation:
-      min_conf: 880
+    claude_page:
+      key: "–"
+      part_no: 113 911 219
+      description: Spring – Brush for starting motors
+      more:
+      - AL/EEF 0.5/6 L 1; AL/EGF 0.6/6 L (5/1); 113 911 021 B; 311 911 021; 131 911 021
+      quantity: '4'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5676,94 +5474,18 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
-- id: ill52-9-31-14
-  edition: vw-tpl-1963-08
-  printed_page: 9-31
-  pdf_page: 602
-  row_order: 14
-  key:
-  key_prefix:
-  marker:
-  part_no: 311 911 021
-  part_no_norm: '311911021'
-  description: '131911021'
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill52-k21
-  position_status: suggested
-  bbox_px:
-  - 784
-  - 1338
-  - 2422
-  - 1422
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311911 021
-      description: '131911021'
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 311911 021; 131911021
-      continuation:
-      min_conf: 875
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311 911 021
-      description: 131 911 021
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 311 911 021; 131 911 021
-      continuation:
-      min_conf: 840
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: 311911 024
-      description: 131 911 021
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 311.911 024; 131 911 021
-      continuation:
-      min_conf: 875
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '52'
-  cross_edition: not_available
+  source: claude_page
 - id: ill52-9-31-15
   edition: vw-tpl-1963-08
   printed_page: 9-31
   pdf_page: 602
-  row_order: 15
+  row_order: 7
   key: 22
   key_prefix:
   marker:
   part_no: 113 911 219 A
   part_no_norm: 113911219A
-  description: Spring - Brush for starting motor 211 911 023
+  description: Spring – Brush for starting motor 211 911 023
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -5820,6 +5542,14 @@ rows:
       text: 113911219A | Spring — Brush for starfing motor 211 911023 ....
       continuation:
       min_conf: 588
+    claude_page:
+      key: '22'
+      part_no: 113 911 219 A
+      description: Spring – Brush for starting motor 211 911 023
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5830,17 +5560,18 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
+  source: claude_page
 - id: ill52-9-31-16
   edition: vw-tpl-1963-08
   printed_page: 9-31
   pdf_page: 602
-  row_order: 16
+  row_order: 8
   key: 23
   key_prefix:
   marker:
   part_no: 211 911 219
   part_no_norm: '211911219'
-  description: Spring - Brush 211911215
+  description: Spring – Brush 211 911 215
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -5897,6 +5628,14 @@ rows:
       text: 211 911 219 Spring — Brush 211911215 1.2... . cence eevee
       continuation:
       min_conf: 499
+    claude_page:
+      key: '23'
+      part_no: 211 911 219
+      description: Spring – Brush 211 911 215
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5907,17 +5646,18 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
+  source: claude_page
 - id: ill52-9-31-17
   edition: vw-tpl-1963-08
   printed_page: 9-31
   pdf_page: 602
-  row_order: 17
+  row_order: 9
   key: 24
   key_prefix:
   marker:
   part_no: N 10 695 1
   part_no_norm: N106951
-  description: Screw, cheese head AM 4X6 DIN 84 galvanized
+  description: Screw, cheese head AM 4×6 DIN 84 galvanized
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -5974,6 +5714,14 @@ rows:
       text: N 10695 1 Screw, cheese head AM 4%6 DIN 84 galvanized
       continuation:
       min_conf: 531
+    claude_page:
+      key: '24'
+      part_no: N 10 695 1
+      description: Screw, cheese head AM 4×6 DIN 84 galvanized
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -5984,17 +5732,18 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
+  source: claude_page
 - id: ill52-9-31-18
   edition: vw-tpl-1963-08
   printed_page: 9-31
   pdf_page: 602
-  row_order: 18
+  row_order: 10
   key: 25
   key_prefix:
   marker:
   part_no: N 12 004 1
   part_no_norm: N120041
-  description: Lock washer 8 4 DIN 127
+  description: Lock washer B 4 DIN 127
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -6051,6 +5800,14 @@ rows:
       text: N 12 004 1 Lock washer 8 4 DIN 127 .........c.--eeee-
       continuation:
       min_conf: 529
+    claude_page:
+      key: '25'
+      part_no: N 12 004 1
+      description: Lock washer B 4 DIN 127
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6061,17 +5818,18 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
+  source: claude_page
 - id: ill52-9-31-19
   edition: vw-tpl-1963-08
   printed_page: 9-31
   pdf_page: 602
-  row_order: 19
+  row_order: 11
   key:
   key_prefix:
   marker:
   part_no: 211 911 231
   part_no_norm: '211911231'
-  description: Insulating plate - Starting motor 113 911 021 A
+  description: Insulating plate – Starting motor 113 911 021 A
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -6128,6 +5886,14 @@ rows:
       text: 211 911 231 Insulating plate ~ Starting motor 113 911021 A
       continuation:
       min_conf: 500
+    claude_page:
+      key: "–"
+      part_no: 211 911 231
+      description: Insulating plate – Starting motor 113 911 021 A
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6138,19 +5904,20 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
+  source: claude_page
 - id: ill52-9-31-20
   edition: vw-tpl-1963-08
   printed_page: 9-31
   pdf_page: 602
-  row_order: 20
+  row_order: 12
   key: 26
   key_prefix:
   marker:
   part_no: 111 911 235
   part_no_norm: '111911235'
-  description: End cap for commutator bearing
+  description: End cap for commutator bearing – Starting motors
   quantity: '1'
-  applicability: Starting motors AL/EEO 0.4/6 L 4;
+  applicability: AL/EED 0.4/6 L 4; AL/EED 0.5/6 L 34; AL/EED 0.5/6 L 44; AL/EED 0.5/6 L 49
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -6209,6 +5976,15 @@ rows:
         ,
         . Starting motors AL/EED 0.4/6 L 4;
       min_conf: 498
+    claude_page:
+      key: '26'
+      part_no: 111 911 235
+      description: End cap for commutator bearing – Starting motors
+      more:
+      - AL/EED 0.4/6 L 4; AL/EED 0.5/6 L 34; AL/EED 0.5/6 L 44; AL/EED 0.5/6 L 49
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6219,177 +5995,20 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
-- id: ill52-9-31-21
-  edition: vw-tpl-1963-08
-  printed_page: 9-31
-  pdf_page: 602
-  row_order: 21
-  key:
-  key_prefix:
-  marker:
-  part_no: ALEEO 056 L
-  part_no_norm: ALEEO056L
-  description: 34; AL/EED 0.5/6 L
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill52-k26
-  position_status: suggested
-  bbox_px:
-  - 783
-  - 1981
-  - 2422
-  - 2069
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: ALEEO 056 L
-      description: 34; AL/EED 0.5/6 L
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: AL/EEO 0.5/6 L 34; AL/EED 0.5/6 L 44;
-      continuation:
-      min_conf: 878
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: ALEED 056 L
-      description: 34; AL/EED 0.5/6 L
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: AL/EED 0.5/6 L 34; AL/EED 0.5/6 L 44;
-      continuation:
-      min_conf: 878
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: ALEED 056 L
-      description: 34; AL/EED 0.5/6 L
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: AL/EED 0.5/6 L 34; AL/EED 0.5/6 L 44;
-      continuation:
-      min_conf: 879
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '52'
-  cross_edition: not_available
-- id: ill52-9-31-22
-  edition: vw-tpl-1963-08
-  printed_page: 9-31
-  pdf_page: 602
-  row_order: 22
-  key:
-  key_prefix:
-  marker:
-  part_no: ALEED 056 L
-  part_no_norm: ALEED056L
-  description: '49'
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill52-k26
-  position_status: suggested
-  bbox_px:
-  - 782
-  - 2028
-  - 2422
-  - 2109
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: ALEED 056 L
-      description: '49'
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: AL/EED 0.5/6 L 49
-      continuation:
-      min_conf: 877
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: ALEED 056 L
-      description: '49'
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: AL/EED 0.5/6 L 49
-      continuation:
-      min_conf: 877
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: ALEED 056 L
-      description: '49'
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: AL/EED 0.5/6 L 49
-      continuation:
-      min_conf: 877
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons:
-  - all_three_readings_alike
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '52'
-  cross_edition: not_available
+  source: claude_page
 - id: ill52-9-31-23
   edition: vw-tpl-1963-08
   printed_page: 9-31
   pdf_page: 602
-  row_order: 23
+  row_order: 13
   key: 27
   key_prefix:
   marker:
   part_no: N 10 704 2
   part_no_norm: N107042
-  description: Screw, cheese head AM 5 X 10 DIN
+  description: Screw, cheese head AM 5×10 DIN 84 high-polish galvanized
   quantity: '2'
-  applicability: high-polish galvanized
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -6444,6 +6063,14 @@ rows:
       text: N 10704 2 Screw, cheese head AM 510 DIN 84 .......
       continuation: high-polish galvanized
       min_conf: 527
+    claude_page:
+      key: '27'
+      part_no: N 10 704 2
+      description: Screw, cheese head AM 5×10 DIN 84 high-polish galvanized
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6454,21 +6081,20 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
+  source: claude_page
 - id: ill52-9-31-24
   edition: vw-tpl-1963-08
   printed_page: 9-31
   pdf_page: 602
-  row_order: 24
+  row_order: 14
   key: 28
   key_prefix:
   marker:
   part_no: 113 911 235
   part_no_norm: '113911235'
-  description: Commutator bearing
+  description: Commutator bearing – Starting motors
   quantity: '1'
-  applicability: |-
-    Starling motors AL/EEF 0.5/6 L 1; 113 911 021 B;
-    211 911 023
+  applicability: AL/EEF 0.5/6 L 1; 113 911 021 B; 211 911 023
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -6535,6 +6161,15 @@ rows:
         Starting motors AL/EEF 0.5/6 L 1; 113 911 021 B;
         211 911 023
       min_conf: 498
+    claude_page:
+      key: '28'
+      part_no: 113 911 235
+      description: Commutator bearing – Starting motors
+      more:
+      - AL/EEF 0.5/6 L 1; 113 911 021 B; 211 911 023
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6545,19 +6180,20 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
+  source: claude_page
 - id: ill52-9-31-25
   edition: vw-tpl-1963-08
   printed_page: 9-31
   pdf_page: 602
-  row_order: 25
+  row_order: 15
   key: 29
   key_prefix:
   marker:
   part_no: 211 911 235
   part_no_norm: '211911235'
-  description: Sealing cap - Starting motors
+  description: Sealing cap – Starting motors
   quantity: '2'
-  applicability:
+  applicability: 211 911 021; 111 911 021 D; 113 911 021 A
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -6612,6 +6248,15 @@ rows:
       text: 211 911 235 Sealing cap — Starting MOLOTS oo cece cece cece ees
       continuation:
       min_conf: 495
+    claude_page:
+      key: '29'
+      part_no: 211 911 235
+      description: Sealing cap – Starting motors
+      more:
+      - 211 911 021; 111 911 021 D; 113 911 021 A
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6622,98 +6267,20 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
-- id: ill52-9-31-26
-  edition: vw-tpl-1963-08
-  printed_page: 9-31
-  pdf_page: 602
-  row_order: 26
-  key:
-  key_prefix:
-  marker:
-  part_no: 211 911 021
-  part_no_norm: '211911021'
-  description: 111 911 021 D; 113 911 021 A
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill52-k29
-  position_status: suggested
-  bbox_px:
-  - 781
-  - 2488
-  - 2422
-  - 2580
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 211 911 021
-      description: 111 911 021 D; 113 911 021 A
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 211 911 021; 111 911 021 D; 113 911 021 A
-      continuation:
-      min_conf: 836
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 211911 021
-      description: 111 911 021 D; 113 911 021A
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 211.911 021; 111 911 021 D; 113 911 021A
-      continuation:
-      min_conf: 872
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: 211 911 021
-      description: 111 911 021 D; 113 911 021A
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: 211 911 021; 111 911 021 D; 113 911 021A
-      continuation:
-      min_conf: 837
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '52'
-  cross_edition: not_available
+  source: claude_page
 - id: ill52-9-31-27
   edition: vw-tpl-1963-08
   printed_page: 9-31
   pdf_page: 602
-  row_order: 27
+  row_order: 16
   key:
   key_prefix:
   marker:
   part_no: 311 911 235
   part_no_norm: '311911235'
-  description: Commutator bearing
+  description: Commutator bearing – Starting motors
   quantity: '1'
-  applicability: |-
-    Starting motors AL/EGF 0.6/6 L (5/1 ); 311 911 021;
-    131 911 021
+  applicability: AL/EGF 0.6/6 L (5/1); 311 911 021; 131 911 021
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -6776,10 +6343,18 @@ rows:
       text: 311911235 Commutator bearing — .......0-ccececaceeuees
       continuation: Starting mofors AL/EGF 0.6/6 L (5/1); 311911 021;
       min_conf: 565
+    claude_page:
+      key: "–"
+      part_no: 311 911 235
+      description: Commutator bearing – Starting motors
+      more:
+      - AL/EGF 0.6/6 L (5/1); 311 911 021; 131 911 021
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6787,19 +6362,20 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
+  source: claude_page
 - id: ill52-9-31-28
   edition: vw-tpl-1963-08
   printed_page: 9-31
   pdf_page: 602
-  row_order: 28
+  row_order: 17
   key:
   key_prefix:
   marker:
   part_no: 111 911 255
   part_no_norm: '111911255'
-  description: Intermediate bearing
-  quantity:
-  applicability: Starting motor AL/EED 0.4/6 L 4
+  description: Intermediate bearing – Starting motor AL/EED 0.4/6 L 4
+  quantity: '1'
+  applicability:
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -6854,10 +6430,17 @@ rows:
       text: 111 911 255 Intermediate bearing eee e eee een ec enens
       continuation: "; Starting motor AL/EED 0.4/6 L 4"
       min_conf: 495
+    claude_page:
+      key: "–"
+      part_no: 111 911 255
+      description: Intermediate bearing – Starting motor AL/EED 0.4/6 L 4
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -6865,19 +6448,20 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
+  source: claude_page
 - id: ill52-9-31-29
   edition: vw-tpl-1963-08
   printed_page: 9-31
   pdf_page: 602
-  row_order: 29
+  row_order: 18
   key: 30
   key_prefix:
   marker:
   part_no: 111 911 255 A
   part_no_norm: 111911255A
-  description: Intermediate bearing
+  description: Intermediate bearing – Starting motors
   quantity: '1'
-  applicability: Starting motors AL/EEO 0 . .5/6 L 34;
+  applicability: AL/EED 0.5/6 L 34; AL/EED 0.5/6 L 44; AL/EED 0.5/6 L 49
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -6932,6 +6516,15 @@ rows:
       text: 111911255A Intermediate bearing - ........eecceeeeese eens
       continuation: Starting motors AL/EED 0.5/6 L 34;
       min_conf: 582
+    claude_page:
+      key: '30'
+      part_no: 111 911 255 A
+      description: Intermediate bearing – Starting motors
+      more:
+      - AL/EED 0.5/6 L 34; AL/EED 0.5/6 L 44; AL/EED 0.5/6 L 49
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -6942,6 +6535,880 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
+  source: claude_page
+- id: ill52-9-31-02
+  edition: vw-tpl-1963-08
+  printed_page: 9-31
+  pdf_page: 602
+  row_order: 19
+  key:
+  key_prefix:
+  marker:
+  part_no: 211 911 021
+  part_no_norm: '211911021'
+  description: 111 911 021 D
+  quantity:
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill52-k30
+  position_status: suggested
+  bbox_px:
+  - 784
+  - 497
+  - 2422
+  - 594
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 911 021
+      description: 111 911 021 D
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211 911 021; 111 911 021 D
+      continuation:
+      min_conf: 840
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 911 021
+      description: 111 911021 D
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211 911 021; 111 911021 D
+      continuation:
+      min_conf: 840
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 911 021
+      description: 111911 021 D
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211 911 021; 111911 021 D
+      continuation:
+      min_conf: 840
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '52'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
+- id: ill52-9-31-04
+  edition: vw-tpl-1963-08
+  printed_page: 9-31
+  pdf_page: 602
+  row_order: 20
+  key:
+  key_prefix:
+  marker:
+  part_no: 113 911 021
+  part_no_norm: '113911021'
+  description: B; AL/EGF 0.6/6 L (5/1);
+  quantity:
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill52-k30
+  position_status: suggested
+  bbox_px:
+  - 788
+  - 636
+  - 2422
+  - 724
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 911 021
+      description: B; AL/EGF 0.6/6 L (5/1);
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 113 911 021 B; AL/EGF 0.6/6 L (5/1);
+      continuation:
+      min_conf: 845
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 911 021
+      description: B; AL/EGF 0.6/6 L (5/1);
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 113 911 021 B; AL/EGF 0.6/6 L (5/1);
+      continuation:
+      min_conf: 846
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 911 021
+      description: B; AL/EGF 0.6/6 L (5/1);
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "| 113 911 021 B; AL/EGF 0.6/6 L (5/1);"
+      continuation:
+      min_conf: 595
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '52'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
+- id: ill52-9-31-05
+  edition: vw-tpl-1963-08
+  printed_page: 9-31
+  pdf_page: 602
+  row_order: 21
+  key:
+  key_prefix:
+  marker:
+  part_no: 311 911 021
+  part_no_norm: '311911021'
+  description: 131 911 021
+  quantity:
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill52-k30
+  position_status: suggested
+  bbox_px:
+  - 786
+  - 683
+  - 2422
+  - 767
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 311 911 021
+      description: 131 911 021
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 311 911 021; 131 911 021
+      continuation:
+      min_conf: 842
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 311 911 021
+      description: 131 911 021
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 311 911 021; 131 911 021
+      continuation:
+      min_conf: 842
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 311 911 021
+      description: 131 911 021
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 311 911 021; 131 911 021
+      continuation:
+      min_conf: 842
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '52'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
+- id: ill52-9-31-07
+  edition: vw-tpl-1963-08
+  printed_page: 9-31
+  pdf_page: 602
+  row_order: 22
+  key:
+  key_prefix:
+  marker:
+  part_no: 113 911 023
+  part_no_norm: '113911023'
+  description: 211 911 023
+  quantity:
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill52-k30
+  position_status: suggested
+  bbox_px:
+  - 681
+  - 813
+  - 2422
+  - 911
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key: 1
+      key_prefix:
+      marker:
+      part_no: 113 911 023
+      description: 211 911 023
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: AL/EEF O.B/12 L 1; 113 911 023; 211 911 023
+      continuation:
+      min_conf: 878
+    tesseract:
+      key: 1
+      key_prefix:
+      marker:
+      part_no: 113 911 023
+      description: 211 911 023
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: ". AL/EEF 0,.8/12 L 1; 113 911 023; 211 911 023"
+      continuation:
+      min_conf: 712
+    third:
+      key: 1
+      key_prefix:
+      marker:
+      part_no: 113 911 023
+      description: 211 911 023
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: AL/EEF 0.8/12 L 1; 113 911 023; 211 911 023
+      continuation:
+      min_conf: 878
+    key_column:
+      conf: -1
+      cell_px:
+      - 322
+      - 807
+      - 408
+      - 908
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '52'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
+- id: ill52-9-31-10
+  edition: vw-tpl-1963-08
+  printed_page: 9-31
+  pdf_page: 602
+  row_order: 23
+  key:
+  key_prefix:
+  marker:
+  part_no: ALEED 056 L
+  part_no_norm: ALEED056L
+  description: 34; AL/EED 0.5/6 L
+  quantity:
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill52-k30
+  position_status: suggested
+  bbox_px:
+  - 784
+  - 1113
+  - 2422
+  - 1202
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: ALEED 056 L
+      description: 34; AL/EED 0.5/6 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: AL/EED 0.5/6 L 34; AL/EED 0.5/6 L 44;
+      continuation:
+      min_conf: 880
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: ALEED 056 L
+      description: 34; AL/EED 0.5/6 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: AL/EED 0.5/6 L 34; AL/EED 0.5/6 L 44;
+      continuation:
+      min_conf: 880
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: ALEED 056 L
+      description: 34; AL/EED 0.5/6 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: AL/EED 0.5/6 L 34; AL/EED 0.5/6 L 44;
+      continuation:
+      min_conf: 880
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons:
+  - all_three_readings_alike
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '52'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
+- id: ill52-9-31-11
+  edition: vw-tpl-1963-08
+  printed_page: 9-31
+  pdf_page: 602
+  row_order: 24
+  key:
+  key_prefix:
+  marker:
+  part_no: ALEEO 056 L
+  part_no_norm: ALEEO056L
+  description: '49'
+  quantity:
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill52-k30
+  position_status: suggested
+  bbox_px:
+  - 784
+  - 1160
+  - 2422
+  - 1242
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: ALEEO 056 L
+      description: '49'
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: AL/EEO 0.5/6 L 49
+      continuation:
+      min_conf: 879
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: ALEED 056 L
+      description: '49'
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: AL/EED 0.5/6 L 49
+      continuation:
+      min_conf: 879
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: ALEED 056 L
+      description: '49'
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: AL/EED 0.5/6 L 49
+      continuation:
+      min_conf: 879
+  disagreements:
+  - part_no
+  confidence: needs checking
+  confidence_reasons:
+  - part_no_differs
+  - bad_shape
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '52'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
+- id: ill52-9-31-13
+  edition: vw-tpl-1963-08
+  printed_page: 9-31
+  pdf_page: 602
+  row_order: 25
+  key:
+  key_prefix:
+  marker:
+  part_no: 113 911 021
+  part_no_norm: '113911021'
+  description: B;
+  quantity:
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill52-k30
+  position_status: suggested
+  bbox_px:
+  - 531
+  - 1292
+  - 2422
+  - 1380
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 911 021
+      description: B;
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: AL/EGF 0.6/6 L (5/1 ); 113 911 021 B;
+      continuation:
+      min_conf: 879
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 911 021
+      description: B;
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "; AL/EGF 0.6/6 L (5/1); 113 911 021 B;"
+      continuation:
+      min_conf: 563
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 113 911 021
+      description: B;
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: AL/EGF 0.6/6 L (5/1); 113 911 021 B;
+      continuation:
+      min_conf: 880
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '52'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
+- id: ill52-9-31-14
+  edition: vw-tpl-1963-08
+  printed_page: 9-31
+  pdf_page: 602
+  row_order: 26
+  key:
+  key_prefix:
+  marker:
+  part_no: 311 911 021
+  part_no_norm: '311911021'
+  description: '131911021'
+  quantity:
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill52-k30
+  position_status: suggested
+  bbox_px:
+  - 784
+  - 1338
+  - 2422
+  - 1422
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 311911 021
+      description: '131911021'
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 311911 021; 131911021
+      continuation:
+      min_conf: 875
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 311 911 021
+      description: 131 911 021
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 311 911 021; 131 911 021
+      continuation:
+      min_conf: 840
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 311911 024
+      description: 131 911 021
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 311.911 024; 131 911 021
+      continuation:
+      min_conf: 875
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '52'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
+- id: ill52-9-31-21
+  edition: vw-tpl-1963-08
+  printed_page: 9-31
+  pdf_page: 602
+  row_order: 27
+  key:
+  key_prefix:
+  marker:
+  part_no: ALEEO 056 L
+  part_no_norm: ALEEO056L
+  description: 34; AL/EED 0.5/6 L
+  quantity:
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill52-k30
+  position_status: suggested
+  bbox_px:
+  - 783
+  - 1981
+  - 2422
+  - 2069
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: ALEEO 056 L
+      description: 34; AL/EED 0.5/6 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: AL/EEO 0.5/6 L 34; AL/EED 0.5/6 L 44;
+      continuation:
+      min_conf: 878
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: ALEED 056 L
+      description: 34; AL/EED 0.5/6 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: AL/EED 0.5/6 L 34; AL/EED 0.5/6 L 44;
+      continuation:
+      min_conf: 878
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: ALEED 056 L
+      description: 34; AL/EED 0.5/6 L
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: AL/EED 0.5/6 L 34; AL/EED 0.5/6 L 44;
+      continuation:
+      min_conf: 879
+  disagreements:
+  - part_no
+  confidence: needs checking
+  confidence_reasons:
+  - part_no_differs
+  - bad_shape
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '52'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
+- id: ill52-9-31-22
+  edition: vw-tpl-1963-08
+  printed_page: 9-31
+  pdf_page: 602
+  row_order: 28
+  key:
+  key_prefix:
+  marker:
+  part_no: ALEED 056 L
+  part_no_norm: ALEED056L
+  description: '49'
+  quantity:
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill52-k30
+  position_status: suggested
+  bbox_px:
+  - 782
+  - 2028
+  - 2422
+  - 2109
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: ALEED 056 L
+      description: '49'
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: AL/EED 0.5/6 L 49
+      continuation:
+      min_conf: 877
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: ALEED 056 L
+      description: '49'
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: AL/EED 0.5/6 L 49
+      continuation:
+      min_conf: 877
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: ALEED 056 L
+      description: '49'
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: AL/EED 0.5/6 L 49
+      continuation:
+      min_conf: 877
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons:
+  - all_three_readings_alike
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '52'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
+- id: ill52-9-31-26
+  edition: vw-tpl-1963-08
+  printed_page: 9-31
+  pdf_page: 602
+  row_order: 29
+  key:
+  key_prefix:
+  marker:
+  part_no: 211 911 021
+  part_no_norm: '211911021'
+  description: 111 911 021 D; 113 911 021 A
+  quantity:
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill52-k30
+  position_status: suggested
+  bbox_px:
+  - 781
+  - 2488
+  - 2422
+  - 2580
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 911 021
+      description: 111 911 021 D; 113 911 021 A
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211 911 021; 111 911 021 D; 113 911 021 A
+      continuation:
+      min_conf: 836
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211911 021
+      description: 111 911 021 D; 113 911 021A
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211.911 021; 111 911 021 D; 113 911 021A
+      continuation:
+      min_conf: 872
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 911 021
+      description: 111 911 021 D; 113 911 021A
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: 211 911 021; 111 911 021 D; 113 911 021A
+      continuation:
+      min_conf: 837
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '52'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill52-9-31-30
   edition: vw-tpl-1963-08
   printed_page: 9-31
@@ -7022,6 +7489,7 @@ rows:
   main_group: '9'
   illustration: '52'
   cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill52-9-32-01
   edition: vw-tpl-1963-08
   printed_page: 9-32

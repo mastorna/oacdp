@@ -1337,6 +1337,14 @@ rows:
       text: Fz 311115475 A Oil strainer. . ccc c ccc e cc cccceneceecvcsececse 1 ~©~=— 42-, 44 bhp
       continuation:
       min_conf: 289
+    claude_page:
+      key: '7'
+      part_no: 311 115 175 A
+      description: Oil strainer
+      more: []
+      quantity: '1'
+      type_and_model: 42-, 44 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1347,6 +1355,7 @@ rows:
   main_group: '1'
   illustration: '4'
   cross_edition: not_available
+  source: claude_page
 - id: ill4-1-56-02
   edition: vw-tpl-1963-08
   printed_page: 1-56
@@ -1357,7 +1366,7 @@ rows:
   marker:
   part_no: 111 115 181 B
   part_no_norm: 111115181B
-  description: Cover - Oil strainer
+  description: Cover – Oil strainer
   quantity: '1'
   applicability: up to Engine No. 3 399 999
   applicability_inline: false
@@ -1416,11 +1425,18 @@ rows:
       text: "~ 111115181B Cover — Oil strainer ...........cceeeceeeeeeeee 4 25-, 30 bhp"
       continuation: up to Engine No. 3 399 999
       min_conf: 288
-  disagreements:
-  - quantity
-  confidence: needs checking
-  confidence_reasons:
-  - qty_differs
+    claude_page:
+      key: "–"
+      part_no: 111 115 181 B
+      description: Cover – Oil strainer
+      more:
+      - up to Engine No. 3 399 999
+      quantity: '1'
+      type_and_model: 25-, 30 bhp
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1428,6 +1444,7 @@ rows:
   main_group: '1'
   illustration: '4'
   cross_edition: not_available
+  source: claude_page
 - id: ill4-1-56-03
   edition: vw-tpl-1963-08
   printed_page: 1-56
@@ -1438,9 +1455,9 @@ rows:
   marker:
   part_no: 113 115 181 A
   part_no_norm: 113115181A
-  description: Cover - Oil strainer
+  description: Cover – Oil strainer
   quantity: '1'
-  applicability: from Engine No. 3 400,000
+  applicability: from Engine No. 3 400 000
   applicability_inline: false
   chassis_from:
   chassis_to:
@@ -1497,12 +1514,18 @@ rows:
       text: ": 113115181A Cover — Oil strainer So cccueesevuvsveveceeeness 1. 30-, 34-, 42-, 44 bhp"
       continuation: from Engine No. 3 400-000 .
       min_conf: 285
-  disagreements:
-  - key
-  confidence: needs checking
-  confidence_reasons:
-  - key_differs
-  - third_reading_decided
+    claude_page:
+      key: '8'
+      part_no: 113 115 181 A
+      description: Cover – Oil strainer
+      more:
+      - from Engine No. 3 400 000
+      quantity: '1'
+      type_and_model: 30-, 34-, 42-, 44 bhp
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1510,6 +1533,7 @@ rows:
   main_group: '1'
   illustration: '4'
   cross_edition: not_available
+  source: claude_page
 - id: ill4-1-56-04
   edition: vw-tpl-1963-08
   printed_page: 1-56
@@ -1520,7 +1544,7 @@ rows:
   marker:
   part_no: 111 115 189
   part_no_norm: '111115189'
-  description: Gasket - Oil strainer
+  description: Gasket – Oil strainer
   quantity: '2'
   applicability: up to Engine No. 3 399 999
   applicability_inline: false
@@ -1577,6 +1601,15 @@ rows:
       text: "~ Se 111115 189 | Gasket to — Engine Oil strainer No. 399 ......cecsccesceeeeeeees 999 He | 2 25+, 30 bhp"
       continuation: _up 3
       min_conf: 285
+    claude_page:
+      key: "–"
+      part_no: 111 115 189
+      description: Gasket – Oil strainer
+      more:
+      - up to Engine No. 3 399 999
+      quantity: '2'
+      type_and_model: 25-, 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -1587,6 +1620,7 @@ rows:
   main_group: '1'
   illustration: '4'
   cross_edition: not_available
+  source: claude_page
 - id: ill4-1-56-05
   edition: vw-tpl-1963-08
   printed_page: 1-56
@@ -1656,10 +1690,18 @@ rows:
       text: 9 113115189 . — Gasket from Engine 0.5 mm ooo 3 cececteveveatviseaseieesees 2 30-, 34-,42-, oe 44 bhp -
       continuation:
       min_conf: 285
+    claude_page:
+      key: '9'
+      part_no: 113 115 189
+      description: Gasket 0.5 mm
+      more:
+      - from Engine No. 3 400 000
+      quantity: '2'
+      type_and_model: 30-, 34-, 42-, 44 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1667,6 +1709,7 @@ rows:
   main_group: '1'
   illustration: '4'
   cross_edition: not_available
+  source: claude_page
 - id: ill4-1-56-06
   edition: vw-tpl-1963-08
   printed_page: 1-56
@@ -1679,13 +1722,13 @@ rows:
   part_no_norm: 113115189A
   description: Gasket 1.0 mm
   quantity: '2'
-  applicability: from Engine No. 3 400000
+  applicability: from Engine No. 3 400 000
   applicability_inline: false
   chassis_from:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: 30-, 34-, 42·, 44 bhp
+  type_and_model: 30-, 34-, 42-, 44 bhp
   position: ill4-k9
   position_status: suggested
   bbox_px:
@@ -1740,10 +1783,18 @@ rows:
       text: "- 113115189A . Gasket 1.0 mM ......ccccccccececeeceveecees 2 30-, 34-, 42-, 44 bhp : _"
       continuation: ". from Engine No. 3 400:000 | : So | ae"
       min_conf: 286
+    claude_page:
+      key: "–"
+      part_no: 113 115 189 A
+      description: Gasket 1.0 mm
+      more:
+      - from Engine No. 3 400 000
+      quantity: '2'
+      type_and_model: 30-, 34-, 42-, 44 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1751,6 +1802,7 @@ rows:
   main_group: '1'
   illustration: '4'
   cross_edition: not_available
+  source: claude_page
 - id: ill4-1-56-07
   edition: vw-tpl-1963-08
   printed_page: 1-56
@@ -1818,10 +1870,17 @@ rows:
       text: 10 113115193 Oil drain plug ............ccceceeeseveeeueees 1
       continuation:
       min_conf: 296
+    claude_page:
+      key: '10'
+      part_no: 113 115 193
+      description: Oil drain plug
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1829,6 +1888,7 @@ rows:
   main_group: '1'
   illustration: '4'
   cross_edition: not_available
+  source: claude_page
 - id: ill4-1-56-08
   edition: vw-tpl-1963-08
   printed_page: 1-56
@@ -1839,7 +1899,7 @@ rows:
   marker:
   part_no: N 13 815 2
   part_no_norm: N138152
-  description: Sealing washer C 14 X20 DIN 7603 - Oil drain plug
+  description: Sealing washer C 14×20 DIN 7603 – Oil drain plug
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -1896,11 +1956,17 @@ rows:
       text: 1 N138152 Sealing washer C1420 DIN 7603 — Oil drain plug 1
       continuation:
       min_conf: 299
-  disagreements:
-  - key
-  confidence: needs checking
-  confidence_reasons:
-  - key_differs
+    claude_page:
+      key: '11'
+      part_no: N 13 815 2
+      description: Sealing washer C 14×20 DIN 7603 – Oil drain plug
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1908,6 +1974,7 @@ rows:
   main_group: '1'
   illustration: '4'
   cross_edition: not_available
+  source: claude_page
 - id: ill4-1-56-09
   edition: vw-tpl-1963-08
   printed_page: 1-56
@@ -1918,7 +1985,7 @@ rows:
   marker:
   part_no: 111 115 411
   part_no_norm: '111115411'
-  description: Plunger - Oil pressure relief valve
+  description: Plunger – Oil pressure relief valve
   quantity: '1'
   applicability: up to Engine No. 3 399 999
   applicability_inline: false
@@ -1977,12 +2044,18 @@ rows:
       text: "- 1114 115 411 . Plunger — Oil pressure relief valve ............. 1 25-, 30 bhp"
       continuation: 'up to Engine No. 3 399 999:'
       min_conf: 283
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - third_reading_decided
+    claude_page:
+      key: "–"
+      part_no: 111 115 411
+      description: Plunger – Oil pressure relief valve
+      more:
+      - up to Engine No. 3 399 999
+      quantity: '1'
+      type_and_model: 25-, 30 bhp
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -1990,6 +2063,7 @@ rows:
   main_group: '1'
   illustration: '4'
   cross_edition: not_available
+  source: claude_page
 - id: ill4-1-56-10
   edition: vw-tpl-1963-08
   printed_page: 1-56
@@ -2000,7 +2074,7 @@ rows:
   marker:
   part_no: 111 115 411 A
   part_no_norm: 111115411A
-  description: Plunger, oversize - Oil pressure relief valve
+  description: Plunger, oversize – Oil pressure relief valve
   quantity: "×"
   applicability: up to Engine No. 3 399 999
   applicability_inline: false
@@ -2066,11 +2140,18 @@ rows:
         | up to Engine No. 3399999
         |
       min_conf: 282
-  disagreements:
-  - quantity
-  confidence: needs checking
-  confidence_reasons:
-  - qty_differs
+    claude_page:
+      key: "–"
+      part_no: 111 115 411 A
+      description: Plunger, oversize – Oil pressure relief valve
+      more:
+      - up to Engine No. 3 399 999
+      quantity: "×"
+      type_and_model: 25-, 30 bhp
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2078,6 +2159,7 @@ rows:
   main_group: '1'
   illustration: '4'
   cross_edition: not_available
+  source: claude_page
 - id: ill4-1-56-11
   edition: vw-tpl-1963-08
   printed_page: 1-56
@@ -2088,7 +2170,7 @@ rows:
   marker:
   part_no: 113 115 411
   part_no_norm: '113115411'
-  description: Plunger - Oil .pressure relief valve
+  description: Plunger – Oil pressure relief valve
   quantity: '1'
   applicability: from Engine No. 3 400 000
   applicability_inline: false
@@ -2157,10 +2239,18 @@ rows:
         |
         a from Engine No. 3 400000 - - a |
       min_conf: 282
+    claude_page:
+      key: "–"
+      part_no: 113 115 411
+      description: Plunger – Oil pressure relief valve
+      more:
+      - from Engine No. 3 400 000
+      quantity: '1'
+      type_and_model: 30-, 34 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2168,6 +2258,7 @@ rows:
   main_group: '1'
   illustration: '4'
   cross_edition: not_available
+  source: claude_page
 - id: ill4-1-56-12
   edition: vw-tpl-1963-08
   printed_page: 1-56
@@ -2178,7 +2269,7 @@ rows:
   marker:
   part_no: 311 115 411
   part_no_norm: '311115411'
-  description: Plunger - Oil pressure relief valve
+  description: Plunger – Oil pressure relief valve
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -2186,9 +2277,7 @@ rows:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: |-
-    42-, 44 bhp
-    '---'
+  type_and_model: 42-, 44 bhp
   position: ill4-k12
   position_status: suggested
   bbox_px:
@@ -2241,12 +2330,17 @@ rows:
       text: 1200 311115 411 Plunger — Oil pressure relief valve ...........5. 1 42-, 44 bhp _
       continuation:
       min_conf: 276
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - third_reading_decided
+    claude_page:
+      key: '12'
+      part_no: 311 115 411
+      description: Plunger – Oil pressure relief valve
+      more: []
+      quantity: '1'
+      type_and_model: 42-, 44 bhp
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2254,6 +2348,7 @@ rows:
   main_group: '1'
   illustration: '4'
   cross_edition: not_available
+  source: claude_page
 - id: ill4-1-56-13
   edition: vw-tpl-1963-08
   printed_page: 1-56
@@ -2264,7 +2359,7 @@ rows:
   marker:
   part_no: 111 115 421
   part_no_norm: '111115421'
-  description: Spring -- Oil pressure relief valve
+  description: Spring – Oil pressure relief valve
   quantity: '1'
   applicability: up to Engine No. 3 399 999
   applicability_inline: false
@@ -2323,10 +2418,18 @@ rows:
       text: "= 111.115 421 Spring — Oil pressure relief valve vectesevceecea - 1 25-, 30. bhp"
       continuation: "|"
       min_conf: 276
+    claude_page:
+      key: "–"
+      part_no: 111 115 421
+      description: Spring – Oil pressure relief valve
+      more:
+      - up to Engine No. 3 399 999
+      quantity: '1'
+      type_and_model: 25-, 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2334,6 +2437,7 @@ rows:
   main_group: '1'
   illustration: '4'
   cross_edition: not_available
+  source: claude_page
 - id: ill4-1-56-14
   edition: vw-tpl-1963-08
   printed_page: 1-56
@@ -2344,7 +2448,7 @@ rows:
   marker:
   part_no: 113 115 421
   part_no_norm: '113115421'
-  description: Spring - Oil pressure relief valve
+  description: Spring – Oil pressure relief valve
   quantity: '1'
   applicability: from Engine No. 3 400 000
   applicability_inline: false
@@ -2405,10 +2509,18 @@ rows:
         ; from Engine No. 3400000 . oo | . CO ,
         |
       min_conf: 270
+    claude_page:
+      key: '13'
+      part_no: 113 115 421
+      description: Spring – Oil pressure relief valve
+      more:
+      - from Engine No. 3 400 000
+      quantity: '1'
+      type_and_model: 30-, 34-, 42-, 44 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2416,6 +2528,7 @@ rows:
   main_group: '1'
   illustration: '4'
   cross_edition: not_available
+  source: claude_page
 - id: ill4-1-56-15
   edition: vw-tpl-1963-08
   printed_page: 1-56
@@ -2426,7 +2539,7 @@ rows:
   marker:
   part_no: 111 115 431
   part_no_norm: '111115431'
-  description: Plug M 16 X 1.5 - Oil pressure relief valve
+  description: Plug M 16×1.5 – Oil pressure relief valve
   quantity: '1'
   applicability: up to Engine No. 1 509 952
   applicability_inline: false
@@ -2489,11 +2602,18 @@ rows:
       text: om 111.115 431 7 Plug M 16X1.5 — Oil pressure relief valve ...... 0 1 -| 25-, 30 bhp ON
       continuation: a - oo a - up to Engine No. 1509952 — . a a ecm
       min_conf: 235
-  disagreements:
-  - quantity
-  confidence: needs checking
-  confidence_reasons:
-  - qty_differs
+    claude_page:
+      key: "–"
+      part_no: 111 115 431
+      description: Plug M 16×1.5 – Oil pressure relief valve
+      more:
+      - up to Engine No. 1 509 952
+      quantity: '1'
+      type_and_model: 25-, 30 bhp
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2501,7 +2621,8 @@ rows:
   main_group: '1'
   illustration: '4'
   cross_edition: not_available
-- id: ill4-1-56-16
+  source: claude_page
+- id: ill4-1-56-17
   edition: vw-tpl-1963-08
   printed_page: 1-56
   pdf_page: 72
@@ -2509,71 +2630,9 @@ rows:
   key:
   key_prefix:
   marker:
-  part_no: 509 952 OO
-  part_no_norm: 509952OO
-  description:
-  quantity:
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill4-k13
-  position_status: suggested
-  bbox_px:
-  - 151
-  - 2659
-  - 2405
-  - 2748
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-    tesseract:
-      key: 1
-      key_prefix:
-      marker:
-      part_no: 509 952 OO
-      description:
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: no up to Engine No. 1 509 952 OO
-      continuation:
-      min_conf: 211
-    key_column:
-      conf: -1.0
-      cell_px:
-      - 246
-      - 2653
-      - 318
-      - 2754
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - only_tesseract
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '1'
-  illustration: '4'
-  cross_edition: not_available
-- id: ill4-1-56-17
-  edition: vw-tpl-1963-08
-  printed_page: 1-56
-  pdf_page: 72
-  row_order: 17
-  key:
-  key_prefix:
-  marker:
   part_no: N 13 820 1
   part_no_norm: N138201
-  description: Sealing washer 16X20 DIN 7603 - Plug
+  description: Sealing washer C 16×20 DIN 7603 – Plug
   quantity: '1'
   applicability: up to Engine No. 1 509 952
   applicability_inline: false
@@ -2632,10 +2691,18 @@ rows:
       text: "- N | 138201 | Sealing up to washer Engine C No. 16X20 1 509 752 DIN 7603 - Plug | ...... - Oo 1 25,30bhp oo ct"
       continuation:
       min_conf: 280
+    claude_page:
+      key: "–"
+      part_no: N 13 820 1
+      description: Sealing washer C 16×20 DIN 7603 – Plug
+      more:
+      - up to Engine No. 1 509 952
+      quantity: '1'
+      type_and_model: 25-, 30 bhp
+      unsure: ''
   disagreements: []
   confidence: readings agree
-  confidence_reasons:
-  - third_reading_decided
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2643,17 +2710,18 @@ rows:
   main_group: '1'
   illustration: '4'
   cross_edition: not_available
+  source: claude_page
 - id: ill4-1-56-18
   edition: vw-tpl-1963-08
   printed_page: 1-56
   pdf_page: 72
-  row_order: 18
+  row_order: 17
   key:
   key_prefix:
   marker:
   part_no: 111 115 431 A
   part_no_norm: 111115431A
-  description: Plug M 14 X 1.5 ~ Oil pressure relief valve
+  description: Plug M 14×1.5 – Oil pressure relief valve
   quantity: '1'
   applicability: from Engine No. 1 509 953 up to 3 399 999
   applicability_inline: false
@@ -2712,12 +2780,18 @@ rows:
       text: "- 194115 431A Plug M. 14X1,5 = Oil pressure relief valve ...... 1 | 30 bhp"
       continuation: from Engirie No. 1 509 953 up to 3 399 999 |
       min_conf: 279
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
-  - third_reading_decided
+    claude_page:
+      key: "–"
+      part_no: 111 115 431 A
+      description: Plug M 14×1.5 – Oil pressure relief valve
+      more:
+      - from Engine No. 1 509 953 up to 3 399 999
+      quantity: '1'
+      type_and_model: 30 bhp
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -2725,6 +2799,70 @@ rows:
   main_group: '1'
   illustration: '4'
   cross_edition: not_available
+  source: claude_page
+- id: ill4-1-56-16
+  edition: vw-tpl-1963-08
+  printed_page: 1-56
+  pdf_page: 72
+  row_order: 18
+  key:
+  key_prefix:
+  marker:
+  part_no: 509 952 OO
+  part_no_norm: 509952OO
+  description:
+  quantity:
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill4-k13
+  position_status: suggested
+  bbox_px:
+  - 151
+  - 2659
+  - 2405
+  - 2748
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+    tesseract:
+      key: 1
+      key_prefix:
+      marker:
+      part_no: 509 952 OO
+      description:
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: no up to Engine No. 1 509 952 OO
+      continuation:
+      min_conf: 211
+    key_column:
+      conf: -1.0
+      cell_px:
+      - 246
+      - 2653
+      - 318
+      - 2754
+  disagreements:
+  - part_no
+  confidence: needs checking
+  confidence_reasons:
+  - only_tesseract
+  - bad_shape
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '1'
+  illustration: '4'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
 - id: ill4-1-57-01
   edition: vw-tpl-1963-08
   printed_page: 1-57

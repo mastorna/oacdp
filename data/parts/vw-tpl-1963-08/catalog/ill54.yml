@@ -7512,10 +7512,14 @@ rows:
   part_no_norm: 111951111E
   description: Horn 6 V (Hella)
   quantity: '1'
-  applicability: up lo Chassis No. 216 190 000
+  applicability: up to Chassis No. 216 190 000
   applicability_inline: false
   chassis_from:
   chassis_to:
+    printed: 216 190 000
+    seq:
+    format: 9-digit
+    note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
   chassis_ranges:
   option_codes: []
   type_and_model:
@@ -7569,11 +7573,18 @@ rows:
       text: "~ 1499511414 E Hom 6 V (Hella) ...........20c0cececceeeeneee 1 oo"
       continuation: up to Chassis No. 216 190 000 .
       min_conf: 268
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - part_no_differs
+    claude_page:
+      key: "–"
+      part_no: 111 951 111 E
+      description: Horn 6 V (Hella)
+      more:
+      - up to Chassis No. 216 190 000
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -7581,6 +7592,7 @@ rows:
   main_group: '9'
   illustration: '54'
   cross_edition: not_available
+  source: claude_page
 - id: ill54-9-56-02
   edition: vw-tpl-1963-08
   printed_page: 9-56
@@ -7593,10 +7605,14 @@ rows:
   part_no_norm: 111951111H
   description: Horn 6 V (Bosch)
   quantity: '1'
-  applicability: up lo Chassis No. 216 190 000
+  applicability: up to Chassis No. 216 190 000
   applicability_inline: false
   chassis_from:
   chassis_to:
+    printed: 216 190 000
+    seq:
+    format: 9-digit
+    note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
   chassis_ranges:
   option_codes: []
   type_and_model:
@@ -7648,6 +7664,15 @@ rows:
       text: "- 111951111 H ~~ Horn 6 V (Bosch) .........-. icsececeeseeeeeee 1"
       continuation: "| up to Chassis No. 216 190 000"
       min_conf: 267
+    claude_page:
+      key: "–"
+      part_no: 111 951 111 H
+      description: Horn 6 V (Bosch)
+      more:
+      - up to Chassis No. 216 190 000
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7658,6 +7683,7 @@ rows:
   main_group: '9'
   illustration: '54'
   cross_edition: not_available
+  source: claude_page
 - id: ill54-9-56-03
   edition: vw-tpl-1963-08
   printed_page: 9-56
@@ -7729,6 +7755,15 @@ rows:
       text: 50 113951113A Horn 12 V (Hella) ........... cee eee eee es 1
       continuation: from Chassis No. 217 000 001
       min_conf: 259
+    claude_page:
+      key: '50'
+      part_no: 113 951 113 A
+      description: Horn 12 V (Hella)
+      more:
+      - from Chassis No. 217 000 001
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7739,6 +7774,7 @@ rows:
   main_group: '9'
   illustration: '54'
   cross_edition: not_available
+  source: claude_page
 - id: ill54-9-56-04
   edition: vw-tpl-1963-08
   printed_page: 9-56
@@ -7749,13 +7785,13 @@ rows:
   marker:
   part_no: 211 951 185
   part_no_norm: '211951185'
-  description: Bracket - Horn up lo Chassis No. 20 - 117 901
+  description: Bracket – Horn
   quantity: '1'
-  applicability: up to Chassis No. 20-117 901
+  applicability: up to Chassis No. 20 – 117 901
   applicability_inline: false
   chassis_from:
   chassis_to:
-    printed: 20-117 901
+    printed: 20 – 117 901
     seq: 117901
     format: 20-NNN NNN
   chassis_ranges:
@@ -7809,6 +7845,15 @@ rows:
       text: "- 211 951 185 Bracket —- Horn up to Chassis No. 20-117 901 ... 1"
       continuation:
       min_conf: 267
+    claude_page:
+      key: "–"
+      part_no: 211 951 185
+      description: Bracket – Horn
+      more:
+      - up to Chassis No. 20 – 117 901
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7819,6 +7864,7 @@ rows:
   main_group: '9'
   illustration: '54'
   cross_edition: not_available
+  source: claude_page
 - id: ill54-9-56-05
   edition: vw-tpl-1963-08
   printed_page: 9-56
@@ -7829,7 +7875,7 @@ rows:
   marker:
   part_no: 111 951 195 A
   part_no_norm: 111951195A
-  description: Grommet - Horn
+  description: Grommet – Horn
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -7837,7 +7883,7 @@ rows:
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: "~"
+  type_and_model:
   position: ill54-k51
   position_status: suggested
   bbox_px:
@@ -7886,6 +7932,14 @@ rows:
       text: 51-111. 951195A Grommet — Horn ............ cece ec ee eee eeees 2
       continuation: _
       min_conf: 337
+    claude_page:
+      key: '51'
+      part_no: 111 951 195 A
+      description: Grommet – Horn
+      more: []
+      quantity: '2'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7896,6 +7950,7 @@ rows:
   main_group: '9'
   illustration: '54'
   cross_edition: not_available
+  source: claude_page
 - id: ill54-9-56-06
   edition: vw-tpl-1963-08
   printed_page: 9-56
@@ -7963,6 +8018,14 @@ rows:
       text: _ N 200911 Grommet .........-.--.-00e- Lectececcveeeees 1
       continuation:
       min_conf: 267
+    claude_page:
+      key: "–"
+      part_no: N 20 091 1
+      description: Grommet
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -7973,6 +8036,7 @@ rows:
   main_group: '9'
   illustration: '54'
   cross_edition: not_available
+  source: claude_page
 - id: ill54-9-56-07
   edition: vw-tpl-1963-08
   printed_page: 9-56
@@ -8040,6 +8104,14 @@ rows:
       text: 52 'N 120082 Lock washer B 8 DIN 127 galvanized ........ ed
       continuation:
       min_conf: 259
+    claude_page:
+      key: '52'
+      part_no: N 12 008 2
+      description: Lock washer B 8 DIN 127 galvanized
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8050,6 +8122,7 @@ rows:
   main_group: '9'
   illustration: '54'
   cross_edition: not_available
+  source: claude_page
 - id: ill54-9-56-08
   edition: vw-tpl-1963-08
   printed_page: 9-56
@@ -8060,7 +8133,7 @@ rows:
   marker:
   part_no: N 10 325 1
   part_no_norm: N103251
-  description: Bolt, hex. head BM 8X25 DIN 931
+  description: Bolt, hex. head BM 8×25 DIN 931
   quantity: '1'
   applicability:
   applicability_inline: false
@@ -8117,6 +8190,14 @@ rows:
       text: ".» 53 N 10 3251 Bolt, hex. head BM 8X25 DIN 931 ............. 1"
       continuation:
       min_conf: 175
+    claude_page:
+      key: '53'
+      part_no: N 10 325 1
+      description: Bolt, hex. head BM 8×25 DIN 931
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8127,6 +8208,7 @@ rows:
   main_group: '9'
   illustration: '54'
   cross_edition: not_available
+  source: claude_page
 - id: ill54-9-56-09
   edition: vw-tpl-1963-08
   printed_page: 9-56
@@ -8137,13 +8219,13 @@ rows:
   marker:
   part_no: 271 951 305 A
   part_no_norm: 271951305A
-  description: Buzzer 6 V up lo Chassis No. 614 455
+  description: Buzzer 6 V
   quantity: '1'
-  applicability: up to Chassis No. 614455
+  applicability: up to Chassis No. 614 455
   applicability_inline: false
   chassis_from:
   chassis_to:
-    printed: '614455'
+    printed: 614 455
     seq: 614455
     format: 6-digit
   chassis_ranges:
@@ -8199,6 +8281,15 @@ rows:
         (54 271951305B Buzzer6V..............5. ieee teen nen eee wee 1271-274
         from Chassis No. 614 456 up to 276 190 000
       min_conf: 269
+    claude_page:
+      key: "–"
+      part_no: 271 951 305 A
+      description: Buzzer 6 V
+      more:
+      - up to Chassis No. 614 455
+      quantity: '1'
+      type_and_model: 271-274
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8209,6 +8300,7 @@ rows:
   main_group: '9'
   illustration: '54'
   cross_edition: not_available
+  source: claude_page
 - id: ill54-9-56-10
   edition: vw-tpl-1963-08
   printed_page: 9-56
@@ -8221,13 +8313,17 @@ rows:
   part_no_norm: 271951305B
   description: Buzzer 6 V
   quantity: '1'
-  applicability: from Chassis No. 614 456 up lo 276 190 000
+  applicability: from Chassis No. 614 456 up to 276 190 000
   applicability_inline: false
   chassis_from:
     printed: 614 456
     seq: 614456
     format: 6-digit
   chassis_to:
+    printed: 276 190 000
+    seq:
+    format: 9-digit
+    note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
   chassis_ranges:
   option_codes: []
   type_and_model: 271-274
@@ -8266,6 +8362,15 @@ rows:
       text: 54 271951305B =s- Buzzer 6 V ow... cece cnt eees 1 271-274
       continuation: from Chassis No. 614 456 up to 276 190 000
       min_conf: 259
+    claude_page:
+      key: '54'
+      part_no: 271 951 305 B
+      description: Buzzer 6 V
+      more:
+      - from Chassis No. 614 456 up to 276 190 000
+      quantity: '1'
+      type_and_model: 271-274
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8276,6 +8381,7 @@ rows:
   main_group: '9'
   illustration: '54'
   cross_edition: not_available
+  source: claude_page
 - id: ill54-9-56-11
   edition: vw-tpl-1963-08
   printed_page: 9-56
@@ -8288,12 +8394,17 @@ rows:
   part_no_norm: '271951307'
   description: Buzzer 12 V
   quantity: '1'
-  applicability:
+  applicability: M 620 and from Chassis No. 277 000 001
   applicability_inline: false
   chassis_from:
+    printed: 277 000 001
+    seq:
+    format: 9-digit
+    note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
   chassis_to:
   chassis_ranges:
-  option_codes: []
+  option_codes:
+  - M 620
   type_and_model: 271-274
   position: ill54-k54
   position_status: suggested
@@ -8343,6 +8454,15 @@ rows:
       text: "- 271.951 | 307 Buzzer 12 V oo... cee eee eee Leceeeeccneeseee 1 271-2746"
       continuation:
       min_conf: 268
+    claude_page:
+      key: "–"
+      part_no: 271 951 307
+      description: Buzzer 12 V
+      more:
+      - M 620 and from Chassis No. 277 000 001
+      quantity: '1'
+      type_and_model: 271-274
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8353,100 +8473,18 @@ rows:
   main_group: '9'
   illustration: '54'
   cross_edition: not_available
-- id: ill54-9-56-12
-  edition: vw-tpl-1963-08
-  printed_page: 9-56
-  pdf_page: 629
-  row_order: 12
-  key:
-  key_prefix:
-  marker:
-  part_no: '620'
-  part_no_norm: '620'
-  description: and
-  quantity:
-  applicability: from Chassis No. 277 000 001
-  applicability_inline: true
-  chassis_from:
-    printed: 277 000 001
-    seq:
-    format: 9-digit
-    note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill54-k54
-  position_status: suggested
-  bbox_px:
-  - 679
-  - 2007
-  - 2430
-  - 2088
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: '620'
-      description: and
-      quantity:
-      applicability: from Chassis No. 277 000 001
-      applicability_inline: true
-      type_and_model:
-      text: M 620 and from Chassis No. 277 000 001
-      continuation:
-      min_conf: 726
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: '620'
-      description: and
-      quantity:
-      applicability: from Chassis No. 277 000 001
-      applicability_inline: true
-      type_and_model:
-      text: M 620 and from Chassis No. 277 000 001
-      continuation:
-      min_conf: 726
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: '620'
-      description: and
-      quantity:
-      applicability: from Chassis No. 277 000 001
-      applicability_inline: true
-      type_and_model:
-      text: M 620 and from Chassis No. 277 000 001
-      continuation:
-      min_conf: 726
-  disagreements:
-  - part_no
-  confidence: needs checking
-  confidence_reasons:
-  - bad_shape
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '54'
-  cross_edition: not_available
+  source: claude_page
 - id: ill54-9-56-13
   edition: vw-tpl-1963-08
   printed_page: 9-56
   pdf_page: 629
-  row_order: 13
+  row_order: 12
   key: 55
   key_prefix:
   marker:
   part_no: 271 951 331 A
   part_no_norm: 271951331A
-  description: Push button - Buzzer
+  description: Push button – Buzzer
   quantity: '2'
   applicability:
   applicability_inline: false
@@ -8503,6 +8541,14 @@ rows:
       text: 55 271 951 331A Push button ~ Buzzer ..............4-. Lee eee 2 271-274
       continuation:
       min_conf: 260
+    claude_page:
+      key: '55'
+      part_no: 271 951 331 A
+      description: Push button – Buzzer
+      more: []
+      quantity: '2'
+      type_and_model: 271-274
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8513,27 +8559,31 @@ rows:
   main_group: '9'
   illustration: '54'
   cross_edition: not_available
+  source: claude_page
 - id: ill54-9-56-14
   edition: vw-tpl-1963-08
   printed_page: 9-56
   pdf_page: 629
-  row_order: 14
+  row_order: 13
   key:
   key_prefix:
   marker:
   part_no: 113 951 501 A
   part_no_norm: 113951501A
-  description: Button - Horn
+  description: Button – Horn
   quantity: '1'
   applicability: |-
-    up lo Chassis No. 20 - 117 901
-    6/50 ~ 2/55 278 grey beige
+    up to Chassis No. 20 – 117 901
+    6/50 – 2/55 278 grey beige
   applicability_inline: false
   chassis_from:
   chassis_to:
+    printed: 20 – 117 901
+    seq: 117901
+    format: 20-NNN NNN
   chassis_ranges:
   option_codes: []
-  type_and_model: '241,244'
+  type_and_model: 241, 244
   position: ill54-k55
   position_status: suggested
   bbox_px:
@@ -8594,10 +8644,19 @@ rows:
         up to Chassis No. 20 — 117 901
         6/50 ~ 2/55 278 grey beige
       min_conf: 269
+    claude_page:
+      key: "–"
+      part_no: 113 951 501 A
+      description: Button – Horn
+      more:
+      - up to Chassis No. 20 – 117 901
+      - 6/50 – 2/55 278 grey beige
+      quantity: '1'
+      type_and_model: 241, 244
+      unsure: ''
   disagreements: []
-  confidence: needs checking
-  confidence_reasons:
-  - colour_date_lines
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -8605,28 +8664,29 @@ rows:
   main_group: '9'
   illustration: '54'
   cross_edition: not_available
+  source: claude_page
 - id: ill54-9-56-15
   edition: vw-tpl-1963-08
   printed_page: 9-56
   pdf_page: 629
-  row_order: 15
+  row_order: 14
   key: 56
   key_prefix:
   marker:
   part_no: 111 951 501 A
   part_no_norm: 111951501A
-  description: Button - Horn (black)
+  description: Button – Horn (black)
   quantity: '1'
-  applicability: from Chassis No. 20 - 117 902
+  applicability: from Chassis No. 20 – 117 902
   applicability_inline: false
   chassis_from:
-    printed: 20 - 117 902
+    printed: 20 – 117 902
     seq: 117902
     format: 20-NNN NNN
   chassis_to:
   chassis_ranges:
   option_codes: []
-  type_and_model: 211-238, 261-27 4
+  type_and_model: 211-238, 261-274
   position: ill54-k56
   position_status: suggested
   bbox_px:
@@ -8675,6 +8735,15 @@ rows:
       text: 56 111951501 A Button — Horn (black) ..........0.ceeeeeeeeees 1 244-238, 261-274
       continuation: from Chassis No. 20 — 117 902
       min_conf: 261
+    claude_page:
+      key: '56'
+      part_no: 111 951 501 A
+      description: Button – Horn (black)
+      more:
+      - from Chassis No. 20 – 117 902
+      quantity: '1'
+      type_and_model: 211-238, 261-274
+      unsure: ''
   disagreements: []
   confidence: readings agree
   confidence_reasons: []
@@ -8685,23 +8754,27 @@ rows:
   main_group: '9'
   illustration: '54'
   cross_edition: not_available
+  source: claude_page
 - id: ill54-9-56-16
   edition: vw-tpl-1963-08
   printed_page: 9-56
   pdf_page: 629
-  row_order: 16
+  row_order: 15
   key:
   key_prefix:
   marker:
   part_no: 113 951 501 B
   part_no_norm: 113951501B
-  description: Button - Horn
+  description: Button – Horn
   quantity: '1'
   applicability: |-
-    from Chassis No. 20 ~— 117 902
-    3/55 - 466 silver beige
+    from Chassis No. 20 – 117 902
+    3/55 – 466 silver beige
   applicability_inline: false
   chassis_from:
+    printed: 20 – 117 902
+    seq: 117902
+    format: 20-NNN NNN
   chassis_to:
   chassis_ranges:
   option_codes: []
@@ -8762,11 +8835,19 @@ rows:
         from Chassis No. 20 ~— 117 902
         3/55 - 466 silver beige
       min_conf: 270
+    claude_page:
+      key: "–"
+      part_no: 113 951 501 B
+      description: Button – Horn
+      more:
+      - from Chassis No. 20 – 117 902
+      - 3/55 – 466 silver beige
+      quantity: '1'
+      type_and_model: 221-228, 241, 244
+      unsure: ''
   disagreements: []
-  confidence: needs checking
-  confidence_reasons:
-  - third_reading_decided
-  - colour_date_lines
+  confidence: readings agree
+  confidence_reasons: []
   status: unverified
   reviewed_by:
   reviewed_at:
@@ -8774,11 +8855,358 @@ rows:
   main_group: '9'
   illustration: '54'
   cross_edition: not_available
-- id: ill54-9-56-17
+  source: claude_page
+- id: ill54-9-56-18
+  edition: vw-tpl-1963-08
+  printed_page: 9-56
+  pdf_page: 629
+  row_order: 16
+  key:
+  key_prefix:
+  marker:
+  part_no: N 13 072 1
+  part_no_norm: N130721
+  description: Stud M 2.6×5 DIN 551
+  quantity: '1'
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill54-k56
+  position_status: suggested
+  bbox_px:
+  - 231
+  - 2772
+  - 2430
+  - 2869
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: N130721
+      description: Stud M 2.6X5 DIN 551
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N130721 Stud M 2.6X5 DIN 551
+      continuation:
+      min_conf: 497
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 13 072 1
+      description: Stud M'2.6X5 DIN 551 «0
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- N 13 072 1 Stud M'2.6X5 DIN 551 «0... ce ee cee 1"
+      continuation:
+      min_conf: 278
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 13 0721
+      description: Stud M 2.65 DIN 554
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- N 13 0721 Stud M 2.65 DIN 554 20... eee eee eee 1"
+      continuation:
+      min_conf: 278
+    claude_page:
+      key: "–"
+      part_no: N 13 072 1
+      description: Stud M 2.6×5 DIN 551
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '54'
+  cross_edition: not_available
+  source: claude_page
+- id: ill54-9-56-19
   edition: vw-tpl-1963-08
   printed_page: 9-56
   pdf_page: 629
   row_order: 17
+  key:
+  key_prefix:
+  marker:
+  part_no: 211 951 501
+  part_no_norm: '211951501'
+  description: Button – Horn
+  quantity: '1'
+  applicability: up to Chassis No. 20 – 117 901
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+    printed: 20 – 117 901
+    seq: 117901
+    format: 20-NNN NNN
+  chassis_ranges:
+  option_codes: []
+  type_and_model: 211-238, 261-274
+  position: ill54-k56
+  position_status: suggested
+  bbox_px:
+  - 231
+  - 2902
+  - 2430
+  - 2990
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 951 501
+      description: Button - Hom up lo Chassis No. 20 - 117 901
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model: 211-238, 261-27 4
+      text: 211 951 501 Button - Hom up lo Chassis No. 20 - 117 901 211-238, 261-27 4
+      continuation:
+      min_conf: 395
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 951 501
+      description: Button — Horn
+      quantity: '1'
+      applicability: up to Chassis No. 20-117 901
+      applicability_inline: true
+      type_and_model: 261-274
+      text: "- 211 951 501 Button — Horn up to Chassis No. 20-117 901 .... 1 211-238, 261-274"
+      continuation:
+      min_conf: 271
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: 211 951 501
+      description: ". Button — Horn"
+      quantity: '1'
+      applicability: up to Chassis No. 20~-117 901
+      applicability_inline: true
+      type_and_model: 261-274
+      text: "~ 211 951 501 . Button — Horn up to Chassis No. 20~-117 901 .... 1 211-238, 261-274"
+      continuation:
+      min_conf: 271
+    claude_page:
+      key: "–"
+      part_no: 211 951 501
+      description: Button – Horn
+      more:
+      - up to Chassis No. 20 – 117 901
+      quantity: '1'
+      type_and_model: 211-238, 261-274
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '54'
+  cross_edition: not_available
+  source: claude_page
+- id: ill54-9-56-20
+  edition: vw-tpl-1963-08
+  printed_page: 9-56
+  pdf_page: 629
+  row_order: 18
+  key:
+  key_prefix:
+  marker:
+  part_no: N 13 075 1
+  part_no_norm: N130751
+  description: Stud M 4×5 DIN 551
+  quantity: '1'
+  applicability:
+  applicability_inline: false
+  chassis_from:
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill54-k56
+  position_status: suggested
+  bbox_px:
+  - 232
+  - 3020
+  - 2430
+  - 3113
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 13 0751
+      description: Stud M 4X5 DIN 551
+      quantity:
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: N 13 0751 Stud M 4X5 DIN 551 ........................ .
+      continuation:
+      min_conf: 428
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 130751
+      description: Stud M 4X5 DIN 551 ooo
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "- N 130751 Stud M 4X5 DIN 551 ooo... occ cece cece ee ee 1"
+      continuation:
+      min_conf: 271
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: N 130751
+      description: Stud M 4X5 DIN 55f oo
+      quantity: '1'
+      applicability:
+      applicability_inline: false
+      type_and_model:
+      text: "' N 130751 Stud M 4X5 DIN 55f oo... eee eee eee 1"
+      continuation:
+      min_conf: 271
+    claude_page:
+      key: "–"
+      part_no: N 13 075 1
+      description: Stud M 4×5 DIN 551
+      more: []
+      quantity: '1'
+      type_and_model: ''
+      unsure: ''
+  disagreements: []
+  confidence: readings agree
+  confidence_reasons: []
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '54'
+  cross_edition: not_available
+  source: claude_page
+- id: ill54-9-56-12
+  edition: vw-tpl-1963-08
+  printed_page: 9-56
+  pdf_page: 629
+  row_order: 19
+  key:
+  key_prefix:
+  marker:
+  part_no: '620'
+  part_no_norm: '620'
+  description: and
+  quantity:
+  applicability: from Chassis No. 277 000 001
+  applicability_inline: true
+  chassis_from:
+    printed: 277 000 001
+    seq:
+    format: 9-digit
+    note: outside the stated sequence rule (20-NNN NNN or 6/7 digits); not parsed
+  chassis_to:
+  chassis_ranges:
+  option_codes: []
+  type_and_model:
+  position: ill54-k56
+  position_status: suggested
+  bbox_px:
+  - 679
+  - 2007
+  - 2430
+  - 2088
+  bbox_source: tesseract
+  readings:
+    pdf_text:
+      key:
+      key_prefix:
+      marker:
+      part_no: '620'
+      description: and
+      quantity:
+      applicability: from Chassis No. 277 000 001
+      applicability_inline: true
+      type_and_model:
+      text: M 620 and from Chassis No. 277 000 001
+      continuation:
+      min_conf: 726
+    tesseract:
+      key:
+      key_prefix:
+      marker:
+      part_no: '620'
+      description: and
+      quantity:
+      applicability: from Chassis No. 277 000 001
+      applicability_inline: true
+      type_and_model:
+      text: M 620 and from Chassis No. 277 000 001
+      continuation:
+      min_conf: 726
+    third:
+      key:
+      key_prefix:
+      marker:
+      part_no: '620'
+      description: and
+      quantity:
+      applicability: from Chassis No. 277 000 001
+      applicability_inline: true
+      type_and_model:
+      text: M 620 and from Chassis No. 277 000 001
+      continuation:
+      min_conf: 726
+  disagreements:
+  - part_no
+  confidence: needs checking
+  confidence_reasons:
+  - bad_shape
+  status: unverified
+  reviewed_by:
+  reviewed_at:
+  corrections: []
+  main_group: '9'
+  illustration: '54'
+  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
+- id: ill54-9-56-17
+  edition: vw-tpl-1963-08
+  printed_page: 9-56
+  pdf_page: 629
+  row_order: 20
   key:
   key_prefix:
   marker:
@@ -8836,237 +9264,4 @@ rows:
   main_group: '9'
   illustration: '54'
   cross_edition: not_available
-- id: ill54-9-56-18
-  edition: vw-tpl-1963-08
-  printed_page: 9-56
-  pdf_page: 629
-  row_order: 18
-  key:
-  key_prefix:
-  marker:
-  part_no: N 13 072 1
-  part_no_norm: N130721
-  description: Stud M 2.6X5 DIN 551
-  quantity: '1'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill54-k56
-  position_status: suggested
-  bbox_px:
-  - 231
-  - 2772
-  - 2430
-  - 2869
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: N130721
-      description: Stud M 2.6X5 DIN 551
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: N130721 Stud M 2.6X5 DIN 551
-      continuation:
-      min_conf: 497
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: N 13 072 1
-      description: Stud M'2.6X5 DIN 551 «0
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: "- N 13 072 1 Stud M'2.6X5 DIN 551 «0... ce ee cee 1"
-      continuation:
-      min_conf: 278
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: N 13 0721
-      description: Stud M 2.65 DIN 554
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: "- N 13 0721 Stud M 2.65 DIN 554 20... eee eee eee 1"
-      continuation:
-      min_conf: 278
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '54'
-  cross_edition: not_available
-- id: ill54-9-56-19
-  edition: vw-tpl-1963-08
-  printed_page: 9-56
-  pdf_page: 629
-  row_order: 19
-  key:
-  key_prefix:
-  marker:
-  part_no: 211 951 501
-  part_no_norm: '211951501'
-  description: Button - Hom up lo Chassis No. 20 - 117 901
-  quantity: '1'
-  applicability: up to Chassis No. 20-117 901
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-    printed: 20-117 901
-    seq: 117901
-    format: 20-NNN NNN
-  chassis_ranges:
-  option_codes: []
-  type_and_model: 211-238, 261-27 4
-  position: ill54-k56
-  position_status: suggested
-  bbox_px:
-  - 231
-  - 2902
-  - 2430
-  - 2990
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: 211 951 501
-      description: Button - Hom up lo Chassis No. 20 - 117 901
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model: 211-238, 261-27 4
-      text: 211 951 501 Button - Hom up lo Chassis No. 20 - 117 901 211-238, 261-27 4
-      continuation:
-      min_conf: 395
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: 211 951 501
-      description: Button — Horn
-      quantity: '1'
-      applicability: up to Chassis No. 20-117 901
-      applicability_inline: true
-      type_and_model: 261-274
-      text: "- 211 951 501 Button — Horn up to Chassis No. 20-117 901 .... 1 211-238, 261-274"
-      continuation:
-      min_conf: 271
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: 211 951 501
-      description: ". Button — Horn"
-      quantity: '1'
-      applicability: up to Chassis No. 20~-117 901
-      applicability_inline: true
-      type_and_model: 261-274
-      text: "~ 211 951 501 . Button — Horn up to Chassis No. 20~-117 901 .... 1 211-238, 261-274"
-      continuation:
-      min_conf: 271
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '54'
-  cross_edition: not_available
-- id: ill54-9-56-20
-  edition: vw-tpl-1963-08
-  printed_page: 9-56
-  pdf_page: 629
-  row_order: 20
-  key:
-  key_prefix:
-  marker:
-  part_no: N 13 075 1
-  part_no_norm: N130751
-  description: Stud M 4X5 DIN 551
-  quantity: '1'
-  applicability:
-  applicability_inline: false
-  chassis_from:
-  chassis_to:
-  chassis_ranges:
-  option_codes: []
-  type_and_model:
-  position: ill54-k56
-  position_status: suggested
-  bbox_px:
-  - 232
-  - 3020
-  - 2430
-  - 3113
-  bbox_source: tesseract
-  readings:
-    pdf_text:
-      key:
-      key_prefix:
-      marker:
-      part_no: N 13 0751
-      description: Stud M 4X5 DIN 551
-      quantity:
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: N 13 0751 Stud M 4X5 DIN 551 ........................ .
-      continuation:
-      min_conf: 428
-    tesseract:
-      key:
-      key_prefix:
-      marker:
-      part_no: N 130751
-      description: Stud M 4X5 DIN 551 ooo
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: "- N 130751 Stud M 4X5 DIN 551 ooo... occ cece cece ee ee 1"
-      continuation:
-      min_conf: 271
-    third:
-      key:
-      key_prefix:
-      marker:
-      part_no: N 130751
-      description: Stud M 4X5 DIN 55f oo
-      quantity: '1'
-      applicability:
-      applicability_inline: false
-      type_and_model:
-      text: "' N 130751 Stud M 4X5 DIN 55f oo... eee eee eee 1"
-      continuation:
-      min_conf: 271
-  disagreements: []
-  confidence: readings agree
-  confidence_reasons: []
-  status: unverified
-  reviewed_by:
-  reviewed_at:
-  corrections: []
-  main_group: '9'
-  illustration: '54'
-  cross_edition: not_available
+  hidden: no such line on the page (page reading by Claude)
