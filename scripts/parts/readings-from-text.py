@@ -44,7 +44,7 @@ for no, line in enumerate(open(src), 1):
     elif c == "+":
         a = [x.strip() for x in rest.split("|")] + ["", ""]; r = page["rows"][-1]
         r["more"].append(a[0]); r["qty"].append(a[1]); r["tm"].append(a[2])
-    elif c in "~?":
+    elif c in "~?" and t[1:2] == " ":
         r = page["rows"][-1]; r["unsure"] = (r["unsure"] + "; " if r["unsure"] else "") + rest; r["doubt"] = r["doubt"] or c == "?"
     else:
         a = [x.strip() for x in t.split("|")]
