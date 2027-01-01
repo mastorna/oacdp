@@ -62,3 +62,7 @@ Added 31 Dec 2026 (Chat 10, first sitting):
 - The repo's scripts/parts/leader_ends.py + highlight_parts.py remake them. Input is always before-qa1b, never the new ones.
 - To change a highlight: v63b.py draws check sheets (number, line and part in one colour); hand.txt is in sheet pixels;
   the repo's drawing-highlights.txt is the same in scan pixels. Edit the repo's file from now on.
+
+Added 1 Jan 2027 (home page gallery):
+- configs/: hero_dir (a folder) replaces hero_image. The folder holds the files named in the repo's src/_data/hero.yml.
+- scripts/gallery/: prepare.py makes a gallery picture from Lincoln's PNG; gallery-check.py SITE tests the gallery at 1280 and 390 px.
