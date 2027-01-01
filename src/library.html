@@ -23,6 +23,7 @@ nav: library
   </div>
   <p id="st-libcount" class="st-small" aria-live="polite"></p>
 
+  <p id="st-libnone" class="st-note" hidden>No documents of this kind for this vehicle yet. Choose “All kinds” or “All vehicles” to see more.</p>
   <div class="st-cards" id="st-lib">
     {%- for d in site.data.library %}
     <a class="st-doc" href="{{ d.href }}" data-v="{{ d.vehicles | join: ' ' }}" data-k="{{ d.kind }}">
@@ -50,6 +51,7 @@ nav: library
       d.hidden = !show; if (show) n++;
     });
     document.getElementById("st-libcount").textContent = n + " document" + (n === 1 ? "" : "s");
+    document.getElementById("st-libnone").hidden = n > 0;
   }
   document.querySelectorAll("#st-fv button").forEach(function (b) { b.addEventListener("click", function () { v = b.getAttribute("data-v"); pick("st-fv", "data-v", v); apply(); }); });
   document.querySelectorAll("#st-fk button").forEach(function (b) { b.addEventListener("click", function () { k = b.getAttribute("data-k"); pick("st-fk", "data-k", k); apply(); }); });
