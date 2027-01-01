@@ -56,3 +56,9 @@ Added 31 Dec 2026 (Chat 10, first sitting):
   trz.py zooms on a result; count.py measures old against new.
 - Order per page: halves.sh / gv.py, type the ends, applyends.py, expand.py PAGE, trace.sh PAGE, look at /tmp/bd/tr-PAGE.png.
 - v63.py PAGES draws the same colour sheet for a 1963 drawing; lineonly.py counts keys that light up only their pointer line.
+
+## QA 1b, 31 Dec (scripts/qa1b/)
+- drawings-1963/ holds the new drawings; drawings-1963/before-qa1b/ the earlier ones, which the scripts start from.
+- The repo's scripts/parts/leader_ends.py + highlight_parts.py remake them. Input is always before-qa1b, never the new ones.
+- To change a highlight: v63b.py draws check sheets (number, line and part in one colour); hand.txt is in sheet pixels;
+  the repo's drawing-highlights.txt is the same in scan pixels. Edit the repo's file from now on.
