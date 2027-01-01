@@ -43,6 +43,9 @@ eq "a second printed key travels with the row", r["ak"], ["A 48"]
 r = PartsPreview.row_for_page(row("up to Chassis No. 216 190 000"), :machine)
 eq "9-digit chassis is flagged as not compared", r["unparsed"], true
 
+eq "no misprint note", PartsPreview.row_for_page(row(nil), :machine).key?("mis"), false
+eq "misprint note beside the printed number", PartsPreview.row_for_page(row(nil, extra: { "id" => "ill56a56-9-66-19", "part_no" => "221 255 255 B" }), :machine).values_at("pn", "mis"),
+   ["221 255 255 B", "The part number is probably a misprint for 221\u00A0955\u00A0255\u00A0B."]
 r = PartsPreview.row_for_page(row("up to Engine No. 3 399 999"), :machine)
 eq "engine range flagged", [r["engine"], r["unparsed"], r["ranges"]], [true, false, [{ "f" => nil, "t" => nil }]]
 

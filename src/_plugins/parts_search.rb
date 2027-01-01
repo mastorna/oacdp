@@ -106,6 +106,10 @@ module PartsSearch
         { "slug" => ill["slug"], "label" => label, "title" => ill["title"], "rows" => p.data["rows"],
           "book" => p.data["era"] == "barndoor" ? "b" : "l" }
       end
+      # a misprint note whose line is gone would silently disappear
+      here = pages.flat_map { |p| p["rows"].map { |r| r["id"] } }.to_h { |id| [id, true] }
+      lost = PartsPreview.misprints.keys.reject { |id| here[id] || (id.start_with?("bt") && pages.none? { |p| p["book"] == "b" }) }
+      raise "data/parts/misprints.yml: no such line on the site: #{lost.join(', ')}" if lost.any?
       links = File.expand_path("../data/parts/history/links.yml", site.source)
       idx = PartsSearch.index(pages, site.data["models"] || [], File.exist?(links) ? PartsPreview.load_yaml(links)["same_part"] : {})
       pg = Jekyll::PageWithoutAFile.new(site, site.source, "parts", "search-index.json")

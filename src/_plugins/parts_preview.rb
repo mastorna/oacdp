@@ -71,6 +71,13 @@ module PartsPreview
     r["confidence"] == "readings agree" ? "agree" : "check"
   end
 
+  # Notes on probable misprints in VW's books, by row id. The value VW printed stays.
+  def misprints
+    @misprints ||= load_yaml(File.expand_path("../../data/parts/misprints.yml", __dir__)).fetch("notes")
+      # a part number stays on one line
+      .transform_values { |t| t.gsub(/(?<=\d) (?=\d|[A-Z]\b)/, "\u00A0") }
+  end
+
   # The compact row the page script uses (and Liquid renders without JS).
   def row_for_page(r, source)
     ranges = if r["chassis_ranges"]
@@ -94,8 +101,9 @@ module PartsPreview
                     [r["chassis_from"], r["chassis_to"]].compact.any? { |v| v["seq"].nil? },
       "engine" => appl.match?(/Engine\s*No/i),
       "conf" => PartsPreview.conf_of(r, source),
-      "why" => r["confidence_reasons"] || []
-    }
+      "why" => r["confidence_reasons"] || [],
+      "mis" => misprints[r["id"]]
+    }.tap { |h| h.delete("mis") if h["mis"].nil? }
   end
 
   # A traced drawing ("living drawing", docs/design/living-drawings-and-design-guide.md).
