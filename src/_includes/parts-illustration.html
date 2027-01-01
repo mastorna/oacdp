@@ -168,6 +168,7 @@
           <div><dt>Type and model</dt><dd class="pp-num" id="pp-part-tm"></dd></div>
           <div class="pp-dl-wide"><dt>Applies to (as printed)</dt><dd class="pp-num" id="pp-part-a"></dd></div>
         </dl>
+        <p class="pp-part-mis" id="pp-part-mis" hidden></p>
         <div id="pp-part-vars" hidden>
           <h3>Earlier and later versions</h3>
           <div id="pp-part-varlist"></div>
@@ -209,7 +210,7 @@
       <button type="button" class="pp-row" id="row-{{ r.id }}" data-i="{{ forloop.index0 }}" aria-pressed="false">
         <span><span class="pp-keydot pp-num{% if r.key == nil %} pp-keydot-none{% endif %}">{% if r.key == nil %}–{% else %}{{ r.key }}{% endif %}</span>{% if r.ak %}<span class="pp-akey pp-num" title="Also printed with key {{ r.ak | join: ', ' }}">/{{ r.ak | join: '/' }}</span>{% endif %}</span>
         <span class="pp-num pp-c-pn">{% if r.mk %}{{ r.mk }}{% endif %}{{ r.pn }}</span>
-        <span class="pp-c-d">{{ r.d | default: "(description not read)" | escape }}{% if r.a %}<span class="pp-c-a">{{ r.a | escape | newline_to_br }}</span>{% endif %}{% if r.conf == "check" %}<span class="pp-conf pp-conf-check">Check against the page</span>{% endif %}</span>
+        <span class="pp-c-d">{{ r.d | default: "(description not read)" | escape }}{% if r.a %}<span class="pp-c-a">{{ r.a | escape | newline_to_br }}</span>{% endif %}{% if r.mis %}<span class="pp-c-mis">{{ r.mis | escape }}</span>{% endif %}{% if r.conf == "check" %}<span class="pp-conf pp-conf-check">Check against the page</span>{% endif %}</span>
         <span class="pp-num">{{ r.q | default: "–" }}</span>
         <span class="pp-c-fit"><span class="pp-fit pp-fit-none" data-fit>–</span></span>
       </button>

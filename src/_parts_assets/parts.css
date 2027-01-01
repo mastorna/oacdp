@@ -143,6 +143,8 @@ body.pp { margin: 0; background: var(--pp-ground); color: var(--pp-ink);
 /* part card + table */
 .pp-split { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; margin-top: 32px; }
 .pp-part { flex: 1 1 380px; min-width: 0; max-width: 520px; overflow: hidden; position: sticky; top: 12px; }
+/* above the list, not beside it: a card that sticks would cover the list */
+@media (max-width: 1050px) { .pp-part { position: static; } }
 .pp-part-bar { height: 8px; background: var(--pp-red); box-shadow: inset 0 -3px 0 var(--pp-tan); }
 .pp-part-in { padding: 24px; }
 .pp-part h2 { margin: 4px 0 6px; font-size: 24px; line-height: 1.12; font-weight: 600; }
@@ -182,6 +184,8 @@ body.pp { margin: 0; background: var(--pp-ground); color: var(--pp-ink);
 .pp-row.pp-on .pp-keydot:not(.pp-keydot-none) { background: var(--pp-red); border-color: var(--pp-red); color: #fff; }
 .pp-c-d { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .pp-c-a { font-size: 14px; color: var(--pp-muted); }
+.pp-c-mis { display: block; margin-top: 4px; font-size: 14px; font-weight: 500; }
+.pp-part-mis { margin: 12px 0 0; padding: 8px 12px; border-left: 4px solid var(--pp-tan); font-size: 15px; }
 .pp-conf { align-self: flex-start; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; margin-top: 2px; }
 .pp-conf-check { background: var(--pp-tan); color: #000; }
 .pp-fit { display: inline-block; font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 999px; color: #000; }

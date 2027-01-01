@@ -575,6 +575,8 @@
     $("pp-part-q").textContent = r.q || "–";
     $("pp-part-tm").textContent = r.tm || "–";
     $("pp-part-a").textContent = r.a || "No limit printed";
+    $("pp-part-mis").textContent = r.mis || "";
+    $("pp-part-mis").hidden = !r.mis;
     // only where the groups were checked by hand (the brakes): the machine's groups mix different parts
     var vars = data.rows.map(function (x, j) { return [x, j]; }).filter(function (xj) { return data.history && r.pos && xj[0].pos === r.pos && xj[1] !== i; });
     var vl = $("pp-part-varlist");
