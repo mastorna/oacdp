@@ -18,10 +18,18 @@ nav: home
         <a class="st-btn" href="library.html">Browse the library</a>
       </div>
     </div>
-    {%- if site.data.parts_totals.hero %}
-    <figure class="st-hero-pic" style="margin: 0">
-      <img src="{{ site.data.parts_totals.hero }}" width="1584" height="1016" alt="Cutaway picture of a VW De Luxe Station Wagon with its doors open, showing the seats inside">
-      <figcaption class="st-small">Picture: VW De Luxe Station Wagon, from a VW sales brochure.</figcaption>
+    {%- assign pics = site.data.hero_shown -%}
+    {%- if pics and pics.size > 0 %}
+    <figure class="st-hero-pic" id="st-hero-pic" style="margin: 0">
+      <div class="st-hero-frame">
+        {%- comment -%} In noscript so that browsers with JavaScript don't also load the first picture when the gallery starts on another. {%- endcomment -%}
+        <noscript><img src="{{ pics[0].src }}" width="{{ pics[0].width }}" height="{{ pics[0].height }}" alt="{{ pics[0].alt | escape }}"></noscript>
+      </div>
+      <div class="st-hero-foot">
+        <figcaption class="st-small">Picture: <span>{{ pics[0].caption | escape }}</span></figcaption>
+      </div>
+      <script type="application/json" id="st-hero-list">{{ pics | jsonify | replace: "<", "\u003c" }}</script>
+      <script src="assets/hero-gallery.js"></script>
     </figure>
     {%- endif %}
   </div>
