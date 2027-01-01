@@ -14,6 +14,7 @@
 #   3. No "About this data" box.
 #   4. No notes about AI or machine reading, except on the pages that tell
 #      that story (how-built.html) and credit it (thanks.html).
+#      how-built.html says "machine learning" and names no product (1 Jan 2027).
 #   5. No "Checked by a person" label (nor "not yet checked by a person"): only a
 #      row still in doubt has one, "Check against the page". Looked for in the
 #      page scripts too, which write part of the text.
@@ -50,6 +51,7 @@ files.each do |f|
   body = html.gsub(%r{<(script|style)\b.*?</\1>|<!--.*?-->}m, " ")
   WORDS.each { |what, pat| breaks[what] << name if body.match?(pat) }
   breaks["AI or machine-reading note"] << name if !STORY.include?(name) && body.gsub(/<[^>]+>/, " ").match?(MACHINE)
+  breaks["AI or product name on how-built.html"] << name if name == "how-built.html" && body.match?(/\bAI\b|\bClaude\b/)
 end
 Dir[File.join(root, "**/assets/*.js")].sort.each do |f|
   breaks["\"checked by a person\" label"] << f.delete_prefix("#{root.chomp('/')}/") if File.read(f, encoding: "utf-8").match?(PERSON)
