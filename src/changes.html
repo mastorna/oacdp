@@ -1,0 +1,97 @@
+---
+title: What VW changed on the bus
+layout: site
+nav: parts
+description: "Changes VW made to the split-window bus from 1950 to 1967, by date and chassis number, from VW's own Progressive Refinements books."
+---
+{%- assign R = site.data.refinements %}
+<section class="st-wrap st-section st-changes">
+  <h1>What VW changed</h1>
+  <p class="st-lede">VW kept improving the bus while it was being built. These are {{ R.total }} changes from 1950 to 1967, from VW’s own <a href="progref4061.html">Progressive Refinements</a> books, by date and chassis number.</p>
+  <p class="st-muted">So far: {% for s in R.sections %}{{ s.title | downcase }}{% unless forloop.last %}{% if forloop.rindex == 2 %}, and {% else %}, {% endif %}{% endunless %}{% endfor %}. The engine, electrics and body will follow.</p>
+  <p id="ch-bus" class="st-note" hidden></p>
+  <div class="st-filters" role="group" aria-label="Part of the bus">
+    <button type="button" class="st-filter" data-sec="" aria-pressed="true">All</button>
+    {%- for s in R.sections %}
+    <button type="button" class="st-filter" data-sec="{{ s.id }}" aria-pressed="false">{{ s.title }} ({{ s.count }})</button>
+    {%- endfor %}
+  </div>
+  <div class="st-filters" id="ch-fit" role="group" aria-label="Your bus" hidden>
+    <button type="button" class="st-filter" data-fit="" aria-pressed="true">Every bus</button>
+    <button type="button" class="st-filter" data-fit="on" aria-pressed="false">Made before my bus</button>
+    <button type="button" class="st-filter" data-fit="after" aria-pressed="false">Made after my bus</button>
+  </div>
+  <label class="ch-find">Find a word <input id="ch-q" type="search" placeholder="e.g. shock absorber" autocomplete="off"></label>
+  <p id="ch-count" class="st-small" aria-live="polite">{{ R.total }} changes</p>
+  {%- for y in R.years %}
+  <section class="ch-year" aria-labelledby="y{{ y.year }}">
+    <h2 id="y{{ y.year }}">{{ y.year }}</h2>
+    <ul>
+      {%- for e in y.entries %}
+      <li id="{{ e.id }}" data-sec="{{ e.sec }}"{% if e.from %} data-from="{{ e.from }}"{% endif %}{% if e.every %} data-every="{{ e.every }}"{% endif %}{% if e.to %} data-to="{{ e.to }}"{% endif %}>
+        <h3>{{ e.heading | escape }}</h3>
+        {%- for w in e.when %}
+        <p class="ch-when">{{ w | escape }}</p>
+        {%- endfor %}
+        <ul class="ch-text">
+          {%- for t in e.text %}
+          <li>{% if t contains "Now: " %}<b>Now:</b> {{ t | remove_first: "Now: " | escape }}{% elsif t contains "Formerly: " %}<b>Before:</b> {{ t | remove_first: "Formerly: " | escape }}{% else %}{{ t | escape }}{% endif %}</li>
+          {%- endfor %}
+        </ul>
+        {%- if e.note %}
+        <p class="st-small">{{ e.note | escape }}</p>
+        {%- endif %}
+        <p class="ch-src"><a href="{{ e.link }}">Page {{ e.page }} in the book</a>{% for p in e.parts %} <a href="{{ p.href }}">Part {{ p.pn }}</a>{% endfor %}</p>
+      </li>
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endfor %}
+  <p id="ch-none" class="st-note" hidden>Nothing matches. Try another word, or choose “All”.</p>
+</section>
+<script>
+(function () {
+  "use strict";
+  var $ = function (i) { return document.getElementById(i); }, items = [].slice.call(document.querySelectorAll(".ch-year > ul > li"));
+  var G = window.OACDPGarage, bus = G && G.active && G.active(G.load()), sec = "", fit = "", mine = null;
+  // a chassis number's place in the order they were built (as in parts_history.rb)
+  function order(t) {
+    var m; t = String(t || "").replace(/[\s.]/g, "").replace(/[–—~]/g, "-");
+    if ((m = /^20-?(\d{6})$/.exec(t)) || (m = /^20-(\d{4,6})$/.exec(t))) return +m[1];
+    if (/^\d{4,7}$/.test(t)) return +t;
+    if ((m = /^2[1-8]([5-8])(\d{6})$/.exec(t))) return m[1] * 1e7 + +m[2];
+    return null;
+  }
+  if (bus && bus.chassis) {
+    mine = order(bus.chassis);
+    var n = $("ch-bus"); n.hidden = false;
+    n.textContent = mine === null ? "We can’t read the chassis number of " + (bus.name || "your bus") + " (" + bus.chassis + "), so nothing is compared with it." :
+      "Compared with " + (bus.name || "your bus") + ", chassis " + bus.chassis + ". Changes made before it was built should be on it, unless VW changed the part again or someone has swapped it since.";
+    if (mine !== null) $("ch-fit").hidden = false;
+  }
+  items.forEach(function (li) {
+    li._t = li.textContent.toLowerCase();
+    var f = li.getAttribute("data-from"), to = li.getAttribute("data-to"), every = li.getAttribute("data-every");
+    if (mine === null || !f) return;
+    li._f = to && mine > +to ? "past" : mine >= +f ? "on" : "after";
+    var b = document.createElement("span"); b.className = "ch-badge ch-" + li._f;
+    b.textContent = li._f === "on" ? (every && mine >= +every ? "Before your bus" : "Before your bus, not on all") : li._f === "past" ? "Ended before your bus" : "After your bus";
+    li.insertBefore(b, li.firstChild);
+  });
+  function show() {
+    var q = $("ch-q").value.trim().toLowerCase().split(/\s+/).filter(Boolean), n = 0;
+    items.forEach(function (li) {
+      var ok = (!sec || li.getAttribute("data-sec") === sec) && (!fit || li._f === fit) && q.every(function (w) { return li._t.indexOf(w) >= 0; });
+      li.hidden = !ok; if (ok) n++;
+    });
+    [].forEach.call(document.querySelectorAll(".ch-year"), function (y) { y.hidden = !y.querySelector(":scope > ul > li:not([hidden])"); });
+    $("ch-count").textContent = n + (n === 1 ? " change" : " changes"); $("ch-none").hidden = n > 0;
+  }
+  function pick(attr, set) {
+    var bs = [].slice.call(document.querySelectorAll("button[" + attr + "]"));
+    bs.forEach(function (b) { b.addEventListener("click", function () { set(b.getAttribute(attr)); bs.forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); show(); }); });
+  }
+  pick("data-sec", function (v) { sec = v; }); pick("data-fit", function (v) { fit = v; });
+  $("ch-q").addEventListener("input", show);
+})();
+</script>

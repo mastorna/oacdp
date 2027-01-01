@@ -291,3 +291,24 @@ body.st { margin: 0; background: #FAFAF8; color: #111111; font: 16px/1.5 Jost, F
 .st-shops li:first-child { border-top: 0; padding-top: 0; }
 .st-shops a { font-size: 19px; font-weight: 600; margin-right: 6px; }
 .st-shops li > span:last-child { display: block; color: #3E4243; }
+
+/* What VW changed (changes.html) */
+.st-changes h1 { font-size: clamp(34px, 4.5vw, 46px); margin-bottom: 14px; }
+.st-changes > .st-lede, .st-changes > .st-muted, .st-changes > .st-note { max-width: 720px; }
+.st-changes > .st-muted { margin: 0 0 20px; }
+.st-changes .st-filters { margin: 8px 0 12px; }
+.ch-find { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 15px; max-width: 360px; margin: 14px 0 12px; }
+.ch-find input { font: inherit; font-size: 16px; font-weight: 400; height: 46px; padding: 0 12px; border: 1.5px solid #111111; border-radius: 10px; background: #FFFFFF; }
+.ch-year { border-top: 3px solid #111111; margin-top: 28px; padding-top: 14px; }
+.ch-year h2 { font-size: 26px; margin-bottom: 6px; }
+.ch-year > ul { list-style: none; margin: 0; padding: 0; }
+.ch-year > ul > li { padding: 16px 0; border-top: 1px solid #E4E6E6; max-width: 720px; }
+.ch-year > ul > li:first-child { border-top: 0; }
+.ch-year h3 { font-size: 18px; margin: 0 0 2px; }
+.ch-when { margin: 0; color: #3E4243; font-variant-numeric: tabular-nums; }
+.ch-text { list-style: none; margin: 8px 0; padding: 0; line-height: 1.55; }
+.ch-src { margin: 6px 0 0; font-size: 15px; display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.ch-src a { text-underline-offset: 3px; padding: 4px 0; }
+.ch-badge { float: right; margin: 0 0 6px 12px; font-size: 13px; font-weight: 600; padding: 3px 10px; border-radius: 999px; border: 1px solid #CFD3D4; }
+.ch-on { background: #E9ECCB; border-color: #B9C06E; }
+.st-changes [hidden] { display: none !important; }

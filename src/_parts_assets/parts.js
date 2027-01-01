@@ -666,16 +666,17 @@
     return v.barn ? null : { cls: "info", msg: "No chassis limit printed" };
   }
   // "What changed": from VW's Progressive Refinements (data/parts/history/changes.yml)
+  function firm(n) { return n.replace(/ /g, "\u00a0").replace("-", "\u2011"); } // stays on one line
   function changesBlock(c) {
     var box = el("div", "pp-chg"), ul = el("ul");
     box.appendChild(el("p", "pp-chg-h", "What changed"));
-    if (c.since) box.appendChild(el("p", "pp-chg-when pp-num", c.since.date + ", from chassis " + c.since.chassis));
+    if (c.since) box.appendChild(el("p", "pp-chg-when pp-num", c.since.date + ", from chassis " + firm(c.since.chassis)));
     if (c.note) box.appendChild(el("p", "pp-chg-note", c.note));
     c.changes.forEach(function (x) {
       var li = el("li");
-      li.appendChild(el("b", null, x.what + ": "));
+      if (x.what) li.appendChild(el("b", null, x.what + ": "));
       li.appendChild(document.createTextNode(x.now + (x.was ? ", was " + x.was : "") + " "));
-      if (x.date) li.appendChild(el("span", "pp-chg-date pp-num", x.date + ", from chassis " + x.chassis + " "));
+      if (x.date) li.appendChild(el("span", "pp-chg-date pp-num", x.date + ", from chassis " + firm(x.chassis) + " "));
       var a = el("a", "pp-chg-src", "(pg " + x.page.replace(" ", "") + ")");
       a.href = "../" + x.link;
       a.setAttribute("aria-label", "pg " + x.page.replace(" ", "") + ", Progressive Refinements");
@@ -690,7 +691,7 @@
     box.hidden = false;
     var c = chassis && chassis.seq !== undefined ? chassis : null, vs = H.versions;
     var fits = c ? vs.filter(function (v) { var f = hist2Fit(v, c); return f && f.cls === "yes"; }).length : 0;
-    $("pp-hist-intro").textContent = (vs.length === 1 ? "VW kept the same number in both books. " : "The numbers VW's parts books list for this part. Where a limit is printed, the earliest comes first. ") +
+    $("pp-hist-intro").textContent = (vs.length === 1 ? (H.told ? "The parts list gives one number for this part. " : "VW kept the same number in both books. ") : "The numbers VW's parts books list for this part. Where a limit is printed, the earliest comes first. ") +
       (vs.length === 1 ? "" : c ? (fits === 1 ? "The one whose printed limit includes your chassis number is marked." : fits ? "Those whose printed limits include your chassis number are marked." :
         "No printed limit includes your chassis number, so the books don't say which one fits.") :
         chassis && chassis.nine ? "9-digit chassis numbers (1964 on) aren't compared yet." : "");
