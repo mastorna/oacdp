@@ -66,3 +66,6 @@ Added 31 Dec 2026 (Chat 10, first sitting):
 Added 1 Jan 2027 (home page gallery):
 - configs/: hero_dir (a folder) replaces hero_image. The folder holds the files named in the repo's src/_data/hero.yml.
 - scripts/gallery/: prepare.py makes a gallery picture from Lincoln's PNG; gallery-check.py SITE tests the gallery at 1280 and 390 px.
+
+Added 1 Jan 2027 (fit answers, scripts/fit/; chassis numbers' last digits changed):
+- rows.py collects every parts line of the built site into rows.json; try.js runs 16 buses over them; rev.js BUS why|tm|diff groups the answers by reason, by wording, or by what changed; sample.js draws random answers to judge by hand; fitpage.py walks through Your bus and the brakes page at 1280 and 390 px.
