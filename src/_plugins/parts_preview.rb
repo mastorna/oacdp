@@ -451,16 +451,19 @@ module PartsPreview
       Dir[File.join(site.source, "_parts_assets", "*")].each do |f|
         site.static_files << CopiedFile.new(site, f, File.join("parts", "assets", File.basename(f)))
       end
-      # homepage data: one entry per main group, totals, and the hero picture (kept out of git)
+      # homepage data: one entry per main group, totals, and the gallery pictures (kept out of git)
       site.data["parts_groups"] = groups.map do |g|
         s = summaries.select { |x| x["group"] == g["id"] }
         { "id" => g["id"], "title" => g["title"], "ills" => s.length, "rows" => s.sum { |x| x["rows"] } }
       end.select { |g| g["ills"].positive? && g["id"] =~ /\A\d\z/ }.sort_by { |g| g["id"] == "0" ? 10 : g["id"].to_i }
       totals = { "rows" => (summaries + unmatched).sum { |s| s["rows"] }.to_s.reverse.scan(/\d{1,3}/).join(",").reverse }
-      hero = cfg["hero_image"] && File.expand_path(cfg["hero_image"], repo)
-      if hero && File.exist?(hero)
-        site.static_files << CopiedFile.new(site, hero, "assets/hero/hero#{File.extname(hero)}")
-        totals["hero"] = "assets/hero/hero#{File.extname(hero)}"
+      # the gallery's texts are in _data/hero.yml; only pictures that are really there are shown
+      hero_dir = cfg["hero_dir"] && File.expand_path(cfg["hero_dir"], repo)
+      site.data["hero_shown"] = (site.data["hero"] || []).filter_map do |h|
+        file = hero_dir && File.join(hero_dir, h["file"])
+        next unless file && File.exist?(file)
+        site.static_files << CopiedFile.new(site, file, "assets/hero/#{h["file"]}")
+        h.slice("width", "height", "alt", "caption").merge("src" => "assets/hero/#{h["file"]}")
       end
       site.data["parts_totals"] = totals
       book = []

@@ -199,8 +199,10 @@ things kept **outside git**, set under `parts_preview_paths` in
 `_config.yml`:
 
 * `work_dir`: the page images (`page-NNN.png`);
-* `hero_image`: the home page picture (its rights are not yet confirmed,
-  so it stays out of the repository).
+* `hero_dir`: the folder with the home page gallery's pictures (their rights
+  are not yet confirmed, so they stay out of the repository). The order, alt
+  texts and captions are in `src/_data/hero.yml`; to add a picture, put it in
+  the folder and add an entry there.
 
 When any of them is missing the site still builds; the pages just go
 without that part. To try the build with other folders, layer a small
