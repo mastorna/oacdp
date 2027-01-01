@@ -70,7 +70,6 @@
         if (late) out.year = 1960 + +s[0] - (out.month >= 8 ? 1 : 0);              // model year 1965 = August 1964 to July 1965
         else if (+s >= 1000000) out.year = +s < AUG63 || out.month >= 8 ? 1963 : 1964;
       }
-      if (late || +s >= AUG63) out.engineByChassis = true;                         // the 1500 question no longer matters for the limits
     }
     return out;
   }

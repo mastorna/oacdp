@@ -24,13 +24,14 @@
     <div class="pp-band-text">
       <span class="pp-eyebrow">Your bus</span>
       <span class="pp-band-title">{{ page.edition }}</span>
-      <span class="pp-band-help">The chassis number is on the M-plate in the cab and stamped in the engine bay.</span>
+      <span class="pp-band-help">The chassis number is stamped in the engine bay and, from October 1958, on the M-plate behind the front passenger’s seat.</span>
     </div>
     <label class="pp-field">
       <span>Chassis number</span>
       <input id="pp-chassis" class="pp-num" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 20-100 000">
     </label>
     <span id="pp-chassis-msg" class="pp-fit pp-fit-info" aria-live="polite">Enter a chassis number to see which parts fit</span>
+    <div class="pp-ask" id="pp-ask" hidden></div>
   </div>
 </section>
 {%- endcapture %}
@@ -68,6 +69,8 @@
 {%- if page.parts_json %}
 <script type="application/json" id="pp-data">{{ page.parts_json }}</script>
 {%- endif %}
+<script src="../assets/plate.js"></script>
+<script src="../assets/fit.js"></script>
 <script src="assets/parts.js"></script>
 {%- if page.parts_kind == "search" %}
 <script src="assets/search.js"></script>

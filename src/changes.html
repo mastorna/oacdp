@@ -58,8 +58,8 @@ description: "Changes VW made to the split-window bus from 1950 to 1967, by date
   function order(t) {
     var m; t = String(t || "").replace(/[\s.]/g, "").replace(/[–—~]/g, "-");
     if ((m = /^20-?(\d{6})$/.exec(t)) || (m = /^20-(\d{4,6})$/.exec(t))) return +m[1];
+    if ((m = /^(?:2[1-8])?([5-8])(\d{6})$/.exec(t))) return m[1] * 1e7 + +m[2];
     if (/^\d{4,7}$/.test(t)) return +t;
-    if ((m = /^2[1-8]([5-8])(\d{6})$/.exec(t))) return m[1] * 1e7 + +m[2];
     return null;
   }
   if (bus && bus.chassis) {

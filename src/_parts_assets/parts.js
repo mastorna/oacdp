@@ -16,31 +16,15 @@
     return null;
   }
 
-  /* ---- chassis numbers: same rule as scripts/parts/lib/parts.rb ----------------
-     "20-NNN NNN" and plain 6/7-digit serials are one ascending sequence:
-     seq = the digits after "20-", or the 6/7-digit number. */
+  /* ---- does a part fit? The rules are in src/assets/fit.js, for all pages ---------- */
+  var F = window.OACDPFit;
   function parseChassis(s) {
-    if (!s) return { empty: true };
-    var t = String(s).replace(/\s/g, "").replace(/[–—]/g, "-");
-    var m = t.match(/^20-?(\d{6})$/);
-    if (m) return { seq: parseInt(m[1], 10) };
-    m = t.match(/^(\d{6,7})$/);
-    if (m) return { seq: parseInt(m[1], 10) };
-    if (/^\d{9}$/.test(t)) return { nine: true };
-    return { bad: true };
+    if (!String(s || "").trim()) return { empty: true };
+    var n = F.order(s);
+    return n === null ? { bad: true } : { seq: n };
   }
-  function fitOf(row, c) {
-    if (!c || c.seq === undefined) return null;
-    if (row.types) return { cls: "info", msg: "By type: see the part" };
-    if (row.unparsed) return { cls: "info", msg: "Check the printed range" };
-    var bounded = row.ranges.filter(function (r) { return r.f !== null || r.t !== null; });
-    if (!bounded.length) {
-      if (row.engine) return { cls: "info", msg: "Check: by engine number" };
-      return { cls: "yes", msg: "Fits (no chassis limit)" };
-    }
-    var ok = bounded.some(function (r) { return (r.f === null || c.seq >= r.f) && (r.t === null || c.seq <= r.t); });
-    return ok ? { cls: "yes", msg: "Fits your bus" } : { cls: "no", msg: "Not for your bus" };
-  }
+  var me = null;                              // what is known about the bus shown (F.bus)
+  function fitAt(i) { return me ? F.row(data.rows, i, me) : null; }
 
   var data = null;
   var dataEl = $("pp-data");
@@ -53,14 +37,20 @@
     node.className = "pp-fit pp-fit-" + (f ? f.cls : "none");
     node.textContent = f ? f.msg : (empty || "–");
   }
+  // The saved bus counts while the field still shows its chassis number; another
+  // number typed over it is a bus we know nothing else about.
+  function savedBus() {
+    var G = window.OACDPGarage, b = G && G.active(), n = b && b.chassis ? F.order(b.chassis) : null;
+    return n !== null && chassisIn && F.order(chassisIn.value) === n ? b : null;
+  }
   function applyChassis() {
-    var c = parseChassis(chassisIn ? chassisIn.value : "");
+    var c = parseChassis(chassisIn ? chassisIn.value : ""), b = savedBus();
     chassis = c;
+    me = c.seq === undefined ? null : F.bus(b ? { chassis: chassisIn.value, model: b.model, plate: b.plate, e15: b.e15 } : { chassis: chassisIn.value, e15: typed15 });
     if (chassisMsg) {
       if (c.empty) setBadge(chassisMsg, { cls: "info", msg: "Enter a chassis number to see which parts fit" });
-      else if (c.nine) setBadge(chassisMsg, { cls: "info", msg: "9-digit chassis numbers (1964 on) are not compared yet" });
-      else if (c.bad) setBadge(chassisMsg, { cls: "info", msg: "Use 20-NNN NNN or a 6- or 7-digit number" });
-      else setBadge(chassisMsg, { cls: "yes", msg: "Showing fit for chassis " + chassisIn.value.trim() });
+      else if (c.bad) setBadge(chassisMsg, { cls: "info", msg: "Use 20-NNN NNN, or a number with 6, 7 or 9 digits" });
+      else setBadge(chassisMsg, { cls: "yes", msg: "Showing fit for " + (b ? (b.name || "your bus") + (me.model ? ", model " + me.model : "") + ", chassis " : "chassis ") + chassisIn.value.trim() });
       // Barndoors run up to chassis 20-117 901; from 20-117 902 the book is the 1955–67 one
       var barndoor = c.seq !== undefined && c.seq <= 117901, era = (data && data.era) || (document.body.getAttribute("data-era") || "");
       if (c.seq !== undefined && era && (barndoor ? era !== "barndoor" : era === "barndoor")) {
@@ -71,16 +61,45 @@
         go.textContent = barndoor ? "See Barndoor parts" : "See 1955–67 parts";
         chassisMsg.appendChild(go);
       } else if (era === "barndoor" && c.seq !== undefined) {
-        setBadge(chassisMsg, { cls: "info", msg: "Barndoor parts are listed by type (the M-plate's 211, 221 …), shown on each part" });
+        if (!me.model) setBadge(chassisMsg, { cls: "info", msg: "Barndoor parts are listed by type (Delivery Van, Micro Bus …), shown on each part" });
       }
     }
+    askBand(b);
     if (data) {
       var rows = document.querySelectorAll(".pp-row[data-i]");
       for (var i = 0; i < rows.length; i++) {
         var badge = rows[i].querySelector("[data-fit]");
-        if (badge) setBadge(badge, fitOf(data.rows[+rows[i].getAttribute("data-i")], c));
+        if (badge) setBadge(badge, fitAt(+rows[i].getAttribute("data-i")));
       }
       if (selected !== null) renderCard(selected);
+    }
+  }
+  /* What is still missing to answer "Depends": the model, or whether it was built with the 1500 */
+  var typed15 = "", askBox = $("pp-ask");
+  function askBand(b) {
+    if (!askBox) return;
+    askBox.textContent = "";
+    var later = document.body.getAttribute("data-era") !== "barndoor", ask = me && later && F.askEngine(me), noModel = me && !me.model && !me.other;
+    askBox.hidden = !ask && !noModel;
+    if (ask) {
+      var q = el("div", "pp-ask-q"), ans = b ? b.e15 || "" : typed15;
+      q.setAttribute("role", "group"); q.setAttribute("aria-label", "Was your bus built with the 1500 engine?");
+      q.appendChild(el("span", null, "Did it leave the factory with the 1500 engine? VW built both then."));
+      [["yes", "Yes"], ["no", "No"], ["", "Don't know"]].forEach(function (o) {
+        var btn = el("button", "pp-ask-btn", o[1]); btn.type = "button"; btn.setAttribute("aria-pressed", ans === o[0] ? "true" : "false");
+        btn.addEventListener("click", function () {
+          if (b) { var G = window.OACDPGarage, g = G.load(); g.buses.forEach(function (x) { if (x.id === b.id) x.e15 = o[0]; }); G.save(g); } else typed15 = o[0];
+          applyChassis();
+          var again = askBox.querySelectorAll(".pp-ask-btn")[["yes", "no", ""].indexOf(o[0])]; if (again) again.focus();
+        });
+        q.appendChild(btn);
+      });
+      askBox.appendChild(q);
+    }
+    if (noModel) {
+      var p = el("p", "pp-ask-more"), a = el("a", null, b ? "Add the model or M-plate to " + (b.name || "your bus") : "Save your bus with its model or M-plate");
+      a.href = "../your-bus.html" + (b ? "#edit-" + b.id : ""); p.appendChild(a); p.appendChild(document.createTextNode(" for more exact answers."));
+      askBox.appendChild(p);
     }
   }
   if (chassisIn) {
@@ -89,7 +108,7 @@
     var bus = window.OACDPGarage && window.OACDPGarage.active();
     if (bus && bus.chassis) saved = bus.chassis;
     if (saved) chassisIn.value = saved;
-    chassisIn.addEventListener("input", function () { store("pp-chassis", chassisIn.value); applyChassis(); });
+    chassisIn.addEventListener("input", function () { typed15 = ""; store("pp-chassis", chassisIn.value); applyChassis(); });
   }
 
   /* ---- illustration page: stage --------------------------------------------------- */
@@ -568,7 +587,8 @@
     $("pp-part-pn").textContent = (r.mk || "") + (r.pn || "");
     var badges = $("pp-part-badges");
     badges.textContent = "";
-    var f = fitOf(r, chassis);
+    var f = fitAt(i), why = $("pp-part-why");
+    why.textContent = f ? f.why : ""; why.hidden = !(f && f.why);
     if (f) { var fb = el("span"); setBadge(fb, f); badges.appendChild(fb); }
     (r.oc || []).forEach(function (o) { badges.appendChild(el("span", "pp-fit pp-fit-info", "Option " + o)); });
     if (r.conf === "check") badges.appendChild(el("span", "pp-conf pp-conf-check", "Check against the page"));
@@ -589,7 +609,7 @@
       left.appendChild(b);
       left.appendChild(el("div", "pp-muted", (x.d || "") + (x.a ? ". " + x.a.replace(/\n/g, "; ") : "")));
       row.appendChild(left);
-      var vf = fitOf(x, chassis);
+      var vf = fitAt(xj[1]);
       if (vf) { var vb = el("span"); setBadge(vb, vf); row.appendChild(vb); }
       vl.appendChild(row);
     });
@@ -610,13 +630,18 @@
      Bildtafel 20) from scripts/parts/history.rb, with VW's Progressive Refinements;
      every other drawing from src/_plugins/parts_history.rb (data.hist). ---- */
   var BOOKS = { "5054": "1950–54 book", "5867": "1958–67 book", "1963": "August 1963 book" };
+  // A version that is a line on this page gets that line's own answer
+  function lineFit(j) {
+    var f = fitAt(j);
+    return f && (f.cls === "no" ? null : f.cls === "yes" && /no limit/.test(f.msg) ? { cls: "info", msg: "No chassis limit printed" } : f);
+  }
   function histFit(v, c) {
     if (!c || c.seq === undefined) return null;
     var rs = [];
     v.sources.forEach(function (s) { (s.ranges || []).forEach(function (x) { rs.push(x); }); });
     var bounded = rs.filter(function (x) { return x.fs !== null && x.fs !== undefined || x.ts !== null && x.ts !== undefined; });
     if (v.only_5054 && !bounded.length) return null; // its "when" line says so
-    if (rs.some(function (x) { return x.f9; }) && !bounded.length) return { cls: "info", msg: "Check: 9-digit range" };
+    if (rs.some(function (x) { return x.f9; }) && !bounded.length) return { cls: "info", msg: "Check the printed range" };
     if (!bounded.length) return { cls: "info", msg: "No chassis limit printed" };
     var ok = bounded.some(function (x) {
       var f = x.fs === undefined ? null : x.fs, t = x.ts === undefined ? null : x.ts;
@@ -689,14 +714,15 @@
     if (c.check) { var k = el("p", "pp-chg-check"); k.appendChild(el("b", null, "Check first: ")); k.appendChild(document.createTextNode(c.check)); box.appendChild(k); }
     return box;
   }
+  function rowIn(ids) { for (var j = 0; j < data.rows.length; j++) if (ids.indexOf(data.rows[j].id) >= 0) return j; return -1; }
   function renderHist2(r, H, box) {
     box.hidden = false;
     var c = chassis && chassis.seq !== undefined ? chassis : null, vs = H.versions;
-    var fits = c ? vs.filter(function (v) { var f = hist2Fit(v, c); return f && f.cls === "yes"; }).length : 0;
+    var fits = c ? vs.filter(function (v) { var j = rowIn(v.s.map(function (s) { return s.id; })), f = j >= 0 && data.era !== "barndoor" ? lineFit(j) : hist2Fit(v, c); return f && f.cls === "yes"; }).length : 0;
     $("pp-hist-intro").textContent = (vs.length === 1 ? (H.told ? "The parts list gives one number for this part. " : "VW kept the same number in both books. ") : "The numbers VW's parts books list for this part. Where a limit is printed, the earliest comes first. ") +
       (vs.length === 1 ? "" : c ? (fits === 1 ? "The one whose printed limit includes your chassis number is marked." : fits ? "Those whose printed limits include your chassis number are marked." :
         "No printed limit includes your chassis number, so the books don't say which one fits.") :
-        chassis && chassis.nine ? "9-digit chassis numbers (1964 on) aren't compared yet." : "");
+        "");
     $("pp-hist-addbus").hidden = !!c || vs.length === 1;
     $("pp-hist-foot").textContent = $("pp-hist-foot").getAttribute(H.told ? "data-told" : "data-books");
     $("pp-hist-notes").textContent = "";
@@ -713,7 +739,7 @@
       head.appendChild(pn);
       head.appendChild(el("span", "pp-hist-d", v.d || ""));
       if (mine) head.appendChild(el("span", "pp-fit pp-fit-info", "This row"));
-      var f = hist2Fit(v, c);
+      var f = here >= 0 && data.era !== "barndoor" ? c && lineFit(here) : hist2Fit(v, c);
       if (f) { var fb = el("span"); setBadge(fb, f); head.appendChild(fb); }
       if (f && f.cls === "yes") li.classList.add("pp-hist-fits");
       li.appendChild(head);
@@ -757,15 +783,17 @@
     box.hidden = false;
     var c = chassis && chassis.seq !== undefined ? chassis : null;
     var intro = $("pp-hist-intro"), add = $("pp-hist-addbus");
-    var fits = c ? P.versions.filter(function (v) { var f = histFit(v, c); return f && f.cls === "yes"; }) : [];
+    var fits = c ? P.versions.filter(function (v) {
+      for (var j = 0; j < data.rows.length; j++) if (data.rows[j].pnn === v.pnn && data.rows[j].pos === r.pos) break;
+      var f = j < data.rows.length && data.era !== "barndoor" ? lineFit(j) : histFit(v, c); return f && f.cls === "yes";
+    }) : [];
     if (c) {
       intro.textContent = "Every version listed for this place on the bus, earliest first. " +
         (fits.length ? "The one whose printed range includes your chassis number is marked." :
           "None has a printed range that includes your chassis number, so the books don't say which one fits.");
       add.hidden = true;
     } else {
-      intro.textContent = "Every version listed for this place on the bus, earliest first, with the changes VW recorded in between." +
-        (chassis && chassis.nine ? " 9-digit chassis numbers (1964 on) aren't compared yet." : "");
+      intro.textContent = "Every version listed for this place on the bus, earliest first, with the changes VW recorded in between.";
       add.hidden = false;
     }
     var list = $("pp-hist-list");
@@ -781,7 +809,7 @@
       head.appendChild(pn);
       head.appendChild(el("span", "pp-hist-d", v.d || ""));
       if (r.pnn === v.pnn) head.appendChild(el("span", "pp-fit pp-fit-info", "This row"));
-      var f = histFit(v, c);
+      var f = here >= 0 && data.era !== "barndoor" ? c && lineFit(here) : histFit(v, c);
       if (f) { var fb = el("span"); setBadge(fb, f); head.appendChild(fb); }
       if (f && f.cls === "yes") li.classList.add("pp-hist-fits");
       li.appendChild(head);
