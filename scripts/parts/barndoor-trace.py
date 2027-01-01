@@ -19,7 +19,8 @@ ends there too; the others are marked at the end of their leader. `on_bus: true`
 (parts drawn inside a whole bus) allows this for small separate parts only, and
 `no_shape` lists keys to mark at the leader's end only. `shapes` (key: [[x, y], ...])
 gives a key the whole outline at a point, for a washer or bearing where the leader's end
-finds only the hole. `erase` ([x0, y0, x1, y1]) blanks creases and stains with no drawing
+finds only the hole. `enlarge: N` traces a small scan N times larger, so that its nuts and
+washers aren't taken for grain. `erase` ([x0, y0, x1, y1]) blanks creases and stains with no drawing
 in them, `dark: N` counts only pixels darker than N as ink (150 unless set; folds are
 paler than print), and `keep_edges: true` keeps print that touches the paper's edge. The scan's grey background is
 evened out before tracing; the original is never changed.
@@ -96,6 +97,12 @@ for n, spec in sorted(rings.items()):
     if not src:
         sys.exit(f"no scan for page {n} in {scans}")
     g = cv2.imread(src)[:, :, 0].copy() if spec.get("ink") == "blue" else cv2.imread(src, 0)
+    big = spec.get("enlarge", 1)
+    if big > 1:  # a small scan: trace it larger, so nuts and washers aren't taken for grain
+        g = cv2.resize(g, None, fx=big, fy=big, interpolation=cv2.INTER_CUBIC)
+        up = lambda p: [v * big if isinstance(v, int) else v for v in p]
+        spec = {**spec, **{f: [up(p) for p in spec[f]] for f in ("labels", "drop", "erase") if f in spec},
+                **{f: {k: [up(p) for p in pts] for k, pts in spec[f].items()} for f in ("ends", "shapes") if f in spec}}
     bg = cv2.resize(cv2.GaussianBlur(cv2.resize(g, None, fx=.25, fy=.25), (0, 0), 12), (g.shape[1], g.shape[0]))
     norm = cv2.divide(g, bg, scale=255)
     bw = np.where(norm < spec.get("dark", 150), 0, 255).astype("uint8")
@@ -119,6 +126,11 @@ for n, spec in sorted(rings.items()):
     res = T.trace(tmp, n, {"none"}, tm, 0, tune)
     os.remove(tmp)
     res.pop("review", None)
+    if big > 1:
+        # what is written is in the original scan's pixels
+        fr = res["frame"]
+        res["img_px"] = [v // big for v in res["img_px"]]
+        fr["crop"], fr["scale"] = [v / big for v in fr["crop"]], fr["scale"] * big
     res["stats"]["missing"] = []
     res["stats"]["method"] = ("rings and leader ends read by Claude from the page (rings.yml)" if spec.get("ends") else
                               "rings placed by Claude from the page (rings.yml); each key's part found by flooding along the ink from its leader")
