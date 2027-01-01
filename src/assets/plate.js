@@ -14,7 +14,7 @@
 (function (root) {
   "use strict";
   var MODELS = "211 213 214 215 216 221 223 224 225 228 231 233 234 235 237 238 241 244 251 261 263 264 265 267 268 271 273 274 281 285".split(" ");
-  var MONTHS = { O: 10, N: 11, D: 12 };
+  var MONTHS = { O: 10, "0": 10, N: 11, D: 12 };   // the stamped O looks like a zero, and many will type one
   // VW's own code for the 1500 engine, and the packages that TheSamba's list says include it
   var ENGINE = { "215": "code", "216": "code", "423": "package", "424": "package", "426": "package", "427": "package", "428": "perhaps" };
   var AUG63 = 1144282;                       // first chassis of the 1964 models

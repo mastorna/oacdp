@@ -15,6 +15,10 @@ const pick = (a) => [[a.day, a.month, a.year].join("."), a.codes.length, a.group
   ["12 volt Kombi", "20 4\n620 621\n374 025 056 119 181 191\n2312 523643 5139800", ["20.4.1965", 8, "", null, "231", "523643", "5139800", "235139800", "not listed", 0]],
   ["1967 model built in August 1966", "01 8\n156 175 240\n363 B42 024 056 080 108\nPA 2312 523538 7003400", ["1.8.1966", 8, "B42", "PA", "231", "523538", "7003400", "237003400", "not listed", 0]],
   ["M 216", "24 4\n367 056 139 216\n2313 523622 1290400", ["24.4.1964", 4, "", null, "231", "523622", "1290400", null, "code", 0]],
+  ["Kombi Nov 1959, paint in two parts", "06 11 9\n372 D23 139 166 181 544\nFR 231 SK 693 532400", ["6.11.1959", 5, "D23", "FR", "231", "SK 693", "532400", null, "not listed", 0]],
+  ["Double cab May 1963, package 428", "02 5\n428 207\nUF 2653 WHITE 1108500", ["2.5.1963", 2, "", "UF", "265", "WHITE", "1108500", null, "perhaps", 0]],
+  ["De Luxe October 1963, O typed as a zero", "22 0\n425 025 114\nUN 2413 454475 1188000", ["22.10.1963", 3, "", "UN", "241", "454475", "1188000", null, "not listed", 0]],
+  ["Double cab, 1966 model built in November 1965", "03 N\n428 002 043 156\nUS 2652 131383 6053300", ["3.11.1965", 4, "", "US", "265", "131383", "6053300", "266053300", "perhaps", 0]],
 ].forEach(([what, text, want]) => { is(what, pick(read(text)), want); is(what + ", typed in one line", pick(read(text.replace(/\n/g, " "))), want); is(what + ", small letters", pick(read(text.toLowerCase())), want); });
 // made up: no real plate for these yet
 is("package with the 1500 engine", read("12 03 3\n424 139\nUT 231 BLAU 1080000").engine1500, "package");
