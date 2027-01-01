@@ -8,7 +8,7 @@ description: "Changes VW made to the split-window bus from 1950 to 1967, by date
 <section class="st-wrap st-section st-changes">
   <h1>What VW changed</h1>
   <p class="st-lede">VW kept improving the bus while it was being built. These are {{ R.total }} changes from 1950 to 1967, from VW’s own <a href="progref4061.html">Progressive Refinements</a> books, by date and chassis number.</p>
-  <p class="st-muted">So far: {% for s in R.sections %}{{ s.title | downcase }}{% unless forloop.last %}{% if forloop.rindex == 2 %}, and {% else %}, {% endif %}{% endunless %}{% endfor %}. The engine, electrics and body will follow.</p>
+  <p class="st-muted">So far: {% for s in R.sections %}{{ s.title | downcase }}{% unless forloop.last %}{% if forloop.rindex == 2 %}, and {% else %}, {% endif %}{% endunless %}{% endfor %}. The body and frame will follow. VW gave some engine changes only a Beetle’s number; those aren’t here.</p>
   <p id="ch-bus" class="st-note" hidden></p>
   <div class="st-filters" role="group" aria-label="Part of the bus">
     <button type="button" class="st-filter" data-sec="" aria-pressed="true">All</button>
@@ -35,7 +35,7 @@ description: "Changes VW made to the split-window bus from 1950 to 1967, by date
         {%- endfor %}
         <ul class="ch-text">
           {%- for t in e.text %}
-          <li>{% if t contains "Now: " %}<b>Now:</b> {{ t | remove_first: "Now: " | escape }}{% elsif t contains "Formerly: " %}<b>Before:</b> {{ t | remove_first: "Formerly: " | escape }}{% else %}{{ t | escape }}{% endif %}</li>
+          <li>{% if t contains "Now: " or t contains "New: " %}<b>Now:</b> {{ t | remove_first: "Now: " | remove_first: "New: " | escape }}{% elsif t contains "Formerly: " %}<b>Before:</b> {{ t | remove_first: "Formerly: " | escape }}{% else %}{{ t | escape }}{% endif %}</li>
           {%- endfor %}
         </ul>
         {%- if e.note %}

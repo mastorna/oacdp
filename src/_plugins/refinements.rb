@@ -9,7 +9,8 @@ require "yaml"
 # data/parts/history/changes.yml. A change there that no entry backs up (page,
 # chassis number and date) stops the build.
 module Refinements
-  SECTIONS = [["brakes", "Brakes and wheels"], ["front-axle", "Front axle and steering"], ["rear-axle", "Rear axle and transmission"]].freeze
+  SECTIONS = [["engine", "Engine, clutch and heating"], ["fuel", "Fuel system"], ["brakes", "Brakes and wheels"], ["front-axle", "Front axle and steering"], ["rear-axle", "Rear axle and transmission"],
+              ["electrical", "Electrical system"]].freeze
   MONTHS = %w[January February March April May June July August September October November December].freeze
   module_function
 
@@ -41,18 +42,20 @@ module Refinements
   def only(extra)
     case extra
     when nil, "2/all" then nil
-    when %r{1t} then "1-ton buses"
+    when /1t/i then "1-ton buses"
+    when "2/1500" then "1500 engine"
+    when "2/1200" then "1200 engine"
     when %r{\A2/} then "¾-ton buses"
     when "211500" then "1500 engine"
     when "211200" then "1200 engine"
-    when /\AM ?(\d+)\z/ then "option M #{Regexp.last_match(1)}"
+    when /\AM[ -]?(\d+)\z/ then "option M #{Regexp.last_match(1)}"
     when /\A\d[\d, \-]*\z/ then "models #{extra}"
     else extra
     end
   end
 
   # words that say a change was not on every bus
-  PARTLY = /ambulance|fire truck|\btype 2[1-7]|micro-?bus|delivery van|\b[LR]HD\b|number of|intermittent|alternat|service part|spare part|M-equipment|\d,000|vehicles|exchange|passenger cars only/i.freeze
+  PARTLY = /ambulance|fire truck|\btype 2[1-7]|micro-?bus|delivery van|\b[LR]HD\b|number of|intermittent|alternat|service part|spare part|M-equipment|\d,000|vehicles|exchange|passenger cars only|pick ?up|\bUSA\b|countries|% of production|\d 000 engines|optional|for export|\bM 173\b/i.freeze
 
   def entries(dir)
     SECTIONS.flat_map do |id, title|
@@ -60,13 +63,21 @@ module Refinements
         nums = numbers(e)
         range = nums.any? { |n| n["to"] }
         partly = [e["heading"], *e["text"]].join(" ").match?(PARTLY)
-        every = nums.reject { |n| n["extra"] || partly }.filter_map { |n| n["order"] }.min
+        every = both(nums, partly) || nums.reject { |n| n["extra"] || partly }.filter_map { |n| n["order"] }.min
         first = nums.filter_map { |n| n["order"] }.min
-        { "id" => e["id"], "sec" => id, "section" => title, "heading" => e["heading"], "text" => e["text"], "note" => e["note"],
+        { "id" => e["id"], "sec" => id, "section" => title, "heading" => e["heading"], "text" => e["text"], "note" => e["note"], "same" => e["same_as"],
           "page" => e["page"], "link" => "#{e['book']}-p/#{e['scan']}.html", "nums" => nums, "from" => first, "every" => every, "to" => range ? nums.map { |n| n["order"] }.compact.max : nil,
           "sort" => nums.map { |n| n["date"] }.min, "year" => nums.map { |n| n["date"] }.min[0], "when" => said(nums, range) }.compact
       end
     end
+  end
+
+  # Two engines or two payloads, each with its own number: between them every
+  # bus, so from the later number on, every bus has it.
+  def both(nums, partly)
+    pairs = [["1200 engine", "1500 engine"], ["1-ton buses", "¾-ton buses"]]
+    return if partly || !pairs.include?(nums.map { |n| n["extra"].to_s }.sort)
+    nums.map { |n| n["order"] }.compact.max
   end
 
   # a number that doesn't break at the end of a line
@@ -107,7 +118,8 @@ module Refinements
   def add(site, repo, changes, rows)
     dir = File.join(repo, "data/refinements")
     return unless File.exist?(File.join(dir, "type2-rear-axle.yml"))
-    all = match(entries(dir), changes, rows)
+    # VW printed some changes in two sections; the page shows each once
+    all = match(entries(dir), changes, rows).reject { |e| e["same"] }
     all.each_with_index { |e, i| e["n"] = i }
     all.sort_by! { |e| [e["sort"], e["from"] || 0, e["n"]] }
     years = all.group_by { |e| e["year"] }.map { |y, es| { "year" => y, "entries" => es } }
