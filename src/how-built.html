@@ -23,18 +23,18 @@ nav: about
 
   <section id="lists" aria-labelledby="lists-h">
     <h2 id="lists-h">Parts lists</h2>
-    <p>The lists were read line by line from the scans by an AI model, Claude: key number, part number, description, quantity, type and chassis range. For the 1963 book, two text-recognition programs read the pages first. Many pages are worn or speckled and those readings had too many mistakes, so Claude read the list pages again from the images.</p>
+    <p>The lists were read line by line from the scans using machine learning: key number, part number, description, quantity, type and chassis range. Many pages of the 1963 book are worn or speckled and the first readings had too many mistakes, so its list pages were read again.</p>
     <p>A line marked <strong>Check against the page</strong> is still in doubt: a digit is hard to read, or the line is printed in an unusual way. The other lines carry no mark.</p>
   </section>
 
   <section id="accuracy" aria-labelledby="accuracy-h">
     <h2 id="accuracy-h">How accurate is it?</h2>
-    <p>After the last reading of the 1963 book, 150 lines picked at random were compared with the scans. All 150 were as printed.{% if site.data.parts_later_home %} For the Barndoor book it was 140 out of 140.{% endif %} That suggests fewer than about 2 lines in 100 are wrong. It does not mean there are no mistakes. Claude did both the reading and the comparing, and nobody else has checked the lists line by line. So look at the original page before you order.</p>
+    <p>After the last reading of the 1963 book, 150 lines picked at random were compared with the scans. All 150 were as printed.{% if site.data.parts_later_home %} For the Barndoor book it was 140 out of 140.{% endif %} That suggests fewer than about 2 lines in 100 are wrong. It does not mean there are no mistakes. Machine learning did both the reading and the comparing, and no person has checked the lists line by line. So look at the original page before you order.</p>
   </section>
 
   <section id="drawings" aria-labelledby="drawings-h">
     <h2 id="drawings-h">Drawings</h2>
-    <p>Each exploded drawing was traced from its scan into lines that stay sharp as you zoom, and turned upright. The key numbers printed on the drawing were found by machine, then checked and corrected against the scan by Claude. Pressing a numbered ring opens that part's line in the list; the original scan is always one click away under <strong>Original scan</strong>.</p>
+    <p>Each exploded drawing was traced from its scan into lines that stay sharp as you zoom, and turned upright. The key numbers printed on the drawing were found with machine learning, then checked and corrected against the scan in the same way. Pressing a numbered ring opens that part's line in the list; the original scan is always one click away under <strong>Original scan</strong>.</p>
     <p>A dashed ring is a number with no line in the list here. Pressing it says why:</p>
     <ul>
       <li><strong>Its list page is not in this scan of the book</strong>: the page that lists it is missing from the scan we have (for example page 1-16, and pages 1-115 to 1-120 for Illustration A18{% if site.data.parts_later_home %}, or page 20 of the Barndoor book{% endif %}).</li>
@@ -57,17 +57,17 @@ nav: about
   <section id="history" aria-labelledby="history-h">
     <h2 id="history-h">History of a part</h2>
     {%- if site.data.parts_history %}
-    <p>{{ site.data.parts_history.text }} parts lines show how the part changed over the years: the numbers VW's two parts books give it, with the chassis or engine limit printed for each. A script puts the numbers together, by these rules:</p>
+    <p>{{ site.data.parts_history.text }} parts lines show how the part changed over the years: the numbers VW's two parts books give it, with the chassis or engine limit printed for each. The numbers are put together by these rules:</p>
     <ul>
       <li><strong>In one book:</strong> the same name on the same drawing, and one number's limit ends where the next one's begins ("up to Chassis No. 20-117 901", then "from 20-117 902"), or the number is the same apart from its letter.</li>
       <li><strong>Between the books:</strong> the same name on the matching drawing, and the same number apart from its first digits or letter.</li>
-      <li><strong>Suggested link:</strong> only the name matches, because VW gave the part a new number. Claude read through these and held back the doubtful ones. Nobody else has checked them.</li>
+      <li><strong>Suggested link:</strong> only the name matches, because VW gave the part a new number. Machine learning was used to go through these and hold back the doubtful ones. No person has checked them.</li>
     </ul>
     <p>Left and right, right-hand drive, models and option codes keep parts apart. When a name fits more than one part, no history is shown. So a part without one may still have changed.</p>
-    <p><strong>What changed</strong> says how a part differs from the one before it. It comes from VW's Progressive Refinements, which give a date and a chassis number but almost no part numbers. Claude matched each note to a part by its name and chassis number, and says so where the reason isn't certain. Every bus entry in both books has been read; the ones without a clear part are only on <a href="changes.html">What VW changed</a>.</p>
-    <p>The brakes drawing has more: Claude put their history together by hand, with a third parts book and the changes VW recorded in its Progressive Refinements.</p>
+    <p><strong>What changed</strong> says how a part differs from the one before it. It comes from VW's Progressive Refinements, which give a date and a chassis number but almost no part numbers. Machine learning was used to match each note to a part by its name and chassis number, and the part says so where the reason isn't certain. Every bus entry in both books has been read; the ones without a clear part are only on <a href="changes.html">What VW changed</a>.</p>
+    <p>The brakes drawing has more: its history also uses a third parts book and the changes VW recorded in its Progressive Refinements.</p>
     {%- else %}
-    <p>Some brake parts show how they changed over the years, put together by Claude from the parts books and VW's Progressive Refinements. Where the books share no part number, the link is marked <strong>Suggested link</strong> and the evidence is shown. These links have not been checked by anyone else.</p>
+    <p>Some brake parts show how they changed over the years, put together with machine learning from the parts books and VW's Progressive Refinements. Where the books share no part number, the link is marked <strong>Suggested link</strong> and the evidence is shown. No person has checked these links.</p>
     {%- endif %}
   </section>
 
@@ -78,7 +78,7 @@ nav: about
 
   <section id="library" aria-labelledby="library-h">
     <h2 id="library-h">Library documents</h2>
-    <p>The page descriptions in the Library are the archive's original indexes. In a few places an index gives a page the wrong number or opens the wrong scan (31 rows of the Type 1 parts manual, for example). Claude compared those with the page numbers printed on the scans, and each corrected page says what the index had. The names, work areas and Types in the workshop tools book were read from its own list, also by Claude. Nobody else has checked these yet.</p>
+    <p>The page descriptions in the Library are the archive's original indexes. In a few places an index gives a page the wrong number or opens the wrong scan (31 rows of the Type 1 parts manual, for example). Those were compared with the page numbers printed on the scans, and each corrected page says what the index had. The names, work areas and Types in the workshop tools book were read from its own list. Both were done with machine learning, and no person has checked them yet.</p>
   </section>
 
   <section id="help" aria-labelledby="help-h">
