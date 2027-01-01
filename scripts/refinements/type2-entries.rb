@@ -37,7 +37,8 @@ Encoding.default_external = Encoding::UTF_8
 ROOT = File.expand_path("../..", __dir__)
 # section letter => name of the list; add one here when its pages are read
 SECTIONS = { "b" => "brakes", "h" => "rear-axle", "v" => "front-axle",
-             "m" => "engine", "k" => "fuel", "e" => "electrical" }.freeze
+             "m" => "engine", "k" => "fuel", "e" => "electrical",
+             "a" => "body", "r" => "frame", "g" => "general" }.freeze
 MONTHS = %w[jan feb mar apr may jun jul aug sep oct nov dec].freeze
 
 def month_of(date)

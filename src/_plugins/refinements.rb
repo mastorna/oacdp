@@ -10,7 +10,8 @@ require "yaml"
 # chassis number and date) stops the build.
 module Refinements
   SECTIONS = [["engine", "Engine, clutch and heating"], ["fuel", "Fuel system"], ["brakes", "Brakes and wheels"], ["front-axle", "Front axle and steering"], ["rear-axle", "Rear axle and transmission"],
-              ["electrical", "Electrical system"]].freeze
+              ["electrical", "Electrical system"], ["body", "Body and interior"], ["frame", "Frame, pedals and cables"],
+              ["general", "Model years, numbers and tools"]].freeze
   MONTHS = %w[January February March April May June July August September October November December].freeze
   module_function
 
@@ -41,7 +42,8 @@ module Refinements
   # what the book prints in brackets after a chassis number, in words
   def only(extra)
     case extra
-    when nil, "2/all" then nil
+    when nil, "2/all", "all VW-Transp." then nil
+    when "VW-Microbus" then "Micro Bus"
     when /1t/i then "1-ton buses"
     when "2/1500" then "1500 engine"
     when "2/1200" then "1200 engine"
@@ -55,7 +57,7 @@ module Refinements
   end
 
   # words that say a change was not on every bus
-  PARTLY = /ambulance|fire truck|\btype 2[1-7]|micro-?bus|delivery van|\b[LR]HD\b|number of|intermittent|alternat|service part|spare part|M-equipment|\d,000|vehicles|exchange|passenger cars only|pick ?up|\bUSA\b|countries|% of production|\d 000 engines|optional|for export|\bM 173\b/i.freeze
+  PARTLY = /ambulance|fire truck|\btypes? 2[1-7]|micro[- ]?bus|kombi|de luxe|seater|\bM[ -]\d{1,3}\b|sliding (?:roof|door)|hinged window|divided seat|all designs|domestic|germany only|\(export\)|load compartment|loading compartment|load platform|wing[ -]?door|rear (?:door|flap|loading|window|view window|panel door)|ventilator|roof lining|headlining|delivery van|\b[LR]HD\b|number of|intermittent|alternat|service part|spare part|M-equipment|\d,000|vehicles|exchange|passenger cars only|pick ?up|\bUSA\b|countries|% of production|\d 000 engines|optional|for export|\bM 173\b/i.freeze
 
   def entries(dir)
     SECTIONS.flat_map do |id, title|
@@ -65,7 +67,7 @@ module Refinements
         partly = [e["heading"], *e["text"]].join(" ").match?(PARTLY)
         every = both(nums, partly) || nums.reject { |n| n["extra"] || partly }.filter_map { |n| n["order"] }.min
         first = nums.filter_map { |n| n["order"] }.min
-        { "id" => e["id"], "sec" => id, "section" => title, "heading" => e["heading"], "text" => e["text"], "note" => e["note"], "same" => e["same_as"],
+        { "id" => e["id"], "sec" => id, "section" => title, "heading" => e["heading"], "text" => e["text"].reject { |t| t == e["heading"] }, "note" => e["note"], "same" => e["same_as"],
           "page" => e["page"], "link" => "#{e['book']}-p/#{e['scan']}.html", "nums" => nums, "from" => first, "every" => every, "to" => range ? nums.map { |n| n["order"] }.compact.max : nil,
           "sort" => nums.map { |n| n["date"] }.min, "year" => nums.map { |n| n["date"] }.min[0], "when" => said(nums, range) }.compact
       end
