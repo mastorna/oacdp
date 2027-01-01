@@ -370,7 +370,8 @@ html.pp-noscroll, html.pp-noscroll body { overflow: hidden; }
 .pp-chooser-card:hover, .pp-chooser-card:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 .pp-chooser-num { font-size: 1.25rem; font-weight: 600; }
 
-/* ---- History of this part (Illustration 32) ---- */
+/* ---- History of this part ---- */
+a.pp-var-pn { color: inherit; }
 .pp-hist { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--pp-line2); }
 .pp-hist h3 { margin: 0 0 6px; font-size: 18px; }
 .pp-hist h4 { margin: 18px 0 6px; font-size: 16px; }
@@ -396,6 +397,16 @@ html.pp-noscroll, html.pp-noscroll body { overflow: hidden; }
 .pp-hist-tag { font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--pp-red); }
 .pp-hist-ref { padding-left: 10px; border-left: 3px solid var(--pp-cream); margin-left: 4px; }
 .pp-hist-as { font-size: 13px; color: var(--pp-muted); flex-basis: 100%; }
+
+/* what changed from one number to the next */
+.pp-chg { margin: 10px 0 8px; padding: 10px 14px 12px; background: #F6F3EA; border-radius: 8px; font-size: 15px; line-height: 1.45; }
+.pp-chg p { margin: 0 0 6px; }
+.pp-chg-h { font-weight: 600; }
+.pp-chg-when, .pp-chg-date { color: var(--pp-muted); font-size: 14px; }
+.pp-chg ul { margin: 0; padding-left: 18px; }
+.pp-chg li { margin: 4px 0; }
+.pp-chg-src { font-size: 14px; white-space: nowrap; }
+.pp-chg p.pp-chg-check { margin: 10px 0 0; padding-top: 8px; border-top: 1px solid var(--pp-line); }
 
 .pp-title-src { margin: .25rem 0 0; font-size: .85rem; }
 

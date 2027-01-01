@@ -1,0 +1,91 @@
+# "History of this part" for the whole bus: what the site build can't work out
+# by itself (src/_plugins/parts_history.rb explains the rules it uses).
+# Illustration 32 (brakes) has its own file, ill32-links.yml.
+
+# Which drawings of the August 1963 book show the same assembly as each Bildtafel
+# of the 1950-54 book. Parts are only compared between these.
+drawings:
+  bt1: [ill1a1]
+  bt2: [ill2]
+  bt3: [ill3]
+  bt4: [ill4]
+  bt5: [ill5a5b5]
+  bt6: [ill6]
+  bt7: [ill7a7]
+  bt8: [ill7a7]
+  bt9: [ill8]
+  bt10: [ill21]
+  bt11: [ill22]
+  bt12: [ill23]
+  bt13: [ill25]
+  bt14: [ill23]
+  bt15: [ill26]
+  bt16: [ill28]
+  bt17: [ill29]
+  bt18: [ill30]
+  bt19: [ill31]
+  bt21: [ill33a33]
+  bt22: [ill34, ill35]
+  bt23: [ill36, ill37]
+  bt24: [ill37]
+  bt25: [ill38a38b38c38]
+  bt25a: [ill38a38b38c38]
+  bt26: [ill39, ill39a]
+  bt27: [ill40]
+  bt28: [ill41]
+  bt29: [ill42]
+  bt30: [ill44]
+  bt31: [ill43a43]
+  bt32: [ill45]
+  bt33: [ill46]
+  bt34: [ill47a47]
+  bt35: [ill48]
+  bt36: [ill49, ill50]
+  bt37: [ill53, ill54]
+  bt38: [ill54, ill55, ill56a56]
+  bt39: [ill56a56, ill57]
+  bt40: [ill58]
+
+# Pairs with the same name and a different number are shown as "Suggested link,
+# not verified". All of them were read through on 31 December 2026; these are
+# held back. By 1950-54 part number.
+hold_back:
+  - {part: "127 135", why: "Gasket - Retaining screw: the name fits more than one gasket of the fuel pump"}
+  - {part: "211 415 161", why: "Ball 1/4 in.: a standard ball, used in several places"}
+  - {part: "211 807 131", why: "1963 lists one strip, 211 809 181, to be cut to length for several places"}
+  - {part: "211 807 132", why: "as 211 807 131"}
+  - {part: "211 807 141", why: "as 211 807 131"}
+  - {part: "211 807 142", why: "as 211 807 131"}
+  - {part: "271 887 191", why: "Knob for locking lever: not clear that it is the same lever"}
+  - {part: "211 941 041", why: "Sealed-Beam headlamp for the USA; the 1963 match is the Hella headlamp"}
+  - {part: "211 941 042", why: "as 211 941 041"}
+  - {part: "211 969 061 a", why: "Cable - Horn button: the 1963 number, 214 971 189 B, is from the right-hand drive series"}
+  - {part: "211 969 061 b", why: "as 211 969 061 a"}
+
+# Numbers printed short in the 1950-54 book whose full number in the 1963 book has
+# another name for the same part, as the two books' translations differ ("fuel
+# cock", "fuel tap"). Compared one by one on 31 December 2026. Without an entry
+# here, the names have to agree by themselves.
+same_part:
+  "209 159": "111 209 159"      # Nut, hex. - Fuel cock / Fuel tap
+  "209 189": "111 209 189"      # Ferrule / Grommet - Fuel pipe 8 mm
+  "209 189 a": "111 209 189 A"  # the same, 6 mm
+  "301 207": "111 301 207"      # Bush - Gear change housing / Gearshift housing
+  "301 207 a": "111 301 207 A"
+  "301 257": "111 301 257"      # Bolt - Transmission mounting bracket / Transmission carrier
+  "301 263": "111 301 263"      # Rubber cushion, rear / Bonded rubber mounting, rear
+  "301 297": "211 301 297"      # Rubber block - Transmission, front / Rubber mounting, front
+  "301 297 a": "211 301 297 A"
+  "301 299": "211 301 299"      # Shim - Rubber block / Rubber mounting
+  "411 151": "111 411 151"      # Grub screw - Torsion bar / Torsion spring mounting
+  "707 191": "113 707 191"      # Bolt / Screw - Bumper
+  "823 315": "111 823 315"      # Collapsible bracket / Hinge stay - Lid, both up to chassis 5000
+  "903 801 a": "111 903 801 A"  # Voltage regulator
+  "941 119": "111 941 119"      # Ring / Sealing ring - Headlamp glass (rubber)
+  "115 111": "111 115 111"      # Gasket - Oil pump housing / body
+  "117 151": "111 117 151"      # Ferrule / Packing - Oil cooler
+  "119 167 a": "111 119 167 A"  # Bearing axle / Rod - Throttle ring
+  "119 175 a": "111 119 175 A"  # Operating shaft - Throttle ring / Shaft - Throttle ring control
+  "141 125": "113 141 125"      # Clutch release plate / ring
+  "141 145": "111 141 145"      # Spring - Clutch release plate / ring
+  "141 163": "111 141 163"      # Seat - Clutch pressure / thrust spring

@@ -62,8 +62,12 @@ nav: home
   <div class="st-cards">
     <a class="st-news" href="{{ parts_home }}"><b>Tap a part on the drawing</b><span class="st-muted">{{ totals.drawings | default: "Many" }} of VW's exploded drawings, {{ years }}, are now interactive: tap a number to see the part, its number and what it fits.</span></a>
     <a class="st-news" href="parts/search.html"><b>{% if site.data.parts_later_home %}One search, every split-window bus{% else %}Search the whole parts list{% endif %}</b><span class="st-muted">{{ totals.all_rows | default: "Thousands of" }} parts lines{% if site.data.parts_later_home %} from two VW parts books, Barndoor to 1967{% endif %}, by number or name. Each links to the original page.</span></a>
+    {%- if site.data.parts_history %}
+    <a class="st-news" href="{{ site.data.parts_history.example }}"><b>See how a part changed</b><span class="st-muted">{{ site.data.parts_history.text }} parts lines now show the numbers the part had from 1950 to 1967 and, where VW printed it, when each change came.</span></a>
+    {%- else %}
     {%- assign viewers = site.data.library | where: "level", "viewer" %}
     <a class="st-news" href="library.html"><b>VW's manuals, readable on your phone</b><span class="st-muted">{{ viewers.size }} scanned books open page by page with zoom. No more giant downloads.</span></a>
+    {%- endif %}
   </div>
 </section>
 <script>

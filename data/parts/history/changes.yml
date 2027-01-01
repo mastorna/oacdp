@@ -1,0 +1,52 @@
+# What changed from one part number to the next, from VW's Progressive
+# Refinements, shown as "What changed" in "History of this part".
+#
+# VW prints no part numbers beside these entries. Each one is matched to a part
+# number by hand: same part, and a chassis number where the parts list changes
+# number. Where the match or the reason isn't certain, `note` or `check` says so.
+#
+#   rows      the part's rows, oldest first, as [page, part number]. A row that
+#             other rules keep apart (an option part) joins the history here.
+#   versions  by part number:
+#     since    date and chassis number of the change, as the Refinements print them
+#     note     shown above the changes
+#     changes  what: / now: / was: (leave `was` out where the book gives none),
+#              and page: + link: for its source; date: and chassis: when the
+#              version has no `since`
+#     check    a caution, shown below them
+
+- part: Brake drum, rear
+  # Read 31 Dec 2026: every brakes page (B) and every rear axle page (H) from 1950 to 1967.
+  rows:
+    - [bt18, "211 501 341"]
+    - [ill30, "211 501 615"]
+    - [ill30, "211 501 615 A"]
+    - [ill30, "211 501 615 D"]
+    - [ill30, "211 501 615 E"]
+  versions:
+    "211 501 615":
+      note: "VW doesn't say why the number changed. It recorded two changes to how the drum fits its shaft before March 1955. Either could be the reason."
+      changes:
+        - {what: "Fit on the shaft's splines", now: "tighter, side play +0.01 to −0.02 mm", was: "0.085 mm", date: "1 July 1953", chassis: "20-056 088", page: "B 5", link: progref4061-p/b003.html}
+        - {what: "Fit on the shaft's splines", now: "pressed on, with no side play", was: "side play up to ±0.01 mm", date: "6 August 1954", chassis: "20-091 765", page: "B 7", link: progref4061-p/b004.html}
+    "211 501 615 A":
+      since: {date: "1 March 1955", chassis: "20-117 902"}
+      changes:
+        - {what: "Hub", now: "80 mm long", was: "48 mm", page: "B 7", link: progref4061-p/b004.html}
+        - {what: "Drum", now: "a second rib at the open side", page: "B 7", link: progref4061-p/b004.html}
+        - {what: "The shaft it fits", now: "80 mm long", was: "48 mm", page: "H 22", link: progref4061-p/h011.html}
+    "211 501 615 D":
+      since: {date: "7 January 1963", chassis: "1 041 014"}
+      note: "For buses built with option M 216 (the 1500 engine), before these brakes became standard."
+      changes:
+        - {what: "Drum", now: "250 mm diameter", page: "B 202", link: progref6268-p/b001.html}
+        - {what: "Rear brake shoes", now: "45 mm wide", page: "B 202", link: progref6268-p/b001.html}
+        - {what: "The shaft it fits", now: "splines 10 mm longer", page: "H 203", link: progref6268-p/h002.html}
+    "211 501 615 E":
+      since: {date: "5 August 1963", chassis: "1 144 303"}
+      note: "The brakes introduced with option M 216 are now standard on every bus. The parts list puts this change at chassis 1 144 282, 21 numbers earlier."
+      changes:
+        - {what: "Drum", now: "250 mm diameter", page: "B 202", link: progref6268-p/b001.html}
+        - {what: "Rear brake shoes", now: "45 mm wide", page: "B 202", link: progref6268-p/b001.html}
+        - {what: "The shaft it fits", now: "35 mm diameter", was: "30 mm", page: "H 204", link: progref6268-p/h002.html}
+      check: "Measure the shaft before you buy. It seems that E fits only the 35 mm shaft, and the older drums only the 30 mm one. VW doesn't say so directly."
