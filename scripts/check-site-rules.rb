@@ -17,6 +17,7 @@
 #   5. No "Checked by a person" label (nor "not yet checked by a person"): only a
 #      row still in doubt has one, "Check against the page". Looked for in the
 #      page scripts too, which write part of the text.
+#   6. No link to the old Links page (dropped 1 Jan 2027; its address leads to About).
 # Exits non-zero on any break.
 
 root = ARGV[0] or abort "usage: check-site-rules.rb BUILT_SITE_FOLDER"
@@ -37,6 +38,7 @@ footers = Hash.new { |h, k| h[k] = [] }
 files.each do |f|
   name = f.delete_prefix("#{root.chomp('/')}/")
   html = File.read(f, encoding: "utf-8")
+  breaks["link to the dropped Links page"] << name if html.match?(%r{href="(?:\.\./)*links\.html"})
   next if html.include?('http-equiv="refresh"') || OLD.include?(name)
 
   found = html.scan(%r{<footer.*?</footer>}m)
