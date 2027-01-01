@@ -36,7 +36,8 @@ Encoding.default_external = Encoding::UTF_8
 
 ROOT = File.expand_path("../..", __dir__)
 # section letter => name of the list; add one here when its pages are read
-SECTIONS = { "b" => "brakes", "h" => "rear-axle", "v" => "front-axle" }.freeze
+SECTIONS = { "b" => "brakes", "h" => "rear-axle", "v" => "front-axle",
+             "m" => "engine", "k" => "fuel", "e" => "electrical" }.freeze
 MONTHS = %w[jan feb mar apr may jun jul aug sep oct nov dec].freeze
 
 def month_of(date)
@@ -170,7 +171,7 @@ Dir[File.join(ROOT, "data/refinements/progref*-#{letter}[0-9]*.yml")].sort.each 
     next if t2.empty?
     out << { "id" => "#{r['book']}-#{r['scan']}-#{i + 1}", "book" => r["book"], "scan" => r["scan"], "page" => e["page"],
              "ditto" => e["ditto"] || false, "heading" => e["heading"], "text" => e["text"], "units" => e["units"],
-             "type2" => t2, "all_numbers" => picked.size, "note" => e["note"], "flags" => flags.empty? ? nil : flags }.compact
+             "type2" => t2, "all_numbers" => picked.size, "note" => e["note"], "same_as" => e["same_as"], "flags" => flags.empty? ? nil : flags }.compact
   end
 end
 
