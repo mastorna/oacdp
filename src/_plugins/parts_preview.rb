@@ -394,8 +394,9 @@ module PartsPreview
         data = PartsPreview.load_yaml(f)
         g = File.basename(f, ".yml").sub("ill-unknown-", "").upcase
         g = nil if g == "X"
-        rows = data["rows"].map { |r| PartsPreview.row_for_page(r, :machine) }
-        next if rows.empty?
+        # as above: rows a page reading found are not lines of the page stay off the site
+        rows = data["rows"].reject { |r| r["hidden"] }.map { |r| PartsPreview.row_for_page(r, :machine) }
+        next if data["rows"].empty? # a page of scans only (S) keeps its address
         slug = "unmatched-#{(g || 'x').downcase}"
         # every list page of the group outside an illustration, read or not, in book order
         listed = pm["pages"].select { |p| p["illustration"].nil? && p["page_type"] == "parts_list" && !p["duplicate_of"] && p["main_group"] == g }.map { |p| p["pdf_page"] }
