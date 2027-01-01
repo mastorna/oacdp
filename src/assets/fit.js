@@ -100,9 +100,13 @@
 
   function models(text, B, ctx) {
     var list = [], m, re = /\b(2\d\d)(?:\s*-\s*(2\d\d))?\b/g;
-    while ((m = re.exec(text))) list.push([+m[1], +(m[2] || m[1])]);
-    function inList(x) { return list.some(function (r) { return +x >= r[0] && +x <= r[1]; }); }
+    // Odd numbers are left-hand drive, even ones right-hand. "211-273" runs over the left-hand
+    // models only and "214-274" over the right-hand ones: so printed beside all 220 lines of the
+    // 1963 book that also say (LHD) or (RHD). "211-274" is every model. (215-221 is the doors.)
+    while ((m = re.exec(text))) list.push([+m[1], +(m[2] || m[1]), m[2] && m[1] % 2 === m[2] % 2 && m[1] !== "215" ? m[1] % 2 : null]);
+    function inList(x) { return list.some(function (r) { return +x >= r[0] && +x <= r[1] && (r[2] === null || x % 2 === r[2]); }); }
     var said = "models " + text.replace(/^Types?\s*/, "").replace(/\s*,\s*/g, ", ").replace(/\s+/g, " ").trim().replace(/-/g, "–");
+    if (list.length === 1 && list[0][2] !== null) said += " (" + (list[0][2] ? "left" : "right") + "-hand drive)";
     if (!/[,–]/.test(said)) said = said.replace("models", "model");
     if (!B.model) return { v: MAYBE, why: "VW lists it only for " + said + "." + (B.other ? "" : " Add your model to settle it.") };
     if (inList(B.model)) return { v: YES, why: "VW lists it for your model, " + B.model + "." };
@@ -120,7 +124,7 @@
     if (!mine) return { v: MAYBE, why: "It is for the " + label + "." };
     both = mine.filter(function (x) { return t.indexOf(x) >= 0; });
     if (both.length === mine.length) return { v: YES, why: "It suits the engine your bus was built with." };
-    if (!both.length) return { v: NO, why: "It is for the " + label + ". Your bus was built with the " + (mine.length > 1 && mine[0] === "42" ? "1500" : mine.length > 1 ? mine.join(" or ") + " bhp" : mine[0] + " bhp") + " engine. Check which one it has now." };
+    if (!both.length) return { v: NO, why: "It is for the " + label + ". Your bus was built with the " + (mine[0] === "42" ? "1500" : mine.length > 1 ? "34 bhp or the 1500" : mine[0] + " bhp") + " engine. Check which one it has now." };
     return { v: MAYBE, why: "It is for the " + label + ".", ask: e === MAYBE && B.order >= FIRST_1500 };
   }
 
@@ -155,6 +159,8 @@
       var s = rest.split("/"), eng = /21[56]/.test(s[1]);
       var sides = [codesOf(s[0]), codesOf(s[1].replace(/^\s*(\d{3})/, "M $1"))];
       parts.push(eng ? all(sides) : either(sides));
+      var also = rest.replace(/M ?\d{2,3}|\/\s*\d{3}/g, " ");           // "213, 214 M 221/M 222"
+      if (/\b2[1-8]\d\b/.test(also)) parts.push(models(also.replace(/[,;\s]+$/, "").trim(), B, ctx));
       return all(parts);
     }
     var bhp = /bhp|PS\b|Engine/i.test(rest), cs = rest.match(/M ?\d{2,3}/g), noCodes = rest.replace(/M ?\d{2,3}/g, " ");

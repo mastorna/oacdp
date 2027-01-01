@@ -48,6 +48,11 @@ expect("De Luxe part, seven-seat bus", [row("241 1", "", "241, 244")], 0, { "del
 expect("model range", [row("211 1", "", "211–244, 271–274")], 0, { "kombi 4/62": "yes", "double cab 5/63, 428": "no", "deluxe 4/63": "yes" });
 expect("seven-seat bench", [row("281 1", "", "251, 281, 285")], 0, { "deluxe 4/63": "yes", "micro bus 9/64": "yes", "kombi 4/62": "no" });
 expect("right-hand drive", [row("214 1", "", "214-274", "Lever (RHD)")], 0, { "deluxe 4/63": "no", "4/63, chassis only": "dep" });
+BUS["right-hand drive kombi"] = F.bus({ chassis: "1 290 400", model: "234" });
+expect("214-274 is right-hand drive", [row("N 11 006 2", "", "214-274", "Nut, hex.")], 0, { "deluxe 4/63": "no", "kombi 4/62": "no", "right-hand drive kombi": "yes" });
+expect("211-273 is left-hand drive", [row("N 12 416 1", "", "211-273", "Lockring")], 0, { "deluxe 4/63": "yes", "kombi 4/62": "yes", "right-hand drive kombi": "no" });
+expect("211-274 is every model", [row("1", "", "211-274")], 0, { "deluxe 4/63": "yes", "right-hand drive kombi": "yes" });
+expect("model and either option", [row("1", "", "213, 214 M 221/M 222")], 0, { "deluxe 4/63": "no", "double cab 5/63, 428": "no" });
 // options
 expect("M 620 and later", [row("1", "M 620 and from Chassis No. 217 000 001")], 0, { "kombi 4/65, 12 volt": "yes", "kombi 8/66": "yes", "4/63, chassis only": "dep", "deluxe 4/63": "dep" });
 expect("option on the plate", [row("1", "", "M 81")], 0, { "deluxe 4/63": "yes", "4/63, chassis only": "dep" });
