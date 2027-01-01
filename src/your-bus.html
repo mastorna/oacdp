@@ -113,6 +113,10 @@ nav: bus
     $("st-bname").value = b.name || ""; $("st-bplate").value = b.plate || ""; $("st-bmodel").value = b.model || ""; $("st-bchassis").value = b.chassis || ""; $("st-b15").value = b.e15 || "";
     $("st-busform-h").textContent = editing ? "Edit " + (b.name || "this bus") : "Add a bus";
     $("st-bsave").textContent = editing ? "Save changes" : "Add bus"; $("st-bcancel").hidden = !editing;
+    // what came from the old plate gives way to a new one; what the owner typed stays
+    var r = b.plate ? P.read(b.plate) : null;
+    if (r && r.model === b.model) filled.model = b.model;
+    if (r && r.chassis && F.order(r.fullChassis || r.chassis) === F.order(b.chassis)) filled.chassis = b.chassis;
     readPlate();
     if (editing) { $("st-busform").scrollIntoView({ block: "start" }); $("st-bplate").focus({ preventScroll: true }); }
   }
