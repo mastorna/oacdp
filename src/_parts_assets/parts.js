@@ -682,6 +682,12 @@
       if (o.self && others.length) box.appendChild(say(el("p"), ["VW also lists "].concat(list(others.map(partRef), "and"), [". Compare the descriptions: they differ in make or size."])));
     }
 
+    // what was measured on the bus outranks what the factory fitted
+    if (A.state === "measured" && $("pp-part-badges").firstChild) {
+      setBadge($("pp-part-badges").firstChild, A.options[0].self ? { cls: "yes", msg: "Fits what you measured" } : { cls: "no", msg: "Not for what you measured" });
+      $("pp-part-why").hidden = true;
+    }
+
     // the ruler
     var m = el("div", "pp-guide-measure");
     m.appendChild(el("h4", null, A.state === "sure" ? "Check before you buy" : "How to measure"));
@@ -690,7 +696,7 @@
     q.appendChild(el("span", null, "I measured"));
     g.kinds.forEach(function (x) {
       var on = measured() === x.id, btn = el("button", "pp-guide-size pp-num", mm(x)); btn.type = "button"; btn.setAttribute("aria-pressed", on ? "true" : "false");
-      btn.addEventListener("click", function () { setMeasured(on ? "" : x.id); renderGuide(i); var f = $("pp-guide").querySelectorAll(".pp-guide-size")[g.kinds.indexOf(x)]; if (f) f.focus(); });
+      btn.addEventListener("click", function () { setMeasured(on ? "" : x.id); renderCard(i); var f = $("pp-guide").querySelectorAll(".pp-guide-size")[g.kinds.indexOf(x)]; if (f) f.focus(); });
       q.appendChild(btn);
     });
     m.appendChild(q); box.appendChild(m);

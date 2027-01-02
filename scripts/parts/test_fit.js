@@ -72,6 +72,10 @@ expect("nine digits, up to", [row("1", "up to Chassis No. 215 026 861")], 0, { "
 expect("nine digits, second range", [row("1", "up to Chassis No. 614 455\nfrom Chassis No. 215 098 337")], 0, { "kombi 4/65, 12 volt": "yes", "kombi 11/59": "yes", "deluxe 4/63": "no" });
 is("one order for every form", ["20-117 901", "20-4501", "117902", "1 144 282", "5 022 332", "215 036 651", "285022332"].map(F.order), [117901, 4501, 117902, 1144282, 50022332, 50036651, 50022332]);
 is("not a chassis number", ["", "abc", "12", "3 500 000"].map(F.order), [null, null, null, null]);
+// a rear drum with its own 1500-engine line beside it: 211 501 615 A and D
+const DRUM = [row("1", "up to Chassis No. 1 144 281", ""), row("2", "up to Chassis No. 1 144 281", "M 216")];
+expect("drum beside an M 216 drum", DRUM, 0, { "deluxe 4/63": "yes", "kombi 11/59": "yes" });
+is("same, 1500 not known: it asks", (({ cls, ask }) => [cls, ask])(F.row(DRUM, 0, F.bus({ chassis: "1 096 200", model: "221" }))), ["dep", true]);
 // limits it must not guess about
 expect("a month instead of a number", [row("1", "from Chassis No. October 1966")], 0, { "deluxe 4/63": "dep" });
 expect("dates only", [row("1", "8/63 – 7/64")], 0, { "deluxe 4/63": "dep" });
