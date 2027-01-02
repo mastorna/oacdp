@@ -272,6 +272,9 @@
           var c = any((t.match(/^.*?\band/i)[0].match(/M ?\d{2,3}/g)).map(function (x) { return code(x.replace(/\D/g, ""), B); }));
           if (c.v === YES) return answer({ v: NO, why: "Buses like yours took the next version, " + o.pn + ". " + c.why }, a);
           if (c.v === MAYBE) return answer({ v: MAYBE, ask: c.ask, why: "It fits unless your bus was built with the " + (/21[56]/.test(t) ? "1500 engine" : "option VW names") + ". Then it takes " + o.pn + "." }, a);
+        } else if (a.v === YES && /21[56]/.test(optionsOf(o).join()) && alone(o, B, ctx).v === MAYBE && alone(o, B, ctx).ask) {
+          // "211 501 615 D, M 216, up to 1 144 281" beside 615 A with the same limit
+          return answer({ v: MAYBE, ask: true, why: "It fits unless your bus was built with the 1500 engine. Then it takes " + o.pn + "." }, a);
         } else if (a.v === YES && any(optionsOf(o).map(function (x) { return code(x, B); })).v === YES && alone(o, B, ctx).v === YES) {
           return answer({ v: MAYBE, why: "Your bus seems to have option M " + optionsOf(o).join(" or M ") + ", which has its own part: " + o.pn + "." }, a);
         }

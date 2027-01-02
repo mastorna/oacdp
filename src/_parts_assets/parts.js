@@ -108,7 +108,7 @@
     var bus = window.OACDPGarage && window.OACDPGarage.active();
     if (bus && bus.chassis) saved = bus.chassis;
     if (saved) chassisIn.value = saved;
-    chassisIn.addEventListener("input", function () { typed15 = ""; store("pp-chassis", chassisIn.value); applyChassis(); });
+    chassisIn.addEventListener("input", function () { typed15 = ""; typedKind = ""; store("pp-chassis", chassisIn.value); applyChassis(); });
   }
 
   /* ---- illustration page: stage --------------------------------------------------- */
@@ -590,6 +590,7 @@
     var f = fitAt(i), why = $("pp-part-why");
     why.textContent = f ? f.why : ""; why.hidden = !(f && f.why);
     if (f) { var fb = el("span"); setBadge(fb, f); badges.appendChild(fb); }
+    renderGuide(i);
     (r.oc || []).forEach(function (o) { badges.appendChild(el("span", "pp-fit pp-fit-info", "Option " + o)); });
     if (r.conf === "check") badges.appendChild(el("span", "pp-conf pp-conf-check", "Check against the page"));
     $("pp-part-q").textContent = r.q || "–";
@@ -625,6 +626,117 @@
     $("pp-chip-pn").textContent = (r.mk || "") + (r.pn || "");
     renderHistory(r);
   }
+
+  /* ---- "For your bus" (brakes so far): the answer comes from src/assets/guide.js ------ */
+  var typedKind = "", guideOpen = { set: false, kinds: false };
+  function measured() { var b = savedBus(); return b ? (b.brk || "") : typedKind; }
+  function setMeasured(id) {
+    var b = savedBus();
+    if (!b) { typedKind = id; return; }
+    var G = window.OACDPGarage, g = G.load();
+    g.buses.forEach(function (x) { if (x.id === b.id) x.brk = id; });
+    G.save(g);
+  }
+  function partRef(r) {                       // a part number that opens its line, here or on another drawing
+    var j = rowIn([r.id]), a;
+    if (j >= 0) { a = el("button", "pp-var-pn pp-num", r.pn); a.type = "button"; a.addEventListener("click", function () { select(j, true); }); }
+    else { a = el("a", "pp-var-pn pp-num", r.pn); a.href = r.slug + ".html#row-" + r.id; }
+    return a;
+  }
+  function say(p, parts) { parts.forEach(function (x) { p.appendChild(typeof x === "string" ? document.createTextNode(x) : x); }); return p; }
+  function list(nodes, last) { var out = []; nodes.forEach(function (n, i) { if (i) out.push(i === nodes.length - 1 ? " " + last + " " : ", "); out.push(n); }); return out; }
+  function fold(key, title) {
+    var d = el("details", "pp-guide-more"); d.open = guideOpen[key]; d.appendChild(el("summary", null, title));
+    d.addEventListener("toggle", function () { guideOpen[key] = d.open; });
+    return d;
+  }
+  function renderGuide(i) {
+    var box = $("pp-guide"), g = data.guide, r = data.rows[i], GD = window.OACDPGuide;
+    if (!box) return;
+    box.textContent = ""; box.hidden = !(g && GD.covers(g, r));
+    if (box.hidden) return;
+    var b = savedBus(), bus = b && b.name ? b.name : "Your bus", inText = b && b.name ? b.name : "your bus";
+    var A = GD.answer(g, data.rows, i, me, measured()), name = r.d.split("\n")[0].replace(/,$/, ""), head = el("p", "pp-guide-head"), text = el("p"), k = A.kinds[0], size = g.measure.sizes;
+    function mm(x) { return size[x.id] + "\u00a0mm"; }
+    box.appendChild(el("h3", null, A.state === "nobus" ? "Which one does your bus take?" : "For " + inText));
+    box.appendChild(head); box.appendChild(text);
+    if (A.state === "nobus") {
+      head.textContent = "VW fitted three kinds of brakes to the split-window bus, and the parts don’t mix.";
+      text.textContent = "Add your chassis number at the top of the page for a plain answer, or measure what’s on the bus now.";
+    } else if (A.state === "measure") {
+      head.textContent = "Measure before you buy this one.";
+      say(text, [(b && b.plate ? "Your plate doesn’t settle it. " : "The chassis number alone doesn’t settle it. ") + bus + " was built while VW fitted both " + A.kinds.map(function (x) { return x.name; }).join(" and ") + ". A ruler tells them apart:"]);
+      var ul = el("ul", "pp-guide-opts");
+      A.options.forEach(function (o) {
+        ul.appendChild(say(el("li"), [el("b", null, mm(o.kind) + " lining: ")].concat(o.parts.length ? list(o.parts.map(partRef), "or") : ["no part of this name"])));
+      });
+      box.appendChild(ul);
+    } else {
+      var o = A.options[0], others = o.parts.filter(function (x) { return x.id !== r.id; });
+      if (o.self) head.textContent = A.state === "measured" ? "Yes, this is the one for the brakes you measured." : "Yes, this is the one.";
+      else if (o.parts.length) say(head, [A.state === "measured" ? "For the brakes you measured, buy " : bus + " takes "].concat(list(o.parts.map(partRef), "or"), [" instead."]));
+      else head.textContent = "VW lists no part of this name for " + k.name + ".";
+      text.textContent = A.state === "measured" ? "You measured a " + mm(k) + " " + g.measure.what + ". That means " + k.name + ": " + k.about + "." +
+          (A.swapped ? " " + bus + " left the factory with " + A.built.map(function (x) { return x.name; }).join(" or ") + ", so someone has changed them. Buy to match what’s on it now, and check all four wheels." : "") :
+        bus + " was built with " + k.name + ": " + k.about + ".";
+      if (o.self && others.length) box.appendChild(say(el("p"), ["VW also lists "].concat(list(others.map(partRef), "and"), [". Compare the descriptions: they differ in make or size."])));
+    }
+
+    // what was measured on the bus outranks what the factory fitted
+    if (A.state === "measured" && $("pp-part-badges").firstChild) {
+      setBadge($("pp-part-badges").firstChild, A.options[0].self ? { cls: "yes", msg: "Fits what you measured" } : { cls: "no", msg: "Not for what you measured" });
+      $("pp-part-why").hidden = true;
+    }
+
+    // the ruler
+    var m = el("div", "pp-guide-measure");
+    m.appendChild(el("h4", null, A.state === "sure" ? "Check before you buy" : "How to measure"));
+    say(m.appendChild(el("p")), [g.measure.how + (A.state === "sure" ? " " + mm(k) + " means the original brakes are still there. Anything else, and someone has fitted other brakes." : "")]);
+    var q = el("div", "pp-guide-sizes"); q.setAttribute("role", "group"); q.setAttribute("aria-label", "What did you measure?");
+    q.appendChild(el("span", null, "I measured"));
+    g.kinds.forEach(function (x) {
+      var on = measured() === x.id, btn = el("button", "pp-guide-size pp-num", mm(x)); btn.type = "button"; btn.setAttribute("aria-pressed", on ? "true" : "false");
+      btn.addEventListener("click", function () { setMeasured(on ? "" : x.id); renderCard(i); var f = $("pp-guide").querySelectorAll(".pp-guide-size")[g.kinds.indexOf(x)]; if (f) f.focus(); });
+      q.appendChild(btn);
+    });
+    m.appendChild(q); box.appendChild(m);
+
+    // the set that goes with it
+    var which = k || kindOf(g, measured());
+    if (which && A.state !== "measure") {
+      var s = GD.set(g, which, me), d = fold("set", "The whole set: " + which.name), dl = el("ul", "pp-guide-set");
+      d.appendChild(el("p", null, "VW fitted these together. Go by the part numbers and don’t mix in parts from another kind."));
+      s.forEach(function (it) {
+        var li = el("li"); li.appendChild(el("b", null, it.label));
+        it.parts.forEach(function (x) {
+          var line = el("div"); line.appendChild(partRef(x));
+          line.appendChild(el("span", "pp-muted", " × " + x.q + (it.parts.length > 1 && x.a ? ", " + x.a.replace(/\n/g, "; ") : ""))); li.appendChild(line);
+        });
+        if (it.note) li.appendChild(el("div", "pp-muted", it.note));
+        dl.appendChild(li);
+      });
+      d.appendChild(dl); box.appendChild(d);
+    }
+
+    // all three side by side, and where it comes from
+    var t = fold("kinds", "How to tell the three kinds apart"), tb = el("table", "pp-guide-table"), tr = el("tr");
+    ["", "Front lining", "Rear lining", "Drum, inside"].forEach(function (x) { var th = el("th", null, x); th.scope = "col"; tr.appendChild(th); });
+    tb.appendChild(tr);
+    g.kinds.forEach(function (x) {
+      var row = el("tr", A.kinds.indexOf(x) >= 0 && A.state !== "nobus" ? "pp-guide-mine" : ""), th = el("th"); th.scope = "row";
+      th.appendChild(el("span", null, x.name.charAt(0).toUpperCase() + x.name.slice(1))); th.appendChild(el("span", "pp-muted", x.when)); row.appendChild(th);
+      [x.sizes.front, x.sizes.rear, x.sizes.drum].forEach(function (v) { row.appendChild(el("td", "pp-num", v.replace(" ", "\u00a0"))); });
+      tb.appendChild(row);
+    });
+    t.appendChild(tb);
+    g.kinds.forEach(function (x) { if (x.came) say(t.appendChild(el("p")), [x.came.text + " ("].concat(x.came.pages.map(function (p, n) { var a = el("a", null, "pg " + p[0].replace(" ", "")); a.href = "../" + p[1]; return n ? say(el("span"), [", ", a]) : a; }), [")"])); });
+    if (which && which.wear) t.appendChild(el("p", null, (which.wear.lining ? "VW’s wear limits for " + which.name + ": lining " + which.wear.lining + " thick, drum " + which.wear.drum + " across the inside." : which.wear.drum)));
+    var src = el("a", null, "Without Guesswork 1969, page " + g.measure.page); src.href = "../" + g.measure.link;
+    say(t.appendChild(el("p", "pp-muted")), ["Sizes and wear limits: ", src, ". Part numbers: August 1963 parts list."]);
+    box.appendChild(t);
+    box.appendChild(el("p", "pp-guide-care", g.care));
+  }
+  function kindOf(g, id) { return g.kinds.filter(function (x) { return x.id === id; })[0] || null; }
 
   /* ---- "History of this part". Two kinds of data: the brakes (Illustration 32 and
      Bildtafel 20) from scripts/parts/history.rb, with VW's Progressive Refinements;

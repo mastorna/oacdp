@@ -215,6 +215,13 @@ M-plate reader in `src/assets/plate.js`. Neither touches the page, so both are
 tested with Node: `node scripts/parts/test_fit.js` and
 `node scripts/parts/test_plate.js`. Run them after any change to the rules.
 
+"For your bus" on the brake parts (which version, what to measure, the matching
+set) comes from `data/parts/guides/brakes.yml`. `src/_plugins/part_guides.rb`
+joins it to the parts lines and stops the build when a part number isn't found;
+`src/assets/guide.js` works out the answer. Test it on a built site:
+`node scripts/parts/test_guide.js _site/parts`. Another part group needs its own
+file there and a line in `HOME` in the plugin.
+
 The parts search (`parts/search.html`) covers every parts book in the build.
 Its index, `parts/search-index.json`, is made by `src/_plugins/parts_search.rb`
 from the rows of the finished parts pages, so there is nothing to rebuild by

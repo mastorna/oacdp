@@ -1,0 +1,110 @@
+# "For your bus" on the brake parts: which version, why, what to measure and what
+# goes with it. Shown by src/assets/guide.js; joined to the parts lines by
+# src/_plugins/part_guides.rb, which stops the build when a line isn't found.
+#
+# VW fitted three kinds of brakes to the split-window bus. `kinds` has one entry for
+# each, earliest first. `anchor` is the part that tells them apart by chassis number
+# and option code: the kind whose anchor fits the bus is the kind it was built with.
+#
+# Sizes: Without Guesswork 1969, page 125 (read 1 Jan 2027 from the scan, the figures in
+# the page fold at four times the size). Changes: Progressive Refinements, pages B 7,
+# B 8 and B 202. Part numbers: August 1963 parts list. The rest is plain advice, no
+# fact from a book. Keep it short and for a hobbyist. Written by Claude, not checked
+# by anyone else.
+id: brakes
+title: Brakes
+measure:
+  what: front brake lining
+  how: Take off a front drum and measure how wide the lining is, from edge to edge.
+  sizes: {early: 40, middle: 50, late: 55}
+  page: "125"
+  link: wog69-p/125.html
+care: Brakes are no place to guess. If you aren’t sure what you’re looking at, have someone who knows drum brakes check before you drive.
+kinds:
+  - id: early
+    anchor: [ill32, "211 609 139"]
+    name: the first bus brakes
+    when: up to early 1955
+    about: narrow 40 mm shoes front and rear, with one wheel cylinder at each front wheel
+    sizes: {front: "40 mm", rear: "40 mm", drum: "230 mm"}
+    wear: {drum: "VW gives no wear limit for these drums."}
+  - id: middle
+    anchor: [ill32, "211 609 139 A"]
+    name: the 1955–63 brakes
+    when: March 1955 to summer 1963
+    about: 50 mm shoes and two wheel cylinders at each front wheel, and 40 mm shoes at the rear
+    came: {text: "On 1 March 1955 (chassis 20-117 902) VW gave the bus wider front shoes, a second wheel cylinder at each front wheel, bigger cylinders and drums with a second rib.", pages: [["B 7", progref4061-p/b004.html], ["B 8", progref4061-p/b004.html]]}
+    sizes: {front: "50 mm", rear: "40 mm", drum: "230 mm"}
+    wear: {lining: "2.5 mm", drum: "231.8 mm front, 231.5 mm rear"}
+  - id: late
+    anchor: [ill32, "211 609 139 B"]
+    name: the bigger brakes from 1963
+    when: from August 1963 (January with the 1500 engine)
+    about: 55 mm shoes at the front, 45 mm at the rear, and larger 250 mm drums
+    came: {text: "On 7 January 1963 (chassis 1 041 014) buses ordered with the 1500 engine got larger drums and wider shoes. In August 1963 every bus did.", pages: [["B 202", progref6268-p/b001.html]]}
+    sizes: {front: "55 mm", rear: "45 mm", drum: "250 mm"}
+    wear: {lining: "2.5 mm", drum: "251.5 mm"}
+
+# The set that belongs together. `note` shows under the item.
+items:
+  - label: Front back plate, left
+    early: [[ill32, "211 609 139"]]
+    middle: [[ill32, "211 609 139 A"]]
+    late: [[ill32, "211 609 139 B"]]
+  - label: Front back plate, right
+    early: [[ill32, "211 609 140"]]
+    middle: [[ill32, "211 609 140 A"]]
+    late: [[ill32, "211 609 140 B"]]
+  - label: Front shoes with lining
+    early: [[ill32, "211 609 237"], [ill32, "211 609 237 A"]]
+    middle: [[ill32, "211 609 237 B"]]
+    late: [[ill32, "211 609 237 C"]]
+    notes: {early: The same shoes go on all four wheels.}
+  - label: Front wheel cylinders, left
+    early: [[ill33, "211 611 057"]]
+    middle: [[ill33, "211 611 069"]]
+    late: [[ill33, "211 611 069 C"]]
+    notes: {early: One for each side.}
+  - label: Front wheel cylinders, right
+    middle: [[ill33, "211 611 070"]]
+    late: [[ill33, "211 611 070 C"]]
+  - label: Front drums
+    early: [[ill28, "211 405 615"]]
+    middle: [[ill28, "211 405 615 A"]]
+    late: [[ill28, "211 405 615 B"]]
+  - label: Rear back plate, left
+    early: [[ill32, "211 609 439"]]
+    middle: [[ill32, "211 609 439 A"]]
+    late: [[ill32, "211 609 439 B"]]
+  - label: Rear back plate, right
+    early: [[ill32, "211 609 440"]]
+    middle: [[ill32, "211 609 440 A"]]
+    late: [[ill32, "211 609 440 B"]]
+  - label: Rear shoes with lining
+    middle: [[ill32, "211 609 537 B"]]
+    late: [[ill32, "211 609 537 C"]]
+  - label: Rear wheel cylinders
+    early: [[ill33, "113 611 055"]]
+    middle: [[ill33, "211 611 047 C"]]
+    late: [[ill33, "211 611 047 C"]]
+  - label: Rear drums
+    early: [[ill30, "211 501 615"]]
+    middle: [[ill30, "211 501 615 A"]]
+    late: [[ill30, "211 501 615 D"], [ill30, "211 501 615 E"]]
+    notes: {late: Measure the rear axle shaft first. It is 30 or 35 mm thick and the drum has to match.}
+  - label: Repair kit for the master cylinder
+    early: [[ill33, "111 698 183"]]
+    middle: [[ill33, "211 698 201"]]
+    late: [[ill33, "211 698 203 A"]]
+    notes: {late: Not for the two-circuit brakes fitted to some 1967 buses.}
+  - label: Handbrake cables
+    early: [[ill32, "211 609 721"], [ill32, "211 609 721 A"]]
+    middle: [[ill32, "211 609 701 B"], [ill32, "211 609 701 C"], [ill32, "211 609 701 E"]]
+    late: [[ill32, "211 609 701 F"]]
+    notes: {middle: "If the brakes were swapped, compare the length with your old cable.", late: "If the brakes were swapped, compare the length with your old cable."}
+
+# Brake lines on Illustration 32 that get the block too, besides the set above (by position)
+positions: [leaf-spring-adjuster-front, leaf-spring-adjuster-rear, adjusting-nut, adjusting-screw, front-lining-set, rear-lining-set,
+  retaining-pin, retaining-pin-spring, retaining-pin-spring-seat, lower-return-spring, upper-return-spring, back-plate-mounting-bolt,
+  brake-lever-left, brake-lever-right, push-bar-left, push-bar-right, push-bar-spring-clip, push-bar-leaf-spring,
+  cable-bracket-left, cable-bracket-right, brake-cable-pressure-spring]
