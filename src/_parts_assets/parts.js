@@ -657,7 +657,7 @@
     if (box.hidden) return;
     var b = savedBus(), bus = b && b.name ? b.name : "Your bus", inText = b && b.name ? b.name : "your bus";
     var A = GD.answer(g, data.rows, i, me, measured()), name = r.d.split("\n")[0].replace(/,$/, ""), head = el("p", "pp-guide-head"), text = el("p"), k = A.kinds[0], size = g.measure.sizes;
-    function mm(x) { return size[x.id] + " mm"; }
+    function mm(x) { return size[x.id] + "\u00a0mm"; }
     box.appendChild(el("h3", null, A.state === "nobus" ? "Which one does your bus take?" : "For " + inText));
     box.appendChild(head); box.appendChild(text);
     if (A.state === "nobus") {
@@ -677,7 +677,7 @@
       else if (o.parts.length) say(head, [A.state === "measured" ? "For the brakes you measured, buy " : bus + " takes "].concat(list(o.parts.map(partRef), "or"), [" instead."]));
       else head.textContent = "VW lists no part of this name for " + k.name + ".";
       text.textContent = A.state === "measured" ? "You measured a " + mm(k) + " " + g.measure.what + ". That means " + k.name + ": " + k.about + "." +
-          (A.swapped ? " " + bus + " left the factory with " + A.built[0].name + ", so someone has changed them. Buy to match what’s on it now, and check all four wheels." : "") :
+          (A.swapped ? " " + bus + " left the factory with " + A.built.map(function (x) { return x.name; }).join(" or ") + ", so someone has changed them. Buy to match what’s on it now, and check all four wheels." : "") :
         bus + " was built with " + k.name + ": " + k.about + ".";
       if (o.self && others.length) box.appendChild(say(el("p"), ["VW also lists "].concat(list(others.map(partRef), "and"), [". Compare the descriptions: they differ in make or size."])));
     }
@@ -705,7 +705,7 @@
     var which = k || kindOf(g, measured());
     if (which && A.state !== "measure") {
       var s = GD.set(g, which, me), d = fold("set", "The whole set: " + which.name), dl = el("ul", "pp-guide-set");
-      d.appendChild(el("p", null, "These belong together. Mixing them with parts from another kind won’t work."));
+      d.appendChild(el("p", null, "VW fitted these together. Go by the part numbers and don’t mix in parts from another kind."));
       s.forEach(function (it) {
         var li = el("li"); li.appendChild(el("b", null, it.label));
         it.parts.forEach(function (x) {
@@ -725,7 +725,7 @@
     g.kinds.forEach(function (x) {
       var row = el("tr", A.kinds.indexOf(x) >= 0 && A.state !== "nobus" ? "pp-guide-mine" : ""), th = el("th"); th.scope = "row";
       th.appendChild(el("span", null, x.name.charAt(0).toUpperCase() + x.name.slice(1))); th.appendChild(el("span", "pp-muted", x.when)); row.appendChild(th);
-      [x.sizes.front, x.sizes.rear, x.sizes.drum].forEach(function (v) { row.appendChild(el("td", "pp-num", v)); });
+      [x.sizes.front, x.sizes.rear, x.sizes.drum].forEach(function (v) { row.appendChild(el("td", "pp-num", v.replace(" ", "\u00a0"))); });
       tb.appendChild(row);
     });
     t.appendChild(tb);

@@ -25,6 +25,9 @@ is("package 428: both, by size", ask("ill32", "211 609 139 A", "package428"), ["
 is("package 428, 55 mm measured", ask("ill32", "211 609 139 A", "package428", "late"), ["measured", "211 609 139 B"]);
 is("1959 with later brakes fitted", ask("ill32", "211 609 237 B", "kombi59", "late"), ["measured", "211 609 237 C"]);
 is("1967 with early brakes fitted", ask("ill32", "211 609 237 C", "kombi67", "middle"), ["measured", "211 609 237 B"]);
+is("swapped brakes: both rear drums, the shaft decides", ask("ill30", "211 501 615 A", "kombi59", "late"), ["measured", "211 501 615 D / 211 501 615 E"]);
+is("swapped brakes: every cable", ask("ill32", "211 609 701 F", "kombi67", "middle"), ["measured", "211 609 701 B / 211 609 701 C / 211 609 701 E"]);
+is("could have had either, had neither", G.answer(g, P.ill32.rows, 0, BUS.package428, "early").swapped, true);
 is("no bus", ask("ill32", "211 609 139 A", "none"), ["nobus"]);
 is("handbrake cable by chassis number", [ask("ill32", "211 609 701 F", "kombi59")[1], ask("ill32", "211 609 701 F", "deluxe63")[1], ask("ill32", "211 609 701 B", "bus56")[1]], ["211 609 701 C", "211 609 701 E", "211 609 701 B"]);
 is("no retaining pin on the middle kind", ask("ill32", "211 609 279", "deluxe63"), ["sure", ""]);

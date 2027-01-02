@@ -28,6 +28,9 @@
 
   function kindById(g, id) { return g.kinds.filter(function (k) { return k.id === id; })[0] || null; }
 
+  // Brakes the bus wasn't built with: then its chassis number says nothing about the set
+  function foreign(g, kind, me) { var b = builtWith(g, me); return b.length > 0 && b.indexOf(kind) < 0; }
+
   // The lines of one part that suit a bus; a line with a printed limit beats one without
   function suiting(rows, idx, me) {
     var hit = idx.map(function (i) { return { i: i, f: F.row(rows, i, me) }; }).filter(function (x) { return x.f && x.f.cls !== "no"; });
@@ -44,6 +47,7 @@
   // What the bus takes in place of (or as) this line
   function takes(g, rows, i, kind, me) {
     var r = rows[i], it = itemOf(g, r.id), idx;
+    if (it && foreign(g, kind, me)) return it[kind.id] || [];
     if (g.here && r.pos) {                    // the brakes drawing: every line of the same part
       idx = []; rows.forEach(function (x, j) { if (x.pos === r.pos && x.pn) idx.push(j); });
       return suiting(rows, idx, as(g, kind, me));
@@ -68,13 +72,13 @@
       var t = takes(g, rows, i, k, me);
       return { kind: k, parts: t, self: t.some(function (x) { return x.id === r.id; }) };
     });
-    out.swapped = !!m && built.length === 1 && built[0] !== m;
+    out.swapped = !!m && foreign(g, m, me);
     return out;
   }
 
   // The whole set for one kind
   function set(g, kind, me) {
-    var b = me && me.order !== null ? as(g, kind, me) : null;
+    var b = me && me.order !== null && !foreign(g, kind, me) ? as(g, kind, me) : null;
     return g.items.filter(function (it) { return (it[kind.id] || []).length; }).map(function (it) {
       return { label: it.label, parts: pick(it[kind.id], b), note: (it.notes || {})[kind.id] || "" };
     });
