@@ -7,8 +7,14 @@ nav: bus
   <h1 style="font-size: 44px; margin-bottom: 12px">Your bus</h1>
   <p class="st-muted" style="max-width: 640px; margin: 0 0 28px">Save one bus or several. The bus marked <b>showing fit</b> is the one the parts pages check against. Everything is saved only in this browser; nothing is sent anywhere.</p>
 
-  <form id="st-busform" class="st-form" autocomplete="off">
+  <form id="st-busform" class="st-form" autocomplete="off" aria-labelledby="st-busform-h">
+    <h2 id="st-busform-h" class="st-form-wide" style="font-size: 24px">Add a bus</h2>
     <label>Nickname<input id="st-bname" name="name" type="text" placeholder="e.g. The Samba" maxlength="40"></label>
+    <label class="st-form-wide">M-plate, if it has one
+      <textarea id="st-bplate" name="plate" class="st-num" rows="4" maxlength="300" spellcheck="false" autocapitalize="characters" aria-describedby="st-bplate-h" placeholder="12 03 3&#10;374 025 139&#10;UT 231 BLAU 1080000"></textarea>
+      <span id="st-bplate-h" class="st-small" style="font-weight: 400">The small stamped plate behind the front passenger’s seat, on buses from October 1958. Type it as you see it. No plate? Leave this empty.</span>
+    </label>
+    <div id="st-bread" class="st-form-wide st-note" aria-live="polite" hidden></div>
     <label>Model
       <select id="st-bmodel" name="model">
         <option value="">Not sure</option>
@@ -22,8 +28,11 @@ nav: bus
         <option value="other">Other or converted (e.g. a camper)</option>
       </select>
     </label>
-    <label>Chassis number<input id="st-bchassis" name="chassis" class="st-num" type="text" inputmode="numeric" placeholder="e.g. 20-100 000 or 1 144 300" maxlength="20"></label>
-    <button class="st-btn st-btn-red" type="submit">Add bus</button>
+    <label>Chassis number<input id="st-bchassis" name="chassis" class="st-num" type="text" inputmode="text" placeholder="e.g. 20-100 000 or 1 144 300" maxlength="20"></label>
+    <label id="st-b15l" hidden>Built with the 1500 engine?
+      <select id="st-b15" name="e15"><option value="">Don’t know</option><option value="yes">Yes</option><option value="no">No</option></select>
+    </label>
+    <div class="st-form-btns"><button id="st-bsave" class="st-btn st-btn-red" type="submit">Add bus</button><button id="st-bcancel" class="st-btn" type="button" hidden>Cancel</button></div>
   </form>
   <p id="st-busmsg" class="st-small" aria-live="polite" style="margin: 10px 0 28px"></p>
 
@@ -34,36 +43,104 @@ nav: bus
   <p style="margin-top: 24px"><a href="changes.html">What VW changed before and after your bus was built →</a></p>
   {%- endif %}
 </section>
+<script src="assets/plate.js"></script>
+<script src="assets/fit.js"></script>
 <script>
 (function () {
   "use strict";
-  var G = window.OACDPGarage;
+  var G = window.OACDPGarage, F = window.OACDPFit, P = window.OACDPPlate, editing = null, filled = { model: "", chassis: "" };
+  var MONTHS = "January February March April May June July August September October November December".split(" ");
+  function $(i) { return document.getElementById(i); }
   function el(t, c, txt) { var e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; }
+  function modelName(m) { var o = $("st-bmodel").querySelector('option[value="' + m + '"]'); return o ? o.textContent : m; }
+  function spaced(n) { return n.length === 9 ? n.replace(/(\d{3})(?=\d)/g, "$1 ") : n.replace(/\B(?=(\d{3})+$)/g, " "); }
+
   function paint() {
-    var g = G.load(), act = G.active(g), list = document.getElementById("st-buslist");
+    var g = G.load(), act = G.active(g), list = $("st-buslist");
     list.textContent = "";
-    document.getElementById("st-busempty").hidden = g.buses.length > 0;
+    $("st-busempty").hidden = g.buses.length > 0;
     g.buses.forEach(function (b) {
       var on = act && act.id === b.id, li = el("li", "st-bus" + (on ? " st-active" : ""));
       li.appendChild(el("b", null, (b.name || "Bus") + (on ? " · showing fit" : "")));
-      li.appendChild(el("span", "st-muted st-num", [/^\d{3}$/.test(b.model || "") ? "Model " + b.model : (b.model === "other" ? "Other or converted" : b.model || "Model not set"), b.chassis || "no chassis number"].join(" · ")));
+      li.appendChild(el("span", "st-muted st-num", [/^\d{3}$/.test(b.model || "") ? "Model " + b.model : (b.model === "other" ? "Other or converted" : b.model || "Model not set"), b.chassis || "no chassis number", b.plate ? "M-plate saved" : ""].filter(Boolean).join(" · ")));
+      if (F.askEngine(F.bus(b)) && !b.e15) li.appendChild(el("span", "st-small", "Edit it to say whether it was built with the 1500 engine. Some brake and engine parts depend on it."));
       var acts = el("div", "st-bus-actions");
-      if (!on) { var use = el("button", "st-linkbtn", "Show fit for this bus"); use.type = "button"; use.addEventListener("click", function () { g.active = b.id; G.save(g); paint(); }); acts.appendChild(use); }
-      var del = el("button", "st-linkbtn", "Remove"); del.type = "button";
-      del.addEventListener("click", function () { g.buses = g.buses.filter(function (x) { return x.id !== b.id; }); if (g.active === b.id) g.active = g.buses[0] ? g.buses[0].id : null; G.save(g); paint(); });
-      acts.appendChild(del); li.appendChild(acts); list.appendChild(li);
+      function add(label, fn) { var x = el("button", "st-linkbtn", label); x.type = "button"; x.addEventListener("click", fn); acts.appendChild(x); }
+      if (!on) add("Show fit for this bus", function () { g.active = b.id; G.save(g); paint(); });
+      add("Edit", function () { edit(b.id); });
+      add("Remove", function () { g.buses = g.buses.filter(function (x) { return x.id !== b.id; }); if (g.active === b.id) g.active = g.buses[0] ? g.buses[0].id : null; G.save(g); if (editing === b.id) edit(null); paint(); });
+      li.appendChild(acts); list.appendChild(li);
     });
   }
-  document.getElementById("st-busform").addEventListener("submit", function (ev) {
+
+  // Show what was understood from the plate, and fill in the two fields below it
+  function readPlate() {
+    var box = $("st-bread"), text = $("st-bplate").value.trim(), r = text ? P.read(text) : null, ul, said = false;
+    box.textContent = ""; box.hidden = !r;
+    if (r) {
+      var full = r.fullChassis || r.chassis || "";
+      fill("model", $("st-bmodel"), r.model || "");
+      fill("chassis", $("st-bchassis"), full ? spaced(full) : "");
+      box.appendChild(el("b", null, "What we read"));
+      ul = el("ul", "st-read");
+      var line = function (k, v) { var li = el("li"); li.appendChild(el("span", "st-muted", k + ": ")); li.appendChild(document.createTextNode(v)); ul.appendChild(li); said = true; };
+      if (r.month) line("Planned build date", r.day + " " + MONTHS[r.month - 1] + (r.year ? " " + r.year : ""));
+      if (r.model) line("Model", modelName(r.model));
+      if (full) line("Chassis number", spaced(full));
+      if (r.codes.length) line("Options", r.codes.join(", "));
+      if (r.engine1500 === "code" || r.engine1500 === "package") line("Engine", "built with the 1500" + (r.engine1500 === "package" ? " (the package is said to include it)" : ""));
+      if (said) box.appendChild(ul);
+      var odd = [];
+      if (r.problems.indexOf("chassis") >= 0) odd.push("We can’t find the chassis number. It is the last number on the plate.");
+      if (r.problems.indexOf("model") >= 0) odd.push("We can’t find the model, such as 211 or 241.");
+      if (r.problems.indexOf("date") >= 0) odd.push("We can’t read the date in the first line.");
+      if (r.groups.length) odd.push("We don’t know what " + r.groups.join(", ") + (r.groups.length > 1 ? " mean." : " means."));
+      if (r.unknown.length) odd.push("We can’t place: " + r.unknown.join(" ") + ".");
+      if (odd.length) box.appendChild(el("p", null, odd.join(" ")));
+      var p = el("p", "st-small", "Curious about the other codes? Try the "), a = el("a", null, "M-plate decoder");
+      a.href = "https://www.washburnsmetal.com/pages/vw-m-plate-decoder"; p.appendChild(a); p.appendChild(document.createTextNode(" by Washburn’s Metal.")); box.appendChild(p);
+    }
+    ask();
+  }
+  function fill(k, input, v) { if (v && (!input.value || input.value === filled[k])) { input.value = v; filled[k] = input.value; } }
+  function current() { return { model: $("st-bmodel").value, chassis: $("st-bchassis").value.trim(), plate: $("st-bplate").value.trim(), e15: $("st-b15").value }; }
+  function ask() { var on = F.askEngine(F.bus(current())); $("st-b15l").hidden = !on; }
+
+  function edit(id) {
+    var b = id && G.load().buses.filter(function (x) { return x.id === id; })[0];
+    editing = b ? b.id : null; filled = { model: "", chassis: "" };
+    $("st-busform").reset(); b = b || {};
+    $("st-bname").value = b.name || ""; $("st-bplate").value = b.plate || ""; $("st-bmodel").value = b.model || ""; $("st-bchassis").value = b.chassis || ""; $("st-b15").value = b.e15 || "";
+    $("st-busform-h").textContent = editing ? "Edit " + (b.name || "this bus") : "Add a bus";
+    $("st-bsave").textContent = editing ? "Save changes" : "Add bus"; $("st-bcancel").hidden = !editing;
+    // what came from the old plate gives way to a new one; what the owner typed stays
+    var r = b.plate ? P.read(b.plate) : null;
+    if (r && r.model === b.model) filled.model = b.model;
+    if (r && r.chassis && F.order(r.fullChassis || r.chassis) === F.order(b.chassis)) filled.chassis = b.chassis;
+    readPlate();
+    if (editing) { $("st-busform").scrollIntoView({ block: "start" }); $("st-bplate").focus({ preventScroll: true }); }
+  }
+
+  $("st-bplate").addEventListener("input", readPlate);
+  $("st-bmodel").addEventListener("change", ask); $("st-bchassis").addEventListener("input", ask);
+  $("st-bcancel").addEventListener("click", function () { edit(null); $("st-busmsg").textContent = ""; });
+  $("st-busform").addEventListener("submit", function (ev) {
     ev.preventDefault();
-    var name = document.getElementById("st-bname").value.trim(), model = document.getElementById("st-bmodel").value,
-        chassis = document.getElementById("st-bchassis").value.trim(), msg = document.getElementById("st-busmsg");
-    if (!name && !chassis) { msg.textContent = "Give the bus a nickname or a chassis number."; return; }
-    var g = G.load(), b = { id: "b" + Date.now().toString(36), name: name || "Bus " + (g.buses.length + 1), model: model, chassis: chassis };
-    g.buses.push(b); if (!g.active) g.active = b.id; G.save(g);
-    ev.target.reset(); msg.textContent = "Saved " + b.name + ".";
+    var name = $("st-bname").value.trim(), v = current(), msg = $("st-busmsg"), g = G.load(), b, r = v.plate ? P.read(v.plate) : null;
+    if (!name && !v.chassis && !v.plate) { msg.textContent = "Give the bus a nickname, its M-plate or a chassis number."; return; }
+    b = editing && g.buses.filter(function (x) { return x.id === editing; })[0];
+    if (!b) { b = { id: "b" + Date.now().toString(36) }; g.buses.push(b); }
+    b.name = name || b.name || "Bus " + g.buses.length; b.model = v.model; b.chassis = v.chassis; b.plate = v.plate; b.e15 = $("st-b15l").hidden ? "" : v.e15;
+    if (!g.active) g.active = b.id;
+    G.save(g);
+    var note = v.chassis && F.order(v.chassis) === null ? " We can’t read that chassis number, so parts can’t be compared with it. Use 20-NNN NNN, or a number with 6, 7 or 9 digits." :
+      r && r.chassis && F.order(v.chassis) !== F.order(r.fullChassis || r.chassis) ? " The chassis number you typed isn’t the one on the plate. We use the one you typed." : "";
+    edit(null);
+    msg.textContent = "Saved " + b.name + "." + note;
     paint();
   });
   paint();
+  // "Add the model or M-plate" on a parts page leads here
+  var h = /^#edit-(\w+)$/.exec(location.hash); edit(h ? h[1] : null);
 })();
 </script>

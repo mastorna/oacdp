@@ -210,6 +210,11 @@ config file over `_config.yml` that sets new paths.
 
 * `drawings_dir`: the traced "living drawings", one JSON per drawing page.
 
+"Your bus" answers, on every part: the rules are in `src/assets/fit.js` and the
+M-plate reader in `src/assets/plate.js`. Neither touches the page, so both are
+tested with Node: `node scripts/parts/test_fit.js` and
+`node scripts/parts/test_plate.js`. Run them after any change to the rules.
+
 The parts search (`parts/search.html`) covers every parts book in the build.
 Its index, `parts/search-index.json`, is made by `src/_plugins/parts_search.rb`
 from the rows of the finished parts pages, so there is nothing to rebuild by
