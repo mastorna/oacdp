@@ -386,6 +386,28 @@ html.pp-noscroll, html.pp-noscroll body { overflow: hidden; }
 
 /* ---- History of this part ---- */
 a.pp-var-pn { color: inherit; }
+.pp-guide { margin-top: 16px; padding: 16px 18px; border-radius: 12px; background: var(--pp-sel); font-size: 15px; line-height: 1.5; }
+.pp-guide[hidden] { display: none; }
+.pp-guide h3 { margin: 0 0 6px; font-size: 18px; }
+.pp-guide h4 { margin: 0 0 2px; font-size: 15px; }
+.pp-guide p { margin: 0 0 8px; }
+.pp-guide-head { font-size: 17px; font-weight: 600; }
+.pp-guide .pp-var-pn { font-size: inherit; white-space: nowrap; }
+.pp-guide-opts { margin: 0 0 10px; padding-left: 20px; }
+.pp-guide-measure { margin: 12px 0; padding-top: 12px; border-top: 1px solid var(--pp-line); }
+.pp-guide-sizes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.pp-guide-size { font: inherit; font-weight: 600; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #111; background: #FFF; color: #111; cursor: pointer; }
+.pp-guide-size[aria-pressed="true"] { background: #111; color: #FFF; }
+.pp-guide-more { border-top: 1px solid var(--pp-line); }
+.pp-guide-more summary { padding: 12px 0; font-weight: 600; cursor: pointer; }
+.pp-guide-set { list-style: none; margin: 0 0 12px; padding: 0; }
+.pp-guide-set li { padding: 8px 0; border-top: 1px solid var(--pp-line2); }
+.pp-guide-table { width: 100%; border-collapse: collapse; margin-bottom: 10px; font-size: 14px; }
+.pp-guide-table th, .pp-guide-table td { text-align: left; vertical-align: top; padding: 8px 8px 8px 0; border-bottom: 1px solid var(--pp-line); font-weight: 400; }
+.pp-guide-table tr:first-child th { font-weight: 600; }
+.pp-guide-table th span { display: block; }
+.pp-guide-mine th > span:first-child, .pp-guide-mine td { font-weight: 700; }
+.pp-guide-care { margin: 10px 0 0 !important; padding-top: 10px; border-top: 1px solid var(--pp-line); font-size: 14px; }
 .pp-hist { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--pp-line2); }
 .pp-hist h3 { margin: 0 0 6px; font-size: 18px; }
 .pp-hist h4 { margin: 18px 0 6px; font-size: 16px; }
